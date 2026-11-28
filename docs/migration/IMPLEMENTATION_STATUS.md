@@ -196,12 +196,12 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
-- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed: 14 calculator-info shells + ~26 overflow `/details/` shells; back link on overflow pages
+- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
-- [x] Phase 2 pilot: Pure gas SectionIntro + five `/info/materials/gases/details/*` overflow pages filled from thermodynamics docs/code (other sections still skeletons)
-- [x] CMS HTML math: KaTeX auto-render for `$...$` / `$$...$$` in `HtmlContent` (Pure gas formulas use TeX); SPA removes raw `#ssr-content` on boot so TeX is not shown unrendered
+- [x] Phase 2: SectionIntro bodies from seeds (not hardcoded calculator `description`); RefKey-style refs without `[N]` prefixes; glass per-model pages with coefficient excerpts
+- [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot
 
 ---
 

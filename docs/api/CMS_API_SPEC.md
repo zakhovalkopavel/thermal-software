@@ -31,6 +31,13 @@ Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TER
 
 Example: `<p>Mayer: $C_v = C_p - R/M$</p>` or a display block `$$\mathrm{Pr}=\mu C_p/\lambda$$`. Prefer TeX in formula-heavy overflow pages; keep the short `resume` as plain text so property-token matching still works. Avoid stray `$` characters in prose.
 
+### Diagrams (Mermaid)
+
+At most one UML/flowchart per info page. Put Mermaid source in
+`<div class="cms-mermaid">…</div>` (allowed by the HTML sanitizer). `HtmlContent`
+runs Mermaid after KaTeX in the same layout effect. Prefer `flowchart` diagrams;
+keep node IDs free of spaces.
+
 ## Public API (`/api/v1`)
 
 | Method | Path | Description |
