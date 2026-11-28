@@ -1,15 +1,17 @@
 import { Box } from '@mui/material';
 import { useLayoutEffect, useRef } from 'react';
 import 'katex/dist/katex.min.css';
+import { CMS_MERMAID_CLASS } from '../constants/cms-mermaid.constants';
 import { CmsMathRenderer } from '../utils/cms-math-renderer';
+import { CmsMermaidRenderer } from '../utils/cms-mermaid-renderer';
 
 type HtmlContentProps = {
   html: string;
 };
 
 /**
- * Renders CMS HTML and runs KaTeX in the same layout effect so a later React
- * commit cannot leave raw `$...$` / `$$...$$` visible (SSR info pages, etc.).
+ * Renders CMS HTML, then KaTeX and Mermaid in the same layout effect so a later
+ * React commit cannot leave raw TeX / diagram source visible (SSR info pages).
  */
 export function HtmlContent({ html }: HtmlContentProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,6 +23,7 @@ export function HtmlContent({ html }: HtmlContentProps) {
     }
     element.innerHTML = html;
     CmsMathRenderer.render(element);
+    void CmsMermaidRenderer.render(element);
   }, [html]);
 
   return (
@@ -34,9 +37,11 @@ export function HtmlContent({ html }: HtmlContentProps) {
         '& ul, & ol': { pl: 3, mb: 1.5 },
         '& a': { color: 'primary.main' },
         '& table': { width: '100%', borderCollapse: 'collapse', mb: 2 },
-        '& th, & td': { border: '1px solid', borderColor: 'divider', p: 1 },
+        '& th, & td': { border: '1px solid', borderColor: 'divider', p: 1, verticalAlign: 'top' },
         '& .katex-display': { my: 2, overflow: 'visible' },
         '& .katex-display > .katex': { whiteSpace: 'normal' },
+        [`& .${CMS_MERMAID_CLASS}`]: { my: 2, overflowX: 'auto' },
+        [`& .${CMS_MERMAID_CLASS} svg`]: { maxWidth: '100%', height: 'auto' },
       }}
     />
   );
