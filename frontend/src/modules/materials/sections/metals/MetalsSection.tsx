@@ -54,7 +54,6 @@ export function MetalsSection() {
     <CalculatorPage
       title="Metals"
       infoPath={SECTION_INFO_PATHS.metals}
-      description="Temperature-dependent properties of known metal grades (λ, Cp, α, ρ, ρₑ, and ε when available)."
       inputs={
         <>
           {unknownParam && (

@@ -172,7 +172,6 @@ export function OtherMaterialsSection() {
     <CalculatorPage
       title="Other materials"
       infoPath={SECTION_INFO_PATHS.otherMaterials}
-      description="Search the full compound catalogue — organic and inorganic, any phase. Gas or liquid properties when the record has thermo and transport for that phase."
       inputs={
         <OtherMaterialForm
           selection={selection}

@@ -20,6 +20,17 @@ Scientific datasets remain file-based; this module only stores editorial CMS dat
 
 Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TERMS`); matching headings in `bodyHtml` use `id="prop-…"` anchors.
 
+### Math (LaTeX / KaTeX)
+
+`bodyHtml` may include TeX delimiters. The SPA `HtmlContent` component runs KaTeX auto-render after mount:
+
+| Delimiter | Mode |
+|-----------|------|
+| `$...$` or `\(...\)` | inline |
+| `$$...$$` or `\[...\]` | display |
+
+Example: `<p>Mayer: $C_v = C_p - R/M$</p>` or a display block `$$\mathrm{Pr}=\mu C_p/\lambda$$`. Prefer TeX in formula-heavy overflow pages; keep the short `resume` as plain text so property-token matching still works. Avoid stray `$` characters in prose.
+
 ## Public API (`/api/v1`)
 
 | Method | Path | Description |
@@ -57,8 +68,10 @@ make db-install
 
 Upserts from:
 
-- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info shells, ~26 overflow detail shells
+- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, ~26 overflow detail pages
 - `shared/seed/cms/site-settings.json`
+
+Content status: **Pure gas** (`/info/materials/gases/pure` and its five `details/*` pages) has real editorial text (resume ≤300 chars; inline body ≤2500 plain-text chars). Other calculator-info / overflow pages remain skeletons (“Content forthcoming”).
 
 Also deletes retired seed paths listed in `RETIRED_CMS_PATHS` (e.g. former combined `/info/materials/gases`).
 
@@ -74,9 +87,9 @@ Migrations run on backend boot (`migrationsRun: true`) and again from `db-instal
 `GET /ssr` and `GET /ssr/*` (excluded from `/api/v1` prefix) render an HTML document with:
 
 - `<title>`, description, keywords, OG, canonical from the matching `page`
-- optional `#ssr-content` with `bodyHtml`
+- optional `#ssr-content` with raw `bodyHtml` (SEO / no-JS fallback; TeX is not rendered there)
 - `#page-bootstrap` JSON for the SPA
 - gtag when `gaMeasurementId` is set
 - Vite client scripts (dev) or hashed assets (production)
 
-Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, etc. stay on the frontend.
+On SPA boot the frontend removes `#ssr-content` and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, etc. stay on the frontend.

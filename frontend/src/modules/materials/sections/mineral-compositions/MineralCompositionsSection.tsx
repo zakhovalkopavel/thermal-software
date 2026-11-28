@@ -4,15 +4,12 @@ import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.c
 import { MixProvider } from './mix/MixContext';
 import { MixWorkspace } from './MixWorkspace';
 
-const FALLBACK_RESUME =
-  'Build a refractory mix from library materials and size fractions, then analyse its chemistry, granulometry, packing, water demand and shrinkage, and optimise the blend.';
-
 export function MineralCompositionsSection() {
   return (
     <Stack spacing={2}>
       <Box>
         <Typography variant="h5">Mineral compositions</Typography>
-        <SectionIntro infoPath={SECTION_INFO_PATHS.mineralCompositions} fallbackResume={FALLBACK_RESUME} />
+        <SectionIntro infoPath={SECTION_INFO_PATHS.mineralCompositions} />
       </Box>
       <MixProvider>
         <MixWorkspace />

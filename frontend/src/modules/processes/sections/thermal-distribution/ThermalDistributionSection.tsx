@@ -50,7 +50,6 @@ export function ThermalDistributionSection() {
     <CalculatorPage
       title="Thermal distribution"
       infoPath={SECTION_INFO_PATHS.thermalDistribution}
-      description="Transient conduction in a body heated or quenched by a medium: Biot / Fourier criteria, T(ξ, τ) and the volume-average temperature."
       inputs={<ThermalInputsForm draft={draft} onChange={setDraft} onSubmit={calculate} loading={criteria.isFetching} error={formError} />}
       results={
         request ? (

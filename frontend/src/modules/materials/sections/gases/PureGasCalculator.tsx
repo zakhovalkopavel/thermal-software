@@ -113,7 +113,6 @@ export function PureGasCalculator() {
     <CalculatorPage
       title="Pure gas"
       infoPath={SECTION_INFO_PATHS.gasesPure}
-      description="Cp, Cv, γ, M, μ, ν, ρ, λ and Pr of pure gases versus temperature (plot any available property)."
       inputs={
         <Stack spacing={2}>
           {unknownParam && <Alert severity="info">Unknown gas “{gasParam}” in the link — ignored.</Alert>}

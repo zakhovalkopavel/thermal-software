@@ -47,7 +47,6 @@ export function RefractoriesSection() {
     <CalculatorPage
       title="Refractories"
       infoPath={SECTION_INFO_PATHS.refractories}
-      description="Known refractory and insulation products: temperature-dependent λ and ε."
       inputs={
         <Stack
           spacing={2}

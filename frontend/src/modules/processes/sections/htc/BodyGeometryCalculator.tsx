@@ -37,7 +37,6 @@ export function BodyGeometryCalculator() {
     <CalculatorPage
       title="Body geometry"
       infoPath={SECTION_INFO_PATHS.htcBody}
-      description="Surface area, volume and mean beam length of a body, e.g. for radiation from a gas volume."
       inputs={
         <Stack
           component="form"

@@ -83,7 +83,6 @@ export function MultilayerWallSection() {
     <CalculatorPage
       title="Multilayer wall"
       infoPath={SECTION_INFO_PATHS.multilayerWall}
-      description="Heat loss and temperatures through a furnace wall of metal and refractory layers heated by flue gas."
       inputsWidth="wide"
       inputs={
         <Stack
