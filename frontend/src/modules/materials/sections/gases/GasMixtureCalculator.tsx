@@ -44,7 +44,6 @@ export function GasMixtureCalculator() {
     <CalculatorPage
       title="Gas mixture"
       infoPath={SECTION_INFO_PATHS.gasesMixture}
-      description="Cp, H, ρ, μ, ν, λ, Pr and diffusion coefficients of a gas mixture versus temperature (plot any available property)."
       inputs={
         <GasMixtureForm
           species={species}

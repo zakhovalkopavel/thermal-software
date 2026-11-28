@@ -97,7 +97,6 @@ export function GlassesSection() {
     <CalculatorPage
       title="Glasses"
       infoPath={SECTION_INFO_PATHS.glasses}
-      description="Viscosity from the oxide composition: η at T, η(T) profile, fixed points and T at a target viscosity, compared with library glasses."
       inputs={
         <Stack
           spacing={2}

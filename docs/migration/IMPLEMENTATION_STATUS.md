@@ -200,7 +200,8 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
-- [ ] Phase 2: fill SectionIntro / overflow CMS bodies from `docs/` + algorithms (skeletons only today)
+- [x] Phase 2 pilot: Pure gas SectionIntro + five `/info/materials/gases/details/*` overflow pages filled from thermodynamics docs/code (other sections still skeletons)
+- [x] CMS HTML math: KaTeX auto-render for `$...$` / `$$...$$` in `HtmlContent` (Pure gas formulas use TeX); SPA removes raw `#ssr-content` on boot so TeX is not shown unrendered
 
 ---
 

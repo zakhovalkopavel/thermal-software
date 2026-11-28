@@ -64,7 +64,6 @@ export function HtcCalculator() {
     <CalculatorPage
       title="Heat-transfer coefficient"
       infoPath={SECTION_INFO_PATHS.htc}
-      description="Re, Pr, Gr, Ra, Nu and the convective heat-transfer coefficient for a flow geometry and gas or liquid."
       inputs={
         <Stack
           component="form"
