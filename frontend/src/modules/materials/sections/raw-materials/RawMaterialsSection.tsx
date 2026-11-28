@@ -122,7 +122,6 @@ export function RawMaterialsSection() {
     <CalculatorPage
       title="Raw materials"
       infoPath={SECTION_INFO_PATHS.rawMaterials}
-      description="Material library by category: composition, library reference values and calculated λ, Cp, ρ, a versus temperature."
       inputs={
         <Stack spacing={2}>
           {unknownParams.length > 0 && <Alert severity="info">Unknown {unknownParams.join(' and ')} in the link — ignored.</Alert>}

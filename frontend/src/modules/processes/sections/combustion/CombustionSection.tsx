@@ -54,7 +54,6 @@ export function CombustionSection() {
     <CalculatorPage
       title="Combustion"
       infoPath={SECTION_INFO_PATHS.combustion}
-      description="Flame temperature, air and flue-gas flows and product composition for solid, gaseous, liquid and packed-bed combustion."
       inputsWidth={mode === 'bed' ? 'wide' : 'narrow'}
       inputs={
         <Stack

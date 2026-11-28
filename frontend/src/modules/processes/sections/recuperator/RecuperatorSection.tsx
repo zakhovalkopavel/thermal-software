@@ -64,7 +64,6 @@ export function RecuperatorSection() {
     <CalculatorPage
       title="Recuperator"
       infoPath={SECTION_INFO_PATHS.recuperator}
-      description="Flue-gas / air recuperator: channel geometry and wall materials → length, outlet temperatures and energy returned."
       inputsWidth="wide"
       inputs={
         <Stack

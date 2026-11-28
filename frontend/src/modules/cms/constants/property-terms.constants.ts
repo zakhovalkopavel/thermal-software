@@ -1,47 +1,47 @@
 import type { PropertyTerm } from '../types/property-term.type';
 
-/** Shared glossary for short-intro property tokens (Phase 1 stubs). */
+/** Shared glossary for short-intro property tokens (tooltips + expand anchors). */
 export const PROPERTY_TERMS = {
   cp: {
     id: 'cp',
     symbol: 'Cp',
-    tooltip: 'Heat capacity at constant pressure',
+    tooltip: 'Isobaric specific heat capacity [J/(kg·K)]',
     anchorId: 'prop-cp',
   },
   cv: {
     id: 'cv',
     symbol: 'Cv',
-    tooltip: 'Heat capacity at constant volume',
+    tooltip: 'Isochoric specific heat capacity [J/(kg·K)]',
     anchorId: 'prop-cv',
   },
   gamma: {
     id: 'gamma',
     symbol: 'γ',
-    tooltip: 'Heat-capacity ratio Cp/Cv',
+    tooltip: 'Heat-capacity ratio Cp/Cv (adiabatic index)',
     anchorId: 'prop-gamma',
   },
   molarMass: {
     id: 'molarMass',
     symbol: 'M',
-    tooltip: 'Molar mass',
+    tooltip: 'Molar mass [kg/mol]',
     anchorId: 'prop-m',
   },
   viscosity: {
     id: 'viscosity',
     symbol: 'μ',
-    tooltip: 'Dynamic viscosity',
+    tooltip: 'Dynamic viscosity [Pa·s]',
     anchorId: 'prop-mu',
   },
   kinematicViscosity: {
     id: 'kinematicViscosity',
     symbol: 'ν',
-    tooltip: 'Kinematic viscosity',
+    tooltip: 'Kinematic viscosity μ/ρ [m²/s]',
     anchorId: 'prop-nu',
   },
   density: {
     id: 'density',
     symbol: 'ρ',
-    tooltip: 'Density',
+    tooltip: 'Mass density [kg/m³]',
     anchorId: 'prop-rho',
   },
   electricalResistivity: {
@@ -53,19 +53,19 @@ export const PROPERTY_TERMS = {
   thermalConductivity: {
     id: 'thermalConductivity',
     symbol: 'λ',
-    tooltip: 'Thermal conductivity',
+    tooltip: 'Thermal conductivity [W/(m·K)]',
     anchorId: 'prop-lambda',
   },
   prandtl: {
     id: 'prandtl',
     symbol: 'Pr',
-    tooltip: 'Prandtl number',
+    tooltip: 'Prandtl number μ·Cp/λ',
     anchorId: 'prop-pr',
   },
   enthalpy: {
     id: 'enthalpy',
     symbol: 'H',
-    tooltip: 'Enthalpy',
+    tooltip: 'Specific enthalpy',
     anchorId: 'prop-h',
   },
   emissivity: {
