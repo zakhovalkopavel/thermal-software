@@ -4,7 +4,7 @@ describe('SsrHtmlDocument', () => {
   it('renders title, description and bootstrap payload', () => {
     const html = SsrHtmlDocument.render({
       path: '/about',
-      title: 'About — Thermal Software',
+      title: 'About — Thermosolver',
       description: 'Developer contact',
       bodyHtml: '<h2>About</h2>',
       bootstrapJson: '{"path":"/about"}',
@@ -12,12 +12,17 @@ describe('SsrHtmlDocument', () => {
       gaMeasurementId: 'G-TEST123',
     });
 
-    expect(html).toContain('<title>About — Thermal Software</title>');
+    expect(html).toContain('<title>About — Thermosolver</title>');
     expect(html).toContain('name="description" content="Developer contact"');
     expect(html).toContain('id="ssr-content"><h2>About</h2></div>');
     expect(html).toContain('id="page-bootstrap">{"path":"/about"}</script>');
     expect(html).toContain('gtag/js?id=G-TEST123');
     expect(html).toContain('/@vite/client');
+    expect(html).toContain("font-family: 'Anta'");
+    expect(html).toContain('/brand/fonts/Anta-Regular.ttf');
+    expect(html).toContain('/brand/app-icon-32.png');
+    expect(html).toContain('/favicon.ico');
+    expect(html).toContain('/brand/apple-touch-icon.png');
   });
 
   it('omits gtag when measurement id is empty', () => {

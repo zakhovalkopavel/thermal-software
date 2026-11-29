@@ -1,7 +1,7 @@
 # Master Implementation Index
 
 **Date:** February 2, 2026  
-**Project:** Thermal Software - Refractory Module  
+**Project:** Thermosolver - Refractory Module  
 **Status:** ✅ Complete
 
 ---
@@ -410,7 +410,7 @@ Complete:    tmp/reports/COMPLETE_CHECKLIST.md
 
 ```
 ╔════════════════════════════════════════════╗
-║   THERMAL SOFTWARE INTERFACES             ║
+║   Thermosolver INTERFACES             ║
 ║   IMPLEMENTATION SUCCESSFULLY COMPLETED   ║
 ╠════════════════════════════════════════════╣
 ║                                            ║
@@ -476,5 +476,5 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
 
-🎉 **Thank you for using Thermal Software Interface Implementation!** 🎉
+🎉 **Thank you for using Thermosolver Interface Implementation!** 🎉
 

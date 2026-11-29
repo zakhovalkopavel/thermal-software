@@ -83,7 +83,8 @@ location /source-extractor/ {
 }
 
 # Vite / SPA assets stay on the frontend container (dev HMR + production assets).
-location ~ ^/(src|@vite|@react-refresh|@fs|@id|node_modules|assets|vite\.svg)(/|$) {
+# `brand/` is public static art (favicon, header/footer backgrounds) under frontend/public.
+location ~ ^/(src|@vite|@react-refresh|@fs|@id|node_modules|assets|brand|vite\.svg|favicon\.ico)(/|$) {
     proxy_pass http://frontend_dev;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;

@@ -15,7 +15,8 @@ services:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      # PG 18+: named volume must cover /var/lib/postgresql (not …/data).
+      - postgres_data:/var/lib/postgresql
     ports:
       - "${DB_PORT}:5432"
     networks:
