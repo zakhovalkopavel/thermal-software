@@ -8,7 +8,7 @@
 
 ## Overview
 
-This document defines the mandatory development principles and code quality standards for the Thermal Software project. **ALL code must follow these principles.**
+This document defines the mandatory development principles and code quality standards for the Thermosolver project. **ALL code must follow these principles.**
 
 ---
 

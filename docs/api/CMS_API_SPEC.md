@@ -99,4 +99,4 @@ Migrations run on backend boot (`migrationsRun: true`) and again from `db-instal
 - gtag when `gaMeasurementId` is set
 - Vite client scripts (dev) or hashed assets (production)
 
-On SPA boot the frontend removes `#ssr-content` and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, etc. stay on the frontend.
+On SPA boot the frontend removes `#ssr-content` and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, `/brand`, `/favicon.ico`, etc. stay on the frontend.

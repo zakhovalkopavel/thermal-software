@@ -1,4 +1,4 @@
-# Thermal Software - NestJS Backend
+# Thermosolver - NestJS Backend
 
 Modern NestJS API for thermal engineering calculations.
 

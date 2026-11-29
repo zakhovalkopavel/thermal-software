@@ -48,7 +48,11 @@ export class SsrHtmlDocument {
     <meta property="og:description" content="${description}" />
     <meta property="og:type" content="website" />
     ${ogImage}
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/app-icon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/app-icon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    ${SSR_CONSTANTS.BRAND_FONT_FACE}
     ${ga}
     ${assets.styles}
   </head>

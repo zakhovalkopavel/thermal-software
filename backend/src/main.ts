@@ -27,7 +27,7 @@ async function bootstrap() {
   });
 
   const config = new DocumentBuilder()
-    .setTitle('Thermal Software API')
+    .setTitle('Thermosolver API')
     .setDescription('NestJS API for thermal engineering calculations')
     .setVersion('2.0.0')
     .addBearerAuth()

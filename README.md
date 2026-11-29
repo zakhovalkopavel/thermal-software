@@ -1,4 +1,4 @@
-# Thermal Software v2.0
+# Thermosolver v2.0
 
 Enterprise-grade thermal engineering software — NestJS backend, React frontend, Python tools.
 
@@ -393,5 +393,5 @@ Reports and outputs → `tmp/reports/python/`
 
 ---
 
-**Maintainer:** Thermal Software Team  
+**Maintainer:** Pavlo Zakhovalko  
 **Last Updated:** May 2026

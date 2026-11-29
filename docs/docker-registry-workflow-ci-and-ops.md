@@ -30,7 +30,7 @@ make deploy-build
 **Output:**
 ```
 ═══════════════════════════════════════════════════════════
-Docker Build and Push - Thermal Software
+Docker Build and Push - Thermosolver
 ═══════════════════════════════════════════════════════════
 
 Registry: docker.io

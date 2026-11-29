@@ -2,7 +2,7 @@
 .PHONY: setup setup-production setup-secrets generate-jwt check-env init-submodules update-submodules sync-vendor-env install-ssl-certs renew-ssl-certs ssl-self-signed
 
 setup: ## Init submodules, create .env from .env.example, sync vendor envs
-	@echo "🔧 Setting up Thermal Software project..."
+	@echo "🔧 Setting up Thermosolver project..."
 	@$(MAKE) init-submodules
 	@if [ -f .env ]; then \
 		echo "⚠️  .env file already exists!"; \

@@ -157,6 +157,7 @@ VITE_API_URL=/api/v1
 ### Docker Images
 ```bash
 POSTGRES_VERSION=18.1-alpine
+# Compose must mount postgres_data at /var/lib/postgresql (PG 18+), not …/data.
 REDIS_VERSION=8.4-alpine
 NODE_VERSION=24.13.0-alpine
 NGINX_VERSION=1.28.1-alpine
