@@ -18,7 +18,7 @@ export class SiteSettingsService {
     return {
       gaMeasurementId: await this.getValue(SITE_SETTING_KEYS.GA_MEASUREMENT_ID),
       siteName:
-        (await this.getValue(SITE_SETTING_KEYS.SITE_NAME)) || 'Thermal Software',
+        (await this.getValue(SITE_SETTING_KEYS.SITE_NAME)) || 'Thermosolver',
     };
   }
 
@@ -32,7 +32,7 @@ export class SiteSettingsService {
     if (dto.siteName !== undefined) {
       await this.setValue(
         SITE_SETTING_KEYS.SITE_NAME,
-        HtmlSanitizer.sanitizePlainText(dto.siteName) || 'Thermal Software',
+        HtmlSanitizer.sanitizePlainText(dto.siteName) || 'Thermosolver',
       );
     }
     return this.getPublic();

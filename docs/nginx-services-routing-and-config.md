@@ -89,12 +89,14 @@ services:
 
 ### Frontend Routes (/)
 ```
-http://localhost/             → frontend:80/
-http://localhost/index.html   → frontend:80/index.html
-http://localhost/assets/*     → frontend:80/assets/*
+http://localhost/             → backend SSR shell (`/ssr/…`) then SPA boot
+http://localhost/assets/*     → frontend Vite (`/assets/*`)
+http://localhost/brand/*      → frontend Vite public brand art (`/brand/*`)
+http://localhost/favicon.ico  → frontend public favicon (logo)
+http://localhost/src/*        → frontend Vite HMR modules
 ```
 
-**All requests to `/` go to React SPA**
+**Document HTML** is served via Nest SSR; **Vite/static asset prefixes** (`src`, `@vite`, `assets`, `brand`, `favicon.ico`, …) proxy to the frontend container.
 
 ### Backend API Routes (/api/v1)
 ```

@@ -3,9 +3,9 @@
 ARG NGINX_VERSION=1.28.1-alpine
 FROM nginx:${NGINX_VERSION}
 
-LABEL maintainer="Thermal Software Team"
+LABEL maintainer="Pavlo Zakhovalko"
 LABEL version="1.0.0"
-LABEL description="Nginx reverse proxy for Thermal Software"
+LABEL description="Nginx reverse proxy for Thermosolver"
 
 # Shared location blocks (also bind-mounted from host for live edits)
 COPY conf.d/app-locations.inc /etc/nginx/conf.d/app-locations.inc

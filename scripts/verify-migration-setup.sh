@@ -11,7 +11,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 PASSED=0
 FAILED=0
 
-echo "🔍 Thermal Software - Migration Setup Verification"
+echo "🔍 Thermosolver - Migration Setup Verification"
 echo "=================================================="
 echo ""
 

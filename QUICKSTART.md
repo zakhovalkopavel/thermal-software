@@ -1,4 +1,4 @@
-# 🚀 Thermal Software — Dev Cheatsheet
+# 🚀 Thermosolver — Dev Cheatsheet
 
 > Full context → **[README.md](README.md)** | First-time setup → **[SETUP.md](SETUP.md)**
 
