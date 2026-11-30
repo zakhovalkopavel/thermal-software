@@ -2,28 +2,38 @@ import { Alert, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/
 import { CalculateButton, NumberField } from '@/shared/ui/calc';
 import { CompoundAutocomplete } from '../../components/CompoundAutocomplete';
 import { TemperatureSweepFields } from '../../components/TemperatureSweepFields';
-import type { FluidPhase } from '../../types/fluid-phase.type';
+import type { MaterialPhase } from '../../types/material-phase.type';
 import type { OtherMaterialFormProps } from './types/other-material-form-props.type';
+
+const PHASES: ReadonlyArray<{ value: MaterialPhase; label: string }> = [
+  { value: 'gas', label: 'Gas' },
+  { value: 'liquid', label: 'Liquid' },
+  { value: 'solid', label: 'Solid' },
+];
 
 export function OtherMaterialForm({
   selection,
   onSelectionChange,
   sweep,
   onSweepChange,
-  pressure_Pa,
+  pressure_atm,
   onPressureChange,
   phase,
   onPhaseChange,
   gasCapable,
   liquidCapable,
+  solidCapable,
   boundsChecked,
   boundsHint,
   onCalculate,
   loading,
   formError,
 }: OtherMaterialFormProps) {
-  const canCalculate = gasCapable || liquidCapable;
-  const bothPhases = gasCapable && liquidCapable;
+  const canCalculate = gasCapable || liquidCapable || solidCapable;
+  const capableCount = Number(gasCapable) + Number(liquidCapable) + Number(solidCapable);
+  const needsPressure = phase === 'gas' || phase === 'liquid';
+  const showPhaseToggle = Boolean(selection) && capableCount >= 1;
+  const showConditions = canCalculate;
 
   return (
     <Stack
@@ -43,42 +53,61 @@ export function OtherMaterialForm({
       />
       {selection?.source === 'compound' && (
         <Typography variant="body2" color="text.secondary">
-          Catalogue search covers organic and inorganic compounds. Gas or liquid properties are calculated when the record
-          has usable transport equations for that phase.
+          Catalogue search covers organic and inorganic compounds. Gas and liquid use the fluid APIs;
+          solid uses the separate solid property endpoints (Cp, optional λ).
         </Typography>
       )}
       {selection && boundsChecked && !canCalculate && (
         <Alert severity="info">
-          No gas or liquid thermo/transport for this compound yet — identity only (typical for solids without tabulated
-          fluid properties).
+          No gas, liquid or solid thermo for this compound yet — identity only.
         </Alert>
       )}
-      {bothPhases && (
+      {showPhaseToggle && (
         <ToggleButtonGroup
           exclusive
           size="small"
           value={phase}
-          onChange={(_, next: FluidPhase | null) => next && onPhaseChange(next)}
+          onChange={(_, next: MaterialPhase | null) => next && onPhaseChange(next)}
         >
-          <ToggleButton value="gas">Gas</ToggleButton>
-          <ToggleButton value="liquid">Liquid</ToggleButton>
+          {PHASES.map((entry) => {
+            const enabled =
+              (entry.value === 'gas' && gasCapable)
+              || (entry.value === 'liquid' && liquidCapable)
+              || (entry.value === 'solid' && solidCapable);
+            return (
+              <ToggleButton key={entry.value} value={entry.value} disabled={!enabled}>
+                {entry.label}
+              </ToggleButton>
+            );
+          })}
         </ToggleButtonGroup>
       )}
-      {canCalculate && (
+      {showConditions && (
         <>
-          <NumberField
-            label="Pressure"
-            unit="Pa"
-            value={pressure_Pa}
-            onChange={onPressureChange}
-            min={1}
-            helperText={boundsHint ?? undefined}
-          />
+          {needsPressure && (
+            <NumberField
+              label="Pressure"
+              unit="atm"
+              value={pressure_atm}
+              onChange={onPressureChange}
+              min={0.1}
+              max={300}
+              helperText={boundsHint ?? undefined}
+            />
+          )}
+          {!needsPressure && boundsHint && (
+            <Typography variant="body2" color="text.secondary">
+              {boundsHint}
+            </Typography>
+          )}
           <TemperatureSweepFields value={sweep} onChange={onSweepChange} />
         </>
       )}
       {formError && <Alert severity="warning">{formError}</Alert>}
-      <CalculateButton loading={loading} disabled={!selection || (canCalculate && pressure_Pa === null)} />
+      <CalculateButton
+        loading={loading}
+        disabled={!selection || (needsPressure && canCalculate && pressure_atm === null)}
+      />
     </Stack>
   );
 }

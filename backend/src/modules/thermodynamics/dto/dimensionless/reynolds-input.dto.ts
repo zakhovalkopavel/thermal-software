@@ -70,7 +70,7 @@ export class ReynoldsInputDto {
   @ApiPropertyOptional({
     enum: FluidPhase,
     description:
-      'Fluid phase. Default gas. Liquid uses catalogue liquid μ, λ, ρ, Cp '
+      'Fluid phase. Default gas. Liquid uses available catalogue liquid μ/λ/ρ/Cp '
       + '(compoundId, or water/H2O).',
     default: FluidPhase.Gas,
   })

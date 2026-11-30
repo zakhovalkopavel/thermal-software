@@ -5,6 +5,7 @@ export const PURE_GAS_CONSTANTS = [
   { key: 'molecularWeight_kg_mol', label: 'M', unit: 'kg/mol' },
   { key: 'meltingPoint_K', label: 'Tm', unit: 'K' },
   { key: 'normalBoilingPoint_K', label: 'Tb', unit: 'K' },
+  { key: 'decompositionTemperature_K', label: 'Td', unit: 'K' },
   { key: 'collisionDiameter_A', label: 'σ', unit: 'Å' },
   { key: 'epsilonToKb_K', label: 'ε/kB', unit: 'K' },
   { key: 'stockmayerDelta', label: 'δ', unit: '–' },

@@ -28,7 +28,12 @@ Missing CoolProp **binary pairs** still use Helmholtz with default BIPs
 
 ## Peng–Robinson
 
-Pure and mixture (\(k_{ij}=0\)) gas-phase root of the compressibility cubic.
+Pure and mixture (\(k_{ij}=0\)) **vapor** root of the compressibility cubic
+(largest real \(Z\)). Subcritical isotherms can have three real roots; a single
+Brent solve on \([B+\varepsilon,\,Z_{\mathrm{hi}}]\) can converge to the
+liquid-like root (seen for high-\(T_c\) salts such as KCl at 1 atm). The
+implementation scans segmented brackets and keeps \(\max Z\).
+
 Needs compound-data scalars exposed on `CompoundValue`
 (`criticalTemperature`, `criticalPressure`, `acentricFactor`).
 

@@ -2,6 +2,7 @@ import { api } from '@/shared/api/client';
 import type { CompoundGasBounds } from '../types/compound-gas-bounds.type';
 import type { CompoundLiquidBounds } from '../types/compound-liquid-bounds.type';
 import type { CompoundSearchHit } from '../types/compound-search-hit.type';
+import type { CompoundSolidBounds } from '../types/compound-solid-bounds.type';
 import type { GasCompoundConstants } from '../types/gas-compound-constants.type';
 
 export const compoundsApi = {
@@ -38,4 +39,7 @@ export const compoundsApi = {
         params: P_Pa != null ? { P_Pa } : undefined,
       })
     ).data,
+
+  solidBounds: async (id: string): Promise<CompoundSolidBounds> =>
+    (await api.get<CompoundSolidBounds>(`/compounds/${encodeURIComponent(id)}/solid-bounds`)).data,
 };

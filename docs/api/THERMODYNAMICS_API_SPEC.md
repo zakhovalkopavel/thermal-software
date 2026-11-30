@@ -14,13 +14,17 @@ uses the **same flat fluid-identification fields** — never a nested object:
 | `fluid` | `string` | Key of `FLUID_REGISTRY` (`common/thermal/compound/gas`) or `"gas_mix"`. |
 | `compoundId` | `string` | Catalogue id from `GET /compounds/search` (alternative to `fluid`). |
 | `composition` | `Record<Species, number>` | Mole fractions — required when `fluid = "gas_mix"` or `fluid` is absent. Must sum to 1. |
-| `phase` | `'gas' \| 'liquid'` | Default `gas`. Liquid uses catalogue liquid μ, λ, ρ, Cp (`compoundId`, or water/`H2O`). |
+| `phase` | `'gas' \| 'liquid'` | Default `gas`. Catalogue `compoundId` gas/liquid use whichever of Cp/NASA/μ/λ/ρ are published; missing props stay unavailable (endpoint returns 400 for that property; Prandtl still returns `resolvedFluid` with the available fields). |
 | `T_fluid_K` | `number` | Bulk temperature [K]. Always explicit; no magic defaults in DTOs (defaults only where documented). |
 | `P_Pa` | `number` | Absolute pressure [Pa]. Default: `STANDARD_CONDITIONS.PRESSURE_PA` (101 325 Pa). |
 
 **Rule:** exactly one of `fluid` or `composition` must be provided; using both is allowed only
 when `fluid = "gas_mix"`. With `phase: 'liquid'`, supply `compoundId` (or `fluid: water`/`H2O`);
-mixtures are not supported.
+mixtures are not supported for liquid.
+
+**Solids are not fluids.** Do not put `phase: 'solid'` on fluid or dimensionless DTOs.
+Solid Cp / λ live under [`SOLID_PROPERTIES_API_SPEC.md`](./SOLID_PROPERTIES_API_SPEC.md)
+(`/thermodynamics/solid/*`).
 
 
 ### Single source of truth for named fluids

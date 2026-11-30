@@ -56,7 +56,7 @@ Track implementation against [README.md](README.md). Tick an item only when it w
 - [x] Materials hub + nav entry (`/materials/other-materials`)
 - [x] Full compound-catalogue search (organic / inorganic, any phase)
 - [x] Identity cards (name, formula, CAS, class, group, id); `?compound=` deep link
-- [x] Gas / liquid property sweep when phase bounds succeed (phase toggle when both); identity-only when neither
+- [x] Gas / liquid / solid property sweep when phase bounds succeed (phase toggle for capable phases); gas/liquid → fluid APIs, solid → `/thermodynamics/solid/*`; identity-only when none; compound constants table; hide blank props; partial gas/liquid OK (e.g. isopropyl nitrate Cp-only, KCl without λ); phase switch clamps T into each state's valid interval
 
 ## STEP 06 — Refractories
 

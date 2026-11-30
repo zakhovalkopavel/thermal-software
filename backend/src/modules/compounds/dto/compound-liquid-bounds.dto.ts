@@ -21,20 +21,20 @@ export class CompoundLiquidBoundsDto {
   P_Pa: number;
 
   @ApiProperty({
-    description: 'True when liquid μ, λ, ρ and Cp equations are available',
+    description: 'True when any liquid Cp, μ, λ or ρ equation is available (partial OK)',
     example: true,
   })
   capable: boolean;
 
   @ApiProperty({
-    description: 'Minimum liquid-phase temperature [K] (melting point or equation floor)',
+    description: 'Minimum liquid-phase temperature [K] (max of melting point and equation floors)',
     nullable: true,
     example: 273.15,
   })
   Tmin_K: number | null;
 
   @ApiProperty({
-    description: 'Maximum liquid-phase temperature [K] (Tb at P, capped by equation ceilings)',
+    description: 'Maximum liquid-phase temperature [K] (Tb at P, capped by decomposition temperature when published)',
     nullable: true,
     example: 373.15,
   })
@@ -55,6 +55,13 @@ export class CompoundLiquidBoundsDto {
 
   @ApiProperty({ nullable: true, example: 373.15 })
   normalBoilingPoint_K: number | null;
+
+  @ApiProperty({
+    description: 'Thermal decomposition temperature [K] when published',
+    nullable: true,
+    example: 1200,
+  })
+  decompositionTemperature_K: number | null;
 
   @ApiPropertyOptional()
   message?: string;

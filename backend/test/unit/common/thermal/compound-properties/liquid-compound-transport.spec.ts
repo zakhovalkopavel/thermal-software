@@ -41,7 +41,52 @@ describe('liquid compound transport', () => {
     expect(bounds.Tmax_K!).toBeLessThan(bounds.Tmin_K! + 200);
   });
 
-  it('throws when liquid transport is incomplete', () => {
-    expect(() => CompoundLiquidValue.forTransport('lime')).toThrow(/liquid/);
+  it('throws when no liquid Cp/μ/λ/ρ exist', () => {
+    expect(() => CompoundLiquidValue.forTransport('limestone')).toThrow(/liquid/);
+  });
+
+  it('exposes partial liquid data for KCl (no liquid λ) and marks bounds capable', () => {
+    const liquid = CompoundLiquidValue.forTransport('potassium_chloride');
+    expect(liquid.heatCapacity?.values.length).toBeGreaterThan(0);
+    expect(liquid.viscosity?.values.length).toBeGreaterThan(0);
+    expect(liquid.density?.values.length).toBeGreaterThan(0);
+    expect(liquid.thermalConductivity).toBeUndefined();
+
+    const bounds = CompoundLiquidBounds.forCompound(
+      'potassium_chloride',
+      STANDARD_CONDITIONS.PRESSURE_PA,
+    );
+    expect(bounds.capable).toBe(true);
+    expect(bounds.Tmin_K).not.toBeNull();
+    expect(bounds.Tmax_K).not.toBeNull();
+    expect(bounds.Tmin_K!).toBeLessThanOrEqual(bounds.Tmax_K!);
+    expect(bounds.message).toMatch(/Partial liquid/i);
+  });
+
+  it('uses [Tm, Tb] for NaCl liquid (not narrow equation overlap)', () => {
+    const bounds = CompoundLiquidBounds.forCompound(
+      'sodium_chloride',
+      STANDARD_CONDITIONS.PRESSURE_PA,
+    );
+    expect(bounds.capable).toBe(true);
+    expect(bounds.meltingPoint_K!).toBeGreaterThan(1070);
+    expect(bounds.meltingPoint_K!).toBeLessThan(1080);
+    expect(bounds.Tmin_K).toBe(bounds.meltingPoint_K);
+    expect(bounds.boilingPointSource).toBe('vaporPressure');
+    expect(bounds.boilingPoint_K!).toBeGreaterThan(1700);
+    expect(bounds.Tmax_K).toBe(bounds.boilingPoint_K);
+    expect(bounds.Tmax_K! - bounds.Tmin_K!).toBeGreaterThan(500);
+  });
+
+  it('narrows NaCl liquid Tmax when P is below 1 atm', () => {
+    const atOne = CompoundLiquidBounds.forCompound(
+      'sodium_chloride',
+      STANDARD_CONDITIONS.PRESSURE_PA,
+    );
+    const atHalf = CompoundLiquidBounds.forCompound('sodium_chloride', 50662.5);
+    expect(atHalf.Tmax_K!).toBeLessThan(atOne.Tmax_K!);
+    expect(atHalf.Tmin_K).toBe(atOne.Tmin_K);
   });
 });
+
+
