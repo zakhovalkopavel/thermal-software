@@ -31,8 +31,11 @@ export class SsrHtmlDocument {
       : '';
     const ga = this.renderGa(input.gaMeasurementId);
     const assets = this.renderAssets(input);
+    // Keep raw bodyHtml for crawlers / no-JS, but never paint it for JS users —
+    // the SPA removes `#ssr-content` and re-renders through HtmlContent (KaTeX).
+    // Without this, Vite boot shows a flash of unstyled TeX/HTML.
     const content = input.bodyHtml
-      ? `<div id="ssr-content">${input.bodyHtml}</div>`
+      ? `<noscript><div id="ssr-content">${input.bodyHtml}</div></noscript>`
       : '';
 
     return `<!doctype html>
