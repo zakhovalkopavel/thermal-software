@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SectionIntro } from './SectionIntro';
+
+const stickyToId = vi.fn();
 
 vi.mock('../hooks/useCmsPage', () => ({
   useCmsPage: () => ({
@@ -19,6 +21,12 @@ vi.mock('../hooks/useCmsPage', () => ({
   }),
 }));
 
+vi.mock('../utils/sticky-anchor-scroll', () => ({
+  StickyAnchorScroll: {
+    toId: (anchorId: string) => stickyToId(anchorId),
+  },
+}));
+
 function renderIntro() {
   const client = new QueryClient();
   return render(
@@ -29,6 +37,10 @@ function renderIntro() {
 }
 
 describe('SectionIntro', () => {
+  afterEach(() => {
+    stickyToId.mockClear();
+  });
+
   it('shows short resume and expands on more', () => {
     renderIntro();
     expect(screen.getByRole('button', { name: 'Cp' })).toBeInTheDocument();
@@ -41,16 +53,11 @@ describe('SectionIntro', () => {
   });
 
   it('expands to full info when a property token is clicked', () => {
-    const scrollIntoView = vi.fn();
-    const original = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = scrollIntoView;
-
     renderIntro();
     fireEvent.click(screen.getByRole('button', { name: 'Cp' }));
     expect(screen.getByText('Cp details.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'less' })).toBeInTheDocument();
-
-    Element.prototype.scrollIntoView = original;
+    expect(stickyToId).toHaveBeenCalledWith('prop-cp');
   });
 
   it('collapses back to the short resume on less', () => {
