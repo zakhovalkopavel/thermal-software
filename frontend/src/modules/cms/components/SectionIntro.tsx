@@ -1,7 +1,8 @@
 import { Box, Button, Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { useCmsPage } from '../hooks/useCmsPage';
 import type { PropertyTerm } from '../types/property-term.type';
+import { StickyAnchorScroll } from '../utils/sticky-anchor-scroll';
 import { HtmlContent } from './HtmlContent';
 import { PropertyTokenText } from './PropertyTokenText';
 
@@ -10,23 +11,26 @@ type SectionIntroProps = {
   fallbackResume?: string;
 };
 
-function scrollToAnchor(anchorId: string): void {
-  window.requestAnimationFrame(() => {
-    document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-}
-
 export function SectionIntro({ infoPath, fallbackResume }: SectionIntroProps) {
   const page = useCmsPage(infoPath);
   const [expanded, setExpanded] = useState(false);
+  const [pendingAnchorId, setPendingAnchorId] = useState<string | null>(null);
 
   const resume = page.data?.resume?.trim() || fallbackResume?.trim() || '';
   const bodyHtml = page.data?.bodyHtml?.trim() || '';
 
   const expandToTerm = useCallback((term: PropertyTerm) => {
     setExpanded(true);
-    scrollToAnchor(term.anchorId);
+    setPendingAnchorId(term.anchorId);
   }, []);
+
+  useLayoutEffect(() => {
+    if (!pendingAnchorId || !expanded) {
+      return;
+    }
+    StickyAnchorScroll.toId(pendingAnchorId);
+    setPendingAnchorId(null);
+  }, [pendingAnchorId, expanded, bodyHtml]);
 
   if (!resume && !bodyHtml) {
     return null;

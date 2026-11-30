@@ -14,7 +14,9 @@ describe('SsrHtmlDocument', () => {
 
     expect(html).toContain('<title>About — Thermosolver</title>');
     expect(html).toContain('name="description" content="Developer contact"');
-    expect(html).toContain('id="ssr-content"><h2>About</h2></div>');
+    expect(html).toContain(
+      '<noscript><div id="ssr-content"><h2>About</h2></div></noscript>',
+    );
     expect(html).toContain('id="page-bootstrap">{"path":"/about"}</script>');
     expect(html).toContain('gtag/js?id=G-TEST123');
     expect(html).toContain('/@vite/client');
