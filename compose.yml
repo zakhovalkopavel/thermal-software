@@ -20,7 +20,7 @@ services:
     networks:
       - thermal-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -251,7 +251,12 @@ services:
       VITE_SE_API_URL: ${VITE_SE_API_URL:-/source-extractor/api/v1}
       VITE_PORT: 5174
       VITE_ALLOWED_HOSTS: ${VITE_ALLOWED_HOSTS}
-      VITE_MAIN_APP_URL: ${VITE_MAIN_APP_URL}
+      # Host chrome — same-origin `/` + nginx `/brand/*` from main frontend (not copied into SE).
+      VITE_MAIN_APP_URL: ${VITE_MAIN_APP_URL:-/}
+      VITE_MAIN_APP_NAME: ${VITE_MAIN_APP_NAME:-Thermosolver}
+      VITE_MAIN_APP_LOGO_URL: ${VITE_MAIN_APP_LOGO_URL:-/brand/app-icon-64.png}
+      VITE_MAIN_APP_HEADER_BG_URL: ${VITE_MAIN_APP_HEADER_BG_URL:-/brand/mesh-bg.jpg}
+      VITE_MAIN_APP_FONT_FAMILY: ${VITE_MAIN_APP_FONT_FAMILY:-"'Anta', sans-serif"}
     volumes:
       - ./vendor/source-extract/frontend:/app
       - se_frontend_node_modules:/app/node_modules
