@@ -3,7 +3,7 @@ import { EquationValue } from './equation-value.type';
 /**
  * Thermophysical data for a pure component — gas, liquid, or solid phase.
  * Gas compounds carry viscosity / thermal conductivity; liquids built with
- * `CompoundLiquidValue.forTransport` also carry `density` [kg/m³]; solids built with
+ * `CompoundLiquidValue.forTransport` may carry `density` [kg/m³] and other liquid buckets when published; solids built with
  * `CompoundValueBuilder.forSolid` omit transport (and may add `entropy298`).
  *
  * Property resolution order (hidden from callers — use CompoundPropertyResolver):
@@ -86,7 +86,8 @@ export type CompoundValue = {
   /**
    * Tabulated isobaric molar heat capacity fits Cp [J/(mol·K)].
    * Optional when `nasa7Key` / `nasa9Key` is given: the NASA datasets are evaluated directly
-   * (see `heatCapacityEntries`) and are not repeated here. One of the three is required.
+   * (see `heatCapacityEntries`) and are not repeated here. Catalogue gas compounds may omit
+   * Cp entirely when only μ / λ are published (partial OK).
    */
   readonly heatCapacity?: {
     /** Index of the default approximation in `values` */
@@ -100,7 +101,7 @@ export type CompoundValue = {
     values: EquationValue[];
   };
 
-  /** Thermal conductivity λ [W/(m·K)]; absent for solids */
+  /** Thermal conductivity λ [W/(m·K)]; optional for solids when published */
   readonly thermalConductivity?: {
     def: number;
     values: EquationValue[];

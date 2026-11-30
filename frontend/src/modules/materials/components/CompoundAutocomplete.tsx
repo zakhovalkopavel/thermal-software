@@ -75,6 +75,9 @@ export function CompoundAutocomplete({
   const loading =
     (includeRegistry && gasList.isLoading) || (Boolean(debouncedQ.trim()) && search.isFetching);
   const error = gasList.error || search.error;
+  const noOptionsText = !debouncedQ.trim()
+    ? COMPOUND_AUTOCOMPLETE.emptyPrompt
+    : COMPOUND_AUTOCOMPLETE.noMatches;
 
   return (
     <Autocomplete
@@ -88,6 +91,7 @@ export function CompoundAutocomplete({
       groupBy={(option) => option.groupLabel}
       getOptionLabel={(option) => option.label}
       isOptionEqualToValue={(option, current) => option.optionId === current.optionId}
+      noOptionsText={noOptionsText}
       onInputChange={(_, next, reason) => {
         if (reason === 'input' || reason === 'clear') setInputValue(next);
       }}

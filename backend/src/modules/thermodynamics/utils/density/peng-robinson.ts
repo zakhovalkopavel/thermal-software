@@ -133,7 +133,9 @@ export class PengRobinson {
 
   /**
    * Largest real root of Z³ − (1−B)Z² + (A−3B²−2B)Z − (AB−B²−B³) = 0
-   * (vapor / gas branch).
+   * (vapor / gas branch). Subcritical cubics can have three real roots; a single
+   * Brent call on [B+ε, hi] can land on the liquid-like root — scan all brackets
+   * and keep max(Z).
    */
   private static gasCompressibility(A: number, B: number): number {
     const f = (Z: number): number => (
@@ -144,15 +146,49 @@ export class PengRobinson {
     );
     let lo = B + PENG_ROBINSON.Z_BRACKET_EPS;
     let hi = Math.max(PENG_ROBINSON.Z_BRACKET_HIGH, B + 1);
-    let flo = f(lo);
-    let fhi = f(hi);
-    for (let i = 0; i < PENG_ROBINSON.Z_BRACKET_EXPAND_MAX && flo * fhi > 0; i++) {
+    let roots = PengRobinson.realCompressibilityRoots(f, lo, hi);
+    for (let i = 0; i < PENG_ROBINSON.Z_BRACKET_EXPAND_MAX && roots.length === 0; i++) {
       hi *= 1.5;
-      fhi = f(hi);
+      roots = PengRobinson.realCompressibilityRoots(f, lo, hi);
     }
-    if (flo * fhi > 0) {
-      throw new Error('Peng–Robinson: no gas compressibility bracket');
+    if (roots.length === 0) {
+      throw new Error('Peng–Robinson: no gas compressibility root');
     }
-    return brentq(f, lo, hi, PENG_ROBINSON.BRENTQ_TOL_Z).root;
+    return Math.max(...roots);
+  }
+
+  /** All real roots of f(Z)=0 in [lo, hi] via segmented Brent brackets. */
+  private static realCompressibilityRoots(
+    f: (Z: number) => number,
+    lo: number,
+    hi: number,
+  ): number[] {
+    const roots: number[] = [];
+    const n = PENG_ROBINSON.Z_SCAN_SEGMENTS;
+    let zPrev = lo;
+    let fPrev = f(zPrev);
+    for (let i = 1; i <= n; i++) {
+      const z = lo + ((hi - lo) * i) / n;
+      const fz = f(z);
+      if (Math.abs(fPrev) <= PENG_ROBINSON.BRENTQ_TOL_Z) {
+        PengRobinson.pushUniqueRoot(roots, zPrev);
+      } else if (fPrev * fz < 0) {
+        PengRobinson.pushUniqueRoot(
+          roots,
+          brentq(f, zPrev, z, PENG_ROBINSON.BRENTQ_TOL_Z).root,
+        );
+      }
+      zPrev = z;
+      fPrev = fz;
+    }
+    if (Math.abs(fPrev) <= PENG_ROBINSON.BRENTQ_TOL_Z) {
+      PengRobinson.pushUniqueRoot(roots, zPrev);
+    }
+    return roots;
+  }
+
+  private static pushUniqueRoot(roots: number[], Z: number): void {
+    if (roots.some((root) => Math.abs(root - Z) < PENG_ROBINSON.Z_ROOT_MERGE)) return;
+    roots.push(Z);
   }
 }

@@ -21,6 +21,12 @@ export class CompoundGasBoundsDto {
   P_Pa: number;
 
   @ApiProperty({
+    description: 'True when any gas Cp/NASA/μ/λ is available (partial OK)',
+    example: true,
+  })
+  capable: boolean;
+
+  @ApiProperty({
     description: 'Minimum gas-phase temperature [K] (= boiling temperature at P when known)',
     nullable: true,
     example: 373.15,
@@ -28,7 +34,8 @@ export class CompoundGasBoundsDto {
   Tmin_K: number | null;
 
   @ApiProperty({
-    description: 'Maximum temperature [K] from gas correlation ranges',
+    description:
+      'Maximum gas-phase temperature [K] (widest correlation ceiling, capped by decomposition temperature when published)',
     nullable: true,
     example: 5000,
   })
@@ -46,6 +53,13 @@ export class CompoundGasBoundsDto {
 
   @ApiProperty({ nullable: true, example: 373.15 })
   normalBoilingPoint_K: number | null;
+
+  @ApiProperty({
+    description: 'Thermal decomposition temperature [K] when published',
+    nullable: true,
+    example: 1200,
+  })
+  decompositionTemperature_K: number | null;
 
   @ApiPropertyOptional()
   message?: string;

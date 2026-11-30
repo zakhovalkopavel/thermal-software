@@ -8,6 +8,7 @@ export const MATERIALS_QUERY_KEYS = {
   compoundGasBounds: ['materials', 'compounds', 'gas-bounds'] as const,
   compoundGasConstants: ['materials', 'compounds', 'gas-constants'] as const,
   compoundLiquidBounds: ['materials', 'compounds', 'liquid-bounds'] as const,
+  compoundSolidBounds: ['materials', 'compounds', 'solid-bounds'] as const,
   refractories: ['materials', 'refractories'] as const,
   groups: ['materials', 'groups'] as const,
   group: (route: MaterialGroupRoute) => ['materials', 'group', route] as const,

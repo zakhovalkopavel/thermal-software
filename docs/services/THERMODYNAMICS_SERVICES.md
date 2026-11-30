@@ -6,6 +6,7 @@
 
 For API input/output conventions (fluid interface, DTOs, Swagger rules) see
 **[THERMODYNAMICS_API_SPEC.md](../api/THERMODYNAMICS_API_SPEC.md)**.  
+Solid properties (not fluids): **[SOLID_PROPERTIES_API_SPEC.md](../api/SOLID_PROPERTIES_API_SPEC.md)**.  
 This document covers the **actual computation** each service performs.
 
 ---
@@ -15,6 +16,7 @@ This document covers the **actual computation** each service performs.
 ```
 ThermodynamicsModule
 ├── FluidPropertyService          ← orchestration: resolves species/mixture, delegates maths
+├── SolidPropertyService          ← solid Cp / optional λ (separate from fluid)
 ├── GasPropertiesService          ← Cp (NASA-7, DIPPR 107, polynomial), mixture Cp, enthalpy
 ├── TransportService              ← μ (def / CE), λ (Eucken + NISTIR8209), mix HE/Chung
 ├── DimensionlessCalculationService ← orchestration: re/pr/gr/ra/Nu/HTC from flat fluid input
@@ -22,7 +24,7 @@ ThermodynamicsModule
 ├── RadiationService              ← gas emissivity (Hottel–Mikheev), radiation HTC
 ├── AerodynamicsService           ← drag coefficient, terminal velocity
 ├── DiffusionService              ← binary D₁₂ (Chapman–Enskog / Poling form)
-└── CompoundFluidPropsService     ← per-compound μ/λ/ρ with CE + Eucken fallbacks
+└── CompoundFluidPropsService     ← per-compound μ/λ/ρ with CE + Eucken fallbacks (fluids only)
 ```
 
 ---
@@ -166,6 +168,28 @@ Lists forced/natural/mixed convection modes.
 
 ---
 
+## 3a. SolidPropertyService
+
+**File:** `services/solid-property.service.ts`  
+**Controller:** `controllers/thermodynamics-solid.controller.ts`  
+**API spec:** [`SOLID_PROPERTIES_API_SPEC.md`](../api/SOLID_PROPERTIES_API_SPEC.md)  
+**Purpose:** Solid-phase Cp and optional λ for catalogue compounds.  
+**Not a fluid service** — no Pr, μ, ν, fluid density, mixtures, or `phase` field.
+
+Resolution: `SolidCompoundResolve.fromId` → `CompoundValueBuilder.forSolid` →
+`CompoundPropertyResolver` (never `CompoundFluidPropsService`).
+
+### Public methods
+
+| Method | Endpoint |
+|--------|----------|
+| `getCp(dto)` | `POST /thermodynamics/solid/cp` |
+| `getThermalConductivity(dto)` | `POST /thermodynamics/solid/thermal-conductivity` |
+
+Bounds for UI temperature windows: `GET /compounds/:id/solid-bounds` (`CompoundSolidBounds`).
+
+---
+
 ## 4. DimensionlessNumbersService
 
 **File:** `services/dimensionless-numbers.service.ts`  
@@ -221,6 +245,7 @@ Resolves fluid properties from the flat fluid interface, then delegates to
 Implements **Mode B** fluid resolution: given `{fluid|compoundId, T_fluid_K, P_Pa, phase?}`,
 obtains `{ρ, μ, Cp, λ, ν}` via `CompoundFluidPropsService` (gas EOS / mixture path, or liquid
 equation buckets when `phase: 'liquid'`) before passing them to the pure-math service.
+Solids are not resolved here — see **SolidPropertyService** below.
 
 ### Public methods
 

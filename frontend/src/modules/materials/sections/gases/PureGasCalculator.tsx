@@ -92,27 +92,20 @@ export function PureGasCalculator() {
     const chosen = gases.filter((gas): gas is CompoundSelection => Boolean(gas));
     if (chosen.length === 0) return setFormError('Select a gas.');
     if (!pressure || pressure <= 0) return setFormError('Enter a positive pressure.');
-    if (bounds.data?.Tmin_K != null) {
-      try {
-        const temps = toTemperatureGrid(sweep);
-        if (temps.some((T) => T < bounds.data!.Tmin_K! - 1e-6)) {
-          return setFormError(
-            `Temperatures must be at or above the boiling point (${bounds.data.Tmin_K.toFixed(2)} K) at the selected pressure.`,
-          );
-        }
-      } catch {
-        // temperature grid validation below
-      }
-    }
     try {
+      const boundedSweep =
+        bounds.data && (bounds.data.Tmin_K != null || bounds.data.Tmax_K != null)
+          ? applyGasTemperatureBounds(sweep, bounds.data, { clampMax: true })
+          : sweep;
+      if (boundedSweep !== sweep) setSweep(boundedSweep);
       setRequest({
-        mode: sweep.mode,
+        mode: boundedSweep.mode,
         gases: chosen.map((gas) =>
           gas.source === 'registry'
             ? { source: 'registry', key: gas.key, label: gas.label }
             : { source: 'compound', id: gas.id, label: gas.label },
         ),
-        temperatures_K: toTemperatureGrid(sweep),
+        temperatures_K: toTemperatureGrid(boundedSweep),
         P_Pa: atmToPa(pressure),
       });
       setFormError(null);

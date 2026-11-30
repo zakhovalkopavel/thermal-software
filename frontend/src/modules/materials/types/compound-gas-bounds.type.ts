@@ -7,10 +7,12 @@ export type CompoundGasBounds = {
   formula: string;
   displayFormula: string;
   P_Pa: number;
+  capable: boolean;
   Tmin_K: number | null;
   Tmax_K: number | null;
   boilingPoint_K: number | null;
   boilingPointSource: BoilingPointSource | null;
   normalBoilingPoint_K: number | null;
+  decompositionTemperature_K: number | null;
   message?: string;
 };

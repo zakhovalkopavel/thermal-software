@@ -33,32 +33,42 @@ export class CompoundFluidPropsService {
     compound: CompoundValue,
     T_K: number,
     P_Pa: number = STANDARD_CONDITIONS.PRESSURE_PA,
+    asLiquid = false,
   ): CompoundFluidProps {
-    if (compound.density?.values.length) {
+    if (asLiquid || compound.density?.values.length) {
       return this.resolveLiquid(compound, T_K);
     }
     return this.resolveGas(compound, T_K, P_Pa);
   }
 
-  /** Liquid: μ, λ, ρ, Cp from equation buckets (no gas EOS / CoolProp residual). */
+  /** Liquid: available μ / λ / ρ / Cp buckets (missing props stay NaN). */
   private resolveLiquid(compound: CompoundValue, T_K: number): CompoundFluidProps {
     const M = compound.Mr;
     const resolver = new CompoundPropertyResolver(compound);
-    const cpR = resolver.heatCapacityResult(T_K);
+    const cpR = this.heatCapacityOf(compound, undefined, T_K);
     const muR = resolver.viscosityResult(T_K);
     const lamR = resolver.thermalConductivityResult(T_K);
     const rhoR = resolver.densityResult(T_K);
     const rho_kg_m3 = rhoR.value;
+    const nu_m2s =
+      Number.isFinite(muR.value) && Number.isFinite(rho_kg_m3) && rho_kg_m3 !== 0
+        ? muR.value / rho_kg_m3
+        : Number.NaN;
+    const validityParts = [cpR.validity, muR.validity, lamR.validity, rhoR.validity].filter(
+      (part) => part.message !== 'No viscosity/conductivity data'
+        && part.message !== 'No density data'
+        && part.message !== 'No heat capacity data',
+    );
     return {
       M,
       Cp_J_molK: cpR.value,
-      Cp_J_kgK: cpR.value / M,
+      Cp_J_kgK: Number.isFinite(cpR.value) ? cpR.value / M : Number.NaN,
       mu_Pa_s: muR.value,
       lambda: lamR.value,
       rho_kg_m3,
-      nu_m2s: muR.value / rho_kg_m3,
+      nu_m2s,
       validity: this.pickWorstValidity(
-        [cpR.validity, muR.validity, lamR.validity, rhoR.validity],
+        validityParts.length ? validityParts : [cpR.validity],
         T_K,
       ),
       cpValidity: cpR.validity,
@@ -81,16 +91,27 @@ export class CompoundFluidPropsService {
 
     const rho_kg_m3 = GasDensity.forCompound(compound, T_K, P_Pa);
     const mixtureValidity = muR.mixtureValidity ?? lamR.mixtureValidity;
+    const nu_m2s =
+      Number.isFinite(muR.value) && Number.isFinite(rho_kg_m3) && rho_kg_m3 !== 0
+        ? muR.value / rho_kg_m3
+        : Number.NaN;
+    const validityParts = [cpR.validity, muR.validity, lamR.validity].filter(
+      (part) => part.message !== 'No viscosity/conductivity data'
+        && part.message !== 'No heat capacity data',
+    );
 
     return {
       M,
       Cp_J_molK: cpR.value,
-      Cp_J_kgK: cpR.value / M,
+      Cp_J_kgK: Number.isFinite(cpR.value) ? cpR.value / M : Number.NaN,
       mu_Pa_s: muR.value,
       lambda: lamR.value,
       rho_kg_m3,
-      nu_m2s: muR.value / rho_kg_m3,
-      validity: this.pickWorstValidity([cpR.validity, muR.validity, lamR.validity], T_K),
+      nu_m2s,
+      validity: this.pickWorstValidity(
+        validityParts.length ? validityParts : [cpR.validity],
+        T_K,
+      ),
       mixtureValidity,
       cpValidity: cpR.validity,
       muValidity: muR.validity,
@@ -117,10 +138,14 @@ export class CompoundFluidPropsService {
       || !!compound.nasa7Key
       || !!compound.nasa9Key;
     if (hasOwn) {
-      return new CompoundPropertyResolver(compound).heatCapacityResult(T_K);
+      try {
+        return new CompoundPropertyResolver(compound).heatCapacityResult(T_K);
+      } catch {
+        return CompoundFluidPropsService.unavailable(T_K, 'No heat capacity data');
+      }
     }
     if (mole) return this.gasProps.cpMixtureResult(mole, T_K);
-    throw new Error(`No heat-capacity data for ${compound.name}`);
+    return CompoundFluidPropsService.unavailable(T_K, 'No heat capacity data');
   }
 
   private viscosityOf(
@@ -133,7 +158,11 @@ export class CompoundFluidPropsService {
       const r = this.transport.viscosityMixResult(mole, T_K, P_Pa);
       return { value: r.value, validity: r.validity, mixtureValidity: r.mixtureValidity };
     }
-    return GasViscosity.forCompound(compound, T_K, P_Pa);
+    try {
+      return GasViscosity.forCompound(compound, T_K, P_Pa);
+    } catch {
+      return CompoundFluidPropsService.unavailable(T_K, 'No viscosity/conductivity data');
+    }
   }
 
   private conductivityOf(
@@ -144,18 +173,18 @@ export class CompoundFluidPropsService {
     P_Pa: number,
   ): EvaluationResult & { mixtureValidity?: MixtureValidity } {
     // Stored dilute λ⁰, plus CoolProp λʳ(+λcrit) when linked.
-    if (compound.thermalConductivity?.values.length > 0) {
+    if ((compound.thermalConductivity?.values.length ?? 0) > 0) {
       const dilute = new CompoundPropertyResolver(compound).thermalConductivityResult(T_K);
       return this.withCoolpropResidual(compound, mole, T_K, P_Pa, dilute);
     }
     // Pure registry species with CoolProp dilute/residual and no stored k(T).
-    if (compound.coolpropKey && !mole) {
+    if (compound.coolpropKey && !mole && Number.isFinite(Cp_J_molK)) {
       const sp = Object.entries(GAS_REGISTRY).find(([, c]) => c === compound)?.[0] as Species | undefined;
       if (sp) {
         return this.transport.thermalConductivityResult(sp, T_K, Cp_J_molK, P_Pa);
       }
     }
-    if (mole) {
+    if (mole && Number.isFinite(Cp_J_molK)) {
       const cpBySp = Object.fromEntries(
         (Object.keys(mole) as Species[]).map(sp => [sp, this.gasProps.cpSpecies(sp, T_K)]),
       ) as Partial<Record<Species, number>>;
@@ -163,8 +192,14 @@ export class CompoundFluidPropsService {
       return { value: r.value, validity: r.validity, mixtureValidity: r.mixtureValidity };
     }
 
-    // Pure compound with no stored k(T): Eucken λ from μ (CE μ when no viscosity eqs).
+    // Pure compound with no stored k(T): Eucken λ from μ when Cp and μ are available.
+    if (!Number.isFinite(Cp_J_molK)) {
+      return CompoundFluidPropsService.unavailable(T_K, 'No viscosity/conductivity data');
+    }
     const muR = this.viscosityOf(compound, undefined, T_K, P_Pa);
+    if (!Number.isFinite(muR.value)) {
+      return CompoundFluidPropsService.unavailable(T_K, 'No viscosity/conductivity data');
+    }
     const value = EuckenThermalConductivity.modifiedFromViscosity(
       Cp_J_molK, muR.value, compound.Mr, undefined,
     );
@@ -175,6 +210,22 @@ export class CompoundFluidPropsService {
         message: muR.validity.message
           ? `Eucken λ from μ: ${muR.validity.message}`
           : 'Eucken λ from μ (no stored k(T) correlation).',
+      },
+    };
+  }
+
+  private static unavailable(T_K: number, message: string): EvaluationResult {
+    return {
+      value: Number.NaN,
+      validity: {
+        requestedT: T_K,
+        effectiveT: T_K,
+        min: null,
+        max: null,
+        inRange: false,
+        rangeUnknown: true,
+        action: 'none',
+        message,
       },
     };
   }
