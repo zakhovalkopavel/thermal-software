@@ -2,6 +2,7 @@ import { api } from '@/shared/api/client';
 import type { CompoundGasBounds } from '../types/compound-gas-bounds.type';
 import type { CompoundLiquidBounds } from '../types/compound-liquid-bounds.type';
 import type { CompoundSearchHit } from '../types/compound-search-hit.type';
+import type { GasCompoundConstants } from '../types/gas-compound-constants.type';
 
 export const compoundsApi = {
   search: async (params: {
@@ -27,6 +28,9 @@ export const compoundsApi = {
         params: P_Pa != null ? { P_Pa } : undefined,
       })
     ).data,
+
+  gasConstants: async (id: string): Promise<GasCompoundConstants> =>
+    (await api.get<GasCompoundConstants>(`/compounds/${encodeURIComponent(id)}/gas-constants`)).data,
 
   liquidBounds: async (id: string, P_Pa?: number): Promise<CompoundLiquidBounds> =>
     (

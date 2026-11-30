@@ -19,8 +19,8 @@ export function CalculatorPage({
   results,
   inputsWidth = 'narrow',
 }: CalculatorPageProps) {
-  const inputSize = inputsWidth === 'wide' ? { xs: 12, lg: 6 } : { xs: 12, md: 5, lg: 4 };
-  const resultSize = inputsWidth === 'wide' ? { xs: 12, lg: 6 } : { xs: 12, md: 7, lg: 8 };
+  const inputSize = inputsWidth === 'wide' ? { xs: 12, lg: 6 } : { xs: 12, md: 4, lg: 4 };
+  const resultSize = inputsWidth === 'wide' ? { xs: 12, lg: 6 } : { xs: 12, md: 8, lg: 8 };
   return (
     <Stack spacing={2}>
       <Box>

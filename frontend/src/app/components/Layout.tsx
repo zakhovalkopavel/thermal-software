@@ -1,5 +1,5 @@
 import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link as RouterLink, NavLink, Outlet } from 'react-router-dom';
 import { APP_NAV, SOURCE_EXTRACTOR_URL } from '@/app/constants/app-nav.constants';
 import { BRAND_ASSETS, BRAND_FONT_FAMILY } from '@/app/constants/brand-assets.constants';
 
@@ -21,26 +21,40 @@ export function Layout() {
       >
         <Toolbar>
           <Box
-            component="img"
-            src={BRAND_ASSETS.appIconSm}
-            alt=""
+            component={RouterLink}
+            to="/"
+            aria-label="Thermosolver home"
             sx={{
-              width: 64,
-              height: 64,
-              mr: 1.5,
-              flexShrink: 0,
-              objectFit: 'contain',
-              aspectRatio: '1 / 1',
-              display: 'block',
+              display: 'flex',
+              alignItems: 'center',
+              color: 'inherit',
+              textDecoration: 'none',
+              mr: 4,
+              minWidth: 0,
             }}
-          />
-          <Typography
-            variant="h6"
-            component="div"
-            sx={{ mr: 4, fontWeight: 400, fontFamily: BRAND_FONT_FAMILY }}
           >
-            Thermosolver
-          </Typography>
+            <Box
+              component="img"
+              src={BRAND_ASSETS.appIconSm}
+              alt=""
+              sx={{
+                width: 64,
+                height: 64,
+                mr: 1.5,
+                flexShrink: 0,
+                objectFit: 'contain',
+                aspectRatio: '1 / 1',
+                display: 'block',
+              }}
+            />
+            <Typography
+              variant="h6"
+              component="span"
+              sx={{ fontWeight: 400, fontFamily: BRAND_FONT_FAMILY }}
+            >
+              Thermosolver
+            </Typography>
+          </Box>
           {APP_NAV.map((item) => (
             <Button
               key={item.path}

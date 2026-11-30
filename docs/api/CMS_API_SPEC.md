@@ -14,11 +14,13 @@ Scientific datasets remain file-based; this module only stores editorial CMS dat
 `page.kind`: `calc` | `hub` | `info` | `standalone`
 
 - `calc` / `hub`: SEO + short `resume` for hub cards (no body required). Calculator under-title intros are **not** taken from `calc` pages.
-- `info` (calculator surface): path under `/info/materials/...` or `/info/processes/...`. `resume` ≈ short intro (~300 characters plain text); `bodyHtml` = expandable in-page full info (target ≤2500 characters plain text). Rendered under the calculator title via `SectionIntro` (more / less), not as a separate “About this tool” chapter for ordinary use.
+- `info` (calculator surface): path under `/info/materials/...` or `/info/processes/...`. `resume` ≈ short intro (~300 characters plain text); `bodyHtml` = expandable in-page full info (target ≤5000 characters plain text after stripping HTML/entities — `FULL_INFO_PLAIN_CHARS`). Rendered under the calculator title via `SectionIntro` (more / less), not as a separate “About this tool” chapter for ordinary use.
 - `info` (overflow details): path containing `/details/` for formula-heavy topics that exceed the inline budget. Overflow pages show a **Back to calculator** control.
 - `standalone`: SEO + `resume` + WYSIWYG `bodyHtml` (`/about`, `/overview`).
 
-Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TERMS`); matching headings in `bodyHtml` use `id="prop-…"` anchors.
+Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TERMS`); matching headings in `bodyHtml` use `id="prop-…"` anchors. Token clicks expand the intro and scroll with a sticky-AppBar offset (`StickyAnchorScroll`) so the target heading is not hidden under the header.
+
+**Dimensionless units:** write the en-dash marker `[–]` (not ASCII `-`) next to dimensionless quantities. `HtmlContent` wraps every `[–]` with an `<abbr title="dimensionless">` so hover explains the marker. Result tables use the same `–` unit string with the same hover label.
 
 ### Math (LaTeX / KaTeX)
 
@@ -75,10 +77,10 @@ make db-install
 
 Upserts from:
 
-- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, ~26 overflow detail pages
+- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, 36 overflow detail pages
 - `shared/seed/cms/site-settings.json`
 
-Content status: **Pure gas** (`/info/materials/gases/pure` and its five `details/*` pages) has real editorial text (resume ≤300 chars; inline body ≤2500 plain-text chars). Other calculator-info / overflow pages remain skeletons (“Content forthcoming”).
+Content status: all calculator-info and overflow `/details/` pages have editorial text. Section `resume` ≤300 characters; in-page `bodyHtml` ≤5000 plain-text characters after stripping HTML (`FULL_INFO_PLAIN_CHARS`). Section pages describe the task in plain language, list properties, and name each algorithm with a short essence; overflow pages expand the algorithms (formulas and steps). Re-seed with `make db-install` after editing the seed.
 
 Also deletes retired seed paths listed in `RETIRED_CMS_PATHS` (e.g. former combined `/info/materials/gases`).
 
@@ -94,9 +96,9 @@ Migrations run on backend boot (`migrationsRun: true`) and again from `db-instal
 `GET /ssr` and `GET /ssr/*` (excluded from `/api/v1` prefix) render an HTML document with:
 
 - `<title>`, description, keywords, OG, canonical from the matching `page`
-- optional `#ssr-content` with raw `bodyHtml` (SEO / no-JS fallback; TeX is not rendered there)
+- optional `#ssr-content` with raw `bodyHtml` inside `<noscript>` (SEO / no-JS fallback; TeX is not rendered there — avoids a plain-text flash before SPA boot)
 - `#page-bootstrap` JSON for the SPA
 - gtag when `gaMeasurementId` is set
 - Vite client scripts (dev) or hashed assets (production)
 
-On SPA boot the frontend removes `#ssr-content` and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, `/brand`, `/favicon.ico`, etc. stay on the frontend.
+On SPA boot the frontend removes `#ssr-content` if present and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, `/brand`, `/favicon.ico`, etc. stay on the frontend.

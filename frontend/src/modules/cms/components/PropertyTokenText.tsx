@@ -12,8 +12,32 @@ type TextSegment = { kind: 'text'; value: string } | { kind: 'token'; term: Prop
 
 const BOUNDARY = /[\s,;:()[\]/.·↔→+\-]/;
 
+/** Punctuation that marks a real property-symbol list (not English prose). */
+const LIST_PUNCT_BEFORE = /,|\(|\[/;
+const LIST_PUNCT_AFTER = /,|;|:|=|\)|\]|\/|·/;
+
 function isBoundaryChar(char: string | undefined): boolean {
   return char === undefined || BOUNDARY.test(char);
+}
+
+/**
+ * Single Latin letter `a` (thermal diffusivity) collides with the English article.
+ * Only tokenize it in symbol-list / formula contexts, e.g. ", a," or "a =".
+ */
+function isThermalDiffusivityContext(text: string, index: number): boolean {
+  const before = index === 0 ? undefined : text[index - 1];
+  const before2 = index < 2 ? undefined : text[index - 2];
+  const after = text[index + 1];
+  if (after !== undefined && LIST_PUNCT_AFTER.test(after)) {
+    return true;
+  }
+  if (before !== undefined && LIST_PUNCT_BEFORE.test(before)) {
+    return true;
+  }
+  if (before === ' ' && before2 !== undefined && LIST_PUNCT_BEFORE.test(before2)) {
+    return true;
+  }
+  return false;
 }
 
 function splitByPropertyTokens(text: string): TextSegment[] {
@@ -31,10 +55,14 @@ function splitByPropertyTokens(text: string): TextSegment[] {
       }
       const before = index === 0 ? undefined : text[index - 1];
       const after = text[index + term.symbol.length];
-      if (isBoundaryChar(before) && isBoundaryChar(after)) {
-        matched = term;
-        break;
+      if (!isBoundaryChar(before) || !isBoundaryChar(after)) {
+        continue;
       }
+      if (term.symbol === 'a' && !isThermalDiffusivityContext(text, index)) {
+        continue;
+      }
+      matched = term;
+      break;
     }
     if (matched) {
       if (cursor < index) {

@@ -4,6 +4,7 @@ import { CompoundBoundsService } from '../services/compound-bounds.service';
 import { CompoundSearchService } from '../services/compound-search.service';
 import { CompoundGasBoundsDto } from '../dto/compound-gas-bounds.dto';
 import { CompoundGasBoundsQueryDto } from '../dto/compound-gas-bounds-query.dto';
+import { CompoundGasConstantsDto } from '../dto/compound-gas-constants.dto';
 import { CompoundLiquidBoundsDto } from '../dto/compound-liquid-bounds.dto';
 import { CompoundLiquidBoundsQueryDto } from '../dto/compound-liquid-bounds-query.dto';
 import { CompoundIdParamDto } from '../dto/compound-id-param.dto';
@@ -35,6 +36,16 @@ export class CompoundsController {
     @Query() query: CompoundGasBoundsQueryDto,
   ): CompoundGasBoundsDto {
     return this.boundsService.gasBounds(params.id, query.P_Pa);
+  }
+
+  @Get(':id/gas-constants')
+  @ApiOperation({
+    summary:
+      'T-independent gas compound scalars (Tm, normal Tb, LJ, critical, formation) from compound-data',
+  })
+  @ApiOkResponse({ type: CompoundGasConstantsDto })
+  gasConstants(@Param() params: CompoundIdParamDto): CompoundGasConstantsDto {
+    return this.boundsService.gasConstants(params.id);
   }
 
   @Get(':id/liquid-bounds')

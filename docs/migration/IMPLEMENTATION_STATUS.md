@@ -197,6 +197,9 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
 - [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
+- [x] Property-token scroll accounts for sticky AppBar (`StickyAnchorScroll` + `scroll-margin-top` on `prop-*` headings)
+- [x] Pure-gas compound constants table — `CompoundGasConstants` + `GET /compounds/:id/gas-constants`; Pure gas results second table (Tm, Tb, LJ, critical, formation); CMS pure-gas info updated; `FULL_INFO_PLAIN_CHARS` = 5000
+- [x] CMS section + algorithm info rewrite (one page at a time with review) — Pure gas + Gas mixture (section + mixture-rules) approved in seed; pure-gas details (Cp, density, viscosity, λ, Pr) revised with formulas; other sections follow the same review gate; resume ≤300 / body ≤5000 plain chars
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
@@ -326,6 +329,7 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 - [x] Single-admin JWT auth + password change
 - [x] Public/admin page + site-settings APIs
 - [x] Nest SSR HTML shell + nginx document routing
+- [x] SSR `#ssr-content` wrapped in `<noscript>` so info pages do not flash raw TeX/HTML before SPA boot
 - [ ] Scientific dataset migrations (still planned; see [`DATABASE_AND_VERSIONING.md`](../plans/DATABASE_AND_VERSIONING.md))
 
 CMS API: [`docs/api/CMS_API_SPEC.md`](../api/CMS_API_SPEC.md)  
@@ -390,6 +394,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Mixture λ HE / Chung1988** — `TransportService.thermalConductivityMixResult` switches on Chung \(y=V_{c,m}/(6V)\): Hirschfelder–Eucken Form A (Mason–Saxena) for \(y<0.01\), Chung 1988 for \(y\ge 0.01\). Critical/dipole scalars on `CompoundValue`; molar volume \(V\) from `GasDensity` (not ideal gas); algorithm doc `docs/algorithms/thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md`; RefKey `Chung1988`.
 - [x] **Solid-phase thermo (Engine C)** — `CompoundValueBuilder.forSolid` (+ `CompoundSolidData`), optional `viscosity` / `thermalConductivity`, `entropy298` on `CompoundValue`; `CompoundPropertyResolver` H/S/G fall back from NASA to the Cp-integral path (`SolidThermoFromCp`, `SOLID_THERMO` constants). Test: `backend/test/unit/common/thermal/compound-properties/solid-compound-gibbs.spec.ts` (written; run in Docker). Doc: `docs/services/COMMON_THERMAL_LIBRARY.md`.
 - [x] **Liquid fluid / HTC** — `CompoundValue.density` bucket; `CompoundLiquidValue.forTransport` + `CompoundPropertyResolver.densityResult`; `CompoundFluidPropsService` liquid path; flat `phase: 'liquid'` on fluid/dimensionless DTOs; `CompoundLiquidBounds` + `GET /compounds/:id/liquid-bounds`; search `liquidsOnly`. Frontend: Other materials liquid sweep + HTC liquid mode. Tests: `liquid-compound-transport.spec.ts`, dimensionless liquid water Nu. Docs: THERMODYNAMICS_API_SPEC, COMMON_THERMAL_LIBRARY, THERMODYNAMICS_SERVICES.
+- [x] **Pure-gas compound constants** — `CompoundGasConstants.forCompound` + `GET /compounds/:id/gas-constants` (M, Tm, normal Tb, LJ σ/ε/kB, critical, formation); Pure gas UI second `ResultTable`; CMS `/info/materials/gases/pure` documents constants; in-page body budget 5000 plain chars. Tests: `gas-compound-constants.spec.ts`, frontend constant-row mapper.
 - [x] **Helmholtz density (CoolProp)** — vendored `shared/sources/coolprop/` fluids + binary pairs + departure functions; compound-data `coolprop` keys (CAS attach via `coolprop_links`); `coolpropKey` on `CompoundValue` from `coolprop[0]`; density stack under `modules/thermodynamics/utils/density/` (`HelmholtzDensity`, `GasDensity`, …); wired into fluid/compound/mixture density paths. Algorithm: `docs/algorithms/thermodynamics/HELMHOLTZ_DENSITY.md`.
 - [x] **NIST IR 8209 residual + critical λ** — under `utils/conductivity/` (`CoolpropTransportData` / `CoolpropConductivity` / `CoolpropOlchowySengers`); dilute + residual + `simplified_Olchowy_Sengers` critical; pure \(\lambda=\lambda^0+\lambda^r+\lambda^{\mathrm{crit}}\) in `TransportService` / `CompoundFluidPropsService` with \(\rho\) from `GasDensity`. CoolProp `expression` residual / hardcoded critical deferred. Mixture λ remains HE/Chung (`utils/conductivity/`). Viscosity mixer: `utils/viscosity/WilkeViscosity`. RefKey `NISTIR8209`. Algorithm: `docs/algorithms/thermodynamics/NISTIR_8209_THERMAL_CONDUCTIVITY.md`.
 - [x] **Transport utils layout** — algorithm realisations split by property: `utils/density/`, `utils/conductivity/`, `utils/viscosity/`, plus shared `utils/chapman-enskog/` (Neufeld Ω, LJ combining).
@@ -480,6 +485,8 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] Unblocked tracking of `phase-equilibrium-{calphad,legacy-eutectic,legacy-diagram}.service.ts` (local `.git/info/exclude` had a bad `services/` rule that hid them from commits)
 - [x] Vite `allowedHosts` from `VITE_ALLOWED_HOSTS` (main frontend + source-extractor-ui; compose + env examples)
 - [x] Source Extractor UI back link to main app (`VITE_MAIN_APP_URL`)
+- [x] Source Extractor header shares host brand via env (`VITE_MAIN_APP_NAME` / `LOGO_URL` / `HEADER_BG_URL` → nginx `/brand/*`, no logo copy into SE)
+- [x] Ternary review base image crops atlas page when pipeline overlay PNG is missing (`_ternary_frame_image`)
 - [x] Home page: Materials/Processes section cards (icons + descriptions) link to hub sections; labels aligned with Processes hub (e.g. Multilayer wall, Thermal distribution)
 - [x] Nginx HTTPS enabled (`listen 443` + HTTP→HTTPS redirect); shared `app-locations.inc`; `make ssl-self-signed` for local certs
 - [x] `.env.production.example` for thermosolver.net (HTTPS); `make setup-production` copies it to `.env`

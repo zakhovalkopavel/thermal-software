@@ -134,6 +134,30 @@ export const PROPERTY_TERMS = {
     tooltip: 'Effective thermal conductivity',
     anchorId: 'prop-lambda-eff',
   },
+  meltingPoint: {
+    id: 'meltingPoint',
+    symbol: 'Tm',
+    tooltip: 'Melting point [K]',
+    anchorId: 'prop-tm',
+  },
+  boilingPoint: {
+    id: 'boilingPoint',
+    symbol: 'Tb',
+    tooltip: 'Normal boiling point ≈1 atm [K] (constants table; not Tb(P))',
+    anchorId: 'prop-tb',
+  },
+  lennardJonesSigma: {
+    id: 'lennardJonesSigma',
+    symbol: 'σ',
+    tooltip: 'Lennard-Jones collision diameter [Å]',
+    anchorId: 'prop-sigma',
+  },
+  lennardJonesEpsilonKb: {
+    id: 'lennardJonesEpsilonKb',
+    symbol: 'ε/kB',
+    tooltip: 'Lennard-Jones energy depth over kB [K]',
+    anchorId: 'prop-epsilon-kb',
+  },
 } as const satisfies Record<string, PropertyTerm>;
 
 export type PropertyTermId = keyof typeof PROPERTY_TERMS;
