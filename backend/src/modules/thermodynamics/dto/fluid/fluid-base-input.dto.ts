@@ -56,8 +56,9 @@ export class FluidBaseInputDto {
   @ApiPropertyOptional({
     enum: FluidPhase,
     description:
-      'Fluid phase. Default gas. Liquid uses catalogue liquid μ, λ, ρ, Cp '
-      + '(compoundId, or water/H2O). Mixtures are not supported for liquid.',
+      'Fluid phase. Default gas. Liquid uses available catalogue liquid μ/λ/ρ/Cp '
+      + '(compoundId, or water/H2O). Mixtures are not supported for liquid. '
+      + 'Solids are not fluids — use POST /thermodynamics/solid/*.',
     default: FluidPhase.Gas,
   })
   @IsOptional() @IsEnum(FluidPhase)

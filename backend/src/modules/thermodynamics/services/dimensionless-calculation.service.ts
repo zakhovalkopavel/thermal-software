@@ -214,7 +214,7 @@ export class DimensionlessCalculationService {
     if (LiquidFluidResolve.hasComposition(input.composition)) return null;
     try {
       const { compound } = LiquidFluidResolve.compound(input.fluid, input.compoundId);
-      const props = this.compoundFluidProps.resolve(compound, T, P);
+      const props = this.compoundFluidProps.resolve(compound, T, P, true);
       return {
         rho_kg_m3: props.rho_kg_m3,
         mu_Pa_s: props.mu_Pa_s,

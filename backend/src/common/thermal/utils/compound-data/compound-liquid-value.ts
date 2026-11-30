@@ -9,7 +9,8 @@ import { CompoundDataRecord } from './types/record/compound-data-record.type';
 /**
  * Builds a liquid-phase `CompoundValue` from processed compound-data.
  * `fromId` — Gibbs / NASA end-member (Engine C); transport optional.
- * `forTransport` — HTC / fluid props: requires liquid μ, λ, ρ, Cp.
+ * `forTransport` — fluid props: includes whichever liquid μ / λ / ρ / Cp exist.
+ * Full μ∧λ∧ρ∧Cp is still required for HTC (`hasTransport` / search `liquidsOnly`).
  */
 export class CompoundLiquidValue {
   /**
@@ -46,8 +47,8 @@ export class CompoundLiquidValue {
   }
 
   /**
-   * Liquid transport compound for fluid / HTC APIs.
-   * Requires liquid heat capacity, viscosity, thermal conductivity and density.
+   * Liquid compound for fluid APIs — includes whichever liquid μ / λ / ρ / Cp exist.
+   * Throws only when none of those liquid equations are published.
    */
   static forTransport(id: string): CompoundValue {
     const { resolvedId, meta, doc, record } = CompoundLiquidValue.load(id);
@@ -67,14 +68,11 @@ export class CompoundLiquidValue {
       record.equations?.density?.liquid,
       `${resolvedId} liquid density`,
     );
-    if (!heatCapacity) {
-      throw new Error(`Compound data has no liquid heat capacity for ${resolvedId}`);
+    if (!heatCapacity && !viscosity && !thermalConductivity && !density) {
+      throw new Error(
+        `Compound data has no liquid Cp, μ, λ or ρ for ${resolvedId}`,
+      );
     }
-    if (!viscosity) throw new Error(`Compound data has no liquid viscosity for ${resolvedId}`);
-    if (!thermalConductivity) {
-      throw new Error(`Compound data has no liquid thermal conductivity for ${resolvedId}`);
-    }
-    if (!density) throw new Error(`Compound data has no liquid density for ${resolvedId}`);
 
     const { nasa7Key, nasa9Key } = CompoundLiquidData.nasaKeys(meta);
     const properties = record.properties ?? {};
@@ -91,14 +89,25 @@ export class CompoundLiquidValue {
       ...(gibbs !== undefined ? { gibbsEnergy298: gibbs } : {}),
       ...(nasa7Key ? { nasa7Key } : {}),
       ...(nasa9Key ? { nasa9Key } : {}),
-      heatCapacity,
-      viscosity,
-      thermalConductivity,
-      density,
+      ...(heatCapacity ? { heatCapacity } : {}),
+      ...(viscosity ? { viscosity } : {}),
+      ...(thermalConductivity ? { thermalConductivity } : {}),
+      ...(density ? { density } : {}),
     };
   }
 
-  /** True when the index entry lists liquid μ, λ, ρ and Cp. */
+  /** True when any liquid Cp / μ / λ / ρ equation is published (partial OK). */
+  static hasLiquidData(meta: CompoundDataIndexEntry): boolean {
+    const equations = meta.equations ?? {};
+    return (
+      (equations.heatCapacity ?? []).includes('liquid')
+      || (equations.viscosity ?? []).includes('liquid')
+      || (equations.thermalConductivity ?? []).includes('liquid')
+      || (equations.density ?? []).includes('liquid')
+    );
+  }
+
+  /** True when the index entry lists full liquid μ, λ, ρ and Cp (HTC / liquidsOnly). */
   static hasTransport(meta: CompoundDataIndexEntry): boolean {
     const equations = meta.equations ?? {};
     return (

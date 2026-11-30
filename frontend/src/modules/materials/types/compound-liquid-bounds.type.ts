@@ -14,5 +14,6 @@ export type CompoundLiquidBounds = {
   boilingPoint_K: number | null;
   boilingPointSource: BoilingPointSource | null;
   normalBoilingPoint_K: number | null;
+  decompositionTemperature_K: number | null;
   message?: string;
 };

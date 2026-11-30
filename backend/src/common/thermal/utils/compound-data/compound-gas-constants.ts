@@ -1,6 +1,7 @@
 import { FLUID_REGISTRY } from '../../compound/gas/registry';
 import { GAS_COMPOUND_BINDING } from '../../compound/gas/gas-compound-binding';
 import { CompoundValue } from '../../types/compound-value.type';
+import { CompoundDecomposition } from './compound-decomposition';
 import { CompoundText } from './compound-text';
 import { CompoundData } from './compound-data';
 import { GasCompoundConstants } from './types/bounds/gas-compound-constants.type';
@@ -34,6 +35,7 @@ export class CompoundGasConstants {
       molecularWeight_kg_mol: record.Mr ?? null,
       meltingPoint_K: CompoundGasConstants.firstNumeric(properties.meltingPoint),
       normalBoilingPoint_K: CompoundGasConstants.firstNumeric(properties.boilingPoint),
+      decompositionTemperature_K: CompoundDecomposition.temperature_K(record),
       collisionDiameter_A: sigma ? sigma.value * 1e10 : null,
       epsilonToKb_K: epsilon ? epsilon.value : null,
       stockmayerDelta: critical.stockmayerDelta ?? null,
@@ -55,6 +57,7 @@ export class CompoundGasConstants {
       molecularWeight_kg_mol: compound.Mr,
       meltingPoint_K: null,
       normalBoilingPoint_K: null,
+      decompositionTemperature_K: null,
       collisionDiameter_A: compound.collisionDiameter ?? null,
       epsilonToKb_K: compound.epsilonToKb ?? null,
       stockmayerDelta: compound.stockmayerDelta ?? null,

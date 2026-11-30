@@ -22,7 +22,7 @@ export class LiquidFluidResolve {
     const catalogueId = KnownFluids.liquidCatalogueId(fluid, compoundId);
     if (!catalogueId) {
       throw new BadRequestException(
-        'Liquid phase requires compoundId (catalogue id with liquid μ, λ, ρ, Cp) '
+        'Liquid phase requires compoundId (catalogue id with any liquid Cp/μ/λ/ρ) '
         + 'or fluid water/H2O',
       );
     }

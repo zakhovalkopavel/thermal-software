@@ -9,6 +9,7 @@ const N2: GasCompoundConstants = {
   molecularWeight_kg_mol: 0.028014,
   meltingPoint_K: 63.15,
   normalBoilingPoint_K: 77.35,
+  decompositionTemperature_K: null,
   collisionDiameter_A: 3.667,
   epsilonToKb_K: 99.8,
   stockmayerDelta: null,
@@ -27,7 +28,14 @@ describe('gases › pure-gas-constant-rows', () => {
     expect(rows[0]).toEqual({ label: 'M', unit: 'kg/mol', N2: 0.028014 });
     expect(rows.find((row) => row.label === 'Tm')).toMatchObject({ N2: 63.15 });
     expect(rows.find((row) => row.label === 'σ')).toMatchObject({ N2: 3.667 });
-    expect(rows.find((row) => row.label === 'δ')?.N2).toBeUndefined();
+    expect(rows.find((row) => row.label === 'δ')).toBeUndefined();
+    expect(rows.find((row) => row.label === 'Td')).toBeUndefined();
+  });
+
+  it('shows Td when decomposition temperature is published', () => {
+    const withTd: GasCompoundConstants = { ...N2, decompositionTemperature_K: 1200 };
+    const rows = toPureGasConstantRows({ N2: withTd }, ['N2']);
+    expect(rows.find((row) => row.label === 'Td')).toMatchObject({ N2: 1200, unit: 'K' });
   });
 
   it('leaves missing gases blank', () => {

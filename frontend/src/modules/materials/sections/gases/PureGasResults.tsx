@@ -6,7 +6,7 @@ import { kelvinToCelsius } from '@/shared/utils/kelvin-to-celsius';
 import { GasPropertyChart } from './charts/GasPropertyChart';
 import { gasChartPresentKeys } from './mappers/gas-chart-present-keys.mapper';
 import { toPureGasConstantRows } from './mappers/pure-gas-constant-rows.mapper';
-import { PURE_GAS_PROPERTIES } from './constants/pure-gas-properties.constants';
+import { propertiesForPhase } from './constants/phase-properties.constants';
 import type { PureGasConstantRow } from './types/pure-gas-constant-row.type';
 import type { PureGasPropertyRow } from './types/pure-gas-property-row.type';
 import type { PureGasResultsProps } from './types/pure-gas-results-props.type';
@@ -24,7 +24,9 @@ export function PureGasResults({
   gasList,
   temperatureUnit,
   constantsByGasId = {},
+  propertyPhase,
 }: PureGasResultsProps) {
+  const displayPhase = propertyPhase ?? request.phase;
   const nameOf = (id: string) => {
     const fromRequest = request.gases.find((gas) => speciesId(gas) === id)?.label;
     if (fromRequest) return fromRequest;
@@ -83,7 +85,15 @@ export function PureGasResults({
     [request.gases, rows, gasList],
   );
 
-  const availableKeys = useMemo(() => gasChartPresentKeys(rows), [rows]);
+  const phaseProperties = useMemo(() => {
+    const listed = propertiesForPhase(displayPhase);
+    return listed.filter((property) => rows.some((row) => row[property.key] != null));
+  }, [displayPhase, rows]);
+
+  const availableKeys = useMemo(() => {
+    const allowed = new Set(phaseProperties.map((property) => property.key));
+    return gasChartPresentKeys(rows).filter((key) => allowed.has(key));
+  }, [rows, phaseProperties]);
 
   const sweepRows: SweepRow[] = useMemo(
     () => rows.map((row) => ({ ...row, T_C: kelvinToCelsius(row.T_K) })),
@@ -103,7 +113,7 @@ export function PureGasResults({
 
   if (request.mode === 'single') {
     type PropertyRow = { label: string; unit: string } & Record<string, number | string | undefined>;
-    const propertyRows: PropertyRow[] = PURE_GAS_PROPERTIES.map((property) => ({
+    const propertyRows: PropertyRow[] = phaseProperties.map((property) => ({
       label: property.label,
       unit: property.unit,
       ...Object.fromEntries(rows.map((row) => [row.gas, row[property.key]])),
@@ -142,7 +152,7 @@ export function PureGasResults({
   const columns: ResultTableColumn<SweepRow>[] = [
     { key: 'gas', label: 'Gas', align: 'left', render: (row) => nameOf(row.gas) },
     ...tColumns,
-    ...PURE_GAS_PROPERTIES.map((property) => ({ key: property.key, label: property.label, unit: property.unit })),
+    ...phaseProperties.map((property) => ({ key: property.key, label: property.label, unit: property.unit })),
   ];
 
   return (

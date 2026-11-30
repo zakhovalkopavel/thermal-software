@@ -8,6 +8,11 @@ export type CompoundDataProperties = {
   meltingPoint?: Values;
   /** Normal boiling point [K] */
   boilingPoint?: Values;
+  /**
+   * Thermal decomposition temperature [K].
+   * When published, phase property windows must not extend above this value.
+   */
+  decompositionTemperature?: Values;
   /** Density at room temperature [kg/m3] */
   density?: Values;
   /** Enthalpy of fusion [J/mol] */

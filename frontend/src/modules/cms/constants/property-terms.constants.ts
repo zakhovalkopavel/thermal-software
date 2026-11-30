@@ -146,6 +146,12 @@ export const PROPERTY_TERMS = {
     tooltip: 'Normal boiling point ≈1 atm [K] (constants table; not Tb(P))',
     anchorId: 'prop-tb',
   },
+  decompositionTemperature: {
+    id: 'decompositionTemperature',
+    symbol: 'Td',
+    tooltip: 'Thermal decomposition temperature [K] (constants table; caps property windows)',
+    anchorId: 'prop-td',
+  },
   lennardJonesSigma: {
     id: 'lennardJonesSigma',
     symbol: 'σ',

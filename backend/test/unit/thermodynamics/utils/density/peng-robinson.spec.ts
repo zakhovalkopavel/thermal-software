@@ -1,5 +1,7 @@
 import { PHYSICAL_CONSTANTS } from '../../../../../src/common/thermal/constants/physical.constants';
 import { GAS_REGISTRY } from '../../../../../src/common/thermal/compound/gas/registry';
+import { STANDARD_CONDITIONS } from '../../../../../src/common/thermal/constants/standard-conditions.constants';
+import { CompoundValueBuilder } from '../../../../../src/common/thermal/utils/compound-data/compound-value-builder';
 import { IDEAL_GAS_DENSITY_LIMITS } from '../../../../../src/modules/thermodynamics/constants/ideal-gas-density-limits.constants';
 import { GasDensity } from '../../../../../src/modules/thermodynamics/utils/density/gas-density';
 import { PengRobinson } from '../../../../../src/modules/thermodynamics/utils/density/peng-robinson';
@@ -57,5 +59,21 @@ describe('PengRobinson / ideal-gas limits', () => {
 
   it('assertIdealGasAllowed allows low P/P_c', () => {
     expect(() => PengRobinson.assertIdealGasAllowed(1e5, 5e6)).not.toThrow();
+  });
+
+  it('KCl gas density stays on the vapor root across the old liquid-root cliff', () => {
+    const kcl = CompoundValueBuilder.fromId('potassium_chloride');
+    const P = STANDARD_CONDITIONS.PRESSURE_PA;
+    const TBelow_K = 2093.15; // ~1820 °C — previously liquid-like Z
+    const TAbove_K = 2113.15; // ~1840 °C — previously vapor Z
+    const rhoBelow = GasDensity.forCompound(kcl, TBelow_K, P);
+    const rhoAbove = GasDensity.forCompound(kcl, TAbove_K, P);
+    const ideal = (T: number) => (P * kcl.Mr) / (PHYSICAL_CONSTANTS.GAS_CONSTANT_J_MOLK * T);
+
+    expect(rhoBelow).toBeLessThan(1);
+    expect(rhoAbove).toBeLessThan(1);
+    expect(Math.abs(rhoBelow / ideal(TBelow_K) - 1)).toBeLessThan(0.02);
+    expect(Math.abs(rhoAbove / ideal(TAbove_K) - 1)).toBeLessThan(0.02);
+    expect(Math.abs(rhoBelow / rhoAbove - 1)).toBeLessThan(0.05);
   });
 });

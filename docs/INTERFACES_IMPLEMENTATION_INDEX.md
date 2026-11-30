@@ -160,8 +160,14 @@ backend/src/modules/compounds/dto/
 ├── compound-id-param.dto.ts                 CompoundIdParamDto
 ├── compound-liquid-bounds.dto.ts            CompoundLiquidBoundsDto
 ├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
+├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
 ├── compound-search-hit.dto.ts               CompoundSearchHitDto
 └── compound-search-query.dto.ts             CompoundSearchQueryDto
+
+backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPERTIES_API_SPEC.md)
+├── solid-property-input.dto.ts              SolidPropertyInputDto
+├── solid-cp-result.dto.ts                   SolidCpResultDto
+└── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto

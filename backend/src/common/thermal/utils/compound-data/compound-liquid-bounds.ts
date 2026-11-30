@@ -1,5 +1,6 @@
 import { STANDARD_CONDITIONS } from '../../constants/standard-conditions.constants';
 import { EquationValue } from '../../types/equation-value.type';
+import { CompoundDecomposition } from './compound-decomposition';
 import { CompoundGasBounds } from './compound-gas-bounds';
 import { CompoundLiquidValue } from './compound-liquid-value';
 import { CompoundData } from './compound-data';
@@ -10,13 +11,13 @@ import { CompoundDataEquationList } from './types/equation/compound-data-equatio
 import { CompoundDataIndexEntry } from './types/dataset/compound-data-index-entry.type';
 
 /**
- * Liquid-phase temperature bounds for compound-data records with full liquid transport.
+ * Liquid-phase temperature bounds for compound-data records with any liquid Cp/μ/λ/ρ.
  */
 export class CompoundLiquidBounds {
   /**
    * Liquid-state temperature window at pressure P.
-   * Tmin = melting point (else min of liquid equation mins).
-   * Tmax = boiling temperature at P, capped by liquid equation maxima.
+   * Capable when any liquid Cp / μ / λ / ρ exists (partial transport OK).
+   * Phase window: [Tm, Tb(P)] — equation ranges do not shrink the interval.
    */
   static forCompound(
     id: string,
@@ -24,7 +25,8 @@ export class CompoundLiquidBounds {
   ): LiquidTemperatureBounds {
     const loaded = CompoundLiquidBounds.loadRecord(id);
     const { record, meta } = loaded;
-    const capable = CompoundLiquidValue.hasTransport(meta);
+    const capable = CompoundLiquidValue.hasLiquidData(meta);
+    const fullTransport = CompoundLiquidValue.hasTransport(meta);
     const meltingPoint_K = CompoundLiquidBounds.meltingPoint(record);
     const TbNormal = CompoundLiquidBounds.normalBoilingPoint(record);
     const vpBucket = CompoundLiquidBounds.equationBucket(record.equations?.vaporPressure?.liquid)
@@ -36,37 +38,83 @@ export class CompoundLiquidBounds {
     let message: string | undefined;
 
     if (vpEntry) {
-      boilingPoint_K = CompoundGasBounds.boilingTemperatureFromVaporPressure(vpEntry, P_Pa);
-      if (boilingPoint_K != null) boilingPointSource = 'vaporPressure';
+      const solve = CompoundGasBounds.boilingTemperatureFromVaporPressure(vpEntry, P_Pa);
+      if (solve) {
+        boilingPoint_K = solve.T_K;
+        boilingPointSource = 'vaporPressure';
+        if (solve.extrapolated) {
+          message =
+            'Tb(P) extrapolated beyond the vapour-pressure correlation range.';
+        }
+      }
     }
     if (boilingPoint_K == null && TbNormal != null) {
-      boilingPoint_K = TbNormal;
-      boilingPointSource = 'normalBoilingPoint';
-      if (Math.abs(P_Pa - STANDARD_CONDITIONS.PRESSURE_PA) > 1) {
-        message =
-          'No vapour-pressure solution at the requested P; using the normal boiling point (≈1 atm) as Tmax.';
+      if (Math.abs(P_Pa - STANDARD_CONDITIONS.PRESSURE_PA) <= 1) {
+        boilingPoint_K = TbNormal;
+        boilingPointSource = 'normalBoilingPoint';
+      } else {
+        message = [
+          message,
+          'No vapour-pressure solution at the requested P; normal Tb (≈1 atm) is not used.',
+        ]
+          .filter(Boolean)
+          .join(' ');
       }
     }
 
     const eqMin = CompoundLiquidBounds.liquidEquationMin(record);
     const eqMax = CompoundLiquidBounds.liquidEquationMax(record);
     const Tmin_K = meltingPoint_K ?? eqMin;
-    let Tmax_K: number | null = null;
-    if (boilingPoint_K != null && eqMax != null) Tmax_K = Math.min(boilingPoint_K, eqMax);
-    else Tmax_K = boilingPoint_K ?? eqMax;
+    let Tmax_K = boilingPoint_K ?? eqMax;
 
     if (!capable) {
-      message = [message, 'Compound has no full liquid transport set (μ, λ, ρ, Cp).']
+      message = [message, 'Compound has no liquid Cp, μ, λ or ρ equations.']
         .filter(Boolean)
         .join(' ');
-    }
-    if (Tmin_K != null && Tmax_K != null && Tmin_K >= Tmax_K) {
+    } else if (!fullTransport) {
       message = [
         message,
-        `Liquid Tmin (${Tmin_K.toFixed(2)} K) is at or above Tmax (${Tmax_K.toFixed(2)} K).`,
+        'Partial liquid data — missing some of μ, λ, ρ, Cp; available properties are exposed.',
       ]
         .filter(Boolean)
         .join(' ');
+    }
+
+    if (
+      capable
+      && meltingPoint_K != null
+      && boilingPoint_K != null
+      && eqMin != null
+      && eqMax != null
+      && (eqMin > meltingPoint_K + 1 || eqMax + 1 < boilingPoint_K)
+    ) {
+      message = [
+        message,
+        'Some liquid correlations are narrower than [Tm, Tb]; missing properties may be unavailable or extrapolated.',
+      ]
+        .filter(Boolean)
+        .join(' ');
+    }
+
+    const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
+    const TmaxBeforeTd = Tmax_K;
+    Tmax_K = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
+    message = [message, CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K)]
+      .filter(Boolean)
+      .join(' ') || undefined;
+
+    if (capable && Tmin_K != null && Tmax_K != null && Tmin_K >= Tmax_K) {
+      if (eqMax != null && eqMax > Tmin_K && (decompositionTemperature_K == null || eqMax <= decompositionTemperature_K)) {
+        Tmax_K = eqMax;
+      } else {
+        Tmax_K = Tmin_K;
+        message = [
+          message,
+          `Liquid window collapsed to ${Tmin_K.toFixed(2)} K (Tm/Tb/Td unavailable or inverted).`,
+        ]
+          .filter(Boolean)
+          .join(' ');
+      }
     }
 
     return {
@@ -83,6 +131,7 @@ export class CompoundLiquidBounds {
       boilingPoint_K,
       boilingPointSource,
       normalBoilingPoint_K: TbNormal,
+      decompositionTemperature_K,
       ...(message ? { message } : {}),
     };
   }
@@ -128,7 +177,7 @@ export class CompoundLiquidBounds {
       }
     }
     if (!minima.length) return null;
-    return Math.max(...minima);
+    return Math.min(...minima);
   }
 
   private static liquidEquationMax(record: CompoundDataRecord): number | null {
@@ -139,7 +188,7 @@ export class CompoundLiquidBounds {
       }
     }
     if (!maxima.length) return null;
-    return Math.min(...maxima);
+    return Math.max(...maxima);
   }
 
   private static loadRecord(id: string): {

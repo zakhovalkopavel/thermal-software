@@ -3,10 +3,12 @@ import { ThermodynamicsController } from './controllers/thermodynamics.controlle
 import { ThermodynamicsGasController } from './controllers/thermodynamics-gas.controller';
 import { ThermodynamicsBodyGeometryController } from './controllers/thermodynamics-body-geometry.controller';
 import { ThermodynamicsFluidController } from './controllers/thermodynamics-fluid.controller';
+import { ThermodynamicsSolidController } from './controllers/thermodynamics-solid.controller';
 import { NumericController } from './controllers/numeric.controller';
 import { GasPropertiesService } from './services/gas-properties.service';
 import { TransportService } from './services/transport.service';
 import { FluidPropertyService } from './services/fluid-property.service';
+import { SolidPropertyService } from './services/solid-property.service';
 import { DimensionlessNumbersService } from './services/dimensionless-numbers.service';
 import { DimensionlessCalculationService } from './services/dimensionless-calculation.service';
 import { AerodynamicsService } from './services/aerodynamics.service';
@@ -20,6 +22,7 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
     ThermodynamicsGasController,
     ThermodynamicsBodyGeometryController,
     ThermodynamicsFluidController,
+    ThermodynamicsSolidController,
     NumericController,
   ],
   providers: [
@@ -27,6 +30,7 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
     TransportService,
     CompoundFluidPropsService,
     FluidPropertyService,
+    SolidPropertyService,
     DimensionlessNumbersService,
     DimensionlessCalculationService,
     AerodynamicsService,
@@ -38,6 +42,7 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
     TransportService,
     CompoundFluidPropsService,
     FluidPropertyService,
+    SolidPropertyService,
     DimensionlessNumbersService,
     DimensionlessCalculationService,
     AerodynamicsService,
