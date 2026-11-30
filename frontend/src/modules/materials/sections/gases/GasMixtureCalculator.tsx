@@ -15,7 +15,7 @@ export function GasMixtureCalculator() {
   const gasList = useGasList();
   const [composition, setComposition] = useState<Record<string, number>>({ ...GAS_MIXTURE_PRESETS[1].composition });
   const [fractionType, setFractionType] = useState<'mole' | 'mass'>('mole');
-  const [sweep, setSweep] = useState<TemperatureSweep>({ ...GASES_UI.defaultSweep, mode: 'single', value: 1200 });
+  const [sweep, setSweep] = useState<TemperatureSweep>({ ...GASES_UI.defaultSweep, mode: 'single', value: 500 });
   const [pressure, setPressure] = useState<number | null>(GASES_UI.defaultPressure_atm);
   const [request, setRequest] = useState<GasMixtureRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);

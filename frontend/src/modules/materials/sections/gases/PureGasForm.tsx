@@ -12,7 +12,7 @@ export function PureGasForm({
   onGasesChange,
   sweep,
   onSweepChange,
-  pressure_Pa,
+  pressure_atm,
   onPressureChange,
   boundsHint,
   onCalculate,
@@ -29,7 +29,7 @@ export function PureGasForm({
 
   return (
     <Stack
-      spacing={2}
+      spacing={1.25}
       component="form"
       onSubmit={(event) => {
         event.preventDefault();
@@ -38,8 +38,8 @@ export function PureGasForm({
     >
       <Typography variant="subtitle2">Gas</Typography>
       {gases.map((gas, index) => (
-        <Stack key={index} direction="row" spacing={1} alignItems="center">
-          <Box sx={{ flex: 1 }}>
+        <Stack key={index} direction="row" spacing={0.75} alignItems="center">
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <CompoundAutocomplete
               label={index === 0 ? 'Gas' : 'Compare with'}
               excludeIds={excludeIds.filter((id) => {
@@ -51,7 +51,11 @@ export function PureGasForm({
             />
           </Box>
           {index > 0 && (
-            <IconButton aria-label="Remove gas" onClick={() => onGasesChange(gases.filter((_, i) => i !== index))}>
+            <IconButton
+              size="small"
+              aria-label="Remove gas"
+              onClick={() => onGasesChange(gases.filter((_, i) => i !== index))}
+            >
               <DeleteOutlineIcon fontSize="small" />
             </IconButton>
           )}
@@ -71,7 +75,7 @@ export function PureGasForm({
           {boundsHint}
         </Typography>
       )}
-      <NumberField label="Pressure" unit="Pa" value={pressure_Pa} min={1} onChange={onPressureChange} />
+      <NumberField label="Pressure" unit="atm" value={pressure_atm} min={0.1} max={300} onChange={onPressureChange} />
       {formError && <Alert severity="warning">{formError}</Alert>}
       <Box>
         <CalculateButton loading={loading} disabled={!gases.some(Boolean)} />

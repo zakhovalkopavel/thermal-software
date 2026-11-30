@@ -1,11 +1,13 @@
 import { useMemo } from 'react';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Stack, Typography } from '@mui/material';
 import { ResultTable, apiErrorMessages } from '@/shared/ui/calc';
 import type { ResultTableColumn } from '@/shared/ui/calc';
 import { kelvinToCelsius } from '@/shared/utils/kelvin-to-celsius';
 import { GasPropertyChart } from './charts/GasPropertyChart';
 import { gasChartPresentKeys } from './mappers/gas-chart-present-keys.mapper';
+import { toPureGasConstantRows } from './mappers/pure-gas-constant-rows.mapper';
 import { PURE_GAS_PROPERTIES } from './constants/pure-gas-properties.constants';
+import type { PureGasConstantRow } from './types/pure-gas-constant-row.type';
 import type { PureGasPropertyRow } from './types/pure-gas-property-row.type';
 import type { PureGasResultsProps } from './types/pure-gas-results-props.type';
 import type { PureGasSpeciesRef } from './types/pure-gas-species-ref.type';
@@ -16,12 +18,46 @@ function speciesId(gas: PureGasSpeciesRef): string {
 
 type SweepRow = PureGasPropertyRow & { T_C: number };
 
-export function PureGasResults({ request, rows, gasList, temperatureUnit }: PureGasResultsProps) {
+export function PureGasResults({
+  request,
+  rows,
+  gasList,
+  temperatureUnit,
+  constantsByGasId = {},
+}: PureGasResultsProps) {
   const nameOf = (id: string) => {
     const fromRequest = request.gases.find((gas) => speciesId(gas) === id)?.label;
     if (fromRequest) return fromRequest;
     return gasList.find((gas) => gas.key === id)?.name ?? id;
   };
+
+  const gasIds = useMemo(() => request.gases.map(speciesId), [request.gases]);
+
+  const constantRows = useMemo(
+    () => toPureGasConstantRows(constantsByGasId, gasIds),
+    [constantsByGasId, gasIds],
+  );
+
+  const constantColumns: ResultTableColumn<PureGasConstantRow>[] = useMemo(
+    () => [
+      { key: 'label', label: 'Constant', align: 'left' },
+      { key: 'unit', label: 'Unit', align: 'left' },
+      ...gasIds.map((id) => ({ key: id, label: nameOf(id) })),
+    ],
+    [gasIds, request.gases, gasList],
+  );
+
+  const constantsTable = constantRows.length > 0 && (
+    <Stack spacing={1}>
+      <Typography variant="subtitle2">Compound constants</Typography>
+      <ResultTable
+        columns={constantColumns}
+        rows={constantRows}
+        rowKey={(row) => row.label}
+        maxHeight={false}
+      />
+    </Stack>
+  );
 
   const problems = useMemo(() => {
     const byGas = new Map<string, Set<string>>();
@@ -83,7 +119,11 @@ export function PureGasResults({ request, rows, gasList, temperatureUnit }: Pure
     return (
       <Stack spacing={2}>
         {warnings}
-        <ResultTable columns={columns} rows={propertyRows} rowKey={(row) => row.label} />
+        <Stack spacing={1}>
+          <Typography variant="subtitle2">Properties at T</Typography>
+          <ResultTable columns={columns} rows={propertyRows} rowKey={(row) => row.label} maxHeight={false} />
+        </Stack>
+        {constantsTable}
       </Stack>
     );
   }
@@ -111,7 +151,16 @@ export function PureGasResults({ request, rows, gasList, temperatureUnit }: Pure
       {availableKeys.length > 0 && (
         <GasPropertyChart groups={groups} availableKeys={availableKeys} temperatureUnit={temperatureUnit} />
       )}
-      <ResultTable columns={columns} rows={sweepRows} rowKey={(row) => `${row.gas}:${row.T_K}`} />
+      <Stack spacing={1}>
+        <Typography variant="subtitle2">Properties versus T</Typography>
+        <ResultTable
+          columns={columns}
+          rows={sweepRows}
+          rowKey={(row) => `${row.gas}:${row.T_K}`}
+          maxHeight={false}
+        />
+      </Stack>
+      {constantsTable}
     </Stack>
   );
 }

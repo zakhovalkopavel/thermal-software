@@ -15,7 +15,7 @@ describe('applyGasTemperatureBounds', () => {
     expect(applyGasTemperatureBounds(sweep, { Tmin_K: 373.15, Tmax_K: 5000 }).value).toBe(373.15);
   });
 
-  it('clamps a range start above Tb and below Tmax', () => {
+  it('raises a range start above Tb and leaves the ceiling alone', () => {
     const sweep: TemperatureSweep = {
       mode: 'range',
       unit: 'K',
@@ -26,6 +26,20 @@ describe('applyGasTemperatureBounds', () => {
     };
     const next = applyGasTemperatureBounds(sweep, { Tmin_K: 373.15, Tmax_K: 1500 });
     expect(next.from).toBe(373.15);
-    expect(next.to).toBe(1500);
+    expect(next.to).toBe(6000);
+  });
+
+  it('rounds °C floors to integers and keeps the default 1000 °C ceiling', () => {
+    const sweep: TemperatureSweep = {
+      mode: 'range',
+      unit: 'C',
+      value: null,
+      from: -50,
+      to: 1000,
+      step: 50,
+    };
+    const next = applyGasTemperatureBounds(sweep, { Tmin_K: 373.15, Tmax_K: 1000 });
+    expect(next.from).toBe(100);
+    expect(next.to).toBe(1000);
   });
 });
