@@ -5,6 +5,8 @@ import { CalculatorPage, ResultPanel } from '@/shared/ui/calc';
 import { useGasList } from '../../hooks/useGasList';
 import { useCompoundGasBounds } from '../../hooks/useCompoundGasBounds';
 import { useSearchParamState } from '@/shared/hooks/useSearchParamState';
+import { atmToPa } from '@/shared/utils/atm-to-pa';
+import { paToAtm } from '@/shared/utils/pa-to-atm';
 import { applyGasTemperatureBounds } from '../../mappers/apply-gas-temperature-bounds.mapper';
 import { boundsIdFromSelection } from '../../mappers/bounds-id-from-selection.mapper';
 import { toTemperatureGrid } from '../../mappers/temperature-grid.mapper';
@@ -12,6 +14,7 @@ import type { CompoundSelection } from '../../types/compound-selection.type';
 import type { TemperatureSweep } from '../../types/temperature-sweep.type';
 import { CpComparisonPanel } from './CpComparisonPanel';
 import { GASES_UI } from './constants/gases-ui.constants';
+import { useGasCompoundConstants } from './hooks/useGasCompoundConstants';
 import { usePureGasProperties } from './hooks/usePureGasProperties';
 import { PureGasForm } from './PureGasForm';
 import { PureGasResults } from './PureGasResults';
@@ -28,15 +31,24 @@ export function PureGasCalculator() {
   const gasList = useGasList();
   const [gases, setGases] = useState<Array<CompoundSelection | null>>([selectionFromParam(gasParam, Boolean(gasList.data))]);
   const [sweep, setSweep] = useState<TemperatureSweep>(GASES_UI.defaultSweep);
-  const [pressure, setPressure] = useState<number | null>(GASES_UI.defaultPressure_Pa);
+  const [pressure, setPressure] = useState<number | null>(GASES_UI.defaultPressure_atm);
   const [request, setRequest] = useState<PureGasRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const result = usePureGasProperties(request);
+  const constantIds = useMemo(
+    () =>
+      request
+        ? request.gases.map((gas) => (gas.source === 'registry' ? gas.key : gas.id))
+        : [],
+    [request],
+  );
+  const constants = useGasCompoundConstants(constantIds);
 
   const list = gasList.data ?? [];
   const primary = gases[0];
   const boundsId = primary ? boundsIdFromSelection(primary) : null;
-  const bounds = useCompoundGasBounds(boundsId, pressure);
+  const pressure_Pa = pressure != null && pressure > 0 ? atmToPa(pressure) : null;
+  const bounds = useCompoundGasBounds(boundsId, pressure_Pa);
 
   useEffect(() => {
     if (!bounds.data) return;
@@ -53,7 +65,7 @@ export function PureGasCalculator() {
     const Tb = bounds.data.boilingPoint_K.toFixed(2);
     const source =
       bounds.data.boilingPointSource === 'vaporPressure'
-        ? `Tb at ${(bounds.data.P_Pa / 1000).toFixed(1)} kPa`
+        ? `Tb at ${paToAtm(bounds.data.P_Pa).toFixed(2)} atm`
         : 'normal Tb (≈1 atm)';
     const max =
       bounds.data.Tmax_K != null ? ` · correlations to ${bounds.data.Tmax_K.toFixed(0)} K` : '';
@@ -101,7 +113,7 @@ export function PureGasCalculator() {
             : { source: 'compound', id: gas.id, label: gas.label },
         ),
         temperatures_K: toTemperatureGrid(sweep),
-        P_Pa: pressure,
+        P_Pa: atmToPa(pressure),
       });
       setFormError(null);
     } catch (error) {
@@ -121,7 +133,7 @@ export function PureGasCalculator() {
             onGasesChange={changeGases}
             sweep={sweep}
             onSweepChange={setSweep}
-            pressure_Pa={pressure}
+            pressure_atm={pressure}
             onPressureChange={setPressure}
             boundsHint={boundsHint}
             onCalculate={calculate}
@@ -143,6 +155,7 @@ export function PureGasCalculator() {
               rows={result.rows}
               gasList={list}
               temperatureUnit={sweep.unit}
+              constantsByGasId={constants.byGasId}
             />
           )}
         </ResultPanel>

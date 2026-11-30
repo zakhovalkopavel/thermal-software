@@ -51,7 +51,7 @@ backend/src/common/thermal/
     ├── nasa/                   ← loader + NasaThermo/NasaMethod interfaces; species shapes in types/
     ├── compound-properties/    ← CompoundPropertyResolver, heatCapacityEntries
     └── compound-data/          ← loaders + static helper classes (CompoundText, CompoundValueBuilder,
-                                   CompoundSearch, CompoundGasBounds); JSON shapes in types/
+                                   CompoundSearch, CompoundGasBounds, CompoundGasConstants); JSON shapes in types/
 
 backend/src/common/chemistry/   ← elements, formulas, compound molar masses (see below)
 backend/src/common/utils/       ← numerics: bessel/, root-finding/, optimization/, regression/,
@@ -284,6 +284,12 @@ Used by fluid / HTC APIs when `phase: 'liquid'`. `CompoundPropertyResolver.densi
 ρ; `CompoundFluidPropsService` uses the density bucket instead of gas EOS. `CompoundLiquidBounds`
 and `GET /compounds/:id/liquid-bounds` report the liquid T window; search supports `liquidsOnly`.
 
+`CompoundGasConstants.forCompound(id)` and `GET /compounds/:id/gas-constants` return T-independent
+gas scalars (M, Tm, normal Tb ≈1 atm, LJ σ/ε/kB, Stockmayer δ, critical props, acentric factor,
+dipole, gas-phase ΔHf°298 / ΔGf°298). Registry keys and catalogue ids resolve like gas-bounds;
+composition fluids such as `air` map from `FLUID_REGISTRY`. Null when unpublished. Pressure-dependent
+\(T_b(P)\) remains on gas-bounds only.
+
 When no NASA key is set but `enthalpyFormation298`, `entropy298` and Cp exist,
 `enthalpy` / `entropy` / `gibbsEnergy` use `SolidThermoFromCp` at
 \(T_{ref}=298.15\) K (`STANDARD_CONDITIONS.THERMOCHEMICAL_REFERENCE_TEMPERATURE_K`):
@@ -334,7 +340,7 @@ The objects are not `as const`: a literal type would break default parameters su
 
 Compound-data and boundary helpers follow the same **static utility class** pattern (not free-function
 `*.util.ts` files): `CompoundText`, `CompoundValueBuilder`, `CompoundSearch`, `CompoundGasBounds`,
-`EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
+`CompoundGasConstants`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
 
 ---
 

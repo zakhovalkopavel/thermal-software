@@ -1,5 +1,5 @@
+/** Primary nav — site root is the brand (logo + name) link in `Layout`, not a Home item. */
 export const APP_NAV = [
-  { path: '/', label: 'Home', end: true },
   { path: '/materials', label: 'Materials', end: false },
   { path: '/processes', label: 'Processes', end: false },
   { path: '/overview', label: 'Overview', end: true },
