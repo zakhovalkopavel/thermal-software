@@ -318,10 +318,33 @@ The `pubchem/` package under `python/src/` depends only on `chemical_formula`; `
 - **CLI:**
   - `python/src/scripts/fetch_pubchem_identifiers.py`
   - `python/src/scripts/pubchem_search.py`
+  - `python/src/scripts/check_pubchem_decomposition.py` — catalogue scan for decomposition Td
   - `python/src/scripts/extract_phase_diagram.py new --pubchem`
 - **Make:**
-  - `scripts/make.d/11-compound-data.mk`: targets `compound-data-pubchem`, `pubchem-search` (`Q=…` or `QUERY_FILE=…`).
+  - `scripts/make.d/11-compound-data.mk`: targets `compound-data-pubchem`, `pubchem-search` (`Q=…` or `QUERY_FILE=…`), `pubchem-decomposition-check` (`PUBCHEM_ARGS="--limit 20"` / `--offline-only` / `--refresh`).
   - `scripts/make.d/09-phase-diagrams.mk`: `pd-new PUBCHEM=1`.
+
+### Catalogue decomposition scan
+
+```bash
+make pubchem-decomposition-check
+make pubchem-decomposition-check PUBCHEM_ARGS="--limit 20"
+make pubchem-decomposition-check PUBCHEM_ARGS="--offline-only"
+```
+
+Walks every compound in `shared/processed/compound-data/index.json` (CAS, else formula, else name)
+through `PubchemSearcher` (stored `pubchem-*.jsonl` first, then live PUG). Reports under
+`tmp/reports/python/pubchem/` (`reports/pubchem/` in the container):
+
+| File | Meaning |
+|------|---------|
+| `processed-compounds.json` | Every successful PubChem response (resume state; rewritten after each compound) |
+| `decomposition-temperatures.json` | Clear dataset of compounds with a parsed Td [K] (updated as soon as Td is found) |
+| `decomposition-temperatures.csv` | Same rows as CSV (`compoundId,cas,name,formula,decompositionTemperature_K`) |
+| `failed.log` | Tab-separated failures (timestamp, compoundId, CAS, formula, message) |
+
+`DecompositionTemperature` parses the Experimental Properties **Decomposition** heading (and Melting /
+Boiling strings that mention decomposition). Temperatures are converted to kelvin (°C / °F / K).
 
 ## Tests
 
