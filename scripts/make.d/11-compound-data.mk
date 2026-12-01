@@ -31,7 +31,7 @@ QUERY_FILE ?=
 COMPOUND_DATA_TESTS := /app/tests/chemical_formula/ /app/tests/chemicals_tables/ /app/tests/pubchem/ \
 	/app/tests/dataset_layout/ /app/tests/compound_data/
 
-.PHONY: compound-data-build compound-data-test compound-data-pubchem pubchem-search
+.PHONY: compound-data-build compound-data-test compound-data-pubchem pubchem-search pubchem-decomposition-check
 
 compound-data-build: ## Step 1: build compound JSON from chemicals + Yaws1999, then overlay minerals-thermodynamic [NO_MINERALS=1]
 	@echo "🧪 Building compound data (Yaws1999 + minerals-thermodynamic overlay)..."
@@ -50,6 +50,12 @@ compound-data-pubchem: ## Step 2: look up in PubChem the CAS numbers step 1 coul
 pubchem-search: ## Search PubChem on demand (formula, name or CAS) and keep the answers: Q="CaAl2O4" / Q="'Ca3SiO5' '12042-68-1'" / QUERY_FILE=shared/sources/pubchem-queries.txt; PUBCHEM_ARGS="--refresh"
 	@[ -n "$(Q)$(QUERY_FILE)" ] || { echo "Usage: make pubchem-search Q=\"CaAl2O4\" | QUERY_FILE=shared/sources/pubchem-queries.txt [PUBCHEM_ARGS=\"--by name --refresh\"]"; exit 1; }
 	@docker compose run --rm python python src/scripts/pubchem_search.py $(Q) $(if $(QUERY_FILE),--query-file $(QUERY_FILE)) $(PUBCHEM_ARGS)
+
+pubchem-decomposition-check: ## Scan catalogue compounds for PubChem decomposition Td; PUBCHEM_ARGS="--limit 20" / "--offline-only" / "--refresh"
+	@echo "🧪 Checking PubChem decomposition temperatures $(PUBCHEM_ARGS)..."
+	@mkdir -p tmp/reports/python/pubchem
+	@docker compose run --rm python python src/scripts/check_pubchem_decomposition.py $(PUBCHEM_ARGS)
+	@echo "✅ Reports → tmp/reports/python/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
 
 compound-data-test: ## Run chemical_formula, chemicals_tables, pubchem, dataset_layout and compound_data unit tests (in python container)
 	@echo "🧪 Running compound data tests..."
