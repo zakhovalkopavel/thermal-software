@@ -7,6 +7,16 @@ Algorithms:
 
 Always writes when a sourced match exists, including when experimental
 decompositionTemperature is already present. Competing sourced channels → lowest T.
+Updates ``index.json`` property/ref lists for written compounds.
+
+Value shape::
+
+    {
+      "value": 464,                 # kelvin, rounded
+      "method": "nsrds21Arrhenius",
+      "reaction": "Nitritoethane (ethyl nitrite)",
+      "ref": ["NSRDS21", 466]
+    }
 
 Refs: [74] NSRDS21; [76] ICTAC2022; [77] SternNSRDS7; [78] SternNSRDS30
 """
@@ -23,12 +33,15 @@ from decomposition_estimation.nsrds21_table import Nsrds21ArrheniusRow, Nsrds21T
 from decomposition_estimation.stern_table import SternEquilibriumRow, SternTable
 from references import RefKey
 
+_PROPERTY = "estimatedDecompositionTemperature"
+
 
 @dataclass
 class EstimateWriteReport:
     scanned: int = 0
     written: int = 0
     skipped_no_match: int = 0
+    skipped_unchanged: int = 0
     written_arrhenius: int = 0
     written_stern: int = 0
     errors: list[str] = field(default_factory=list)
@@ -38,7 +51,7 @@ class EstimateWriteReport:
 class _Candidate:
     T_K: float
     method: str
-    citation: str
+    reaction: str
     ref: list[Any]
 
 
@@ -61,22 +74,36 @@ class CompoundEstimateWriter:
     def run(self, *, dry_run: bool = False) -> EstimateWriteReport:
         report = EstimateWriteReport()
         index = json.loads(self.index_path.read_text(encoding="utf-8"))
-        compounds: dict[str, Any] = index.get("compounds") or {}
+        compounds: dict[str, Any] = index.setdefault("compounds", {})
+        index_dirty = False
         for compound_id, meta in compounds.items():
             report.scanned += 1
             try:
-                wrote, method = self._apply_one(compound_id, meta, dry_run=dry_run)
+                outcome, method, ref_key = self._apply_one(
+                    compound_id, meta, dry_run=dry_run,
+                )
             except Exception as exc:  # noqa: BLE001 — collect and continue catalogue walk
                 report.errors.append(f"{compound_id}\t{exc}")
                 continue
-            if wrote:
+            if outcome == "written":
                 report.written += 1
                 if method == "nsrds21Arrhenius":
                     report.written_arrhenius += 1
                 elif method == "sternEquilibrium":
                     report.written_stern += 1
+                if CompoundEstimateWriter._touch_index_meta(
+                    meta, method=method, ref_key=ref_key,
+                ):
+                    index_dirty = True
+            elif outcome == "unchanged":
+                report.skipped_unchanged += 1
             else:
                 report.skipped_no_match += 1
+        if index_dirty and not dry_run:
+            self.index_path.write_text(
+                json.dumps(index, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
         return report
 
     def _apply_one(
@@ -85,48 +112,68 @@ class CompoundEstimateWriter:
         meta: dict[str, Any],
         *,
         dry_run: bool,
-    ) -> tuple[bool, Optional[str]]:
-        formula = meta.get("hill") or meta.get("displayFormula")
+    ) -> tuple[str, Optional[str], Optional[str]]:
+        formulas = [
+            f
+            for f in (
+                meta.get("displayFormula"),
+                meta.get("formula"),
+                meta.get("hill"),
+            )
+            if f
+        ]
+        names = [meta.get("name"), *(meta.get("synonyms") or [])]
         cas = meta.get("cas")
-        name = meta.get("name")
         candidates: list[_Candidate] = []
 
         for row in self.nsrds21.match_compound(
             compound_id=compound_id,
             cas=cas,
-            formula=formula,
-            name=name,
+            formulas=formulas,
+            names=names,
         ):
             candidates.append(self._from_arrhenius(row))
 
         for row in self.stern.match_compound(
             compound_id=compound_id,
             cas=cas,
-            formula=formula,
-            name=name,
+            formulas=formulas,
+            names=names,
         ):
             candidates.append(self._from_stern(row))
 
         if not candidates:
-            return False, None
+            return "none", None, None
 
         best = min(candidates, key=lambda c: c.T_K)
+        ref_key = str(best.ref[0]) if best.ref else None
         rel = meta["file"]
         path = self.compound_root / rel
         doc = json.loads(path.read_text(encoding="utf-8"))
         entry_key = meta["entry"]
         entry = doc["entries"][entry_key]
         props = entry.setdefault("properties", {})
-        props["estimatedDecompositionTemperature"] = [
-            {
-                "value": best.T_K,
-                "citation": best.citation,
-                "ref": best.ref,
-            }
-        ]
+        new_rows = [CompoundEstimateWriter._value_row(best)]
+        existing = props.get(_PROPERTY) or []
+        if json.dumps(existing, sort_keys=True) == json.dumps(new_rows, sort_keys=True):
+            return "unchanged", best.method, ref_key
+
+        props[_PROPERTY] = new_rows
         if not dry_run:
-            path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return True, best.method
+            path.write_text(
+                json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        return "written", best.method, ref_key
+
+    @staticmethod
+    def _value_row(best: _Candidate) -> dict[str, Any]:
+        return {
+            "value": int(round(best.T_K)),
+            "method": best.method,
+            "reaction": best.reaction,
+            "ref": best.ref,
+        }
 
     @staticmethod
     def _from_arrhenius(row: Nsrds21ArrheniusRow) -> _Candidate:
@@ -138,22 +185,44 @@ class CompoundEstimateWriter:
         return _Candidate(
             T_K=T,
             method="nsrds21Arrhenius",
-            citation=(
-                f"nsrds21Arrhenius; reaction={row.reaction_id}; "
-                f"log10A={row.log10_A_s}; E_kcal_mol={row.E_kcal_mol}; "
-                f"k={ISOKINETIC_RATE_S} s^-1"
-            ),
-            ref=[RefKey.NSRDS21.value, row.page, "nsrds21Arrhenius"],
+            reaction=(row.name or row.reaction_id),
+            ref=[RefKey.NSRDS21.value, row.page],
         )
 
     @staticmethod
     def _from_stern(row: SternEquilibriumRow) -> _Candidate:
+        reaction = row.reaction or (
+            f"{row.formula} decomposition" if row.formula else row.salt_id
+        )
         return _Candidate(
             T_K=row.T_K,
             method="sternEquilibrium",
-            citation=(
-                f"sternEquilibrium; salt={row.salt_id}; "
-                f"P*={row.P_star_atm} atm; reaction={row.reaction or ''}"
-            ),
-            ref=[row.ref, row.page, "sternEquilibrium", f"P*={row.P_star_atm}"],
+            reaction=reaction,
+            ref=[row.ref, row.page],
         )
+
+    @staticmethod
+    def _touch_index_meta(
+        meta: dict[str, Any],
+        *,
+        method: Optional[str],
+        ref_key: Optional[str],
+    ) -> bool:
+        dirty = False
+        props = meta.setdefault("properties", [])
+        if _PROPERTY not in props:
+            props.append(_PROPERTY)
+            props.sort()
+            dirty = True
+        refs = meta.setdefault("refs", [])
+        tag = ref_key
+        if not tag:
+            if method == "nsrds21Arrhenius":
+                tag = RefKey.NSRDS21.value
+            elif method == "sternEquilibrium":
+                tag = RefKey.SternNSRDS30.value
+        if tag and tag not in refs:
+            refs.append(tag)
+            refs.sort()
+            dirty = True
+        return dirty

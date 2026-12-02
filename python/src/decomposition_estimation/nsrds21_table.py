@@ -8,8 +8,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
 
+from decomposition_estimation.compound_identity import CompoundIdentity
 
 DEFAULT_NSRDS21_PATH = Path("shared/processed/nsrds21/nsrds21-arrhenius.json")
 
@@ -57,22 +58,55 @@ class Nsrds21Table:
         self,
         *,
         compound_id: str,
-        cas: Optional[str],
-        formula: Optional[str],
-        name: Optional[str],
+        cas: Optional[str] = None,
+        formula: Optional[str] = None,
+        name: Optional[str] = None,
+        formulas: Sequence[str] | None = None,
+        names: Sequence[str] | None = None,
     ) -> list[Nsrds21ArrheniusRow]:
-        """Return all rows that match identity fields (strict: any of id/CAS/name/formula)."""
+        """Match by id/CAS, Hill formula, or NSRDS-21 title aliases (parenthetical names)."""
+        formula_list = [f for f in [*(formulas or []), formula] if f]
+        name_list = [n for n in [*(names or []), name] if n]
+        want_hills = {
+            key
+            for f in formula_list
+            if (key := CompoundIdentity.hill_key(f)) is not None
+        }
+        want_names = CompoundIdentity.name_aliases(*name_list)
         hits: list[Nsrds21ArrheniusRow] = []
+        seen: set[str] = set()
         for row in self.rows:
-            if row.compound_id and row.compound_id == compound_id:
-                hits.append(row)
+            if not Nsrds21Table._row_matches(
+                row,
+                compound_id=compound_id,
+                cas=cas,
+                want_hills=want_hills,
+                want_names=want_names,
+            ):
                 continue
-            if cas and row.cas and row.cas == cas:
-                hits.append(row)
+            if row.reaction_id in seen:
                 continue
-            if name and row.name and row.name.casefold() == name.casefold():
-                hits.append(row)
-                continue
-            if formula and row.formula and row.formula == formula:
-                hits.append(row)
+            seen.add(row.reaction_id)
+            hits.append(row)
         return hits
+
+    @staticmethod
+    def _row_matches(
+        row: Nsrds21ArrheniusRow,
+        *,
+        compound_id: str,
+        cas: Optional[str],
+        want_hills: set[str],
+        want_names: frozenset[str],
+    ) -> bool:
+        if row.compound_id and row.compound_id == compound_id:
+            return True
+        if cas and row.cas and row.cas == cas:
+            return True
+        row_hill = CompoundIdentity.hill_key(row.formula)
+        if row_hill and row_hill in want_hills:
+            return True
+        row_names = CompoundIdentity.name_aliases(row.name)
+        if want_names and row_names and (want_names & row_names):
+            return True
+        return False

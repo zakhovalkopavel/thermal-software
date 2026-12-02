@@ -59,3 +59,55 @@ def test_stern_table_formula_match(tmp_path) -> None:
     )
     assert len(hits) == 1
     assert hits[0].T_K == 850.0
+
+    # Catalogue Hill formula must still match Stern conventional CaCO3.
+    hits_hill = table.match_compound(
+        compound_id="calcium_carbonate",
+        formulas=["CCaO3"],
+        names=["calcium carbonate"],
+    )
+    assert len(hits_hill) == 1
+
+    # With a parseable Stern formula, name-only must not match (avoids CuSO4←Cu2SO4).
+    assert (
+        table.match_compound(
+            compound_id="calcium_carbonate",
+            names=["calcium carbonate"],
+        )
+        == []
+    )
+
+    # Elemental calcium must not match the salt section.
+    assert (
+        table.match_compound(compound_id="calcium", names=["calcium"]) == []
+    )
+
+
+def test_stern_name_expansion_when_formula_missing(tmp_path) -> None:
+    path = tmp_path / "stern-equilibrium.json"
+    path.write_text(
+        """
+{
+  "ref": "SternNSRDS7",
+  "entries": [
+    {
+      "saltId": "cerium-p0020",
+      "formula": "Cerium",
+      "name": "Cerium",
+      "P_star_atm": 0.001,
+      "T_K": 1500.0,
+      "page": 10,
+      "ref": "SternNSRDS7"
+    }
+  ]
+}
+""",
+        encoding="utf-8",
+    )
+    table = SternTable(paths=[path])
+    hits = table.match_compound(
+        compound_id="cerium_sulfate",
+        names=["cerium sulfate"],
+    )
+    assert len(hits) == 1
+    assert hits[0].T_K == 1500.0

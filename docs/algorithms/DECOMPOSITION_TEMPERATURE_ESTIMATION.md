@@ -8,6 +8,23 @@ Offline job writes `properties.estimatedDecompositionTemperature` into compound-
 `properties.decompositionTemperature` remains the **hard** `Tmax` cap. Estimated Td is a **soft**
 advisory and is stored even when experimental Td exists (for comparison).
 
+**Catalogue matching:** Hill-normalize formulas (conventional ↔ Hill, OCR `Al2SO43` → `Al2(SO4)3`);
+NSRDS-21 titles split on parenthetical aliases; Stern metal headings expand to
+`"{Metal} carbonate"` / `"{Metal} sulfate"` from the monograph RefKey. Elemental metal names
+alone do not match salt sections. Written value shape::
+
+```json
+{
+  "value": 464,
+  "method": "nsrds21Arrhenius",
+  "reaction": "Nitritoethane (ethyl nitrite)",
+  "ref": ["NSRDS21", 466]
+}
+```
+
+`value` is kelvin rounded to an integer; `reaction` is the NSRDS-21 sheet title or Stern
+stoichiometry; `ref` is `[RefKey, printedPage]` only.
+
 ---
 
 ## Four native algorithms

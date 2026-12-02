@@ -1,4 +1,5 @@
 import { RefKey } from '../../../../enum/ref-key.enum';
+import { DecompositionEstimateMethod } from '../../enums/decomposition-estimate-method.enum';
 import { CompoundDataPhase } from '../../types/property/compound-data-phase.type';
 import { CompoundDataRef } from '../../types/property/compound-data-ref.type';
 
@@ -19,5 +20,14 @@ export type CompoundDataPropertyValue = {
   TminK?: number;
   /** Reference the source table was taken from, e.g. White3 Table A-7 ← Svehla1962 */
   originalRef?: RefKey;
-  ref: CompoundDataRef;
+  /**
+   * How an estimated decomposition temperature was obtained (offline Algorithms 2–3).
+   * Absent for experimental / handbook scalars.
+   */
+  method?: DecompositionEstimateMethod;
+  /**
+   * Reaction / sheet title for estimated Td (NSRDS-21 preferred name, or Stern stoichiometry).
+   */
+  reaction?: string;
+  ref: CompoundDataRef | string;
 }

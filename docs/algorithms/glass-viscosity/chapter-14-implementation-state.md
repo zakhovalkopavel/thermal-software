@@ -79,9 +79,9 @@ backend/src/modules/refractory/
 | `FLUEGEL_2007_BOUNDS` | ✅ Complete | Sourced from `shared/sources/fluegel_2007/Fluegel_table3.csv` (three-level bounds per viscosity) |
 | `HETHERINGTON_1964` | ✅ Complete | A = −3.905, B = 31 400 K |
 | `MOLAR_MASSES` | ✅ Complete | Expanded: includes ~35 oxides and elemental entries used by Fluegel (Ag2O, As2O3, etc.) |
-| `IIDA_COMPONENTS` | ❌ Pending | Ch. 13 — awaiting implementation |
-| `NAKAMOTO_2007_COEFFICIENTS` | ❌ Pending | Ch. 13 — awaiting implementation |
-| `MILLS_LIQUIDUS_COEFFICIENTS` | ❌ Pending | Ch. 13 — awaiting implementation |
+| `IIDA_MODEL` | ✅ Complete | Pure-component η₀ᵢ + Mills α basicity coefficients |
+| `NAKAMOTO_2007` | ✅ Complete | Structural α tables (A, E, αᵢ, α_(j in Al), CaF₂) from ISIJ 47(10)/49(3) — see Ch. 13 |
+| `MILLS_LIQUIDUS` | ✅ Complete | Liquidus regression coefficients |
 
 ---
 
@@ -93,7 +93,7 @@ backend/src/modules/refractory/
 | `FLUEGEL_2007` | ✅ Active | VFT model for broad silicate space |
 | `HETHERINGTON_1964` | ✅ Active | Arrhenius for pure fused silica |
 | `IIDA` | ✅ Active | Industrial mixed-slag model (Iida & Guthrie 1988) — used for CaO–SiO₂–Al₂O₃ slags up to CaF₂ ≈ 8 mol% |
-| `NAKAMOTO_2007` | ✅ Active | Fluoride-bearing slag model (Nakamoto 2007) — preferred for high-CaF₂ slags; CaF₂ ≥ 5 mol% recommended |
+| `NAKAMOTO_2007` | ✅ Active | Structural α model (2007 + 2009 CaF₂); API key unchanged |
 | `NOT_SUPPORTED` | ✅ Active | Returned when no model matches |
 
 Display names live in `constants/viscosity-model-names.constants.ts` (`VISCOSITY_MODEL_NAMES`).
@@ -142,7 +142,7 @@ Display names live in `constants/viscosity-model-names.constants.ts` (`VISCOSITY
 |----------------|--------|--------------|
 | `GlassViscosityIida.estimateLiquidusMills` | ✅ Complete | Ch. 13 — liquidus safety guard |
 | `GlassViscosityIida.calcIidaViscosity` | ✅ Complete | Ch. 13 |
-| `calcNakamotoViscosity` (`glass-viscosity-nakamoto.util.ts`) | ✅ Complete | Ch. 13 — single-function util |
+| `GlassViscosityNakamoto.calcNakamotoViscosity` | ✅ Complete | Ch. 13 — structural α model (2007 + 2009 CaF₂) |
 
 ---
 

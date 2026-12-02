@@ -67,6 +67,32 @@ def test_parse_caco3_calcite_keeps_table_and_raw() -> None:
     assert 900.0 in temps
 
 
+_COPPER_NSRDS7 = """
+Copper
+Cu (I). Cu2SO4 oxidizes in air. Cu (II). There is general agreement that the
+first product of the decomposition of CuSO4 is an oxysulfate, CuO·CuSO4.
+Density of CuSO4
+Decomposition of CuSO4
+(1) CuSO4(c) = CuO(c) + SO3(g)
+C. Equilibrium pressures (atm)
+T SO2 O2 SO3 Total
+298.15 5.31 x 10-28 2.66 x 10-28 1.85 x 10-29 8.15 x 10-28
+900 3.16 x 10-3 1.58 x 10-3 7.89 x 10-4 5.52 x 10-3
+"""
+
+
+def test_copper_section_prefers_cuso4_over_incidental_cu2so4() -> None:
+    sections = SaltSectionParser.sections_from_page_texts(
+        [(22, _COPPER_NSRDS7)],
+        printed_offset=10,
+        source="7",
+    )
+    assert sections
+    copper = next(s for s in sections if "Copper" in (s.name or ""))
+    assert copper.formula == "CuSO4"
+    assert "cuso4" in (copper.salt_id or "")
+
+
 def test_normalize_surya_latex_sci() -> None:
     norm = SaltSectionParser.normalize_ocr_text(
         r"900 -3.430 3.71 \times 10^{-4}"

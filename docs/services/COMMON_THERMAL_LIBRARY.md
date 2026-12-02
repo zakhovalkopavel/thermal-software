@@ -382,7 +382,7 @@ Compound-data and boundary helpers follow the same **static utility class** patt
 `COMPOUND_LIBRARY` is the single source of molar masses:
 
 - gas compounds link to it (`Mr: COMPOUND_LIBRARY.CO2.molarMass_kg_mol`);
-- the refractory viscosity tables (`MOLAR_MASSES`, `NAKAMOTO_2007.molarMass`, Iida η₀ᵢ) list
+- the refractory viscosity tables (`MOLAR_MASSES`, `NAKAMOTO_2007.molarMass`, Iida η₀ keys) list
   only their component keys and take the values from the library;
 - combustion `ATOMIC_MASS` is built from `atomicMass()`.
 

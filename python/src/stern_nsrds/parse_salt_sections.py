@@ -267,20 +267,15 @@ class SaltSectionParser:
                 "zinc": "Zn",
                 "cadmium": "Cd",
                 "silver": "Ag",
+                "mercury": "Hg",
             }
             prefix = element_prefixes.get(name_key)
-            picked = None
-            if prefix:
-                picked = next(
-                    (
-                        f
-                        for f in formulas
-                        if prefer_anion in f and f.startswith(prefix)
-                    ),
-                    None,
-                )
-            if picked is None:
-                picked = next((f for f in formulas if prefer_anion in f), formulas[0])
+            picked = SaltSectionParser._pick_principal_formula(
+                formulas,
+                prefer_anion=prefer_anion,
+                element_prefix=prefix,
+                norm=norm,
+            )
             section.formula = re.sub(r"[^A-Za-z0-9]", "", picked)
             section.salt_id = (
                 f"{SaltSectionParser.slugify(section.name)}-"
@@ -309,6 +304,44 @@ class SaltSectionParser:
                 section.table = SaltSectionParser._parse_total_pressure_table(norm)
                 if section.table:
                     section.table_source = section.table_source or "surya"
+
+    @staticmethod
+    def _pick_principal_formula(
+        formulas: list[str],
+        *,
+        prefer_anion: str,
+        element_prefix: Optional[str],
+        norm: str,
+    ) -> str:
+        """Choose the section's main salt formula.
+
+        Copper NSRDS-7 mentions ``Cu2SO4`` once (“oxidizes in air”) then documents
+        ``CuSO4`` throughout (“Decomposition of CuSO4”). Prefer the formula named
+        in a Decomposition heading, else the most frequent candidate.
+        """
+        cleaned = [re.sub(r"[^A-Za-z0-9]", "", f) for f in formulas]
+        cleaned = [f for f in cleaned if f]
+        candidates = [
+            f
+            for f in cleaned
+            if prefer_anion in f
+            and (element_prefix is None or f.startswith(element_prefix))
+        ]
+        if not candidates:
+            candidates = [f for f in cleaned if prefer_anion in f] or cleaned
+        decomp = re.search(
+            rf"Decomposition\s+of\s+([A-Za-z0-9]*{re.escape(prefer_anion)}[A-Za-z0-9]*)",
+            norm,
+            re.IGNORECASE,
+        )
+        if decomp:
+            named = re.sub(r"[^A-Za-z0-9]", "", decomp.group(1))
+            if named in candidates:
+                return named
+            if element_prefix and named.startswith(element_prefix) and prefer_anion in named:
+                return named
+        # Frequency, then shorter token (CuSO4 over Cu2SO4 on a tie).
+        return min(candidates, key=lambda f: (-norm.count(f), len(f)))
 
     @staticmethod
     def _parse_sci(token: str) -> Optional[float]:

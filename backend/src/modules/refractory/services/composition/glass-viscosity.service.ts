@@ -16,7 +16,7 @@ import { GlassViscosityIida } from '../../utils/glass-viscosity-iida';
 import { GlassViscosityModelSelection } from '../../utils/glass-viscosity-model-selection';
 import { GlassViscosityResultMeta } from '../../utils/glass-viscosity-result-meta';
 import { GlassViscosityVtf } from '../../utils/glass-viscosity-vtf';
-import { calcNakamotoViscosity } from '../../utils/glass-viscosity-nakamoto.util';
+import { GlassViscosityNakamoto } from '../../utils/glass-viscosity-nakamoto';
 import { IIDA_MODEL, NAKAMOTO_2007 } from '../../data/viscosity-parameters.data';
 import { brentq } from '../../../../common/utils/root-finding';
 
@@ -66,7 +66,7 @@ export class GlassViscosityService {
       return { ...result, composition: comp, secondaryModel: selection.secondary } as any;
     }
     if (modelType === ViscosityModel.NAKAMOTO_2007) {
-      const result = calcNakamotoViscosity(comp, temperature);
+      const result = GlassViscosityNakamoto.calcNakamotoViscosity(comp, temperature);
       return { ...result, composition: comp, secondaryModel: selection.secondary } as any;
     }
 
@@ -127,7 +127,7 @@ export class GlassViscosityService {
     if (modelType === ViscosityModel.IIDA || modelType === ViscosityModel.NAKAMOTO_2007) {
       const calcFn = modelType === ViscosityModel.IIDA
         ? GlassViscosityIida.calcIidaViscosity
-        : calcNakamotoViscosity;
+        : GlassViscosityNakamoto.calcNakamotoViscosity;
       const firstWarnings = calcFn(comp, temperatures_C[0]).warnings;
       const points = temperatures_C.map(T => {
         const r = calcFn(comp, T);
@@ -211,7 +211,7 @@ export class GlassViscosityService {
     if (modelType === ViscosityModel.IIDA || modelType === ViscosityModel.NAKAMOTO_2007) {
       const calcFn = modelType === ViscosityModel.IIDA
         ? GlassViscosityIida.calcIidaViscosity
-        : calcNakamotoViscosity;
+        : GlassViscosityNakamoto.calcNakamotoViscosity;
       const range  = modelType === ViscosityModel.IIDA
         ? { min: IIDA_MODEL.temperatureRange.min_C, max: IIDA_MODEL.temperatureRange.max_C }
         : { min: NAKAMOTO_2007.temperatureRange.min_C, max: NAKAMOTO_2007.temperatureRange.max_C };

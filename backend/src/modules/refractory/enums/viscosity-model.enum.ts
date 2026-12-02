@@ -25,10 +25,11 @@ export enum ViscosityModel {
    *  Preferred over Nakamoto when Al₂O₃ > 15% and CaF₂ < 8 mol%. */
   IIDA = 'IIDA',
 
-  /** Nakamoto et al. (2007) activation-energy model for fluoride-bearing slags.
-   *  η = A · T · exp(E / RT),  E = Σ eᵢ · Xᵢ,  ln(A) = −20.5 + 0.025 · M_avg.
-   *  eᵢ coefficients from Table in ISIJ Int. 47(11):1583–1590, 2007.
-   *  Valid for: CaF₂ > 5 mol% (mould fluxes, ESR slags), T = 1200–1900 °C, above liquidus.
+  /** Nakamoto et al. structural α model (ISIJ Int. 47(10):1409–1415, 2007;
+   *  CaF₂ extension ISIJ Int. 49(3):343–348, 2009).
+   *  η = A · exp(E_V / RT) with fixed A = 4.80×10⁻⁸ Pa·s;
+   *  E_V from α-weighted NBO+FO / Al–BO fractions (Susa-style).
+   *  Valid for: aluminosilicate slags; CaF₂ path needs CaO ≥ CaF₂; T ≈ 1200–1900 °C, above liquidus.
    *  Preferred over Iida when CaF₂ > 8 mol% or fluoride is the primary flux.
    *  NOT for glasses below liquidus — no softening/annealing points. */
   NAKAMOTO_2007 = 'NAKAMOTO_2007',

@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         "writtenArrhenius": report.written_arrhenius,
         "writtenStern": report.written_stern,
         "skippedNoMatch": report.skipped_no_match,
+        "skippedUnchanged": report.skipped_unchanged,
         "errors": report.errors,
         "nsrds21Rows": len(table.rows),
         "sternRows": len(stern.rows),
@@ -107,12 +108,14 @@ def main(argv: list[str] | None = None) -> int:
     report_path = args.report_dir / "decomposition-estimate-report.json"
     report_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     logger.info(
-        "Done: scanned=%s written=%s (arrhenius=%s stern=%s) skipped=%s errors=%s → %s",
+        "Done: scanned=%s written=%s (arrhenius=%s stern=%s) "
+        "skipped=%s unchanged=%s errors=%s → %s",
         report.scanned,
         report.written,
         report.written_arrhenius,
         report.written_stern,
         report.skipped_no_match,
+        report.skipped_unchanged,
         len(report.errors),
         report_path,
     )

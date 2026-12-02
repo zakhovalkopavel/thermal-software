@@ -58,6 +58,10 @@ OCR page dumps remain under `tmp/reports/python/stern-nsrds{7,30}/ocr/` — **no
 
 Parsers **must not invent** K/P rows when the OCR table is missing or unreadable.
 
+**Principal formula:** when several metal–anion tokens appear in a section, prefer the formula
+named in ``Decomposition of …``, else the most frequent token (e.g. Copper NSRDS-7 mentions
+``Cu2SO4`` once then documents ``CuSO4`` throughout — export ``CuSO4``).
+
 ## Pressure criterion
 
 \(P^* = 10^{-3}\) atm — Stern’s “decomposition becomes noticeable” discussion

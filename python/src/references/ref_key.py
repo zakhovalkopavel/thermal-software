@@ -92,3 +92,5 @@ class RefKey(str, Enum):
     SternNSRDS7         = 'SternNSRDS7'  # [77] Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 1, Sulfates (NSRDS-NBS 7) (1966)
     SternNSRDS30        = 'SternNSRDS30'  # [78] Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 2, Carbonates (NSRDS-NBS 30) (1969)
     SternNitrates1972   = 'SternNitrates1972'  # [79] Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites (1972)
+    Nakamoto2007        = 'Nakamoto2007'  # [80] Nakamoto et al. — Viscosities of aluminosilicate melts containing alkali oxides (ISIJ Int. 47(10)) (2007)
+    Nakamoto2009        = 'Nakamoto2009'  # [81] Nakamoto et al. — Viscosity of molten aluminosilicate containing CaF₂ (ISIJ Int. 49(3)) (2009)

@@ -9,15 +9,14 @@ Refs:
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
+
+from decomposition_estimation.compound_identity import CompoundIdentity
 
 DEFAULT_STERN7_PATH = Path("shared/processed/stern-nsrds7/stern-equilibrium.json")
 DEFAULT_STERN30_PATH = Path("shared/processed/stern-nsrds30/stern-equilibrium.json")
-
-_FORMULA_NORM = re.compile(r"[^A-Za-z0-9]")
 
 
 @dataclass(frozen=True)
@@ -78,32 +77,61 @@ class SternTable:
             ),
         )
 
-    @staticmethod
-    def _norm_formula(value: Optional[str]) -> Optional[str]:
-        if not value:
-            return None
-        return _FORMULA_NORM.sub("", value)
-
     def match_compound(
         self,
         *,
         compound_id: str,
-        cas: Optional[str],
-        formula: Optional[str],
-        name: Optional[str],
+        cas: Optional[str] = None,
+        formula: Optional[str] = None,
+        name: Optional[str] = None,
+        formulas: Sequence[str] | None = None,
+        names: Sequence[str] | None = None,
     ) -> list[SternEquilibriumRow]:
+        """Match by id/CAS, Hill formula, or Stern metal→salt name expansion."""
+        formula_list = [f for f in [*(formulas or []), formula] if f]
+        name_list = [n for n in [*(names or []), name] if n]
+        want_hills = {
+            key
+            for f in formula_list
+            if (key := CompoundIdentity.hill_key(f)) is not None
+        }
+        want_names = CompoundIdentity.name_aliases(*name_list)
         hits: list[SternEquilibriumRow] = []
-        want_f = self._norm_formula(formula)
+        seen: set[str] = set()
         for row in self.rows:
-            if row.compound_id and row.compound_id == compound_id:
-                hits.append(row)
+            if not SternTable._row_matches(
+                row,
+                compound_id=compound_id,
+                cas=cas,
+                want_hills=want_hills,
+                want_names=want_names,
+            ):
                 continue
-            if cas and row.cas and row.cas == cas:
-                hits.append(row)
+            key = row.salt_id
+            if key in seen:
                 continue
-            if want_f and self._norm_formula(row.formula) == want_f:
-                hits.append(row)
-                continue
-            if name and row.name and row.name.casefold() == name.casefold():
-                hits.append(row)
+            seen.add(key)
+            hits.append(row)
         return hits
+
+    @staticmethod
+    def _row_matches(
+        row: SternEquilibriumRow,
+        *,
+        compound_id: str,
+        cas: Optional[str],
+        want_hills: set[str],
+        want_names: frozenset[str],
+    ) -> bool:
+        if row.compound_id and row.compound_id == compound_id:
+            return True
+        if cas and row.cas and row.cas == cas:
+            return True
+        row_hill = CompoundIdentity.hill_key(row.formula)
+        if row_hill is not None:
+            # Parseable Stern formula → match by composition only (avoid CuSO4←Cu2SO4 via "Copper").
+            return bool(want_hills and row_hill in want_hills)
+        salt_names = CompoundIdentity.stern_salt_names(row.name, row.ref)
+        if want_names and salt_names and (want_names & salt_names):
+            return True
+        return False
