@@ -33,8 +33,10 @@ COMPOUND_DATA_TESTS := /app/tests/chemical_formula/ /app/tests/chemicals_tables/
 	/app/tests/dataset_layout/ /app/tests/compound_data/
 
 .PHONY: compound-data-build compound-data-test compound-data-pubchem pubchem-search \
-	pubchem-decomposition-check compound-data-decomposition-estimate
+	pubchem-decomposition-check compound-data-pubchem-decomposition-apply \
+	compound-data-decomposition-estimate
 DECOMP_ARGS ?=
+PUBCHEM_TD_ARGS ?=
 
 compound-data-build: ## Step 1: build compound JSON from chemicals + Yaws1999, then overlay minerals-thermodynamic [NO_MINERALS=1]
 	@echo "🧪 Building compound data (Yaws1999 + minerals-thermodynamic overlay)..."
@@ -59,6 +61,12 @@ pubchem-decomposition-check: ## Scan catalogue compounds for PubChem decompositi
 	@mkdir -p shared/sources/compound-data/pubchem
 	@docker compose run --rm python python src/scripts/check_pubchem_decomposition.py $(PUBCHEM_ARGS)
 	@echo "✅ Outputs → shared/sources/compound-data/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
+
+compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run"
+	@echo "🧪 Applying PubChem decomposition temperatures $(PUBCHEM_TD_ARGS)..."
+	@mkdir -p tmp/reports/python/compound-data
+	@docker compose run --rm python python src/scripts/apply_pubchem_decomposition_temperatures.py $(PUBCHEM_TD_ARGS)
+	@echo "✅ Report → tmp/reports/python/compound-data/pubchem-decomposition-apply-report.json"
 
 compound-data-decomposition-estimate: ## Write sourced estimatedDecompositionTemperature (NSRDS-21 + Stern); DECOMP_ARGS="--dry-run"
 	@echo "🧪 Estimating decomposition temperatures $(DECOMP_ARGS)..."
