@@ -17,12 +17,14 @@
 - **Compound index:** `shared/processed/compound-data/index.json` (`--index`, required). It gives:
   - the class of every CAS (`compounds` and `byOtherCas`). A CAS the index does not know is `unclassified`; these are unresolved rows without a formula, such as calcium carbide 75-20-7.
   - the records without a CAS (`formula:Ag2S` …, 162). Their Hill formula is searched unless `--no-formulas` is given. The two fractional formulas `AlF3H7O3.5` and `MoO2.75` are skipped.
-- **Output:** `shared/sources/compound-data/pubchem/` (`--out-dir`, `PUBCHEM_DIR`). It is gitignored like the rest of `shared/sources/compound-data/` and holds:
+- **Output:** `shared/sources/compound-data/pubchem/` (`--out-dir` / `--report-dir`, `PUBCHEM_DIR`). It is gitignored like the rest of `shared/sources/compound-data/` and holds:
   - `pubchem-inorganic.jsonl`
   - `pubchem-organic.jsonl`
   - `pubchem-unclassified.jsonl`
+  - `pubchem-references.jsonl`
+  - Td scan: `processed-compounds.json`, `decomposition-temperatures.json` / `.csv`, `failed.log` (`make pubchem-decomposition-check`)
 
-  Each file has one JSON line per query (a CAS, a formula or a name) with everything PubChem gave for it; see [File format](#file-format).
+  Each class file has one JSON line per query (a CAS, a formula or a name) with everything PubChem gave for it; see [File format](#file-format).
 - **Network:** PUG REST `https://pubchem.ncbi.nlm.nih.gov/rest/pug` and PUG View `https://pubchem.ncbi.nlm.nih.gov/rest/pug_view`, through `urllib` (`requests` is not in the image). The client is adapted from `legacy/python_scripts/data_enrichment/pubchem_api_client.py`.
 
 ```mermaid
@@ -329,12 +331,16 @@ The `pubchem/` package under `python/src/` depends only on `chemical_formula`; `
 ```bash
 make pubchem-decomposition-check
 make pubchem-decomposition-check PUBCHEM_ARGS="--limit 20"
+make pubchem-decomposition-check PUBCHEM_ARGS="--retry-failed"
 make pubchem-decomposition-check PUBCHEM_ARGS="--offline-only"
 ```
 
 Walks every compound in `shared/processed/compound-data/index.json` (CAS, else formula, else name)
-through `PubchemSearcher` (stored `pubchem-*.jsonl` first, then live PUG). Reports under
-`tmp/reports/python/pubchem/` (`reports/pubchem/` in the container):
+through `PubchemSearcher` (stored `pubchem-*.jsonl` first, then live PUG). Td scan outputs go in the
+same folder as the class files: `shared/sources/compound-data/pubchem/` (`PUBCHEM_DIR`; gitignored).
+
+`--retry-failed` re-asks only compounds listed in `failed.log` and processed rows whose status is not
+`ok` (`notFound` / `ambiguous` / `charged`), forcing a live refresh of the stored answer.
 
 | File | Meaning |
 |------|---------|
