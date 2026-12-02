@@ -53,8 +53,8 @@ Before any slag viscosity calculation the liquidus temperature must be estimated
 
 - Slag detection & routing: `backend/src/modules/refractory/services/composition/glass-viscosity.service.ts`
 - Iida implementation: `backend/src/modules/refractory/utils/glass-viscosity-iida.ts` (`GlassViscosityIida`)
-- Nakamoto implementation: `backend/src/modules/refractory/constants/viscosity-parameters.ts` (coefficients present) and `utils/glass-viscosity-nakamoto.util.ts` (planned)
-- Liquidus estimation (Mills): `MILLS_LIQUIDUS` in `viscosity-parameters.ts`
+- Nakamoto implementation: `backend/src/modules/refractory/data/viscosity-parameters.data.ts` (`NAKAMOTO_2007` α tables) and `utils/glass-viscosity-nakamoto.ts` (`GlassViscosityNakamoto`)
+- Liquidus estimation (Mills): `MILLS_LIQUIDUS` in `viscosity-parameters.data.ts`
 
 ---
 
@@ -213,67 +213,116 @@ E = 10.29 / (B_i* + 0.31)² + 1.13
 
 ---
 
-## Model B: Nakamoto Viscosity Model (2007)
+## Model B: Nakamoto Structural Viscosity Model (2007 / 2009)
+
+### Provenance note (important)
+
+An earlier draft in this repo documented a **different** formula
+`η = A·T·exp(Σ eᵢ Xᵢ / RT)` with `ln(A) = −20.5 + 0.025 M_avg` and an additive `eᵢ`
+table, citing a **non-existent** ISIJ Int. **47(11):1583–1590** paper. That form does
+**not** appear in the real Nakamoto / Tanaka ISIJ papers and must not be used.
+
+The verified sources (PDFs under `tmp/sources/`; Surya OCR under
+`tmp/reports/python/nakamoto-2007/ocr/` and `…/nakamoto-2009/ocr/`) are:
 
 ### Source
 
-- Nakamoto, H., Kiyose, A., & Tanaka, T. (2007). "A model for estimating the viscosity of multi-component slags containing alkali oxide and calcium fluoride." *ISIJ International*, 47(11), 1583–1590.
-- Tanaka, T., et al. (2004). "Evaluation of Viscosity of Molten Slag with the Concept of Optical Basicity." *Steel Research International*, 75, 238–243.
+- **Nakamoto, M.; Miyabayashi, Y.; Holappa, L.; Tanaka, T.** (2007).
+  “A Model for Estimating Viscosities of Aluminosilicate Melts Containing Alkali Oxides.”
+  *ISIJ International*, **47(10), 1409–1415**. (`RefKey.Nakamoto2007`)
+  — oxide / alkali structural α model (no CaF₂).
+- **Nakamoto, M.; Tanaka, T.; et al.** (2009).
+  “A Model for Estimating the Viscosity of Molten Aluminosilicate Containing CaF₂.”
+  *ISIJ International*, **49(3), 343–348**. (`RefKey.Nakamoto2009`)
+  — same Arrhenius / α framework with O–Ca–F “severance” terms; requires **X(CaO) ≥ X(CaF₂)**.
+
+API key remains `NAKAMOTO_2007` for compatibility; the implemented physics is the
+**2007 structural model**, with the **2009 CaF₂ extension** when CaF₂ is present.
 
 ### Valid Range
 
-- Temperature: 1200–1900°C
-- Best for: CaF₂ > 5% (mould fluxes, ESR slags, high-fluoride refining slags)
-- Upper caution: above 1700°C fluoride volatilisation may change composition in practice
+- Temperature: roughly 1200–1900 °C (paper fits span ~1373–2373 K depending on subsystem)
+- Best for: aluminosilicate melts with alkalis / alkaline earths; CaF₂-bearing mould fluxes
+  when **CaO ≥ CaF₂** (mole)
+- Components treated: SiO₂, Al₂O₃, CaO, MgO, FeO, K₂O, Na₂O, and (2009) CaF₂
+- Upper caution: above ~1700 °C fluoride volatilisation may change composition in practice
+- Not for glasses below liquidus; not for fluoride-dominant melts without a silicate network
 
 ### Formula
 
 ```
-η = A · T · exp(E / RT)
+η = A · exp(E_V / R T)          (Pa·s)
+E_V = E / (1 + Σ_i α_i · N_(NBO+FO)_i + Σ_j α_(j in Al) · N_(Al-BO)_j)
 ```
 
 Where:
-- `T` = temperature in Kelvin
-- `R = 8.314 J/(mol·K)`
-- `E = Σ (eᵢ · Xᵢ)` — activation energy (J/mol)
-- `ln(A) = −20.5 + 0.025 · M_avg` — composition-dependent pre-exponential
-- `M_avg = Σ (Xᵢ · Mᵢ)` — average molar mass of mixture
 
-### Activation Energy Coefficients eᵢ (J/mol)
+- `A = 4.80×10⁻⁸` Pa·s (constant; **not** composition-dependent)
+- `E = 5.21×10⁵` J — activation energy of pure SiO₂
+- `T` in kelvin; `R` = gas constant
+- `N_(NBO+FO)_i` — Susa-style fraction of non-bridging + free oxygen associated with oxide `i`
+- `N_(Al-BO)_j` — fraction of bridging oxygen in Al tetrahedra charge-compensated by cation `j`
+- `α_i`, `α_(j in Al)` — fitted bond-weakness parameters (Table below)
 
-**Source: Nakamoto et al. (2007) Table "Parameters eᵢ for activation energy", ISIJ Int. 47(11).**
+> OCR caveat: Surya sometimes inserts a spurious √ over the α·N sum in Eq. (2)/(4).
+> The printed denominator is **linear** in the α-weighted fractions (confirmed against the
+> PDF text layer / layout). Do **not** take a square root.
 
-| Component | eᵢ (J/mol) | Structural Role |
-|-----------|-----------|----------------|
-| SiO₂      | +154 500 | Primary network former |
-| P₂O₅      | +132 000 | Strong network former |
-| Al₂O₃     | +118 400 | Amphoteric (network builder in basic slags) |
-| ZrO₂      | +92 600  | Weak network former |
-| TiO₂      | +84 100  | Weak network former |
-| B₂O₃      | +68 300  | Network former (low coordination) |
-| Fe₂O₃     | +52 000  | Amphoteric |
-| FeO       | −34 200  | Network modifier |
-| MnO       | −38 600  | Network modifier |
-| MgO       | −45 300  | Network modifier |
-| CaO       | −56 200  | Network modifier |
-| Na₂O      | −75 400  | Strong modifier |
-| K₂O       | −88 100  | Very strong modifier |
-| Li₂O      | −94 500  | Maximum oxide modifier |
-| CaF₂      | −108 200 | Chain terminator (maximum depolymeriser) |
+### Model parameters α (Nakamoto 2007 Table 2 = Nakamoto 2009 Table 1)
 
-**Note on CaF₂ coefficient:** The value −108 200 J/mol is the 2007 revision; earlier Nakamoto (2004) used −72 800. The 2007 value is the current standard for continuous casting system calculations.
+| (MₓOᵧ)ᵢ | αᵢ | Charge-compensating j | α_(j in Al) |
+|---------|-----|------------------------|-------------|
+| CaO | 4.00 | Ca²⁺ | 1.46 |
+| MgO | 3.43 | Mg²⁺ | 1.56 |
+| FeO | 6.05 | Fe²⁺ | 3.15 |
+| K₂O | 6.25 | K⁺ | **−0.69** |
+| Na₂O | 7.35 | Na⁺ | 0.27 |
+| Al₂O₃ | 1.14 | — | — |
+| CaF₂ | **10.8** | — (2009 only; α_CaF₂ / α_CaO = 2.7) | — |
 
-**Note on Fe oxides:** The Fe₂O₃ coefficient (+52 000) is valid under oxidising conditions only. In reducing environments iron exists primarily as FeO, use FeO coefficient instead.
+Larger α lowers viscosity. Negative α_(K in Al) means K⁺-compensated Al–BO **raises** E_V
+relative to the unmodified network (paper discussion of K₂O vs Na₂O quaternary behaviour).
 
----
+### Oxygen fractions without CaF₂ (Nakamoto 2007)
 
-## Alumina Special Handling in High-Acid Slags (Nakamoto)
+Mole fractions: `a = X_SiO₂`, `bᵢ = X_(MₓOᵧ)ᵢ`, `c = X_Al₂O₃`, with `a + Σ bᵢ + c = 1`.
+Basic oxides `i` ∈ {CaO, MgO, FeO, K₂O, Na₂O}. Denominator oxygen-bond total uses
+`n_Total-O / 2 = 2a + Σ bᵢ + 3c` (i.e. fractions below already divide by that).
 
-In highly acidic slags (SiO₂ > 55 mol%), Al₂O₃ behaves more like a network modifier. In this case reduce the Nakamoto eᵢ for Al₂O₃ by 15%:
+| Case | Condition | N_(Al-BO) | N_(NBO+FO) |
+|------|-----------|-----------|------------|
+| Binary SiO₂–basic | `a + bᵢ = 1` | 0 | `bᵢ / (2a + bᵢ)` |
+| Binary SiO₂–Al₂O₃ | `a + c = 1` | 0 | `3c / (2a + 3c)` (Al₂O₃ as modifier; α = α_Al₂O₃) |
+| Ternary, basic-rich | `bᵢ > c` | `4c / (2a + bᵢ + 3c)` | `(bᵢ − c) / (2a + bᵢ + 3c)` |
+| Ternary, Al-rich | `bᵢ < c` | `4bᵢ / (2a + bᵢ + 3c)` | `3(c − bᵢ) / (2a + bᵢ + 3c)` (excess Al as NBO; α = α_Al₂O₃) |
+| Multi, basic-rich | `Σ bᵢ > c` | `4c (bⱼ/Σ bᵢ) / (2a + Σ bᵢ + 3c)` per cation j | `{bᵢ − c (bᵢ/Σ bᵢ)} / (2a + Σ bᵢ + 3c)` per basic i |
+| Multi, Al-rich | `Σ bᵢ < c` | `4bᵢ / (2a + Σ bᵢ + 3c)` per basic i | `3(c − Σ bᵢ) / (2a + Σ bᵢ + 3c)` (one Al NBO term) |
+
+### Oxygen fractions with CaF₂ (Nakamoto 2009)
+
+Applicable only when **`d ≥ e`** (`d = X_CaO`, `e = X_CaF₂`). Other basics
+`bᵢ ∈ {MgO, FeO, K₂O, Na₂O}`; `a + Σ bᵢ + c + d + e = 1`.
+Denom = `2a + Σ bᵢ + 3c + d`.
+
+CaF₂ contributes an O–Ca–F severance term and **reduces** effective Ca available for
+NBO / Al charge compensation by `e`:
 
 ```
-If X_SiO₂ > 0.55 (molar):  e_Al₂O₃_effective = 118400 × 0.85 = 100640 J/mol
+N_(NBO+FO)_CaF₂ = e / Denom                         · α_CaF₂
+N_(Al-BO)_j     = 4c · (bⱼ / (Σ bᵢ + d)) / Denom     · α_(j in Al)   (j = Mg²⁺, Fe²⁺, K⁺, Na⁺)
+N_(Al-BO)_Ca    = 4c · ((d − e) / (Σ bᵢ + d)) / Denom · α_(Ca in Al)
+N_(NBO+FO)_i    = {bᵢ − c · (bᵢ / (Σ bᵢ + d))} / Denom · αᵢ          (i = MgO, FeO, K₂O, Na₂O)
+N_(NBO+FO)_CaO  = {(d − e) − c · ((d − e) / (Σ bᵢ + d))} / Denom · α_CaO
 ```
+
+**Implementation note on charge-share denominator:** the 2009 Al–BO equations clearly use
+`(Σ bᵢ + d)`. Some OCR lines of the NBO equations omit `+ d` inside the `c·(…)` share.
+This project uses **`(Σ bᵢ + d)`** for both Al–BO and NBO shares so that the Ca / other-basic
+partition is consistent with Eqs. (4)–(5). If `Σ bᵢ + (d − e) < c` (Al-rich with fluoride),
+fall back to the 2007 Al-rich branching with denom extended by `+ d` and keep the CaF₂ NBO term.
+
+If `X_CaF₂ > X_CaO`, the 2009 model is **out of range** — warn and do not extrapolate;
+prefer Iida only when CaF₂ is still within its own limit, otherwise `NOT_SUPPORTED` / warning.
 
 ---
 
@@ -321,27 +370,30 @@ interface SlagViscosityResult {
   B_i_simple?: number;
   B_i_star?: number;
   E_activation?: number;
-  // Nakamoto-specific
-  E_total_J_mol?: number;
-  lnA?: number;
-  M_avg?: number;
+  // Nakamoto-specific (structural α model)
+  E_V_J_mol?: number;       // activation energy E_V
+  alphaWeightedSum?: number; // Σ α_i N_(NBO+FO)_i + Σ α_j N_(Al-BO)_j
+  A?: number;               // 4.80e-8 Pa·s
 }
 ```
+
+Legacy fields `E_total_J_mol` / `lnA` / `M_avg` belonged to the discarded additive-`eᵢ`
+draft and must not be reintroduced.
 
 ---
 
 ## Comparison: Iida vs Nakamoto
 
-| Feature | Iida Model | Nakamoto 2007 |
-|---------|-----------|--------------|
-| Primary logic | Modified Basicity Index (B_i*) | Molar bond strength (eᵢ) |
-| CaF₂ treatment | Strong basic modifier (α = 1.20) | Chain terminator (e = −108 200) |
-| Best CaF₂ range | 0–8 mol% | 5–25 mol% |
-| Al₂O₃ treatment | Dynamic α based on basicity | Constant eᵢ (with acid-correction) |
-| Temperature range | 1300–1800°C | 1200–1900°C |
-| Near-liquidus accuracy | Moderate | High (for CaF₂ systems) |
+| Feature | Iida Model | Nakamoto 2007 / 2009 |
+|---------|-----------|----------------------|
+| Primary logic | Modified Basicity Index (B_i*) | Structural α / NBO–FO / Al–BO activation energy |
+| Pre-factor | `A · η₀` with composition-dependent η₀ | Fixed `A = 4.80×10⁻⁸` Pa·s |
+| CaF₂ treatment | Strong basic modifier (α = 1.20) | O–Ca–F severance (α_CaF₂ = 10.8); needs CaO ≥ CaF₂ |
+| Best CaF₂ range | 0–8 mol% | Prefer when CaF₂ ≳ 5–8 mol% and CaO ≥ CaF₂ |
+| Al₂O₃ treatment | Dynamic α based on basicity | Network former when basics suffice; else modifier (α_Al₂O₃ = 1.14) |
+| Temperature range | 1300–1800°C | ~1200–1900°C (subsystem-dependent) |
+| Near-liquidus accuracy | Moderate | Good for fitted aluminosilicate / CaF₂ systems |
 | High-temp stability | Excellent | Good (watch fluoride volatilisation) |
-| Accuracy vs Riboud/Urbain | Superior for Al₂O₃ > 15% or CaF₂ > 5% | Superior for fluoride melts |
 
 ---
 

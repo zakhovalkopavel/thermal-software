@@ -530,58 +530,55 @@ export const IIDA_MODEL = {
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 6. NAKAMOTO 2007 — Fluoride-bearing slag viscosity
+// 6. NAKAMOTO 2007 / 2009 — Structural α slag viscosity
 //
-// Source: Nakamoto, H., Kiyose, A., & Tanaka, T. (2007).
-//   "A model for estimating the viscosity of multi-component slags containing
-//    alkali oxide and calcium fluoride."
-//   ISIJ International, 47(11):1583–1590.
-//   Table: "Parameters eᵢ for activation energy"
+// Sources (RefKey.Nakamoto2007 / RefKey.Nakamoto2009):
+//   Nakamoto, M. et al. (2007). ISIJ International 47(10):1409–1415.  (oxides/alkalis)
+//   Nakamoto, M. et al. (2009). ISIJ International 49(3):343–348.     (CaF₂ extension)
 //
-// Formula: η [Pa·s] = A · T · exp(E / RT)
-//   E = Σ(eᵢ · Xᵢ)         (J/mol, Xᵢ = mole fractions)
-//   ln(A) = −20.5 + 0.025 · M_avg
-//   M_avg = Σ(Xᵢ · Mᵢ)     (g/mol, average molar mass)
-//   R = GAS_CONSTANT_J_MOLK,  T in Kelvin
+// Formula: η [Pa·s] = A · exp(E_V / R T)
+//   E_V = E / (1 + Σ α_i N_(NBO+FO)_i + Σ α_(j in Al) N_(Al-BO)_j)
+//   A = 4.80×10⁻⁸ Pa·s,  E = 5.21×10⁵ J (pure SiO₂)
+//   N fractions from Susa-style composition rules (see Ch. 13)
 //
-// Note on CaF₂: eᵢ = −108 200 J/mol is the 2007 revision (earlier 2004 = −72 800).
-// Note on Fe₂O₃: valid under oxidising conditions only; use FeO in reducing conditions.
-// Note on Al₂O₃ in acid slags: if X_SiO₂ > 0.55, multiply e_Al₂O₃ by 0.85.
-//
-// Valid: T = 1200–1900 °C, CaF₂ > 5 mol%, above liquidus.
+// CaF₂ path (2009) requires X(CaO) ≥ X(CaF₂). α_CaF₂ / α_CaO = 2.7.
+// Valid: T ≈ 1200–1900 °C, above liquidus; CaF₂ ≥ 5 mol% preferred for routing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const NAKAMOTO_2007 = {
-  lnA_intercept: -20.5,
-  lnA_slope:       0.025,
-  /** Activation energy coefficients eᵢ (J/mol) — from ISIJ Int. 47(11) Table */
-  e: {
-    SiO2:  154500,
-    P2O5:  132000,
-    Al2O3: 118400,
-    ZrO2:   92600,
-    TiO2:   84100,
-    B2O3:   68300,
-    Fe2O3:  52000,
-    FeO:   -34200,
-    MnO:   -38600,
-    MgO:   -45300,
-    CaO:   -56200,
-    Na2O:  -75400,
-    K2O:   -88100,
-    Li2O:  -94500,
-    CaF2: -108200,
+  /** Pre-exponential constant (Pa·s) */
+  A: 4.80e-8,
+  /** Activation energy of pure SiO₂ (J) */
+  E_SiO2_J: 5.21e5,
+  /** αᵢ for NBO+FO terms (Table 2 / 2009 Table 1) */
+  alpha: {
+    CaO: 4.00,
+    MgO: 3.43,
+    FeO: 6.05,
+    K2O: 6.25,
+    Na2O: 7.35,
+    Al2O3: 1.14,
+    CaF2: 10.8,
   } as Record<string, number>,
-  /** Molar masses for components in this model (g/mol) — values from COMPOUND_LIBRARY */
+  /** α_(j in Al) keyed by the oxide that supplies charge-compensating cation j */
+  alphaInAl: {
+    CaO: 1.46,
+    MgO: 1.56,
+    FeO: 3.15,
+    K2O: -0.69,
+    Na2O: 0.27,
+  } as Record<string, number>,
+  /** Basic oxides in the 2007 (no-CaF₂) multi-component sum */
+  basicOxides: ['CaO', 'MgO', 'FeO', 'K2O', 'Na2O'] as const,
+  /** Basics other than CaO when CaF₂ path splits CaO out */
+  otherBasicOxides: ['MgO', 'FeO', 'K2O', 'Na2O'] as const,
+  /** Molar masses for components in this model (g/mol) */
   molarMass: molarMassTableGramsPerMol([
-    'SiO2', 'P2O5', 'Al2O3', 'ZrO2', 'TiO2', 'B2O3', 'Fe2O3', 'FeO',
-    'MnO', 'MgO', 'CaO', 'Na2O', 'K2O', 'Li2O', 'CaF2',
+    'SiO2', 'Al2O3', 'CaO', 'MgO', 'FeO', 'K2O', 'Na2O', 'CaF2',
   ]),
-  /** Al₂O₃ correction factor when SiO₂ mole fraction > 0.55 (highly acidic slag) */
-  Al2O3_acid_correction: 0.85,
-  SiO2_acid_threshold:   0.55,
   CaF2_min_mol: 0.05,
   temperatureRange: { min_C: 1200, max_C: 1900 },
-  reference: 'Nakamoto, H., Kiyose, A., & Tanaka, T. (2007). ISIJ International 47(11):1583–1590.',
+  reference:
+    'Nakamoto et al. (2007) ISIJ Int. 47(10):1409–1415; Nakamoto et al. (2009) ISIJ Int. 49(3):343–348.',
 } as const;
 

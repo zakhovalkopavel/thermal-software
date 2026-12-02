@@ -6,6 +6,6 @@ export const VISCOSITY_MODEL_NAMES: Record<ViscosityModel, string> = {
   [ViscosityModel.FLUEGEL_2007]:      'Broad Silicate Glass incl. low-F oxide-fluoride (Fluegel 2007)',
   [ViscosityModel.HETHERINGTON_1964]: 'Pure Fused Silica (Hetherington 1964)',
   [ViscosityModel.IIDA]:              'Industrial Mixed Slag — Iida Model (Iida & Guthrie 1988 / Mills 2011)',
-  [ViscosityModel.NAKAMOTO_2007]:     'Fluoride-Bearing Slag — Nakamoto 2007 (ISIJ Int. 47:1583)',
+  [ViscosityModel.NAKAMOTO_2007]:     'Aluminosilicate / CaF₂ Slag — Nakamoto 2007/2009 (ISIJ Int. 47(10)/49(3))',
   [ViscosityModel.NOT_SUPPORTED]:     'Not Supported — no valid published model',
 };
