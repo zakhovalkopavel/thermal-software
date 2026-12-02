@@ -3,7 +3,8 @@ pubchem.pubchem_decomposition_scan — Walk catalogue compounds and collect PubC
 
 Uses ``PubchemSearcher`` (stored class files first, then live PUG). Successful responses are kept in
 ``processed-compounds.json``; failures are appended to ``failed.log``; every found Td is written at
-once into ``decomposition-temperatures.json`` (+ CSV).
+once into ``decomposition-temperatures.json`` (+ CSV). Defaults live under ``PUBCHEM_DIR``
+(``shared/sources/compound-data/pubchem/``) next to the class jsonl files.
 
 Spec: docs/scripts/PUBCHEM_SPEC.md
 """
@@ -17,7 +18,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from pubchem.constants.pubchem import PUBCHEM_BY_CAS, PUBCHEM_BY_FORMULA, PUBCHEM_BY_NAME, PUBCHEM_OK
+from pubchem.constants.pubchem import (
+    PUBCHEM_BY_CAS,
+    PUBCHEM_BY_FORMULA,
+    PUBCHEM_BY_NAME,
+    PUBCHEM_DECOMPOSITION_TEMPERATURES_CSV,
+    PUBCHEM_DECOMPOSITION_TEMPERATURES_JSON,
+    PUBCHEM_FAILED_LOG,
+    PUBCHEM_OK,
+    PUBCHEM_PROCESSED_COMPOUNDS_FILE,
+)
 from pubchem.decomposition_temperature import DecompositionTemperature
 from pubchem.pubchem_blocked_error import PubchemBlockedError
 from pubchem.pubchem_query import PubchemQuery
@@ -26,10 +36,10 @@ from pubchem.pubchem_searcher import PubchemSearcher
 
 logger = logging.getLogger(__name__)
 
-PROCESSED_FILE = "processed-compounds.json"
-DATASET_JSON = "decomposition-temperatures.json"
-DATASET_CSV = "decomposition-temperatures.csv"
-FAILED_LOG = "failed.log"
+PROCESSED_FILE = PUBCHEM_PROCESSED_COMPOUNDS_FILE
+DATASET_JSON = PUBCHEM_DECOMPOSITION_TEMPERATURES_JSON
+DATASET_CSV = PUBCHEM_DECOMPOSITION_TEMPERATURES_CSV
+FAILED_LOG = PUBCHEM_FAILED_LOG
 
 
 @dataclass(frozen=True)
@@ -53,11 +63,13 @@ class PubchemDecompositionScan:
         *,
         refresh: bool = False,
         offline_only: bool = False,
+        retry_failed: bool = False,
     ) -> None:
         self.searcher = searcher
         self.report_dir = report_dir
         self.refresh = refresh
         self.offline_only = offline_only
+        self.retry_failed = retry_failed
         self.report_dir.mkdir(parents=True, exist_ok=True)
         self.processed_path = report_dir / PROCESSED_FILE
         self.dataset_path = report_dir / DATASET_JSON
@@ -86,15 +98,41 @@ class PubchemDecompositionScan:
         rows.sort(key=lambda row: row.compound_id)
         return rows
 
+    def failed_compound_ids(self) -> set[str]:
+        """Unique compoundIds from ``failed.log`` plus processed rows whose status is not ``ok``."""
+        ids: set[str] = set()
+        if self.failed_path.is_file():
+            for line in self.failed_path.read_text(encoding="utf-8").splitlines():
+                parts = line.split("\t")
+                if len(parts) >= 2 and parts[1].strip():
+                    ids.add(parts[1].strip())
+        for compound_id, meta in self.processed["compounds"].items():
+            if meta.get("status") != PUBCHEM_OK:
+                ids.add(compound_id)
+        return ids
+
     def run(self, compounds: list[CatalogueCompound], *, limit: Optional[int] = None) -> int:
         """
         Scan ``compounds`` (optionally truncated by ``limit``).
 
         Returns a process exit code: 0 done, 1 failures present, 2 PubChem blocked, 130 interrupted.
         """
-        todo = [row for row in compounds if self.refresh or row.compound_id not in self.processed["compounds"]]
+        if self.retry_failed:
+            failed_ids = self.failed_compound_ids()
+            todo = [row for row in compounds if row.compound_id in failed_ids]
+            # Force a live re-ask for stored notFound / ambiguous / charged answers.
+            self.refresh = True
+            logger.info("[pubchem-decomp] Retrying %d failed compound(s)", len(todo))
+        else:
+            todo = [
+                row for row in compounds
+                if self.refresh or row.compound_id not in self.processed["compounds"]
+            ]
         if limit is not None:
             todo = todo[:limit]
+        if not todo:
+            logger.info("[pubchem-decomp] Nothing to scan")
+            return 0
         code = 0
         try:
             for index, row in enumerate(todo, start=1):
