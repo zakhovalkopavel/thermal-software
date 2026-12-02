@@ -9,5 +9,6 @@ export type CompoundSolidBounds = {
   Tmax_K: number | null;
   meltingPoint_K: number | null;
   decompositionTemperature_K: number | null;
+  estimatedDecompositionTemperature_K: number | null;
   message?: string;
 };

@@ -84,4 +84,10 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.Yazhenskikh2007]:     { index: 71, name: 'Yazhenskikh et al. — Thermodynamic assessment of alkali oxide–Al2O3–SiO2 (GTT workshop 2007)', year: '2007' },
   [RefKey.Yazhenskikh2008]:     { index: 72, name: 'Yazhenskikh et al. — Alkali-containing oxide systems (GTT workshop 2008)', year: '2008' },
   [RefKey.Yazhenskikh2009]:     { index: 73, name: 'Yazhenskikh et al. — K2O/Na2O–Al2O3–SiO2 optimisation (GTT workshop 2009)', year: '2009' },
+  [RefKey.NSRDS21]:             { index: 74, name: 'Benson & O’Neal — Kinetic Data on Gas Phase Unimolecular Reactions (NSRDS-NBS 21)', year: '1970', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds21.pdf' },
+  [RefKey.ICTAC2011]:           { index: 75, name: 'Vyazovkin et al. — ICTAC Kinetics Committee recommendations for kinetic computations (2011)', year: '2011', url: 'https://doi.org/10.1016/j.tca.2011.03.034' },
+  [RefKey.ICTAC2022]:           { index: 76, name: 'Vyazovkin et al. — ICTAC recommendations for thermal decomposition kinetics (2022)', year: '2022', url: 'https://doi.org/10.1016/j.tca.2022.179384' },
+  [RefKey.SternNSRDS7]:         { index: 77, name: 'Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 1, Sulfates (NSRDS-NBS 7)', year: '1966', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds7.pdf' },
+  [RefKey.SternNSRDS30]:        { index: 78, name: 'Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 2, Carbonates (NSRDS-NBS 30)', year: '1969', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds30.pdf' },
+  [RefKey.SternNitrates1972]:   { index: 79, name: 'Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites', year: '1972', url: 'https://srd.nist.gov/jpcrdreprint/1.3253104.pdf' },
 };

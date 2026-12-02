@@ -24,11 +24,18 @@ export class CompoundGasConstantsDto {
   normalBoilingPoint_K: number | null;
 
   @ApiProperty({
-    description: 'Thermal decomposition temperature [K] when published',
+    description: 'Experimental thermal decomposition temperature [K] when published',
     nullable: true,
     example: 1200,
   })
   decompositionTemperature_K: number | null;
+
+  @ApiProperty({
+    description: 'Estimated thermal decomposition temperature [K] when published (sourced offline)',
+    nullable: true,
+    example: 900,
+  })
+  estimatedDecompositionTemperature_K: number | null;
 
   @ApiProperty({
     description: 'Lennard-Jones collision diameter σ [Å]',

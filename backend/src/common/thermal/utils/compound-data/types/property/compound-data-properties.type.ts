@@ -9,10 +9,16 @@ export type CompoundDataProperties = {
   /** Normal boiling point [K] */
   boilingPoint?: Values;
   /**
-   * Thermal decomposition temperature [K].
+   * Thermal decomposition temperature [K] (experimental / handbook).
    * When published, phase property windows must not extend above this value.
    */
   decompositionTemperature?: Values;
+  /**
+   * Estimated thermal decomposition temperature [K] from a sourced method
+   * (NSRDS-21 Arrhenius, Stern equilibrium, …). Soft advisory only — never hard-caps Tmax.
+   * Written offline even when `decompositionTemperature` is present (for comparison).
+   */
+  estimatedDecompositionTemperature?: Values;
   /** Density at room temperature [kg/m3] */
   density?: Values;
   /** Enthalpy of fusion [J/mol] */

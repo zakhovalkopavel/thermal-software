@@ -21,7 +21,9 @@ export type GasTemperatureBounds = {
   boilingPoint_K: number | null;
   boilingPointSource: BoilingPointSource | null;
   normalBoilingPoint_K: number | null;
-  /** Thermal decomposition temperature [K] when published (also applied to Tmax). */
+  /** Experimental thermal decomposition temperature [K] when published (also applied to Tmax). */
   decompositionTemperature_K: number | null;
+  /** Sourced estimated Td [K]; soft advisory only (never caps Tmax). */
+  estimatedDecompositionTemperature_K: number | null;
   message?: string;
 }

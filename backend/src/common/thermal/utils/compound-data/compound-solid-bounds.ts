@@ -44,9 +44,15 @@ export class CompoundSolidBounds {
         .join(' ');
     }
     const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
+    const estimatedDecompositionTemperature_K =
+      CompoundDecomposition.estimatedTemperature_K(record);
     const TmaxBeforeTd = Tmax_K;
     const cappedTmax = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
-    message = [message, CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K)]
+    message = [
+      message,
+      CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K),
+      CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
+    ]
       .filter(Boolean)
       .join(' ') || undefined;
     const TmaxFinal = cappedTmax;
@@ -71,6 +77,7 @@ export class CompoundSolidBounds {
       Tmax_K: capable ? TmaxFinal : null,
       meltingPoint_K,
       decompositionTemperature_K,
+      estimatedDecompositionTemperature_K,
       ...(message ? { message } : {}),
     };
   }
