@@ -131,7 +131,7 @@ Calculates glass viscosity at a given temperature. Automatically selects the bes
 | Pure fused silica | `HETHERINGTON_1964` | SiO₂ > 99 wt% |
 | Soda-lime-silica (SiO₂ 60–77%, Na₂O 10–17%) | `LAKATOS_1976` | Tightest accuracy, σ ≈ 3–5°C |
 | Broad oxide glass (borosilicate, lead, etc.) | `FLUEGEL_2007` | SiO₂ 43–89 mol%, ~50 components |
-| Industrial slag (CaO > 30%, SiO₂ < 40%) | `IIDA` (NAKAMOTO_2007 for high CaF₂) | Iida primary; Nakamoto preferred/used for high CaF₂ (>8 mol%) |
+| Industrial slag (CaO > 30%, SiO₂ < 40%) | `IIDA` (`NAKAMOTO_2007` for high CaF₂) | Iida primary; Nakamoto 2007/2009 structural α preferred when CaF₂ > 8 mol% (requires CaO ≥ CaF₂) |
 | Pure fluoride glass | `NOT_SUPPORTED` | No valid published model |
 
 **Request body:**

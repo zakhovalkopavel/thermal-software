@@ -304,6 +304,18 @@ class SternDatasetBuilder:
         if section.formula and "text" in section.formula.casefold():
             section.formula = re.sub(r"[^A-Za-z0-9]", "", section.formula)
             section.formula = section.formula.replace("text", "")
+        # Copper NSRDS-7: incidental Cu2SO4 mention; tables are CuSO4.
+        if section.formula == "Cu2SO4" and re.search(
+            r"Decomposition\s+of\s+CuSO4",
+            raw,
+            re.IGNORECASE,
+        ):
+            section.formula = "CuSO4"
+            section.reaction = (
+                "CuSO4(s) = MO(s) + SO2(g) + 1/2 O2(g) "
+                "(and SO3 channel; Stern NSRDS-7)"
+            )
+            section.salt_id = "copper-cuso4"
 
     @staticmethod
     def _scope_element_text(

@@ -86,7 +86,7 @@ When consuming Lakatos isokom temperatures, the viscosity values must be convert
 
 ### Out of Scope
 - Pure oxide systems (binary or ternary phase diagrams)
-- Slag systems (high FeO, high CaO without SiO₂ network) — see [Chapter 13](./chapter-13-slags-fluoride.md) for the Iida and Nakamoto 2007 models
+- Slag systems (high FeO, high CaO without SiO₂ network) — see [Chapter 13](./chapter-13-slags-fluoride.md) for the Iida and Nakamoto 2007/2009 structural α models
 - Phosphate glasses (PO₄ network)
 - Metallic glasses
 - Temperatures above 1600°C or below 400°C for silicate glasses

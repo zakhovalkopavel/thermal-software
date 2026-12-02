@@ -23,11 +23,11 @@ export type SlagViscosityResult = {
   alpha_Al2O3?: number;
   /** Activation energy factor E (Iida) */
   E_activation?: number;
-  // ─── Nakamoto-specific ───────────────────────────────────────────────────
-  /** Total activation energy E = Σ(eᵢ·Xᵢ) in J/mol (Nakamoto) */
-  E_total_J_mol?: number;
-  /** ln(A) pre-exponential (Nakamoto) */
-  lnA?: number;
-  /** Average molar mass M_avg (Nakamoto) */
-  M_avg?: number;
+  // ─── Nakamoto-specific (structural α model) ──────────────────────────────
+  /** Activation energy E_V (J) */
+  E_V_J_mol?: number;
+  /** Σ α_i N_(NBO+FO)_i + Σ α_(j in Al) N_(Al-BO)_j */
+  alphaWeightedSum?: number;
+  /** Pre-exponential A (Pa·s), fixed 4.80×10⁻⁸ */
+  A?: number;
 };

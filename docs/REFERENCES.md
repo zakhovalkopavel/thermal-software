@@ -141,6 +141,8 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 77 | `SternNSRDS7`    | Stern, K.H.; Weise, E.L. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 1, Sulfates*. NSRDS-NBS 7, National Bureau of Standards, 1966. Equilibrium decomposition pressures for sulfates. URL: https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds7.pdf |
 | 78 | `SternNSRDS30`   | Stern, K.H.; Weise, E.L. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 2, Carbonates*. NSRDS-NBS 30, National Bureau of Standards, 1969. Equilibrium P_CO₂(T) for carbonates. URL: https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds30.pdf |
 | 79 | `SternNitrates1972` | Stern, K.H. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 3, Nitrates and Nitrites*. J. Phys. Chem. Ref. Data 1(3), 747–772, 1972. URL: https://srd.nist.gov/jpcrdreprint/1.3253104.pdf |
+| 80 | `Nakamoto2007`   | Nakamoto, M.; Miyabayashi, Y.; Holappa, L.; Tanaka, T. — A Model for Estimating Viscosities of Aluminosilicate Melts Containing Alkali Oxides. ISIJ International 47(10), 1409–1415, 2007. Structural α / NBO–FO / Al–BO viscosity model; A = 4.80×10⁻⁸ Pa·s; E = 5.21×10⁵ J. DOI: https://doi.org/10.2355/isijinternational.47.1409 |
+| 81 | `Nakamoto2009`   | Nakamoto, M.; Tanaka, T.; et al. — A Model for Estimating the Viscosity of Molten Aluminosilicate Containing CaF₂. ISIJ International 49(3), 343–348, 2009. Extends the 2007 structural α model with α_CaF₂ = 10.8 (α_CaF₂/α_CaO = 2.7); requires X(CaO) ≥ X(CaF₂). DOI: https://doi.org/10.2355/isijinternational.49.343 |
 
 <!-- references:end -->
 

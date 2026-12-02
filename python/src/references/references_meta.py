@@ -99,4 +99,6 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.SternNSRDS7:         {'index': 77, 'name': 'Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 1, Sulfates (NSRDS-NBS 7)', 'year': '1966', 'url': 'https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds7.pdf'},
     RefKey.SternNSRDS30:        {'index': 78, 'name': 'Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 2, Carbonates (NSRDS-NBS 30)', 'year': '1969', 'url': 'https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds30.pdf'},
     RefKey.SternNitrates1972:   {'index': 79, 'name': 'Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites', 'year': '1972', 'url': 'https://srd.nist.gov/jpcrdreprint/1.3253104.pdf'},
+    RefKey.Nakamoto2007:        {'index': 80, 'name': 'Nakamoto et al. — Viscosities of aluminosilicate melts containing alkali oxides (ISIJ Int. 47(10))', 'year': '2007', 'url': 'https://doi.org/10.2355/isijinternational.47.1409'},
+    RefKey.Nakamoto2009:        {'index': 81, 'name': 'Nakamoto et al. — Viscosity of molten aluminosilicate containing CaF₂ (ISIJ Int. 49(3))', 'year': '2009', 'url': 'https://doi.org/10.2355/isijinternational.49.343'},
 }
