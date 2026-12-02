@@ -241,12 +241,33 @@ API key remains `NAKAMOTO_2007` for compatibility; the implemented physics is th
 
 ### Valid Range
 
-- Temperature: roughly 1200–1900 °C (paper fits span ~1373–2373 K depending on subsystem)
+- **Temperature (from 2007 Table 1 fit data):** **1100–2100 °C** (1373–2373 K envelope across
+  binary/ternary subsystems). Subsystem fits are narrower (e.g. SiO₂–FeO only to ~1450 °C;
+  SiO₂–Al₂O₃ from ~1700 °C). Outside 1100–2100 °C → `OUT_OF_RANGE` warning.
 - Best for: aluminosilicate melts with alkalis / alkaline earths; CaF₂-bearing mould fluxes
-  when **CaO ≥ CaF₂** (mole)
-- Components treated: SiO₂, Al₂O₃, CaO, MgO, FeO, K₂O, Na₂O, and (2009) CaF₂
+  when **CaO ≥ CaF₂** (mole) after fluoride remapping
+- Components treated after remap: SiO₂, Al₂O₃, CaO, MgO, FeO, K₂O, Na₂O, CaF₂
 - Upper caution: above ~1700 °C fluoride volatilisation may change composition in practice
 - Not for glasses below liquidus; not for fluoride-dominant melts without a silicate network
+
+### Fluoride remapping (NaF, KF, … → CaF₂ + free oxide)
+
+Nakamoto 2009 is formulated in **CaF₂** and free oxides (O–Ca–F severance). Other fluorides
+in the input are rewritten on a molar exchange basis that consumes free CaO:
+
+| Source | Exchange (per 1 mol source) |
+|--------|-----------------------------|
+| CaF₂ | unchanged |
+| NaF | ½ CaO → ½ Na₂O + ½ CaF₂ |
+| KF | ½ CaO → ½ K₂O + ½ CaF₂ |
+| LiF | ½ CaO → ½ Li₂O + ½ CaF₂ (Li₂O then dropped — not in α table) |
+| MgF₂ | 1 CaO → 1 MgO + 1 CaF₂ |
+| AlF₃ | 1½ CaO → ½ Al₂O₃ + 1½ CaF₂ |
+| F (elemental) | ½ CaO → ½ CaF₂ |
+
+If free CaO is insufficient for the full exchange, convert proportionally and warn about residual
+fluoride. Model selection uses the **CaF₂-equivalent** mole fraction (all F counted as CaF₂)
+for the Iida / Nakamoto routing thresholds.
 
 ### Formula
 
@@ -337,7 +358,7 @@ prefer Iida only when CaF₂ is still within its own limit, otherwise `NOT_SUPPO
 | Below liquidus | T ≤ T_liq | `UNDEFINED` — do not calculate |
 | Near liquidus | T_liq < T ≤ T_liq + 50 K | Calculate + `NEAR_LIQUIDUS` warning |
 | Iida max | T > 1800°C | `OUT_OF_RANGE` warning (Iida) |
-| Nakamoto max | T > 1900°C | `OUT_OF_RANGE` warning (Nakamoto) |
+| Nakamoto max | T > 2100°C | `OUT_OF_RANGE` warning (Nakamoto; 2007 Table 1 envelope) |
 | Fluoride volatilisation | T > 1700°C with CaF₂ present | `FLUORIDE_VOLATILISATION` warning |
 
 ### Inverse Calculation (Temperature from Target Viscosity)
@@ -391,7 +412,7 @@ draft and must not be reintroduced.
 | CaF₂ treatment | Strong basic modifier (α = 1.20) | O–Ca–F severance (α_CaF₂ = 10.8); needs CaO ≥ CaF₂ |
 | Best CaF₂ range | 0–8 mol% | Prefer when CaF₂ ≳ 5–8 mol% and CaO ≥ CaF₂ |
 | Al₂O₃ treatment | Dynamic α based on basicity | Network former when basics suffice; else modifier (α_Al₂O₃ = 1.14) |
-| Temperature range | 1300–1800°C | ~1200–1900°C (subsystem-dependent) |
+| Temperature range | 1300–1800°C | 1100–2100°C (2007 Table 1 envelope) |
 | Near-liquidus accuracy | Moderate | Good for fitted aluminosilicate / CaF₂ systems |
 | High-temp stability | Excellent | Good (watch fluoride volatilisation) |
 

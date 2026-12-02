@@ -40,7 +40,7 @@
 | SiO₂ 60–77%, Na₂O 10–17%, SLS components only | Lakatos 1976 | VTF (direct — Table 6) |
 | Broad silicate oxide glass | Fluegel 2007 | VTF (via isokom) |
 | Industrial slag, CaF₂ ≤ 8 mol% | Iida | Modified Weymann-Frenkel |
-| Fluoride-bearing slag, CaF₂ > 5 mol% (CaO ≥ CaF₂) | Nakamoto 2007/2009 | Structural α Arrhenius |
+| Fluoride-bearing slag, CaF₂-eq > 8 mol% (CaO ≥ CaF₂ after F remap) | Nakamoto 2007/2009 | Structural α Arrhenius |
 | Pure fluoride glass (ZBLAN-type) | NOT_SUPPORTED | — |
 
 > **Lakatos Table 7** (isokom regression) is retained as a scientific illustration tool
