@@ -36,6 +36,8 @@ export class CompoundGasConstants {
       meltingPoint_K: CompoundGasConstants.firstNumeric(properties.meltingPoint),
       normalBoilingPoint_K: CompoundGasConstants.firstNumeric(properties.boilingPoint),
       decompositionTemperature_K: CompoundDecomposition.temperature_K(record),
+      estimatedDecompositionTemperature_K:
+        CompoundDecomposition.estimatedTemperature_K(record),
       collisionDiameter_A: sigma ? sigma.value * 1e10 : null,
       epsilonToKb_K: epsilon ? epsilon.value : null,
       stockmayerDelta: critical.stockmayerDelta ?? null,
@@ -58,6 +60,7 @@ export class CompoundGasConstants {
       meltingPoint_K: null,
       normalBoilingPoint_K: null,
       decompositionTemperature_K: null,
+      estimatedDecompositionTemperature_K: null,
       collisionDiameter_A: compound.collisionDiameter ?? null,
       epsilonToKb_K: compound.epsilonToKb ?? null,
       stockmayerDelta: compound.stockmayerDelta ?? null,

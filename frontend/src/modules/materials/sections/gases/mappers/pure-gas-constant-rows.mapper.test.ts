@@ -10,6 +10,7 @@ const N2: GasCompoundConstants = {
   meltingPoint_K: 63.15,
   normalBoilingPoint_K: 77.35,
   decompositionTemperature_K: null,
+  estimatedDecompositionTemperature_K: null,
   collisionDiameter_A: 3.667,
   epsilonToKb_K: 99.8,
   stockmayerDelta: null,
@@ -36,6 +37,15 @@ describe('gases › pure-gas-constant-rows', () => {
     const withTd: GasCompoundConstants = { ...N2, decompositionTemperature_K: 1200 };
     const rows = toPureGasConstantRows({ N2: withTd }, ['N2']);
     expect(rows.find((row) => row.label === 'Td')).toMatchObject({ N2: 1200, unit: 'K' });
+  });
+
+  it('shows Td (est.) when estimated decomposition temperature is published', () => {
+    const withEst: GasCompoundConstants = {
+      ...N2,
+      estimatedDecompositionTemperature_K: 900,
+    };
+    const rows = toPureGasConstantRows({ N2: withEst }, ['N2']);
+    expect(rows.find((row) => row.label === 'Td (est.)')).toMatchObject({ N2: 900, unit: 'K' });
   });
 
   it('leaves missing gases blank', () => {

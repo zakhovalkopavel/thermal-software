@@ -278,6 +278,11 @@ gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidD
 (`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
 When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
 at Td (`CompoundDecomposition`) so UI / calculators do not offer properties above decomposition.
+`properties.estimatedDecompositionTemperature` (written offline from sourced methods such as
+NSRDS-21 Arrhenius; see [`DECOMPOSITION_TEMPERATURE_ESTIMATION.md`](../algorithms/DECOMPOSITION_TEMPERATURE_ESTIMATION.md))
+is exposed as `estimatedDecompositionTemperature_K` on gas/liquid/solid bounds and gas-constants for
+comparison with experimental Td. It is a **soft** advisory only — it never hard-caps `Tmax`.
+A soft message is attached when the estimate is published.
 
 **Solids are not fluids.** Calculator / Other-materials solid Cp and optional λ use
 `SolidPropertyService` and `POST /thermodynamics/solid/*` — see
@@ -305,11 +310,11 @@ exist). `CompoundFluidPropsService` soft-fails missing Cp / μ / λ as NaN so fl
 endpoints still return the published properties (e.g. ammonium carbamate gas μ, liquid μ/λ).
 
 `CompoundGasConstants.forCompound(id)` and `GET /compounds/:id/gas-constants` return T-independent
-gas scalars (M, Tm, normal Tb ≈1 atm, Td when published, LJ σ/ε/kB, Stockmayer δ, critical props,
-acentric factor, dipole, gas-phase ΔHf°298 / ΔGf°298). Registry keys and catalogue ids resolve like
-gas-bounds; composition fluids such as `air` map from `FLUID_REGISTRY`. Null when unpublished.
-Pressure-dependent \(T_b(P)\) remains on gas-bounds only. The constants table omits rows that are
-null for every shown species (so Td appears only when decomposition temperature exists).
+gas scalars (M, Tm, normal Tb ≈1 atm, Td and Td (est.) when published, LJ σ/ε/kB, Stockmayer δ,
+critical props, acentric factor, dipole, gas-phase ΔHf°298 / ΔGf°298). Registry keys and catalogue
+ids resolve like gas-bounds; composition fluids such as `air` map from `FLUID_REGISTRY`. Null when
+unpublished. Pressure-dependent \(T_b(P)\) remains on gas-bounds only. The constants table omits
+rows that are null for every shown species (so Td / Td (est.) appear only when published).
 
 When no NASA key is set but `enthalpyFormation298`, `entropy298` and Cp exist,
 `enthalpy` / `entropy` / `gibbsEnergy` use `SolidThermoFromCp` at

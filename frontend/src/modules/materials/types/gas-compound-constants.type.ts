@@ -6,6 +6,7 @@ export type GasCompoundConstants = {
   meltingPoint_K: number | null;
   normalBoilingPoint_K: number | null;
   decompositionTemperature_K: number | null;
+  estimatedDecompositionTemperature_K: number | null;
   collisionDiameter_A: number | null;
   epsilonToKb_K: number | null;
   stockmayerDelta: number | null;

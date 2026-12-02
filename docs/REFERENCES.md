@@ -135,6 +135,12 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 71 | `Yazhenskikh2007` | Yazhenskikh, E.; Hack, K.; Müller, M. — GTT workshop slides (2007). Associate-species slag model for Me2O–Al2O3–SiO2 (Me=Na,K). Staging from OCR of `EYazhenskikh07.pdf` (species inventory; numeric L not printed). |
 | 72 | `Yazhenskikh2008` | Yazhenskikh, E.; Hack, K.; Müller, M. — GTT workshop slides (2008). Alkali oxide–silicate–aluminate assessments. Source `Yazhenskikh_2008.pdf`. |
 | 73 | `Yazhenskikh2009` | Yazhenskikh, E.; Hack, K.; Müller, M. — GTT workshop slides (2009). Optimisation of Na2O–Al2O3–SiO2 / K2O–Al2O3–SiO2 solutions. Source `Yazhenskikh_2009.pdf`. |
+| 74 | `NSRDS21`        | Benson, S.W.; O’Neal, H.E. — *Kinetic Data on Gas Phase Unimolecular Reactions*. NSRDS-NBS 21, National Bureau of Standards, 1970. Preferred Arrhenius log₁₀ A [s⁻¹] and E for homogeneous gas-phase unimolecular reactions. URL: https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds21.pdf. Local PDF: `tmp/sources/nbsnsrds21.pdf`; OCR rows → `shared/processed/nsrds21/nsrds21-arrhenius.json`. |
+| 75 | `ICTAC2011`      | Vyazovkin, S. et al. — *ICTAC Kinetics Committee recommendations for performing kinetic computations on thermal analysis data*. Thermochim. Acta 520, 1–19, 2011. DOI: 10.1016/j.tca.2011.03.034. Multi-heating-rate / isoconversional policy for measured kinetics. |
+| 76 | `ICTAC2022`      | Vyazovkin, S. et al. — *ICTAC Kinetics Committee recommendations for analysis of thermal decomposition kinetics*. Thermochim. Acta 719, 179384, 2022. DOI: 10.1016/j.tca.2022.179384. Stability is kinetic at stated conditions of interest; a lone DSC onset is not sufficient. |
+| 77 | `SternNSRDS7`    | Stern, K.H.; Weise, E.L. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 1, Sulfates*. NSRDS-NBS 7, National Bureau of Standards, 1966. Equilibrium decomposition pressures for sulfates. URL: https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds7.pdf |
+| 78 | `SternNSRDS30`   | Stern, K.H.; Weise, E.L. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 2, Carbonates*. NSRDS-NBS 30, National Bureau of Standards, 1969. Equilibrium P_CO₂(T) for carbonates. URL: https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds30.pdf |
+| 79 | `SternNitrates1972` | Stern, K.H. — *High Temperature Properties and Decomposition of Inorganic Salts, Part 3, Nitrates and Nitrites*. J. Phys. Chem. Ref. Data 1(3), 747–772, 1972. URL: https://srd.nist.gov/jpcrdreprint/1.3253104.pdf |
 
 <!-- references:end -->
 

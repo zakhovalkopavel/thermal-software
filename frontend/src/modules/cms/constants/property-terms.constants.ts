@@ -149,8 +149,15 @@ export const PROPERTY_TERMS = {
   decompositionTemperature: {
     id: 'decompositionTemperature',
     symbol: 'Td',
-    tooltip: 'Thermal decomposition temperature [K] (constants table; caps property windows)',
+    tooltip: 'Experimental thermal decomposition temperature [K] (constants table; hard-caps property windows)',
     anchorId: 'prop-td',
+  },
+  estimatedDecompositionTemperature: {
+    id: 'estimatedDecompositionTemperature',
+    symbol: 'Td (est.)',
+    tooltip:
+      'Estimated thermal decomposition temperature [K] from a sourced offline method (soft advisory; does not cap windows)',
+    anchorId: 'prop-td-est',
   },
   lennardJonesSigma: {
     id: 'lennardJonesSigma',

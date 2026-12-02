@@ -15,7 +15,9 @@ export type SolidTemperatureBounds = {
   /** Upper bound: melting point, else solid Cp equation ceiling. */
   Tmax_K: number | null;
   meltingPoint_K: number | null;
-  /** Thermal decomposition temperature [K] when published (also applied to Tmax). */
+  /** Experimental thermal decomposition temperature [K] when published (also applied to Tmax). */
   decompositionTemperature_K: number | null;
+  /** Sourced estimated Td [K]; soft advisory only (never caps Tmax). */
+  estimatedDecompositionTemperature_K: number | null;
   message?: string;
 };
