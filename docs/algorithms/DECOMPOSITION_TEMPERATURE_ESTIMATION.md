@@ -16,6 +16,10 @@ advisory and is stored even when experimental Td exists (for comparison).
 
 Published measured value → `decompositionTemperature` → hard `capTmax`.
 
+PubChem scan (`make pubchem-decomposition-check` → `decomposition-temperatures.json`) is applied
+offline by `make compound-data-pubchem-decomposition-apply`: Td [K] plus source `texts` as
+`citation` (`ref: "pubchemDecomposition"`). Handbook rows from other refs are kept alongside.
+
 ### 2. Arrhenius isokinetic \(T\) (organics)
 
 \[
@@ -73,6 +77,9 @@ Soft message (backend): properties above estimated Td are unreliable; limit is e
 ## Commands
 
 ```bash
+make pubchem-decomposition-check
+make compound-data-pubchem-decomposition-apply
+make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--dry-run"
 make stern-nsrds-ocr-smoke SOURCE=30
 make stern-nsrds-ocr SOURCE=30 BACKEND=modal
 make stern-nsrds-ocr SOURCE=7 BACKEND=modal
@@ -81,4 +88,5 @@ make compound-data-decomposition-estimate
 make compound-data-decomposition-estimate DECOMP_ARGS="--dry-run"
 ```
 
-Report: `tmp/reports/python/compound-data/decomposition-estimate-report.json`.
+Reports: `tmp/reports/python/compound-data/pubchem-decomposition-apply-report.json`,
+`tmp/reports/python/compound-data/decomposition-estimate-report.json`.

@@ -23,6 +23,7 @@
   - `pubchem-unclassified.jsonl`
   - `pubchem-references.jsonl`
   - Td scan: `processed-compounds.json`, `decomposition-temperatures.json` / `.csv`, `failed.log` (`make pubchem-decomposition-check`)
+  - Td apply into compound-data: `make compound-data-pubchem-decomposition-apply` (writes `properties.decompositionTemperature` + PubChem texts as `citation`)
 
   Each class file has one JSON line per query (a CAS, a formula or a name) with everything PubChem gave for it; see [File format](#file-format).
 - **Network:** PUG REST `https://pubchem.ncbi.nlm.nih.gov/rest/pug` and PUG View `https://pubchem.ncbi.nlm.nih.gov/rest/pug_view`, through `urllib` (`requests` is not in the image). The client is adapted from `legacy/python_scripts/data_enrichment/pubchem_api_client.py`.
@@ -321,9 +322,10 @@ The `pubchem/` package under `python/src/` depends only on `chemical_formula`; `
   - `python/src/scripts/fetch_pubchem_identifiers.py`
   - `python/src/scripts/pubchem_search.py`
   - `python/src/scripts/check_pubchem_decomposition.py` — catalogue scan for decomposition Td
+  - `python/src/scripts/apply_pubchem_decomposition_temperatures.py` — apply scan Td into compound-data
   - `python/src/scripts/extract_phase_diagram.py new --pubchem`
 - **Make:**
-  - `scripts/make.d/11-compound-data.mk`: targets `compound-data-pubchem`, `pubchem-search` (`Q=…` or `QUERY_FILE=…`), `pubchem-decomposition-check` (`PUBCHEM_ARGS="--limit 20"` / `--offline-only` / `--refresh`).
+  - `scripts/make.d/11-compound-data.mk`: targets `compound-data-pubchem`, `pubchem-search` (`Q=…` or `QUERY_FILE=…`), `pubchem-decomposition-check` (`PUBCHEM_ARGS="--limit 20"` / `--offline-only` / `--refresh`), `compound-data-pubchem-decomposition-apply` (`PUBCHEM_TD_ARGS="--dry-run"`).
   - `scripts/make.d/09-phase-diagrams.mk`: `pd-new PUBCHEM=1`.
 
 ### Catalogue decomposition scan
@@ -351,6 +353,25 @@ same folder as the class files: `shared/sources/compound-data/pubchem/` (`PUBCHE
 
 `DecompositionTemperature` parses the Experimental Properties **Decomposition** heading (and Melting /
 Boiling strings that mention decomposition). Temperatures are converted to kelvin (°C / °F / K).
+
+### Apply Td into compound-data
+
+```bash
+make compound-data-pubchem-decomposition-apply
+make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--dry-run"
+```
+
+Reads `decomposition-temperatures.json` and writes Algorithm 1 experimental
+`properties.decompositionTemperature` onto matching catalogue compounds:
+
+- primary + alternate Td values [K]
+- PubChem narrative `texts[]` joined on the primary value's `citation`
+- `ref: "pubchemDecomposition"` (stable scan tag; does not replace non-PubChem handbook Td rows)
+- updates `index.json` property/ref lists
+
+Report: `tmp/reports/python/compound-data/pubchem-decomposition-apply-report.json`.
+Does not write `estimatedDecompositionTemperature` (that is NSRDS/Stern via
+`make compound-data-decomposition-estimate`).
 
 ## Tests
 
