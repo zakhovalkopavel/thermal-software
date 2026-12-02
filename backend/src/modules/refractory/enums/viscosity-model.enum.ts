@@ -29,7 +29,8 @@ export enum ViscosityModel {
    *  CaF₂ extension ISIJ Int. 49(3):343–348, 2009).
    *  η = A · exp(E_V / RT) with fixed A = 4.80×10⁻⁸ Pa·s;
    *  E_V from α-weighted NBO+FO / Al–BO fractions (Susa-style).
-   *  Valid for: aluminosilicate slags; CaF₂ path needs CaO ≥ CaF₂; T ≈ 1200–1900 °C, above liquidus.
+   *  Valid for: aluminosilicate slags; CaF₂ path needs CaO ≥ CaF₂ after F→CaF₂ remap;
+   *  T = 1100–2100 °C (2007 Table 1 envelope), above liquidus.
    *  Preferred over Iida when CaF₂ > 8 mol% or fluoride is the primary flux.
    *  NOT for glasses below liquidus — no softening/annealing points. */
   NAKAMOTO_2007 = 'NAKAMOTO_2007',

@@ -6,13 +6,15 @@
  *
  * Refs: Nakamoto et al., ISIJ Int. 47(10):1409–1415 (2007);
  *       Nakamoto et al., ISIJ Int. 49(3):343–348 (2009, CaF₂).
- * Valid: T ≈ 1200–1900 °C, above liquidus; CaF₂ path needs X(CaO) ≥ X(CaF₂).
+ * Valid: T 1100–2100 °C (2007 Table 1 envelope), above liquidus;
+ * CaF₂ path needs X(CaO) ≥ X(CaF₂) after fluoride remapping.
  * Stateless — no DI.
  */
 
 import { NAKAMOTO_2007 } from '../data/viscosity-parameters.data';
 import type { SlagViscosityResult } from '../types';
 import { GlassViscosityIida } from './glass-viscosity-iida';
+import { NakamotoFluorideRemap } from './nakamoto-fluoride-remap';
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 import { celsiusToKelvin } from '../../../common/thermal/utils/temperature';
 
@@ -35,7 +37,22 @@ export class GlassViscosityNakamoto {
     const warnings: string[] = [];
     const T_K = celsiusToKelvin(temperature_C);
 
-    const T_liq = GlassViscosityIida.estimateLiquidusMills(comp_wt_pct);
+    const remap = NakamotoFluorideRemap.remapToOxideCaF2Basis(comp_wt_pct);
+    warnings.push(...remap.warnings);
+    const remapped = remap.composition_wt_pct;
+
+    if (temperature_C < NAKAMOTO_2007.temperatureRange.min_C) {
+      warnings.push(
+        `T = ${temperature_C} °C below Nakamoto valid range (${NAKAMOTO_2007.temperatureRange.min_C} °C)`,
+      );
+    }
+    if (temperature_C > NAKAMOTO_2007.temperatureRange.max_C) {
+      warnings.push(
+        `T = ${temperature_C} °C above Nakamoto valid range (${NAKAMOTO_2007.temperatureRange.max_C} °C)`,
+      );
+    }
+
+    const T_liq = GlassViscosityIida.estimateLiquidusMills(remapped);
     const thermalState =
       temperature_C <= T_liq      ? 'BELOW_LIQUIDUS' :
       temperature_C <= T_liq + 50 ? 'NEAR_LIQUIDUS'  : 'ABOVE_LIQUIDUS';
@@ -59,23 +76,13 @@ export class GlassViscosityNakamoto {
         `T = ${temperature_C} °C is within 50 K of estimated liquidus (${T_liq.toFixed(0)} °C) — near-liquidus region, accuracy reduced`,
       );
     }
-    if (temperature_C < NAKAMOTO_2007.temperatureRange.min_C) {
-      warnings.push(
-        `T = ${temperature_C} °C below Nakamoto valid range (${NAKAMOTO_2007.temperatureRange.min_C} °C)`,
-      );
-    }
-    if (temperature_C > NAKAMOTO_2007.temperatureRange.max_C) {
-      warnings.push(
-        `T = ${temperature_C} °C above Nakamoto valid range (${NAKAMOTO_2007.temperatureRange.max_C} °C)`,
-      );
-    }
-    if (temperature_C > 1700 && (comp_wt_pct['CaF2'] ?? 0) > 0) {
+    if (temperature_C > 1700 && (remapped['CaF2'] ?? 0) > 0) {
       warnings.push(
         `T = ${temperature_C} °C > 1700 °C with CaF₂ present — fluoride volatilisation may change actual composition`,
       );
     }
 
-    const { X, ignored } = GlassViscosityNakamoto.toMoleFractions(comp_wt_pct);
+    const { X, ignored } = GlassViscosityNakamoto.toMoleFractions(remapped);
     if (ignored.length > 0) {
       warnings.push(
         `Components not modelled by Nakamoto 2007/2009: ${ignored.join(', ')} — excluded from calculation`,

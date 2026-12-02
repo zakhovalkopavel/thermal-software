@@ -142,7 +142,8 @@ Display names live in `constants/viscosity-model-names.constants.ts` (`VISCOSITY
 |----------------|--------|--------------|
 | `GlassViscosityIida.estimateLiquidusMills` | ✅ Complete | Ch. 13 — liquidus safety guard |
 | `GlassViscosityIida.calcIidaViscosity` | ✅ Complete | Ch. 13 |
-| `GlassViscosityNakamoto.calcNakamotoViscosity` | ✅ Complete | Ch. 13 — structural α model (2007 + 2009 CaF₂) |
+| `GlassViscosityNakamoto.calcNakamotoViscosity` | ✅ Complete | Ch. 13 — structural α (2007 + 2009); F→CaF₂ remap; T 1100–2100 °C |
+| `NakamotoFluorideRemap` | ✅ Complete | Ch. 13 — NaF/KF/…/F → CaF₂ + free oxide |
 
 ---
 

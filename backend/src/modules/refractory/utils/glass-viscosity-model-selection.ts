@@ -1,8 +1,8 @@
-import { IIDA_MODEL } from '../data/viscosity-parameters.data';
+import { IIDA_MODEL, NAKAMOTO_2007 } from '../data/viscosity-parameters.data';
 import { ViscosityModel } from '../enums/viscosity-model.enum';
 import type { ModelSelectionResult } from '../types';
-import { GlassComposition } from './glass-composition';
 import { GlassViscosityLakatos } from './glass-viscosity-lakatos';
+import { NakamotoFluorideRemap } from './nakamoto-fluoride-remap';
 
 /**
  * Auto-selects / validates preferred glass & slag viscosity models.
@@ -89,24 +89,31 @@ export class GlassViscosityModelSelection {
     const isSlag = (CaO > 20 && SiO2 < 50) || (FeO > 10) || (CaO + Al2O3 > 60 && SiO2 < 45);
 
     if (isSlag) {
-      const molPct = GlassComposition.wtPctToMolPct(comp);
-      const CaF2_mol = (molPct['CaF2'] ?? 0) / 100;
+      // All F counted as CaF₂-equivalent (NaF/KF/… included)
+      const CaF2_mol = NakamotoFluorideRemap.equivalentCaF2MoleFraction(comp);
       if (CaF2_mol > IIDA_MODEL.CaF2_max_mol) {
         return {
           primary:   ViscosityModel.NAKAMOTO_2007,
           secondary: ViscosityModel.IIDA,
           reason:
-            `Slag detected with CaF₂ = ${(CaF2_mol * 100).toFixed(1)} mol% ` +
-            `> ${IIDA_MODEL.CaF2_max_mol * 100}% — Nakamoto 2007 preferred for high-fluoride slags.`,
+            `Slag detected with CaF₂-equivalent = ${(CaF2_mol * 100).toFixed(1)} mol% ` +
+            `> ${IIDA_MODEL.CaF2_max_mol * 100}% — Nakamoto 2007/2009 preferred for high-fluoride slags.`,
           warnings: [],
         };
       }
+      const nakamotoSecondary =
+        CaF2_mol >= NAKAMOTO_2007.CaF2_min_mol
+          ? ViscosityModel.NAKAMOTO_2007
+          : undefined;
       return {
         primary:   ViscosityModel.IIDA,
-        secondary: ViscosityModel.NAKAMOTO_2007,
+        secondary: nakamotoSecondary,
         reason:
           `Slag detected (CaO=${CaO.toFixed(1)}, SiO₂=${SiO2.toFixed(1)} wt%). ` +
-          `Iida model applied; Nakamoto 2007 also available.`,
+          `Iida model applied` +
+          (nakamotoSecondary
+            ? `; Nakamoto 2007/2009 also available (CaF₂-eq ≥ ${NAKAMOTO_2007.CaF2_min_mol * 100} mol%).`
+            : '.'),
         warnings: [],
       };
     }
