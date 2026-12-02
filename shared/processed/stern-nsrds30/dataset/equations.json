@@ -1,0 +1,245 @@
+{
+  "$comment": "Stern density-side equations in PDF page order. liquid_density_fit = d(T) for melts; thermal_expansion_system = braced α(T) for solids (CaCO3/FeCO3/MgCO3 intervals and optic-axis orientations).",
+  "ref": "SternNSRDS30",
+  "count": 7,
+  "equations": [
+    {
+      "kind": "thermal_expansion_system",
+      "sense": "linear_thermal_expansion_coefficient_alpha",
+      "property": "alpha",
+      "formula": "CaCO3",
+      "polymorph": "Calcite",
+      "T_basis": "Celsius_in_source_where_marked",
+      "branches": [
+        {
+          "expression": "25.1353 + 0.0118t",
+          "symbol": "alpha",
+          "T_interval_C": [
+            2,
+            81
+          ],
+          "orientation": "parallel_to_optic_axis"
+        },
+        {
+          "expression": "-5.5782 + 0.00138t",
+          "symbol": "alpha",
+          "orientation": "perpendicular_to_optic_axis"
+        },
+        {
+          "expression": "26.21 + 0.0160(t - 40)",
+          "symbol": "alpha",
+          "ref_C": 40,
+          "orientation": "parallel_to_optic_axis"
+        },
+        {
+          "expression": "-5.40 + 0.0087(t - 40)",
+          "symbol": "alpha",
+          "orientation": "perpendicular_to_optic_axis"
+        },
+        {
+          "expression": "a = 1.447",
+          "symbol": "a",
+          "sense": "mean_linear_expansion_over_interval",
+          "T_interval_C": [
+            50,
+            60
+          ],
+          "value": 1.447
+        }
+      ],
+      "references": "9, Vol. III",
+      "pdf_page": 22,
+      "printed_page": 14,
+      "block_index": 8,
+      "raw_text": "CaCO3 : Calcite . . cases α(2 to 81) = 25.1353 \\ + 0.0118t, opt. axis; \\ and -5.5782 + 0.00138t, \\ opt. axis cases α40 = 26.21 + 0.0160(t - 40), \\ opt. axis; and = -5.40 \\ x 0.0087(t - 40), opt. cases axis a(50 to 60) = 1.447"
+    },
+    {
+      "kind": "thermal_expansion_system",
+      "sense": "linear_thermal_expansion_coefficient_alpha",
+      "property": "alpha",
+      "formula": "CaCO3",
+      "polymorph": "Aragonite",
+      "T_basis": "Celsius_in_source_where_marked",
+      "branches": [
+        {
+          "expression": "34.60 + 0.0337t",
+          "symbol": "alpha",
+          "component": 1,
+          "ref_C": 40,
+          "T_interval_C": [
+            20,
+            70
+          ]
+        },
+        {
+          "expression": "17.19 + 0.0368t",
+          "symbol": "alpha",
+          "component": 2,
+          "ref_C": 40,
+          "T_interval_C": [
+            20,
+            70
+          ]
+        },
+        {
+          "expression": "10.16 + 0.0064t",
+          "symbol": "alpha",
+          "component": 3,
+          "ref_C": 40,
+          "T_interval_C": [
+            20,
+            70
+          ]
+        }
+      ],
+      "references": null,
+      "pdf_page": 22,
+      "printed_page": 14,
+      "block_index": 8,
+      "raw_text": "CaCO3 : Aragonite . . cases α140 = 34.60 + 0.0337t \\ α240 = 17.19 + 0.0368t \\ α340 = 10.16 + 0.0064t cases",
+      "T_interval_C": [
+        20,
+        70
+      ]
+    },
+    {
+      "kind": "thermal_expansion_system",
+      "sense": "linear_thermal_expansion_coefficient_alpha",
+      "property": "alpha",
+      "formula": "FeCO3",
+      "polymorph": "Siderite",
+      "T_basis": "Celsius_in_source_where_marked",
+      "branches": [
+        {
+          "expression": "19.2",
+          "symbol": "alpha",
+          "ref_C": 40,
+          "orientation": "parallel_to_optic_axis",
+          "mean_expansion": {
+            "T_interval_C": [
+              20,
+              70
+            ],
+            "value": 25.5
+          }
+        },
+        {
+          "expression": "6.05",
+          "symbol": "alpha",
+          "ref_C": 40,
+          "orientation": "perpendicular_to_optic_axis",
+          "mean_expansion": {
+            "T_interval_C": [
+              20,
+              70
+            ],
+            "value": 917.0
+          }
+        }
+      ],
+      "references": "9, Vol. III",
+      "pdf_page": 24,
+      "printed_page": 16,
+      "block_index": 13,
+      "raw_text": "FeCO3: Siderite... \\ arrayl α40 = 19.2 with Delta (20-70) = 25.5 ||; \\ and α40 = 6.05 with \\ Delta (20-70) = 917 array ."
+    },
+    {
+      "kind": "liquid_density_fit",
+      "sense": "mass_density_of_liquid_vs_T",
+      "property": "d",
+      "expression": "d = 2.2026 - 0.3729 x 10-3 T (1010-1120 K)",
+      "a": 2.2026,
+      "b": -0.0003729,
+      "T_interval_K": [
+        1010,
+        1120
+      ],
+      "formula": "Li2CO3",
+      "polymorph": null,
+      "pdf_page": 25,
+      "printed_page": 17,
+      "block_index": 18,
+      "after_fit_intro": true,
+      "raw_text": "d = 2.2026 - 0.3729 x 10-3 T (1010-1120 K)."
+    },
+    {
+      "kind": "thermal_expansion_system",
+      "sense": "linear_thermal_expansion_coefficient_alpha",
+      "property": "alpha",
+      "formula": "MgCO3",
+      "polymorph": "Magnesite",
+      "T_basis": "Celsius_in_source_where_marked",
+      "branches": [
+        {
+          "expression": "21.3",
+          "symbol": "alpha",
+          "ref_C": 30,
+          "mean_expansion": {
+            "T_interval_C": [
+              20,
+              70
+            ],
+            "value": 33.9
+          },
+          "orientation": "parallel_to_optic_axis"
+        },
+        {
+          "expression": "5.99",
+          "symbol": "alpha",
+          "ref_C": 40,
+          "orientation": "perpendicular_to_optic_axis",
+          "mean_expansion": {
+            "T_interval_C": [
+              20,
+              70
+            ],
+            "value": 24.3
+          }
+        }
+      ],
+      "references": "9, Vol. III",
+      "pdf_page": 26,
+      "printed_page": 18,
+      "block_index": 12,
+      "raw_text": "MgCO3:Magnesite \\ arrayl α30 = 21.3 with Delta (20 - 70), \\ = 33.9 ||; and α40 = 5.99 \\ with Delta (20 - 70) = 24.3 array . 9, Vol. III"
+    },
+    {
+      "kind": "liquid_density_fit",
+      "sense": "mass_density_of_liquid_vs_T",
+      "property": "d",
+      "expression": "d = 2.4141 - 0.4421 x 10-3 T (1180-1280 K)",
+      "a": 2.4141,
+      "b": -0.0004421,
+      "T_interval_K": [
+        1180,
+        1280
+      ],
+      "formula": "K2CO3",
+      "polymorph": null,
+      "pdf_page": 28,
+      "printed_page": 20,
+      "block_index": 8,
+      "after_fit_intro": true,
+      "raw_text": "d = 2.4141 - 0.4421 x 10-3 T (1180-1280 K)."
+    },
+    {
+      "kind": "liquid_density_fit",
+      "sense": "mass_density_of_liquid_vs_T",
+      "property": "d",
+      "expression": "d = 2.4797 - 0.4487 x 10-3 T (1140-1280 K)",
+      "a": 2.4797,
+      "b": -0.0004487,
+      "T_interval_K": [
+        1140,
+        1280
+      ],
+      "formula": "Na2CO3",
+      "polymorph": null,
+      "pdf_page": 30,
+      "printed_page": 22,
+      "block_index": 17,
+      "after_fit_intro": true,
+      "raw_text": "d = 2.4797 - 0.4487 x 10-3 T (1140 - 1280 K)"
+    }
+  ]
+}
