@@ -1,0 +1,384 @@
+{
+  "id": "kinetics-of-thermal-decomposition",
+  "title": "Kinetics of thermal decomposition",
+  "toc_label": "B. Kinetics of thermal decomposition",
+  "kind": "narrative",
+  "ref": "SternNSRDS30",
+  "source": "NSRDS-NBS 30",
+  "printed_pages": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "subsections": [
+    {
+      "title": "General",
+      "label": "1",
+      "printed_page": 4
+    },
+    {
+      "title": "Mechanism of endothermic solid state decomposition",
+      "label": "2",
+      "printed_page": 4
+    },
+    {
+      "title": "Kinetic equations",
+      "label": "(a)",
+      "printed_page": 4
+    },
+    {
+      "title": "Surface area changes during decomposition",
+      "label": "(b)",
+      "printed_page": 6
+    },
+    {
+      "title": "The effect of pressure on rate",
+      "label": "3",
+      "printed_page": 7
+    },
+    {
+      "title": "Activation energy",
+      "label": "4",
+      "printed_page": 8
+    },
+    {
+      "title": "The effect of method of preparation on rate",
+      "label": "5",
+      "printed_page": 8
+    },
+    {
+      "title": "The effect of heat transfer on rate",
+      "label": "6",
+      "printed_page": 9
+    },
+    {
+      "title": "The influence of crystal defect structure on the rate of decomposition",
+      "label": "7",
+      "printed_page": 9
+    }
+  ],
+  "equations": [
+    {
+      "kind": "gibbs_energy",
+      "latex": "\\Delta G = am^{2/3} - bm",
+      "expression": "Delta G = am2/3 - bm",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": 1,
+      "pdf_page": 12,
+      "printed_page": 4,
+      "raw_text": "Delta G = am2/3 - bm (1)"
+    },
+    {
+      "kind": "gibbs_energy",
+      "latex": "k_1 = \\gamma \\exp (\\Delta G_1^\\#/RT)",
+      "expression": "k1 = γ exp (Delta G1#/RT)",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": 2,
+      "pdf_page": 13,
+      "printed_page": 5,
+      "raw_text": "k1 = γ exp (Delta G1\\#/RT) (2)"
+    },
+    {
+      "kind": "kinetic_rate_law",
+      "latex": "dN/dt = k_1 N_0 \\exp (-k_1 t)",
+      "expression": "dN/dt = k1 N0 exp (-k1 t)",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": null,
+      "pdf_page": 13,
+      "printed_page": 5,
+      "raw_text": "dN/dt = k1 N0 exp (-k1 t)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "N = N_0 [(1 - \\exp (-k_1 t))]",
+      "expression": "N = N0 [(1 - exp (-k1 t))]",
+      "formulas": [],
+      "boundaries": {
+        "regime": "early_stages_nucleation"
+      },
+      "number": 3,
+      "pdf_page": 13,
+      "printed_page": 5,
+      "raw_text": "N = N0 [(1 - exp (-k1 t))] (3)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "N \\simeq k_1 N_0 t",
+      "expression": "N ≃ k1 N0 t",
+      "formulas": [],
+      "boundaries": {
+        "regime": "early_stages_nucleation"
+      },
+      "number": 4,
+      "pdf_page": 13,
+      "printed_page": 5,
+      "raw_text": "N ≃ k1 N0 t (4)"
+    },
+    {
+      "kind": "kinetic_rate_law",
+      "latex": "begin{aligned} \\alpha &= \\frac{4/3\\pi R_0^3 - 4/3\\pi (R_0 - k_2 t)^3}{4/3\\pi R_0^3} \\equiv 1 - \\left(1 - \\frac{k_2 t}{R_0}\\right)^3 \\\\ &= \\frac{3k_2 t}{R_0} - \\frac{3k_2^2 t^2}{R_0^2} + \\frac{k_2^3 t^3}{R_0^3} \\end{aligned} \\quad",
+      "expression": "α = (4/3 R03 - 4/3 (R0 - k2 t)3)/(4/3 R03) ≡ 1 - (1 - (k2 t)/(R0))3 \\ = (3k2 t)/(R0) - (3k22 t2)/(R02) + (k23 t3)/(R03) aligned",
+      "formulas": [],
+      "boundaries": {
+        "variables": {
+          "alpha": {
+            "meaning": "fraction_decomposed",
+            "range": [
+              0,
+              1
+            ]
+          }
+        },
+        "geometry": "spherical_particle",
+        "notes": [
+          "α = fraction decomposed"
+        ]
+      },
+      "number": null,
+      "pdf_page": 13,
+      "printed_page": 5,
+      "raw_text": "aligned α &= (4/3 R03 - 4/3 (R0 - k2 t)3)/(4/3 R03) ≡ 1 - (1 - (k2 t)/(R0))3 \\ &= (3k2 t)/(R0) - (3k22 t2)/(R02) + (k23 t3)/(R03) aligned (5) and (dα)/(dt) = (3k2)/(R0) - (6k22 t)/(R02) + (3k2 t2)/(R03). (6) These equations were first derived by Hume and Colvin [65]. The same, but superficially different, equation was derived by Fischbeck and Schnaidt [50] in a form now frequently used. (dα)/(dt) = k1 A (7) where A is the total area of the reacting interface. For a spherical particle A = k2' (1 "
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "\\text{Rate} = k_0 N_ti.e.,dN/dt = k_0 N_t",
+      "expression": "Rate = k0 N_ti.e.,dN/dt = k0 N_t",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": 11,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "Rate = k0 N_ti.e.,dN/dt = k0 N_t (11)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "\\ln(N_t/N_0) = k_0 t",
+      "expression": "ln(N_t/N0) = k0 t",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": 12,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "ln(N_t/N0) = k0 t (12)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "\\frac{dN}{dt} = k_1 N_0 e^{-k_1 t}",
+      "expression": "(dN)/(dt) = k1 N0 e-k1 t",
+      "formulas": [],
+      "boundaries": {
+        "notes": [
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": 13,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "(dN)/(dt) = k1 N0 e-k1 t (13)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "\\alpha = 1 - \\exp\\left(-\\int_0^t pdt\\right)",
+      "expression": "α = 1 - exp(-0t pdt)",
+      "formulas": [],
+      "boundaries": null,
+      "number": 14,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "α = 1 - exp(-0t pdt) (14)"
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "\\alpha = 1 - \\exp(-kt^n)",
+      "expression": "α = 1 - exp(-ktn)",
+      "formulas": [],
+      "boundaries": {
+        "geometry": "cylindrical"
+      },
+      "number": 15,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "α = 1 - exp(-ktn) (15)"
+    },
+    {
+      "kind": "relation",
+      "latex": "ln[-\\ln(1-\\alpha)] = \\ln k + n \\ln t \\quad",
+      "expression": "ln[-ln(1-α)] = ln k + n ln t",
+      "formulas": [
+        "CO2"
+      ],
+      "boundaries": {
+        "geometry": "cylindrical"
+      },
+      "number": null,
+      "pdf_page": 14,
+      "printed_page": 6,
+      "raw_text": "ln[-ln(1-α)] = ln k + n ln t (16) and plotting the left side of (16) versus ln t, gives some information about the nucleation mechanism."
+    },
+    {
+      "kind": "relation",
+      "latex": "K = \\frac{a_{\\text{MO}}}{a_{\\text{MCO}_3}} p_e, \\text{ and}",
+      "expression": "K = a_MOa_MCO3 p_e, and",
+      "formulas": [
+        "CO2",
+        "MCO3",
+        "MO",
+        "O2"
+      ],
+      "boundaries": {
+        "pressure": "relative_to_equilibrium_p_e",
+        "notes": [
+          "pressure-dependent rate / equilibrium context",
+          "solid-state interface / nucleation model"
+        ]
+      },
+      "number": null,
+      "pdf_page": 15,
+      "printed_page": 7,
+      "raw_text": "K = a_MOa_MCO3 p_e, and"
+    },
+    {
+      "kind": "relation",
+      "latex": "v = k(p_e - p).",
+      "expression": "v = k(p_e - p).",
+      "formulas": [
+        "CO2",
+        "CaCO3"
+      ],
+      "boundaries": {
+        "pressure": "relative_to_equilibrium_p_e",
+        "geometry": "cylindrical",
+        "notes": [
+          "pressure-dependent rate / equilibrium context"
+        ]
+      },
+      "number": null,
+      "pdf_page": 15,
+      "printed_page": 7,
+      "raw_text": "v = k(p_e - p)."
+    },
+    {
+      "kind": "numbered_equation",
+      "latex": "v = k \\left( \\frac{1}{p} - \\frac{1}{p_0} \\right)",
+      "expression": "v = k ( (1)/(p) - (1)/(p0) )",
+      "formulas": [
+        "CaCO3",
+        "CaO",
+        "CO2"
+      ],
+      "boundaries": {
+        "geometry": "cylindrical",
+        "notes": [
+          "pressure-dependent rate / equilibrium context"
+        ]
+      },
+      "number": 17,
+      "pdf_page": 15,
+      "printed_page": 7,
+      "raw_text": "v = k ( (1)/(p) - (1)/(p0) ) (17)"
+    },
+    {
+      "kind": "relation",
+      "latex": "begin{array}{ccc} \\text{CaCO}_3 & \\rightleftharpoons & \\text{CaO}^* + \\text{CO}_2 \\\\ k_1 & & \\\\ 1 - \\theta & & \\theta \\quad P \\\\ \\text{CaO}^* & \\rightleftharpoons & \\text{CaO} \\\\ k_3 & & \\\\ & & k_4 \\end{array}",
+      "expression": "CaCO3 ⇌ CaO* + CO2 \\ k1 \\ 1 - θ θ P \\ CaO* ⇌ CaO \\ k3 \\ k4 array",
+      "formulas": [
+        "CaCO3",
+        "CaO",
+        "CO2"
+      ],
+      "boundaries": {
+        "pressure": "vacuum_or_p_equals_0",
+        "condition": "P = P_e",
+        "notes": [
+          "pressure-dependent rate / equilibrium context"
+        ]
+      },
+      "number": null,
+      "pdf_page": 15,
+      "printed_page": 7,
+      "raw_text": "arrayccc CaCO3 & ⇌ & CaO* + CO2 \\ k1 & & \\ 1 - θ & & θ P \\ CaO* & ⇌ & CaO \\ k3 & & \\ & & k4 array both of which are reversible. The rate R = -dw/dt = (k0k1k3 - Pk0k2k4)/(k1 + k3 + k4 + k2P) (18) where the constant k0 is introduced to convert the surface area θ to surface concentration in molecules per square centimeter, to account for the roughness factor, and for the fact that only a portion of the total surface sites may be potentially reactive. Equation (18) can be written as R = (1 - CP)/(VP"
+    },
+    {
+      "kind": "rate_constant",
+      "latex": "k = Ae^{-E^\\dagger/RT}",
+      "expression": "k = Ae-E/RT",
+      "formulas": [
+        "CaCO3",
+        "CdCO3",
+        "Ag2CO3"
+      ],
+      "boundaries": {
+        "pressure": "vacuum_or_p_equals_0",
+        "notes": [
+          "pressure-dependent rate / equilibrium context"
+        ]
+      },
+      "number": null,
+      "pdf_page": 16,
+      "printed_page": 8,
+      "raw_text": "k = Ae-E/RT"
+    },
+    {
+      "kind": "rate_constant",
+      "latex": "k = \\nu \\exp(-E/RT)",
+      "expression": "k = ν exp(-E/RT)",
+      "formulas": [],
+      "boundaries": {
+        "pressure": "relative_to_equilibrium_p_e",
+        "notes": [
+          "pressure-dependent rate / equilibrium context"
+        ]
+      },
+      "number": 22,
+      "pdf_page": 16,
+      "printed_page": 8,
+      "raw_text": "k = ν exp(-E/RT) (22)"
+    },
+    {
+      "kind": "rate_constant",
+      "latex": "k = \\frac{kT}{h} \\frac{Q^*}{Q} \\exp(-E/kT)",
+      "expression": "k = (kT)/(h) (Q*)/(Q) exp(-E/kT)",
+      "formulas": [
+        "CaCO3",
+        "MgCO3",
+        "CO2"
+      ],
+      "boundaries": null,
+      "number": 23,
+      "pdf_page": 16,
+      "printed_page": 8,
+      "raw_text": "k = (kT)/(h) (Q*)/(Q) exp(-E/kT) (23)"
+    }
+  ],
+  "equation_count": 19,
+  "tables": [],
+  "table_count": 0,
+  "text": "B. Kinetics of Thermal Decomposition\n1. General\nAlthough the literature on the thermal decomposition kinetics of carbonates is probably more extensive than that of any other class of compounds, none of the data are of “reference data” quality, as that term is commonly used. One reason for this situation is that it does not yet seem to be possible to prepare duplicate samples of any inorganic solid salt which are identical in all the properties that may determine the rate of decomposition, e.g., the density of dislocations.\nNevertheless, the kinetics of decomposition are of sufficient interest, both for theoretical and for practical reasons, that it seems worthwhile to include the results of at least the more carefully done studies. In this section we summarize those features common to carbonate decompositions and list factors affecting the rate of decomposition. The discussion is essentially limited to solids, since most experimental and theoretical work has been in this area. Kinetics of the individual compounds are treated in their respective sections.\n2. Mechanism of Endothermic Solid State Decomposition\nMany authors have derived equations for the rate of decomposition, A(s) \\rightarrow B(s) + C(g), from theoretical models. The aim of all these studies is to find functional relations between some measurable quantity of the system, such as weight and time, which can be tested against experimental results. Although the usual caveat against taking agreement between the predictions of the model and experimental results as evidence for correctness of the mechanism of the model applies, nevertheless such agreement, together with other experimental evidence, e.g., microscopic examination, is frequently very helpful in at least narrowing the possibilities.\nIn this section some of the models which have been proposed are briefly summarized. Greater detail can be found in books by Garner [54] and Young [129] and in the original references.\nMost models try to account for the shape of the experimental \\alpha(=fraction decomposed) versus time t curves. These are generally S-shaped with a relatively slow induction period, a steep portion during which the bulk of the material decomposes, and a slow final section. Experimentally determined curves differ primarily in the relative duration of the induction period. This induction period is commonly identified with the formation of nuclei of the new phase B imbedded in A; these nuclei grow, both by spreading over the surface and into the bulk of the decomposing particle. After the surface is covered by B, this phase grows into the bulk of the material. Decomposition thus occurs only at the reactant-product phase boundary, as has been argued by Langmuir from phase rule considerations [87]. It seems to be generally agreed that the evolution of gas C during endothermic solid decomposition is\nnot a rate-limiting step in the process, i.e., the product B is sufficiently porous to permit the gas to escape readily. However, if the gas is generated in the body of the crystal, e.g., as a result of ionizing radiation, and must diffuse out along grain boundaries, the rate of decomposition may depend markedly on the diffusion constant of the gas. This case has been discussed by Gafner [53].\nAlthough the measured decomposition rate of carbonates is not rate-limited by diffusion of the gas out of the crystal, it is clear that in the case of readily reversible decompositions, such as those of the carbonates, the measured rate will depend on the difference between the equilibrium pressure p_e and the actual pressure p at the reaction interface. Thus, although the functional dependence of \\alpha on t may be independent of p_e - p, the actual rates are not. It is largely for this reason that it is not possible to tabulate “standard reference data” rate constants, since the pressure p is not usually known. Instead one finds decompositions carried out in streams of various inert “sweep gases” which may or may not remove product gas from the reaction interface, or in vacuum. In the latter case, the question as to whether the manometrically measured pressure equals the interface pressure needs to be answered. Small sample size and a porous oxide favor this condition.\n(a) Kinetic Equations\nThe most complete classification of solid decompositions has been worked out by Jacobs and Tompkins [73]. When the decomposition begins at some points on the A lattice where the local energy is most favorable, small fragments of B are imbedded in A. These may at first retain the lattice parameters of A and will therefore possess some strain energy as a result of the deformation. Jacobs and Tompkins show that the Gibbs energy accompanying the formation of a fragment of B containing m molecules is\n\\Delta G = am^{2/3} - bm \\quad (1)\nwhere a is proportional to the strain energy and b is the negative of the bulk Gibbs energy per molecule. \\Delta G passes through a maximum at m = m^* when a fragment has the critical size to be in equilibrium with its surroundings. Smaller fragments are unstable and revert to A; larger ones are stable nuclei and grow. Whether decomposition proceeds from the growth of a few nuclei or whether many small nuclei are formed depends on the relative magnitudes of the activation energies for nucleus formation (\\Delta G_1^\\#) and the growth stage (\\Delta G_2^\\#). If \\Delta G_2^\\# &lt; \\Delta G_1^\\#, growth of existing nuclei predominates over formation of new ones. If \\Delta G_2^\\# \\approx \\Delta G_1^\\#, many small nuclei are formed, none of which grow to visible size. In that case the induction period is much reduced. The whole surface then nucleates rapidly and the\n\nkinetics of the remainder of the reaction depends on the rate at which the interface progresses into the crystal.\nWe next consider various mechanisms for each of the stages in the decomposition.\n(1) Nucleus Formation. Jacob and Tompkins consider only structure-sensitive nucleation, which occurs at definite sites in the lattice where the activation energy is least, such as lattice defects and dislocations. The rate of nucleus formation thus depends both on the defect density and on the activation energy.\nJacobs and Tompkins distinguish two cases; (1) the decomposition of a single molecule leads to the formation of a nucleus. The probability of this unimolecular decomposition is\nk_1 = \\gamma \\exp (\\Delta G_1^\\#/RT) \\quad (2)\nwhere \\gamma is the frequency of lattice vibrations and \\Delta G_1^\\# is the activational Gibbs energy for nucleus formation. The rate of nucleus formation at time t then is\ndN/dt = k_1 N_0 \\exp (-k_1 t)\nor\nN = N_0 [(1 - \\exp (-k_1 t))] \\quad (3)\nwhere N_0 is the total number of potential nucleus forming sites. The possible loss of nucleus-forming sites through their ingestion by growing nuclei is neglected. In the early stages of the reaction and especially for large \\Delta G_1^\\# and consequently small k_1\nN \\simeq k_1 N_0 t \\quad (4)\nso that the number of nuclei increases linearly with time.\n(2) A power law results from two possible mechanisms: (a) a stable nucleus is formed in a bimolecular combination of two active intermediates, and (b) several decompositions are required to form a stable nucleus. The first of these possibilities may require the surface migration of several B molecules until they coalesce into a stable nucleus. Some aspects of this phenomenon have been discussed by MacDonald [89].\n(2) Growth of Nuclei. As each nucleus is formed, it grows generally hemispherically, i.e., it spreads across the surface of the crystal and into its interior. Since the laws for the rate of formation of nuclei are different from those for their growth, the overall decomposition rate is likely to be complicated if the two rates are comparable in magnitude. This is particularly true if the complications resulting from overlapping nuclei are taken into account. As nuclei grow, they ingest or overlap sites which would otherwise yield nuclei. Also, as nuclei grow, they impinge on one another and cease to grow along the\nline of contact. Both of these effects result in rates different from those predicted from models without these refinements.\nThe simplest decomposition kinetics, commonly observed for carbonates, result from a model in which nucleation and subsequent surface growth are extremely rapid. The rate of decomposition is then determined by the progression of the reaction interface into the crystal. Rate laws have been derived for various geometries, but the one for spherical particles is most useful for carbonate decomposition and has been given in several equivalent forms by various authors. In this derivation it is assumed that the reaction interface proceeds at constant velocity into the crystal, i.e., for a constant interfacial area, the rate of decomposition is a constant. For a spherical particle the reaction proceeds along a constantly diminishing interface. For such particles of initial radius, R_0, the fraction decomposed at time t is\n\\begin{aligned} \\alpha &= \\frac{4/3\\pi R_0^3 - 4/3\\pi (R_0 - k_2 t)^3}{4/3\\pi R_0^3} \\equiv 1 - \\left(1 - \\frac{k_2 t}{R_0}\\right)^3 \\\\ &= \\frac{3k_2 t}{R_0} - \\frac{3k_2^2 t^2}{R_0^2} + \\frac{k_2^3 t^3}{R_0^3} \\end{aligned} \\quad (5)\nand\n\\frac{d\\alpha}{dt} = \\frac{3k_2}{R_0} - \\frac{6k_2^2 t}{R_0^2} + \\frac{3k_2 t^2}{R_0^3}. \\quad (6)\nThese equations were first derived by Hume and Colvin [65].\nThe same, but superficially different, equation was derived by Fischbeck and Schnaidt [50] in a form now frequently used.\n\\frac{d\\alpha}{dt} = k_1 A \\quad (7)\nwhere A is the total area of the reacting interface. For a spherical particle A = k_2' (1 - \\alpha)^{2/3}, where k_2' depends on R_0, and hence\n\\frac{d\\alpha}{dt} = k_2' (1 - \\alpha)^{2/3}. \\quad (8)\nIn this form the equation is frequently referred to as the 2/3 power law. In terms of mass change it can be written (20)\n\\frac{-dm}{dt} = k_2'' m^{2/3} \\quad (9)\nwhere k_2'' again depends on R_0. Equation (8) is usually given in integrated form\nk_2' t = 1 - (1 - \\alpha)^{1/3}. \\quad (10)\nThe dependence of rate on particle size can be included by the substitution k_2 = k_2'/R_0.\n\nThe second limiting case arises when the rate of linear propagation of the reacting interface is so great that each particle decomposes as soon as it has a nucleus. For this case, Hume and Colvin give\n\\text{Rate} = k_0 N_ti.e.,dN/dt = k_0 N_t \\quad (11)\nwhere N_t is the number of particles at time t. Integration from N_0 to N_t gives\n\\ln(N_t/N_0) = k_0 t \\quad (12)\na first-order reaction. This behavior is most likely to be approached by very small particles.\nIn general the kinetics of decomposition are more complex than in the two limiting cases just outlined. Thus, if nucleation is not extremely rapid, the number of nuclei will increase in time. Each of these nuclei will then begin to grow at a different time. Some of them will spread over sites at which nucleation would have occurred at some future time. These sites are referred to as “phantom nuclei” by Jacobs and Tompkins. The problem has also been studied in great detail by Mampel [92]. Both Jacobs and Tompkins and Mampel assume the rate of nuclei formation to be first order,\n\\frac{dN}{dt} = k_1 N_0 e^{-k_1 t} \\quad (13)\nwhere N_0 is the total number of possible sites. For the induction period Mampel finds a t^4 law for \\alpha, a relation derived by Jacob and Tompkins for random nucleation and short times, and by Fischbeck and Spingler [51] for the case of no overlap, a constant rate of formation of nuclei, and a large total number of nuclei.\nFor large radii (R &gt; k_2 t), Mampel finds\n\\frac{k_2 t}{R} \\approx 1 - (1 - \\alpha)^{1/3}\nan eq (10) given previously for the contracting sphere case. For small radii the fraction decomposed is\nX = 1 - c e^{-kt}\nwhere c is independent of t, but does depend on R in a rather complicated way. The rates are dependent on particle size and both small and large radii give lower rates than intermediate radii.\nA generalized equation has been derived by Erofeyev [47] in terms of probability theory. In his treatment\n\\alpha = 1 - \\exp\\left(-\\int_0^t pdt\\right) \\quad (14)\nwhere p is the probability that a molecule will react in the time interval dt.\nThe general solution of (14) for thermal decomposition is\n\\alpha = 1 - \\exp(-kt^n) \\quad (15)\nwhere the constant n depends on the shape of the nucleus and the number of electrons necessary for the formation of a stable nucleus. For example, cylindrical nuclei (the centers of formation are edges or surface cracks) give n=3, flat nuclei give n=4. Thus the evaluation of n, most easily carried out by transforming (15) into\n\\ln[-\\ln(1-\\alpha)] = \\ln k + n \\ln t \\quad (16)\nand plotting the left side of (16) versus \\ln t, gives some information about the nucleation mechanism.\n(b) Surface Area Changes During Decomposition\nSince the molar volume of the product oxides is less than that of the corresponding carbonates, decomposition results in a porous structure through which the \\text{CO}_2 readily escapes. Although not directly related to the decomposition kinetics, the resulting increase in surface area during decomposition is of some interest in the production of “active solids” and has been treated by several authors. Accordingly, we briefly review it here.\nThe oxide is first formed at sites on the carbonate lattice and is therefore in a strained state. Gregg [61] describes these as small crystallites or micelles. This strained pseudo-lattice will tend to recrystallize into a stable oxide lattice with a resulting decrease in surface area. Three mechanisms for this recrystallization are generally recognized. At temperatures T/T_m &lt; 0.2, where T_m is the melting point of the oxide, adhesion predominates. This mechanism results from contact between parts of the micelles which are atomically contiguous. For 0.2 &lt; T/T_m &lt; 0.35, surface diffusion predominates. Here, mobile atoms or ions in the surface layer leave their position on the lattice to migrate to sites of lower energy, i.e., to stable oxide lattice positions.\nIn DTA studies of carbonate decomposition [109] small exothermic peaks (200-1000 cal/mol) were observed at temperatures 40 to 80 °C above the main endothermic decomposition peak, consistent with such an oxide lattice rearrangement. The formation of the surface mobile species from the active species on the original lattice is considered by Ilschner [71] to be slower than the prior formation of the active species and the subsequent incorporation of the mobile species into the stable oxide lattice. Above T/T_m = 0.5 sintering, i.e., lattice or bulk diffusion, is the most significant process leading to decreased surface area. Thus as decomposition proceeds, there are basically two processes leading to changes in surface area: the formation of the metastable oxide produces an increase in surface, and the formation of stable oxide decreases\n\nthe area. Consequently the “surface area” versus “fraction decomposed” plot exhibits a maximum before decomposition is complete. Nicholson [97] has developed a mathematical model for this process which agrees well with experimental observations. If the purpose of the decomposition is the preparation of an “active solid,” the reaction should not be carried to completion in order to achieve the desired maximum surface area.\n3. The Effect of Pressure on Rate\nWhen the pressure of CO2 in a carbonate-oxide system is equal to the equilibrium pressure, p_e, no net reaction occurs. When p &lt; p_e, the thermodynamic driving force favors oxide formation; conversely, when p &gt; p_e, carbonate formation is favored. In actual systems the favored reaction may not occur, however, because kinetic factors prevent it. Particularly when p is not too far from p_e, the reaction may not proceed because some rate-limiting process, such as nucleus formation, is proceeding too slowly. The resulting spurious equilibria [131] give rise to hysteresis effects, i.e., decomposition stops for some p &lt; p_e, recombination stops for p &gt; p_e. It is for this reason that we have largely relied on thermodynamic methods for the calculation of equilibrium pressures. When the carbonate and oxide are present as pure phases, the value of p_e is completely unambiguous, i.e., at a given temperature p_e = K_p, the equilibrium constant for the reaction MCO3 = MO + CO2. However, when the condensed phase consists of a solid or liquid solution, p_e no longer has a unique value since\nK = \\frac{a_{\\text{MO}}}{a_{\\text{MCO}_3}} p_e, \\text{ and}\np_e now depends on the solution composition. Since the rate of decomposition is generally some function of p_e - p, we consider only systems without solution formation. We have also omitted discussion of the effect of “foreign” gases, i.e., gases other than CO2, on the rate. Such gases, e.g., O2, H2O, frequently function as catalysts or inhibitors, but these effects are difficult to relate to well-defined properties of the system [25, 66, 68]. In order to study the dependence of reaction rate on CO2 pressure, it is necessary that this pressure remains fixed throughout the course of the decomposition while more CO2 is evolving. Since the significant value of the pressure is that at the reaction interface it is possible that in a closed system where one depends on diffusion to remove the excess CO2, the pressure at the interface will exceed the nominal value, particularly if the sample size is large and the reaction is rapid. The effect of a pressure gradient on the reaction rate has been investigated [20] by the application of Fick’s law. Both for slow and for fast reactions, the rate is proportional to p_e - p_0, where p_0 is the pressure at the reaction site but the proportionality constants differ in the two cases. One way to avoid the problem of pressure gradients is to use sweep gases made from a known\nmixture of CO2 and some inert gas. Independence of decomposition rate from flow rate is generally taken as evidence that the reaction is not diffusion-controlled, e.g., [69].\nIf the surface area is constant, the decomposition rate is proportional to p_e - p, i.e.,\nv = k(p_e - p).\nSuch a relation was also found to hold for both cylindrical pellets of calcite and powdered CaCO3 [72].\nCremer and Nitsch [39], in studying the decomposition of CaCO3, found that for samples which followed a 2/3 rate law the pressure dependence of the rate (in m^{1/3}t^{-1}) was given by\nv = k \\left( \\frac{1}{p} - \\frac{1}{p_0} \\right) \\quad (17)\nA similar equation has been derived [69] from a two-step model in which the CaO is assumed to be formed first in some “active” state CaO* which occupies a constant fraction of the surface. The reactions are then\n\\begin{array}{ccc} \\text{CaCO}_3 & \\rightleftharpoons & \\text{CaO}^* + \\text{CO}_2 \\\\ k_1 & & \\\\ 1 - \\theta & & \\theta \\quad P \\\\ \\text{CaO}^* & \\rightleftharpoons & \\text{CaO} \\\\ k_3 & & \\\\ & & k_4 \\end{array}\nboth of which are reversible. The rate\nR = -dw/dt = \\frac{k_0k_1k_3 - Pk_0k_2k_4}{k_1 + k_3 + k_4 + k_2P} \\quad (18)\nwhere the constant k_0 is introduced to convert the surface area \\theta to surface concentration in molecules per square centimeter, to account for the roughness factor, and for the fact that only a portion of the total surface sites may be potentially reactive.\nEquation (18) can be written as\nR = \\frac{1 - CP}{VP + D}, \\quad (19)\nWhen P = 0, R = R_0 = 1/D.\nWhen P = P_e, R = 0 and C = 1/P_e.\nHence\nR = \\frac{1 - P/P_e}{BP + 1/R_0}. \\quad (20)\nWhen 1/R_0 \\gg BP\nR = \\frac{1}{BP} - \\frac{1}{P_e}, \\quad (21)\nwhich is essentially the equation given by Cremer and Nitsch [39].\n\n4. Activation Energy\nThe activation energy E^\\dagger, as defined by the usual Arrhenius equation\nk = Ae^{-E^\\dagger/RT}\nis usually at least as great as the thermodynamic enthalpy for the reaction, \\Delta H, though it is frequently greater. When E^\\dagger = \\Delta H, the reaction is often described as occurring “without activation.” The question as to whether E^\\dagger = \\Delta H for the endothermic carbonate decompositions was first considered by Fischbeck and Schnaidt [50]. In comparing experimental values of E^\\dagger and \\Delta H, they found approximate agreement, but the scatter of the then available data prevented rigorous comparison.\nShortly thereafter Zawadzki and Bretsznajder [130] showed that for a reversible reaction4 of the type A_{(s)} = B_{(s)} + C_{(g)}, the experimental value of E^\\dagger for the forward reaction, as determined from the temperature dependence of k, must necessarily increase with rising pressure and will have its minimum value in the absence of the backward reaction, i.e., in vacuum. This dependence was verified for the decomposition of \\text{CaCO}_3, \\text{CdCO}_3, and \\text{Ag}_2\\text{CO}_3. In vacuum the temperature dependence of k was the same as that of the equilibrium pressure p_e, i.e., E^\\dagger = \\Delta H. The dependence of E^\\dagger on the pressure has recently been reexamined by Pavlyuchenko and Prodan [104], who distinguish two cases: (a) if E^\\dagger is determined from the temperature dependence of the rate, with the pressure p held constant at the various temperatures, then E^\\dagger increases as p \\rightarrow p_e. (b) If, however, the ratio p/p_e is held constant as the temperature is changed, then E^\\dagger will be independent of the actual numerical value of the ratio and will have the same value as in vacuum. This conclusion was reached by a theoretical argument and verified by data on the decomposition of \\text{CdCO}_3. Since condition (a) is the more usual experimentally, particularly in the older literature, it is not surprising that widely varying values of E^\\dagger for the same reaction have been reported [121] by authors who failed to recognize the dependence of E^\\dagger on pressure.\nThe atomic mechanism responsible for molecular reactions, including thermal decompositions, was first discussed by Polanyi and Wigner [105]. Their model assumes that decomposition occurs when, due to energy fluctuations in the bonds of the molecule, the bond strength is exceeded; or more precisely, that the bond energy “resides in harmonic vibrations and that decomposition occurs when their amplitude is exceeded.” The resulting\n4 For this type of reaction reversibility implies that the pressure of the gas C is the equilibrium pressure P_e and that infinitesimal changes in this pressure will produce the appropriate shifts in the direction of the reaction, i.e., to the left for p &gt; P_e, and to the right for p &lt; P_e. Moreover, the solid phases must be the most stable forms, rather than metastable phases.\nexpression for the first-order Polanyi-Wigner rate constant is\nk = \\nu \\exp(-E/RT) \\quad (22)\nwhere \\nu is the atomic frequency of vibration and E is the activation energy. Thus a molecule having energy E would leave the surface.\nShannon [118] has analyzed in some detail the theory as it applies to the thermal decomposition of solids. He finds that of the 31 reactions for which he compared experimental rate constants with those calculated from the Polyani-Wigner equation, only a third show order-of-magnitude agreement. In Shannon’s view, this lack of agreement stems from neglect of rotational and other vibrational degrees of freedom.\nShannon’s is probably the most ambitious attempt to date to calculate a rate constant for the thermal decomposition of a solid from absolute reaction rate theory. The resulting equation is of the same form as eq (22), but \\nu is replaced by a partition function ratio,\nk = \\frac{kT}{h} \\frac{Q^*}{Q} \\exp(-E/kT) \\quad (23)\nwhere Q^* is the complete partition function for the activated complex excluding that for the reaction coordinate and Q is the complete partition function for the reactant. Detailed calculations of the partition functions were carried out for the decomposition of \\text{CaCO}_3 and \\text{MgCO}_3, using known values of the rotational and vibrational partition functions and several models for the activated complex. The best agreement with experiment was obtained from a model in which the carbonate ion in the lattice is free to rotate and the \\text{CO}_2 molecule leaves directly from the surface of the solid, rather than from a mobile surface layer.\n5. The Effect of Method of Preparation on Rate\nVarious authors have recognized that the rate of thermal decomposition may depend on the method of preparation and the thermal “history” of the sample, but systematic studies in this area are inherently difficult and few have been carried out. For example, even if the effect of surface structure on the rate of nucleation is recognized, the characterization of the surface in quantitative terms and the reproducible preparation and systematic variation of surface and bulk properties is as yet a largely unsolved problem. Additional problems arise if impurities present in the samples at very low concentrations, such as \\text{H}_2\\text{O}, catalyze the decomposition [108]. In that case, the resulting change in mechanism will affect not only the rate but also the activation energy.\nIf the carbonate is a single crystal, the reaction will propagate from the surface into the interior. In polycrystalline materials the reaction may ad-\n\nditionally propagate along grain boundaries [63].\nA systematic study of the effect of sample constitution on decomposition rate was carried out by Cremer and Nitsch [40]. They decomposed four calcite crystal samples at 850 °C and CO2 pressures ranging from 120 to 220 torr. The CaO product exhibited increasing grain size with increasing pressure. The four CaO samples were then reacted with CO2 at 850 °C and 420 torr to produce four CaCO3 samples with similarly increasing grain size. When these four samples were then decomposed under identical conditions (850 °C, 200 torr CO2), the rate of decomposition increased in inverse order of crystallite size. The disappearance of the induction period with decreasing crystal size was particularly noticeable. These results are explained in terms of more rapid nucleus formation at lower pressures, leading to smaller CaO crystals and consequently a larger number of active sites in the CaCO3 subsequently formed.\nIt is evident from these results that the course of the decomposition is affected by the microstructure of the sample and that the reproducible preparation and characterization of nominally identical materials is an important prerequisite for the understanding and systematization of decomposition kinetics.\n6. The Effect of Heat Transfer on Rate\nAn endothermic solid-state decomposition proceeds as the produce-reactant interface advances into the interior of the sample. The interface can, however, advance only if the necessary heat of reaction is supplied to it. Since the source of heat is outside the sample, the rate of heat transfer to the interface may become rate determining if the inherent rate of reaction is greater than the rate of heat transport. The rate at which heat is transported depends not only on the properties of the product through which heat must be transported, but also on the general experimental arrangement. It is for this reason that one expects and finds the literature to be conflicting.\nFor example, Narsimhan [96] has derived an equation for the rate of thermal decomposition based on the idea that the entire particle rapidly reaches the decomposition temperature so that there are no internal temperature gradients. All of the heat reaching the reaction interface is used up in the decomposition so that the reaction rate depends on the rate of heat transport. For both spherical and cylindrical particles, good agreement with some literature values is found. Under these conditions the chemical steps are no longer rate-determining.\nIt can thus be seen that in any solid-state reaction whose enthalphy is appreciable, the establishment, maintenance, and measurement of the temperature at the reaction interface is a complicated problem. Thus, careful studies of the decomposition of PbCO3 [76] and several other inorganic salts [133] have shown that the induction period may disappear if the entire sample is rapidly brought to the reaction\ntemperature. There is therefore now some question whether the commonly reported induction periods in the decomposition of so many substances are artifacts of the experimental arrangement. Considerable care in the experimental design is certainly required to ensure a constant and known temperature at the reaction interface throughout the course of the decomposition.\n7. The Influence of Crystal Defect Structure on the Rate of Decomposition\nThe idea that the defect structure of a solid reactant affects its rate of decomposition seems to be generally accepted; but of all the factors influencing the kinetics, this one is the most difficult to characterize quantitatively. The literature on the subject has been reviewed by Boldyrev [26], who then classified decompositions according to which aspects of the defect structure needed to be considered in particular cases. Because of its general interest, his classification is reproduced here.\nEffect of crystal defects on the rate of thermal decomposition of solids (26)\nAccording to this scheme, carbonate decomposition constitutes the simplest type, since it is a reversible reaction in which only intra-ionic bonds are broken. Therefore, only the first two types of defects affect the rate of decomposition.\nThe main distinction between reversible and irreversible decompositions is the more complex mechanism of the latter, whereas reversible decomposition proceeds through only one step, such as the breaking of a C-O bond in the CO3= ion. Since these reactions start on the surface, a change in the crystal habit which affects the surface area ratio of more/less reactive faces will necessarily affect the rate, particularly since such a change of crystal habit also changes the ratio of surface/bulk ions. Growth figures and macrofissures have their greatest effect on the initial rate since nucleation commonly begins at the most reactive surface sites and these are usually defects in the structure.\n9\nCrystal defects affecting the rate Decomposition proceeds through\nBreaking of bonds within cationic and anionic lattice constituents Electron transfer from anion to cation\nReversible decomposition Irreversible decomposition\nChange of habit\nGrowth figures, vicinals, macro-fissures..... Effect Effect\nDislocations, and groups of them..... Effect\nImpurity inclusions in lattice..... No effect\nIonic defects No effect\nElectronic defects\n\nIf Boldyrev's arguments are correct, it would seem that the study of reversible decomposition offers the best chance for a quantitative study of the relation between the various effects discussed above and the rate of decomposition. This is particularly true for the main course of the reactions which is much less affected by the defect structure than is the initial nucleation.\nBoldyrev and Medvinskii [27] have attempted a quantum-mechanical interpretation of the above decomposition scheme by considering changes in the electron energy levels which correspond to the various types of decomposition, primarily in the language of band theory. The theory is not yet sufficiently well developed to permit quantitative predictions, although it provides a rational framework for the classification scheme. In terms of this theory, intra-ionic decompositions involve very local changes in the electron levels, i.e., \"excitons of small radius.\" The authors predict that these reactions will in the future be describable by energy level diagrams."
+}
