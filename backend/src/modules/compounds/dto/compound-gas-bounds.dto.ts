@@ -55,11 +55,19 @@ export class CompoundGasBoundsDto {
   normalBoilingPoint_K: number | null;
 
   @ApiProperty({
-    description: 'Thermal decomposition temperature [K] when published',
+    description: 'Experimental thermal decomposition temperature [K] when published (hard-caps Tmax)',
     nullable: true,
     example: 1200,
   })
   decompositionTemperature_K: number | null;
+
+  @ApiProperty({
+    description:
+      'Estimated thermal decomposition temperature [K] from a sourced offline method (soft advisory; never caps Tmax)',
+    nullable: true,
+    example: 900,
+  })
+  estimatedDecompositionTemperature_K: number | null;
 
   @ApiPropertyOptional()
   message?: string;

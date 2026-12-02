@@ -153,4 +153,16 @@ export enum RefKey {
   Yazhenskikh2008 = 'Yazhenskikh2008',
   /** [73] Yazhenskikh et al. — K2O/Na2O–Al2O3–SiO2 optimisation (GTT workshop 2009) (2009) */
   Yazhenskikh2009 = 'Yazhenskikh2009',
+  /** [74] Benson & O’Neal — Kinetic Data on Gas Phase Unimolecular Reactions (NSRDS-NBS 21) (1970) */
+  NSRDS21 = 'NSRDS21',
+  /** [75] Vyazovkin et al. — ICTAC Kinetics Committee recommendations for kinetic computations (2011) (2011) */
+  ICTAC2011 = 'ICTAC2011',
+  /** [76] Vyazovkin et al. — ICTAC recommendations for thermal decomposition kinetics (2022) (2022) */
+  ICTAC2022 = 'ICTAC2022',
+  /** [77] Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 1, Sulfates (NSRDS-NBS 7) (1966) */
+  SternNSRDS7 = 'SternNSRDS7',
+  /** [78] Stern & Weise — High temperature properties and decomposition of inorganic salts, Part 2, Carbonates (NSRDS-NBS 30) (1969) */
+  SternNSRDS30 = 'SternNSRDS30',
+  /** [79] Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites (1972) */
+  SternNitrates1972 = 'SternNitrates1972',
 }

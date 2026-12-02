@@ -97,9 +97,15 @@ export class CompoundLiquidBounds {
     }
 
     const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
+    const estimatedDecompositionTemperature_K =
+      CompoundDecomposition.estimatedTemperature_K(record);
     const TmaxBeforeTd = Tmax_K;
     Tmax_K = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
-    message = [message, CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K)]
+    message = [
+      message,
+      CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K),
+      CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
+    ]
       .filter(Boolean)
       .join(' ') || undefined;
 
@@ -132,6 +138,7 @@ export class CompoundLiquidBounds {
       boilingPointSource,
       normalBoilingPoint_K: TbNormal,
       decompositionTemperature_K,
+      estimatedDecompositionTemperature_K,
       ...(message ? { message } : {}),
     };
   }

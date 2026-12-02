@@ -149,9 +149,11 @@ export function OtherMaterialsSection() {
     if (phase === 'solid') {
       const Tm = solidBounds.data?.meltingPoint_K;
       const Td = solidBounds.data?.decompositionTemperature_K;
+      const TdEst = solidBounds.data?.estimatedDecompositionTemperature_K;
       const parts = [
         Tm != null ? `Tm ${Tm.toFixed(2)} K` : null,
         Td != null ? `Td ${Td.toFixed(2)} K` : null,
+        TdEst != null ? `Td (est.) ${TdEst.toFixed(2)} K` : null,
         solidBounds.data?.Tmin_K != null ? `from ${solidBounds.data.Tmin_K.toFixed(0)} K` : null,
       ].filter(Boolean);
       return parts.length
@@ -162,6 +164,7 @@ export function OtherMaterialsSection() {
       const Tm = liquidBounds.data?.meltingPoint_K;
       const Tb = liquidBounds.data?.boilingPoint_K;
       const Td = liquidBounds.data?.decompositionTemperature_K;
+      const TdEst = liquidBounds.data?.estimatedDecompositionTemperature_K;
       const P_Pa = liquidBounds.data?.P_Pa;
       const tbLabel =
         Tb != null && liquidBounds.data?.boilingPointSource === 'vaporPressure' && P_Pa != null
@@ -173,6 +176,7 @@ export function OtherMaterialsSection() {
         Tm != null ? `Tm ${Tm.toFixed(2)} K` : null,
         tbLabel,
         Td != null ? `Td ${Td.toFixed(2)} K` : null,
+        TdEst != null ? `Td (est.) ${TdEst.toFixed(2)} K` : null,
       ].filter(Boolean);
       return parts.length
         ? `Liquid · ${parts.join(' · ')}${liquidBounds.data?.message ? ` — ${liquidBounds.data.message}` : ''}`
@@ -185,13 +189,15 @@ export function OtherMaterialsSection() {
         ? `Tb at ${paToAtm(gasBounds.data.P_Pa).toFixed(2)} atm`
         : 'normal Tb (≈1 atm)';
     const Td = gasBounds.data.decompositionTemperature_K;
+    const TdEst = gasBounds.data.estimatedDecompositionTemperature_K;
     const max =
       gasBounds.data.Tmax_K != null
         ? Td != null && Math.abs(gasBounds.data.Tmax_K - Td) < 1e-6
           ? ` · to Td ${Td.toFixed(0)} K`
           : ` · to ${gasBounds.data.Tmax_K.toFixed(0)} K`
         : '';
-    return `Gas above ${Tb} K (${source})${max}${gasBounds.data.message ? ` — ${gasBounds.data.message}` : ''}`;
+    const est = TdEst != null ? ` · Td (est.) ${TdEst.toFixed(0)} K` : '';
+    return `Gas above ${Tb} K (${source})${max}${est}${gasBounds.data.message ? ` — ${gasBounds.data.message}` : ''}`;
   }, [activeBounds, gasBounds.data, liquidBounds.data, solidBounds.data, phase]);
 
   const changeSelection = (next: CompoundSelection | null) => {

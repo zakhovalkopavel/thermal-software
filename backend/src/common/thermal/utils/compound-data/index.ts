@@ -27,7 +27,10 @@ export { CompoundGasConstants } from './compound-gas-constants';
 export { CompoundLiquidBounds } from './compound-liquid-bounds';
 export { CompoundSolidBounds } from './compound-solid-bounds';
 export { CompoundDecomposition } from './compound-decomposition';
+export { DecompositionEstimateMethod } from './enums/decomposition-estimate-method.enum';
+export { DECOMPOSITION_ESTIMATION } from './constants/decomposition-estimation.constants';
 export type { GasTemperatureBounds } from './types/bounds/gas-temperature-bounds.type';
+
 export type { GasCompoundConstants } from './types/bounds/gas-compound-constants.type';
 export type { LiquidTemperatureBounds } from './types/bounds/liquid-temperature-bounds.type';
 export type { SolidTemperatureBounds } from './types/bounds/solid-temperature-bounds.type';
