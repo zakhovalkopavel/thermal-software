@@ -413,6 +413,8 @@ export const MOLAR_MASSES: Record<string, number> = molarMassTableGramsPerMol([
   // ── Other / halides / chalcogenides ───────────────────────────────────────
   'As2O3', 'V2O5', 'Cr2O3', 'CdO', 'Ag2O', 'F', 'Cl', 'SO3',
   'Se', 'I',
+  // ── Slag / mould-flux fluorides (model selection + Nakamoto remap) ────────
+  'CaF2', 'NaF', 'KF', 'LiF', 'MgF2', 'AlF3',
 ]);
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -576,8 +578,13 @@ export const NAKAMOTO_2007 = {
   molarMass: molarMassTableGramsPerMol([
     'SiO2', 'Al2O3', 'CaO', 'MgO', 'FeO', 'K2O', 'Na2O', 'CaF2',
   ]),
+  /** Routing: offer Nakamoto when CaF₂-equivalent ≥ this mole fraction */
   CaF2_min_mol: 0.05,
-  temperatureRange: { min_C: 1200, max_C: 1900 },
+  /**
+   * Temperature envelope from 2007 Table 1 fit data (1373–2373 K across subsystems).
+   * Narrower subsystem windows exist (e.g. SiO₂–FeO to ~1723 K).
+   */
+  temperatureRange: { min_C: 1100, max_C: 2100 },
   reference:
     'Nakamoto et al. (2007) ISIJ Int. 47(10):1409–1415; Nakamoto et al. (2009) ISIJ Int. 49(3):343–348.',
 } as const;

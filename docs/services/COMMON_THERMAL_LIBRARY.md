@@ -278,8 +278,9 @@ gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidD
 (`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
 When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
 at Td (`CompoundDecomposition`) so UI / calculators do not offer properties above decomposition.
-`properties.estimatedDecompositionTemperature` (written offline from sourced methods such as
-NSRDS-21 Arrhenius; see [`DECOMPOSITION_TEMPERATURE_ESTIMATION.md`](../algorithms/DECOMPOSITION_TEMPERATURE_ESTIMATION.md))
+`properties.estimatedDecompositionTemperature` (offline NSRDS-21 Arrhenius / Stern equilibrium;
+shape `{value, method, reaction, ref:[RefKey,page]}` — see
+[`DECOMPOSITION_TEMPERATURE_ESTIMATION.md`](../algorithms/DECOMPOSITION_TEMPERATURE_ESTIMATION.md))
 is exposed as `estimatedDecompositionTemperature_K` on gas/liquid/solid bounds and gas-constants for
 comparison with experimental Td. It is a **soft** advisory only — it never hard-caps `Tmax`.
 A soft message is attached when the estimate is published.
