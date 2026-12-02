@@ -14,17 +14,20 @@ Input
   shared/sources/compound-data/pubchem/    — stored PubChem class files (optional; filled on fetch)
   PubChem PUG REST / PUG View              — when a stored experimental record is missing
 
-Output (under --report-dir, default reports/pubchem → host tmp/reports/python/pubchem/)
+Output (under --report-dir, default ``PUBCHEM_DIR`` = ``shared/sources/compound-data/pubchem/``)
 ------
   processed-compounds.json          — every successful PubChem response (resume state)
   decomposition-temperatures.json   — clear {compound → Td [K]} dataset (updated as soon as Td found)
   decomposition-temperatures.csv    — same rows as CSV
   failed.log                        — one tab-separated failure line per miss / error
 
+  (Same folder as ``pubchem-*.jsonl`` / ``pubchem-references.jsonl``; gitignored with compound-data.)
+
 Usage
 -----
   make pubchem-decomposition-check
   make pubchem-decomposition-check PUBCHEM_ARGS="--limit 20"
+  make pubchem-decomposition-check PUBCHEM_ARGS="--retry-failed"
   make pubchem-decomposition-check PUBCHEM_ARGS="--offline-only"
   docker compose run --rm python python src/scripts/check_pubchem_decomposition.py --limit 5
 
@@ -71,8 +74,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "--report-dir",
         metavar="DIR",
         type=Path,
-        default=Path("reports/pubchem"),
-        help="Report folder (container: reports/pubchem → host tmp/reports/python/pubchem/)",
+        default=Path(PUBCHEM_DIR),
+        help="Td scan outputs folder (default: %(default)s, same as --out-dir / PUBCHEM_DIR)",
     )
     parser.add_argument("--limit", metavar="N", type=int, default=None,
                         help="Scan at most N not-yet-processed compounds")
@@ -85,6 +88,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--refresh", action="store_true",
                         help="Re-query compounds already in processed-compounds.json")
+    parser.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="Re-query only failures (failed.log + processed status ≠ ok), with --refresh",
+    )
     parser.add_argument("--offline-only", action="store_true",
                         help="Only read stored pubchem-*.jsonl; do not call PubChem")
     parser.add_argument("--delay", metavar="S", type=float, default=PUBCHEM_DELAY,
@@ -126,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
         args.report_dir,
         refresh=args.refresh,
         offline_only=args.offline_only,
+        retry_failed=args.retry_failed,
     )
     return scan.run(compounds, limit=args.limit)
 
