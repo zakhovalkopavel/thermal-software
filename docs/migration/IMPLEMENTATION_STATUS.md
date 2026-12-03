@@ -199,7 +199,7 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
 - [x] Property-token scroll accounts for sticky AppBar (`StickyAnchorScroll` + `scroll-margin-top` on `prop-*` headings)
 - [x] Pure-gas compound constants table — `CompoundGasConstants` + `GET /compounds/:id/gas-constants`; Pure gas results second table (Tm, Tb, LJ, critical, formation); CMS pure-gas info updated; `FULL_INFO_PLAIN_CHARS` = 5000
-- [x] CMS section + algorithm info rewrite (one page at a time with review) — Pure gas + Gas mixture (section + mixture-rules) approved in seed; pure-gas details (Cp, density, viscosity, λ, Pr) revised with formulas; other sections follow the same review gate; resume ≤300 / body ≤5000 plain chars
+- [x] CMS section + algorithm info rewrite (one page at a time with review) — through Glasses, Mineral compositions, and Combustion (section + four mode details) approved in seed; next process sections (multilayer wall → …) follow the same review gate; resume ≤300 / body ≤5000 plain chars
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
