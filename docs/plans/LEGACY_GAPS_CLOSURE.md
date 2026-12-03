@@ -1,4 +1,4 @@
-# Plan: Close remaining legacy gaps (Roadmap phase 3)
+# Plan: Close remaining legacy gaps (former Roadmap phase — done)
 
 Status: ✅ done (recuperator λ(T)) · Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
 Background analysis (not tracked): `tmp/reports/migrations/legacy-gaps-20261124.md`

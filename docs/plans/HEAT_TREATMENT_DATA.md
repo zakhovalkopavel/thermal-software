@@ -1,4 +1,4 @@
-# Plan: Heat-treatment data through the extractor (Roadmap phase 4)
+# Plan: Heat-treatment data (Roadmap phase 3)
 
 Status: 🟣 research / data risk · Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
 Depends on [`SOURCE_EXTRACTOR_MIGRATION.md`](SOURCE_EXTRACTOR_MIGRATION.md) (adapters, OCR zone queries) and
