@@ -1,17 +1,12 @@
 /**
- * Iida viscosity model — industrial mixed slag.
+ * Iida viscosity model — industrial mixed slag (literature A(T)/E(T)+Bi*).
  *
- * Modified Weymann-Frenkel equation with basicity-index correction:
- *   η [Pa·s] = A · η₀ · exp(E / B_i*)
+ *   η [Pa·s] = A(T) · η₀ · exp(E(T) / Bi*)
  *
  * Also hosts Mills/NPL liquidus estimation shared with Nakamoto.
  * Stateless — no DI.
  *
- * References:
- *   Iida, T. & Guthrie, R.I.L. (1988). The Physical Properties of Liquid Metals. Oxford.
- *   Mills, K.C. (2011). Estimating the Physical Properties of Slags. SAIMM.
- *   Allibert, M. & VDEh (1995). Slag Atlas (2nd Ed.). Verlag Stahleisen.
- *
+ * References: RefKey.Iida2000, RefKey.Kekkonen2012, RefKey.Liu2019.
  * Valid: T = 1300–1800 °C, CaF₂ ≤ 8 mol%, above liquidus.
  * NOT for glasses below liquidus — no softening/annealing points.
  */
@@ -19,9 +14,8 @@
 import { IIDA_MODEL, MILLS_LIQUIDUS, MOLAR_MASSES } from '../data/viscosity-parameters.data';
 import type { SlagViscosityResult } from '../types';
 import { GlassComposition } from './glass-composition';
-import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
-import { celsiusToKelvin } from '../../../common/thermal/utils/temperature';
 import { molarMassGramsPerMol } from '../../../common/chemistry';
+import { celsiusToKelvin } from '../../../common/thermal/utils/temperature';
 
 export class GlassViscosityIida {
   /**
@@ -38,7 +32,7 @@ export class GlassViscosityIida {
   }
 
   /**
-   * Calculate molten slag viscosity using the Iida model.
+   * Calculate molten slag viscosity using the literature Iida model.
    *
    * @param comp_wt_pct   Normalised wt% oxide composition
    * @param temperature_C Temperature in °C (must be above liquidus)
@@ -62,30 +56,50 @@ export class GlassViscosityIida {
     if (thermalState === 'NEAR_LIQUIDUS') {
       warnings.push(`T = ${temperature_C} °C is within 50 K of estimated liquidus (${T_liq.toFixed(0)} °C) — near-liquidus region, accuracy reduced`);
     }
-    if (temperature_C < IIDA_MODEL.temperatureRange.min_C) warnings.push(`T = ${temperature_C} °C below Iida valid range (${IIDA_MODEL.temperatureRange.min_C} °C)`);
-    if (temperature_C > IIDA_MODEL.temperatureRange.max_C) warnings.push(`T = ${temperature_C} °C above Iida valid range (${IIDA_MODEL.temperatureRange.max_C} °C)`);
+    if (temperature_C < IIDA_MODEL.temperatureRange.min_C) {
+      warnings.push(`T = ${temperature_C} °C below Iida valid range (${IIDA_MODEL.temperatureRange.min_C} °C)`);
+    }
+    if (temperature_C > IIDA_MODEL.temperatureRange.max_C) {
+      warnings.push(`T = ${temperature_C} °C above Iida valid range (${IIDA_MODEL.temperatureRange.max_C} °C)`);
+    }
 
-    // CaF₂ check
     const molPct = GlassComposition.wtPctToMolPct(comp_wt_pct);
     const X_CaF2 = (molPct['CaF2'] ?? 0) / 100;
     if (X_CaF2 > IIDA_MODEL.CaF2_max_mol) {
-      warnings.push(`CaF₂ = ${(X_CaF2 * 100).toFixed(1)} mol% exceeds Iida limit (${IIDA_MODEL.CaF2_max_mol * 100} mol%) — consider Nakamoto 2007`);
+      warnings.push(`CaF₂ = ${(X_CaF2 * 100).toFixed(1)} mol% exceeds Iida limit (${IIDA_MODEL.CaF2_max_mol * 100} mol%) — consider Nakamoto 2009`);
     }
 
     const xf = GlassViscosityIida.toMoleFractions(comp_wt_pct);
 
-    // Ideal mixture viscosity η₀ = Σ(η₀ᵢ · Xᵢ)
     let eta0 = 0;
     for (const [k, x] of Object.entries(xf)) {
       if (x > 0) eta0 += x * GlassViscosityIida.calcIdealComponentViscosity(k, T_K);
     }
 
-    const { B_i, B_i_star, alpha_Al2O3 } = GlassViscosityIida.calcBasicity(comp_wt_pct);
+    const { B_i, B_i_star, alpha_Al2O3 } = GlassViscosityIida.calcBasicity(comp_wt_pct, T_K);
 
-    // Activation energy factor E
-    const E = 10.29 / Math.pow(B_i_star + 0.31, 2) + 1.13;
+    const A = GlassViscosityIida.evalPoly(IIDA_MODEL.A_poly, T_K);
+    const E = GlassViscosityIida.evalPoly(IIDA_MODEL.E_poly, T_K);
 
-    const viscosity_Pas = IIDA_MODEL.A * eta0 * Math.exp(E / B_i_star);
+    if (B_i_star <= 0 || !Number.isFinite(B_i_star)) {
+      warnings.push('Iida Bi* ≤ 0 — composition outside basicity domain');
+      return {
+        viscosity_Pas: NaN,
+        logViscosity_Pas: NaN,
+        temperature_C,
+        liquidusTemperature_C: Number(T_liq.toFixed(0)),
+        thermalState,
+        model: 'IIDA',
+        B_i_simple: Number(B_i.toFixed(4)),
+        B_i_star: Number(B_i_star.toFixed(4)),
+        alpha_Al2O3: Number(alpha_Al2O3.toFixed(4)),
+        E_activation: Number(E.toFixed(4)),
+        A: Number(A.toFixed(6)),
+        warnings,
+      };
+    }
+
+    const viscosity_Pas = A * eta0 * Math.exp(E / B_i_star);
     const logViscosity_Pas = Math.log10(viscosity_Pas);
 
     return {
@@ -99,8 +113,13 @@ export class GlassViscosityIida {
       B_i_star:      Number(B_i_star.toFixed(4)),
       alpha_Al2O3:   Number(alpha_Al2O3.toFixed(4)),
       E_activation:  Number(E.toFixed(4)),
+      A:             Number(A.toFixed(6)),
       warnings,
     };
+  }
+
+  private static evalPoly(p: { c0: number; c1: number; c2: number }, T_K: number): number {
+    return p.c0 + p.c1 * T_K + p.c2 * T_K * T_K;
   }
 
   private static toMoleFractions(comp_wt_pct: Record<string, number>): Record<string, number> {
@@ -118,34 +137,36 @@ export class GlassViscosityIida {
     return xf;
   }
 
+  /** η₀ᵢ [Pa·s] from Table 9 Arrhenius (stored in mPa·s). */
   private static calcIdealComponentViscosity(key: string, T_K: number): number {
     const c = IIDA_MODEL.components[key];
     if (!c) return 0;
-    const { Tm, Vm, H } = c;
-    const M = molarMassGramsPerMol(key);
-    // η₀ᵢ = 1.8×10⁻⁷ · √(M·Tm) / Vm^(2/3) · exp(H/RT)
-    return 1.8e-7 * Math.sqrt(M * Tm) / Math.pow(Vm * 1e-6, 2 / 3) * Math.exp(H / (PHYSICAL_CONSTANTS.GAS_CONSTANT_J_MOLK * T_K));
+    return 1e-3 * c.C_mPas * Math.exp(c.D_K / T_K);
   }
 
-  private static calcBasicity(comp_wt_pct: Record<string, number>): {
+  private static calcBasicity(comp_wt_pct: Record<string, number>, T_K: number): {
     B_i: number;
     B_i_star: number;
     alpha_Al2O3: number;
   } {
-    let num = 0, den = 0;
+    let num = 0;
+    let den = 0;
     const W_Al2O3 = comp_wt_pct['Al2O3'] ?? 0;
 
     for (const [k, wt] of Object.entries(comp_wt_pct)) {
       if (k === 'Al2O3') continue;
       const a = IIDA_MODEL.alpha[k];
-      if (!a) continue;
+      if (!a || wt <= 0) continue;
       if (a.type === 'basic') num += a.value * wt;
-      else                    den += a.value * wt;
+      else den += a.value * wt;
     }
     const B_i = den > 0 ? num / den : 0;
 
-    // Dynamic Al₂O₃ amphoteric coefficient
-    const alpha_Al2O3 = 0.13 * B_i * B_i - 0.38 * B_i + 0.53;
+    const aAbc = GlassViscosityIida.evalPoly(IIDA_MODEL.alphaAl2O3Poly.a, T_K);
+    const bAbc = GlassViscosityIida.evalPoly(IIDA_MODEL.alphaAl2O3Poly.b, T_K);
+    const cAbc = GlassViscosityIida.evalPoly(IIDA_MODEL.alphaAl2O3Poly.c, T_K);
+    const alpha_Al2O3 = aAbc * B_i + bAbc * W_Al2O3 + cAbc;
+
     const den_star = den + alpha_Al2O3 * W_Al2O3;
     const B_i_star = den_star > 0 ? num / den_star : 0;
 

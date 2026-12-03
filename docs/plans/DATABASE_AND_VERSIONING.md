@@ -1,4 +1,4 @@
-# Plan: Database and dataset versioning (Roadmap phase 2)
+# Plan: Database and dataset versioning (Roadmap phase 1)
 
 Status: 🔵 planned · Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
 Depends on [`SOURCE_EXTRACTOR_MIGRATION.md`](SOURCE_EXTRACTOR_MIGRATION.md) (phases 2–3: recorder, dataset store) ·

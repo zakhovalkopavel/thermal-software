@@ -385,6 +385,17 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 6.2** — viscosity enums split (`ViscosityModel` / `ViscosityModelType` / `ConfidenceLevel` / `ExtrapolationRisk` + `VISCOSITY_MODEL_NAMES`); `GlassViscosityModelDto` / `ConversionDirectionDto` → `enums/`; water-demand DTO uses `WorkabilityType`.
 - [x] **Phase 6.3** — refractory `interfaces/` multi-exports → `types/*.type.ts` + `*TypeGuards` static classes; structure baselines cleared for those files.
 - [x] **Phase 6.4** — refractory utils: VTF split; `ViableRangeFormatter`; `GlassComposition` + `InvalidCompositionError`; `CompositionCharacteristics` → `types/`; `GlassViscosityArrhenius`; `GlassViscosityIida`; **Nakamoto** structural α (`GlassViscosityNakamoto`, F→CaF₂ remap, 1100–2100 °C bounds, RefKeys `Nakamoto2007`/`2009`, Ch. 13). Refractory `exportedFreeFunctions` baseline empty.
+- [x] **Iida literature form** — Modal Surya OCR of Kekkonen/Liu/Kalicka; Ch. 13 rewrite to A(T)/E(T)+Bi* + Table 9 η₀ᵢ/αᵢ (Cr₂O₃); RefKeys `Iida2000`/`Kekkonen2012`/`Liu2019`/`Kalicka2009`; CMS `/info/.../iida` updated after code. Inventory: `tmp/reports/slag-viscosity-models/`.
+- [x] **Nakamoto CMS info** — `/info/materials/glasses/details/nakamoto-2009` (2009 extends 2007 structural α; α table, F remap; RefKeys `Nakamoto2009`/`Nakamoto2007`); old `…/nakamoto-2007` path retired; display name / warnings say Nakamoto 2009 (API enum remains `NAKAMOTO_2007`).
+- [ ] **Slag models + Slag Atlas melt examples** — roadmap step **2** [`SLAG_VISCOSITY_MODELS.md`](../plans/SLAG_VISCOSITY_MODELS.md); OCR/inventory in `tmp/reports/slag-viscosity-models/`; Iida + Nakamoto 2009 done. Slag Atlas pages: 353–354 (Riboud/Urbain methods), viscosity tables 358, 361, 375–380, 382–387, 389, 391–393, 395–396, performance 397. Remaining models:
+  - [ ] Classic Urbain (Kekkonen §3.1 Tables 3–4)
+  - [ ] Modified Urbain / Kondratiev (Kekkonen Table 5)
+  - [ ] Riboud (eqs 18–19)
+  - [ ] NPL Mills–Sridhar (eqs 21–23 + optical basicity)
+  - [ ] Ray–Pal (eqs 24–26)
+  - [ ] KTH / THERMOSLAG subset (Table 10; CaO–FenO–MgO–MnO–SiO₂; partial)
+  - [ ] Optional: Kalicka family Iida (a(T), b(T), Bcorr) — narrow family
+  - [ ] Optional: Liu stainless α\* pack (Table 7; 1600 °C only)
 - [x] **Phase 6.5** — refractory services/controller under 300: packing (`CPMCalibration` type + Furnas/resolve utils); mix-thermal private round helpers; shrinkage models/stages + constants; glass-viscosity model-selection/result-meta; blend-optimizer evaluate/expand/ranking; controller split into composition/packing/thermal (routes identical). File-length + packing structure baselines cleared.
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).

@@ -94,3 +94,7 @@ class RefKey(str, Enum):
     SternNitrates1972   = 'SternNitrates1972'  # [79] Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites (1972)
     Nakamoto2007        = 'Nakamoto2007'  # [80] Nakamoto et al. — Viscosities of aluminosilicate melts containing alkali oxides (ISIJ Int. 47(10)) (2007)
     Nakamoto2009        = 'Nakamoto2009'  # [81] Nakamoto et al. — Viscosity of molten aluminosilicate containing CaF₂ (ISIJ Int. 49(3)) (2009)
+    Iida2000            = 'Iida2000'  # [82] Iida et al. — Viscosity prediction of blast-furnace type slags (ISIJ Int. 40 S110) (2000)
+    Kekkonen2012        = 'Kekkonen2012'  # [83] Kekkonen et al. — Viscosity models for molten slags (Aalto ST 12/2012) (2012)
+    Liu2019             = 'Liu2019'  # [84] Liu et al. — Viscosity of stainless steelmaking slags (ISIJ Int. 59(3)) (2019)
+    Kalicka2009         = 'Kalicka2009'  # [85] Kalicka et al. — Iida model for Al₂O₃–Cr₂O₃–CaO–CaF₂ slag viscosity (2009)
