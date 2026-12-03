@@ -557,9 +557,11 @@ export const IIDA_MODEL = {
 // ─────────────────────────────────────────────────────────────────────────────
 // 6. NAKAMOTO 2007 / 2009 — Structural α slag viscosity
 //
-// Sources (RefKey.Nakamoto2007 / RefKey.Nakamoto2009):
-//   Nakamoto, M. et al. (2007). ISIJ International 47(10):1409–1415.  (oxides/alkalis)
+// Implemented product: Nakamoto 2009 (extends 2007). API const name NAKAMOTO_2007
+// kept for compatibility.
+// Sources (RefKey.Nakamoto2009 / RefKey.Nakamoto2007):
 //   Nakamoto, M. et al. (2009). ISIJ International 49(3):343–348.     (CaF₂ extension)
+//   Nakamoto, M. et al. (2007). ISIJ International 47(10):1409–1415.  (base structural α)
 //
 // Formula: η [Pa·s] = A · exp(E_V / R T)
 //   E_V = E / (1 + Σ α_i N_(NBO+FO)_i + Σ α_(j in Al) N_(Al-BO)_j)
@@ -567,7 +569,7 @@ export const IIDA_MODEL = {
 //   N fractions from Susa-style composition rules (see Ch. 13)
 //
 // CaF₂ path (2009) requires X(CaO) ≥ X(CaF₂). α_CaF₂ / α_CaO = 2.7.
-// Valid: T ≈ 1200–1900 °C, above liquidus; CaF₂ ≥ 5 mol% preferred for routing.
+// Valid: T ≈ 1100–2100 °C, above liquidus; CaF₂ ≥ 5 mol% preferred for routing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const NAKAMOTO_2007 = {

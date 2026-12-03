@@ -97,7 +97,7 @@ export class GlassViscosityModelSelection {
           secondary: ViscosityModel.IIDA,
           reason:
             `Slag detected with CaF₂-equivalent = ${(CaF2_mol * 100).toFixed(1)} mol% ` +
-            `> ${IIDA_MODEL.CaF2_max_mol * 100}% — Nakamoto 2007/2009 preferred for high-fluoride slags.`,
+            `> ${IIDA_MODEL.CaF2_max_mol * 100}% — Nakamoto 2009 preferred for high-fluoride slags.`,
           warnings: [],
         };
       }
@@ -112,7 +112,7 @@ export class GlassViscosityModelSelection {
           `Slag detected (CaO=${CaO.toFixed(1)}, SiO₂=${SiO2.toFixed(1)} wt%). ` +
           `Iida model applied` +
           (nakamotoSecondary
-            ? `; Nakamoto 2007/2009 also available (CaF₂-eq ≥ ${NAKAMOTO_2007.CaF2_min_mol * 100} mol%).`
+            ? `; Nakamoto 2009 also available (CaF₂-eq ≥ ${NAKAMOTO_2007.CaF2_min_mol * 100} mol%).`
             : '.'),
         warnings: [],
       };

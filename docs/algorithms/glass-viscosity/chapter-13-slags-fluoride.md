@@ -258,8 +258,9 @@ The verified sources (PDFs under `tmp/sources/`; Surya OCR under
   *ISIJ International*, **49(3), 343–348**. (`RefKey.Nakamoto2009`)
   — same Arrhenius / α framework with O–Ca–F “severance” terms; requires **X(CaO) ≥ X(CaF₂)**.
 
-API key remains `NAKAMOTO_2007` for compatibility; the implemented physics is the
-**2007 structural model**, with the **2009 CaF₂ extension** when CaF₂ is present.
+Product name / CMS: **Nakamoto 2009** (extends 2007). API enum key remains
+`NAKAMOTO_2007` for compatibility; physics is the **2009 CaF₂-capable** engine
+(2007 oxygen-fraction rules when no CaF₂).
 
 ### Valid Range
 
@@ -313,7 +314,7 @@ Where:
 
 ### Model parameters α (Nakamoto 2007 Table 2 = Nakamoto 2009 Table 1)
 
-| (MₓOᵧ)ᵢ | αᵢ | Charge-compensating j | α_(j in Al) |
+| (MₓOᵧ)ᵢ | αᵢ | Charge-compensating j | αⱼ (in Al) |
 |---------|-----|------------------------|-------------|
 | CaO | 4.00 | Ca²⁺ | 1.46 |
 | MgO | 3.43 | Mg²⁺ | 1.56 |

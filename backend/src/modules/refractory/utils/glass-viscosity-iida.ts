@@ -66,7 +66,7 @@ export class GlassViscosityIida {
     const molPct = GlassComposition.wtPctToMolPct(comp_wt_pct);
     const X_CaF2 = (molPct['CaF2'] ?? 0) / 100;
     if (X_CaF2 > IIDA_MODEL.CaF2_max_mol) {
-      warnings.push(`CaF₂ = ${(X_CaF2 * 100).toFixed(1)} mol% exceeds Iida limit (${IIDA_MODEL.CaF2_max_mol * 100} mol%) — consider Nakamoto 2007`);
+      warnings.push(`CaF₂ = ${(X_CaF2 * 100).toFixed(1)} mol% exceeds Iida limit (${IIDA_MODEL.CaF2_max_mol * 100} mol%) — consider Nakamoto 2009`);
     }
 
     const xf = GlassViscosityIida.toMoleFractions(comp_wt_pct);

@@ -1,2 +1,5 @@
 /** Seed paths removed from shared/seed/cms/pages.json; deleted on db-install. */
-export const RETIRED_CMS_PATHS = ['/info/materials/gases'] as const;
+export const RETIRED_CMS_PATHS = [
+  '/info/materials/gases',
+  '/info/materials/glasses/details/nakamoto-2007',
+] as const;

@@ -77,7 +77,7 @@ make db-install
 
 Upserts from:
 
-- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, 36 overflow detail pages
+- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, 34 overflow detail pages
 - `shared/seed/cms/site-settings.json`
 
 Content status: all calculator-info and overflow `/details/` pages have editorial text. Section `resume` ≤300 characters; in-page `bodyHtml` ≤5000 plain-text characters after stripping HTML (`FULL_INFO_PLAIN_CHARS`). Section pages describe the task in plain language, list properties, and name each algorithm with a short essence; overflow pages expand the algorithms (formulas and steps). Re-seed with `make db-install` after editing the seed.
