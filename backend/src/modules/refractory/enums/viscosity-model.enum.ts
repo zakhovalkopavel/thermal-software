@@ -17,12 +17,11 @@ export enum ViscosityModel {
    *  log₁₀(η [Pa·s]) = −3.905 + 31400/T_K.  Valid only for SiO₂ > 99 wt%. */
   HETHERINGTON_1964 = 'HETHERINGTON_1964',
 
-  /** Iida model (Iida & Guthrie 1988; coefficients from Mills/NPL 2011 and Slag Atlas).
-   *  Modified Weymann-Frenkel: η = A · η₀ · exp(E / B_i*)
-   *  Uses modified basicity index B_i* with dynamic Al₂O₃ amphoteric treatment.
-   *  Valid for: industrial mixed slags (BF, BOF, LF), CaF₂ ≤ 8 mol%, T = 1300–1800 °C, above liquidus.
-   *  NOT for glasses below liquidus — no softening/annealing points.
-   *  Preferred over Nakamoto when Al₂O₃ > 15% and CaF₂ < 8 mol%. */
+  /** Iida model (Iida 2000 / Kekkonen 2012 Table 9; RefKey.Iida2000 / Kekkonen2012).
+   *  η = A(T) · η₀ · exp(E(T) / Bi*) with Table 9 Arrhenius η₀ᵢ and α*_Al₂O₃ CMAS polynomials.
+   *  Includes Cr₂O₃ (basic α = 0.13). Valid: industrial mixed slags, CaF₂ ≤ 8 mol%,
+   *  T = 1300–1800 °C, above liquidus. NOT for glasses below liquidus.
+   *  Preferred over Nakamoto when CaF₂ < 8 mol%. */
   IIDA = 'IIDA',
 
   /** Nakamoto et al. structural α model (ISIJ Int. 47(10):1409–1415, 2007;

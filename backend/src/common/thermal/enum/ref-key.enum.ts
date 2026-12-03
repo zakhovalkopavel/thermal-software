@@ -169,4 +169,12 @@ export enum RefKey {
   Nakamoto2007 = 'Nakamoto2007',
   /** [81] Nakamoto et al. — Viscosity of molten aluminosilicate containing CaF₂ (ISIJ Int. 49(3)) (2009) */
   Nakamoto2009 = 'Nakamoto2009',
+  /** [82] Iida et al. — Viscosity prediction of blast-furnace type slags (ISIJ Int. 40 S110) (2000) */
+  Iida2000 = 'Iida2000',
+  /** [83] Kekkonen et al. — Viscosity models for molten slags (Aalto ST 12/2012) (2012) */
+  Kekkonen2012 = 'Kekkonen2012',
+  /** [84] Liu et al. — Viscosity of stainless steelmaking slags (ISIJ Int. 59(3)) (2019) */
+  Liu2019 = 'Liu2019',
+  /** [85] Kalicka et al. — Iida model for Al₂O₃–Cr₂O₃–CaO–CaF₂ slag viscosity (2009) */
+  Kalicka2009 = 'Kalicka2009',
 }

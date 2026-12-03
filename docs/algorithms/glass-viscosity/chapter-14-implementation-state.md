@@ -79,7 +79,7 @@ backend/src/modules/refractory/
 | `FLUEGEL_2007_BOUNDS` | ✅ Complete | Sourced from `shared/sources/fluegel_2007/Fluegel_table3.csv` (three-level bounds per viscosity) |
 | `HETHERINGTON_1964` | ✅ Complete | A = −3.905, B = 31 400 K |
 | `MOLAR_MASSES` | ✅ Complete | Expanded: includes ~35 oxides and elemental entries used by Fluegel (Ag2O, As2O3, etc.) |
-| `IIDA_MODEL` | ✅ Complete | Pure-component η₀ᵢ + Mills α basicity coefficients |
+| `IIDA_MODEL` | ✅ Complete | Literature A(T)/E(T)+Bi*; Table 9 η₀ᵢ/αᵢ (incl. Cr₂O₃); α*_Al₂O₃ CMAS polynomials |
 | `NAKAMOTO_2007` | ✅ Complete | Structural α tables (A, E, αᵢ, α_(j in Al), CaF₂) from ISIJ 47(10)/49(3) — see Ch. 13 |
 | `MILLS_LIQUIDUS` | ✅ Complete | Liquidus regression coefficients |
 
@@ -92,7 +92,7 @@ backend/src/modules/refractory/
 | `LAKATOS_1976` | ✅ Active | VTF model for soda-lime-silica |
 | `FLUEGEL_2007` | ✅ Active | VFT model for broad silicate space |
 | `HETHERINGTON_1964` | ✅ Active | Arrhenius for pure fused silica |
-| `IIDA` | ✅ Active | Industrial mixed-slag model (Iida & Guthrie 1988) — used for CaO–SiO₂–Al₂O₃ slags up to CaF₂ ≈ 8 mol% |
+| `IIDA` | ✅ Active | Industrial mixed-slag model (Iida 2000 / Kekkonen 2012 A(T)/E(T)+Bi*) — CaO–SiO₂–Al₂O₃ ± Cr₂O₃, CaF₂ ≤ 8 mol% |
 | `NAKAMOTO_2007` | ✅ Active | Structural α model (2007 + 2009 CaF₂); API key unchanged |
 | `NOT_SUPPORTED` | ✅ Active | Returned when no model matches |
 

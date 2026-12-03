@@ -16,7 +16,7 @@
 ## Part III: Extended Systems
 
 - [Chapter 13 — Slag and Fluoride Melt Viscosity](./chapter-13-slags-fluoride.md)
-  *(Iida model, Nakamoto 2007/2009 structural α model, Mills/NPL liquidus)*
+  *(Iida A(T)/E(T)+Bi* literature form, Nakamoto 2007/2009 structural α, Mills/NPL liquidus)*
 
 ## Part IV: Output Structures, Confidence and Validation
 
@@ -39,7 +39,7 @@
 | SiO₂ > 99 wt% | Hetherington 1964 | Arrhenius |
 | SiO₂ 60–77%, Na₂O 10–17%, SLS components only | Lakatos 1976 | VTF (direct — Table 6) |
 | Broad silicate oxide glass | Fluegel 2007 | VTF (via isokom) |
-| Industrial slag, CaF₂ ≤ 8 mol% | Iida | Modified Weymann-Frenkel |
+| Industrial slag, CaF₂ ≤ 8 mol% | Iida (A(T)/E(T)+Bi*) | Modified Arrhenius / basicity |
 | Fluoride-bearing slag, CaF₂-eq > 8 mol% (CaO ≥ CaF₂ after F remap) | Nakamoto 2007/2009 | Structural α Arrhenius |
 | Pure fluoride glass (ZBLAN-type) | NOT_SUPPORTED | — |
 
