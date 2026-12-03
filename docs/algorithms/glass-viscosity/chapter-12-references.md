@@ -121,13 +121,16 @@ The Fluegel 2007 model was calibrated on data from:
 
 ## Slag and Fluoride Melt References
 
-### Iida & Guthrie 1988
+### Iida 2000 / Kekkonen 2012 / Liu 2019
 
-> **Iida, T., & Guthrie, R. I. L.**
-> *The Physical Properties of Liquid Metals.*
-> Oxford University Press, 1988.
+> **Iida, T.; Sakai, H.; Kita, Y.; Shigeno, K.** (2000). ISIJ Int. 40:S110–S114. `RefKey.Iida2000`  
+> **Kekkonen, M. et al.** (2012). Aalto ST 12/2012. `RefKey.Kekkonen2012`  
+> **Liu, Z. et al.** (2019). ISIJ Int. 59(3):404–411. `RefKey.Liu2019`  
+> **Kalicka, Z. et al.** (2009). Arch. Metall. Mater. 54(1). `RefKey.Kalicka2009` (family fit only)
 
-Provides the foundational derivation of the ideal viscosity η₀ᵢ and pure-component constants (Mᵢ, Tmᵢ, Vmᵢ, Hᵢ) used in the Iida model.
+Literature form: `η = A(T)·η₀·exp(E(T)/Bi*)` with Table 9 Arrhenius η₀ᵢ/αᵢ and CMAS α*_Al₂O₃.
+E linear coeff **2.0884×10⁻²** (not Kekkonen/Mills mistyped 2.884×10⁻²). OCR:
+`tmp/reports/python/slag-viscosity-models/`.
 
 ### Nakamoto 2007 (structural α model)
 
