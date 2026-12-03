@@ -1,58 +1,74 @@
-# Thermosolver v2.0
+# Thermosolver
 
-Enterprise-grade thermal engineering software — NestJS backend, React frontend, Python tools.
+Enterprise thermal engineering software — NestJS backend, React SPA, Python data tools, and a source-extractor pipeline.
+
+**Live site:** [https://thermosolver.net/](https://thermosolver.net/)
 
 ---
 
-## 🏗️ Architecture
+## Overview
+
+Thermosolver calculates thermophysical properties and engineering process models from literature-backed datasets: gases and compounds, metals, refractories and glasses, combustion, heat exchange, recuperators, and transient heat conduction.
+
+The product is aimed at materials and process engineering — furnace design, refractory mixes, fluid and solid properties, and (roadmap) heat treatment / quenching. Algorithms and coefficients cite literature via `RefKey`; datasets are prepared offline in Python (OCR, parsers, compound-data builds) and consumed by the NestJS API and React UI.
+
+**Stack:** NestJS + PostgreSQL + Redis · React 19 / Vite 7 / MUI 7 · Python data & OCR tools · Docker Compose + nginx
+
+**Where we are (~55% overall, December 2026):** calculation core for gases/thermodynamics, combustion, recuperator, thermal exchange, metals, thermal distribution, and most refractory calculators is live. Frontend materials + processes calculators and CMS/admin are in active use. Scientific datasets are still mostly file-based; versioned DB storage, remaining slag-viscosity models, heat-treatment data, and the quench engine are the next roadmap phases.
+
+| Doc | Purpose |
+|-----|---------|
+| [`docs/PROJECT_ROADMAP.md`](docs/PROJECT_ROADMAP.md) | Human roadmap (phases, diagrams) |
+| [`docs/migration/IMPLEMENTATION_STATUS.md`](docs/migration/IMPLEMENTATION_STATUS.md) | Module-by-module progress |
+| [`docs/migration/ROADMAP.md`](docs/migration/ROADMAP.md) | Legacy → NestJS migration map |
+| [`docs/plans/`](docs/plans/README.md) | Technical plans (DB, quench, source-extractor, …) |
+
+---
+
+## Architecture
 
 ```
 thermal-software/
-├── backend/        ← NestJS API  (refractory + thermodynamics modules)
-├── frontend/       ← React SPA   (skeleton — in progress)
-├── python/         ← Python tools (NASA thermo parser + OCR pipeline)
-├── shared/         ← Shared types / constants
-├── docs/           ← All documentation
-└── legacy/         ← 📦 Archival reference ONLY — NOT a running service
+├── backend/           ← NestJS REST API + SSR shell
+├── frontend/          ← React SPA (materials, processes, CMS, admin)
+├── python/            ← NASA thermo, compound-data, OCR, phase diagrams, …
+├── shared/            ← Processed datasets, seeds, references
+├── services/          ← Source-extractor (FastAPI + UI; compose services)
+├── vendor/            ← Git submodules (shared libs)
+├── docs/              ← Standards, API specs, algorithms, plans
+└── legacy/            ← Archival reference only — not a running service
 ```
 
-### Docker Services (`compose.yml`) — 6 containers
+### Docker services (`compose.yml`)
 
-| Service    | Role                       | Access                              |
-|------------|----------------------------|-------------------------------------|
-| `nginx`    | Reverse proxy              | `http://localhost`                  |
-| `backend`  | NestJS REST API            | `http://localhost/api/v1`           |
-| `frontend` | React SPA ⚠️ WIP           | `http://localhost`                  |
-| `python`   | NASA thermo + OCR tools    | `docker compose exec python bash`   |
-| `postgres` | Database                   | internal (`localhost:${DB_PORT}`)   |
-| `redis`    | Cache                      | internal (`localhost:${REDIS_PORT}`)|
+| Service | Role | Access |
+|---------|------|--------|
+| `nginx` | Reverse proxy (+ TLS in production) | `http://localhost` |
+| `backend` | NestJS REST API + SSR | `http://localhost/api/v1` |
+| `frontend` | React SPA (Vite) | `http://localhost` |
+| `python` | Data / OCR tooling shell | `docker compose exec python bash` |
+| `source-extractor` | Extractor API | `http://localhost/source-extractor/` |
+| `source-extractor-ui` | Extractor web UI | via nginx `/source-extractor/` |
+| `postgres` | Database (CMS + auth) | internal (`localhost:${DB_PORT}`) |
+| `redis` | Cache | internal (`localhost:${REDIS_PORT}`) |
 
-> ⚠️ `legacy/` is an **archival read-only reference**. It has **no Docker service** and is not part of the running system.
+`legacy/` has **no** Docker service and is not part of the running system.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### First time
 
 ```bash
-# 1. Clone the main repo, then setup (inits submodules + .env + vendor envs)
 git clone <this-repo> thermal-software && cd thermal-software
-make setup
-
-# 2. Generate secure secrets (JWT + DB password)
-make setup-secrets
-
-# 3. Start all 6 services
-make up
-
-# 4. Verify
+make setup              # submodules + .env + vendor envs
+make setup-secrets      # JWT + DB password
+make up                 # start compose stack
 docker compose ps
 ```
 
-After changing OCR/Modal keys in `.env`, run `make sync-vendor-env`. To pull newer
-vendor libs: `make update-submodules`. Full notes: [SETUP.md](SETUP.md),
-[docs/SHARED_LIBRARIES_SUBMODULES.md](docs/SHARED_LIBRARIES_SUBMODULES.md).
+After changing OCR/Modal keys in `.env`, run `make sync-vendor-env`. To pull newer vendor libs: `make update-submodules`. Full notes: [SETUP.md](SETUP.md), [docs/SHARED_LIBRARIES_SUBMODULES.md](docs/SHARED_LIBRARIES_SUBMODULES.md).
 
 ### Every other time
 
@@ -60,88 +76,102 @@ vendor libs: `make update-submodules`. Full notes: [SETUP.md](SETUP.md),
 make up
 ```
 
-### Access points
+### Access points (local)
 
-| URL                              | What                          |
-|----------------------------------|-------------------------------|
-| `http://localhost`               | Frontend ⚠️ skeleton WIP      |
-| `http://localhost/api/v1`        | Backend REST API              |
-| `http://localhost/api/docs`      | Swagger / OpenAPI UI          |
-| `http://localhost/api/v1/health` | Health check                  |
+| URL | What |
+|-----|------|
+| `http://localhost` | Frontend SPA |
+| `http://localhost/api/v1` | Backend REST API |
+| `http://localhost/api/docs` | Swagger / OpenAPI |
+| `http://localhost/api/v1/health` | Health check |
+| `http://localhost/source-extractor/` | Source-extractor UI / API |
+| [https://thermosolver.net/](https://thermosolver.net/) | Production |
 
----
-
-## 📊 Current Status — May 2026
-
-| Component                    | Status                  | Detail                                              |
-|------------------------------|-------------------------|-----------------------------------------------------|
-| **Backend — Refractory**     | 🚧 In Progress          | 10 services scaffolded (blend-optimizer, glass-viscosity, packing, participation, phase-equilibrium, psd-calculator, refractoriness, shrinkage, thermal-performance, water-demand) |
-| **Backend — Thermodynamics** | 🚧 In Progress          | 8 services scaffolded (aerodynamics, diffusion, dimensionless-calculation, dimensionless-numbers, fluid-property, gas-properties, radiation, transport) |
-| **Frontend**                 | 🚧 Skeleton only        | React 19 + Vite 7 + MUI 7 — no pages yet           |
-| **Python tools**             | ✅ Active               | NASA-7/9 coefficient parser + OCR extraction pipeline |
-| **Database (postgres/redis)**| ✅ Ready                | Health-checked, persistent volumes                  |
-| **Docker / nginx infra**     | ✅ Complete             | Hot reload, volume mounts, reverse proxy            |
-| **Legacy system**            | 📦 Archival only        | On disk — no Docker service, not running            |
-
-**→ Full implementation roadmap:** [`docs/migration/ROADMAP.md`](docs/migration/ROADMAP.md)  
-**→ Detailed progress:** [`docs/migration/IMPLEMENTATION_STATUS.md`](docs/migration/IMPLEMENTATION_STATUS.md)
+CMS seed / DB install: `make db-install` (see [`docs/api/CMS_API_SPEC.md`](docs/api/CMS_API_SPEC.md)).
 
 ---
 
-## 📚 Documentation & Standards
+## Current Status — December 2026
+
+| Component | Status | Detail |
+|-----------|--------|--------|
+| **Thermodynamics** | ✅ Core live | Fluids, gases, solids, dimensionless / HTC, radiation, transport, diffusion, aerodynamics, numeric |
+| **Compounds** | ✅ Live | Catalogue search, gas/liquid/solid bounds & constants |
+| **Refractory** | ~85% | Mix composition/thermal, packing, PSD, glass viscosity, phase equilibrium, catalogues |
+| **Combustion** | ✅ 100% | Solid direct / two-step, fluid, kinetic bed; fuel catalogue |
+| **Metals** | ✅ 100% | Table + kCT56 λ; ASM dataset; list + thermal properties |
+| **Thermal exchange** | ✅ 100% | Multilayer wall, recuperator HTC |
+| **Recuperator** | ✅ 100% | Geometry + optimizer |
+| **Thermal distribution** | ✅ 100% | Transient conduction (plates/cylinders/spheres, BCs) |
+| **Frontend** | ~60% | Materials + processes calculators, CMS info pages, admin TipTap |
+| **CMS / Auth / SSR** | ✅ Live | Pages, site settings, JWT admin, SSR meta bootstrap |
+| **Python tools** | ✅ Active | Compound-data, NASA, OCR, phase diagrams, metal-data, … |
+| **Source-extractor** | ~85% | API + review UI in compose; full cutover still open |
+| **Database** | ~40% | CMS schema/seed; scientific datasets still file-based |
+| **E2E tests** | 🔴 | Not started |
+
+**→ Progress detail:** [`docs/migration/IMPLEMENTATION_STATUS.md`](docs/migration/IMPLEMENTATION_STATUS.md)  
+**→ Forward roadmap:** [`docs/PROJECT_ROADMAP.md`](docs/PROJECT_ROADMAP.md)
+
+---
+
+## Documentation & Standards
 
 ### Getting Started
-- 🚀 **[QUICKSTART.md](QUICKSTART.md)** — Day-to-day dev cheatsheet (commands, logs, tests, shell)
-- ⚙️ **[SETUP.md](SETUP.md)** — First-time environment setup
 
-### Code Standards (read before writing any code)
-- ⭐ **[docs/NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md)** — File, class, variable, constant naming
-- ⭐ **[docs/CONVENTIONS.md](docs/CONVENTIONS.md)** — Mandatory context linking all standards
-- 📐 **[docs/CODE_QUALITY_STANDARDS.md](docs/CODE_QUALITY_STANDARDS.md)** — SRP, DTOs, no hardcoded values
-- 🔢 **[docs/NUMERICAL_METHODS_CONVENTION.md](docs/NUMERICAL_METHODS_CONVENTION.md)** — Approved numerical wrappers
+- **[QUICKSTART.md](QUICKSTART.md)** — Day-to-day cheatsheet
+- **[SETUP.md](SETUP.md)** — First-time environment setup
 
-### Architecture & Interfaces
-- 🏗️ **[docs/INTERFACES_IMPLEMENTATION_INDEX.md](docs/INTERFACES_IMPLEMENTATION_INDEX.md)** — All 97+ TypeScript interfaces
-- 🔌 **[backend/src/modules/refractory/interfaces/README.md](backend/src/modules/refractory/interfaces/README.md)** — Refractory interface quick reference
+### Code Standards (read before writing code)
 
-### Algorithms & Calculations
-- 📐 **[docs/algorithms/README.md](docs/algorithms/README.md)** — Index of all documented algorithms
-  - Refractory: Blend Optimizer, PSD, Packing, Shrinkage, Phase Equilibrium, Refractoriness, Glass Viscosity, Mineral Phase, Component Effects
-  - Thermodynamics: NASA-7/9, Sutherland, Eucken, Chapman-Enskog, dimensionless numbers, Nusselt correlations, radiation
+- **[docs/CONVENTIONS.md](docs/CONVENTIONS.md)** / **[AGENTS.md](AGENTS.md)** — Mandatory project rules
+- **[docs/NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md)** — File / class / constant naming
+- **[docs/CODE_QUALITY_STANDARDS.md](docs/CODE_QUALITY_STANDARDS.md)** — SRP, DTOs, no magic numbers
+- **[docs/NUMERICAL_METHODS_CONVENTION.md](docs/NUMERICAL_METHODS_CONVENTION.md)** — Approved numerical wrappers
 
-### API Reference
-- 📋 **[docs/api/REFRACTORY_API_SPEC.md](docs/api/REFRACTORY_API_SPEC.md)** — All 14 refractory endpoints with request/response shapes
-- 📋 **[docs/api/THERMODYNAMICS_API_SPEC.md](docs/api/THERMODYNAMICS_API_SPEC.md)** — Thermodynamics API conventions (fluid interface, DTOs, Swagger rules)
-- 📋 **[docs/services/THERMODYNAMICS_SERVICES.md](docs/services/THERMODYNAMICS_SERVICES.md)** — Thermodynamics service method reference (formulas, correlations)
-- 📋 **[docs/services/COMMON_THERMAL_LIBRARY.md](docs/services/COMMON_THERMAL_LIBRARY.md)** — Common thermal library (16 gas compounds, NASA-7/9, Sutherland, numeric utils)
+### Architecture & APIs
 
-### Configuration & Security
-- 🔐 **[docs/ENV_ONLY_POLICY.md](docs/ENV_ONLY_POLICY.md)** — All config via environment variables only
-- 🔒 **[docs/PRODUCTION_SECRETS.md](docs/PRODUCTION_SECRETS.md)** — Secret management rules
-- 📊 **[docs/REPORTS_MANAGEMENT.md](docs/REPORTS_MANAGEMENT.md)** — Reports must go to `tmp/reports/`
-- 🐳 **[docs/NGINX_ARCHITECTURE.md](docs/NGINX_ARCHITECTURE.md)** — Nginx reverse proxy setup
+- **[docs/INTERFACES_IMPLEMENTATION_INDEX.md](docs/INTERFACES_IMPLEMENTATION_INDEX.md)** — Types / interfaces index
+- **[docs/api/THERMODYNAMICS_API_SPEC.md](docs/api/THERMODYNAMICS_API_SPEC.md)** — Fluid / dimensionless / numeric API
+- **[docs/api/SOLID_PROPERTIES_API_SPEC.md](docs/api/SOLID_PROPERTIES_API_SPEC.md)** — Solid Cp / λ
+- **[docs/api/REFRACTORY_API_SPEC.md](docs/api/REFRACTORY_API_SPEC.md)** — Refractory + catalogues
+- **[docs/api/METALS_API_SPEC.md](docs/api/METALS_API_SPEC.md)** — Metals
+- **[docs/api/CMS_API_SPEC.md](docs/api/CMS_API_SPEC.md)** — CMS / admin / public pages
+- **[docs/services/THERMODYNAMICS_SERVICES.md](docs/services/THERMODYNAMICS_SERVICES.md)** — Thermodynamics service reference
+- **[docs/services/COMMON_THERMAL_LIBRARY.md](docs/services/COMMON_THERMAL_LIBRARY.md)** — Common thermal library
 
-### Implementation & Migration
-- 🧭 **[docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md)** — Project roadmap (detailed, diagrams)
-- 🗺️ **[docs/migration/ROADMAP.md](docs/migration/ROADMAP.md)** ⭐ — Current implementation roadmap
-- 📋 **[docs/migration/IMPLEMENTATION_STATUS.md](docs/migration/IMPLEMENTATION_STATUS.md)** — Progress tracker
-- 📦 **[docs/migration/NESTJS_MIGRATION_SPEC.md](docs/migration/NESTJS_MIGRATION_SPEC.md)** — Full migration spec
-- 🏗️ **[docs/migration/MODULE_ARCHITECTURE.md](docs/migration/MODULE_ARCHITECTURE.md)** — Module boundaries
-- 📖 **[docs/migration/](docs/migration/)** — All step specs and checklists
+### Algorithms & Frontend
+
+- **[docs/algorithms/README.md](docs/algorithms/README.md)** — Algorithm index
+- **[docs/frontend/README.md](docs/frontend/README.md)** — Frontend module map and steps
+
+### Ops & Security
+
+- **[docs/ENV_ONLY_POLICY.md](docs/ENV_ONLY_POLICY.md)** — Config via environment only
+- **[docs/PRODUCTION_SECRETS.md](docs/PRODUCTION_SECRETS.md)** — Secret management
+- **[docs/REPORTS_MANAGEMENT.md](docs/REPORTS_MANAGEMENT.md)** — Reports → `tmp/reports/`
+- **[docs/NGINX_ARCHITECTURE.md](docs/NGINX_ARCHITECTURE.md)** — Reverse proxy
+
+### Roadmap & Migration
+
+- **[docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md)** — Product roadmap
+- **[docs/plans/README.md](docs/plans/README.md)** — Technical plans
+- **[docs/migration/ROADMAP.md](docs/migration/ROADMAP.md)** — Migration entry point
+- **[docs/migration/IMPLEMENTATION_STATUS.md](docs/migration/IMPLEMENTATION_STATUS.md)** — Progress tracker
+- **[docs/migration/](docs/migration/)** — Module checklists and specs
 
 ---
 
-## 📋 Project Rules
+## Project Rules
 
-### 1. Docker-Only — No Node.js on the host
+### 1. Docker-only — no Node/Python tooling on the host for app work
 
 ```bash
-# ❌ NEVER run directly on host
+# Never on the host for the app
 npm install
-npx @nestjs/cli new backend
-npm run start:dev
+npm run test
 
-# ✅ ALWAYS run inside containers
+# Always inside containers
 docker compose exec backend npm install package-name
 docker compose exec backend npm run test
 docker compose exec frontend npm install package-name
@@ -150,248 +180,129 @@ docker compose exec python bash
 
 ### 2. Reports location
 
-All reports, logs, and generated output → **`tmp/reports/`** (gitignored)
+All reports and generated output → **`tmp/reports/`** (gitignored).
 
-```bash
-# ✅ Correct
-echo "Results" > tmp/reports/calculations/calc-$(date +%Y%m%d).log
+### 3. Secrets
 
-# ❌ Wrong
-echo "Results" > report.log  # never in root or source directories
-```
+- Never commit: `.env`, keys, certs, real secrets
+- Commit templates only: `.env.example`, `.env.production.example`
+- Generate secrets with `make setup-secrets`
 
-### 3. Secrets protection
+### 4. Naming
 
-- ❌ Never commit: `.env`, `*.key`, `*.pem`, `*.crt`, any certificates
-- ✅ Commit only: `.env.example`, `.env.production` (templates without real secrets)
-- ✅ Use `make setup-secrets` to generate secrets via Docker (no local OpenSSL needed)
-
-### 4. Naming conventions (mandatory)
-
-Every file, class, variable, and constant must follow **[docs/NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md)**:
-
-| Target      | Convention          | Example                    |
-|-------------|---------------------|----------------------------|
-| Files       | `kebab-case`        | `psd-calculator.service.ts`|
-| Classes     | `PascalCase`        | `PsdCalculatorService`     |
-| Variables   | `camelCase`         | `volumeFractions`          |
-| Constants   | `UPPER_SNAKE_CASE`  | `CPM_BETA0`                |
+Follow **[docs/NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md)**: `kebab-case` files · `PascalCase` classes · `camelCase` variables · `UPPER_SNAKE_CASE` constants.
 
 ---
 
-## 🔧 Common Commands
+## Common Commands
 
 ```bash
-# ── Setup ────────────────────────────────────────────────
-make setup              # Create .env from .env.example
-make setup-secrets      # Generate JWT secrets + DB password
+# Setup
+make setup
+make setup-secrets
 
-# ── Services ─────────────────────────────────────────────
-make up                 # Start all 6 services
-make down               # Stop all services
-make restart            # Stop then start
+# Services
+make up
+make down
+make restart
 
-# ── Logs ─────────────────────────────────────────────────
-make logs               # All services (follow)
-make logs-backend       # Backend only
-make logs-frontend      # Frontend only
-make logs-python        # Python only
+# Logs / shells
+make logs
+make logs-backend
+make logs-frontend
+make logs-python
+make backend-shell
+make frontend-shell
+make python-shell
+make postgres-shell
+make redis-shell
 
-# ── Shell access ─────────────────────────────────────────
-make backend-shell      # sh into backend container
-make frontend-shell     # sh into frontend container
-make python-shell       # bash into python container
-make postgres-shell     # psql into postgres
-make redis-shell        # redis-cli into redis
+# Tests (always in Docker)
+make test-backend
+make test-frontend          # typecheck, lint, tests, build, … (OFFLINE=1 skips contract)
 
-# ── Tests ────────────────────────────────────────────────
-make test-backend       # Run backend Jest tests
-make test-frontend      # Full frontend gate: typecheck, lint, tests, build, duplication, contract (OFFLINE=1 skips contract)
-
-# ── Direct docker compose ────────────────────────────────
-docker compose ps                       # Check container statuses
-docker compose logs -f backend          # Stream backend logs
-docker compose exec backend npm test    # Run backend tests directly
-docker compose restart backend          # Restart one service
-docker compose build                    # Rebuild images
-docker compose down -v                  # Stop + remove volumes (fresh start)
+docker compose ps
+docker compose exec backend npm run test
+docker compose exec backend npm run test:cov
+docker compose exec backend npm run test:e2e
 ```
 
 ---
 
-## 🔩 Backend Modules
+## Backend Modules
 
-### Module 1 — Refractory (`/api/v1/refractory`)
+| Module | Base path | Role |
+|--------|-----------|------|
+| **Thermodynamics** | `/api/v1/thermodynamics`, `/api/v1/numeric` | Fluid/gas/solid properties, Nu/HTC, radiation, transport, numeric solvers |
+| **Compounds** | `/api/v1/compounds` | Compound catalogue, phase bounds, gas constants |
+| **Refractory** | `/api/v1/refractory` | Mixes, packing, PSD, glass viscosity, phase equilibrium, product catalogues |
+| **Combustion** | `/api/v1/combustion` | Solid / fluid / bed modes + fuels |
+| **Metals** | `/api/v1/metals` | Thermal properties (table / kCT56) |
+| **Thermal exchange** | `/api/v1/thermal-exchange` | Multilayer wall, recuperator HTC |
+| **Recuperator** | `/api/v1/recuperator` | Geometry + design optimizer |
+| **Thermal distribution** | `/api/v1/thermal-distribution` | Transient temperature fields |
+| **CMS / Auth / SSR** | `/api/v1/...`, document routes | Content pages, admin JWT, SSR shell |
 
-Provides oxide-composition calculations for refractory materials.  
-Full spec: [`docs/api/REFRACTORY_API_SPEC.md`](docs/api/REFRACTORY_API_SPEC.md)
+Endpoint contracts live in [`docs/api/`](docs/api/). Swagger: `http://localhost/api/docs`.
 
-| Endpoint | Service | Description |
-|----------|---------|-------------|
-| `POST /phase-equilibrium` | `PhaseEquilibriumService` | Phases of a fired mix at T and after cooling, with unreacted original phases |
-| `POST /blend-optimization` | `BlendOptimizerService` | Optimize particle blend for target PSD |
-| `POST /psd/andreasen` | `PSDCalculatorService` | Andreasen discrete PSD calculation |
-| `POST /psd/funk-dinger` | `PSDCalculatorService` | Funk-Dinger discrete PSD calculation |
-| `POST /packing/cpm` | `PackingService` | Compressible Packing Model density |
-| `POST /packing/furnas` | `PackingService` | Furnas packing model density |
-| `POST /participation` | `ParticipationService` | Particle reaction participation factors |
-| `POST /water-demand` | `WaterDemandService` | Water demand from packing fraction |
-| `POST /water-demand/range` | `WaterDemandService` | Water demand min/typical/max range |
-| `POST /shrinkage` | `ShrinkageService` | Drying + firing shrinkage over temperature profile |
-| `POST /refractoriness` | `RefractorinessService` | Cone refractoriness, solidus, liquidus and temperatures at given liquid fractions of a fired mix (phase diagrams) |
-| `POST /mix/composition` | `MixCompositionService` | Fired-basis composition of a mix of library raw materials |
-| `POST /mix/thermal` | `MixThermalService` | λ, Cp, ρ, diffusivity vs T of a fired material or mix |
-| `POST /glass-viscosity` | `GlassViscosityService` | Glass viscosity + VFT curve + fixed points |
-
-All endpoints: `POST` → `200 OK` on success, `400 Bad Request` on invalid input.
+There is **no** `modules/furnace/` — legacy furnace combustion is covered by **Combustion** (including bed mode) + **Thermodynamics**.
 
 ---
 
-### Module 2 — Thermodynamics (`/api/v1/thermodynamics`, `/api/v1/numeric`)
+## Frontend
 
-Provides thermophysical property calculations and numerical mathematics utilities.  
-Full spec: [`docs/api/THERMODYNAMICS_API_SPEC.md`](docs/api/THERMODYNAMICS_API_SPEC.md)
+Stack: React 19, Vite 7, MUI 7, TanStack Query, Highcharts.
 
-#### Fluid / Gas Properties (`thermodynamics-fluid.controller.ts`)
+| Area | Routes | Contents |
+|------|--------|----------|
+| **Materials** | `/materials/...` | Gases, other materials (phases), metals, refractories, raw materials, glasses, mineral compositions |
+| **Processes** | `/processes/...` | Combustion, multilayer wall, HTC, recuperator, thermal distribution |
+| **CMS (public)** | `/about`, `/overview`, `/info/...` | Section / algorithm docs (KaTeX + Mermaid) |
+| **Admin** | `/admin` | TipTap editor, SEO, site settings |
 
-| Endpoint | Service | Description |
-|----------|---------|-------------|
-| `POST /thermodynamics/properties` | `FluidPropertyService` | Viscosity, conductivity, Cp, density at T, P |
-| `POST /thermodynamics/gas-properties` | `GasPropertiesService` | Gas mixture properties (NASA-7 coefficients) |
-| `GET /thermodynamics/geometry/list` | `FluidPropertyService` | Available geometry keys + required dimension fields |
-| `GET /thermodynamics/correlations` | `FluidPropertyService` | Available correlations with validity ranges |
-
-All fluid endpoints share a **unified flat fluid interface**:
-
-| Field | Type | Notes |
-|-------|------|-------|
-| `fluid` | `KnownFluid` | Named species — see `types/known-fluid.type.ts` |
-| `composition` | `Record<Species, mole_fraction>` | Required when `fluid = "gas_mix"` |
-| `T_fluid_K` | `number` | Bulk temperature [K] — always explicit |
-| `P_Pa` | `number` | Absolute pressure [Pa] — default `101 325` |
-
-#### Dimensionless Numbers + HTC (`thermodynamics.controller.ts`)
-
-| Endpoint | Service | Description |
-|----------|---------|-------------|
-| `POST /thermodynamics/dimensionless/nusselt` | `DimensionlessCalculationService` | Nusselt number (forced + natural convection) |
-| `POST /thermodynamics/dimensionless/htc` | `DimensionlessCalculationService` | Heat transfer coefficient (Nu computed internally) |
-| `POST /thermodynamics/dimensionless/reynolds` | `DimensionlessNumbersService` | Reynolds number |
-| `POST /thermodynamics/dimensionless/prandtl` | `DimensionlessNumbersService` | Prandtl number (fluid-only, no geometry) |
-| `POST /thermodynamics/dimensionless/grashof` | `DimensionlessNumbersService` | Grashof number |
-| `POST /thermodynamics/dimensionless/rayleigh` | `DimensionlessNumbersService` | Rayleigh number |
-| `POST /thermodynamics/radiation` | `RadiationService` | Radiation heat flux, view factors |
-| `POST /thermodynamics/aerodynamics` | `AerodynamicsService` | Drag coefficients, terminal velocity |
-| `POST /thermodynamics/diffusion` | `DiffusionService` | Mass diffusion coefficients |
-| `POST /thermodynamics/transport` | `TransportService` | Combined transport properties |
-
-#### Numeric Methods (`numeric.controller.ts` → `/api/v1/numeric`)
-
-| Endpoint | Description |
-|----------|-------------|
-| `POST /numeric/brentq` | Brent root-finding method |
-| `POST /numeric/nelder-mead` | Nelder-Mead optimiser (named-variable API) |
-| `POST /numeric/regression/linear` | Linear regression |
-| `POST /numeric/regression/polynomial` | Polynomial regression (ascending coefficients) |
-| `POST /numeric/regression/exponential` | Exponential regression |
-| `POST /numeric/regression/power` | Power-law regression |
-| `POST /numeric/regression/levenberg-marquardt` | Non-linear least-squares fitting |
-
-All numeric endpoints are stateless pure-math wrappers. Response shapes defined in [`docs/api/THERMODYNAMICS_API_SPEC.md §8`](docs/api/THERMODYNAMICS_API_SPEC.md).
+Details: [`docs/frontend/README.md`](docs/frontend/README.md).
 
 ---
 
-## 🧪 Testing
+## Testing
 
-### Requirements
-
-| Code type | Minimum coverage | Target coverage |
-|-----------|-----------------|-----------------|
-| Services | 80% | 90% |
-| Utilities | 80% | 90% |
+| Code type | Minimum | Target |
+|-----------|---------|--------|
+| Services / utilities | 80% | 90% |
 | Controllers | 70% | 80% |
 | DTOs (validation) | 100% | 100% |
 | **Overall** | **75%** | **85%** |
 
-### Test layout
-
-```
-backend/test/
-├── unit/
-│   └── modules/
-│       ├── refractory/services/      ← one *.spec.ts per service
-│       └── thermodynamics/services/  ← one *.spec.ts per service
-└── e2e/
-    └── *.e2e-spec.ts
-```
-
-Tests live in `backend/test/` (not next to source files) — CI is configured to use this root.
-
-### Running tests
+Tests live under `backend/test/` (unit + e2e). Run **only inside Docker**:
 
 ```bash
-# Recommended — always inside Docker
-make test-backend               # Run all backend tests
-make test-frontend              # Full frontend gate (npm run verify)
-
-# Direct
-docker compose exec backend npm test
-docker compose exec backend npm run test:watch
-docker compose exec backend npm run test:cov   # + coverage report
-
-# Specific file
-docker compose exec backend npm run test -- psd-calculator.service.spec
-
-# E2E
-docker compose exec backend npm run test:e2e
-
-# Save coverage report
-docker compose exec backend npm run test:cov > tmp/reports/tests/coverage-$(date +%Y%m%d).txt
+make test-backend
+docker compose exec backend npm run test -- conventions
+docker compose exec backend npm run test:cov
 ```
 
-### TDD workflow (mandatory)
-
-```
-1. Write test spec (what you will test) before writing code
-2. Write failing tests
-3. Implement code until tests pass
-4. Verify coverage meets minimums
-5. Code review → merge
-```
-
-### Test documentation
-
-| Document | Purpose |
-|----------|---------|
-| [`docs/TEST_SPECIFICATION.md`](docs/TEST_SPECIFICATION.md) | Full coverage requirements, test types, templates |
-| [`docs/SERVICE_TEST_SPEC.md`](docs/SERVICE_TEST_SPEC.md) | Per-service checklist — every public method |
-| [`docs/SERVICE_TEST_CHECKLIST.md`](docs/SERVICE_TEST_CHECKLIST.md) | Status tracker for refractory module tests |
+Docs: [`docs/TEST_SPECIFICATION.md`](docs/TEST_SPECIFICATION.md), [`docs/SERVICE_TEST_SPEC.md`](docs/SERVICE_TEST_SPEC.md).
 
 ---
 
-## 🐍 Python Tools
+## Python Tools & Source-Extractor
 
-The `python/` service provides two standalone tools:
-
-| Tool | Package | Purpose |
-|------|---------|---------|
-| NASA Thermo Parser | `python/src/nasa_thermo/` | Parse NASA-7 and NASA-9 thermodynamic coefficient files |
-| OCR Pipeline | `python/src/ocr/` | Extract data from PDF/image technical documents (GUI included) |
+| Area | Location | Purpose |
+|------|----------|---------|
+| NASA thermo | `python/src/nasa_thermo/` | NASA-7/9 coefficient parsing |
+| Compound data | `python/src/compound_data/` | Build / join processed compound datasets |
+| OCR & diagrams | `python/src/ocr/`, `phase_diagrams/`, … | Literature extraction |
+| Source-extractor | `services/` + compose | Unified OCR/LLM extract API + review UI |
 
 ```bash
-# Access the python container
 make python-shell
-
-# Run NASA thermo parser
-python src/nasa_thermo/...
-
-# Run OCR tool
-python src/ocr/...
+# Source-extractor via nginx:
+# http://localhost/source-extractor/
 ```
 
-Reports and outputs → `tmp/reports/python/`
+Outputs → `tmp/reports/`.
 
 ---
 
 **Maintainer:** Pavlo Zakhovalko  
-**Last Updated:** May 2026
+**Last Updated:** December 2026

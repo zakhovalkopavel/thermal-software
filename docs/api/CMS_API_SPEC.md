@@ -16,7 +16,7 @@ Scientific datasets remain file-based; this module only stores editorial CMS dat
 - `calc` / `hub`: SEO + short `resume` for hub cards (no body required). Calculator under-title intros are **not** taken from `calc` pages.
 - `info` (calculator surface): path under `/info/materials/...` or `/info/processes/...`. `resume` ≈ short intro (~300 characters plain text); `bodyHtml` = expandable in-page full info (target ≤5000 characters plain text after stripping HTML/entities — `FULL_INFO_PLAIN_CHARS`). Rendered under the calculator title via `SectionIntro` (more / less), not as a separate “About this tool” chapter for ordinary use.
 - `info` (overflow details): path containing `/details/` for formula-heavy topics that exceed the inline budget. Overflow pages show a **Back to calculator** control.
-- `standalone`: SEO + `resume` + WYSIWYG `bodyHtml` (`/about`, `/overview`).
+- `standalone`: SEO + `resume` + WYSIWYG `bodyHtml` (`/about`, `/backstory`, `/overview`, `/roadmap`).
 
 Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TERMS`); matching headings in `bodyHtml` use `id="prop-…"` anchors. Token clicks expand the intro and scroll with a sticky-AppBar offset (`StickyAnchorScroll`) so the target heading is not hidden under the header.
 
@@ -39,6 +39,14 @@ At most one UML/flowchart per info page. Put Mermaid source in
 `<div class="cms-mermaid">…</div>` (allowed by the HTML sanitizer). `HtmlContent`
 runs Mermaid after KaTeX in the same layout effect. Prefer `flowchart` diagrams;
 keep node IDs free of spaces.
+
+### About / CV tabs
+
+The `/about` seed mirrors `tmp/CV/index.html`: a `role="tablist"` (`.cms-about-tabs`)
+and `role="tabpanel"` sections (`#panel-experience`, `#panel-education`,
+`#panel-competencies`). `HtmlContent` activates tab clicks via `CmsHtmlTabs` after
+mount. The HTML sanitizer allows `button`, `section`, and the related `role` /
+`aria-*` / `hidden` attributes for this markup.
 
 ## Public API (`/api/v1`)
 
@@ -89,7 +97,7 @@ Migrations run on backend boot (`migrationsRun: true`) and again from `db-instal
 ## Frontend routes
 
 - Calculators: `/materials/*`, `/processes/*` — `SectionIntro` loads the matching `/info/...` page inline.
-- Overflow / standalone: `/info/materials/*`, `/info/processes/*`, `/about`, `/overview` — `CmsContentPage` (overflow shows back link).
+- Overflow / standalone: `/info/materials/*`, `/info/processes/*`, `/about`, `/backstory`, `/overview`, `/roadmap` — `CmsContentPage` (overflow shows back link).
 
 ## SSR shell
 
@@ -102,3 +110,5 @@ Migrations run on backend boot (`migrationsRun: true`) and again from `db-instal
 - Vite client scripts (dev) or hashed assets (production)
 
 On SPA boot the frontend removes `#ssr-content` if present and renders `bodyHtml` through `HtmlContent` (KaTeX). Nginx document routes rewrite to `/ssr/...`; `/src`, `/@vite`, `/assets`, `/brand`, `/favicon.ico`, etc. stay on the frontend.
+
+Client-side navigations update `<title>`, meta description / OG tags, and canonical via `DocumentMeta` / `useCmsDocumentMeta` (SSR only sets them on the first document load).

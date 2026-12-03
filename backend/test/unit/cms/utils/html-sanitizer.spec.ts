@@ -18,4 +18,19 @@ describe('HtmlSanitizer', () => {
   it('strips all tags for plain text', () => {
     expect(HtmlSanitizer.sanitizePlainText('<b>Hello</b>')).toBe('Hello');
   });
+
+  it('keeps About tab markup used by the CV seed', () => {
+    const cleaned = HtmlSanitizer.sanitizeBody(
+      '<div class="tabs cms-about-tabs" role="tablist" aria-label="CV sections">' +
+        '<button type="button" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="true">Experience</button>' +
+        '</div>' +
+        '<section class="panel cms-about-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" hidden>' +
+        '<h2>Education</h2></section>',
+    );
+    expect(cleaned).toContain('role="tablist"');
+    expect(cleaned).toContain('<button');
+    expect(cleaned).toContain('aria-controls="panel-experience"');
+    expect(cleaned).toContain('<section');
+    expect(cleaned).toContain('hidden="hidden"');
+  });
 });

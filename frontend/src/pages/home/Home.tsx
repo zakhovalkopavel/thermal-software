@@ -3,6 +3,7 @@ import { MATERIALS_SECTION_ICONS } from '@/modules/materials/constants/materials
 import { MATERIALS_SECTIONS } from '@/modules/materials/constants/materials-sections.constants';
 import { PROCESSES_SECTION_ICONS } from '@/modules/processes/constants/processes-section-icons';
 import { PROCESSES_SECTIONS } from '@/modules/processes/constants/processes-sections.constants';
+import { useCmsDocumentMeta } from '@/modules/cms/hooks/useCmsDocumentMeta';
 import { useCmsPage } from '@/modules/cms/hooks/useCmsPage';
 import { useCmsPagesPrefix } from '@/modules/cms/hooks/useCmsPagesPrefix';
 import { SectionLinkCard } from '@/shared/ui/section-link-card/SectionLinkCard';
@@ -10,6 +11,7 @@ import { HealthWidget } from './components/HealthWidget';
 
 export function Home() {
   const home = useCmsPage('/');
+  useCmsDocumentMeta(home.data);
   const materialsPages = useCmsPagesPrefix('/materials');
   const processesPages = useCmsPagesPrefix('/processes');
   const resumeByPath = new Map(

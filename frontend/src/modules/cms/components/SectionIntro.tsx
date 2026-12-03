@@ -1,5 +1,6 @@
 import { Box, Button, Stack } from '@mui/material';
 import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCmsDocumentMeta } from '../hooks/useCmsDocumentMeta';
 import { useCmsPage } from '../hooks/useCmsPage';
 import type { PropertyTerm } from '../types/property-term.type';
 import { StickyAnchorScroll } from '../utils/sticky-anchor-scroll';
@@ -13,6 +14,7 @@ type SectionIntroProps = {
 
 export function SectionIntro({ infoPath, fallbackResume }: SectionIntroProps) {
   const page = useCmsPage(infoPath);
+  useCmsDocumentMeta(page.data);
   const [expanded, setExpanded] = useState(false);
   const [pendingAnchorId, setPendingAnchorId] = useState<string | null>(null);
 

@@ -2,6 +2,7 @@ import axios from 'axios';
 import { api } from '@/shared/api/client';
 import type { CmsPage } from '@/modules/cms/types/page.type';
 import type { SiteSettings } from '@/modules/cms/types/site-settings.type';
+import { ADMIN_AUTH_EVENTS } from '../constants/admin-auth-events.constants';
 import { ADMIN_STORAGE_KEYS } from '../constants/admin-storage.constants';
 
 const adminApi = axios.create({
@@ -16,6 +17,17 @@ adminApi.interceptors.request.use((config) => {
   }
   return config;
 });
+
+adminApi.interceptors.response.use(
+  (response) => response,
+  (error: unknown) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      localStorage.removeItem(ADMIN_STORAGE_KEYS.ACCESS_TOKEN);
+      window.dispatchEvent(new Event(ADMIN_AUTH_EVENTS.UNAUTHORIZED));
+    }
+    return Promise.reject(error);
+  },
+);
 
 export async function adminLogin(password: string): Promise<string> {
   const { data } = await api.post<{ accessToken: string }>('/admin/auth/login', {
