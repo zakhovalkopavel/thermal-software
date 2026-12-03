@@ -1,4 +1,4 @@
-# Plan: Source-extractor as the single entry point (Roadmap phase 1)
+# Plan: Source-extractor as the single entry point (Roadmap phase 5)
 
 Status: 🟡 in progress (phases 0–5 scaffold; review domain+API+React editor full-ported; §12 cutover gate still open for Analyze/NBS/OCR/LLM/history) ·
 Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
