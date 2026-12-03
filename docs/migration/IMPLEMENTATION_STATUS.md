@@ -205,6 +205,8 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
 - [x] Phase 2: SectionIntro bodies from seeds (not hardcoded calculator `description`); RefKey-style refs without `[N]` prefixes; glass per-model pages with coefficient excerpts
 - [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot
+- [x] `/about` CV tabs (Experience / Education & languages / Competencies) from `tmp/CV/index.html` via seed markup + `CmsHtmlTabs` in `HtmlContent`
+- [x] Human `/overview` (app structure image) + separate `/roadmap` from `docs/PROJECT_ROADMAP.md` (phases / target images under `/brand/docs/`)
 
 ---
 
@@ -330,6 +332,7 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 - [x] Public/admin page + site-settings APIs
 - [x] Nest SSR HTML shell + nginx document routing
 - [x] SSR `#ssr-content` wrapped in `<noscript>` so info pages do not flash raw TeX/HTML before SPA boot
+- [x] SPA client updates `<title>` / meta description on navigation (`DocumentMeta` + `useCmsDocumentMeta`)
 - [ ] Scientific dataset migrations (still planned; see [`DATABASE_AND_VERSIONING.md`](../plans/DATABASE_AND_VERSIONING.md))
 
 CMS API: [`docs/api/CMS_API_SPEC.md`](../api/CMS_API_SPEC.md)  

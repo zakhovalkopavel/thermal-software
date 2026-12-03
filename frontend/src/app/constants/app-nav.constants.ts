@@ -3,7 +3,9 @@ export const APP_NAV = [
   { path: '/materials', label: 'Materials', end: false },
   { path: '/processes', label: 'Processes', end: false },
   { path: '/overview', label: 'Overview', end: true },
+  { path: '/roadmap', label: 'Roadmap', end: true },
   { path: '/about', label: 'About', end: true },
+  { path: '/backstory', label: 'Backstory', end: true },
 ] as const;
 
 /** Same-origin SE GUI (nginx `/source-extractor/`). */

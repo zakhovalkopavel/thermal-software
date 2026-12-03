@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HtmlContent } from './HtmlContent';
 
@@ -35,5 +35,33 @@ describe('HtmlContent', () => {
     await waitFor(() => {
       expect(screen.getByTestId('mermaid-svg')).toBeInTheDocument();
     });
+  });
+
+  it('switches About CV panels when a tab is clicked', async () => {
+    render(
+      <HtmlContent
+        html={
+          '<div class="tabs cms-about-tabs" role="tablist" aria-label="CV sections">' +
+          '<button type="button" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="true">Experience</button>' +
+          '<button type="button" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false">Education</button>' +
+          '</div>' +
+          '<section class="panel cms-about-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience"><p>Exp body</p></section>' +
+          '<section class="panel cms-about-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" hidden="hidden"><p>Edu body</p></section>'
+        }
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: 'Experience' })).toBeInTheDocument();
+    });
+    expect(document.getElementById('panel-education')?.hidden).toBe(true);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Education' }));
+
+    expect(document.getElementById('panel-education')?.hidden).toBe(false);
+    expect(document.getElementById('panel-experience')?.hidden).toBe(true);
+    expect(screen.getByRole('tab', { name: 'Education' }).getAttribute('aria-selected')).toBe(
+      'true',
+    );
   });
 });

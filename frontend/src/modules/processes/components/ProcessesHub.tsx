@@ -1,4 +1,5 @@
 import { Grid, Stack, Typography } from '@mui/material';
+import { useCmsDocumentMeta } from '@/modules/cms/hooks/useCmsDocumentMeta';
 import { useCmsPage } from '@/modules/cms/hooks/useCmsPage';
 import { useCmsPagesPrefix } from '@/modules/cms/hooks/useCmsPagesPrefix';
 import { PROCESSES_SECTION_ICONS } from '@/modules/processes/constants/processes-section-icons';
@@ -7,6 +8,7 @@ import { SectionLinkCard } from '@/shared/ui/section-link-card/SectionLinkCard';
 
 export function ProcessesHub() {
   const hub = useCmsPage('/processes');
+  useCmsDocumentMeta(hub.data);
   const pages = useCmsPagesPrefix('/processes');
   const resumeByPath = new Map((pages.data ?? []).map((page) => [page.path, page.resume]));
 

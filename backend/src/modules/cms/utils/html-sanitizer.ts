@@ -34,10 +34,12 @@ export class HtmlSanitizer {
           ...(attributeMap['*'] ?? []),
           ...(attributeMap[lower] ?? []),
         ]);
-        const safeAttrs = (
-          attrs.match(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(".*?"|'.*?'|[^\s>]+)/g) ??
-          []
-        )
+        const paired =
+          attrs.match(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(".*?"|'.*?'|[^\s>]+)/g) ?? [];
+        const pairedNames = new Set(
+          paired.map((part) => part.slice(0, part.indexOf('=')).trim().toLowerCase()),
+        );
+        const safePaired = paired
           .map((part) => {
             const eq = part.indexOf('=');
             const name = part.slice(0, eq).trim().toLowerCase();
@@ -60,7 +62,12 @@ export class HtmlSanitizer {
             return ` ${name}="${value.replace(/"/g, '&quot;')}"`;
           })
           .join('');
-        return `<${lower}${safeAttrs}>`;
+        const bareFlags = (attrs.match(/\s([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?=(?:\s|>|$))/g) ?? [])
+          .map((token) => token.trim().toLowerCase())
+          .filter((name) => allowedNames.has(name) && !pairedNames.has(name))
+          .map((name) => ` ${name}="${name}"`)
+          .join('');
+        return `<${lower}${safePaired}${bareFlags}>`;
       },
     );
 
