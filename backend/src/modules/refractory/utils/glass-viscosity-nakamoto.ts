@@ -25,7 +25,7 @@ type AlphaSumResult = {
 
 export class GlassViscosityNakamoto {
   /**
-   * Calculate molten slag viscosity with the Nakamoto 2007/2009 structural α model.
+   * Calculate molten slag viscosity with the Nakamoto 2009 structural α model (extends 2007).
    *
    * @param comp_wt_pct   Normalised wt% oxide composition
    * @param temperature_C Temperature in °C (must be above liquidus)
@@ -85,7 +85,7 @@ export class GlassViscosityNakamoto {
     const { X, ignored } = GlassViscosityNakamoto.toMoleFractions(remapped);
     if (ignored.length > 0) {
       warnings.push(
-        `Components not modelled by Nakamoto 2007/2009: ${ignored.join(', ')} — excluded from calculation`,
+        `Components not modelled by Nakamoto 2009: ${ignored.join(', ')} — excluded from calculation`,
       );
     }
 

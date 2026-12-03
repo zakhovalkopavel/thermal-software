@@ -468,75 +468,100 @@ export const MILLS_LIQUIDUS = {
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. IIDA MODEL — Industrial mixed slag viscosity
+// 5. IIDA MODEL — Industrial mixed slag viscosity (literature A(T)/E(T)+Bi*)
 //
-// Sources:
-//   Iida, T. & Guthrie, R.I.L. (1988). The Physical Properties of Liquid Metals.
-//     Oxford University Press.  (η₀ᵢ derivation, pure-component constants)
-//   Mills, K.C. (2011). Estimating the Physical Properties of Slags. SAIMM.
-//     (Basicity index α coefficients, dynamic Al₂O₃ formula)
-//   Allibert, M. & VDEh (1995). Slag Atlas (2nd Ed.). Verlag Stahleisen.
-//     (Cross-checked pure-component Mᵢ, Tmᵢ, Vmᵢ, Hᵢ values)
+// Sources (RefKey.Iida2000 / Kekkonen2012 / Liu2019):
+//   Iida et al. (2000) ISIJ Int. 40:S110 — A(T), E(T), Bi*
+//   Kekkonen et al. (2012) Aalto ST 12/2012 — Table 9 η₀ᵢ/αᵢ (Modal Surya)
+//   Liu et al. (2019) ISIJ Int. 59(3) — eqs 4–10; stainless α* variant only
 //
-// Formula: η = A · η₀ · exp(E / B_i*)
-//   A = 1.031 × 10⁻³  (units factor → Pa·s)
-//   η₀ = Σ(η₀ᵢ · Xᵢ)  — ideal additive viscosity
-//   η₀ᵢ = 1.8×10⁻⁷ · √(Mᵢ·Tmᵢ) / Vmᵢ^(2/3) · exp(Hᵢ/RT)
-//   B_i* = modified basicity index with dynamic Al₂O₃ amphoteric term
-//   E = 10.29 / (B_i* + 0.31)² + 1.13
+// Formula: η [Pa·s] = A(T) · η₀ · exp(E(T) / Bi*)
+//   A = 1.029 − 2.078e-3 T + 1.050e-6 T²
+//   E = 28.46 − 2.884e-2 T + 4.000e-6 T²          (T in K)
+//   η₀ = Σ Xᵢ · 1e-3 · Cᵢ · exp(Dᵢ/T)            (Table 9 C,D in mPa·s)
+//   Bi* with α*_Al₂O₃ = a Bi + b W_Al₂O₃ + c     (CMAS eqs 36–38)
+//   Fe₂O₃, Cr₂O₃ in Bi* numerator (basic)
 //
 // Valid: T = 1300–1800 °C, CaF₂ ≤ 8 mol%, above liquidus.
+// OCR: tmp/reports/python/slag-viscosity-models/
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Scale factor converting η₀ units to Pa·s */
-const IIDA_A = 1.031e-3;
-
 export const IIDA_MODEL = {
-  A: IIDA_A,
-  /** Pure-component constants for η₀ᵢ calculation.
-   *  Molar mass comes from COMPOUND_LIBRARY; Tm = melting point (K),
-   *  Vm = molar volume at melting point (×10⁻⁶ m³/mol), H = activation enthalpy (J/mol) */
+  /** A(T) = c0 + c1·T + c2·T² (T in K) */
+  A_poly: { c0: 1.029, c1: -2.078e-3, c2: 1.050e-6 },
+  /**
+   * E(T) = c0 + c1·T + c2·T² (T in K).
+   * Linear coeff is **−2.0884×10⁻²** (Iida / Forsbacka / Liu 2019).
+   * Kekkonen 2012 and Mills 2011 print 2.884×10⁻² — typo; that makes E≪0 at steelmaking T.
+   */
+  E_poly: { c0: 28.46, c1: -2.0884e-2, c2: 4.000e-6 },
+  /**
+   * Table 9 Arrhenius η₀ᵢ [mPa·s] = C · exp(D/T_K); convert ×1e-3 → Pa·s.
+   * Al₂O₃ contributes to η₀ but α* is computed separately for Bi*.
+   */
   components: {
-    SiO2:  { Tm: 1996, Vm: 27.2, H: 51100 },
-    Al2O3: { Tm: 2327, Vm: 28.3, H: 47800 },
-    CaO:   { Tm: 2886, Vm: 16.5, H: 33900 },
-    MgO:   { Tm: 3105, Vm: 11.5, H: 32200 },
-    FeO:   { Tm: 1644, Vm: 14.5, H: 24300 },
-    MnO:   { Tm: 2115, Vm: 15.6, H: 30500 },
-    CaF2:  { Tm: 1691, Vm: 24.5, H: 29700 },
-    Na2O:  { Tm: 1405, Vm: 27.3, H: 19500 },
-    Li2O:  { Tm: 1711, Vm: 13.9, H: 25000 },
-  } as Record<string, { Tm: number; Vm: number; H: number }>,
-  /** Basicity interaction coefficients α (Mills 2011).
-   *  Acidic oxides (network formers) act as denominator; basic as numerator.
-   *  Al₂O₃ is treated separately (dynamic / amphoteric). */
+    SiO2:  { C_mPas: 0.13170, D_K: 5613.5 },
+    ZrO2:  { C_mPas: 0.21281, D_K: 8943.8 },
+    B2O3:  { C_mPas: 0.10772, D_K: 1654.6 },
+    P2O5:  { C_mPas: 0.11907, D_K: 1995.1 },
+    Al2O3: { C_mPas: 0.14792, D_K: 6679.5 },
+    Fe2O3: { C_mPas: 0.17405, D_K: 5069.3 },
+    TiO2:  { C_mPas: 0.17536, D_K: 5975.6 },
+    BaO:   { C_mPas: 0.18891, D_K: 6255.6 },
+    CaO:   { C_mPas: 0.13651, D_K: 8664.4 },
+    MgO:   { C_mPas: 0.14743, D_K: 8393.1 },
+    K2O:   { C_mPas: 0.12787, D_K: 2383.4 },
+    Na2O:  { C_mPas: 0.13621, D_K: 3017.9 },
+    Li2O:  { C_mPas: 0.11400, D_K: 5610.1 },
+    MnO:   { C_mPas: 0.19612, D_K: 5789.0 },
+    FeO:   { C_mPas: 0.21163, D_K: 4427.7 },
+    Cr2O3: { C_mPas: 0.19708, D_K: 7466.6 },
+    PbO:   { C_mPas: 0.26535, D_K: 2915.0 },
+    CaF2:  { C_mPas: 0.14025, D_K: 4586.8 },
+  } as Record<string, { C_mPas: number; D_K: number }>,
+  /**
+   * Fixed αᵢ for Bi (Al₂O₃ excluded — uses α*).
+   * Fe₂O₃ / Cr₂O₃ are basic (numerator) in the modified Iida Bi*.
+   */
   alpha: {
-    // Acidic (network-forming)
-    SiO2:  { value: 1.00, type: 'acid'  as const },
-    TiO2:  { value: 0.65, type: 'acid'  as const },
-    ZrO2:  { value: 0.40, type: 'acid'  as const },
-    // Basic (network-modifying)
+    SiO2:  { value: 1.48, type: 'acid'  as const },
+    ZrO2:  { value: 0.08, type: 'acid'  as const },
+    B2O3:  { value: 1.12, type: 'acid'  as const },
+    P2O5:  { value: 1.23, type: 'acid'  as const },
+    TiO2:  { value: 0.36, type: 'acid'  as const },
     CaO:   { value: 1.53, type: 'basic' as const },
     MgO:   { value: 1.51, type: 'basic' as const },
     K2O:   { value: 1.94, type: 'basic' as const },
     Na2O:  { value: 1.94, type: 'basic' as const },
-    Li2O:  { value: 2.15, type: 'basic' as const },
-    FeO:   { value: 1.00, type: 'basic' as const },
-    MnO:   { value: 1.00, type: 'basic' as const },
-    CaF2:  { value: 1.20, type: 'basic' as const },
-    // Al₂O₃: dynamic — computed at runtime from simple B_i
+    Li2O:  { value: 3.55, type: 'basic' as const },
+    BaO:   { value: 0.87, type: 'basic' as const },
+    FeO:   { value: 0.96, type: 'basic' as const },
+    MnO:   { value: 1.03, type: 'basic' as const },
+    PbO:   { value: 0.43, type: 'basic' as const },
+    CaF2:  { value: 1.53, type: 'basic' as const },
+    Fe2O3: { value: 0.08, type: 'basic' as const },
+    Cr2O3: { value: 0.13, type: 'basic' as const },
   } as Record<string, { value: number; type: 'acid' | 'basic' }>,
+  /** α*_Al₂O₃ = a Bi + b W_Al₂O₃ + c; a,b,c polynomials in T (K), CMAS */
+  alphaAl2O3Poly: {
+    a: { c0: 41.16,  c1: -4.3552e-2, c2: 1.20e-5 },
+    b: { c0: 0.2062, c1: -3.4944e-4, c2: 1.40e-7 },
+    c: { c0: -22.16, c1: 2.5568e-2,  c2: -8.00e-6 },
+  },
   temperatureRange: { min_C: 1300, max_C: 1800 },
   CaF2_max_mol: 0.08,
-  reference: 'Iida, T. & Guthrie, R.I.L. (1988). The Physical Properties of Liquid Metals. Oxford. | Mills, K.C. (2011). Estimating the Physical Properties of Slags. SAIMM. | Allibert & VDEh (1995). Slag Atlas (2nd Ed.).',
+  reference:
+    'Iida et al. (2000) ISIJ Int. 40:S110; Kekkonen et al. (2012) Aalto ST 12/2012 Table 9; Liu et al. (2019) ISIJ Int. 59(3).',
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 6. NAKAMOTO 2007 / 2009 — Structural α slag viscosity
 //
-// Sources (RefKey.Nakamoto2007 / RefKey.Nakamoto2009):
-//   Nakamoto, M. et al. (2007). ISIJ International 47(10):1409–1415.  (oxides/alkalis)
+// Implemented product: Nakamoto 2009 (extends 2007). API const name NAKAMOTO_2007
+// kept for compatibility.
+// Sources (RefKey.Nakamoto2009 / RefKey.Nakamoto2007):
 //   Nakamoto, M. et al. (2009). ISIJ International 49(3):343–348.     (CaF₂ extension)
+//   Nakamoto, M. et al. (2007). ISIJ International 47(10):1409–1415.  (base structural α)
 //
 // Formula: η [Pa·s] = A · exp(E_V / R T)
 //   E_V = E / (1 + Σ α_i N_(NBO+FO)_i + Σ α_(j in Al) N_(Al-BO)_j)
@@ -544,7 +569,7 @@ export const IIDA_MODEL = {
 //   N fractions from Susa-style composition rules (see Ch. 13)
 //
 // CaF₂ path (2009) requires X(CaO) ≥ X(CaF₂). α_CaF₂ / α_CaO = 2.7.
-// Valid: T ≈ 1200–1900 °C, above liquidus; CaF₂ ≥ 5 mol% preferred for routing.
+// Valid: T ≈ 1100–2100 °C, above liquidus; CaF₂ ≥ 5 mol% preferred for routing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const NAKAMOTO_2007 = {

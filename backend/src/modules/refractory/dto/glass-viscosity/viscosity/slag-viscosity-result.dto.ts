@@ -44,7 +44,7 @@ export class SlagViscosityResultDto {
   @ApiProperty({ required: false, description: 'Nakamoto only — Σ α N bond terms' })
   alphaWeightedSum?: number;
 
-  @ApiProperty({ required: false, description: 'Nakamoto only — pre-exponential A (Pa·s)' })
+  @ApiProperty({ required: false, description: 'Iida A(T) or Nakamoto fixed A (Pa·s)' })
   A?: number;
 
   @ApiProperty({ type: 'object', additionalProperties: { type: 'number' }, description: 'Normalized composition used for the calculation' })

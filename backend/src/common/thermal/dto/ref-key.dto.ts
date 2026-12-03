@@ -92,4 +92,8 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.SternNitrates1972]:   { index: 79, name: 'Stern — High temperature properties and decomposition of inorganic salts, Part 3, Nitrates and nitrites', year: '1972', url: 'https://srd.nist.gov/jpcrdreprint/1.3253104.pdf' },
   [RefKey.Nakamoto2007]:        { index: 80, name: 'Nakamoto et al. — Viscosities of aluminosilicate melts containing alkali oxides (ISIJ Int. 47(10))', year: '2007', url: 'https://doi.org/10.2355/isijinternational.47.1409' },
   [RefKey.Nakamoto2009]:        { index: 81, name: 'Nakamoto et al. — Viscosity of molten aluminosilicate containing CaF₂ (ISIJ Int. 49(3))', year: '2009', url: 'https://doi.org/10.2355/isijinternational.49.343' },
+  [RefKey.Iida2000]:            { index: 82, name: 'Iida et al. — Viscosity prediction of blast-furnace type slags (ISIJ Int. 40 S110)', year: '2000', url: 'https://doi.org/10.2355/isijinternational.40.Suppl_S110' },
+  [RefKey.Kekkonen2012]:        { index: 83, name: 'Kekkonen et al. — Viscosity models for molten slags (Aalto ST 12/2012)', year: '2012', url: 'https://aaltodoc.aalto.fi/handle/123456789/5205' },
+  [RefKey.Liu2019]:             { index: 84, name: 'Liu et al. — Viscosity of stainless steelmaking slags (ISIJ Int. 59(3))', year: '2019', url: 'https://doi.org/10.2355/isijinternational.ISIJINT-2018-558' },
+  [RefKey.Kalicka2009]:         { index: 85, name: 'Kalicka et al. — Iida model for Al₂O₃–Cr₂O₃–CaO–CaF₂ slag viscosity', year: '2009', url: 'https://doi.org/10.2478/v10172-009-0001-4' },
 };

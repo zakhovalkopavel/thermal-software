@@ -41,7 +41,7 @@
 </head>
 <body>
 <h1>Roadmap <span>phases</span></h1>
-<p class="sub">Eight phases from trustworthy data to the quality of a heat-treated part.</p>
+<p class="sub">Eight phases from versioned data and heat treatment to part quality; source-extractor after the quench engine.</p>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -101,16 +101,16 @@ const links = document.getElementById('links');
 
 const W = 210, H = 190, X = [40, 300, 560, 820], Y1 = 120, Y2 = 380;
 const phases = [
-  { n: 1, x: X[0], y: Y1, st: 'application', title: 'Extractor', c: 'var(--wip)', items: [
-      ['cli','CLI + API + GUI','w'], ['eye','OCR zone queries','p'], ['brain','LLM models','p'], ['gear','Parameter presets','p'] ] },
-  { n: 2, x: X[1], y: Y1, st: 'database', title: 'Database', c: 'var(--plan)', items: [
+  { n: 1, x: X[0], y: Y1, st: 'database', title: 'Database', c: 'var(--plan)', items: [
       ['db','PostgreSQL','p'], ['clock','Versions + history','p'], ['swap','Translators','p'], ['seed','Seeds','p'] ] },
-  { n: 3, x: X[2], y: Y1, st: 'backlog', title: 'Legacy gaps', c: 'var(--plan)', items: [
-      ['drop','Salt library','p'], ['brick','Refractory mixes','p'], ['swap','Recuperator k(T)','p'], ['bottle','Quenchant tables','p'] ] },
-  { n: 4, x: X[3], y: Y1, st: 'dataset', title: 'Heat-treat data', c: 'var(--risk)', items: [
+  { n: 2, x: X[1], y: Y1, st: 'module', title: 'Slag viscosity', c: 'var(--plan)', items: [
+      ['flask','Urbain / Riboud','p'], ['flask','NPL / Ray–Pal','p'], ['brick','KTH subset','p'], ['table','Slag Atlas η','p'] ] },
+  { n: 3, x: X[2], y: Y1, st: 'dataset', title: 'Heat-treat data', c: 'var(--risk)', items: [
       ['curve','Quench curves','r'], ['curve','CCT diagrams','r'], ['drop','Salt solutions','r'], ['bottle','Oils, polymers','r'] ] },
-  { n: 5, x: X[0], y: Y2, st: 'module', title: 'Quench engine', c: 'var(--plan)', items: [
+  { n: 4, x: X[3], y: Y1, st: 'module', title: 'Quench engine', c: 'var(--plan)', items: [
       ['phase','Boiling window','p'], ['wave','HTC models','p'], ['cube','Kondratiev','p'], ['target','Austempering','p'] ] },
+  { n: 5, x: X[0], y: Y2, st: 'application', title: 'Extractor', c: 'var(--wip)', items: [
+      ['cli','CLI + API + GUI','w'], ['eye','OCR zone queries','p'], ['brain','LLM models','p'], ['gear','Parameter presets','p'] ] },
   { n: 6, x: X[1], y: Y2, st: 'module', title: 'Geometry', c: 'var(--plan)', items: [
       ['cube','Plan to 3D','p'], ['mesh','Mesh + FEM','p'], ['layers','Temperature fields','p'], ['movie','Animation','p'] ] },
   { n: 7, x: X[2], y: Y2, st: 'module', title: 'Part quality', c: 'var(--plan)', items: [
@@ -154,11 +154,11 @@ function link(points, { label = null } = {}) {
 }
 const mid1 = Y1 + H / 2, mid2 = Y2 + H / 2;
 const gapX = i => X[i] + W + 25;
-link([[X[0] + W, mid1], [X[1], mid1]], { label: { x: gapX(0), y: mid1 - 16, t: 'feeds' } });
-link([[X[1] + W, mid1], [X[2], mid1]], { label: { x: gapX(1), y: mid1 - 16, t: 'base' } });
-link([[X[2] + W, mid1], [X[3], mid1]], { label: { x: gapX(2), y: mid1 - 16, t: 'adds' } });
-link([[X[3] + W / 2, Y1 + H], [X[3] + W / 2, 345], [X[0] + W / 2, 345], [X[0] + W / 2, Y2]], { label: { x: 535, y: 345, t: 'data' } });
-link([[X[0] + W, mid2], [X[1], mid2]], { label: { x: gapX(0), y: mid2 - 16, t: 'T(t)' } });
+link([[X[0] + W, mid1], [X[1], mid1]], { label: { x: gapX(0), y: mid1 - 16, t: 'beside' } });
+link([[X[1] + W, mid1], [X[2], mid1]], { label: { x: gapX(1), y: mid1 - 16, t: 'feeds' } });
+link([[X[2] + W, mid1], [X[3], mid1]], { label: { x: gapX(2), y: mid1 - 16, t: 'data' } });
+link([[X[3] + W / 2, Y1 + H], [X[3] + W / 2, 345], [X[0] + W / 2, 345], [X[0] + W / 2, Y2]], { label: { x: 535, y: 345, t: 'then' } });
+link([[X[0] + W, mid2], [X[1], mid2]], { label: { x: gapX(0), y: mid2 - 16, t: 'door' } });
 link([[X[1] + W, mid2], [X[2], mid2]], { label: { x: gapX(1), y: mid2 - 16, t: 'field' } });
 link([[X[2] + W, mid2], [X[3], mid2]], { label: { x: gapX(2), y: mid2 - 16, t: 'feeds' } });
 link([[X[2] + W / 2, Y2 + H], [X[2] + W / 2, 640]], { label: { x: X[2] + W / 2, y: 605, t: 'quality' } });

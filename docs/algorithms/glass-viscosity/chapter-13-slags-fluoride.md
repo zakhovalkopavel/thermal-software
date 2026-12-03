@@ -39,7 +39,9 @@ Total fluorides > 20 wt% AND SiO₂ < 30 wt%?
 
 ### Rationale and numeric thresholds
 
-- `IIDA` (Iida & Guthrie 1988) is targeted at industrial CaO–SiO₂–Al₂O₃ slags. In our implementation we treat CaF₂ up to **8 mol%** (IIDA_MODEL.CaF2_max_mol = 0.08) as within Iida range.
+- `IIDA` (Iida et al. 2000 / Kekkonen 2012 literature form) is targeted at industrial
+  CaO–SiO₂–Al₂O₃ (± Cr₂O₃, CaF₂, …) slags. CaF₂ up to **8 mol%**
+  (`IIDA_MODEL.CaF2_max_mol = 0.08`) is within Iida range.
 - `NAKAMOTO_2007` is a fluoride-specialised slag model. Nakamoto is most appropriate when CaF₂ is substantial: we only consider Nakamoto as available when CaF₂ ≥ **5 mol%** (NAKAMOTO_2007.CaF2_min_mol = 0.05). When CaF₂ exceeds Iida's upper bound (≈8 mol%) Nakamoto is preferred.
 - The `pure-fluoride` test is intentionally executed before slag detection so that fluoride-dominant melts (no SiO₂ backbone) are rejected regardless of the presence of CaO.
 
@@ -121,95 +123,115 @@ Where `W_i` is the mass percentage of component i.
 
 ## Model A: Iida Viscosity Model
 
+### Provenance note (important)
+
+An earlier draft in this repo used a **shortcut** form with constant
+`A = 1.031×10⁻³`, `E = 10.29/(B_i*+0.31)² + 1.13`, quadratic
+`α_Al₂O₃ = 0.13 B_i² − 0.38 B_i + 0.53`, SiO₂ α = 1.00, and **no Cr₂O₃**.
+That form is **replaced** by the literature Iida A(T)/E(T) + Bi* model below
+(Iida et al. ISIJ Int. 40 (2000); summary in Kekkonen 2012; stainless check in Liu 2019).
+
+Coefficient tables were digitised with **Modal Surya** (`page-ocr`) under
+`tmp/reports/python/slag-viscosity-models/` (see `INVENTORY.md` + `coeffs/`).
+
 ### Source
 
-- Iida, T., & Guthrie, R. I. L. (1988). *The Physical Properties of Liquid Metals.* Oxford University Press.
-- Mills, K. C. (2011). *Estimating the Physical Properties of Slags.* SAIMM.
-- Allibert, M. & VDEh (1995). *Slag Atlas* (2nd Ed.). Verlag Stahleisen GmbH.
+- **Iida, T.; Sakai, H.; Kita, Y.; Shigeno, K.** (2000).
+  “An Equation for Accurate Prediction of the Viscosities of Blast Furnace Type Slags
+  from Chemical Composition.” *ISIJ International*, **40**, S110–S114. (`RefKey.Iida2000`)
+- **Kekkonen, M.; Oghbasilasie, H.; Louhenkilpi, S.** (2012).
+  *Viscosity models for molten slags.* Aalto University Science + Technology 12/2012.
+  (`RefKey.Kekkonen2012`) — survey with Table 9 η₀ᵢ/αᵢ and A(T), E(T), α*_Al₂O₃.
+- **Liu, Z.; Dekkers, R.; Blanpain, B.; Guo, M.** (2019).
+  “Experimental Study on the Viscosity of Stainless Steelmaking Slags.”
+  *ISIJ International*, **59**(3), 404–411. (`RefKey.Liu2019`) — eqs 4–10; stainless α* fit
+  at 1600 °C only (optional variant, not the default).
+- Cross-check: Kalicka et al. (2009) Archives of Metallurgy and Materials 54(1) — family
+  fit for Al₂O₃–Cr₂O₃–CaO–CaF₂ (`RefKey.Kalicka2009`); **not** the general industrial default.
+- Liquidus guard still: Mills, K. C. (2011). *Estimating the Physical Properties of Slags.* SAIMM.
 
 ### Valid Range
 
-- Temperature: 1300–1800°C
-- Composition: industrial mixed slags (BF, BOF, LF), mould fluxes with CaF₂ ≤ 8% molar
-- Not suitable for CaF₂ > 8 mol% — use Nakamoto in that case
+- Temperature: **1300–1800 °C** (above liquidus; Mills/NPL liquidus guard unchanged)
+- Composition: industrial mixed oxide slags (BF/BOF/LF/EAF-type) including **Cr₂O₃**
+- CaF₂ ≤ **8 mol%** — above that prefer Nakamoto 2007/2009
+- Fully liquid only — solid-bearing / Herschel–Bulkley behaviour (Liu §4.2) is **out of scope**
+- Not for glasses below liquidus (no ASTM fixed points)
 
 ### Formula
 
 ```
-η = A · η₀ · exp(E / B_i*)
+η [Pa·s] = A(T) · η₀ · exp(E(T) / Bi*)
 ```
 
-Where:
-- `A = 1.031 × 10⁻³`  (converts to Pa·s)
-- `η₀` = ideal (additive) viscosity of the mixture
-- `B_i*` = Modified Basicity Index
-- `E` = activation energy term (function of `B_i*`)
-
-### Ideal Viscosity η₀
-
 ```
-η₀ = Σ (η₀ᵢ · Xᵢ)
+A(T) = 1.029 − 2.078×10⁻³ T + 1.050×10⁻⁶ T²
+E(T) = 28.46 − 2.0884×10⁻² T + 4.000×10⁻⁶ T²
 ```
 
-Where `Xᵢ` is the mole fraction and:
+`T` in **kelvin**. E’s linear coefficient is **2.0884×10⁻²** (Iida / Forsbacka / Liu 2019).
+Kekkonen 2012 and Mills 2011 print `2.884×10⁻²` — treat as a typo (yields E ≪ 0 at ~1600 °C).
+
+### Ideal viscosity η₀
 
 ```
-η₀ᵢ = 1.8×10⁻⁷ · √(Mᵢ · Tmᵢ) / Vmᵢ^(2/3) · exp(Hᵢ / RT)
+η₀ = Σ (Xᵢ · η₀ᵢ(T))
+η₀ᵢ [Pa·s] = 10⁻³ · Cᵢ · exp(Dᵢ / T)     # Table 9 Arrhenius is in mPa·s
 ```
 
-**Pure component constants (verified from Slag Atlas / Iida & Guthrie 1988):**
+Primary component pack (Kekkonen Table 9, Modal Surya page-0024; curated):
 
-| Oxide | Mᵢ (g/mol) | Tmᵢ (K) | Vmᵢ (×10⁻⁶ m³/mol) | Hᵢ (J/mol) |
-|-------|-----------|---------|---------------------|------------|
-| SiO₂  | 60.08  | 1996 | 27.2 | 51100 |
-| Al₂O₃ | 101.96 | 2327 | 28.3 | 47800 |
-| CaO   | 56.08  | 2886 | 16.5 | 33900 |
-| MgO   | 40.30  | 3105 | 11.5 | 32200 |
-| FeO   | 71.85  | 1644 | 14.5 | 24300 |
-| MnO   | 70.94  | 2115 | 15.6 | 30500 |
-| CaF₂  | 78.08  | 1691 | 24.5 | 29700 |
-| Na₂O  | 61.98  | 1405 | 27.3 | 19500 |
-| Li₂O  | 29.88  | 1711 | 13.9 | 25000 |
+| Oxide | Role | Cᵢ (mPa·s) | Dᵢ (K) | αᵢ |
+|-------|------|------------|--------|-----|
+| SiO₂  | acid | 0.13170 | 5613.5 | 1.48 |
+| ZrO₂  | acid | 0.21281 | 8943.8 | 0.08 |
+| B₂O₃  | acid | 0.10772 | 1654.6 | 1.12 |
+| P₂O₅  | acid | 0.11907 | 1995.1 | 1.23 |
+| Al₂O₃ | amph. (η₀ only) | 0.14792 | 6679.5 | (see α*) |
+| Fe₂O₃ | basic* | 0.17405 | 5069.3 | 0.08 |
+| TiO₂  | acid/amph. | 0.17536 | 5975.6 | 0.36 |
+| CaO   | basic | 0.13651 | 8664.4 | 1.53 |
+| MgO   | basic | 0.14743 | 8393.1 | 1.51 |
+| K₂O   | basic | 0.12787 | 2383.4 | 1.94 |
+| Na₂O  | basic | 0.13621 | 3017.9 | 1.94 |
+| Li₂O  | basic | 0.11400 | 5610.1 | 3.55 |
+| MnO   | basic | 0.19612 | 5789.0 | 1.03 |
+| FeO   | basic | 0.21163 | 4427.7 | 0.96 |
+| Cr₂O₃ | basic* | 0.19708 | 7466.6 | 0.13 |
+| CaF₂  | basic | 0.14025 | 4586.8 | 1.53 |
+| BaO   | basic | 0.18891 | 6255.6 | 0.87 |
+| PbO   | basic | 0.26535 | 2915.0 | 0.43 |
 
-### Basicity Index B_i* (Modified)
+\*In Bi*, Fe₂O₃ and Cr₂O₃ sit in the **numerator** (treated as basic / network breakers in
+the standard modified Iida model). Default α_Cr₂O₃ = **0.13**; Forsbacka’s 0.71 is a
+documented optional stronger-basic alternative, not the default.
 
-**Step 1 — Simple Basicity Index:**
-```
-B_i = Σ(α_basic · W_i) / Σ(α_acid · W_j)
-```
-
-**Step 2 — Dynamic Al₂O₃ coefficient:**
-```
-α_Al₂O₃ = 0.13 · B_i² − 0.38 · B_i + 0.53
-```
-
-**Step 3 — Modified Basicity Index:**
-```
-B_i* = Σ(α_basic · W_i) / [Σ(α_acid · W_j) + α_Al₂O₃ · W_Al₂O₃]
-```
-
-**Interaction coefficients α:**
-
-| Component | α | Type |
-|-----------|---|------|
-| SiO₂  | 1.00 | Acid (reference) |
-| TiO₂  | 0.65 | Acid |
-| ZrO₂  | 0.40 | Acid |
-| CaO   | 1.53 | Basic |
-| MgO   | 1.51 | Basic |
-| K₂O   | 1.94 | Basic |
-| Na₂O  | 1.94 | Basic |
-| Li₂O  | 2.15 | Basic |
-| FeO   | 1.00 | Basic |
-| MnO   | 1.00 | Basic |
-| CaF₂  | 1.20 | Basic |
-| Al₂O₃ | dynamic | Amphoteric |
-
-### Activation Energy E
+### Modified basicity Bi*
 
 ```
-E = 10.29 / (B_i* + 0.31)² + 1.13
+Bi  = Σ(αᵢ Wᵢ)_basic / Σ(αᵢ Wᵢ)_acid          # Al₂O₃, Fe₂O₃, Cr₂O₃ excluded here
+α*_Al₂O₃ = a(T)·Bi + b(T)·W_Al₂O₃ + c(T)
+Bi* = (Σ(αᵢ Wᵢ)_basic + α_Fe₂O₃ W_Fe₂O₃ + α_Cr₂O₃ W_Cr₂O₃)
+    / (Σ(αᵢ Wᵢ)_acid  + α*_Al₂O₃ W_Al₂O₃)
 ```
+
+`Wᵢ` = mass %. Continuous CMAS a,b,c (Iida; Kekkonen eqs 36–38), `T` in K:
+
+```
+a = 1.20×10⁻⁵ T² − 4.3552×10⁻² T + 41.16
+b = 1.40×10⁻⁷ T² − 3.4944×10⁻⁴ T + 0.2062
+c = −8.00×10⁻⁶ T² + 2.5568×10⁻² T − 22.16
+```
+
+Forsbacka discrete (a,b,c) at 1580–1750 °C and Liu stainless optimised
+`(5.871, 1.1171, −13.481)` at **1600 °C only** are **family variants** — documented in
+`tmp/reports/slag-viscosity-models/coeffs/`; **not** the production default.
+
+### Survey models not selected this round
+
+Kekkonen also fully specifies classic Urbain, Riboud, NPL, Ray–Pal (and partially KTH).
+They remain **inventory-only** — see `tmp/reports/slag-viscosity-models/INVENTORY.md`.
+Do not wire them into `ViscosityModel` / CMS until a dedicated plan adopts them.
 
 ---
 
@@ -236,8 +258,9 @@ The verified sources (PDFs under `tmp/sources/`; Surya OCR under
   *ISIJ International*, **49(3), 343–348**. (`RefKey.Nakamoto2009`)
   — same Arrhenius / α framework with O–Ca–F “severance” terms; requires **X(CaO) ≥ X(CaF₂)**.
 
-API key remains `NAKAMOTO_2007` for compatibility; the implemented physics is the
-**2007 structural model**, with the **2009 CaF₂ extension** when CaF₂ is present.
+Product name / CMS: **Nakamoto 2009** (extends 2007). API enum key remains
+`NAKAMOTO_2007` for compatibility; physics is the **2009 CaF₂-capable** engine
+(2007 oxygen-fraction rules when no CaF₂).
 
 ### Valid Range
 
@@ -291,7 +314,7 @@ Where:
 
 ### Model parameters α (Nakamoto 2007 Table 2 = Nakamoto 2009 Table 1)
 
-| (MₓOᵧ)ᵢ | αᵢ | Charge-compensating j | α_(j in Al) |
+| (MₓOᵧ)ᵢ | αᵢ | Charge-compensating j | αⱼ (in Al) |
 |---------|-----|------------------------|-------------|
 | CaO | 4.00 | Ca²⁺ | 1.46 |
 | MgO | 3.43 | Mg²⁺ | 1.56 |
@@ -408,10 +431,10 @@ draft and must not be reintroduced.
 | Feature | Iida Model | Nakamoto 2007 / 2009 |
 |---------|-----------|----------------------|
 | Primary logic | Modified Basicity Index (B_i*) | Structural α / NBO–FO / Al–BO activation energy |
-| Pre-factor | `A · η₀` with composition-dependent η₀ | Fixed `A = 4.80×10⁻⁸` Pa·s |
-| CaF₂ treatment | Strong basic modifier (α = 1.20) | O–Ca–F severance (α_CaF₂ = 10.8); needs CaO ≥ CaF₂ |
+| Pre-factor | `A(T) · η₀(T)` (Table 9 Arrhenius η₀ᵢ) | Fixed `A = 4.80×10⁻⁸` Pa·s |
+| CaF₂ treatment | Basic modifier (α = 1.53, Table 9) | O–Ca–F severance (α_CaF₂ = 10.8); needs CaO ≥ CaF₂ |
 | Best CaF₂ range | 0–8 mol% | Prefer when CaF₂ ≳ 5–8 mol% and CaO ≥ CaF₂ |
-| Al₂O₃ treatment | Dynamic α based on basicity | Network former when basics suffice; else modifier (α_Al₂O₃ = 1.14) |
+| Al₂O₃ treatment | α*_Al₂O₃ = a Bi + b W + c (T-dependent a,b,c) | Network former when basics suffice; else modifier (α_Al₂O₃ = 1.14) |
 | Temperature range | 1300–1800°C | 1100–2100°C (2007 Table 1 envelope) |
 | Near-liquidus accuracy | Moderate | Good for fitted aluminosilicate / CaF₂ systems |
 | High-temp stability | Excellent | Good (watch fluoride volatilisation) |
