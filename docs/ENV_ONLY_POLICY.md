@@ -141,6 +141,9 @@ ADMIN_PASSWORD=
 SSR_ASSET_MODE=
 ```
 
+`JWT_SECRET` is also passed into the `source-extractor` service so SE can verify the same Nest
+admin Bearer tokens for mutating review/jobs/OCR routes.
+
 ### Ports
 ```bash
 HTTP_PORT=80

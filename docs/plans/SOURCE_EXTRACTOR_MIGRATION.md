@@ -213,6 +213,16 @@ flowchart LR
 - **Main frontend:** a navigation entry that opens the SE GUI (URL from `VITE_SOURCE_EXTRACTOR_URL`,
   same-origin path `/source-extractor/` behind nginx in compose). No runtime code sharing in this phase.
 
+### 10.1 Guest vs admin review
+
+- **Guest (no Nest admin JWT):** can open a system via public `GET /api/v1/review/drafts/{systemId}`
+  (no `review-sessions/` write). Geometry/metadata edits apply in the browser only
+  (`sessionStorage` + React state). Analyze, Confirm, reload-draft, restore, jobs, Commands, OCR,
+  and script execution are blocked in the UI and return 401/403 from the API.
+- **Admin:** same Bearer JWT as CMS (`JWT_SECRET`, claim `role: admin`, storage key
+  `thermal.admin.accessToken`). Mutating review routes, Analyze, jobs, OCR, and Confirm require it.
+  Confirm still writes `review-data/confirmed/` only (promote stays a separate command).
+
 ## 11. Work breakdown
 
 | Phase | Content | Done when | Session status |
@@ -221,7 +231,7 @@ flowchart LR
 | 1 Adapters + commands | `SourceAdapter` protocol and registry; `phase-diagrams` adapter wraps current package; `CommandSpec`/`ParamSpec`; pd-* subcommands as SE commands; job runner replaces the Docker shell-out of `services/diagram-review/app/jobs/analyze.py` | CLI and `POST /jobs` run the same commands; make targets alias to the SE CLI | done |
 | 2 Models + assist | LLM client, providers, recorder; OCR runners, region query, own-OCR fallback; assist tools; guidance cards ported; parameters exposed per command | a zone can be re-OCR'd with other settings from CLI, API and GUI; every call is recorded | done (guidance cards not fully ported) |
 | 3 Dataset store | current/history roots, format registry, change notes, manifests, file `RunRecorder`, history commands; first formats for system JSON and NBS entries | a promote moves the old version to history and writes a manifest | done |
-| 4 Review + GUI | review code moved to `source_extract/review/` with adapter config; React GUI at parity; generated API client; main-frontend link and nginx route | parity checklist (§12) passes in the GUI | **full port landed** — split domain (`session_*`, contours, barycentric, binary axes, …), review REST (`/api/v1/review/*`), React editor (systems+sessions rail, canvas, tools, Analyze/Confirm/Undo). Dry-run: open ternary `cao-al2o3-sio2` + binary `al2o3-cao`, move/undo. Remaining §12: Analyze+reload in GUI, NBS extract, OCR/LLM, history. `services/diagram-review` stays local reference |
+| 4 Review + GUI | review code moved to `source_extract/review/` with adapter config; React GUI at parity; generated API client; main-frontend link and nginx route | parity checklist (§12) passes in the GUI | **full port landed** — split domain (`session_*`, contours, barycentric, binary axes, …), review REST (`/api/v1/review/*`), React editor (systems+sessions rail, canvas, tools, Analyze/Confirm/Undo). Guest session-only edits + admin JWT real saves (§10.1). Dry-run: open ternary `cao-al2o3-sio2` + binary `al2o3-cao`, move/undo. Remaining §12: Analyze+reload in GUI, NBS extract, OCR/LLM, history. `services/diagram-review` stays local reference |
 | 5 Slim host + cutover | host CLI logic deleted; `extract_phase_diagram.py` becomes a shim and is then removed; `services/diagram-review` deleted locally; docs refreshed; submodule pointer bumped | parity checklist passes without `services/` | shim + docs done; host CLI modules + local diagram-review kept until §12 green |
 
 ## 12. Parity checklist (cutover gate)
