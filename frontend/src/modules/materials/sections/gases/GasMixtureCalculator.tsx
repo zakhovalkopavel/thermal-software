@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.constants';
 import { CalculatorPage, ResultPanel } from '@/shared/ui/calc';
 import { useGasList } from '../../hooks/useGasList';
 import { toTemperatureGrid } from '../../mappers/temperature-grid.mapper';
@@ -14,7 +15,7 @@ export function GasMixtureCalculator() {
   const gasList = useGasList();
   const [composition, setComposition] = useState<Record<string, number>>({ ...GAS_MIXTURE_PRESETS[1].composition });
   const [fractionType, setFractionType] = useState<'mole' | 'mass'>('mole');
-  const [sweep, setSweep] = useState<TemperatureSweep>({ ...GASES_UI.defaultSweep, mode: 'single', value: 1200 });
+  const [sweep, setSweep] = useState<TemperatureSweep>({ ...GASES_UI.defaultSweep, mode: 'single', value: 500 });
   const [pressure, setPressure] = useState<number | null>(GASES_UI.defaultPressure_atm);
   const [request, setRequest] = useState<GasMixtureRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -41,8 +42,7 @@ export function GasMixtureCalculator() {
 
   return (
     <CalculatorPage
-      title="Gas mixture"
-      description="Cp, H, ρ, μ, ν, λ, Pr and diffusion coefficients of a gas mixture versus temperature (plot any available property)."
+      infoPath={SECTION_INFO_PATHS.gasesMixture}
       inputs={
         <GasMixtureForm
           species={species}

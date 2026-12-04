@@ -4,11 +4,13 @@ import {
 import { Type, Transform } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { FlowGeometry } from '../../enums/flow-geometry.enum';
+import { FluidPhase } from '../../enums/fluid-phase.enum';
 import { FlowRegime } from '../../types/flow-regime.type';
 import { CorrelationName } from '../../types/correlation-name.type';
 import { KnownFluid } from '../../types/known-fluid.type';
 import { KnownFluids } from '../../utils/known-fluids';
 import { GeometryDimsDto } from '../geometry/geometry-dims.dto';
+import { CondensationFilmInputDto } from './condensation-film-input.dto';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
 /** Standard temperature [K] — used as default bulk temperature when none supplied. */
@@ -70,6 +72,16 @@ export class DimensionlessInputDto {
   @IsOptional() @IsObject() composition?: Record<string, number>;
 
   @ApiPropertyOptional({
+    enum: FluidPhase,
+    description:
+      'Fluid phase. Default gas. Liquid uses available catalogue liquid μ/λ/ρ/Cp '
+      + '(compoundId, or water/H2O). Mixtures are not supported for liquid.',
+    default: FluidPhase.Gas,
+  })
+  @IsOptional() @IsEnum(FluidPhase)
+  phase?: FluidPhase;
+
+  @ApiPropertyOptional({
     description: `Fluid bulk temperature [K]. Default: ${T_DEFAULT} K (ISO 1 standard temperature). Must be > 0.`,
     default: T_DEFAULT,
     minimum: 1,
@@ -120,6 +132,16 @@ export class DimensionlessInputDto {
   })
   @IsOptional() @ValidateNested() @Type(() => GeometryDimsDto)
   dimensions?: GeometryDimsDto;
+
+  @ApiPropertyOptional({
+    type: CondensationFilmInputDto,
+    description:
+      'Optional condensation film properties. For condensation_* geometries: '
+      + 'water auto-fills missing fields from T_sat / P; other fluids need full overrides. '
+      + 'T_sat defaults to T_fluid_K; wall temperature is T_surface_K.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => CondensationFilmInputDto)
+  condensation?: CondensationFilmInputDto;
 
   // ── Gravity ───────────────────────────────────────────────────────────
   @ApiPropertyOptional({

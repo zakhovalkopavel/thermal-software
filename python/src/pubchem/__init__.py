@@ -24,6 +24,10 @@ Sub-modules
   pubchem.pubchem_result           — PubchemResult (ok / notFound / ambiguous / charged, identifiers, CAS)
   pubchem.pubchem_fetch            — fetch_pubchem_record (ask only what a record lacks)
   pubchem.pubchem_searcher         — PubchemSearcher (on-demand searches into the class files)
+  pubchem.decomposition_temperature — DecompositionTemperature (Td [K] from experimental strings)
+  pubchem.pubchem_decomposition_scan — PubchemDecompositionScan (catalogue Td report)
+  pubchem.pubchem_td_dataset — PubchemTdDataset (load decomposition-temperatures.json)
+  pubchem.pubchem_td_writer — PubchemTdWriter (apply Td + texts into compound-data)
   pubchem.pubchem_response         — PubchemResponse (HTTP status, JSON, throttling headers)
   pubchem.pubchem_blocked_error    — PubchemBlockedError (the run must stop)
   pubchem.pubchem_transient_error  — PubchemTransientError (no answer; pause and ask again)
@@ -55,18 +59,26 @@ from pubchem.pubchem_record            import PubchemRecord
 from pubchem.pubchem_record_summary    import experimental_values, record_headline, record_summary
 from pubchem.pubchem_records_writer    import append_pubchem_record, compact_pubchem_files
 from pubchem.pubchem_result            import PubchemResult
+from pubchem.decomposition_temperature import DecompositionTemperature
+from pubchem.pubchem_decomposition_scan import PubchemDecompositionScan
+from pubchem.pubchem_td_dataset        import PubchemTdDataset
+from pubchem.pubchem_td_writer         import PubchemTdWriter
 from pubchem.pubchem_searcher          import PubchemSearcher
 from pubchem.pubchem_view              import PubchemView
 from pubchem.pubchem_view_text         import view_strings
 
 __all__ = [
+    "DecompositionTemperature",
     "PubchemAnswer",
     "PubchemBlockedError",
     "PubchemClient",
+    "PubchemDecompositionScan",
     "PubchemQuery",
     "PubchemRecord",
     "PubchemResult",
     "PubchemSearcher",
+    "PubchemTdDataset",
+    "PubchemTdWriter",
     "PubchemView",
     "append_pubchem_record",
     "compact_pubchem_files",

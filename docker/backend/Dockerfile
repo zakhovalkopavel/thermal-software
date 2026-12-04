@@ -2,9 +2,9 @@
 ARG NODE_VERSION
 FROM node:${NODE_VERSION}
 
-LABEL maintainer="Thermal Software Team"
+LABEL maintainer="Pavlo Zakhovalko"
 LABEL version="2.0.0-dev"
-LABEL description="NestJS Backend API for Thermal Software - Development"
+LABEL description="NestJS Backend API for Thermosolver - Development"
 
 WORKDIR /app
 

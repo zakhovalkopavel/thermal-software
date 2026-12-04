@@ -5,7 +5,7 @@ This is the authoritative specification for the glass and slag viscosity calcula
 ## Scope
 
 - Silicate oxide glasses (Hetherington 1964, Lakatos 1976, Fluegel 2007) — **implemented**
-- Industrial molten slags (Iida model, Nakamoto 2007) — **specified, pending implementation**
+- Industrial molten slags (Iida model, Nakamoto 2007/2009 structural α model)
 - Liquidus estimation (Mills/NPL regression) — **specified, pending implementation**
 
 ## What replaced v1

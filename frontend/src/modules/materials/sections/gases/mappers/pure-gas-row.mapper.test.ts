@@ -42,4 +42,28 @@ describe('gases › pure-gas-row', () => {
     expect(row.Pr).toBeUndefined();
     expect(row.rho_kg_m3).toBeUndefined();
   });
+
+  it('drops non-finite Pr / λ while keeping μ and ρ (partial liquid)', () => {
+    const row = toPureGasRow(
+      'potassium_chloride',
+      1130,
+      { Cp_J_kgK: 900, molecularWeight_kg_mol: 0.07455, T_K: 1130 },
+      {
+        value: Number.NaN,
+        symbol: 'Pr',
+        resolvedFluid: {
+          rho_kg_m3: 1500,
+          mu_Pa_s: 0.001,
+          Cp_J_kgK: 900,
+          lambda: Number.NaN,
+          nu_m2s: 6.67e-7,
+        },
+      },
+      [],
+    );
+    expect(row.mu_Pa_s).toBe(0.001);
+    expect(row.rho_kg_m3).toBe(1500);
+    expect(row.Pr).toBeUndefined();
+    expect(row.lambda_WmK).toBeUndefined();
+  });
 });

@@ -2,17 +2,15 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { GasPropertiesService } from './gas-properties.service';
 import { TransportService } from './transport.service';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
-import { Species, CorrelationName } from '../enums';
+import { Species, CorrelationName, FluidPhase } from '../enums';
 import { PHYSICAL_CONSTANTS, STANDARD_CONDITIONS } from '../../../common/thermal';
 import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
-import { CompoundValue } from '../../../common/thermal/types/compound-value.type';
-import { CompoundValueBuilder } from '../../../common/thermal/utils/compound-data';
 import { FluidBaseInputDto } from '../dto/fluid/fluid-base-input.dto';
 import { FluidCpResultDto } from '../dto/fluid/fluid-cp-result.dto';
 import { FluidViscosityResultDto } from '../dto/fluid/fluid-viscosity-result.dto';
 import { FluidDensityResultDto } from '../dto/fluid/fluid-density-result.dto';
 import { FluidThermalConductivityResultDto } from '../dto/fluid/fluid-thermal-conductivity-result.dto';
-import { FlowRegime, KnownFluids } from '../types';
+import { FlowRegime } from '../types';
 import { CORRELATION_VALIDITY } from '../constants/correlation-validity.constants';
 import { GEOMETRY_LIST } from '../data/geometry-list.data';
 import type { FlowModeEntry } from '../types/flow-mode-entry.type';
@@ -20,6 +18,7 @@ import type { FluidListEntry } from '../types/fluid-list-entry.type';
 import type { GeometryListEntry } from '../types/geometry-list-entry.type';
 import type { CorrelationListEntry } from '../types/correlation-list-entry.type';
 import { GasDensity } from '../utils/density/gas-density';
+import { NamedFluidResolve } from '../utils/named-fluid-resolve';
 
 /**
  * FluidPropertyService — orchestration for /thermodynamics/fluid/*.
@@ -44,7 +43,23 @@ export class FluidPropertyService {
     const named = this._resolveNamedCompound(dto);
 
     if (named) {
-      const props = this.compoundFluidProps.resolve(named.compound, T);
+      const asLiquid = dto.phase === FluidPhase.Liquid;
+      const props = this.compoundFluidProps.resolve(named.compound, T, dto.P_Pa, asLiquid);
+      if (!Number.isFinite(props.Cp_J_kgK)) {
+        throw new BadRequestException(
+          `No heat capacity data for ${named.label}`,
+        );
+      }
+      const isLiquid = asLiquid || Boolean(named.compound.density?.values.length);
+      if (isLiquid) {
+        return {
+          Cp_J_kgK: props.Cp_J_kgK,
+          molecularWeight_kg_mol: props.M,
+          species: named.label,
+          T_K: T,
+          validity: props.cpValidity,
+        };
+      }
       const Cv_J_kgK = props.Cp_J_kgK - PHYSICAL_CONSTANTS.GAS_CONSTANT_J_MOLK / props.M;
       return {
         Cp_J_kgK: props.Cp_J_kgK,
@@ -79,7 +94,15 @@ export class FluidPropertyService {
     const named = this._resolveNamedCompound(dto);
 
     if (named) {
-      const props = this.compoundFluidProps.resolve(named.compound, T, P);
+      const props = this.compoundFluidProps.resolve(
+        named.compound,
+        T,
+        P,
+        dto.phase === FluidPhase.Liquid,
+      );
+      if (!Number.isFinite(props.mu_Pa_s)) {
+        throw new BadRequestException(`No viscosity data for ${named.label}`);
+      }
       return {
         mu_Pa_s: props.mu_Pa_s,
         nu_m2s: props.nu_m2s,
@@ -111,6 +134,18 @@ export class FluidPropertyService {
     const P = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
     const named = this._resolveNamedCompound(dto);
     if (named) {
+      if (dto.phase === FluidPhase.Liquid || named.compound.density?.values.length) {
+        const props = this.compoundFluidProps.resolve(
+          named.compound,
+          T,
+          P,
+          dto.phase === FluidPhase.Liquid,
+        );
+        return {
+          rho_kg_m3: props.rho_kg_m3,
+          molecularWeight_kg_mol: named.compound.Mr, T_K: T, P_Pa: P,
+        };
+      }
       return {
         rho_kg_m3: GasDensity.forCompound(named.compound, T, P),
         molecularWeight_kg_mol: named.compound.Mr, T_K: T, P_Pa: P,
@@ -131,7 +166,17 @@ export class FluidPropertyService {
     const P = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
     const named = this._resolveNamedCompound(dto);
     if (named) {
-      const props = this.compoundFluidProps.resolve(named.compound, T, P);
+      const props = this.compoundFluidProps.resolve(
+        named.compound,
+        T,
+        P,
+        dto.phase === FluidPhase.Liquid,
+      );
+      if (!Number.isFinite(props.lambda)) {
+        throw new BadRequestException(
+          `No thermal conductivity data for ${named.label}`,
+        );
+      }
       return { lambda: props.lambda, T_K: T, validity: props.lambdaValidity, mixtureValidity: props.mixtureValidity };
     }
     const mole = this._requireComposition(dto.composition);
@@ -190,37 +235,12 @@ export class FluidPropertyService {
 
   // ── Private helpers ───────────────────────────────────────────────────────
 
-  private _requireCompound(fluid: string): CompoundValue {
-    const compound = FLUID_REGISTRY[fluid];
-    if (!compound) throw new BadRequestException(`Unknown fluid: ${fluid}`);
-    return compound;
-  }
-
-  /**
-   * Resolve a pure named fluid from `fluid` (registry) or `compoundId` (catalogue).
-   * Returns null when the request is a composition / gas_mix path.
-   */
-  private _resolveNamedCompound(
-    dto: FluidBaseInputDto,
-  ): { compound: CompoundValue; label: string } | null {
-    if (dto.compoundId) {
-      if (dto.fluid && dto.fluid !== 'gas_mix') {
-        throw new BadRequestException('Provide either fluid or compoundId, not both');
-      }
-      try {
-        return { compound: CompoundValueBuilder.fromId(dto.compoundId), label: dto.compoundId };
-      } catch (error) {
-        throw new BadRequestException((error as Error).message);
-      }
-    }
-    const fluid = KnownFluids.normalize(dto.fluid);
-    if (fluid && fluid !== 'gas_mix') {
-      return { compound: this._requireCompound(fluid), label: fluid };
-    }
-    return null;
+  private _resolveNamedCompound(dto: FluidBaseInputDto) {
+    return NamedFluidResolve.named(dto);
   }
 
   private _validateNoCompositionConflict(dto: FluidBaseInputDto): void {
+    if (NamedFluidResolve.skipsCompositionConflict(dto.phase)) return;
     if (dto.compoundId && dto.composition && Object.keys(dto.composition).length > 0) {
       throw new BadRequestException('composition must not be provided when compoundId is set');
     }

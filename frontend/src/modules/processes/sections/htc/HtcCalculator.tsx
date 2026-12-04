@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Alert, Box, Checkbox, FormControlLabel, MenuItem, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { CalculateButton, CalculatorPage, GasCompositionInput, ResultPanel } from '@/shared/ui/calc';
-import { useGasList } from '../../../materials';
+import { CompoundAutocomplete, useGasList } from '../../../materials';
+import type { CompoundSelection } from '../../../materials';
 import { AdvancedFields } from '../../components/AdvancedFields';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { HtcResults } from './HtcResults';
+import { CONDENSATION_GEOMETRIES } from './constants/condensation-geometries.constants';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { useCorrelations } from './hooks/useCorrelations';
@@ -14,10 +16,12 @@ import { useFlowModes } from './hooks/useFlowModes';
 import { toValidityText } from './mappers/correlation-validity-text.mapper';
 import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import type { CondensationFilmKey } from './types/condensation-film-key.type';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
 import type { FluidMode } from './types/fluid-mode.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { HtcFieldKey } from './types/htc-field-key.type';
+import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.constants';
 
 export function HtcCalculator() {
   const geometries = useFlowGeometries();
@@ -30,14 +34,18 @@ export function HtcCalculator() {
   const htc = useDimensionless(input);
 
   const geometry = geometries.data?.find((item) => item.key === draft.geometry);
+  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
   const dimensionFields = useMemo(() => (geometry ? toDimensionFieldSpecs(geometry) : []), [geometry]);
   const gasSpecies = useMemo(() => (gasList.data ?? []).filter((gas) => gas.formula !== null).map((gas) => gas.key), [gasList.data]);
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
   const applicable = useMemo(() => correlationList.filter((item) => item.geometry.includes(draft.geometry)), [correlationList, draft.geometry]);
   const preferred = applicable.find((item) => item.name === draft.preferredCorrelation);
+  const mainFields = condensationGeometry ? HTC_FIELDS.condensationMain : HTC_FIELDS.main;
 
   const patch = (next: Partial<HtcDraft>) => setDraft((previous) => ({ ...previous, ...next }));
   const setValue = (key: HtcFieldKey, value: number | null) => setDraft((previous) => ({ ...previous, values: { ...previous.values, [key]: value } }));
+  const setFilm = (key: CondensationFilmKey, value: number | null) =>
+    setDraft((previous) => ({ ...previous, condensation: { ...previous.condensation, [key]: value } }));
   const setDimension = (key: string, value: number | null) => setDraft((previous) => ({ ...previous, dims: { ...previous.dims, [key]: value } }));
   const selectGeometry = (key: string) =>
     setDraft((previous) => ({
@@ -60,8 +68,7 @@ export function HtcCalculator() {
 
   return (
     <CalculatorPage
-      title="Heat-transfer coefficient"
-      description="Re, Pr, Gr, Ra, Nu and the convective heat-transfer coefficient for a flow geometry and gas."
+      infoPath={SECTION_INFO_PATHS.htc}
       inputs={
         <Stack
           component="form"
@@ -103,6 +110,7 @@ export function HtcCalculator() {
             >
               <ToggleButton value="named">Single gas</ToggleButton>
               <ToggleButton value="mixture">Mixture</ToggleButton>
+              <ToggleButton value="liquid">Liquid</ToggleButton>
             </ToggleButtonGroup>
             {draft.fluidMode === 'named' ? (
               <TextField select size="small" fullWidth label="Gas" value={gasSpecies.includes(draft.fluid) ? draft.fluid : ''} onChange={(event) => patch({ fluid: event.target.value })}>
@@ -112,11 +120,32 @@ export function HtcCalculator() {
                   </MenuItem>
                 ))}
               </TextField>
-            ) : (
+            ) : draft.fluidMode === 'mixture' ? (
               <GasCompositionInput value={draft.composition} onChange={(composition) => patch({ composition })} species={gasSpecies} />
+            ) : (
+              <CompoundAutocomplete
+                label="Liquid"
+                value={draft.liquidCompound}
+                includeRegistry={false}
+                gasesOnly={false}
+                liquidsOnly
+                onChange={(selection: CompoundSelection | null) =>
+                  patch({
+                    liquidCompound:
+                      selection?.source === 'compound'
+                        ? { source: 'compound', id: selection.id, label: selection.label }
+                        : null,
+                  })
+                }
+              />
             )}
           </Stack>
-          <NumberFieldGrid fields={HTC_FIELDS.main} values={draft.values} onChange={setValue} columns={3} />
+          <NumberFieldGrid fields={mainFields} values={draft.values} onChange={setValue} columns={3} />
+          {condensationGeometry && (
+            <Typography variant="body2" color="text.secondary">
+              Water film properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need film overrides below.
+            </Typography>
+          )}
           <TextField
             select
             size="small"
@@ -141,6 +170,12 @@ export function HtcCalculator() {
           <AdvancedFields>
             <Stack spacing={2}>
               <NumberFieldGrid fields={HTC_FIELDS.advanced} values={draft.values} onChange={setValue} />
+              {condensationGeometry && (
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2">Condensation film overrides</Typography>
+                  <NumberFieldGrid fields={HTC_FIELDS.condensationFilm} values={draft.condensation} onChange={setFilm} />
+                </Stack>
+              )}
               <TextField
                 select
                 size="small"

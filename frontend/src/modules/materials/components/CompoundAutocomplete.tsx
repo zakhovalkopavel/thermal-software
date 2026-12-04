@@ -28,12 +28,18 @@ export function CompoundAutocomplete({
   disabled,
   includeRegistry = true,
   gasesOnly = true,
+  liquidsOnly = false,
   excludeIds = [],
 }: CompoundAutocompleteProps) {
   const [inputValue, setInputValue] = useState('');
   const debouncedQ = useDebouncedValue(inputValue, COMPOUND_AUTOCOMPLETE.debounce_ms);
-  const gasList = useGasList(includeRegistry);
-  const search = useCompoundSearch(debouncedQ, gasesOnly, debouncedQ.trim().length > 0);
+  const gasList = useGasList(includeRegistry && !liquidsOnly);
+  const search = useCompoundSearch(
+    debouncedQ,
+    gasesOnly,
+    debouncedQ.trim().length > 0,
+    liquidsOnly,
+  );
 
   const registryOptions = useMemo(() => {
     if (!includeRegistry || !gasList.data) return [];
@@ -69,6 +75,9 @@ export function CompoundAutocomplete({
   const loading =
     (includeRegistry && gasList.isLoading) || (Boolean(debouncedQ.trim()) && search.isFetching);
   const error = gasList.error || search.error;
+  const noOptionsText = !debouncedQ.trim()
+    ? COMPOUND_AUTOCOMPLETE.emptyPrompt
+    : COMPOUND_AUTOCOMPLETE.noMatches;
 
   return (
     <Autocomplete
@@ -82,6 +91,7 @@ export function CompoundAutocomplete({
       groupBy={(option) => option.groupLabel}
       getOptionLabel={(option) => option.label}
       isOptionEqualToValue={(option, current) => option.optionId === current.optionId}
+      noOptionsText={noOptionsText}
       onInputChange={(_, next, reason) => {
         if (reason === 'input' || reason === 'clear') setInputValue(next);
       }}

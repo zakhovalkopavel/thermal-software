@@ -31,6 +31,7 @@ Common library reference:
 | **Viscosity (CoolProp / CE / Chung)** | `TransportService` | CoolProp η(T,ρ), dilute def/CE, mix Wilke/Chung — [COOLPROP_CHUNG_VISCOSITY.md](./thermodynamics/COOLPROP_CHUNG_VISCOSITY.md), [CHAPMAN_ENSKOG_VISCOSITY.md](./thermodynamics/CHAPMAN_ENSKOG_VISCOSITY.md) |
 | **Eucken / mixture λ** | `TransportService` | Dilute Eucken after μ; mix HE/Chung — [MIXTURE_THERMAL_CONDUCTIVITY.md](./thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md) |
 | **Gas density** | `GasDensity` | Helmholtz → Peng–Robinson → limited ideal — [GAS_DENSITY.md](./thermodynamics/GAS_DENSITY.md), [HELMHOLTZ_DENSITY.md](./thermodynamics/HELMHOLTZ_DENSITY.md) |
+| **Decomposition Td (est.)** | Offline compound-data job + `CompoundDecomposition` | Experimental hard cap; Arrhenius/Stern/GC natives — [DECOMPOSITION_TEMPERATURE_ESTIMATION.md](./DECOMPOSITION_TEMPERATURE_ESTIMATION.md) |
 | **Chapman–Enskog D** | `DiffusionService` | Poling `1.858e-3` atm form — [CHAPMAN_ENSKOG_VISCOSITY.md](./thermodynamics/CHAPMAN_ENSKOG_VISCOSITY.md) |
 | **Mixture Cp** | `GasPropertiesService` | `Cp_mix = Σ xᵢ·Cpᵢ(T)` (mole fractions) |
 

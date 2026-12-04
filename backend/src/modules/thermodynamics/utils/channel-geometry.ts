@@ -82,7 +82,10 @@ export class ChannelGeometryHelper {
       case FlowGeometry.SPHERE_NATURAL:      return 2 * a;   // a = radius
       case FlowGeometry.VERTICAL_PLATE:
       case FlowGeometry.VERTICAL_CYLINDER:
-      case FlowGeometry.INCLINED_PLATE:      return b !== 0 ? b : a;
+      case FlowGeometry.INCLINED_PLATE:
+      case FlowGeometry.CONDENSATION_VERTICAL_PLATE:
+        return b !== 0 ? b : a;
+      case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
       case FlowGeometry.HORIZONTAL_CYLINDER: return 2 * a;
       case FlowGeometry.HORIZONTAL_PLATE_HOT_UP:
       case FlowGeometry.HORIZONTAL_PLATE_HOT_DOWN:

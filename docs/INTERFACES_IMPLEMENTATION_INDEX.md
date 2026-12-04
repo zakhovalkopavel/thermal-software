@@ -1,7 +1,7 @@
 # Master Implementation Index
 
 **Date:** February 2, 2026  
-**Project:** Thermal Software - Refractory Module  
+**Project:** Thermosolver - Refractory Module  
 **Status:** ✅ Complete
 
 ---
@@ -140,7 +140,7 @@ contracts stay `export interface` in `interfaces/*.interface.ts`. See
 |------|------|------------|
 | Data shapes | `common/thermal/types/` | `CompoundValue`, `EquationValue`, `EquationValidity`, `EvaluationResult`, `MixtureValidity`, `ValidityAction` |
 | Behaviour | `common/thermal/interfaces/` | `Equation<T>` |
-| Data shapes | `common/thermal/utils/compound-data/types/` | compound-data JSON / search / bounds records (formerly `interfaces/`) |
+| Data shapes | `common/thermal/utils/compound-data/types/` | compound-data JSON / search / bounds / `GasCompoundConstants` records (formerly `interfaces/`) |
 | Data shapes | `common/thermal/utils/janaf/types/` | JANAF table / row / file shapes |
 | Data shapes | `common/thermal/utils/nasa/types/` | `Nasa7Species`, `Nasa9Species`, `NasaDatabase` |
 | Behaviour | `common/thermal/utils/nasa/interfaces/` | `NasaThermo`, `NasaMethod<V>` |
@@ -152,6 +152,22 @@ One construct per file. API: [`REFRACTORY_API_SPEC.md`](api/REFRACTORY_API_SPEC.
 ```
 backend/src/common/thermal/dto/
 └── temperature-range.dto.ts                 TemperatureRangeDto
+
+backend/src/modules/compounds/dto/
+├── compound-gas-bounds.dto.ts               CompoundGasBoundsDto
+├── compound-gas-bounds-query.dto.ts         CompoundGasBoundsQueryDto
+├── compound-gas-constants.dto.ts            CompoundGasConstantsDto (`GET /compounds/:id/gas-constants`)
+├── compound-id-param.dto.ts                 CompoundIdParamDto
+├── compound-liquid-bounds.dto.ts            CompoundLiquidBoundsDto
+├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
+├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
+├── compound-search-hit.dto.ts               CompoundSearchHitDto
+└── compound-search-query.dto.ts             CompoundSearchQueryDto
+
+backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPERTIES_API_SPEC.md)
+├── solid-property-input.dto.ts              SolidPropertyInputDto
+├── solid-cp-result.dto.ts                   SolidCpResultDto
+└── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto
@@ -410,7 +426,7 @@ Complete:    tmp/reports/COMPLETE_CHECKLIST.md
 
 ```
 ╔════════════════════════════════════════════╗
-║   THERMAL SOFTWARE INTERFACES             ║
+║   Thermosolver INTERFACES             ║
 ║   IMPLEMENTATION SUCCESSFULLY COMPLETED   ║
 ╠════════════════════════════════════════════╣
 ║                                            ║
@@ -449,6 +465,19 @@ Each needs import path updates from `../dto/` to `../interfaces/`
 
 ---
 
+## CMS / Admin DTOs (2026)
+
+Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./api/CMS_API_SPEC.md).
+
+| DTO | Path |
+|-----|------|
+| `PageResponseDto` | `backend/src/modules/cms/dto/page-response.dto.ts` |
+| `CreatePageDto` / `UpdatePageDto` | `backend/src/modules/cms/dto/` |
+| `PublicSiteSettingsDto` / `UpdateSiteSettingsDto` | `backend/src/modules/cms/dto/` |
+| `LoginDto` / `ChangePasswordDto` / `LoginResponseDto` | `backend/src/modules/auth/dto/` |
+
+---
+
 ## 📅 VERSION HISTORY
 
 | Version | Date | Status | Notes |
@@ -463,5 +492,5 @@ Each needs import path updates from `../dto/` to `../interfaces/`
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
 
-🎉 **Thank you for using Thermal Software Interface Implementation!** 🎉
+🎉 **Thank you for using Thermosolver Interface Implementation!** 🎉
 

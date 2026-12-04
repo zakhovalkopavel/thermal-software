@@ -38,14 +38,14 @@ export class SlagViscosityResultDto {
   @ApiProperty({ required: false, description: 'Iida only' })
   E_activation?: number;
 
-  @ApiProperty({ required: false, description: 'Nakamoto only' })
-  E_total_J_mol?: number;
+  @ApiProperty({ required: false, description: 'Nakamoto only — activation energy E_V (J)' })
+  E_V_J_mol?: number;
 
-  @ApiProperty({ required: false, description: 'Nakamoto only' })
-  lnA?: number;
+  @ApiProperty({ required: false, description: 'Nakamoto only — Σ α N bond terms' })
+  alphaWeightedSum?: number;
 
-  @ApiProperty({ required: false, description: 'Nakamoto only' })
-  M_avg?: number;
+  @ApiProperty({ required: false, description: 'Iida A(T) or Nakamoto fixed A (Pa·s)' })
+  A?: number;
 
   @ApiProperty({ type: 'object', additionalProperties: { type: 'number' }, description: 'Normalized composition used for the calculation' })
   composition: Record<string, number>;

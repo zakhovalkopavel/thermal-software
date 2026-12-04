@@ -159,8 +159,8 @@ See [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md) for full corr
 - [ ] `FLUIDIZED_BED` — Wen & Yu (Re_mf); Molerus & Wirth (heat transfer); [VDI] L3.4
 
 **Phase change:**
-- [ ] `CONDENSATION_VERTICAL_PLATE` — Nusselt laminar film + Chen turbulent; h_fg' correction; [I7] §10.6
-- [ ] `CONDENSATION_HORIZONTAL_TUBE` — Nusselt horizontal tube; [I7] §10.6
+- [x] `CONDENSATION_VERTICAL_PLATE` — Nusselt / Kutateladze / Labuntsov by Re_δ; h_fg' correction; [I7] §10.7–10.8
+- [x] `CONDENSATION_HORIZONTAL_TUBE` — Nusselt horizontal tube; [I7] §10.9
 - [ ] `POOL_BOILING` — Rohsenow nucleate; [I7] §10.3 (stub initially)
 
 **Rotating / special:**

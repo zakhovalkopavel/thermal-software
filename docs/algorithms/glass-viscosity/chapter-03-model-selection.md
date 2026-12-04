@@ -120,7 +120,7 @@ Silicate path: default → FLUEGEL_2007 (Lakatos returned as secondary when in-r
 
 Notes:
 - The `pure-fluoride` test is intentionally performed before the slag detection so truly fluoride-dominant melts are rejected regardless of CaO content.
-- Slag routing still takes fluoride content into account: Iida covers industrial slags up to CaF₂ ≈ 8 mol%; Nakamoto is used when CaF₂ is higher (Nakamoto prefers CaF₂ ≥ 5 mol%).
+- Slag routing still takes fluoride content into account: Iida covers industrial slags up to CaF₂ ≈ 8 mol%; Nakamoto 2007/2009 (structural α model) is preferred when CaF₂ is higher (available from CaF₂ ≥ 5 mol%, and the 2009 CaF₂ equations require CaO ≥ CaF₂).
 
 ---
 

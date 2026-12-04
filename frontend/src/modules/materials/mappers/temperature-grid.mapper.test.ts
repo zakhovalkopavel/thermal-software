@@ -24,13 +24,18 @@ describe('materials › temperature-grid', () => {
     expect(toTemperatureGrid({ ...RANGE, unit: 'K', from: 0.1, to: 0.3, step: 0.1 })).toEqual([0.1, 0.2, 0.3]);
   });
 
+  it('auto-steps to maxPoints when the requested step would exceed the limit', () => {
+    const grid = toTemperatureGrid({ ...RANGE, unit: 'K', from: 0, to: 1000, step: 1 }, 100);
+    expect(grid).toHaveLength(100);
+    expect(grid[0]).toBe(0);
+    expect(grid[grid.length - 1]).toBe(1000);
+    expect(grid[1]).toBeCloseTo(1000 / 99, 6);
+  });
+
   it('rejects invalid sweeps with a user-facing message', () => {
     expect(() => toTemperatureGrid({ ...RANGE, mode: 'single' })).toThrow('Enter a temperature.');
     expect(() => toTemperatureGrid({ ...RANGE, step: null })).toThrow('Enter from, to and step.');
     expect(() => toTemperatureGrid({ ...RANGE, step: 0 })).toThrow('Step must be positive.');
     expect(() => toTemperatureGrid({ ...RANGE, from: 200, to: 100 })).toThrow('"To" must not be below "from".');
-    expect(() => toTemperatureGrid({ ...RANGE, from: 0, to: 1000, step: 1 }, 40)).toThrow(
-      'The range gives 1001 points; the limit is 40. Increase the step.',
-    );
   });
 });

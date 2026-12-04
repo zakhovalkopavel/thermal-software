@@ -121,29 +121,41 @@ The Fluegel 2007 model was calibrated on data from:
 
 ## Slag and Fluoride Melt References
 
-### Iida & Guthrie 1988
+### Iida 2000 / Kekkonen 2012 / Liu 2019
 
-> **Iida, T., & Guthrie, R. I. L.**
-> *The Physical Properties of Liquid Metals.*
-> Oxford University Press, 1988.
+> **Iida, T.; Sakai, H.; Kita, Y.; Shigeno, K.** (2000). ISIJ Int. 40:S110–S114. `RefKey.Iida2000`  
+> **Kekkonen, M. et al.** (2012). Aalto ST 12/2012. `RefKey.Kekkonen2012`  
+> **Liu, Z. et al.** (2019). ISIJ Int. 59(3):404–411. `RefKey.Liu2019`  
+> **Kalicka, Z. et al.** (2009). Arch. Metall. Mater. 54(1). `RefKey.Kalicka2009` (family fit only)
 
-Provides the foundational derivation of the ideal viscosity η₀ᵢ and pure-component constants (Mᵢ, Tmᵢ, Vmᵢ, Hᵢ) used in the Iida model.
+Literature form: `η = A(T)·η₀·exp(E(T)/Bi*)` with Table 9 Arrhenius η₀ᵢ/αᵢ and CMAS α*_Al₂O₃.
+E linear coeff **2.0884×10⁻²** (not Kekkonen/Mills mistyped 2.884×10⁻²). OCR:
+`tmp/reports/python/slag-viscosity-models/`.
 
-### Nakamoto 2007
+### Nakamoto 2007 (structural α model)
 
-> **Nakamoto, H., Kiyose, A., & Tanaka, T.**
-> *"A model for estimating the viscosity of multi-component slags containing alkali oxide and calcium fluoride."*
-> *ISIJ International*, 47(11):1583–1590, 2007.
+> **Nakamoto, M.; Miyabayashi, Y.; Holappa, L.; Tanaka, T.**
+> *"A Model for Estimating Viscosities of Aluminosilicate Melts Containing Alkali Oxides."*
+> *ISIJ International*, **47(10):1409–1415**, 2007.
+> `RefKey.Nakamoto2007`
 
-Provides the activation energy coefficients eᵢ including the revised CaF₂ value of −108 200 J/mol. Table "Parameters eᵢ for activation energy" is the primary source for the Nakamoto implementation.
+Defines `η = A exp(E_V/RT)` with fixed `A = 4.80×10⁻⁸` Pa·s,
+`E_V = E / (1 + Σ α_i N_(NBO+FO)_i + Σ α_(j in Al) N_(Al-BO)_j)`, `E = 5.21×10⁵` J,
+Susa-style oxygen fractions, and Table 2 parameters αᵢ / α_(j in Al).
 
-### Tanaka 2004
+**Not** ISIJ Int. 47(11):1583–1590 — that bibliographic record was erroneous in an earlier draft
+and does not correspond to a Nakamoto viscosity paper.
 
-> **Tanaka, T., et al.**
-> *"Evaluation of Viscosity of Molten Slag with the Concept of Optical Basicity."*
-> *Steel Research International*, 75:238–243, 2004.
+### Nakamoto 2009 (CaF₂ extension)
 
-Supporting reference for the Nakamoto-Tanaka framework, optical basicity approach.
+> **Nakamoto, M.; Tanaka, T.; et al.**
+> *"A Model for Estimating the Viscosity of Molten Aluminosilicate Containing CaF₂."*
+> *ISIJ International*, **49(3):343–348**, 2009.
+> `RefKey.Nakamoto2009`
+
+Same Arrhenius / α framework; adds α_CaF₂ = 10.8 (α_CaF₂/α_CaO = 2.7) and O–Ca–F
+N_(NBO+FO)_CaF₂ terms. Applicable when mole fraction CaO ≥ CaF₂. Table 1 repeats the
+2007 α set and adds CaF₂.
 
 ### Mills / NPL 2011
 

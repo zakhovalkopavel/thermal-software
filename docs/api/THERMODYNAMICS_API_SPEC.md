@@ -12,12 +12,20 @@ uses the **same flat fluid-identification fields** — never a nested object:
 | Field | Type | Description |
 |-------|------|-------------|
 | `fluid` | `string` | Key of `FLUID_REGISTRY` (`common/thermal/compound/gas`) or `"gas_mix"`. |
+| `compoundId` | `string` | Catalogue id from `GET /compounds/search` (alternative to `fluid`). |
 | `composition` | `Record<Species, number>` | Mole fractions — required when `fluid = "gas_mix"` or `fluid` is absent. Must sum to 1. |
+| `phase` | `'gas' \| 'liquid'` | Default `gas`. Catalogue `compoundId` gas/liquid use whichever of Cp/NASA/μ/λ/ρ are published; missing props stay unavailable (endpoint returns 400 for that property; Prandtl still returns `resolvedFluid` with the available fields). |
 | `T_fluid_K` | `number` | Bulk temperature [K]. Always explicit; no magic defaults in DTOs (defaults only where documented). |
 | `P_Pa` | `number` | Absolute pressure [Pa]. Default: `STANDARD_CONDITIONS.PRESSURE_PA` (101 325 Pa). |
 
 **Rule:** exactly one of `fluid` or `composition` must be provided; using both is allowed only
-when `fluid = "gas_mix"`.
+when `fluid = "gas_mix"`. With `phase: 'liquid'`, supply `compoundId` (or `fluid: water`/`H2O`);
+mixtures are not supported for liquid.
+
+**Solids are not fluids.** Do not put `phase: 'solid'` on fluid or dimensionless DTOs.
+Solid Cp / λ live under [`SOLID_PROPERTIES_API_SPEC.md`](./SOLID_PROPERTIES_API_SPEC.md)
+(`/thermodynamics/solid/*`).
+
 
 ### Single source of truth for named fluids
 
@@ -71,6 +79,14 @@ Any endpoint computing Pr from fluid state should accept only `fluid`/`compositi
 `POST /thermodynamics/dimensionless/htc` accepts `DimensionlessInputDto` — identical to
 `/dimensionless/nusselt`. Nu is computed internally; the caller never supplies a
 pre-calculated `Nu` or `lambda`.
+
+### Condensation film overrides
+
+For `condensation_vertical_plate` / `condensation_horizontal_tube`, optional nested
+`condensation: CondensationFilmInputDto` may supply film props (`rho_l`, `rho_v`, `mu_l`,
+`lambda_l`, `Cp_l`, `h_fg`, `T_sat_K`). Water auto-fills missing fields from \(T_\mathrm{sat}/P\);
+incomplete non-water props return 400. See
+[`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
 
 ---
 

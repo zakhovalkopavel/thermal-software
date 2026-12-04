@@ -1,4 +1,4 @@
-# Thermal Software - React Frontend
+# Thermosolver - React Frontend
 
 Modern React SPA for thermal engineering calculations.
 

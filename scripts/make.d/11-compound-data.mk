@@ -9,7 +9,8 @@
 #               shared/sources/compound-data/nist-janaf/ (JANAF table ids),
 #               shared/sources/NASA/ (NASA-7 / NASA-9 species keys, checked by ΔfH°(298.15)),
 #               shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl (step 2: one line
-#               per CAS or formula search with the full property answer and the PUG View experimental properties of its CIDs),
+#               per CAS or formula search with the full property answer and the PUG View experimental properties of its CIDs;
+#               also Td scan: processed-compounds.json, decomposition-temperatures.json|.csv, failed.log),
 #               shared/sources/transport-parameters.json (White, TN D-481, Mamedov 2014, Hirschfelder 1954, Svehla 1995),
 #               shared/sources/book-gas-equations.json (hand-moved Perry7/Borgnakke/Yaws/Incropera/Szargut gas equations),
 #               shared/sources/NBS/NBS_Tables_with_ErratumValues.csv (298.15 K values for an empty phase),
@@ -31,7 +32,11 @@ QUERY_FILE ?=
 COMPOUND_DATA_TESTS := /app/tests/chemical_formula/ /app/tests/chemicals_tables/ /app/tests/pubchem/ \
 	/app/tests/dataset_layout/ /app/tests/compound_data/
 
-.PHONY: compound-data-build compound-data-test compound-data-pubchem pubchem-search
+.PHONY: compound-data-build compound-data-test compound-data-pubchem pubchem-search \
+	pubchem-decomposition-check compound-data-pubchem-decomposition-apply \
+	compound-data-decomposition-estimate
+DECOMP_ARGS ?=
+PUBCHEM_TD_ARGS ?=
 
 compound-data-build: ## Step 1: build compound JSON from chemicals + Yaws1999, then overlay minerals-thermodynamic [NO_MINERALS=1]
 	@echo "🧪 Building compound data (Yaws1999 + minerals-thermodynamic overlay)..."
@@ -51,6 +56,24 @@ pubchem-search: ## Search PubChem on demand (formula, name or CAS) and keep the 
 	@[ -n "$(Q)$(QUERY_FILE)" ] || { echo "Usage: make pubchem-search Q=\"CaAl2O4\" | QUERY_FILE=shared/sources/pubchem-queries.txt [PUBCHEM_ARGS=\"--by name --refresh\"]"; exit 1; }
 	@docker compose run --rm python python src/scripts/pubchem_search.py $(Q) $(if $(QUERY_FILE),--query-file $(QUERY_FILE)) $(PUBCHEM_ARGS)
 
+pubchem-decomposition-check: ## Scan catalogue compounds for PubChem decomposition Td; PUBCHEM_ARGS="--limit 20" / "--retry-failed" / "--offline-only" / "--refresh"
+	@echo "🧪 Checking PubChem decomposition temperatures $(PUBCHEM_ARGS)..."
+	@mkdir -p shared/sources/compound-data/pubchem
+	@docker compose run --rm python python src/scripts/check_pubchem_decomposition.py $(PUBCHEM_ARGS)
+	@echo "✅ Outputs → shared/sources/compound-data/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
+
+compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run"
+	@echo "🧪 Applying PubChem decomposition temperatures $(PUBCHEM_TD_ARGS)..."
+	@mkdir -p tmp/reports/python/compound-data
+	@docker compose run --rm python python src/scripts/apply_pubchem_decomposition_temperatures.py $(PUBCHEM_TD_ARGS)
+	@echo "✅ Report → tmp/reports/python/compound-data/pubchem-decomposition-apply-report.json"
+
+compound-data-decomposition-estimate: ## Write sourced estimatedDecompositionTemperature (NSRDS-21 + Stern); DECOMP_ARGS="--dry-run"
+	@echo "🧪 Estimating decomposition temperatures $(DECOMP_ARGS)..."
+	@mkdir -p tmp/reports/python/compound-data
+	@docker compose run --rm python python src/scripts/estimate_decomposition_temperatures.py $(DECOMP_ARGS)
+	@echo "✅ Report → tmp/reports/python/compound-data/decomposition-estimate-report.json"
+
 compound-data-test: ## Run chemical_formula, chemicals_tables, pubchem, dataset_layout and compound_data unit tests (in python container)
 	@echo "🧪 Running compound data tests..."
-	@docker compose run --rm python python -m pytest $(COMPOUND_DATA_TESTS) -v
+	@docker compose run --rm python python -m pytest $(COMPOUND_DATA_TESTS) /app/tests/decomposition_estimation/ -v

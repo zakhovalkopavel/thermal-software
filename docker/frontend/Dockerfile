@@ -4,9 +4,9 @@
 ARG NODE_VERSION
 FROM node:${NODE_VERSION}
 
-LABEL maintainer="Thermal Software Team"
+LABEL maintainer="Pavlo Zakhovalko"
 LABEL version="2.0.0-dev"
-LABEL description="React Frontend Builder for Thermal Software - Development"
+LABEL description="React Frontend Builder for Thermosolver - Development"
 
 WORKDIR /app
 

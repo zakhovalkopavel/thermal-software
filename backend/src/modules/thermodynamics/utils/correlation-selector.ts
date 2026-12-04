@@ -3,10 +3,13 @@ import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
 import { CorrelationName } from '../enums/correlation-name.enum';
 import { CorrelationFamily } from '../enums/correlation-family.enum';
 import { CORRELATION_NAME_TO_FAMILY } from '../constants/correlation-families.constants';
+import { CONDENSATION } from '../constants/condensation.constants';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlowRegime } from '../types/flow-regime.type';
 import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
 import { CORRELATION_VALIDITY } from '../constants/correlation-validity.constants';
+import { ChannelGeometryHelper } from './channel-geometry';
+import { CondensationFilmReynolds } from './condensation-film-reynolds';
 import { pipeDuctNu } from './nu-formulas/pipe-duct.nu';
 import { flatPlateNu } from './nu-formulas/flat-plate.nu';
 import { cylinderNu } from './nu-formulas/cylinder.nu';
@@ -72,7 +75,7 @@ export class CorrelationSelectorHelper {
     params: DimensionlessInputDto,
     regime: FlowRegime,
   ): number {
-    const { Re, Pr, Ra, mu_f, nu_f } = resolved;
+    const { Re, Pr, Ra, mu_f, nu_f, condensationFilm } = resolved;
     // mu_f = dynamic viscosity at bulk temperature — resolved from fluid state (Mode B).
     // For wall-correction correlations (Sieder-Tate, Whitaker) the wall-temperature
     // viscosity mu_s is not available from Mode B; use mu_f as a conservative fallback
@@ -81,6 +84,13 @@ export class CorrelationSelectorHelper {
     const dims      = (params.dimensions ?? {}) as GeometryDimsDto;
     const D         = (dims.a ?? 0.05) * 2;
     const isHeating = params.isHeating !== false;
+    const L_cond    = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
+    const Re_delta  = condensationFilm
+      ? CondensationFilmReynolds.fromNusselt(
+        specialNu.nusseltCondensation(condensationFilm, L_cond, params.geometry),
+        condensationFilm,
+      )
+      : 0;
 
     const family = CORRELATION_NAME_TO_FAMILY[corr];
 
@@ -98,7 +108,10 @@ export class CorrelationSelectorHelper {
       case CorrelationFamily.NaturalConvection:
         return naturalConvectionNu.compute(corr, Re, Pr, Ra, dims);
       case CorrelationFamily.Special:
-        return specialNu.compute(corr, Re, Pr, mu_f, mu_s, dims, D, nu_f);
+        return specialNu.compute(
+          corr, Re, Pr, mu_f, mu_s, dims, D, nu_f,
+          condensationFilm, L_cond, params.geometry, Re_delta,
+        );
       default:
         throw new Error(`Unknown correlation family for: ${corr}`);
     }
@@ -110,6 +123,7 @@ export class CorrelationSelectorHelper {
     Re: number,
     regime: FlowRegime,
     params: DimensionlessInputDto,
+    Re_delta = 0,
   ): CorrelationName {
     switch (geo) {
       case FlowGeometry.PIPE_CIRCULAR:
@@ -173,6 +187,9 @@ export class CorrelationSelectorHelper {
       case FlowGeometry.CONE_CROSSFLOW:
         return CorrelationName.ConeYuge;
       case FlowGeometry.CONDENSATION_VERTICAL_PLATE:
+        if (Re_delta > CONDENSATION.turbulentReMin) return CorrelationName.LabuntsovCondensation;
+        if (Re_delta > CONDENSATION.waveFreeReMax) return CorrelationName.KutateladzeCondensation;
+        return CorrelationName.NusseltCondensation;
       case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
         return CorrelationName.NusseltCondensation;
       case FlowGeometry.ROTATING_DISK:

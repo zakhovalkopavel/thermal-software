@@ -51,6 +51,13 @@ Track implementation against [README.md](README.md). Tick an item only when it w
 - [x] Property-vs-T chart (ρ, ν on log axis); mixture pie
 - [x] Cp methods comparison in J/(mol·K)
 
+## STEP 12 — Other materials
+
+- [x] Materials hub + nav entry (`/materials/other-materials`)
+- [x] Full compound-catalogue search (organic / inorganic, any phase)
+- [x] Identity cards (name, formula, CAS, class, group, id); `?compound=` deep link
+- [x] Gas / liquid / solid property sweep when phase bounds succeed (phase toggle for capable phases); gas/liquid → fluid APIs, solid → `/thermodynamics/solid/*`; identity-only when none; compound constants table; hide blank props; partial gas/liquid OK (e.g. isopropyl nitrate Cp-only, KCl without λ); phase switch clamps T into each state's valid interval
+
 ## STEP 06 — Refractories
 
 - [x] Spec (Step 6)
@@ -84,7 +91,7 @@ Track implementation against [README.md](README.md). Tick an item only when it w
 - [x] Backend: `POST /refractory/mix/composition` + tests + docs (Step 9 §2.3–2.5)
 - [x] Mix table: material × size fraction × mass % × density; picker = mix components from E9 only
 - [x] Mix composition: fired basis, loss on ignition, accepted oxides (wt% / mol%), other oxides, non-oxide groups, true density
-- [x] Chemical: phase equilibrium, mineral phases, refractoriness, λ_eff (phase equilibrium returns 500 at several temperatures — backend bug awaiting approval)
+- [x] Chemical: CALPHAD phase equilibrium, liquid fraction vs T, λ_eff (mineral-phases / legacy algorithm UI hidden; backend leftovers deferred)
 - [x] Granulometry: Andreasen, Funk–Dinger, participation (Andreasen sent with `Dmin_mm = 0`; with Dmin > 0 the backend returns the Funk–Dinger result)
 - [x] Packing: CPM, Furnas → φ, porosity
 - [x] Water demand, range, shrinkage
@@ -102,7 +109,7 @@ Track implementation against [README.md](README.md). Tick an item only when it w
 
 ## STEP 11 — Processes: advanced
 
-- [x] HTC / dimensionless with dynamic geometry fields (single gas or mixture; "air" is not offered because the dimensionless endpoint returns 500 for it — backend bug awaiting approval) + body-geometry tab
+- [x] HTC / dimensionless with dynamic geometry fields (single gas, mixture, or liquid via catalogue `liquidsOnly`; "air" is not offered because the dimensionless endpoint returns 500 for it — backend bug awaiting approval) + body-geometry tab
 - [x] Recuperator (combustion from the Step 10 forms or handed off from Combustion; no solver-limit fields — the DTO has none besides the target length)
 - [x] Thermal distribution (criteria + at depth + profile + average; `plate`, `auto` and `V_over_A` are not offered — they need `halfThickness` / `V` / `A`, which the DTO rejects; ξ axis follows the backend: 0 = centre, 1 = surface)
 - [x] λ taken from a Materials item (metal or refractory at a chosen T; recuperator also takes ε)

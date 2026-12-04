@@ -129,22 +129,42 @@ Nu_combined^n = Nu_forced^n − Nu_natural^n   (opposing flow — buoyancy oppos
 
 ## CONDENSATION_VERTICAL_PLATE — phase change
 
-### Nusselt laminar film (default)
+**Implemented** — hybrid water auto + film overrides; see [`HTC_04_FILM_CONDENSATION.md`](../../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
+
+### Nusselt laminar film (default, Re_δ ≤ 30) — Incropera §10.7
 
 ```
 Nu_L = 0.943·[ ρ_l·(ρ_l−ρ_v)·g·h_fg'·L³ / (μ_l·k_l·ΔT) ]^(1/4)
 h_fg' = h_fg + 0.68·Cp_l·ΔT
 ```
 
-**`CorrelationName`:** `'nusselt_condensation'`  Source: Incropera §10.6.
+**`CorrelationName`:** `'nusselt_condensation'`
 
-### Chen turbulent (Re_δ > 1800)
+### Wave-free rewritten (optional) — Incropera §10.8
 
 ```
-Nu = Re_δ^(1/3)·Pr_l^0.5 / (1.08·Re_δ^1.22 − 5.2)
+Nu* = h(ν²/g)^{1/3}/k = 1.47·Re_δ^(-1/3)     (Re_δ ≤ 30)
 ```
 
-**`CorrelationName`:** `'chen_condensation'`  Source: Incropera §10.6.
+**`CorrelationName`:** `'nusselt_condensation_wave_free'`
+
+### Kutateladze wavy (30 < Re_δ ≤ 1800) — Incropera §10.8
+
+```
+Nu* = Re_δ / (1.08·Re_δ^1.22 − 5.2)
+```
+
+**`CorrelationName`:** `'kutateladze_condensation'`
+
+### Labuntsov turbulent (Re_δ > 1800, Pr_l ≥ 1) — Incropera §10.8
+
+```
+Nu* = Re_δ / [8750 + 58·Pr_l^(-1/2)·(Re_δ^0.75 − 253)]
+```
+
+**`CorrelationName`:** `'labuntsov_condensation'`
+
+API converts Nu* → Nu_L = Nu*·L/(ν²/g)^{1/3} so α = Nu·λ/L.
 
 ---
 
@@ -154,7 +174,7 @@ Nu = Re_δ^(1/3)·Pr_l^0.5 / (1.08·Re_δ^1.22 − 5.2)
 Nu_D = 0.725·[ ρ_l·(ρ_l−ρ_v)·g·h_fg'·D³ / (μ_l·k_l·ΔT) ]^(1/4)
 ```
 
-**`CorrelationName`:** `'nusselt_condensation'`  Source: Incropera §10.6.
+**`CorrelationName`:** `'nusselt_condensation'`  Source: Incropera §10.9.
 
 ---
 
