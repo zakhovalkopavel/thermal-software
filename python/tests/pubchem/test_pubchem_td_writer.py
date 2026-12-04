@@ -132,6 +132,38 @@ def test_writer_applies_td_citation_and_index(tmp_path: Path) -> None:
     assert PUBCHEM_TD_REF in meta["refs"]
 
 
+def test_writer_clears_pubchem_td_rows(tmp_path: Path) -> None:
+    dataset_path = tmp_path / "decomposition-temperatures.json"
+    dataset_path.write_text(json.dumps({"unit": "K", "count": 0, "entries": []}) + "\n", encoding="utf-8")
+    compound_root = tmp_path / "compound-data"
+    rel = _write_compound_tree(compound_root)
+    path = compound_root / rel
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["entries"]["71-55-6"]["properties"][PUBCHEM_TD_PROPERTY] = [
+        {"value": 500.0, "ref": ["CRC95", 12, "crcConstants"]},
+        {"value": 533.15, "ref": PUBCHEM_TD_REF, "citation": "Decomposes @ 260 °C"},
+    ]
+    path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    index_path = tmp_path / "index.json"
+    _write_index(index_path, rel)
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    index["compounds"]["demo_compound"]["properties"].append(PUBCHEM_TD_PROPERTY)
+    index_path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+
+    report = PubchemTdWriter(
+        dataset=PubchemTdDataset(dataset_path),
+        index_path=index_path,
+        compound_root=compound_root,
+        clear_compound_ids={"demo_compound"},
+    ).run(dry_run=False)
+
+    assert report.cleared == 1
+    rows = json.loads(path.read_text(encoding="utf-8"))["entries"]["71-55-6"]["properties"][
+        PUBCHEM_TD_PROPERTY
+    ]
+    assert rows == [{"value": 500.0, "ref": ["CRC95", 12, "crcConstants"]}]
+
+
 def test_writer_keeps_non_pubchem_td_and_is_idempotent(tmp_path: Path) -> None:
     dataset_path = tmp_path / "decomposition-temperatures.json"
     _write_dataset(dataset_path)

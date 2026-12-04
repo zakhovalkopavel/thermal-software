@@ -62,7 +62,7 @@ pubchem-decomposition-check: ## Scan catalogue compounds for PubChem decompositi
 	@docker compose run --rm python python src/scripts/check_pubchem_decomposition.py $(PUBCHEM_ARGS)
 	@echo "✅ Outputs → shared/sources/compound-data/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
 
-compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run"
+compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run" / "--clear-ids shared/sources/compound-data/pubchem/decomposition-temperature-clear-ids.json"
 	@echo "🧪 Applying PubChem decomposition temperatures $(PUBCHEM_TD_ARGS)..."
 	@mkdir -p tmp/reports/python/compound-data
 	@docker compose run --rm python python src/scripts/apply_pubchem_decomposition_temperatures.py $(PUBCHEM_TD_ARGS)

@@ -46,16 +46,19 @@ export class CompoundSolidBounds {
     const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
     const estimatedDecompositionTemperature_K =
       CompoundDecomposition.estimatedTemperature_K(record);
-    const TmaxBeforeTd = Tmax_K;
-    const cappedTmax = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
+    const tdCap = CompoundDecomposition.applyPhaseCap(
+      Tmax_K,
+      decompositionTemperature_K,
+      Tmin_K,
+    );
     message = [
       message,
-      CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K),
+      tdCap.message,
       CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
     ]
       .filter(Boolean)
       .join(' ') || undefined;
-    const TmaxFinal = cappedTmax;
+    const TmaxFinal = tdCap.Tmax_K;
 
     if (capable && Tmin_K != null && TmaxFinal != null && Tmin_K >= TmaxFinal) {
       message = [
