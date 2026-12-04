@@ -134,6 +134,7 @@ make setup-production    # .env from .env.production.example
 make setup-secrets
 make install-ssl-certs DOMAIN=thermosolver.net EMAIL=you@example.com STOP_NGINX=1 RELOAD=1
 make renew-ssl-certs STOP_NGINX=1 RELOAD=1
+make install-ssl-renew-cron   # twice-monthly crontab; logs in tmp/reports/ssl/
 
 # Start / stop
 make up                 # Start all services

@@ -483,6 +483,8 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] Docker-first ops: Compose V2 plugin; bash `sync-vendor-env.sh`; `.env.production.example` + `setup-production`; `compose.production.yml` matches SE/UI/OCR
 - [x] Frontend/SE host wiring: `VITE_ALLOWED_HOSTS`, `VITE_MAIN_APP_*` brand/back-link; Materials/Processes home cards; ternary review atlas crop; phase-equilibrium services unblocked from local exclude
 - [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
+- [x] SSL install/renew: relax `letsencrypt/` dir traverse after certbot so repo-root `docker compose build` is not blocked by `accounts/` `0700` — [`install-ssl-certs.sh`](../../scripts/install-ssl-certs.sh), [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
+- [x] SSL auto-renew: `--cron` flag + [`renew-ssl-certs-cron.sh`](../../scripts/renew-ssl-certs-cron.sh); `make install-ssl-renew-cron` / `renew-ssl-certs-cron` (logs `tmp/reports/ssl/`)
 
 ---
 

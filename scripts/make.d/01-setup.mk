@@ -1,5 +1,5 @@
 # Setup and secrets
-.PHONY: setup setup-production setup-secrets generate-jwt check-env init-submodules update-submodules sync-vendor-env install-ssl-certs renew-ssl-certs ssl-self-signed
+.PHONY: setup setup-production setup-secrets generate-jwt check-env init-submodules update-submodules sync-vendor-env install-ssl-certs renew-ssl-certs renew-ssl-certs-cron install-ssl-renew-cron uninstall-ssl-renew-cron ssl-self-signed
 
 setup: ## Init submodules, create .env from .env.example, sync vendor envs
 	@echo "🔧 Setting up Thermosolver project..."
@@ -36,8 +36,9 @@ setup-production: ## Init submodules, create .env from .env.production.example (
 	@echo "  1. make setup-secrets"
 	@echo "  2. Edit registry/Docker Hub values in .env if using compose.production.yml"
 	@echo "  3. make install-ssl-certs DOMAIN=thermosolver.net EMAIL=you@example.com STOP_NGINX=1 RELOAD=1"
-	@echo "  4. make sync-vendor-env"
-	@echo "  5. docker compose up -d"
+	@echo "  4. make install-ssl-renew-cron   # optional: twice-monthly auto-renew"
+	@echo "  5. make sync-vendor-env"
+	@echo "  6. docker compose up -d"
 	@echo "     (or: docker compose -f compose.production.yml up -d)"
 	@echo ""
 
@@ -145,6 +146,18 @@ renew-ssl-certs: ## [RELOAD=1] [STOP_NGINX=1] Renew Let's Encrypt certs and refr
 	@./scripts/install-ssl-certs.sh renew \
 		$(if $(filter 1 true TRUE yes YES,$(RELOAD)),--reload,) \
 		$(if $(filter 1 true TRUE yes YES,$(STOP_NGINX)),--stop-nginx,)
+
+renew-ssl-certs-cron: ## Unattended renew (stop nginx + reload); logs to tmp/reports/ssl/
+	@chmod +x scripts/renew-ssl-certs-cron.sh scripts/install-ssl-certs.sh
+	@./scripts/renew-ssl-certs-cron.sh
+
+install-ssl-renew-cron: ## Install user crontab (1st+15th 03:17); override SSL_RENEW_CRON_SCHEDULE
+	@chmod +x scripts/renew-ssl-certs-cron.sh scripts/install-ssl-certs.sh
+	@./scripts/renew-ssl-certs-cron.sh --install
+
+uninstall-ssl-renew-cron: ## Remove the SSL renew user crontab entry
+	@chmod +x scripts/renew-ssl-certs-cron.sh
+	@./scripts/renew-ssl-certs-cron.sh --uninstall
 
 ssl-self-signed: ## [DOMAIN=localhost] [RELOAD=1] Write self-signed certs so nginx can bind :443
 	@chmod +x scripts/install-ssl-certs.sh

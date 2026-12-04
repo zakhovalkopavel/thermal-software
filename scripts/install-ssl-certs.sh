@@ -43,13 +43,16 @@ Usage:
   ./scripts/install-ssl-certs.sh issue --domain example.com --email you@example.com
   ./scripts/install-ssl-certs.sh install --domain example.com
   ./scripts/install-ssl-certs.sh install --cert /path/fullchain.pem --key /path/privkey.pem
-  ./scripts/install-ssl-certs.sh renew [--reload]
+  ./scripts/install-ssl-certs.sh renew [--reload] [--stop-nginx]
+  ./scripts/install-ssl-certs.sh renew --cron
   ./scripts/install-ssl-certs.sh self-signed [--domain localhost]
 
 Options:
   --staging     Use Let's Encrypt staging (rate-limit safe)
   --reload      Reload nginx after installing into docker/nginx/ssl
   --stop-nginx  Stop the nginx compose service while issuing (frees port 80)
+  --cron        Unattended renew: implies --stop-nginx --reload
+                (prefer scripts/renew-ssl-certs-cron.sh from crontab)
 EOF
   exit "${1:-0}"
 }
@@ -80,6 +83,15 @@ while [[ $# -gt 0 ]]; do
     --staging) STAGING=1; shift ;;
     --reload) RELOAD=1; shift ;;
     --stop-nginx) STOP_NGINX=1; shift ;;
+    --cron)
+      # Unattended path used by renew-ssl-certs-cron.sh
+      STOP_NGINX=1
+      RELOAD=1
+      if [[ -z "$COMMAND" ]]; then
+        COMMAND=renew
+      fi
+      shift
+      ;;
     *)
       print_error "Unknown argument: $1"
       usage 1
@@ -125,6 +137,24 @@ port_80_busy() {
 
 ensure_dirs() {
   mkdir -p "$SSL_DIR" "$LE_DIR"
+}
+
+# Certbot leaves letsencrypt/accounts (and similar) as 0700 root. BuildKit still
+# walks ignored paths when context is the repo root, so `docker compose build`
+# fails with permission denied unless directories are traversable. File modes
+# stay as certbot set them (private keys remain 600).
+relax_le_tree_for_docker_context() {
+  [[ -d "$LE_DIR" ]] || return 0
+
+  if find "$LE_DIR" -type d -exec chmod a+rx {} + 2>/dev/null; then
+    print_info "Relaxed directory traverse on ${LE_DIR} (docker build context)"
+    return 0
+  fi
+  if command -v sudo >/dev/null 2>&1 && sudo find "$LE_DIR" -type d -exec chmod a+rx {} + 2>/dev/null; then
+    print_info "Relaxed directory traverse on ${LE_DIR} via sudo (docker build context)"
+    return 0
+  fi
+  print_warning "Could not chmod dirs under ${LE_DIR}; repo-root docker builds may fail on letsencrypt/accounts"
 }
 
 install_files() {
@@ -307,6 +337,7 @@ cmd_issue() {
   fi
 
   start_nginx_after_issue
+  relax_le_tree_for_docker_context
   reload_nginx_if_requested
 
   print_success "Done. Nginx uses /etc/nginx/ssl/cert.pem and key.pem (bind-mounted)."
@@ -331,6 +362,7 @@ cmd_install() {
     install_from_letsencrypt_domain "$DOMAIN"
   fi
 
+  relax_le_tree_for_docker_context
   reload_nginx_if_requested
 }
 
@@ -405,6 +437,7 @@ cmd_renew() {
     done <<<"$domains"
   fi
 
+  relax_le_tree_for_docker_context
   reload_nginx_if_requested
   print_success "Renewal finished"
 }

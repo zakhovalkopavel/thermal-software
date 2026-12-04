@@ -199,12 +199,37 @@ make install-ssl-certs DOMAIN=yourdomain.com EMAIL=you@example.com STOP_NGINX=1 
   --key /path/to/privkey.pem \
   --reload
 
-# Renew (~every 60 days; cron-friendly)
+# Manual renew (same flags cron uses)
 make renew-ssl-certs STOP_NGINX=1 RELOAD=1
+# or: ./scripts/install-ssl-certs.sh renew --cron
+
+# Install automatic renew (user crontab, 1st and 15th at 03:17)
+make install-ssl-renew-cron
+# Run once now (logs → tmp/reports/ssl/renew-YYYYMM.log):
+make renew-ssl-certs-cron
+# Remove crontab entry:
+make uninstall-ssl-renew-cron
 ```
 
-`STOP_NGINX=1` temporarily stops the compose `nginx` service so standalone HTTP-01
-can bind port 80. `STAGING=1` hits Let's Encrypt staging (safer while testing).
+Cron defaults: `17 3 1,15 * *` → `scripts/renew-ssl-certs-cron.sh` (override with
+`SSL_RENEW_CRON_SCHEDULE`). Certbot only renews when due (~30 days before expiry);
+the job still refreshes `docker/nginx/ssl/{cert,key}.pem` and reloads nginx when
+needed. Compose does **not** renew certs by itself.
+
+`STOP_NGINX=1` / `--cron` temporarily stops the compose `nginx` service so
+standalone HTTP-01 can bind port 80. `STAGING=1` hits Let's Encrypt staging
+(safer while testing).
+
+After issue/renew/install, the script runs `chmod a+rx` on **directories** under
+`docker/nginx/ssl/letsencrypt/` so BuildKit can walk the repo-root build context
+(services like `source-extractor` / `python`). Certbot’s default `0700` on
+`accounts/` otherwise breaks `docker compose build` with `permission denied`,
+even though `.dockerignore` excludes `docker/nginx/ssl`. Private key **files**
+stay mode `600`. If an old tree still fails:
+
+```bash
+sudo find docker/nginx/ssl/letsencrypt -type d -exec chmod a+rx {} +
+```
 
 Manual equivalent (same layout the script produces):
 
