@@ -3,7 +3,8 @@ import { Box, Grid, Paper, Stack, Typography } from '@mui/material';
 import { SectionIntro } from '@/modules/cms/components/SectionIntro';
 
 type CalculatorPageProps = {
-  title: ReactNode;
+  /** Omit when the section tab already names the calculator (e.g. Body geometry). */
+  title?: ReactNode;
   description?: string;
   infoPath?: string;
   inputs: ReactNode;
@@ -24,7 +25,7 @@ export function CalculatorPage({
   return (
     <Stack spacing={2}>
       <Box>
-        <Typography variant="h5">{title}</Typography>
+        {title ? <Typography variant="h5">{title}</Typography> : null}
         {infoPath ? (
           <SectionIntro infoPath={infoPath} fallbackResume={description} />
         ) : description ? (

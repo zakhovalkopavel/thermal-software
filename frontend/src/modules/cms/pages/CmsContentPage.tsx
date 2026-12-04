@@ -5,6 +5,7 @@ import { InfoPageBackLink } from '../components/InfoPageBackLink';
 import { CMS_HTML_CONTENT } from '../constants/cms-html-content.constants';
 import { useCmsDocumentMeta } from '../hooks/useCmsDocumentMeta';
 import { useCmsPage } from '../hooks/useCmsPage';
+import { CmsInlineMarkup } from '../utils/cms-inline-markup';
 
 export function CmsContentPage() {
   const location = useLocation();
@@ -31,7 +32,7 @@ export function CmsContentPage() {
       ) : null}
       {page.data.resume ? (
         <Typography color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
-          {page.data.resume}
+          {CmsInlineMarkup.render(page.data.resume)}
         </Typography>
       ) : null}
       {page.data.bodyHtml ? <HtmlContent html={page.data.bodyHtml} contained /> : null}
