@@ -42,7 +42,6 @@ export function GasMixtureCalculator() {
 
   return (
     <CalculatorPage
-      title="Gas mixture"
       infoPath={SECTION_INFO_PATHS.gasesMixture}
       inputs={
         <GasMixtureForm
