@@ -15,6 +15,7 @@ import { AerodynamicsService } from './services/aerodynamics.service';
 import { DiffusionService } from './services/diffusion.service';
 import { RadiationService } from './services/radiation.service';
 import { CompoundFluidPropsService } from './services/compound-fluid-props.service';
+import { CondensationFilmService } from './services/condensation-film.service';
 
 @Module({
   controllers: [
@@ -29,6 +30,7 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
     GasPropertiesService,
     TransportService,
     CompoundFluidPropsService,
+    CondensationFilmService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,
@@ -41,6 +43,7 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
     GasPropertiesService,
     TransportService,
     CompoundFluidPropsService,
+    CondensationFilmService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,

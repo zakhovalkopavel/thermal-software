@@ -52,7 +52,6 @@ export function CombustionSection() {
 
   return (
     <CalculatorPage
-      title="Combustion"
       infoPath={SECTION_INFO_PATHS.combustion}
       inputsWidth={mode === 'bed' ? 'wide' : 'narrow'}
       inputs={

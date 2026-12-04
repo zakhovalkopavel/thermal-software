@@ -97,7 +97,6 @@ export function Layout() {
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: 0.25,
-              ml: 'auto',
             }}
           >
             {APP_NAV.map((item) => (
@@ -112,19 +111,19 @@ export function Layout() {
                 {item.label}
               </Button>
             ))}
-            <Button color="inherit" href={SOURCE_EXTRACTOR_URL} sx={{ ml: 0.5 }}>
+            <Button color="inherit" href={SOURCE_EXTRACTOR_URL}>
               Source Extractor
             </Button>
           </Box>
 
           <IconButton
             color="inherit"
-            edge="end"
+            edge="start"
             aria-label="Open navigation menu"
             aria-controls="app-nav-drawer"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            sx={{ display: { xs: 'inline-flex', md: 'none' }, ml: 'auto' }}
+            sx={{ display: { xs: 'inline-flex', md: 'none' } }}
           >
             <MenuIcon />
           </IconButton>

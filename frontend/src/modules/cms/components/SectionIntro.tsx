@@ -1,5 +1,6 @@
 import { Box, Button, Stack } from '@mui/material';
 import { useCallback, useLayoutEffect, useState } from 'react';
+import { CMS_HTML_CONTENT } from '../constants/cms-html-content.constants';
 import { useCmsDocumentMeta } from '../hooks/useCmsDocumentMeta';
 import { useCmsPage } from '../hooks/useCmsPage';
 import type { PropertyTerm } from '../types/property-term.type';
@@ -40,7 +41,7 @@ export function SectionIntro({ infoPath, fallbackResume }: SectionIntroProps) {
 
   if (expanded && bodyHtml) {
     return (
-      <Stack spacing={1} sx={{ mb: 0.5 }}>
+      <Stack spacing={1} sx={{ ...CMS_HTML_CONTENT.infoBlockSx, mb: 0.5 }}>
         <HtmlContent html={bodyHtml} />
         <Box>
           <Button size="small" onClick={() => setExpanded(false)}>
@@ -56,7 +57,7 @@ export function SectionIntro({ infoPath, fallbackResume }: SectionIntroProps) {
   }
 
   return (
-    <Stack spacing={0.5} sx={{ mb: 0.5 }}>
+    <Stack spacing={0.5} sx={{ ...CMS_HTML_CONTENT.infoBlockSx, mb: 0.5 }}>
       <Box>
         <PropertyTokenText text={resume} onTokenActivate={bodyHtml ? expandToTerm : undefined} />
         {bodyHtml ? (

@@ -62,7 +62,6 @@ export function RecuperatorSection() {
 
   return (
     <CalculatorPage
-      title="Recuperator"
       infoPath={SECTION_INFO_PATHS.recuperator}
       inputsWidth="wide"
       inputs={

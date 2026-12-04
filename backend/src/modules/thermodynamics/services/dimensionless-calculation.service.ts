@@ -3,6 +3,7 @@ import { GasPropertiesService } from './gas-properties.service';
 import { TransportService } from './transport.service';
 import { DimensionlessNumbersService } from './dimensionless-numbers.service';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
+import { CondensationFilmService } from './condensation-film.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
 import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
@@ -23,6 +24,7 @@ import { CompoundValueBuilder } from '../../../common/thermal/utils/compound-dat
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
+import { CondensationGeometry } from '../utils/condensation-geometry';
 
 /**
  * Service responsible for orchestrating dimensionless number calculations.
@@ -36,6 +38,7 @@ export class DimensionlessCalculationService {
     private readonly transport: TransportService,
     private readonly numbers: DimensionlessNumbersService,
     private readonly compoundFluidProps: CompoundFluidPropsService,
+    private readonly condensationFilm: CondensationFilmService,
   ) {}
 
   // ── Scalar calculations ──────────────────────────────────────────────
@@ -231,13 +234,15 @@ export class DimensionlessCalculationService {
 
   /**
    * Resolve Re, Pr, Gr, Ra, λ, ν — fluid props via `resolveFluid`.
+   * Condensation geometries also resolve hybrid film props (water auto + overrides).
    */
   resolveDimensionlessProperties(dto: DimensionlessInputDto): ResolvedDimensionlessPropsDto {
     const T  = dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
     const Ts = dto.T_surface_K;
     const P  = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
     const w  = dto.w_m_s ?? 0;
-
+    const isCondensation = CondensationGeometry.isCondensation(dto.geometry);
+    const film = isCondensation ? this.condensationFilm.resolve(dto) : undefined;
     const fluid = this.resolveFluid({
       fluid: dto.fluid,
       compoundId: dto.compoundId,
@@ -246,14 +251,20 @@ export class DimensionlessCalculationService {
       P_Pa: P,
       phase: dto.phase,
     });
-    if (!fluid) {
+
+    if (!fluid && !film) {
       throw new Error(
         'Cannot resolve fluid properties: supply compoundId, a known fluid name, or a composition map.',
       );
     }
 
-    const { mu_Pa_s: mu, Cp_J_kgK: Cp, lambda, rho_kg_m3: rho, nu_m2s: nu_f } = fluid;
-    if (!mu || !Cp || !lambda || !rho) {
+    const fromFilm = film ? CondensationGeometry.transportFromFilm(film) : null;
+    const mu = fromFilm?.mu ?? fluid?.mu_Pa_s;
+    const Cp = fromFilm?.Cp ?? fluid?.Cp_J_kgK;
+    const lambda = fromFilm?.lambda ?? fluid?.lambda;
+    const rho = fromFilm?.rho ?? fluid?.rho_kg_m3;
+    const nu_f = fromFilm?.nu ?? fluid?.nu_m2s;
+    if (!mu || !Cp || !lambda || !rho || !nu_f) {
       throw new Error('Fluid property resolution returned zero/null values — check species data.');
     }
 
@@ -267,12 +278,12 @@ export class DimensionlessCalculationService {
 
     let Gr = 0;
     let Ra = 0;
-    if (Ts !== undefined && dto.dimensions) {
+    if (Ts !== undefined && dto.dimensions && !isCondensation) {
       const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
       Gr = this.numbers.grashof(Ts, T, L, nu_f, dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2);
       Ra = Gr * Pr;
     }
 
-    return { Re, Pr, Gr, Ra, lambda, mu_f: mu, nu_f };
+    return { Re, Pr, Gr, Ra, lambda, mu_f: mu, nu_f, ...(film ? { condensationFilm: film } : {}) };
   }
 }

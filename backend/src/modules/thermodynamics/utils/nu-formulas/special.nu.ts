@@ -1,4 +1,9 @@
 import { GeometryDimsDto } from '../../dto/geometry/geometry-dims.dto';
+import { CONDENSATION } from '../../constants/condensation.constants';
+import { FlowGeometry } from '../../enums/flow-geometry.enum';
+import { CondensationFilmProps } from '../../types/condensation-film-props.type';
+import { CondensationFilmReynolds } from '../condensation-film-reynolds';
+import { CondensationModifiedNu } from '../condensation-modified-nu';
 
 /**
  * Nu correlations for special geometries:
@@ -110,16 +115,68 @@ export const specialNu = {
   // ── Condensation ───────────────────────────────────────────────────────
 
   /**
-   * Nusselt (1916) — film condensation
-   * Full condensation needs ρ_l, ρ_v, h_fg, μ_l — placeholder returns 0.
-   * Source: Nusselt W. (1916) Z.VDI 60:541
+   * Nusselt laminar film condensation (Incropera §10.7 / §10.9).
+   * Plate: Nu_L = 0.943·[ρ_l(ρ_l−ρ_v)g h_fg' L³/(μ_l λ_l ΔT)]^(1/4)
+   * Tube:  Nu_D = 0.725·[… D³ …]^(1/4)
+   * Returns Nu_L = hL/k (or Nu_D). Wave-free regime Re_δ ≤ 30.
    */
-  nusseltCondensation(): number { return 0; },
+  nusseltCondensation(film: CondensationFilmProps, L_or_D: number, geometry: FlowGeometry): number {
+    if (L_or_D <= 0 || film.deltaT_K <= 0 || film.mu_l <= 0 || film.lambda_l <= 0) return 0;
+    const hfgPrime = CondensationFilmReynolds.hfgPrime(film);
+    const coeff = geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE
+      ? CONDENSATION.nusseltTubeCoeff
+      : CONDENSATION.nusseltPlateCoeff;
+    const bracket =
+      film.rho_l * (film.rho_l - film.rho_v) * film.g_m_s2 * hfgPrime * Math.pow(L_or_D, 3)
+      / (film.mu_l * film.lambda_l * film.deltaT_K);
+    if (bracket <= 0) return 0;
+    return coeff * Math.pow(bracket, 0.25);
+  },
 
-  /** Chen (1961) — two-phase convective condensation (placeholder)
-   * Source: Chen J.C. (1966) I&EC Process Des. Dev. 5:322
+  /**
+   * Wave-free laminar rewritten as modified Nu* (Incropera §10.8 Eq. 10.38).
+   * Nu* = 1.47·Re_δ^(-1/3); returned as Nu_L = hL/k.
    */
-  chenCondensation(): number { return 0; },
+  nusseltCondensationWaveFree(
+    film: CondensationFilmProps,
+    Re_delta: number,
+    L: number,
+  ): number {
+    if (!(Re_delta > 0) || !(L > 0)) return 0;
+    const { waveFree } = CONDENSATION;
+    const Nu_star = waveFree.coeff * Math.pow(Re_delta, waveFree.reExponent);
+    return CondensationModifiedNu.toLengthNu(Nu_star, film, L);
+  },
+
+  /**
+   * Kutateladze wavy-laminar film (Incropera §10.8 Eq. 10.39).
+   * Nu* = Re_δ / (1.08·Re_δ^1.22 − 5.2); 30 < Re_δ ≤ 1800.
+   * Returned as Nu_L = hL/k.
+   */
+  kutateladzeCondensation(film: CondensationFilmProps, Re_delta: number, L: number): number {
+    if (!(Re_delta > 0) || !(L > 0)) return 0;
+    const { kutateladze: k } = CONDENSATION;
+    const denom = k.denomA * Math.pow(Re_delta, k.denomReExponent) - k.denomB;
+    if (denom <= 0) return 0;
+    return CondensationModifiedNu.toLengthNu(Re_delta / denom, film, L);
+  },
+
+  /**
+   * Labuntsov turbulent film (Incropera §10.8 Eq. 10.40).
+   * Nu* = Re_δ / [8750 + 58·Pr_l^(-1/2)·(Re_δ^0.75 − 253)]; Re_δ > 1800, Pr_l ≥ 1.
+   * Returned as Nu_L = hL/k.
+   */
+  labuntsovCondensation(film: CondensationFilmProps, Re_delta: number, L: number): number {
+    const Pr_l = CondensationFilmReynolds.prandtl(film);
+    if (!(Re_delta > 0) || !(Pr_l >= 1) || !(L > 0)) return 0;
+    const { labuntsov: lb } = CONDENSATION;
+    const denom =
+      lb.denomA
+      + lb.denomB * Math.pow(Pr_l, lb.prExponent)
+        * (Math.pow(Re_delta, lb.reExponent) - lb.reOffset);
+    if (denom <= 0) return 0;
+    return CondensationModifiedNu.toLengthNu(Re_delta / denom, film, L);
+  },
 
   // ── Other external geometries ──────────────────────────────────────────
 
@@ -153,7 +210,10 @@ export const specialNu = {
    * @param dims   Geometry dimensions object.
    * @param D      Characteristic diameter [m] (pipe or jet nozzle diameter).
    * @param nu_f   Kinematic viscosity [m²/s] — needed by rotating-surface correlations.
-   *               Resolved upstream from fluid state (Mode B). Defaults to air ≈ 300 K.
+   * @param film   Resolved condensation film props (required for condensation correlations).
+   * @param L_cond Characteristic length / diameter for condensation [m].
+   * @param geo    Flow geometry (plate vs tube condensation coefficient).
+   * @param Re_delta Film Reynolds number (Kutateladze / Labuntsov / wave-free Re form).
    */
   compute(
     corr: string,
@@ -164,6 +224,10 @@ export const specialNu = {
     dims: GeometryDimsDto,
     D: number,
     nu_f: number,
+    film?: CondensationFilmProps,
+    L_cond = 0,
+    geo: FlowGeometry = FlowGeometry.CONDENSATION_VERTICAL_PLATE,
+    Re_delta = 0,
   ): number {
     switch (corr) {
       case 'gunn':                     return specialNu.gunn(re, pr, dims.epsilon ?? 0.4);
@@ -173,8 +237,22 @@ export const specialNu = {
       case 'bjorklund_kays':           return specialNu.bjorklundKays(pr, dims, nu_f);
       case 'martin_jet_single':        return specialNu.martinJetSingle(re, pr, dims, D);
       case 'martin_jet_array':         return specialNu.martinJetArray(re, pr, dims, D);
-      case 'nusselt_condensation':     return specialNu.nusseltCondensation();
-      case 'chen_condensation':        return specialNu.chenCondensation();
+      case 'nusselt_condensation':
+        if (!film) throw new Error('nusselt_condensation requires resolved condensation film props');
+        return specialNu.nusseltCondensation(film, L_cond, geo);
+      case 'nusselt_condensation_wave_free':
+        if (!film) throw new Error('nusselt_condensation_wave_free requires resolved condensation film props');
+        return specialNu.nusseltCondensationWaveFree(film, Re_delta, L_cond);
+      case 'kutateladze_condensation':
+        if (!film) throw new Error('kutateladze_condensation requires resolved condensation film props');
+        return specialNu.kutateladzeCondensation(film, Re_delta, L_cond);
+      case 'labuntsov_condensation':
+        if (!film) throw new Error('labuntsov_condensation requires resolved condensation film props');
+        return specialNu.labuntsovCondensation(film, Re_delta, L_cond);
+      case 'chen_condensation':
+        throw new Error(
+          'chen_condensation is retired (invalid stub); use labuntsov_condensation or kutateladze_condensation',
+        );
       case 'elliptical_cylinder_owen': return specialNu.ellipticalCylinderOwen(re, pr);
       case 'cone_yuge':                return specialNu.coneYuge(re, pr);
       default: throw new Error(`Unknown special correlation: ${corr}`);

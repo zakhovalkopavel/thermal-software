@@ -68,6 +68,10 @@ export class CompoundLiquidValue {
       record.equations?.density?.liquid,
       `${resolvedId} liquid density`,
     );
+    const enthalpyVaporization = CompoundLiquidValue.equationBucket(
+      record.equations?.enthalpyVaporization?.liquid,
+      `${resolvedId} liquid enthalpy of vaporization`,
+    );
     if (!heatCapacity && !viscosity && !thermalConductivity && !density) {
       throw new Error(
         `Compound data has no liquid Cp, μ, λ or ρ for ${resolvedId}`,
@@ -93,6 +97,7 @@ export class CompoundLiquidValue {
       ...(viscosity ? { viscosity } : {}),
       ...(thermalConductivity ? { thermalConductivity } : {}),
       ...(density ? { density } : {}),
+      ...(enthalpyVaporization ? { enthalpyVaporization } : {}),
     };
   }
 
