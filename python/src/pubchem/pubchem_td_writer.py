@@ -30,6 +30,7 @@ from pubchem.pubchem_td_dataset import PubchemTdDataset, PubchemTdEntry
 class PubchemTdWriteReport:
     scanned: int = 0
     written: int = 0
+    cleared: int = 0
     skipped_missing_compound: int = 0
     skipped_unchanged: int = 0
     errors: list[str] = field(default_factory=list)
@@ -44,10 +45,12 @@ class PubchemTdWriter:
         dataset: PubchemTdDataset,
         index_path: Path,
         compound_root: Path,
+        clear_compound_ids: Optional[set[str]] = None,
     ) -> None:
         self.dataset = dataset
         self.index_path = index_path
         self.compound_root = compound_root
+        self.clear_compound_ids = clear_compound_ids or set()
 
     def run(self, *, dry_run: bool = False) -> PubchemTdWriteReport:
         report = PubchemTdWriteReport()
@@ -74,6 +77,21 @@ class PubchemTdWriter:
                 continue
             report.written += 1
             if self._touch_index_meta(meta):
+                index_dirty = True
+
+        for compound_id in sorted(self.clear_compound_ids):
+            meta = compounds.get(compound_id)
+            if meta is None:
+                report.skipped_missing_compound += 1
+                continue
+            try:
+                cleared, index_touched = self._clear_one(meta, dry_run=dry_run)
+            except Exception as exc:  # noqa: BLE001 — collect and continue
+                report.errors.append(f"{compound_id}\t{exc}")
+                continue
+            if cleared:
+                report.cleared += 1
+            if index_touched:
                 index_dirty = True
 
         if index_dirty and not dry_run:
@@ -118,6 +136,46 @@ class PubchemTdWriter:
                 encoding="utf-8",
             )
         return True, True
+
+    def _clear_one(self, meta: dict[str, Any], *, dry_run: bool) -> tuple[bool, bool]:
+        """Remove pubchemDecomposition rows; drop the property when only those remain."""
+        rel = meta.get("file")
+        entry_key = meta.get("entry")
+        if not rel or entry_key is None:
+            return False, False
+        path = self.compound_root / rel
+        if not path.is_file():
+            return False, False
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        entries = doc.get("entries") or {}
+        record = entries.get(entry_key)
+        if record is None:
+            return False, False
+
+        props = record.get("properties") or {}
+        existing = list(props.get(PUBCHEM_TD_PROPERTY) or [])
+        if not existing:
+            return False, False
+        kept = [row for row in existing if not PubchemTdWriter._is_pubchem_td_ref(row.get("ref"))]
+        if len(kept) == len(existing):
+            return False, False
+
+        index_touched = False
+        if kept:
+            props[PUBCHEM_TD_PROPERTY] = kept
+        else:
+            props.pop(PUBCHEM_TD_PROPERTY, None)
+            props_list = meta.get("properties") or []
+            if PUBCHEM_TD_PROPERTY in props_list:
+                meta["properties"] = [p for p in props_list if p != PUBCHEM_TD_PROPERTY]
+                index_touched = True
+        record["properties"] = props
+        if not dry_run:
+            path.write_text(
+                json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        return True, index_touched
 
     @staticmethod
     def _build_values(entry: PubchemTdEntry) -> list[dict[str, Any]]:

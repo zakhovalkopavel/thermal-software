@@ -5,6 +5,12 @@ Uses the same temperature units as ``compound_data.pubchem_properties`` (°C / �
 Primary source is the Experimental Properties "Decomposition" heading; Melting / Boiling strings
 that mention decomposition are a secondary source when they carry a temperature.
 
+Temperatures count only when tied to an explicit decomposition cue:
+- forward: "Decomposition temp = 135 °C", "Decomposes at/above/@ 210 °C"
+- reverse: "825 °C (decomposes)", "At about 825 °C it decomposes"
+
+Incidental ambient values ("@ 25 °C" next to heat of formation, hydrolysis DT50) are ignored.
+
 Refs: PubChem PUG View Experimental Properties (Decomposition heading).
 """
 from __future__ import annotations
@@ -31,6 +37,49 @@ _DECOMP = re.compile(r"decomp", re.I)
 _HEADING_DECOMPOSITION = "Decomposition"
 _HEADING_SECONDARY: tuple[str, ...] = ("Melting Point", "Boiling Point")
 
+# Forward cue then temperature (urea "Decomposition temp = 135 °C").
+_EXPLICIT_TD = re.compile(
+    r"(?:"
+    r"decomposition\s*temp(?:erature)?s?"
+    r"|decomposition"
+    r"|decompos(?:e|es|ed|ing)"
+    r"|decomp\.?"
+    r")\s*"
+    r"(?:"
+    r"(?:/\w+)?\s*"  # Decomposes/polymerizes above …
+    r"(?:when\s+heated\s+)?"
+    r"(?:"
+    r"temp(?:erature)?s?\s*[=:]"
+    r"|[=:]"
+    # `@` / `>` are non-word chars — do not require \b after them.
+    r"|(?:at|above|below|over|on)\b"
+    r"|[@>≥]"
+    r")"
+    r")",
+    re.I,
+)
+_EXPLICIT_WINDOW_CHARS = 80
+
+# Temperature then a short bridge into a decomposition marker.
+_UNIT = (
+    r"°\s*[CF]|º\s*[CF]|deg(?:rees?)?\s*[CF]|K"
+)
+_NUMBER = r"-?\d+(?:\.\d+)?"
+_TEMP_THEN_DECOMP = re.compile(
+    rf"(?<![\w.])((?:{_NUMBER}\s*[-–—]\s*)?{_NUMBER})\s*({_UNIT})\b"
+    r"(?:\s*(?:at\s+[^,;()]{1,24})?)?"
+    r"(?:\s+it)?"
+    r"\s*"
+    r"(?:"
+    r"\(decomp(?:oses|osition|osing)?\.?[^)]{0,40}\)"
+    r"|\(decomposes?\)"
+    r"|it\s+decomposes\b"
+    r"|decomposes\b"
+    r"|decomp(?:osition|osing)?\b"
+    r")",
+    re.I,
+)
+
 
 class DecompositionTemperature:
     """Extract kelvin decomposition temperatures from a PubChem experimental record."""
@@ -46,16 +95,37 @@ class DecompositionTemperature:
 
     @staticmethod
     def from_texts(texts: list[str]) -> list[float]:
-        """Distinct kelvin values found in printed experimental strings, in first-seen order."""
+        """Distinct kelvin Td values from explicit decomposition phrases, in first-seen order."""
         found: list[float] = []
         seen: set[float] = set()
+
+        def add(kelvin: Optional[float]) -> None:
+            if kelvin is None or kelvin in seen:
+                return
+            seen.add(kelvin)
+            found.append(kelvin)
+
         for text in texts:
-            for quantity in parse_quantities(text):
-                kelvin = DecompositionTemperature.to_kelvin(quantity)
-                if kelvin is None or kelvin in seen:
-                    continue
-                seen.add(kelvin)
-                found.append(kelvin)
+            for match in _EXPLICIT_TD.finditer(text):
+                window = text[match.end() : match.end() + _EXPLICIT_WINDOW_CHARS]
+                for quantity in parse_quantities(window):
+                    add(DecompositionTemperature.to_kelvin(quantity))
+            for match in _TEMP_THEN_DECOMP.finditer(text):
+                raw = match.group(1)
+                unit = match.group(2)
+                # Ranges: take both ends when "200-260 °C decomposes"-style appears.
+                if re.search(r"[-–—]", raw):
+                    left, right = re.split(r"\s*[-–—]\s*", raw, maxsplit=1)
+                    add(DecompositionTemperature.to_kelvin(
+                        ExperimentalQuantity(float(left.replace(",", "")), unit),
+                    ))
+                    add(DecompositionTemperature.to_kelvin(
+                        ExperimentalQuantity(float(right.replace(",", "")), unit),
+                    ))
+                else:
+                    add(DecompositionTemperature.to_kelvin(
+                        ExperimentalQuantity(float(raw.replace(",", "")), unit),
+                    ))
         return found
 
     @staticmethod

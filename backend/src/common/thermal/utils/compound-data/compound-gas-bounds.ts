@@ -101,11 +101,15 @@ export class CompoundGasBounds {
     const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
     const estimatedDecompositionTemperature_K =
       CompoundDecomposition.estimatedTemperature_K(record);
-    const TmaxBeforeTd = Tmax_K;
-    Tmax_K = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
+    const tdCap = CompoundDecomposition.applyPhaseCap(
+      Tmax_K,
+      decompositionTemperature_K,
+      Tmin_K,
+    );
+    Tmax_K = tdCap.Tmax_K;
     message = [
       message,
-      CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K),
+      tdCap.message,
       CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
     ]
       .filter(Boolean)

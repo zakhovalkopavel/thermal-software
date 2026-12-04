@@ -40,6 +40,22 @@ describe('CompoundDecomposition', () => {
     expect(CompoundDecomposition.capMessage(1000, 1200)).toBeUndefined();
   });
 
+  it('hard-caps only when Td lies above the phase floor', () => {
+    expect(CompoundDecomposition.hardCapsPhase(408.15, 80)).toBe(true);
+    expect(CompoundDecomposition.hardCapsPhase(408.15, 408.15)).toBe(false);
+    expect(CompoundDecomposition.hardCapsPhase(298.15, 408.15)).toBe(false);
+    expect(CompoundDecomposition.hardCapsPhase(950, null)).toBe(true);
+    expect(CompoundDecomposition.hardCapsPhase(null, 300)).toBe(false);
+
+    const capped = CompoundDecomposition.applyPhaseCap(2000, 1200, 300);
+    expect(capped.Tmax_K).toBe(1200);
+    expect(capped.message).toMatch(/Capped at decomposition temperature/i);
+
+    const skipped = CompoundDecomposition.applyPhaseCap(605, 408.15, 408.15);
+    expect(skipped.Tmax_K).toBe(605);
+    expect(skipped.message).toMatch(/advisory/i);
+  });
+
   it('builds a soft estimate message without capping', () => {
     expect(CompoundDecomposition.estimateMessage(900)).toMatch(/estimated decomposition/i);
     expect(CompoundDecomposition.estimateMessage(null)).toBeUndefined();

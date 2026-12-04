@@ -1,6 +1,7 @@
 import { STANDARD_CONDITIONS } from '../../constants/standard-conditions.constants';
 import { EquationValue } from '../../types/equation-value.type';
 import { CompoundDecomposition } from './compound-decomposition';
+import { LIQUID_PHASE_BOUNDS } from './constants/liquid-phase-bounds.constants';
 import { CompoundGasBounds } from './compound-gas-bounds';
 import { CompoundLiquidValue } from './compound-liquid-value';
 import { CompoundData } from './compound-data';
@@ -16,8 +17,9 @@ import { CompoundDataIndexEntry } from './types/dataset/compound-data-index-entr
 export class CompoundLiquidBounds {
   /**
    * Liquid-state temperature window at pressure P.
-   * Capable when any liquid Cp / μ / λ / ρ exists (partial transport OK).
-   * Phase window: [Tm, Tb(P)] — equation ranges do not shrink the interval.
+   * Capable when any liquid Cp / μ / λ / ρ exists **and** a real [Tm, Tb(P)] window exists
+   * at this P (partial transport OK). Phase window: [Tm, Tb(P)] — equation ranges do not
+   * shrink the interval. When Tb(P) ≤ Tm (sublimation, e.g. CO₂ at 1 atm), capable is false.
    */
   static forCompound(
     id: string,
@@ -25,7 +27,7 @@ export class CompoundLiquidBounds {
   ): LiquidTemperatureBounds {
     const loaded = CompoundLiquidBounds.loadRecord(id);
     const { record, meta } = loaded;
-    const capable = CompoundLiquidValue.hasLiquidData(meta);
+    const hasLiquidData = CompoundLiquidValue.hasLiquidData(meta);
     const fullTransport = CompoundLiquidValue.hasTransport(meta);
     const meltingPoint_K = CompoundLiquidBounds.meltingPoint(record);
     const TbNormal = CompoundLiquidBounds.normalBoilingPoint(record);
@@ -62,12 +64,50 @@ export class CompoundLiquidBounds {
       }
     }
 
+    const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
+    const estimatedDecompositionTemperature_K =
+      CompoundDecomposition.estimatedTemperature_K(record);
+
+    if (
+      hasLiquidData
+      && CompoundLiquidBounds.isSublimationPressure(meltingPoint_K, boilingPoint_K)
+    ) {
+      message = [
+        message,
+        LIQUID_PHASE_BOUNDS.NO_LIQUID_AT_PRESSURE_MESSAGE
+          .replace('{Tb}', boilingPoint_K!.toFixed(2))
+          .replace('{Tm}', meltingPoint_K!.toFixed(2)),
+        CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
+      ]
+        .filter(Boolean)
+        .join(' ') || undefined;
+      return {
+        id: loaded.id,
+        cas: loaded.cas,
+        name: loaded.name,
+        formula: loaded.formula,
+        displayFormula: loaded.displayFormula,
+        P_Pa,
+        capable: false,
+        Tmin_K: null,
+        Tmax_K: null,
+        meltingPoint_K,
+        boilingPoint_K,
+        boilingPointSource,
+        normalBoilingPoint_K: TbNormal,
+        decompositionTemperature_K,
+        estimatedDecompositionTemperature_K,
+        ...(message ? { message } : {}),
+      };
+    }
+
     const eqMin = CompoundLiquidBounds.liquidEquationMin(record);
     const eqMax = CompoundLiquidBounds.liquidEquationMax(record);
     const Tmin_K = meltingPoint_K ?? eqMin;
     let Tmax_K = boilingPoint_K ?? eqMax;
+    let capable = hasLiquidData;
 
-    if (!capable) {
+    if (!hasLiquidData) {
       message = [message, 'Compound has no liquid Cp, μ, λ or ρ equations.']
         .filter(Boolean)
         .join(' ');
@@ -81,7 +121,7 @@ export class CompoundLiquidBounds {
     }
 
     if (
-      capable
+      hasLiquidData
       && meltingPoint_K != null
       && boilingPoint_K != null
       && eqMin != null
@@ -96,21 +136,29 @@ export class CompoundLiquidBounds {
         .join(' ');
     }
 
-    const decompositionTemperature_K = CompoundDecomposition.temperature_K(record);
-    const estimatedDecompositionTemperature_K =
-      CompoundDecomposition.estimatedTemperature_K(record);
-    const TmaxBeforeTd = Tmax_K;
-    Tmax_K = CompoundDecomposition.capTmax(Tmax_K, decompositionTemperature_K);
+    const tdCap = CompoundDecomposition.applyPhaseCap(
+      Tmax_K,
+      decompositionTemperature_K,
+      Tmin_K,
+    );
+    Tmax_K = tdCap.Tmax_K;
     message = [
       message,
-      CompoundDecomposition.capMessage(TmaxBeforeTd, decompositionTemperature_K),
+      tdCap.message,
       CompoundDecomposition.estimateMessage(estimatedDecompositionTemperature_K),
     ]
       .filter(Boolean)
       .join(' ') || undefined;
 
     if (capable && Tmin_K != null && Tmax_K != null && Tmin_K >= Tmax_K) {
-      if (eqMax != null && eqMax > Tmin_K && (decompositionTemperature_K == null || eqMax <= decompositionTemperature_K)) {
+      // Do not rebuild a fake window from equation ceilings when [Tm, Tb] is inverted —
+      // that path invented CO₂ liquid at 1 atm as [Tm, Tc].
+      if (
+        eqMax != null
+        && eqMax > Tmin_K
+        && (decompositionTemperature_K == null || eqMax <= decompositionTemperature_K)
+        && !CompoundLiquidBounds.isSublimationPressure(meltingPoint_K, boilingPoint_K)
+      ) {
         Tmax_K = eqMax;
       } else {
         Tmax_K = Tmin_K;
@@ -141,6 +189,17 @@ export class CompoundLiquidBounds {
       estimatedDecompositionTemperature_K,
       ...(message ? { message } : {}),
     };
+  }
+
+  /**
+   * True when Tb(P) is at or below Tm — no stable liquid at this pressure (sublimation).
+   */
+  private static isSublimationPressure(
+    meltingPoint_K: number | null,
+    boilingPoint_K: number | null,
+  ): boolean {
+    if (meltingPoint_K == null || boilingPoint_K == null) return false;
+    return boilingPoint_K <= meltingPoint_K + LIQUID_PHASE_BOUNDS.SUBLIMATION_MARGIN_K;
   }
 
   private static meltingPoint(record: CompoundDataRecord): number | null {

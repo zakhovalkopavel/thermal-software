@@ -47,8 +47,26 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--index", type=Path, default=Path(DEFAULT_COMPOUND_INDEX))
     parser.add_argument("--compound-root", type=Path, default=Path(DEFAULT_COMPOUND_ROOT))
     parser.add_argument("--report-dir", type=Path, default=Path(DEFAULT_APPLY_REPORT_DIR))
+    parser.add_argument(
+        "--clear-ids",
+        type=Path,
+        default=None,
+        help="JSON list or {ids:[…]} of compoundIds whose pubchemDecomposition rows should be removed",
+    )
     parser.add_argument("--dry-run", action="store_true")
     return parser
+
+
+def _load_clear_ids(path: Path | None) -> set[str]:
+    if path is None or not path.is_file():
+        return set()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        return {str(item) for item in payload}
+    if isinstance(payload, dict):
+        rows = payload.get("ids") or payload.get("compoundIds") or []
+        return {str(item) for item in rows}
+    return set()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -64,30 +82,40 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     dataset = PubchemTdDataset(args.dataset)
-    logger.info("PubChem Td entries: %s from %s", len(dataset.entries), args.dataset)
+    clear_ids = _load_clear_ids(args.clear_ids)
+    logger.info(
+        "PubChem Td entries: %s from %s (clear=%s)",
+        len(dataset.entries),
+        args.dataset,
+        len(clear_ids),
+    )
     writer = PubchemTdWriter(
         dataset=dataset,
         index_path=args.index,
         compound_root=args.compound_root,
+        clear_compound_ids=clear_ids,
     )
     report = writer.run(dry_run=args.dry_run)
     args.report_dir.mkdir(parents=True, exist_ok=True)
     out = {
         "scanned": report.scanned,
         "written": report.written,
+        "cleared": report.cleared,
         "skippedMissingCompound": report.skipped_missing_compound,
         "skippedUnchanged": report.skipped_unchanged,
         "errors": report.errors,
         "datasetEntries": len(dataset.entries),
+        "clearIds": len(clear_ids),
         "dryRun": args.dry_run,
         "dataset": str(args.dataset),
     }
     report_path = args.report_dir / "pubchem-decomposition-apply-report.json"
     report_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     logger.info(
-        "Done: scanned=%s written=%s missing=%s unchanged=%s errors=%s → %s",
+        "Done: scanned=%s written=%s cleared=%s missing=%s unchanged=%s errors=%s → %s",
         report.scanned,
         report.written,
+        report.cleared,
         report.skipped_missing_compound,
         report.skipped_unchanged,
         len(report.errors),

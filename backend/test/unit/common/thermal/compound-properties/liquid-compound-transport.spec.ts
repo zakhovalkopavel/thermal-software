@@ -87,6 +87,27 @@ describe('liquid compound transport', () => {
     expect(atHalf.Tmax_K!).toBeLessThan(atOne.Tmax_K!);
     expect(atHalf.Tmin_K).toBe(atOne.Tmin_K);
   });
+
+  it('does not offer a CO₂ liquid window at 1 atm (sublimes; Tb ≤ Tm)', () => {
+    const bounds = CompoundLiquidBounds.forCompound(
+      'carbon_dioxide',
+      STANDARD_CONDITIONS.PRESSURE_PA,
+    );
+    expect(bounds.capable).toBe(false);
+    expect(bounds.Tmin_K).toBeNull();
+    expect(bounds.Tmax_K).toBeNull();
+    expect(bounds.message).toMatch(/sublimes/i);
+  });
+
+  it('offers a CO₂ liquid window above the triple-point pressure', () => {
+    // CO₂ triple point ≈ 5.18 bar; 10 bar must open a real [Tm, Tb] liquid span.
+    const bounds = CompoundLiquidBounds.forCompound('carbon_dioxide', 1e6);
+    expect(bounds.capable).toBe(true);
+    expect(bounds.Tmin_K).not.toBeNull();
+    expect(bounds.Tmax_K).not.toBeNull();
+    expect(bounds.Tmin_K!).toBeLessThan(bounds.Tmax_K!);
+    expect(bounds.Tmax_K! - bounds.Tmin_K!).toBeGreaterThan(5);
+  });
 });
 
 

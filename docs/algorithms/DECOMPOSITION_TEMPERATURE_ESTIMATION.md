@@ -31,11 +31,14 @@ stoichiometry; `ref` is `[RefKey, printedPage]` only.
 
 ### 1. Experimental / handbook \(T_d\)
 
-Published measured value → `decompositionTemperature` → hard `capTmax`.
+Published measured value → `decompositionTemperature` → hard `capTmax` when Td is above the phase
+floor (`CompoundDecomposition.applyPhaseCap`). Td at or below the phase lower bound stays advisory
+so a bad ambient parse (or Td ≈ Tm) cannot lock gas/liquid to a single point.
 
 PubChem scan (`make pubchem-decomposition-check` → `decomposition-temperatures.json`) is applied
 offline by `make compound-data-pubchem-decomposition-apply`: Td [K] plus source `texts` as
 `citation` (`ref: "pubchemDecomposition"`). Handbook rows from other refs are kept alongside.
+The parser keeps only temperatures next to explicit decomposition cues.
 
 ### 2. Arrhenius isokinetic \(T\) (organics)
 

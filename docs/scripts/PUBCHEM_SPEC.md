@@ -353,16 +353,23 @@ same folder as the class files: `shared/sources/compound-data/pubchem/` (`PUBCHE
 
 `DecompositionTemperature` parses the Experimental Properties **Decomposition** heading (and Melting /
 Boiling strings that mention decomposition). Temperatures are converted to kelvin (°C / °F / K).
+Only values tied to an explicit cue count — e.g. `Decomposition temp = 135 °C`,
+`Decomposes at/above/@ 210 °C`, or `825 °C (decomposes)`. Incidental ambient temperatures in the
+same narrative (`@ 25 °C` next to heat of formation, hydrolysis DT50) are ignored so they cannot
+become the hard-cap primary Td.
 
 ### Apply Td into compound-data
 
 ```bash
 make compound-data-pubchem-decomposition-apply
 make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--dry-run"
+make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--clear-ids shared/sources/compound-data/pubchem/decomposition-temperature-clear-ids.json"
 ```
 
 Reads `decomposition-temperatures.json` and writes Algorithm 1 experimental
-`properties.decompositionTemperature` onto matching catalogue compounds:
+`properties.decompositionTemperature` onto matching catalogue compounds.
+Optional `--clear-ids` removes `pubchemDecomposition` rows for listed compoundIds
+(used after a reviewed Td prune). Catalogue compounds:
 
 - primary + alternate Td values [K]
 - PubChem narrative `texts[]` joined on the primary value's `citation`

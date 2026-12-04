@@ -277,7 +277,9 @@ gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidD
 `CompoundSolidBounds` and `GET /compounds/:id/solid-bounds` report the solid T window
 (`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
 When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
-at Td (`CompoundDecomposition`) so UI / calculators do not offer properties above decomposition.
+at Td (`CompoundDecomposition`) **when Td lies above that phase’s lower bound** so UI / calculators
+do not offer properties above decomposition. If Td is at or below the phase floor (ambient parse
+artifacts, or Td ≈ Tm), it is exposed as advisory only and does not collapse the window.
 `properties.estimatedDecompositionTemperature` (offline NSRDS-21 Arrhenius / Stern equilibrium;
 shape `{value, method, reaction, ref:[RefKey,page]}` — see
 [`DECOMPOSITION_TEMPERATURE_ESTIMATION.md`](../algorithms/DECOMPOSITION_TEMPERATURE_ESTIMATION.md))
@@ -302,10 +304,12 @@ and search `liquidsOnly`. `CompoundPropertyResolver.densityResult` evaluates ρ;
 `enthalpyVaporizationResult` evaluates ΔH_vap [J/mol] when the liquid bucket is published
 (used for water \(h_{fg}\) in film condensation). `CompoundFluidPropsService` uses the density
 bucket instead of gas EOS. `CompoundLiquidBounds`
-(`capable` = any liquid Cp/μ/λ/ρ) and `GET /compounds/:id/liquid-bounds` report the liquid phase
-window `[Tm, Tb(P)]` (equation ranges do not shrink it). `Tb(P)` comes from the vapour-pressure
-solve at the requested P (extrapolated when outside the published span); the normal boiling point
-is used only near 1 atm when no VP solution exists. `CompoundGasBounds` reports
+(`capable` = any liquid Cp/μ/λ/ρ **and** a real `[Tm, Tb(P)]` span at this P) and
+`GET /compounds/:id/liquid-bounds` report the liquid phase window `[Tm, Tb(P)]` (equation ranges
+do not shrink it). When `Tb(P) ≤ Tm` (sublimation, e.g. CO₂ at 1 atm), `capable` is false and no
+window is invented from equation ceilings. `Tb(P)` comes from the vapour-pressure solve at the
+requested P (extrapolated when outside the published span); the normal boiling point is used only
+near 1 atm when no VP solution exists. `CompoundGasBounds` reports
 `[Tb(P), widest gas correlation ceiling]` and `capable` when any gas Cp/NASA/μ/λ exists (partial OK;
 full μ∧λ∧Cp remains `hasGasTransport`). Search `gasesCapable` matches `hasGasData`.
 `CompoundValueBuilder.fromId(id)` builds the same partial gas set (throws only when none of those

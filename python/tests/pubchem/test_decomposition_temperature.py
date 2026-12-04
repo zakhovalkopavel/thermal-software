@@ -26,6 +26,43 @@ def test_from_texts_reads_decomposition_at_temperature():
     assert 533.15 in temps
 
 
+def test_from_texts_prefers_explicit_decomposition_temp_over_ambient():
+    """Urea-style HSDB mix: ambient @ 25 °C must not become primary Td."""
+    temps = DecompositionTemperature.from_texts([
+        "When heated to decomposition it emits toxic fumes of nitrogen oxides. | "
+        "Latent heat of sublimation = 87.9 kJ/mol @ 25 °C; Heat of formation = -333.7 kJ/mol "
+        "@ 25 °C; Decomposition temp = 135 °C | Decomposes (NTP, 1992) | Decomposes"
+    ])
+    assert temps == [408.15]
+
+
+def test_from_texts_reads_temperature_before_decomposes_marker():
+    temps = DecompositionTemperature.from_texts([
+        "At about 825 °C it decomposes into calcium oxide and carbon dioxide",
+        "650 °C (decomp to cupric oxide)",
+        "290 °C (decomposes)",
+        "554 °F at 760 mmHg (decomposes) (NTP, 1992)",
+    ])
+    assert temps[0] == 1098.15
+    assert 923.15 in temps
+    assert 563.15 in temps
+
+
+def test_from_texts_reads_decomposing_when_heated_over():
+    temps = DecompositionTemperature.from_texts([
+        "Sodium bicarbonate starts decomposing when heated over 50 °C, releasing CO2.",
+    ])
+    assert temps == [323.15]
+
+
+def test_from_texts_ignores_ambient_without_explicit_td_cue():
+    temps = DecompositionTemperature.from_texts([
+        "Half life of 2.5 days (pH 9, 25 °C) | When heated to decomp it emits toxic fumes.",
+        "On hydrolysis (25 °C) DT50 = 11 days (pH 3).",
+    ])
+    assert temps == []
+
+
 def test_from_record_prefers_decomposition_heading():
     query = PubchemQuery.cas("6484-52-2")
     answer = PubchemAnswer(

@@ -15,7 +15,7 @@
 |--------|----------|-------|
 | **Refractory** | ~85% | All 11 services + RefractoryThermalService + material catalogue (read-only) + mix composition; tests partially complete |
 | **Thermodynamics** | ~55% | All 8 services + 3 controllers implemented; tests partial |
-| **Common thermal library** | ~70% | 16 gas compounds, composition, numeric utils |
+| **Common thermal library** | ~70% | 16 gas compounds, composition, numeric utils; PubChem Td explicit-cue parse + phase-floor hard-cap; liquid `capable=false` when Tb≤Tm (CO₂ at 1 atm) |
 | **Frontend** | ~60% | Materials + processes calc UI; in-page SectionIntro (more/less) + overflow info pages; admin TipTap editor; SSR meta bootstrap |
 | **Furnace** | — | Superseded — see Combustion (bed mode) + Thermodynamics; do not create `modules/furnace/` |
 | **Recuperator** | 100% | Implemented — 4 modules: combustion, metals, thermal-exchange, recuperator |

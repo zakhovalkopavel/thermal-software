@@ -1,9 +1,11 @@
 import { DECOMPOSITION_ESTIMATION } from './constants/decomposition-estimation.constants';
+import { DECOMPOSITION_TEMPERATURE } from './constants/decomposition-temperature.constants';
 import { CompoundDataRecord } from './types/record/compound-data-record.type';
 
 /**
  * Thermal decomposition limits from compound-data.
- * Experimental Td hard-caps phase windows; estimated Td is soft advisory only.
+ * Experimental Td hard-caps phase windows when it lies above the phase floor;
+ * estimated Td is soft advisory only.
  */
 export class CompoundDecomposition {
   /** First published experimental decomposition temperature [K], or null when absent. */
@@ -22,6 +24,17 @@ export class CompoundDecomposition {
   }
 
   /**
+   * Whether experimental Td may hard-cap this phase window.
+   * Td at or below the phase floor (ambient artifacts, or Td ≈ Tm) is advisory only.
+   * When the phase floor is unknown, the usual hard-cap still applies.
+   */
+  static hardCapsPhase(Td_K: number | null, Tmin_K: number | null): boolean {
+    if (Td_K == null) return false;
+    if (Tmin_K == null) return true;
+    return Td_K > Tmin_K + DECOMPOSITION_TEMPERATURE.HARD_CAP_MARGIN_K;
+  }
+
+  /**
    * Upper bound of a phase window, capped by experimental Td when both exist.
    * When only experimental Td is known, it becomes Tmax. Estimated Td never caps.
    */
@@ -29,6 +42,29 @@ export class CompoundDecomposition {
     if (Td_K == null) return Tmax_K;
     if (Tmax_K == null) return Td_K;
     return Math.min(Tmax_K, Td_K);
+  }
+
+  /**
+   * Apply experimental Td to a phase ceiling when it lies above the phase floor.
+   * Returns the (possibly capped) Tmax and an optional user-facing message.
+   */
+  static applyPhaseCap(
+    Tmax_K: number | null,
+    Td_K: number | null,
+    Tmin_K: number | null,
+  ): { Tmax_K: number | null; message?: string } {
+    if (Td_K == null) return { Tmax_K };
+    if (!CompoundDecomposition.hardCapsPhase(Td_K, Tmin_K)) {
+      return {
+        Tmax_K,
+        message: DECOMPOSITION_TEMPERATURE.SKIP_CAP_MESSAGE.replace('{T}', Td_K.toFixed(2)),
+      };
+    }
+    const capped = CompoundDecomposition.capTmax(Tmax_K, Td_K);
+    return {
+      Tmax_K: capped,
+      message: CompoundDecomposition.capMessage(Tmax_K, Td_K),
+    };
   }
 
   /** Message when experimental Td lowers the phase ceiling. */
