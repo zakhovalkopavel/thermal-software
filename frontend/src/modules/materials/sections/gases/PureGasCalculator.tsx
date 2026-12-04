@@ -116,7 +116,6 @@ export function PureGasCalculator() {
 
   return (
     <CalculatorPage
-      title="Pure gas"
       infoPath={SECTION_INFO_PATHS.gasesPure}
       inputs={
         <Stack spacing={2}>
