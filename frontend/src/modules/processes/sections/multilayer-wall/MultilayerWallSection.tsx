@@ -81,7 +81,6 @@ export function MultilayerWallSection() {
 
   return (
     <CalculatorPage
-      title="Multilayer wall"
       infoPath={SECTION_INFO_PATHS.multilayerWall}
       inputsWidth="wide"
       inputs={

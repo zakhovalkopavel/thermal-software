@@ -115,5 +115,14 @@ export type CompoundValue = {
     def: number;
     values: EquationValue[];
   };
+
+  /**
+   * Enthalpy of vaporization ΔH_vap [J/mol] (PPDS-12, DIPPR 106, …).
+   * Optional on liquid transport compounds when published.
+   */
+  readonly enthalpyVaporization?: {
+    def: number;
+    values: EquationValue[];
+  };
 }
 

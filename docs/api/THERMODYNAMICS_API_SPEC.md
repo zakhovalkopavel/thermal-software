@@ -80,6 +80,14 @@ Any endpoint computing Pr from fluid state should accept only `fluid`/`compositi
 `/dimensionless/nusselt`. Nu is computed internally; the caller never supplies a
 pre-calculated `Nu` or `lambda`.
 
+### Condensation film overrides
+
+For `condensation_vertical_plate` / `condensation_horizontal_tube`, optional nested
+`condensation: CondensationFilmInputDto` may supply film props (`rho_l`, `rho_v`, `mu_l`,
+`lambda_l`, `Cp_l`, `h_fg`, `T_sat_K`). Water auto-fills missing fields from \(T_\mathrm{sat}/P\);
+incomplete non-water props return 400. See
+[`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
+
 ---
 
 ## 5. Gravity Override in Natural-Convection Endpoints

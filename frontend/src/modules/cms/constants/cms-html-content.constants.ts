@@ -8,6 +8,15 @@ export const CMS_HTML_CONTENT = {
     px: { xs: 1.5, sm: 2, md: 2.5 },
     boxSizing: 'border-box',
   },
+  /** Surface behind calculator SectionIntro and /info/ article bodies. */
+  infoBlockSx: {
+    p: { xs: 1.5, sm: 2 },
+    borderRadius: 1,
+    border: '1px solid',
+    borderColor: 'divider',
+    bgcolor: 'common.white',
+    boxSizing: 'border-box',
+  },
   /** Shrink-wrap label column (e.g. viscosity-models Boundaries “Model”). */
   colModelClass: 'cms-col-model',
   /** Narrow numeric / short header column that must not wrap (e.g. “Count”). */

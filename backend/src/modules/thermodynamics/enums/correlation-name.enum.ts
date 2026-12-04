@@ -73,7 +73,12 @@ export enum CorrelationName {
 
   // ── Condensation ─────────────────────────────────────────────────────
   NusseltCondensation      = 'nusselt_condensation',
+  /** Incropera §10.8 Eq. 10.38 — Nu* = 1.47·Re_δ^(-1/3) (wave-free). */
+  NusseltCondensationWaveFree = 'nusselt_condensation_wave_free',
+  /** @deprecated Invalid migration stub — not offered; use labuntsov_condensation. */
   ChenCondensation         = 'chen_condensation',
+  KutateladzeCondensation  = 'kutateladze_condensation',
+  LabuntsovCondensation    = 'labuntsov_condensation',
 
   // ── Rotating surfaces ─────────────────────────────────────────────────
   DorfmanDisk              = 'dorfman_disk',

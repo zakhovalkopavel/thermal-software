@@ -6,6 +6,7 @@ import type { CompoundSelection } from '../../../materials';
 import { AdvancedFields } from '../../components/AdvancedFields';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { HtcResults } from './HtcResults';
+import { CONDENSATION_GEOMETRIES } from './constants/condensation-geometries.constants';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { useCorrelations } from './hooks/useCorrelations';
@@ -15,6 +16,7 @@ import { useFlowModes } from './hooks/useFlowModes';
 import { toValidityText } from './mappers/correlation-validity-text.mapper';
 import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import type { CondensationFilmKey } from './types/condensation-film-key.type';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
 import type { FluidMode } from './types/fluid-mode.type';
 import type { HtcDraft } from './types/htc-draft.type';
@@ -32,14 +34,18 @@ export function HtcCalculator() {
   const htc = useDimensionless(input);
 
   const geometry = geometries.data?.find((item) => item.key === draft.geometry);
+  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
   const dimensionFields = useMemo(() => (geometry ? toDimensionFieldSpecs(geometry) : []), [geometry]);
   const gasSpecies = useMemo(() => (gasList.data ?? []).filter((gas) => gas.formula !== null).map((gas) => gas.key), [gasList.data]);
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
   const applicable = useMemo(() => correlationList.filter((item) => item.geometry.includes(draft.geometry)), [correlationList, draft.geometry]);
   const preferred = applicable.find((item) => item.name === draft.preferredCorrelation);
+  const mainFields = condensationGeometry ? HTC_FIELDS.condensationMain : HTC_FIELDS.main;
 
   const patch = (next: Partial<HtcDraft>) => setDraft((previous) => ({ ...previous, ...next }));
   const setValue = (key: HtcFieldKey, value: number | null) => setDraft((previous) => ({ ...previous, values: { ...previous.values, [key]: value } }));
+  const setFilm = (key: CondensationFilmKey, value: number | null) =>
+    setDraft((previous) => ({ ...previous, condensation: { ...previous.condensation, [key]: value } }));
   const setDimension = (key: string, value: number | null) => setDraft((previous) => ({ ...previous, dims: { ...previous.dims, [key]: value } }));
   const selectGeometry = (key: string) =>
     setDraft((previous) => ({
@@ -62,7 +68,6 @@ export function HtcCalculator() {
 
   return (
     <CalculatorPage
-      title="Heat-transfer coefficient"
       infoPath={SECTION_INFO_PATHS.htc}
       inputs={
         <Stack
@@ -135,7 +140,12 @@ export function HtcCalculator() {
               />
             )}
           </Stack>
-          <NumberFieldGrid fields={HTC_FIELDS.main} values={draft.values} onChange={setValue} columns={3} />
+          <NumberFieldGrid fields={mainFields} values={draft.values} onChange={setValue} columns={3} />
+          {condensationGeometry && (
+            <Typography variant="body2" color="text.secondary">
+              Water film properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need film overrides below.
+            </Typography>
+          )}
           <TextField
             select
             size="small"
@@ -160,6 +170,12 @@ export function HtcCalculator() {
           <AdvancedFields>
             <Stack spacing={2}>
               <NumberFieldGrid fields={HTC_FIELDS.advanced} values={draft.values} onChange={setValue} />
+              {condensationGeometry && (
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2">Condensation film overrides</Typography>
+                  <NumberFieldGrid fields={HTC_FIELDS.condensationFilm} values={draft.condensation} onChange={setFilm} />
+                </Stack>
+              )}
               <TextField
                 select
                 size="small"

@@ -48,7 +48,6 @@ export function ThermalDistributionSection() {
 
   return (
     <CalculatorPage
-      title="Thermal distribution"
       infoPath={SECTION_INFO_PATHS.thermalDistribution}
       inputs={<ThermalInputsForm draft={draft} onChange={setDraft} onSubmit={calculate} loading={criteria.isFetching} error={formError} />}
       results={

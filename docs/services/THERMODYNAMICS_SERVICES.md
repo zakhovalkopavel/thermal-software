@@ -21,6 +21,7 @@ ThermodynamicsModule
 ├── TransportService              ← μ (def / CE), λ (Eucken + NISTIR8209), mix HE/Chung
 ├── DimensionlessCalculationService ← orchestration: re/pr/gr/ra/Nu/HTC from flat fluid input
 ├── DimensionlessNumbersService   ← pure formulas: Re, Pr, Gr, Ra, Nu (correlations), HTC
+├── CondensationFilmService       ← hybrid film props for condensation Nu (water auto + overrides)
 ├── RadiationService              ← gas emissivity (Hottel–Mikheev), radiation HTC
 ├── AerodynamicsService           ← drag coefficient, terminal velocity
 ├── DiffusionService              ← binary D₁₂ (Chapman–Enskog / Poling form)
@@ -246,6 +247,12 @@ Implements **Mode B** fluid resolution: given `{fluid|compoundId, T_fluid_K, P_P
 obtains `{ρ, μ, Cp, λ, ν}` via `CompoundFluidPropsService` (gas EOS / mixture path, or liquid
 equation buckets when `phase: 'liquid'`) before passing them to the pure-math service.
 Solids are not resolved here — see **SolidPropertyService** below.
+
+**Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube`):
+injects `CondensationFilmService` for hybrid film props (water auto from \(T_\mathrm{sat}/P\) plus
+optional nested `condensation` overrides). Vertical plate auto-picks Nusselt / Kutateladze /
+Labuntsov by \(\mathrm{Re}_\delta\) (Incropera §10.7–10.8). Algorithm:
+[`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
 
 ### Public methods
 

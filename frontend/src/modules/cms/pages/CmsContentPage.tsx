@@ -1,4 +1,4 @@
-import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { useLocation } from 'react-router-dom';
 import { HtmlContent } from '../components/HtmlContent';
 import { InfoPageBackLink } from '../components/InfoPageBackLink';
@@ -21,6 +21,16 @@ export function CmsContentPage() {
 
   const showChromeTitle = page.data.kind !== 'standalone';
   const isInfoPath = location.pathname.startsWith('/info/');
+  const article = (
+    <>
+      {page.data.resume ? (
+        <Typography color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
+          {CmsInlineMarkup.render(page.data.resume)}
+        </Typography>
+      ) : null}
+      {page.data.bodyHtml ? <HtmlContent html={page.data.bodyHtml} contained /> : null}
+    </>
+  );
 
   return (
     <Stack spacing={2} sx={{ ...CMS_HTML_CONTENT.columnSx, minWidth: 0 }}>
@@ -30,12 +40,11 @@ export function CmsContentPage() {
           {page.data.title}
         </Typography>
       ) : null}
-      {page.data.resume ? (
-        <Typography color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
-          {CmsInlineMarkup.render(page.data.resume)}
-        </Typography>
-      ) : null}
-      {page.data.bodyHtml ? <HtmlContent html={page.data.bodyHtml} contained /> : null}
+      {isInfoPath ? (
+        <Box sx={{ ...CMS_HTML_CONTENT.infoBlockSx, display: 'flex', flexDirection: 'column', gap: 2 }}>{article}</Box>
+      ) : (
+        article
+      )}
     </Stack>
   );
 }

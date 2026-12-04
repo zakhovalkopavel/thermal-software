@@ -13,6 +13,8 @@ export { NusseltResult } from '../interfaces/nusselt-result.interface';
 import { BodyGeometryHelper } from '../utils/body-geometry';
 import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
+import { CondensationFilmReynolds } from '../utils/condensation-film-reynolds';
+import { specialNu } from '../utils/nu-formulas/special.nu';
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 
 @Injectable()
@@ -93,7 +95,6 @@ export class DimensionlessNumbersService {
   // ══════════════════════════════════════════════════════════════════════
 
   /**
-  /**
    * Compute Nusselt number.
    * All dimensionless properties (Re, Pr, Ra, λ, ν) must be pre-resolved by the
    * caller via DimensionlessCalculationService.resolveDimensionlessProperties().
@@ -105,8 +106,14 @@ export class DimensionlessNumbersService {
     const { geometry, dimensions = {}, preferredCorrelation, compareAll } = params;
 
     const { Re, Pr, Ra } = resolved;
-    const { lambda } = resolved;
+    const { lambda, condensationFilm } = resolved;
     const L = ChannelGeometryHelper.characteristicLength(geometry, dimensions as GeometryDimsDto);
+    const Re_delta = condensationFilm
+      ? CondensationFilmReynolds.fromNusselt(
+        specialNu.nusseltCondensation(condensationFilm, L, geometry),
+        condensationFilm,
+      )
+      : 0;
 
     const regime    = CorrelationValidity.resolveRegime(geometry, Re, Ra, params.forceRegime);
     const isNatural = regime === FlowRegime.NATURAL;
@@ -130,10 +137,10 @@ export class DimensionlessNumbersService {
         preferredUsed = true;
       } else {
         preferredRejectedReason = rejection;
-        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params);
+        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
       }
     } else {
-      selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params);
+      selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
     }
 
     const mainResult = allResults[selectedCorr]

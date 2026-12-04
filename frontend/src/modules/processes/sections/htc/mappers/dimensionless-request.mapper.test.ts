@@ -74,4 +74,43 @@ describe('htc › dimensionless-request', () => {
       'Select a liquid.',
     );
   });
+
+  it('maps condensation film overrides and requires wall temperature', () => {
+    const plate = geometry('condensation_vertical_plate');
+    expect(() =>
+      toDimensionlessInput(
+        {
+          ...DRAFT,
+          geometry: plate.key,
+          dims: { b: 0.5 },
+          fluidMode: 'liquid',
+          liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+          values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: null, w_m_s: 0 },
+        },
+        plate,
+      ),
+    ).toThrow('Enter Wall temperature.');
+
+    const input = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: plate.key,
+        dims: { b: 0.5 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+        condensation: { ...DRAFT.condensation, rho_l: 958, h_fg: 2.26e6 },
+      },
+      plate,
+    );
+    expect(input).toMatchObject({
+      geometry: 'condensation_vertical_plate',
+      compoundId: 'water',
+      phase: 'liquid',
+      T_fluid_K: 373.15,
+      T_surface_K: 363.15,
+      dimensions: { b: 0.5 },
+      condensation: { rho_l: 958, h_fg: 2.26e6 },
+    });
+  });
 });
