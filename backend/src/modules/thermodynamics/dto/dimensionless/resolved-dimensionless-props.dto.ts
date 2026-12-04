@@ -1,18 +1,18 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsNumber } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsNumber, IsOptional, IsObject } from 'class-validator';
+import { CondensationFilmProps } from '../../types/condensation-film-props.type';
 
 /**
  * Resolved dimensionless properties — output of DimensionlessCalculationService.resolveDimensionlessProperties().
  *
- * All fields are mandatory: the service always computes every value from Mode B
- * (fluid species / composition + temperature).  Callers must not receive undefined.
+ * Core Mode-B fields are mandatory. `condensationFilm` is set only for condensation geometries.
  *
  * Units:
  *   Re     — dimensionless
  *   Pr     — dimensionless
  *   Gr     — dimensionless
  *   Ra     — dimensionless (= Gr · Pr)
- *   lambda — W/(m·K)   thermal conductivity
+ *   lambda — W/(m·K)   thermal conductivity (λ_l for condensation)
  *   mu_f   — Pa·s      dynamic viscosity at bulk temperature
  *   nu_f   — m²/s      kinematic viscosity = mu_f / rho (required by rotating-surface correlations)
  */
@@ -37,4 +37,10 @@ export class ResolvedDimensionlessPropsDto {
 
   @ApiProperty({ description: 'Kinematic viscosity ν = μ/ρ at bulk temperature [m²/s]' })
   @IsNumber() nu_f: number;
+
+  @ApiPropertyOptional({
+    description: 'Resolved condensation film props (condensation_* geometries only)',
+  })
+  @IsOptional() @IsObject()
+  condensationFilm?: CondensationFilmProps;
 }

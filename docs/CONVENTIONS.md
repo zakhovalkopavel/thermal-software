@@ -13,7 +13,8 @@ or configuration in this project. All linked documents must be consulted for the
 | **Naming** | [`docs/NAMING_CONVENTIONS.md`](./NAMING_CONVENTIONS.md) | `kebab-case` files, `PascalCase` classes, `camelCase` vars/methods, `UPPER_SNAKE_CASE` constants, chemical formula exception |
 | **Code Quality** | [`docs/CODE_QUALITY_STANDARDS.md`](./CODE_QUALITY_STANDARDS.md) | No hardcoded values, DTOs at API boundary, SRP, constants in config files |
 | **Thermodynamics API** | [`docs/api/THERMODYNAMICS_API_SPEC.md`](./api/THERMODYNAMICS_API_SPEC.md) | Flat fluid interface, `dimensions` field, Prandtl geometry-free, HTC = Nusselt input, `FLUID_REGISTRY` as named-fluid source of truth |
-| **Thermodynamics Services** | [`docs/services/THERMODYNAMICS_SERVICES.md`](./services/THERMODYNAMICS_SERVICES.md) | Implemented service methods, formulas, correlations |
+| **Solid properties API** | [`docs/api/SOLID_PROPERTIES_API_SPEC.md`](./api/SOLID_PROPERTIES_API_SPEC.md) | Solids are not fluids; `/thermodynamics/solid/*`; `compoundId` + `T_K` only; no Pr / viscosity |
+| **Thermodynamics Services** | [`docs/services/THERMODYNAMICS_SERVICES.md`](./services/THERMODYNAMICS_SERVICES.md) | Implemented service methods, formulas, correlations (incl. `SolidPropertyService`) |
 | **Common Thermal Library** | [`docs/services/COMMON_THERMAL_LIBRARY.md`](./services/COMMON_THERMAL_LIBRARY.md) | Gas compounds, NASA-7/9, Sutherland, numeric utils |
 | **Numerical Methods** | [`docs/NUMERICAL_METHODS_CONVENTION.md`](./NUMERICAL_METHODS_CONVENTION.md) | Use approved wrappers (brentq, nelderMead, etc.) — never call numerical libs directly; response formatting via `numeric-format.util.ts` |
 | **Environment / Secrets** | [`docs/ENV_ONLY_POLICY.md`](./ENV_ONLY_POLICY.md) | All secrets via `.env`; never commit credentials |
@@ -423,14 +424,14 @@ Recorded when clearing the structure / file-length baselines (`docs/migration/CO
 
 ---
 
-## Tests Must Run Inside Docker
+## Tests / build must run inside Docker
 
-All automated tests (unit, integration, e2e) **must be executed inside the Docker container**,
-never directly on the host OS.
+All automated tests (unit, integration, e2e), **builds**, and **typechecks** must run inside the
+Docker container — never directly on the host OS (including agent sandboxes).
 
 **Rationale:** The Node.js runtime, Python interpreter, native extensions, and environment
-variables inside the container may differ from the host. Running tests on the host may produce
-false positives or mask container-specific failures.
+variables inside the container may differ from the host. Host or bare `tsc` runs also tend to emit
+`.js` / `.d.ts` / `.js.map` beside sources; Nest emit belongs only in `backend/dist/`.
 
 ### Running tests
 
@@ -448,6 +449,20 @@ docker compose exec backend npm run test:cov
 docker compose exec backend npm run test:e2e
 ```
 
+### Build and typecheck
+
+```bash
+# Nest build → backend/dist/ only:
+docker compose exec backend npm run build
+
+# Typecheck with no emit (required flag):
+docker compose exec backend npx tsc -p tsconfig.json --noEmit
+docker compose exec backend npx tsc -p tsconfig.scripts.json --noEmit
+```
+
+**Never** run bare `tsc` / `tsc <file.ts>` (host or container). **Never** run `npm test`,
+`npm run build`, `jest`, or `tsc` on the host.
+
 For the production stack use `compose.production.yml`:
 
 ```bash
@@ -457,5 +472,5 @@ docker compose -f compose.production.yml exec backend npm run test
 ### CI/CD
 
 The CI pipeline runs `docker compose run --rm backend npm run test:cov`.
-**Never configure CI to install Node on the runner and run `npm test` directly.**
+**Never configure CI to install Node on the runner and run `npm test` / `tsc` directly.**
 

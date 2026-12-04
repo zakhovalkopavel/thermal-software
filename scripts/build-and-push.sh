@@ -256,7 +256,7 @@ EOF
 
 # Main function
 main() {
-    print_header "Docker Build and Push - Thermal Software"
+    print_header "Docker Build and Push - Thermosolver"
     echo ""
     print_info "Registry: $DOCKER_REGISTRY"
     print_info "Username: $DOCKER_USERNAME"

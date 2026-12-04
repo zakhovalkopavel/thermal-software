@@ -55,8 +55,9 @@ This directory contains documentation for Python processing scripts.
 - On demand: `make pubchem-search Q="CaAl2O4"` (formula, name or CAS; `PubchemSearcher` from Python), `make pd-new … PUBCHEM=1` for the components of a new phase diagram, `make pubchem-search QUERY_FILE=shared/sources/pubchem-queries.txt` for the 551 formulas without a compound-data record
 - Polite and resumable: spacing by the `X-Throttling-Control` status, pauses when PubChem is busy or overloaded, stops when it blocks the client; every query is appended as soon as it is done
 - Package: `python/src/pubchem/`; CLI: `python/src/scripts/fetch_pubchem_identifiers.py` (`--class`, `--all-cas`, `--no-formulas`, `--retry`, `--no-experimental`, pacing options), `python/src/scripts/pubchem_search.py`
-- Make commands: `make compound-data-pubchem PUBCHEM_ARGS="…"`, `make pubchem-search Q="…"`
+- Make commands: `make compound-data-pubchem PUBCHEM_ARGS="…"`, `make pubchem-search Q="…"`, `make pubchem-decomposition-check PUBCHEM_ARGS="--limit 20"` / `--retry-failed`
 - Output: `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`, one JSON line per query (CAS, `formula:<Hill>`, `name:<name>`) with the full answers
+- Decomposition scan outputs (same folder as class files): `shared/sources/compound-data/pubchem/processed-compounds.json`, `decomposition-temperatures.json` / `.csv`, `failed.log`
 
 ---
 
@@ -85,6 +86,28 @@ This directory contains documentation for Python processing scripts.
 - Package: `python/src/yaws1999/` (thin adapter; no engine choice in Yaws)
 - Make: `yaws1999-parse`, `yaws1999-rebuild`, `yaws1999-ocr-smoke`, `page-ocr-deploy`, `yaws1999-test`
 - Source: `shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu`
+
+---
+
+## 🔬 NSRDS-NBS 21 (Benson & O’Neal)
+
+### [NSRDS21_SPEC.md](NSRDS21_SPEC.md)
+**Full-monograph Surya OCR → complete kinetic dataset (not Arrhenius-only)**
+- OCR every PDF page via **page-ocr** (default `BACKEND=local`)
+- Dataset: Contents `chapters/` + `reactions/` sheets (species thermo, experimental rows, citations, preferred A/E, notes, raw text); no `dataset/pages/`
+- Arrhenius subset for Td: `shared/processed/nsrds21/nsrds21-arrhenius.json`
+- Make: `nsrds21-ocr-smoke`, `nsrds21-ocr`, `nsrds21-ocr-missing`, `nsrds21-build`, `nsrds21-test`
+- Source: `tmp/sources/nbsnsrds21.pdf`
+
+---
+
+## 🔬 Stern NSRDS-NBS 7 / 30 (inorganic salts)
+
+### [STERN_NSRDS_SPEC.md](STERN_NSRDS_SPEC.md)
+**Surya OCR → full salt sections + equilibrium Td subset (Algorithm 3)**
+- Sources: `tmp/sources/nbsnsrds7.pdf` (sulfates), `tmp/sources/nbsnsrds30.pdf` (carbonates)
+- Equilibrium subset at \(P^*=10^{-3}\) atm: `shared/processed/stern-nsrds{7,30}/stern-equilibrium.json`
+- Make: `stern-nsrds-ocr-smoke`, `stern-nsrds-ocr`, `stern-nsrds-build`, `stern-nsrds-test` (`SOURCE=7|30|all`)
 
 ---
 

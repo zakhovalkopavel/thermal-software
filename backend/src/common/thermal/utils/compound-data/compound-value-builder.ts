@@ -68,7 +68,8 @@ export class CompoundValueBuilder {
 
   /**
    * Build a `CompoundValue` from a public `compoundId` (name slug), or a CAS via `byCas` / `byOtherCas`.
-   * Requires gas viscosity + thermal conductivity; Cp may come from equations or NASA keys.
+   * Includes whichever gas Cp/NASA / μ / λ exist (partial OK — expose what is published).
+   * Throws only when none of those gas properties are published.
    */
   static fromId(id: string): CompoundValue {
     const resolved = CompoundValueBuilder.resolveMeta(id);
@@ -90,11 +91,6 @@ export class CompoundValueBuilder {
       record.equations?.thermalConductivity?.gas,
       `${resolved.id} thermal conductivity`,
     );
-    if (!viscosity) throw new Error(`Compound data has no gas viscosity for ${resolved.id}`);
-    if (!thermalConductivity) {
-      throw new Error(`Compound data has no gas thermal conductivity for ${resolved.id}`);
-    }
-
     const heatCapacity = CompoundValueBuilder.equationBucket(
       record.equations?.heatCapacity?.gas,
       `${resolved.id} heat capacity`,
@@ -102,8 +98,10 @@ export class CompoundValueBuilder {
     const nasa7Key = meta.nasa7?.[0];
     const nasa9Key = meta.nasa9?.[0];
     const coolpropKey = record.coolprop?.[0] ?? meta.coolprop?.[0];
-    if (!heatCapacity && !nasa7Key && !nasa9Key) {
-      throw new Error(`Compound data has no gas heat capacity or NASA keys for ${resolved.id}`);
+    if (!viscosity && !thermalConductivity && !heatCapacity && !nasa7Key && !nasa9Key) {
+      throw new Error(
+        `Compound data has no gas Cp, μ or λ (and no NASA keys) for ${resolved.id}`,
+      );
     }
 
     const rawName = record.name ?? meta.name ?? doc.displayFormula;
@@ -126,15 +124,15 @@ export class CompoundValueBuilder {
       ...(nasa9Key ? { nasa9Key } : {}),
       ...(coolpropKey ? { coolpropKey } : {}),
       ...(heatCapacity ? { heatCapacity } : {}),
-      viscosity,
-      thermalConductivity,
+      ...(viscosity ? { viscosity } : {}),
+      ...(thermalConductivity ? { thermalConductivity } : {}),
     };
   }
 
   /**
    * Build a solid-phase `CompoundValue` from a public `compoundId` (or CAS).
    * Uses solid-phase ΔHf°298, S°298, ΔGf°298, solid Cp and condensed NASA keys (liquid / gas keys
-   * are skipped). Gas transport is not required — `viscosity` / `thermalConductivity` stay absent.
+   * are skipped). Viscosity stays absent; solid λ is included when published.
    */
   static forSolid(id: string): CompoundValue {
     const resolved = CompoundValueBuilder.resolveMeta(id);
@@ -153,6 +151,10 @@ export class CompoundValueBuilder {
       record.equations?.heatCapacity?.solid,
       `${resolved.id} solid heat capacity`,
     );
+    const thermalConductivity = CompoundValueBuilder.equationBucket(
+      record.equations?.thermalConductivity?.solid,
+      `${resolved.id} solid thermal conductivity`,
+    );
     const { nasa7Key, nasa9Key } = CompoundSolidData.nasaKeys(meta);
     if (!heatCapacity && !nasa7Key && !nasa9Key && (enthalpy === undefined || entropy === undefined)) {
       throw new Error(`Compound data has no solid heat capacity, NASA keys or ΔHf298 + S298 for ${resolved.id}`);
@@ -169,6 +171,7 @@ export class CompoundValueBuilder {
       ...(nasa7Key ? { nasa7Key } : {}),
       ...(nasa9Key ? { nasa9Key } : {}),
       ...(heatCapacity ? { heatCapacity } : {}),
+      ...(thermalConductivity ? { thermalConductivity } : {}),
     };
   }
 

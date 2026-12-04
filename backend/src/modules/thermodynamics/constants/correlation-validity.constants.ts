@@ -62,7 +62,11 @@ export const CORRELATION_VALIDITY: Partial<Record<CorrelationName, {
   [CorrelationName.WakaoFunazkri]:           { geometries:[FlowGeometry.PACKED_BED] },
   [CorrelationName.WhitakerPackedBed]:       { geometries:[FlowGeometry.PACKED_BED], Re:[10,1e4], Pr:[0.7,380] },
   [CorrelationName.NusseltCondensation]:     { geometries:[FlowGeometry.CONDENSATION_VERTICAL_PLATE,FlowGeometry.CONDENSATION_HORIZONTAL_TUBE] },
-  [CorrelationName.ChenCondensation]:        { geometries:[FlowGeometry.CONDENSATION_VERTICAL_PLATE] },
+  [CorrelationName.NusseltCondensationWaveFree]: {
+    geometries: [FlowGeometry.CONDENSATION_VERTICAL_PLATE],
+  },
+  [CorrelationName.KutateladzeCondensation]: { geometries:[FlowGeometry.CONDENSATION_VERTICAL_PLATE] },
+  [CorrelationName.LabuntsovCondensation]:   { geometries:[FlowGeometry.CONDENSATION_VERTICAL_PLATE], Pr:[1, 1e6] },
   [CorrelationName.DorfmanDisk]:             { geometries:[FlowGeometry.ROTATING_DISK] },
   [CorrelationName.BjorklundKays]:           { geometries:[FlowGeometry.ROTATING_CYLINDER] },
   [CorrelationName.MartinJetSingle]:         { geometries:[FlowGeometry.IMPINGING_JET_SINGLE], Re:[2000,4e5] },

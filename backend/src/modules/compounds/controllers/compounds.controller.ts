@@ -4,6 +4,10 @@ import { CompoundBoundsService } from '../services/compound-bounds.service';
 import { CompoundSearchService } from '../services/compound-search.service';
 import { CompoundGasBoundsDto } from '../dto/compound-gas-bounds.dto';
 import { CompoundGasBoundsQueryDto } from '../dto/compound-gas-bounds-query.dto';
+import { CompoundGasConstantsDto } from '../dto/compound-gas-constants.dto';
+import { CompoundLiquidBoundsDto } from '../dto/compound-liquid-bounds.dto';
+import { CompoundLiquidBoundsQueryDto } from '../dto/compound-liquid-bounds-query.dto';
+import { CompoundSolidBoundsDto } from '../dto/compound-solid-bounds.dto';
 import { CompoundIdParamDto } from '../dto/compound-id-param.dto';
 import { CompoundSearchHitDto } from '../dto/compound-search-hit.dto';
 import { CompoundSearchQueryDto } from '../dto/compound-search-query.dto';
@@ -20,7 +24,7 @@ export class CompoundsController {
   @ApiOperation({ summary: 'Search compounds by name, synonym, CAS, or formula' })
   @ApiOkResponse({ type: [CompoundSearchHitDto] })
   search(@Query() query: CompoundSearchQueryDto): CompoundSearchHitDto[] {
-    return this.searchService.search(query.q, query.limit, query.gasesOnly);
+    return this.searchService.search(query.q, query.limit, query.gasesOnly, query.liquidsOnly);
   }
 
   @Get(':id/gas-bounds')
@@ -33,5 +37,40 @@ export class CompoundsController {
     @Query() query: CompoundGasBoundsQueryDto,
   ): CompoundGasBoundsDto {
     return this.boundsService.gasBounds(params.id, query.P_Pa);
+  }
+
+  @Get(':id/gas-constants')
+  @ApiOperation({
+    summary:
+      'T-independent gas compound scalars (Tm, normal Tb, LJ, critical, formation) from compound-data',
+  })
+  @ApiOkResponse({ type: CompoundGasConstantsDto })
+  gasConstants(@Param() params: CompoundIdParamDto): CompoundGasConstantsDto {
+    return this.boundsService.gasConstants(params.id);
+  }
+
+  @Get(':id/liquid-bounds')
+  @ApiOperation({
+    summary:
+      'Liquid-phase temperature bounds for a compound at pressure P '
+      + '(capable when any liquid Cp/μ/λ/ρ exists; Tmax = Tb(P))',
+  })
+  @ApiOkResponse({ type: CompoundLiquidBoundsDto })
+  liquidBounds(
+    @Param() params: CompoundIdParamDto,
+    @Query() query: CompoundLiquidBoundsQueryDto,
+  ): CompoundLiquidBoundsDto {
+    return this.boundsService.liquidBounds(params.id, query.P_Pa);
+  }
+
+  @Get(':id/solid-bounds')
+  @ApiOperation({
+    summary:
+      'Solid-phase temperature bounds for a compound '
+      + '(capable when solid Cp or condensed NASA keys exist; Tmax = Tm)',
+  })
+  @ApiOkResponse({ type: CompoundSolidBoundsDto })
+  solidBounds(@Param() params: CompoundIdParamDto): CompoundSolidBoundsDto {
+    return this.boundsService.solidBounds(params.id);
   }
 }

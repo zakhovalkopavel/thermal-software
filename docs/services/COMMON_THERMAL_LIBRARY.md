@@ -51,7 +51,7 @@ backend/src/common/thermal/
     ├── nasa/                   ← loader + NasaThermo/NasaMethod interfaces; species shapes in types/
     ├── compound-properties/    ← CompoundPropertyResolver, heatCapacityEntries
     └── compound-data/          ← loaders + static helper classes (CompoundText, CompoundValueBuilder,
-                                   CompoundSearch, CompoundGasBounds); JSON shapes in types/
+                                   CompoundSearch, CompoundGasBounds, CompoundGasConstants); JSON shapes in types/
 
 backend/src/common/chemistry/   ← elements, formulas, compound molar masses (see below)
 backend/src/common/utils/       ← numerics: bessel/, root-finding/, optimization/, regression/,
@@ -269,14 +269,55 @@ polynomial for Cp). NASA-7 stays selectable with `preferred = RefKey.NASA7`.
 
 ### Solid phase (no NASA): Cp-integral path
 
-`CompoundValueBuilder.forSolid(id)` builds a solid `CompoundValue` without gas transport
-(`viscosity` / `thermalConductivity` absent; `entropy298` = S°298 [J/(mol·K)]). It reads solid-phase
-ΔHf°298, S°298, ΔGf°298, `equations.heatCapacity.solid`, and condensed NASA keys (liquid `(L)` and
+`CompoundValueBuilder.forSolid(id)` builds a solid `CompoundValue` without gas viscosity
+(`viscosity` absent; solid `thermalConductivity` included when published; `entropy298` = S°298
+[J/(mol·K)]). It reads solid-phase ΔHf°298, S°298, ΔGf°298, `equations.heatCapacity.solid`,
+optional `equations.thermalConductivity.solid`, and condensed NASA keys (liquid `(L)` and
 gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidData`.
+`CompoundSolidBounds` and `GET /compounds/:id/solid-bounds` report the solid T window
+(`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
+When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
+at Td (`CompoundDecomposition`) so UI / calculators do not offer properties above decomposition.
+`properties.estimatedDecompositionTemperature` (offline NSRDS-21 Arrhenius / Stern equilibrium;
+shape `{value, method, reaction, ref:[RefKey,page]}` — see
+[`DECOMPOSITION_TEMPERATURE_ESTIMATION.md`](../algorithms/DECOMPOSITION_TEMPERATURE_ESTIMATION.md))
+is exposed as `estimatedDecompositionTemperature_K` on gas/liquid/solid bounds and gas-constants for
+comparison with experimental Td. It is a **soft** advisory only — it never hard-caps `Tmax`.
+A soft message is attached when the estimate is published.
+
+**Solids are not fluids.** Calculator / Other-materials solid Cp and optional λ use
+`SolidPropertyService` and `POST /thermodynamics/solid/*` — see
+[`SOLID_PROPERTIES_API_SPEC.md`](../api/SOLID_PROPERTIES_API_SPEC.md). Do not route solids
+through `FluidPropertyService` or `CompoundFluidPropsService`.
 
 `CompoundLiquidValue.fromId(id, preferredNasa9Key?)` builds a liquid end-member `CompoundValue`
 (NASA `(L)` keys via `CompoundLiquidData`; optional preferred key such as `CaO(L)`). Used by
 Engine C ideal-liquid Gibbs minimisation. Gas transport is not required.
+
+`CompoundLiquidValue.forTransport(id)` builds a liquid `CompoundValue` with whichever liquid
+`heatCapacity`, `viscosity`, `thermalConductivity` and `density` [kg/m³] equations exist
+(throws only when none are published). Missing props stay unavailable (NaN). Fluid / Other-materials
+`phase: 'liquid'` uses this partial set. Full μ∧λ∧ρ∧Cp (`hasTransport`) remains required for HTC
+and search `liquidsOnly`. `CompoundPropertyResolver.densityResult` evaluates ρ;
+`enthalpyVaporizationResult` evaluates ΔH_vap [J/mol] when the liquid bucket is published
+(used for water \(h_{fg}\) in film condensation). `CompoundFluidPropsService` uses the density
+bucket instead of gas EOS. `CompoundLiquidBounds`
+(`capable` = any liquid Cp/μ/λ/ρ) and `GET /compounds/:id/liquid-bounds` report the liquid phase
+window `[Tm, Tb(P)]` (equation ranges do not shrink it). `Tb(P)` comes from the vapour-pressure
+solve at the requested P (extrapolated when outside the published span); the normal boiling point
+is used only near 1 atm when no VP solution exists. `CompoundGasBounds` reports
+`[Tb(P), widest gas correlation ceiling]` and `capable` when any gas Cp/NASA/μ/λ exists (partial OK;
+full μ∧λ∧Cp remains `hasGasTransport`). Search `gasesCapable` matches `hasGasData`.
+`CompoundValueBuilder.fromId(id)` builds the same partial gas set (throws only when none of those
+exist). `CompoundFluidPropsService` soft-fails missing Cp / μ / λ as NaN so fluid / Prandtl
+endpoints still return the published properties (e.g. ammonium carbamate gas μ, liquid μ/λ).
+
+`CompoundGasConstants.forCompound(id)` and `GET /compounds/:id/gas-constants` return T-independent
+gas scalars (M, Tm, normal Tb ≈1 atm, Td and Td (est.) when published, LJ σ/ε/kB, Stockmayer δ,
+critical props, acentric factor, dipole, gas-phase ΔHf°298 / ΔGf°298). Registry keys and catalogue
+ids resolve like gas-bounds; composition fluids such as `air` map from `FLUID_REGISTRY`. Null when
+unpublished. Pressure-dependent \(T_b(P)\) remains on gas-bounds only. The constants table omits
+rows that are null for every shown species (so Td / Td (est.) appear only when published).
 
 When no NASA key is set but `enthalpyFormation298`, `entropy298` and Cp exist,
 `enthalpy` / `entropy` / `gibbsEnergy` use `SolidThermoFromCp` at
@@ -328,7 +369,7 @@ The objects are not `as const`: a literal type would break default parameters su
 
 Compound-data and boundary helpers follow the same **static utility class** pattern (not free-function
 `*.util.ts` files): `CompoundText`, `CompoundValueBuilder`, `CompoundSearch`, `CompoundGasBounds`,
-`EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
+`CompoundGasConstants`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
 
 ---
 
@@ -344,7 +385,7 @@ Compound-data and boundary helpers follow the same **static utility class** patt
 `COMPOUND_LIBRARY` is the single source of molar masses:
 
 - gas compounds link to it (`Mr: COMPOUND_LIBRARY.CO2.molarMass_kg_mol`);
-- the refractory viscosity tables (`MOLAR_MASSES`, `NAKAMOTO_2007.molarMass`, Iida η₀ᵢ) list
+- the refractory viscosity tables (`MOLAR_MASSES`, `NAKAMOTO_2007.molarMass`, Iida η₀ keys) list
   only their component keys and take the values from the library;
 - combustion `ATOMIC_MASS` is built from `atomicMass()`.
 

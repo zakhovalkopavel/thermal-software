@@ -17,18 +17,19 @@ export enum ViscosityModel {
    *  log₁₀(η [Pa·s]) = −3.905 + 31400/T_K.  Valid only for SiO₂ > 99 wt%. */
   HETHERINGTON_1964 = 'HETHERINGTON_1964',
 
-  /** Iida model (Iida & Guthrie 1988; coefficients from Mills/NPL 2011 and Slag Atlas).
-   *  Modified Weymann-Frenkel: η = A · η₀ · exp(E / B_i*)
-   *  Uses modified basicity index B_i* with dynamic Al₂O₃ amphoteric treatment.
-   *  Valid for: industrial mixed slags (BF, BOF, LF), CaF₂ ≤ 8 mol%, T = 1300–1800 °C, above liquidus.
-   *  NOT for glasses below liquidus — no softening/annealing points.
-   *  Preferred over Nakamoto when Al₂O₃ > 15% and CaF₂ < 8 mol%. */
+  /** Iida model (Iida 2000 / Kekkonen 2012 Table 9; RefKey.Iida2000 / Kekkonen2012).
+   *  η = A(T) · η₀ · exp(E(T) / Bi*) with Table 9 Arrhenius η₀ᵢ and α*_Al₂O₃ CMAS polynomials.
+   *  Includes Cr₂O₃ (basic α = 0.13). Valid: industrial mixed slags, CaF₂ ≤ 8 mol%,
+   *  T = 1300–1800 °C, above liquidus. NOT for glasses below liquidus.
+   *  Preferred over Nakamoto when CaF₂ < 8 mol%. */
   IIDA = 'IIDA',
 
-  /** Nakamoto et al. (2007) activation-energy model for fluoride-bearing slags.
-   *  η = A · T · exp(E / RT),  E = Σ eᵢ · Xᵢ,  ln(A) = −20.5 + 0.025 · M_avg.
-   *  eᵢ coefficients from Table in ISIJ Int. 47(11):1583–1590, 2007.
-   *  Valid for: CaF₂ > 5 mol% (mould fluxes, ESR slags), T = 1200–1900 °C, above liquidus.
+  /** Nakamoto et al. structural α model (ISIJ Int. 47(10):1409–1415, 2007;
+   *  CaF₂ extension ISIJ Int. 49(3):343–348, 2009).
+   *  η = A · exp(E_V / RT) with fixed A = 4.80×10⁻⁸ Pa·s;
+   *  E_V from α-weighted NBO+FO / Al–BO fractions (Susa-style).
+   *  Valid for: aluminosilicate slags; CaF₂ path needs CaO ≥ CaF₂ after F→CaF₂ remap;
+   *  T = 1100–2100 °C (2007 Table 1 envelope), above liquidus.
    *  Preferred over Iida when CaF₂ > 8 mol% or fluoride is the primary flux.
    *  NOT for glasses below liquidus — no softening/annealing points. */
   NAKAMOTO_2007 = 'NAKAMOTO_2007',

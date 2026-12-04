@@ -126,7 +126,7 @@ export type CorrelationName =
   | 'hollands'                  | 'globe_dropkin'        | 'macgregor_emery'
   | 'mixed_power_sum'
   | 'gunn'                      | 'wakao_funazkri'       | 'whitaker_packed_bed'
-  | 'nusselt_condensation'      | 'chen_condensation'
+  | 'nusselt_condensation' | 'nusselt_condensation_wave_free' | 'kutateladze_condensation' | 'labuntsov_condensation'
   | 'dorfman_disk'              | 'bjorklund_kays'
   | 'martin_jet_single'         | 'martin_jet_array'
 ```

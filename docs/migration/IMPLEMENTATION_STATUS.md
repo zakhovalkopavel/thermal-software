@@ -1,6 +1,6 @@
 # Implementation Status
 
-**Last Updated:** November 2026
+**Last Updated:** December 2026
 **Overall Progress:** ~55%
 
 > ⚠️ **Maintenance rule:** This file must be updated in the **same commit** as any change
@@ -16,7 +16,7 @@
 | **Refractory** | ~85% | All 11 services + RefractoryThermalService + material catalogue (read-only) + mix composition; tests partially complete |
 | **Thermodynamics** | ~55% | All 8 services + 3 controllers implemented; tests partial |
 | **Common thermal library** | ~70% | 16 gas compounds, composition, numeric utils |
-| **Frontend** | ~55% | Materials hub (gases, metals, refractories, glasses, mineral compositions / blend+phase); processes module; shared calc/charts UI |
+| **Frontend** | ~60% | Materials + processes calc UI; in-page SectionIntro (more/less) + overflow info pages; admin TipTap editor; SSR meta bootstrap |
 | **Furnace** | — | Superseded — see Combustion (bed mode) + Thermodynamics; do not create `modules/furnace/` |
 | **Recuperator** | 100% | Implemented — 4 modules: combustion, metals, thermal-exchange, recuperator |
 | **Combustion** | 100% | `backend/src/modules/combustion/` — 4 modes (solid direct, two-step, fluid, kinetic bed) on one enthalpy/equilibrium core; hydrocarbon gases + MAP-gas preset |
@@ -24,11 +24,11 @@
 | **Thermal Exchange** | 100% | `backend/src/modules/thermal-exchange/` — MultilayerWallService + RecuperatorHtcService |
 | **Thermal Distribution** | 100% | Fully implemented, 31 test suites, 602 tests passing |
 | **Thermophysical** | 0% | Not started |
-| **Database migrations** | 0% | Not started |
+| **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
 | **Heat-treatment data (plan, phase 4)** | Plan only | Gaps G1–G10, new dataset kinds, steps D7–D11; no-legacy and no-tuning rules. Split into [`QUENCH_SOURCE_PICKLIST.md`](../plans/QUENCH_SOURCE_PICKLIST.md), [`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md), [`SOLUTION_VERIFICATION_EXAMPLES.md`](../plans/SOLUTION_VERIFICATION_EXAMPLES.md); main plan [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md) |
-| **Source-extractor (SE)** | ~85% | Phases 0–5 + full review port into SE (`source_extract/review/` split domain, `/api/v1/review`, React editor with tools/Analyze/Confirm/Undo). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
+| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm → `confirmed/`). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
 
 ---
 
@@ -196,9 +196,17 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
+- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
+- [x] Property-token scroll accounts for sticky AppBar (`StickyAnchorScroll` + `scroll-margin-top` on `prop-*` headings)
+- [x] Pure-gas compound constants table — `CompoundGasConstants` + `GET /compounds/:id/gas-constants`; Pure gas results second table (Tm, Tb, LJ, critical, formation); CMS pure-gas info updated; `FULL_INFO_PLAIN_CHARS` = 5000
+- [x] CMS section + algorithm info rewrite (one page at a time with review) — complete through materials + processes: Glasses, Mineral compositions, Combustion, Multilayer wall, HTC (Nu families incl. full pipe/duct family formulas and special-geometry condensation with hybrid water auto + overrides, gas radiation, body geometry formulas on the Body tab only — detail page removed; Re/Pr/Gr/Ra/Nu sense + anchors + indented secondary notes), Recuperator section + algorithm detail, and Thermal distribution section + criteria/regimes + geometries/BCs details approved in seed; resume ≤300 / body ≤5000 plain chars; CMS tables center-aligned with Fluegel group dividers / wider nowrap Boundaries Model column; KaTeX display avoids vertical scroll
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
+- [x] Phase 2: SectionIntro bodies from seeds (not hardcoded calculator `description`); RefKey-style refs without `[N]` prefixes; glass per-model pages with coefficient excerpts
+- [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot
+- [x] `/about` CV tabs (Experience / Education & languages / Competencies) from `tmp/CV/index.html` via seed markup + `CmsHtmlTabs` in `HtmlContent`
+- [x] Human `/overview` (app structure image) + separate `/roadmap` from `docs/PROJECT_ROADMAP.md` (phases / target images under `/brand/docs/`)
 
 ---
 
@@ -263,9 +271,9 @@ Historical plan: [`STEP_02_FURNACE_MODULE.md`](STEP_02_FURNACE_MODULE.md) (banne
 **Path:** `backend/src/modules/thermal-exchange/`
 - [x] `thermal-exchange.module.ts`
 - [x] `enums/wall-geometry.enum.ts` — FLAT, CYLINDER, SPHERE
-- [x] `services/multilayer-wall.service.ts` — inner surface temperature via `brentq` on Q_inner − Q_outer (September 2026, replaced binary search; `endFactor` input removed), FD traverse, outer cooling
+- [x] `services/multilayer-wall.service.ts` — inner surface temperature via `brentq` on Q_inner − Q_outer (September 2026, replaced binary search; `endFactor` input removed), FD traverse with λ(T), returns `temperatureProfile`, outer cooling
 - [x] `services/recuperator-htc.service.ts` — overall HTC; air-side supports mixed compositions (air+steam, air+smoke); radiation via `gasRadiationHTC` when H₂O/CO₂ present
-- [x] `dto/layer.dto.ts`, `multilayer-wall-input.dto.ts`, `multilayer-wall-result.dto.ts`
+- [x] `dto/layer.dto.ts`, `multilayer-wall-input.dto.ts`, `multilayer-wall-result.dto.ts`, `wall-temperature-point.dto.ts`
 - [x] `dto/recuperator-htc-input.dto.ts` — optional `airComposition` (defaults to pure air)
 - [x] `controllers/thermal-exchange.controller.ts` → `POST /thermal-exchange/multilayer-wall`
 
@@ -274,8 +282,8 @@ Historical plan: [`STEP_02_FURNACE_MODULE.md`](STEP_02_FURNACE_MODULE.md) (banne
 - [x] `recuperator.module.ts`
 - [x] `enums/hole-form.enum.ts` — SQUARE, CIRCLE, TRIANGLE, CIRCLE_IN_RING
 - [x] `services/recuperator-geometry.service.ts` — areas, perimeters, dEq, ray lengths
-- [x] `services/recuperator.service.ts` — 8-neighbour grid-search optimizer
-- [x] `dto/recuperator-input.dto.ts`, `recuperator-result.dto.ts`
+- [x] `services/recuperator.service.ts` — 8-neighbour grid-search optimizer; optional `wallMaterial` → λ(T)/ε(T) via `MultilayerWallService`, returns `wallPropertyProfile`
+- [x] `dto/recuperator-input.dto.ts`, `recuperator-result.dto.ts`, `wall-property-point.dto.ts`
 - [x] `controllers/recuperator.controller.ts` → `POST /recuperator/calculate`
 
 ### Common utilities
@@ -315,13 +323,20 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 
 ---
 
-## Database — 0%
+## Database — ~40% (CMS)
 
-- [ ] Schema migrations
-- [ ] Data migration from legacy
-- [ ] Seed data
+- [x] TypeORM wired (`DatabaseModule`)
+- [x] CMS migrations (`admin_user`, `page`, `site_setting`)
+- [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (in-page + overflow info shells; retires `/info/materials/gases`)
+- [x] Single-admin JWT auth + password change
+- [x] Public/admin page + site-settings APIs
+- [x] Nest SSR HTML shell + nginx document routing
+- [x] SSR `#ssr-content` wrapped in `<noscript>` so info pages do not flash raw TeX/HTML before SPA boot
+- [x] SPA client updates `<title>` / meta description on navigation (`DocumentMeta` + `useCmsDocumentMeta`)
+- [ ] Scientific dataset migrations (still planned; see [`DATABASE_AND_VERSIONING.md`](../plans/DATABASE_AND_VERSIONING.md))
 
-Spec: [`STEP_05_DATABASE_MIGRATION.md`](STEP_05_DATABASE_MIGRATION.md)
+CMS API: [`docs/api/CMS_API_SPEC.md`](../api/CMS_API_SPEC.md)  
+Spec (legacy tables): [`STEP_05_DATABASE_MIGRATION.md`](STEP_05_DATABASE_MIGRATION.md)
 
 ---
 
@@ -372,26 +387,24 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 6.1** — refractory constants: `*.constants.ts` renames; `CALCULATION_CONSTANTS` / `BLEND_OPTIMIZER_CONSTANTS` single exports; `BlendOptimizerScenarios`; viscosity coefficients → `data/viscosity-parameters.data.ts`.
 - [x] **Phase 6.2** — viscosity enums split (`ViscosityModel` / `ViscosityModelType` / `ConfidenceLevel` / `ExtrapolationRisk` + `VISCOSITY_MODEL_NAMES`); `GlassViscosityModelDto` / `ConversionDirectionDto` → `enums/`; water-demand DTO uses `WorkabilityType`.
 - [x] **Phase 6.3** — refractory `interfaces/` multi-exports → `types/*.type.ts` + `*TypeGuards` static classes; structure baselines cleared for those files.
-- [x] **Phase 6.4** — refractory utils: VTF split; `ViableRangeFormatter`; `GlassComposition` + `InvalidCompositionError`; `CompositionCharacteristics` → `types/`; `GlassViscosityArrhenius`; `GlassViscosityIida`. Refractory `exportedFreeFunctions` baseline empty.
+- [x] **Phase 6.4** — refractory utils: VTF split; `ViableRangeFormatter`; `GlassComposition` + `InvalidCompositionError`; `CompositionCharacteristics` → `types/`; `GlassViscosityArrhenius`; `GlassViscosityIida`; **Nakamoto** structural α (`GlassViscosityNakamoto`, F→CaF₂ remap, 1100–2100 °C bounds, RefKeys `Nakamoto2007`/`2009`, Ch. 13). Refractory `exportedFreeFunctions` baseline empty.
+- [x] **Iida literature form** — Modal Surya OCR of Kekkonen/Liu/Kalicka; Ch. 13 rewrite to A(T)/E(T)+Bi* + Table 9 η₀ᵢ/αᵢ (Cr₂O₃); RefKeys `Iida2000`/`Kekkonen2012`/`Liu2019`/`Kalicka2009`; CMS `/info/.../iida` updated after code. Inventory: `tmp/reports/slag-viscosity-models/`.
+- [x] **Nakamoto CMS info** — `/info/materials/glasses/details/nakamoto-2009` (2009 extends 2007 structural α; α table, F remap; RefKeys `Nakamoto2009`/`Nakamoto2007`); old `…/nakamoto-2007` path retired; display name / warnings say Nakamoto 2009 (API enum remains `NAKAMOTO_2007`).
+- [ ] **Slag models + Slag Atlas melt examples** — roadmap step **2** [`SLAG_VISCOSITY_MODELS.md`](../plans/SLAG_VISCOSITY_MODELS.md); OCR/inventory in `tmp/reports/slag-viscosity-models/`; Iida + Nakamoto 2009 done. Slag Atlas pages: 353–354 (Riboud/Urbain methods), viscosity tables 358, 361, 375–380, 382–387, 389, 391–393, 395–396, performance 397. Remaining models:
+  - [ ] Classic Urbain (Kekkonen §3.1 Tables 3–4)
+  - [ ] Modified Urbain / Kondratiev (Kekkonen Table 5)
+  - [ ] Riboud (eqs 18–19)
+  - [ ] NPL Mills–Sridhar (eqs 21–23 + optical basicity)
+  - [ ] Ray–Pal (eqs 24–26)
+  - [ ] KTH / THERMOSLAG subset (Table 10; CaO–FenO–MgO–MnO–SiO₂; partial)
+  - [ ] Optional: Kalicka family Iida (a(T), b(T), Bcorr) — narrow family
+  - [ ] Optional: Liu stainless α\* pack (Table 7; 1600 °C only)
 - [x] **Phase 6.5** — refractory services/controller under 300: packing (`CPMCalibration` type + Furnas/resolve utils); mix-thermal private round helpers; shrinkage models/stages + constants; glass-viscosity model-selection/result-meta; blend-optimizer evaluate/expand/ranking; controller split into composition/packing/thermal (routes identical). File-length + packing structure baselines cleared.
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
-- [x] **Huber 2019 viscosity-of-gases → compound-data** — OCR’d `shared/processed/viscosity-gases/crc-huber-2019/`; source `shared/sources/viscosity-gases-huber-2019.json`; parser `compound_data.parsers.viscosity_gases` joins 35 CAS rows as `raw` viscosity/gas (null μ cells omitted; Air skipped). RefKey `Huber2019` only (2011 table not retained). Tests: `python/tests/compound_data/test_viscosity_gases.py`. Spec: [`COMPOUND_DATA_SPEC.md`](../scripts/COMPOUND_DATA_SPEC.md).
-- [x] **Gas-viscosity equation precision order** — Huber2019 MAPE ranks sources Perry8 → Yaws1999 → VDI2010 → White3 (`VISCOSITY_GAS_SOURCE_PRIORITY`); per-CAS `def` from `shared/sources/viscosity-gas-defaults.json` (35 compounds). Huber `raw` stores `bestEquation`, `mape_pct`, `max_abs_pct` (2 decimal %), `nCompared`. Report: `tmp/reports/python/compound-data/viscosity-equation-precision.json`. Tests: `test_viscosity_gas_priority.py`, `test_viscosity_gases.py`.
-- [x] **Transport μ uses viscosity `def`** — removed Sutherland hard-preference in `TransportService` / `CompoundFluidPropsService`; both call `CompoundPropertyResolver` so Huber-ranked defaults apply.
-- [x] **Mixture λ HE / Chung1988** — `TransportService.thermalConductivityMixResult` switches on Chung \(y=V_{c,m}/(6V)\): Hirschfelder–Eucken Form A (Mason–Saxena) for \(y<0.01\), Chung 1988 for \(y\ge 0.01\). Critical/dipole scalars on `CompoundValue`; molar volume \(V\) from `GasDensity` (not ideal gas); algorithm doc `docs/algorithms/thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md`; RefKey `Chung1988`.
-- [x] **Solid-phase thermo (Engine C)** — `CompoundValueBuilder.forSolid` (+ `CompoundSolidData`), optional `viscosity` / `thermalConductivity`, `entropy298` on `CompoundValue`; `CompoundPropertyResolver` H/S/G fall back from NASA to the Cp-integral path (`SolidThermoFromCp`, `SOLID_THERMO` constants). Test: `backend/test/unit/common/thermal/compound-properties/solid-compound-gibbs.spec.ts` (written; run in Docker). Doc: `docs/services/COMMON_THERMAL_LIBRARY.md`.
-- [x] **Helmholtz density (CoolProp)** — vendored `shared/sources/coolprop/` fluids + binary pairs + departure functions; compound-data `coolprop` keys (CAS attach via `coolprop_links`); `coolpropKey` on `CompoundValue` from `coolprop[0]`; density stack under `modules/thermodynamics/utils/density/` (`HelmholtzDensity`, `GasDensity`, …); wired into fluid/compound/mixture density paths. Algorithm: `docs/algorithms/thermodynamics/HELMHOLTZ_DENSITY.md`.
-- [x] **NIST IR 8209 residual + critical λ** — under `utils/conductivity/` (`CoolpropTransportData` / `CoolpropConductivity` / `CoolpropOlchowySengers`); dilute + residual + `simplified_Olchowy_Sengers` critical; pure \(\lambda=\lambda^0+\lambda^r+\lambda^{\mathrm{crit}}\) in `TransportService` / `CompoundFluidPropsService` with \(\rho\) from `GasDensity`. CoolProp `expression` residual / hardcoded critical deferred. Mixture λ remains HE/Chung (`utils/conductivity/`). Viscosity mixer: `utils/viscosity/WilkeViscosity`. RefKey `NISTIR8209`. Algorithm: `docs/algorithms/thermodynamics/NISTIR_8209_THERMAL_CONDUCTIVITY.md`.
-- [x] **Transport utils layout** — algorithm realisations split by property: `utils/density/`, `utils/conductivity/`, `utils/viscosity/`, plus shared `utils/chapman-enskog/` (Neufeld Ω, LJ combining).
-- [x] **Peng–Robinson density fallback** — when no CoolProp fluid, use PR from \(T_c,P_c,\omega\) (`criticalPressure` on `CompoundValue`); ideal gas only inside `IDEAL_GAS_DENSITY_LIMITS` (else throw); PR + Helmholtz/ideal-gas density constants live under `modules/thermodynamics/`. Algorithm: `docs/algorithms/thermodynamics/GAS_DENSITY.md`.
-- [x] **Chapman–Enskog μ + Eucken λ + Stockmayer** — shared Neufeld \(\Omega_D/\Omega_v\) + LJ combining in `utils/chapman-enskog/`; CE \(\mu\) (LJ/Stockmayer) and Poling `1.858e-3` binary \(D\) under `utils/viscosity/`; `stockmayerDelta` on `CompoundValue`; `TransportService` CE viscosity fallback and Eucken dilute \(\lambda\) after CE \(\mu\); `DiffusionService` thin orchestrator. Algorithm: `docs/algorithms/thermodynamics/CHAPMAN_ENSKOG_VISCOSITY.md`.
-- [x] **CoolProp dense μ + Chung mixture μ** — evaluable CoolProp `TRANSPORT.viscosity` (collision_integral / Rainwater–Friend / Batschinski–Hildebrand) via `GasViscosity`; mixture Wilke + Chung Δη below \(y\) switch, full Chung dense μ above; Poling Ch.9 E-table (not 10-3). `POST /thermodynamics/properties` passes `P_Pa` into `viscosityMix`. Algorithm: `docs/algorithms/thermodynamics/COOLPROP_CHUNG_VISCOSITY.md`.
-- [x] **Component registry formula keys** — `COMPONENT_PROPERTIES` / category maps keyed by chemical formula (`SiO2`, …) matching OxideCompositionDto; fixes silent no-op of refractoriness/liquidus/λ effects when API sent mixed-case formulas.
-- [x] **Component properties SRP split** — dataset → `data/component-properties.data.ts` (single `COMPONENT_PROPERTIES` export); helpers → `utils/component-properties.ts` (`ComponentProperties` static class); category result → `types/components-by-category.type.ts`. Old multi-export `data/component-properties.ts` removed.
-- [x] **Eutectic systems SRP split** — `data/eutectic-systems.data.ts` dataset only; `types/eutectic-system-point.type.ts`; `utils/eutectic-systems.ts` (`EutecticSystems`); repository uses static class.
-- [x] **Materials index cleanup** — single `ALL_MATERIALS` export in `data/all-materials.data.ts`; removed unused helpers / re-exports / `MATERIAL_COUNTS` from old `materials-index.ts`.
-- [x] **Furnace status + ROADMAP refresh** — mark STEP_02 / Furnace as superseded; ROADMAP module-map statuses match shipped thermo / combustion / recuperator / refractory.
+- Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
+- [x] **Condensation Nu (hybrid film)** — Nusselt / Kutateladze / Labuntsov (Incropera §10.7–10.8); `chen_condensation` retired; water auto + overrides; HTC UI. Docs: `HTC_04_FILM_CONDENSATION.md`.
+
 
 ### Medium priority
 
@@ -458,6 +471,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Review REST: sessions, geometry edits, Analyze→JobRunner, confirm, guidance heuristics
 - [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary)
 - [x] Unit tests: barycentric/retrace, draft resolve prefers rich candidate, binary axes, move/undo
+- [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm → `confirmed/` (no promote)
 - [ ] §12 cutover gate remaining: Analyze+reload in GUI end-to-end, NBS-backed extract, OCR zone re-query, LLM proposal apply, history diff
 - [ ] Delete host `phase_diagrams/cli` handlers and local diagram-review after cutover
 
@@ -465,17 +479,10 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 
 ### Ops / Nginx SSL (November 2026)
 
-- [x] `scripts/install-ssl-certs.sh` — issue / install / renew Let's Encrypt (Docker certbot) into `docker/nginx/ssl/{cert,key}.pem`; make targets `install-ssl-certs` / `renew-ssl-certs`; docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] `scripts/sync-vendor-env.sh` — pure bash (no host Python) so `make setup` matches Docker-first policy
-- [x] Make targets use Compose V2 plugin (`docker compose`) — no standalone `docker-compose` binary
-- [x] Unblocked tracking of `phase-equilibrium-{calphad,legacy-eutectic,legacy-diagram}.service.ts` (local `.git/info/exclude` had a bad `services/` rule that hid them from commits)
-- [x] Vite `allowedHosts` from `VITE_ALLOWED_HOSTS` (main frontend + source-extractor-ui; compose + env examples)
-- [x] Source Extractor UI back link to main app (`VITE_MAIN_APP_URL`)
-- [x] Home page: Materials/Processes section cards (icons + descriptions) link to hub sections; labels aligned with Processes hub (e.g. Multilayer wall, Thermal distribution)
-- [x] Nginx HTTPS enabled (`listen 443` + HTTP→HTTPS redirect); shared `app-locations.inc`; `make ssl-self-signed` for local certs
-- [x] `.env.production.example` for thermosolver.net (HTTPS); `make setup-production` copies it to `.env`
-- [x] Nginx entrypoint selects HTTP-only vs HTTPS from cert presence (no crash when `ssl/cert.pem` missing)
-- [x] `compose.production.yml` aligned with `compose.yml`: source-extractor + UI, SE env/volumes, nginx depends_on, OCR caches
+- [x] SSL + nginx HTTPS (`install-ssl-certs` / `ssl-self-signed`, entrypoint cert detect, `app-locations.inc`); docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
+- [x] Docker-first ops: Compose V2 plugin; bash `sync-vendor-env.sh`; `.env.production.example` + `setup-production`; `compose.production.yml` matches SE/UI/OCR
+- [x] Frontend/SE host wiring: `VITE_ALLOWED_HOSTS`, `VITE_MAIN_APP_*` brand/back-link; Materials/Processes home cards; ternary review atlas crop; phase-equilibrium services unblocked from local exclude
+- [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
 
 ---
 

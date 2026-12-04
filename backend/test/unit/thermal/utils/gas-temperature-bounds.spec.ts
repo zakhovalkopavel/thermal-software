@@ -29,7 +29,39 @@ describe('gas temperature bounds', () => {
     expect(entry.type).toBe(EquationTypeDto.wagner25);
     const Tb = CompoundGasBounds.boilingTemperatureFromVaporPressure(entry, 101325);
     expect(Tb).not.toBeNull();
-    expect(Tb!).toBeGreaterThan(370);
-    expect(Tb!).toBeLessThan(376);
+    expect(Tb!.T_K).toBeGreaterThan(370);
+    expect(Tb!.T_K).toBeLessThan(376);
+    expect(Tb!.extrapolated).toBe(false);
+  });
+
+  it('uses [Tb, widest ceiling] for NaCl gas at 1 atm from vapour pressure', () => {
+    const bounds = CompoundGasBounds.forCompound('sodium_chloride', 101325);
+    expect(bounds.capable).toBe(true);
+    expect(bounds.boilingPointSource).toBe('vaporPressure');
+    expect(bounds.Tmin_K!).toBeGreaterThan(1700);
+    expect(bounds.Tmin_K!).toBeLessThan(1750);
+    expect(bounds.Tmax_K!).toBeGreaterThan(bounds.Tmin_K!);
+    expect(bounds.Tmax_K!).toBeGreaterThanOrEqual(2000);
+  });
+
+  it('shifts NaCl Tb with pressure (not the 1 atm normal boiling point)', () => {
+    const atHalf = CompoundGasBounds.forCompound('sodium_chloride', 50662.5);
+    const atOne = CompoundGasBounds.forCompound('sodium_chloride', 101325);
+    const atTwo = CompoundGasBounds.forCompound('sodium_chloride', 202650);
+    expect(atHalf.boilingPointSource).toBe('vaporPressure');
+    expect(atTwo.boilingPointSource).toBe('vaporPressure');
+    expect(atHalf.Tmin_K!).toBeLessThan(atOne.Tmin_K!);
+    expect(atTwo.Tmin_K!).toBeGreaterThan(atOne.Tmin_K!);
+  });
+
+  it('marks isopropyl nitrate gas-capable from Cp alone (partial gas data)', () => {
+    const bounds = CompoundGasBounds.forCompound('isopropyl_nitrate', 101325);
+    expect(bounds.capable).toBe(true);
+    expect(bounds.message).toMatch(/Partial gas/i);
+    expect(bounds.Tmax_K).not.toBeNull();
+    expect(bounds.Tmax_K!).toBeLessThanOrEqual(1000);
   });
 });
+
+
+

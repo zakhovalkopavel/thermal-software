@@ -73,10 +73,22 @@ describe('GlassViscosityService — selectModel', () => {
 
   // ─── Not supported ─────────────────────────────────────────────────────────
 
-  it('IIDA primary + NAKAMOTO_2007 secondary for CaO-rich slag (CaO>30%, SiO₂<40%)', () => {
+  it('IIDA primary without Nakamoto secondary when CaF₂-eq < 5 mol%', () => {
     const s = service.selectModel({ CaO: 45, Al2O3: 35, SiO2: 18, MgO: 2 });
     expect(s.primary).toBe(ViscosityModel.IIDA);
-    expect(s.secondary).toBe(ViscosityModel.NAKAMOTO_2007);
+    expect(s.secondary).toBeUndefined();
+  });
+
+  it('NAKAMOTO_2007 primary when slag CaF₂-equivalent > 8 mol%', () => {
+    const s = service.selectModel({ CaO: 40, SiO2: 35, Al2O3: 10, CaF2: 15 });
+    expect(s.primary).toBe(ViscosityModel.NAKAMOTO_2007);
+    expect(s.secondary).toBe(ViscosityModel.IIDA);
+  });
+
+  it('NAKAMOTO_2007 primary when NaF provides CaF₂-equivalent > 8 mol%', () => {
+    // NaF → ½ CaF₂ eq; high NaF slag should route like high-CaF₂
+    const s = service.selectModel({ CaO: 40, SiO2: 30, Al2O3: 5, NaF: 25 });
+    expect(s.primary).toBe(ViscosityModel.NAKAMOTO_2007);
   });
 
   it('NOT_SUPPORTED for pure fluoride glass', () => {

@@ -135,5 +135,5 @@ All Dockerfiles follow security best practices:
 ---
 
 **Last Updated:** Feb 1, 2026  
-**Maintained by:** Thermal Software Team
+**Maintained by:** Pavlo Zakhovalko
 

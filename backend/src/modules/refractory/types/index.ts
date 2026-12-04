@@ -122,4 +122,5 @@ export type { VtfParameters } from './vtf-parameters.type';
 export type { LakatosIsokoms } from './lakatos-isokoms.type';
 export type { FluegelIsokoms } from './fluegel-isokoms.type';
 export type { SlagViscosityResult } from './slag-viscosity-result.type';
+export type { NakamotoFluorideRemapResult } from './nakamoto-fluoride-remap-result.type';
 export type { ModelSelectionResult } from './model-selection-result.type';

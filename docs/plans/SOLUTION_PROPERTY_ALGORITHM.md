@@ -1,6 +1,6 @@
 # Plan: Algorithm for predicting aqueous salt-solution properties
 
-Status: 🟣 research · Part of [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md) (roadmap phase 4) ·
+Status: 🟣 research · Part of [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md) (roadmap phase 3) ·
 Needs the sources listed in [`QUENCH_SOURCE_PICKLIST.md`](QUENCH_SOURCE_PICKLIST.md) ·
 Checked by [`SOLUTION_VERIFICATION_EXAMPLES.md`](SOLUTION_VERIFICATION_EXAMPLES.md) ·
 Feeds [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md)

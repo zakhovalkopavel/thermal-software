@@ -6,7 +6,7 @@ export type PureGasFormProps = {
   onGasesChange: (gases: Array<CompoundSelection | null>) => void;
   sweep: TemperatureSweep;
   onSweepChange: (sweep: TemperatureSweep) => void;
-  pressure_Pa: number | null;
+  pressure_atm: number | null;
   onPressureChange: (pressure: number | null) => void;
   boundsHint?: string | null;
   onCalculate: () => void;

@@ -1,4 +1,4 @@
-# Plan: Quench and heat-treatment engine (Roadmap phase 5)
+# Plan: Quench and heat-treatment engine (Roadmap phase 4)
 
 Status: 🔵 planned · Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
 Depends on [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md), the existing `thermal-distribution`

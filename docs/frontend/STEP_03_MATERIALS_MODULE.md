@@ -10,7 +10,7 @@
 
 ## Goal
 
-Create the single **Materials** module that hosts six sections — **Metals**, **Gases**, **Refractories**, **Raw materials**, **Glasses**, **Mineral compositions** — each self-contained (its own selection, conditions, calculation and charts), with a shared layout, shared catalogue API and a reusable `MaterialPicker`.
+Create the single **Materials** module that hosts seven sections — **Metals**, **Gases**, **Other materials**, **Refractories**, **Raw materials**, **Glasses**, **Mineral compositions** — each self-contained (its own selection, conditions, calculation and charts), with a shared layout, shared catalogue API and a reusable `MaterialPicker`.
 
 Material data already exists in the backend but most of it has **no list endpoint**. This step specifies read-only endpoints that expose the existing library data (allowed by the backend change policy in [README.md](README.md)), so the frontend never duplicates material tables.
 
@@ -390,7 +390,7 @@ export type MaterialPickerSelection = { kind: MaterialPickerKind; materialId: st
 
 ### 2.8 Temperature sweep (shared by Steps 4–7)
 
-`TemperatureSweepFields` renders the **Single T / Range** toggle, the unit (°C / K) and either one value or from / to / step. `toTemperatureGrid(sweep)` returns the list of temperatures in **K**, including both ends, and throws a validation message when the list would exceed `maxPoints` (default `TEMPERATURE_SWEEP.maxPoints = 40`). All °C ↔ K conversions go through `celsiusToKelvin` / `kelvinToCelsius` (`shared/utils/`; the offset exists only inside `celsiusToKelvin`); no offset is written inline. Each section converts back to °C only where an endpoint expects °C. This is unit handling only; no physics in the frontend.
+`TemperatureSweepFields` renders the **Single T / Range** toggle, the unit (°C / K) and either one value or from / to / step. Defaults use **°C**. Unit toggles round absolute boundaries (value / from / to) to integers; the user may still type floats by hand. `toTemperatureGrid(sweep)` returns the list of temperatures in **K**, including both ends. When the requested step would exceed `maxPoints` (default `TEMPERATURE_SWEEP.maxPoints = 100`), it uses an even grid of `maxPoints` instead and the form shows a warning with the effective step. All °C ↔ K conversions go through `celsiusToKelvin` / `kelvinToCelsius` (`shared/utils/`; the offset exists only inside `celsiusToKelvin`); no offset is written inline. Each section converts back to °C only where an endpoint expects °C. This is unit handling only; no physics in the frontend.
 
 ---
 
@@ -412,7 +412,7 @@ export type MaterialPickerSelection = { kind: MaterialPickerKind; materialId: st
 - [ ] `/materials` shows six section cards; tabs switch sections without full reload
 - [ ] `MaterialPicker` works for `metal`, `refractory`, `gas`, `library` (categories from E10), `mix-component` (E9) and for combined kinds (`['metal', 'refractory']`)
 - [ ] Catalogue requests are cached (one network call per list per session)
-- [ ] `toTemperatureGrid` returns K values including both ends and rejects sweeps above `maxPoints`
+- [x] `toTemperatureGrid` returns K values including both ends; over-`maxPoints` ranges auto-step with a form warning
 - [ ] One export per file; types mirror backend DTO field names
 
 ---
