@@ -23,6 +23,8 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   build: {
+    // Nest SSR (SSR_ASSET_MODE=static) reads dist/.vite/manifest.json for hashed assets.
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {

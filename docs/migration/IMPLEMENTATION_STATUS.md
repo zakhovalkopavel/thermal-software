@@ -485,6 +485,7 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
 - [x] SSL install/renew: relax `letsencrypt/` dir traverse after certbot so repo-root `docker compose build` is not blocked by `accounts/` `0700` — [`install-ssl-certs.sh`](../../scripts/install-ssl-certs.sh), [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
 - [x] SSL auto-renew: `--cron` flag + [`renew-ssl-certs-cron.sh`](../../scripts/renew-ssl-certs-cron.sh); `make install-ssl-renew-cron` / `renew-ssl-certs-cron` (logs `tmp/reports/ssl/`)
+- [x] `SSR_ASSET_MODE=static`: Vite `build.manifest`, frontend entrypoint build→preview on up/restart, nginx serves `/assets` from `frontend_dist` (fallback proxy for vite-dev)
 
 ---
 
