@@ -111,7 +111,7 @@ Track implementation against [README.md](README.md). Tick an item only when it w
 
 - [x] HTC / dimensionless with dynamic geometry fields (single gas, mixture, or liquid via catalogue `liquidsOnly`; "air" is not offered because the dimensionless endpoint returns 500 for it — backend bug awaiting approval) + body-geometry tab
 - [x] Recuperator (combustion from the Step 10 forms or handed off from Combustion; no solver-limit fields — the DTO has none besides the target length)
-- [x] Thermal distribution (criteria + at depth + profile + average; `plate`, `auto` and `V_over_A` are not offered — they need `halfThickness` / `V` / `A`, which the DTO rejects; ξ axis follows the backend: 0 = centre, 1 = surface)
+- [x] Thermal distribution (criteria + at depth + profile + average; `plate`, `auto` and `V_over_A` are not offered — they need `halfThickness` / `V` / `A`, which the DTO rejects; ξ axis follows the backend: 0 = centre, 1 = surface; material helper averages λ over T₀–T_c and fills a when available; picker = steels/alloys → pure metals → other solids → refractories)
 - [x] λ taken from a Materials item (metal or refractory at a chosen T; recuperator also takes ε)
 - [x] Charts: HTC (h vs w, Nu vs Re log-log), recuperator (counter-flow T, energy balance, flame T, velocities), thermal distribution (T(ξ), T(ξ) over time, T̄(τ))
 

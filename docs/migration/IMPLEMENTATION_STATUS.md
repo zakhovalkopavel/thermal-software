@@ -20,9 +20,9 @@
 | **Furnace** | — | Superseded — see Combustion (bed mode) + Thermodynamics; do not create `modules/furnace/` |
 | **Recuperator** | 100% | Implemented — 4 modules: combustion, metals, thermal-exchange, recuperator |
 | **Combustion** | 100% | `backend/src/modules/combustion/` — 4 modes (solid direct, two-step, fluid, kinetic bed) on one enthalpy/equilibrium core; hydrocarbon gases + MAP-gas preset |
-| **Metals** | 100% | `backend/src/modules/metals/` — poly λ/ε (`aisi_304`, `mild_steel`) + synthesized ASM dataset (`shared/processed/metal-data`, spline λ/Cp/CTE/ρ); optional `lambdaModel=kCT56` Chebyshev F(C,T) carbon-steel alternative; `GET /metals/list`; Abu-Eishah pure-metal λ joined into compound-data; spec [`METAL_DATA_SPEC.md`](../scripts/METAL_DATA_SPEC.md), algorithm [`KCT56_CARBON_STEEL_CONDUCTIVITY.md`](../algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md) |
+| **Metals** | 100% | `backend/src/modules/metals/` — poly λ/ε (`aisi_304`, `mild_steel`) + synthesized ASM dataset (`shared/processed/metal-data`, spline λ/Cp/CTE/ρ); optional `lambdaModel=kCT56` Chebyshev F(C,T) carbon-steel alternative; `GET /metals/list`; `GET /metals/thermal-properties/range-average`; Abu-Eishah pure-metal λ joined into compound-data; spec [`METAL_DATA_SPEC.md`](../scripts/METAL_DATA_SPEC.md), algorithm [`KCT56_CARBON_STEEL_CONDUCTIVITY.md`](../algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md) |
 | **Thermal Exchange** | 100% | `backend/src/modules/thermal-exchange/` — MultilayerWallService + RecuperatorHtcService |
-| **Thermal Distribution** | 100% | Fully implemented, 31 test suites, 602 tests passing |
+| **Thermal Distribution** | 100% | Fully implemented; material helper: select T, list materials with λ at T + ρ/Cp (carbon/low-alloy may use shared ρ=7850 kg/m³ when ASM omits density); Use applies λ and calculated a; picker = steels/alloys → pure metals → other solids |
 | **Thermophysical** | 0% | Not started |
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
@@ -194,6 +194,7 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 
 - [x] App shell, router, materials + processes hubs
 - [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions
+- [x] Thermal-distribution material helper — any solid with λ (steels/alloys → pure metals → other solids → refractories); λ̄ over T₀–T_c; fills a when ρ/Cp exist
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
 - [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages

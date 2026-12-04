@@ -26,14 +26,17 @@ Do **not** add `phase: 'solid'` to fluid or dimensionless DTOs.
 
 ## 2. Endpoints
 
-| Method | Path | Body | Result |
-|--------|------|------|--------|
+| Method | Path | Body / query | Result |
+|--------|------|--------------|--------|
 | `POST` | `/thermodynamics/solid/cp` | `{ compoundId, T_K }` | `Cp_J_kgK`, `molecularWeight_kg_mol`, `compoundId`, `T_K`, `validity?` |
 | `POST` | `/thermodynamics/solid/thermal-conductivity` | `{ compoundId, T_K }` | `lambda`, `compoundId`, `T_K`, `validity?` |
+| `POST` | `/thermodynamics/solid/range-average` | `{ compoundId, T0_K, T1_K }` | `lambda_WmK`, optional `specificHeat_JkgK`, `density_kgm3`, `thermalDiffusivity_m2s`, `notes?` |
+| `GET` | `/compounds/solid-conductors` | — | Catalogue of compounds with solid λ (`compoundId`, `name`, `formula`, `group`, `elemental`, `canComputeDiffusivity`) |
 | `GET` | `/compounds/:id/solid-bounds` | — | `capable`, `Tmin_K`, `Tmax_K`, `meltingPoint_K`, … |
 
-`thermal-conductivity` returns **400** when no solid λ equation is published for that compound.
+`thermal-conductivity` / `range-average` return **400** when no solid λ equation is published for that compound.
 Callers treat λ as optional (e.g. Other materials shows λ only when the call succeeds).
+`range-average` is used by thermal-distribution material lookup at the selected T (T0=T1); picker only offers rows with `canComputeDiffusivity` whose λ window covers T; Cp falls back to standard 298.15 K when the window has no Cp; ρ is the published solid standard density; UI fills `a = λ/(ρ·Cp)`.
 
 ---
 

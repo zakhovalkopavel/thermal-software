@@ -4,7 +4,14 @@ import type { MaterialListQuery } from '../types/material-list-query.type';
 export const MATERIALS_QUERY_KEYS = {
   metals: ['materials', 'metals'] as const,
   gases: ['materials', 'gases'] as const,
+  solidConductors: ['materials', 'compounds', 'solid-conductors'] as const,
   compoundSearch: ['materials', 'compounds', 'search'] as const,
+  metalRangeAverage: (material: string, T0_K: number, T1_K: number) =>
+    ['materials', 'metal-range-average', material, T0_K, T1_K] as const,
+  refractoryRangeAverage: (material: string, T0_K: number, T1_K: number) =>
+    ['materials', 'refractory-range-average', material, T0_K, T1_K] as const,
+  solidRangeAverage: (compoundId: string, T0_K: number, T1_K: number) =>
+    ['materials', 'solid-range-average', compoundId, T0_K, T1_K] as const,
   compoundGasBounds: ['materials', 'compounds', 'gas-bounds'] as const,
   compoundGasConstants: ['materials', 'compounds', 'gas-constants'] as const,
   compoundLiquidBounds: ['materials', 'compounds', 'liquid-bounds'] as const,

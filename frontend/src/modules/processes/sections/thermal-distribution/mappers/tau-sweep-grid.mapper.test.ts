@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { toTauSweepGrid } from './tau-sweep-grid.mapper';
 
 describe('thermal-distribution › tau-sweep-grid', () => {
-  it('spreads τ up to τ_max, skipping τ = 0', () => {
-    expect(toTauSweepGrid(600, 4)).toEqual([150, 300, 450, 600]);
+  it('spreads τ from 0 to τ_max inclusive', () => {
+    expect(toTauSweepGrid(600, 4)).toEqual([0, 200, 400, 600]);
   });
 
   it('rejects a missing end time and an invalid point count', () => {

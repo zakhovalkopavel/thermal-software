@@ -177,6 +177,24 @@ export class CompoundPropertyResolver {
     return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
   }
 
+  /** Average thermal conductivity λ [W/(m·K)] over [T1, T2]. */
+  thermalConductivityAverage(T1: number, T2: number, preferred?: PreferredApprox): number {
+    return this.thermalConductivityAverageResult(T1, T2, preferred).value;
+  }
+
+  thermalConductivityAverageResult(
+    T1: number,
+    T2: number,
+    preferred?: PreferredApprox,
+  ): EvaluationResult {
+    const bucket = this.compound.thermalConductivity;
+    if (!bucket?.values.length) {
+      return CompoundPropertyResolver.unavailable(0.5 * (T1 + T2), 'No viscosity/conductivity data');
+    }
+    const mid = 0.5 * (T1 + T2);
+    return EquationValidity.evaluateEquationAverage(resolveEntry(bucket, preferred, mid), T1, T2);
+  }
+
   // ─── Density ────────────────────────────────────────────────────────────────
 
   /**

@@ -137,7 +137,9 @@ missing Fe is filled as \(100-\Sigma\) when sum < 99.5 wt%.
 Match note in `why` brackets:
 `(same family tool; ElMD=0.031, L1=0.95 wt% [ΔCr=0.5%; ΔC=0.3%; ΔMn=0.15%])` —
 ElMD is the ranking metric; L1 and per-element `|Δwt%|` (largest first) are diagnostics only.
-Density not donor-filled.
+Density not donor-filled. For process diffusivity lookup, carbon / low-alloy / free-cutting /
+HSLA / merchant families may use a shared standard ρ = 7850 kg/m³ (and room-T Cp = 480 J/(kg·K)
+when no Cp series exists, e.g. poly `mild_steel`) — see `CARBON_STEEL_STANDARD_PROPERTIES`.
 
 **`points` are own measurements only — never a donor knot copy.** Donor is a link; consumers resolve the donor alloy and apply `scale` (default 1).
 

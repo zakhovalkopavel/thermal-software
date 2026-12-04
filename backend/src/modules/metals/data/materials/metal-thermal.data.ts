@@ -29,6 +29,8 @@ export const METAL_THERMAL_MATERIALS: MetalThermalEntry[] = [
       a:  9.705,
       b:  1.76e-2,
       c: -1.60e-6,
+      T_min_K: 300,
+      T_max_K: 1400,
     },
     emissivity: {
       // Oxidised AISI 304 surface (Incropera 7th ed., App. A)
@@ -49,6 +51,8 @@ export const METAL_THERMAL_MATERIALS: MetalThermalEntry[] = [
       b: -8.06e-4,
       c: -8.34e-5,
       d:  6.56e-8,
+      T_min_K: 273.15,
+      T_max_K: 1073.15,
     },
     emissivity: {
       // Iron-oxide scale surface (legacy recuperator.js line 1931)

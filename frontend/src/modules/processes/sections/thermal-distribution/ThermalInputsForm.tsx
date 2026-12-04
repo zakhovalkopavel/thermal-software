@@ -3,6 +3,8 @@ import { CalculateButton, EnumSelect } from '@/shared/ui/calc';
 import { AdvancedFields } from '../../components/AdvancedFields';
 import { MaterialPropertyLookup } from '../../components/MaterialPropertyLookup';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
+import { THERMAL_DISTRIBUTION_MATERIAL_PICKER_KINDS } from '../../constants/thermal-distribution-material-picker-kinds.constants';
+import { toMidTemperature_C } from '../../mappers/mid-temperature.mapper';
 import { THERMAL_FIELDS } from './constants/thermal-fields.constants';
 import { THERMAL_OPTIONS } from './constants/thermal-options.constants';
 import { THERMAL_SHAPES } from './constants/thermal-shapes.constants';
@@ -34,7 +36,22 @@ export function ThermalInputsForm({ draft, onChange, onSubmit, loading, error }:
       <Typography variant="subtitle2">Conditions and material</Typography>
       <NumberFieldGrid fields={THERMAL_FIELDS.main} values={draft.values} onChange={setValue} />
       {convective && <NumberFieldGrid fields={THERMAL_FIELDS.convective} values={draft.values} onChange={setValue} columns={1} />}
-      <MaterialPropertyLookup onApplyLambda={(lambda) => setValue('lambda', lambda)} />
+      <MaterialPropertyLookup
+        title="Take λ from material (a calculated)"
+        kinds={THERMAL_DISTRIBUTION_MATERIAL_PICKER_KINDS}
+        defaultTemperature_C={toMidTemperature_C(draft.values.T0, draft.values.Tc)}
+        onApplyLambda={(lambda) => setValue('lambda', lambda)}
+        onApplyLambdaAndDiffusivity={({ lambda_WmK, thermalDiffusivity_m2s }) =>
+          onChange({
+            ...draft,
+            values: {
+              ...draft.values,
+              lambda: lambda_WmK,
+              thermalDiffusivity: thermalDiffusivity_m2s,
+            },
+          })
+        }
+      />
       <EnumSelect
         label="Initial profile"
         value={draft.initialProfile}

@@ -1,1 +1,8 @@
-export type MaterialPickerKind = 'metal' | 'refractory' | 'gas' | 'library' | 'mix-component';
+export type MaterialPickerKind =
+  | 'metal'
+  | 'pure-metal'
+  | 'other-solid'
+  | 'refractory'
+  | 'gas'
+  | 'library'
+  | 'mix-component';

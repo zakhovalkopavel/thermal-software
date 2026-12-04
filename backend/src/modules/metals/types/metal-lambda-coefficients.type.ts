@@ -13,4 +13,7 @@ export type MetalLambdaCoefficients = {
   d?: number;
   /** Temperature unit for the polynomial argument. Default: 'C' */
   tempUnit?: 'K' | 'C';
+  /** Optional validity window for the λ fit [K] (catalogue / range-average filtering). */
+  T_min_K?: number;
+  T_max_K?: number;
 };

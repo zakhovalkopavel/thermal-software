@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { kelvinToCelsius } from '../../../../common/thermal/utils/temperature';
+import { RangeSampleGrid } from '../../../../common/utils/range-sample-grid';
 import { RefractoryThermalMaterial } from '../../enums/refractory-thermal-material.enum';
 import {
   REFRACTORY_THERMAL_MAP,
@@ -8,6 +9,9 @@ import {
 import { RefractoryProductSummaryDto } from '../../dto/refractory-products/refractory-product-summary.dto';
 import { RefractoryProductQueryDto } from '../../dto/refractory-products/refractory-product-query.dto';
 import { RefractoryProductResultDto } from '../../dto/refractory-products/refractory-product-result.dto';
+import { RefractoryRangeAverageQueryDto } from '../../dto/refractory-products/refractory-range-average-query.dto';
+import { RefractoryRangeAverageResultDto } from '../../dto/refractory-products/refractory-range-average-result.dto';
+import { REFRACTORY_RANGE_AVERAGE } from '../../constants/refractory-range-average.constants';
 
 /**
  * RefractoryThermalService
@@ -69,6 +73,33 @@ export class RefractoryThermalService {
       T_K:        dto.T_K,
       lambda_WmK: this.lambda(dto.material, dto.T_K),
       emissivity: this.emissivity(dto.material, dto.T_K),
+    };
+  }
+
+  /**
+   * Average λ over [T0_K, T1_K]. Product catalogue has no Cp/ρ — diffusivity omitted.
+   */
+  getRangeAverage(dto: RefractoryRangeAverageQueryDto): RefractoryRangeAverageResultDto {
+    const T_lo_K = Math.min(dto.T0_K, dto.T1_K);
+    const T_hi_K = Math.max(dto.T0_K, dto.T1_K);
+    const samples = RangeSampleGrid.temperatures_K(
+      T_lo_K,
+      T_hi_K,
+      REFRACTORY_RANGE_AVERAGE.SAMPLE_COUNT,
+    );
+    const lambdas = samples.map((T_K) => this.lambda(dto.material, T_K));
+    const lambda_WmK = RangeSampleGrid.mean(lambdas);
+    if (lambda_WmK === undefined) {
+      throw new BadRequestException(
+        `No λ samples in [${T_lo_K}, ${T_hi_K}] K for refractory: ${dto.material}`,
+      );
+    }
+    return {
+      material: dto.material,
+      T_lo_K,
+      T_hi_K,
+      lambda_WmK,
+      notes: ['Thermal diffusivity omitted (refractory catalogue has no Cp/ρ)'],
     };
   }
 }
