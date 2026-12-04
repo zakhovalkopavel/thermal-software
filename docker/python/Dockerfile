@@ -133,7 +133,8 @@ RUN pip install --no-cache-dir \
       "pydantic-settings>=2.0" \
       "sse-starlette>=2.0" \
       "python-multipart>=0.0.9" \
-      "httpx>=0.27"
+      "httpx>=0.27" \
+      "PyJWT>=2.8"
 
 # App adapters + vendor libraries (baked into the image for production; still overridable by compose mounts in dev)
 COPY python/src/ /app/src/

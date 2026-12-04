@@ -127,6 +127,24 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
           typography: 'caption',
           color: 'text.secondary',
         },
+        '& .cms-about-name': {
+          mt: '1.25rem',
+          mb: 0.35,
+          fontSize: '1.35rem',
+          fontWeight: 650,
+          lineHeight: 1.3,
+        },
+        '& .cms-about-role': {
+          mt: 0,
+          mb: 0.5,
+          fontWeight: 600,
+          color: 'text.primary',
+        },
+        '& .cms-about-tagline': {
+          mt: 0,
+          mb: 1.25,
+          color: 'text.secondary',
+        },
         '& figure.cms-about-photo': {
           float: { xs: 'none', sm: 'left' },
           m: { xs: '0 auto 1.25rem', sm: '1.25rem 1.25rem 1.25rem 0' },

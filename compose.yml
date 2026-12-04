@@ -210,6 +210,8 @@ services:
       SE_LLM_PROVIDER: ${SE_LLM_PROVIDER}
       SE_LLM_MODEL: ${SE_LLM_MODEL}
       SE_LLM_API_KEY: ${SE_LLM_API_KEY}
+      # Nest admin JWT (same secret) — gates SE mutating APIs.
+      JWT_SECRET: ${JWT_SECRET}
       DISPLAY: ${DISPLAY}
       QT_X11_NO_MITSHM: ${QT_X11_NO_MITSHM}
       XAUTHORITY: /root/.Xauthority

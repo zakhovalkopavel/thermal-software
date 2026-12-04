@@ -4,7 +4,7 @@ export const APP_NAV = [
   { path: '/processes', label: 'Processes', end: false },
   { path: '/overview', label: 'Overview', end: true },
   { path: '/roadmap', label: 'Roadmap', end: true },
-  { path: '/about', label: 'About', end: true },
+  { path: '/about', label: 'About me', end: true },
   { path: '/backstory', label: 'Backstory', end: true },
 ] as const;
 
