@@ -186,8 +186,10 @@ Resolution: `SolidCompoundResolve.fromId` → `CompoundValueBuilder.forSolid` �
 |--------|----------|
 | `getCp(dto)` | `POST /thermodynamics/solid/cp` |
 | `getThermalConductivity(dto)` | `POST /thermodynamics/solid/thermal-conductivity` |
+| `getRangeAverage(dto)` | `POST /thermodynamics/solid/range-average` |
 
 Bounds for UI temperature windows: `GET /compounds/:id/solid-bounds` (`CompoundSolidBounds`).
+Solid-λ catalogue for process pickers: `GET /compounds/solid-conductors` (includes `canComputeDiffusivity` when ρ and Cp exist for a = λ/(ρ·Cp)).
 
 ---
 

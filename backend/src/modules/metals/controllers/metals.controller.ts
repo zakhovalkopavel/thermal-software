@@ -1,14 +1,20 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { MetalThermalService } from '../services/metal-thermal.service';
+import { MetalRangeAverageService } from '../services/metal-range-average.service';
 import { MetalThermalQueryDto } from '../dto/metal-thermal-query.dto';
 import { MetalThermalResultDto } from '../dto/metal-thermal-result.dto';
 import { MetalSummaryDto } from '../dto/metal-summary.dto';
+import { MetalRangeAverageQueryDto } from '../dto/metal-range-average-query.dto';
+import { MetalRangeAverageResultDto } from '../dto/metal-range-average-result.dto';
 
 @ApiTags('metals')
 @Controller('metals')
 export class MetalsController {
-  constructor(private readonly metalThermalService: MetalThermalService) {}
+  constructor(
+    private readonly metalThermalService: MetalThermalService,
+    private readonly metalRangeAverageService: MetalRangeAverageService,
+  ) {}
 
   @Get('list')
   @ApiTags('materials')
@@ -33,5 +39,14 @@ export class MetalsController {
   @ApiOkResponse({ type: MetalThermalResultDto })
   getThermalProperties(@Query() dto: MetalThermalQueryDto): MetalThermalResultDto {
     return this.metalThermalService.getThermalProperties(dto);
+  }
+
+  @Get('thermal-properties/range-average')
+  @ApiOperation({
+    summary: 'Average λ (and optional Cp / ρ → a) over [T0_K, T1_K]',
+  })
+  @ApiOkResponse({ type: MetalRangeAverageResultDto })
+  getRangeAverage(@Query() dto: MetalRangeAverageQueryDto): MetalRangeAverageResultDto {
+    return this.metalRangeAverageService.getRangeAverage(dto);
   }
 }

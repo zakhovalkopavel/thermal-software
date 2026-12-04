@@ -87,7 +87,7 @@ Shared inputs: `bcType` (`BC_I` \| `BC_III`), `Tc`, `T0`, `tau`, `lambda`, `ther
 | Profile | `POST` | `/thermal-distribution/temperature/profile` | T(ξ) for `relativeDepths[]` |
 | Average | `POST` | `/thermal-distribution/temperature/average` | volume-average T |
 
-Material helper: "Take λ from material" — pick a metal or refractory and a temperature; λ is fetched from the Materials endpoints and filled into `lambda` (thermal diffusivity still entered by the user).
+Material helper: "Take λ from material (a calculated)" — user selects lookup temperature T; picker order is steels/alloys → pure metals → other solids. Only materials with λ published at that T **and** standard ρ and Cp appear. Use applies conductivity λ at T and fills diffusivity as calculated a = λ/(ρ·Cp) (ρ/Cp at T when available, otherwise standard) in one form update. λ and a fields stay editable for manual overrides.
 
 Charts:
 
@@ -95,7 +95,7 @@ Charts:
 |-------|-----------|---------------|
 | Temperature profile T(ξ) | `XYLineChart` | x = relative depth ξ (0 = surface, 1 = centre); y = T; horizontal plot lines at `Tc` (medium) and `T0` (initial) |
 | Profiles over time | `XYLineChart` | same axes; one series per τ in a user list (e.g. 5 values), requested in parallel — shows the heating front moving inward |
-| Average T vs time | `XYLineChart` | x = τ (sweep, ≤ 30 points) ; y = volume-average T from `temperature/average` |
+| Average T vs time | `XYLineChart` | x = τ from 0 to τ_max (sweep, ≤ 30 points); y = volume-average T from `temperature/average` |
 | Criteria | cards (Bi, Fo) — no chart |
 
 ---

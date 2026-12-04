@@ -162,17 +162,20 @@ backend/src/modules/compounds/dto/
 ├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
 ├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
 ├── compound-search-hit.dto.ts               CompoundSearchHitDto
-└── compound-search-query.dto.ts             CompoundSearchQueryDto
+├── compound-search-query.dto.ts             CompoundSearchQueryDto
+└── solid-conductor-summary.dto.ts           SolidConductorSummaryDto (`GET /compounds/solid-conductors`)
 
 backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPERTIES_API_SPEC.md)
 ├── solid-property-input.dto.ts              SolidPropertyInputDto
 ├── solid-cp-result.dto.ts                   SolidCpResultDto
-└── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
+├── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
+└── solid-range-average-*.dto.ts             SolidRangeAverageInputDto / SolidRangeAverageResultDto
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto
 ├── metal-thermal-query.dto.ts               MetalThermalQueryDto (`lambdaModel?`)
-└── metal-thermal-result.dto.ts              MetalThermalResultDto
+├── metal-thermal-result.dto.ts              MetalThermalResultDto
+└── metal-range-average-*.dto.ts             MetalRangeAverageQueryDto / MetalRangeAverageResultDto
 
 backend/src/modules/metals/enums/
 ├── metal-material.enum.ts                   MetalMaterial

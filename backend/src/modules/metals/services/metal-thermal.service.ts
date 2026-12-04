@@ -11,6 +11,7 @@ import { KCT56_CONDUCTIVITY } from '../constants/kct56-conductivity.constants';
 import { MetalDataset } from '../utils/metal-dataset';
 import { MetalSeriesPoints } from '../utils/metal-series-points';
 import { Kct56Conductivity } from '../utils/kct56-conductivity';
+import { SteelDiffusivityEligibility } from '../utils/steel-diffusivity-eligibility';
 import { MetalAlloyRecord } from '../types/metal-alloy-record.type';
 
 const TABLE_PROPS = [
@@ -91,31 +92,59 @@ export class MetalThermalService {
 
   /** Catalogue: poly overrides first, then every synthesized alloy. */
   listMaterials(): MetalSummaryDto[] {
-    const poly = METAL_THERMAL_MATERIALS.map(entry => ({
-      materialId: entry.materialId,
-      name: entry.name,
-      description: entry.description,
-      group: 'steel',
-      family: entry.materialId === MetalMaterial.AISI_304 ? 'stainless' : 'carbon',
-      availableProperties: ['thermalConductivity', 'emissivity'],
-      hasDonorFill: false,
-      emissivityRange_K: {
-        min: entry.emissivity.T_min_K,
-        max: entry.emissivity.T_max_K,
-      },
-    }));
+    const poly = METAL_THERMAL_MATERIALS.map(entry => {
+      const availableProperties = ['thermalConductivity', 'emissivity'];
+      const family = entry.materialId === MetalMaterial.AISI_304 ? 'stainless' : 'carbon';
+      return {
+        materialId: entry.materialId,
+        name: entry.name,
+        description: entry.description,
+        group: 'steel',
+        family,
+        availableProperties,
+        hasDonorFill: false,
+        canComputeDiffusivity: SteelDiffusivityEligibility.canCompute(availableProperties, family),
+        emissivityRange_K: {
+          min: entry.emissivity.T_min_K,
+          max: entry.emissivity.T_max_K,
+        },
+        lambdaRange_K:
+          entry.lambda.T_min_K !== undefined && entry.lambda.T_max_K !== undefined
+            ? { min: entry.lambda.T_min_K, max: entry.lambda.T_max_K }
+            : undefined,
+      };
+    });
 
     const index = MetalDataset.loadIndex();
-    const alloys = Object.entries(index.materials).map(([id, meta]) => ({
-      materialId: id,
-      name: meta.name,
-      description: `${meta.group}${meta.family ? ` / ${meta.family}` : ''}`,
-      group: meta.group,
-      family: meta.family ?? undefined,
-      availableProperties: meta.availableProperties,
-      hasDonorFill: meta.hasDonorFill,
-      emissivityRange_K: undefined,
-    }));
+    const alloys = Object.entries(index.materials).map(([id, meta]) => {
+      const summary: MetalSummaryDto = {
+        materialId: id,
+        name: meta.name,
+        description: `${meta.group}${meta.family ? ` / ${meta.family}` : ''}`,
+        group: meta.group,
+        family: meta.family ?? undefined,
+        availableProperties: meta.availableProperties,
+        hasDonorFill: meta.hasDonorFill,
+        canComputeDiffusivity: SteelDiffusivityEligibility.canCompute(
+          meta.availableProperties,
+          meta.family,
+        ),
+        emissivityRange_K: undefined,
+      };
+      if (meta.availableProperties.includes('thermalConductivity')) {
+        const alloy = MetalDataset.loadAlloy(id);
+        if (alloy) {
+          const knots = MetalSeriesPoints.effective(alloy, 'thermalConductivity');
+          if (knots.length) {
+            summary.lambdaRange_K = {
+              min: knots[0].T_K,
+              max: knots[knots.length - 1].T_K,
+            };
+          }
+        }
+      }
+      return summary;
+    });
 
     return [...poly, ...alloys];
   }

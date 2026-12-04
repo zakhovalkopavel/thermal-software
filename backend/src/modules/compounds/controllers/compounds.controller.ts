@@ -2,6 +2,7 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CompoundBoundsService } from '../services/compound-bounds.service';
 import { CompoundSearchService } from '../services/compound-search.service';
+import { CompoundSolidConductorsService } from '../services/compound-solid-conductors.service';
 import { CompoundGasBoundsDto } from '../dto/compound-gas-bounds.dto';
 import { CompoundGasBoundsQueryDto } from '../dto/compound-gas-bounds-query.dto';
 import { CompoundGasConstantsDto } from '../dto/compound-gas-constants.dto';
@@ -11,6 +12,7 @@ import { CompoundSolidBoundsDto } from '../dto/compound-solid-bounds.dto';
 import { CompoundIdParamDto } from '../dto/compound-id-param.dto';
 import { CompoundSearchHitDto } from '../dto/compound-search-hit.dto';
 import { CompoundSearchQueryDto } from '../dto/compound-search-query.dto';
+import { SolidConductorSummaryDto } from '../dto/solid-conductor-summary.dto';
 
 @ApiTags('compounds')
 @Controller('compounds')
@@ -18,6 +20,7 @@ export class CompoundsController {
   constructor(
     private readonly searchService: CompoundSearchService,
     private readonly boundsService: CompoundBoundsService,
+    private readonly solidConductorsService: CompoundSolidConductorsService,
   ) {}
 
   @Get('search')
@@ -25,6 +28,17 @@ export class CompoundsController {
   @ApiOkResponse({ type: [CompoundSearchHitDto] })
   search(@Query() query: CompoundSearchQueryDto): CompoundSearchHitDto[] {
     return this.searchService.search(query.q, query.limit, query.gasesOnly, query.liquidsOnly);
+  }
+
+  @Get('solid-conductors')
+  @ApiOperation({
+    summary:
+      'Catalogue of compounds that publish solid thermal conductivity λ '
+      + '(pure metals and other solids; for process material pickers)',
+  })
+  @ApiOkResponse({ type: [SolidConductorSummaryDto] })
+  listSolidConductors(): SolidConductorSummaryDto[] {
+    return this.solidConductorsService.list();
   }
 
   @Get(':id/gas-bounds')

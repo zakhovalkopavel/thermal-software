@@ -28,4 +28,16 @@ export class MetalSummaryDto {
     description: 'Emissivity validity range [K] when ε is defined',
   })
   emissivityRange_K?: TemperatureRangeDto;
+
+  @ApiPropertyOptional({
+    type: TemperatureRangeDto,
+    description: 'Thermal conductivity validity range [K] when λ is available',
+  })
+  lambdaRange_K?: TemperatureRangeDto;
+
+  @ApiPropertyOptional({
+    description:
+      'True when λ, ρ, and Cp are available so thermal diffusivity a = λ/(ρ·Cp) can be computed',
+  })
+  canComputeDiffusivity?: boolean;
 }

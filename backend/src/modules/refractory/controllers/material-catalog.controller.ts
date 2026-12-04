@@ -14,6 +14,8 @@ import { MixComponentCatalogService } from '../services/catalog/mix-component-ca
 import { RefractoryProductSummaryDto } from '../dto/refractory-products/refractory-product-summary.dto';
 import { RefractoryProductQueryDto } from '../dto/refractory-products/refractory-product-query.dto';
 import { RefractoryProductResultDto } from '../dto/refractory-products/refractory-product-result.dto';
+import { RefractoryRangeAverageQueryDto } from '../dto/refractory-products/refractory-range-average-query.dto';
+import { RefractoryRangeAverageResultDto } from '../dto/refractory-products/refractory-range-average-result.dto';
 import { MaterialListQueryDto } from '../dto/material-catalog/material-list-query.dto';
 import { MaterialIdParamDto } from '../dto/material-catalog/material-id-param.dto';
 import { MaterialGroupRouteParamDto } from '../dto/material-catalog/material-group-route-param.dto';
@@ -54,6 +56,18 @@ export class MaterialCatalogController {
   @ApiBadRequestResponse({ description: 'Unknown material or invalid T_K' })
   getRefractoryProductProperties(@Query() query: RefractoryProductQueryDto): RefractoryProductResultDto {
     return this.refractoryThermalService.getProperties(query);
+  }
+
+  @Get('refractories/properties/range-average')
+  @ApiOperation({
+    summary: 'Average λ over [T0_K, T1_K] (Cp/ρ not in product catalogue — a omitted)',
+  })
+  @ApiOkResponse({ type: RefractoryRangeAverageResultDto })
+  @ApiBadRequestResponse({ description: 'Unknown material or invalid temperatures' })
+  getRefractoryRangeAverage(
+    @Query() query: RefractoryRangeAverageQueryDto,
+  ): RefractoryRangeAverageResultDto {
+    return this.refractoryThermalService.getRangeAverage(query);
   }
 
   @Get('materials')

@@ -4,8 +4,12 @@ import type { CompoundLiquidBounds } from '../types/compound-liquid-bounds.type'
 import type { CompoundSearchHit } from '../types/compound-search-hit.type';
 import type { CompoundSolidBounds } from '../types/compound-solid-bounds.type';
 import type { GasCompoundConstants } from '../types/gas-compound-constants.type';
+import type { SolidConductorSummary } from '../types/solid-conductor-summary.type';
 
 export const compoundsApi = {
+  listSolidConductors: async (): Promise<SolidConductorSummary[]> =>
+    (await api.get<SolidConductorSummary[]>('/compounds/solid-conductors')).data,
+
   search: async (params: {
     q: string;
     limit?: number;

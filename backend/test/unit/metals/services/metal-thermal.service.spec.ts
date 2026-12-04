@@ -76,7 +76,39 @@ describe('MetalThermalService', () => {
     it('AISI_304 - emissivity range equals the data T_min_K / T_max_K', () => {
       const aisi = service.listMaterials().find(m => m.materialId === MetalMaterial.AISI_304);
       expect(aisi?.emissivityRange_K).toEqual({ min: 600, max: 1400 });
+      expect(aisi?.lambdaRange_K).toEqual({ min: 300, max: 1400 });
       expect(aisi?.name).toBe('AISI 304 stainless steel');
+    });
+
+    it('publishes lambdaRange_K for table alloys with thermal conductivity', () => {
+      const steel = service.listMaterials().find(m => m.materialId === 'sae-1008');
+      expect(steel?.availableProperties).toEqual(expect.arrayContaining(['thermalConductivity']));
+      expect(steel?.lambdaRange_K?.min).toBeLessThan(steel?.lambdaRange_K?.max ?? 0);
+    });
+
+    it('marks canComputeDiffusivity when λ+Cp+ρ exist, or carbon/low-alloy can use shared ρ', () => {
+      const stainlessPoly = service.listMaterials().find(m => m.materialId === MetalMaterial.AISI_304);
+      expect(stainlessPoly?.canComputeDiffusivity).toBe(false);
+
+      const mildPoly = service.listMaterials().find(m => m.materialId === MetalMaterial.MILD_STEEL);
+      expect(mildPoly?.canComputeDiffusivity).toBe(true);
+
+      const carbonNoDensity = service.listMaterials().find(
+        m =>
+          m.family === 'carbon'
+          && m.availableProperties?.includes('thermalConductivity')
+          && m.availableProperties?.includes('specificHeat')
+          && !m.availableProperties?.includes('density'),
+      );
+      expect(carbonNoDensity?.canComputeDiffusivity).toBe(true);
+
+      const withAll = service.listMaterials().find(
+        m =>
+          m.availableProperties?.includes('thermalConductivity')
+          && m.availableProperties?.includes('specificHeat')
+          && m.availableProperties?.includes('density'),
+      );
+      expect(withAll?.canComputeDiffusivity).toBe(true);
     });
   });
 

@@ -19,6 +19,7 @@
 |--------|------|----------------|-------------|
 | GET | `/list` | `MetalThermalService.listMaterials` | Poly grades + all synthesized alloys |
 | GET | `/thermal-properties?material=&T_K=&lambdaModel=` | `MetalThermalService.getThermalProperties` | λ (+ Cp / CTE / ρ / ε when available); optional `lambdaModel=kCT56` |
+| GET | `/thermal-properties/range-average?material=&T0_K=&T1_K=` | `MetalRangeAverageService.getRangeAverage` | Average λ (and optional Cp / ρ → a) over a temperature window |
 
 ---
 

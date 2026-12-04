@@ -8,7 +8,14 @@ export const THERMAL_FIELDS = {
     { key: 'T0', label: 'Initial T₀', unit: '°C', required: true },
     { key: 'tau', label: 'Time τ', unit: 's', min: 0, required: true },
     { key: 'lambda', label: 'Conductivity λ', unit: 'W/(m·K)', min: 0, required: true },
-    { key: 'thermalDiffusivity', label: 'Diffusivity a', unit: 'm²/s', min: 0, required: true },
+    {
+      key: 'thermalDiffusivity',
+      label: 'Diffusivity a',
+      unit: 'm²/s',
+      min: 0,
+      required: true,
+      helperText: 'Calculated as a = λ/(ρ·Cp) when taken from material',
+    },
   ] satisfies NumberFieldSpec<ThermalFieldKey>[],
   convective: [{ key: 'alpha', label: 'Heat-transfer coefficient α', unit: 'W/(m²·K)', min: 0, required: true }] satisfies NumberFieldSpec<ThermalFieldKey>[],
   parabolic: [
