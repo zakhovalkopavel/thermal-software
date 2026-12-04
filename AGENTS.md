@@ -140,17 +140,23 @@ constants (chemical-formula exception documented in that file).
 Python (`docs/PYTHON_CODE_STANDARDS.md`): `snake_case` files, `PascalCase` classes, `@dataclass` for
 data shapes, type hints, SRP.
 
-## 7. Tests — ALWAYS inside Docker
+## 7. Tests, build, and typecheck — ALWAYS inside Docker
 
-- **Never** run `npm test`, `jest`, `pytest`, etc. on the host. Run inside the container:
+- **Never** run Node/Python tooling on the host (`npm test`, `jest`, `pytest`, `tsc`, `npx tsc`,
+  `npm run build`, `nest build`, `eslint`, etc.). Always use the container:
   - `docker compose exec backend npm run test`
   - `docker compose exec backend npm run test:cov` (output → `tmp/reports/tests/`)
   - `docker compose exec backend npm run test:e2e`
+  - `docker compose exec backend npm run build` (Nest → `backend/dist/` only)
+  - `docker compose exec backend npx tsc -p tsconfig.json --noEmit` (typecheck; **must** use `--noEmit`)
+  - `docker compose exec backend npx tsc -p tsconfig.scripts.json --noEmit`
   - production stack: `docker compose -f compose.production.yml exec backend npm run test`
-- Never configure CI to install Node on the runner and run `npm test` directly
-  (CI uses `docker compose run --rm backend npm run test:cov`).
+- **Never** run bare `tsc` / `tsc <file.ts>` (host or container). That emits `.js` / `.d.ts` /
+  `.js.map` beside sources. Real emit belongs only in `backend/dist/` via `npm run build`.
+- Never configure CI to install Node on the runner and run `npm test` / `tsc` directly
+  (CI uses `docker compose run --rm backend …`).
 - Unit tests live in `backend/test/unit/`, ≥ 80 % coverage. See `docs/TEST_SPECIFICATION.md` and
-  `docs/SERVICE_TEST_SPEC.md`.
+  `docs/SERVICE_TEST_SPEC.md`. Full text: `docs/CONVENTIONS.md` § Tests / build must run inside Docker.
 
 ## 8. Secrets, reports, and generated files
 
@@ -208,5 +214,5 @@ Convention docs by domain (read the ones that apply):
 - [ ] No magic numbers — named constants or references
 - [ ] No secrets in code; reports written to `tmp/reports/`
 - [ ] **OCR:** final dataset text from Surya/`page-ocr`; pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
-- [ ] Tests written and run **inside Docker**
+- [ ] Tests, build, and typecheck run **inside Docker** (no host `tsc` / `npm run build`)
 - [ ] Docs updated per §9 and `docs/migration/IMPLEMENTATION_STATUS.md` updated in the same change

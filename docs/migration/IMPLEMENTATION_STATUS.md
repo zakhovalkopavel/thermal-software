@@ -482,6 +482,7 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] SSL + nginx HTTPS (`install-ssl-certs` / `ssl-self-signed`, entrypoint cert detect, `app-locations.inc`); docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
 - [x] Docker-first ops: Compose V2 plugin; bash `sync-vendor-env.sh`; `.env.production.example` + `setup-production`; `compose.production.yml` matches SE/UI/OCR
 - [x] Frontend/SE host wiring: `VITE_ALLOWED_HOSTS`, `VITE_MAIN_APP_*` brand/back-link; Materials/Processes home cards; ternary review atlas crop; phase-equilibrium services unblocked from local exclude
+- [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
 
 ---
 
