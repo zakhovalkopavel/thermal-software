@@ -90,13 +90,16 @@ services:
 ### Frontend Routes (/)
 ```
 http://localhost/             → backend SSR shell (`/ssr/…`) then SPA boot
-http://localhost/assets/*     → frontend Vite (`/assets/*`)
-http://localhost/brand/*      → frontend Vite public brand art (`/brand/*`)
-http://localhost/favicon.ico  → frontend public favicon (logo)
-http://localhost/src/*        → frontend Vite HMR modules
+http://localhost/assets/*     → `frontend_dist` via nginx (static); else proxy to frontend
+http://localhost/brand/*      → same (public brand art from build `public/`)
+http://localhost/favicon.ico  → same
+http://localhost/src/*        → frontend Vite HMR (`SSR_ASSET_MODE=vite-dev`)
 ```
 
-**Document HTML** is served via Nest SSR; **Vite/static asset prefixes** (`src`, `@vite`, `assets`, `brand`, `favicon.ico`, …) proxy to the frontend container.
+**Document HTML** is Nest SSR. With `SSR_ASSET_MODE=static`, `make up` / `make restart` run
+`frontend/scripts/docker-entrypoint.sh`: `npm run build` → `vite preview`, fill
+`frontend_dist` (manifest for Nest + files for nginx). `vite-dev` skips the build and
+proxies `/src`, `/@vite`, … to the Vite container.
 
 ### Backend API Routes (/api/v1)
 ```

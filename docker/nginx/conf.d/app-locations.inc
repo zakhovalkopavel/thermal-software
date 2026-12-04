@@ -82,9 +82,45 @@ location /source-extractor/ {
     proxy_buffering off;
 }
 
-# Vite / SPA assets stay on the frontend container (dev HMR + production assets).
-# `brand/` is public static art (favicon, header/footer backgrounds) under frontend/public.
-location ~ ^/(src|@vite|@react-refresh|@fs|@id|node_modules|assets|brand|vite\.svg|favicon\.ico)(/|$) {
+# Built SPA files live on frontend_dist → /usr/share/nginx/html (SSR_ASSET_MODE=static).
+# If missing (vite-dev / empty volume), fall through to the frontend container.
+location ^~ /assets/ {
+    root /usr/share/nginx/html;
+    try_files $uri @frontend_vite;
+    expires 7d;
+    add_header Cache-Control "public";
+}
+
+location ^~ /brand/ {
+    root /usr/share/nginx/html;
+    try_files $uri @frontend_vite;
+}
+
+location = /favicon.ico {
+    root /usr/share/nginx/html;
+    try_files $uri @frontend_vite;
+}
+
+location = /vite.svg {
+    root /usr/share/nginx/html;
+    try_files $uri @frontend_vite;
+}
+
+# Vite HMR / module graph (SSR_ASSET_MODE=vite-dev).
+location ~ ^/(src|@vite|@react-refresh|@fs|@id|node_modules)(/|$) {
+    proxy_pass http://frontend_dev;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_buffering off;
+    proxy_read_timeout 60s;
+}
+
+location @frontend_vite {
     proxy_pass http://frontend_dev;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;

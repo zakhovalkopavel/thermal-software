@@ -138,7 +138,7 @@ JWT_REFRESH_SECRET=CHANGE_THIS
 JWT_REFRESH_EXPIRES_IN=7d
 # Optional first-boot admin password (CMS). Blank → random; also via make setup-secrets
 ADMIN_PASSWORD=
-SSR_ASSET_MODE=
+SSR_ASSET_MODE=   # vite-dev | static (empty → from NODE_ENV; production compose uses static)
 ```
 
 `JWT_SECRET` is also passed into the `source-extractor` service so SE can verify the same Nest
