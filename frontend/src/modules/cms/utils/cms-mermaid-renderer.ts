@@ -14,7 +14,8 @@ export class CmsMermaidRenderer {
     if (!initialized) {
       mermaid.initialize({
         startOnLoad: false,
-        securityLevel: 'strict',
+        // antiscript: allow <sub>/<sup> in node labels; strip scripts.
+        securityLevel: 'antiscript',
         theme: 'neutral',
       });
       initialized = true;

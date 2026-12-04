@@ -24,7 +24,7 @@ export class DocumentMeta {
     }
     this.apply({
       title: page.seoTitle || page.title,
-      description: page.seoDescription || page.resume,
+      description: page.seoDescription || (page.resume ?? '').replace(/<[^>]*>/g, ''),
       canonicalPath: page.path,
     });
   }

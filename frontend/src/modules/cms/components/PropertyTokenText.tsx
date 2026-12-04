@@ -2,6 +2,7 @@ import { Box, Link, Tooltip, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import { PROPERTY_TERMS_BY_SYMBOL_LENGTH } from '../constants/property-terms.constants';
 import type { PropertyTerm } from '../types/property-term.type';
+import { CmsInlineMarkup } from '../utils/cms-inline-markup';
 
 type PropertyTokenTextProps = {
   text: string;
@@ -87,7 +88,7 @@ export function PropertyTokenText({ text, onTokenActivate }: PropertyTokenTextPr
     if (segment.kind === 'text') {
       return (
         <Box component="span" key={`t-${index}`}>
-          {segment.value}
+          {CmsInlineMarkup.render(segment.value)}
         </Box>
       );
     }

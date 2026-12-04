@@ -8,4 +8,12 @@ export const CMS_HTML_CONTENT = {
     px: { xs: 1.5, sm: 2, md: 2.5 },
     boxSizing: 'border-box',
   },
+  /** Shrink-wrap label column (e.g. viscosity-models Boundaries “Model”). */
+  colModelClass: 'cms-col-model',
+  /** Narrow numeric / short header column that must not wrap (e.g. “Count”). */
+  colNowrapClass: 'cms-col-nowrap',
+  /** Wider side column (~2× a tight label; e.g. Nu family Name / Typical window). */
+  colWideClass: 'cms-col-wide',
+  /** Left edge of a multi-group column block (e.g. Fluegel coefficient groups). */
+  colGroupStartClass: 'cms-col-group-start',
 } as const;

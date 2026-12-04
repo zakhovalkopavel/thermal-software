@@ -44,12 +44,16 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
       sx={{
         ...(contained ? { width: '100%' } : CMS_HTML_CONTENT.columnSx),
         minWidth: 0,
+        overflowX: 'auto',
+        WebkitOverflowScrolling: 'touch',
         overflowWrap: 'anywhere',
         wordBreak: 'break-word',
         '& h2': { mt: 3, mb: 1.5, clear: 'both' },
         '& h3': { mt: 2, mb: 1 },
         // Keep prop-* anchors clear of the sticky AppBar on native hash jumps.
         '& [id^="prop-"]': { scrollMarginTop: '5.5rem' },
+        // Secondary notes under each property heading (Physical / Practical, …).
+        '& h3[id^="prop-"] ~ p': { pl: { xs: 1.5, sm: 2.5 } },
         '& p': { mb: 1.5 },
         '& ul, & ol': { pl: { xs: 2, sm: 3 }, mb: 1.5 },
         '& a': { color: 'primary.main' },
@@ -58,20 +62,51 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
           textUnderlineOffset: '0.15em',
           cursor: 'help',
         },
+        // Real table layout so header and body columns share the same widths.
         '& table': {
           width: '100%',
           maxWidth: '100%',
           borderCollapse: 'collapse',
           mb: 2,
-          display: 'block',
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch',
+          tableLayout: 'auto',
         },
         '& th, & td': {
           border: '1px solid',
           borderColor: 'divider',
           p: { xs: 0.75, sm: 1 },
           verticalAlign: 'top',
+          textAlign: 'center',
+        },
+        // Keep math left-aligned inside centered cells.
+        '& th .katex, & td .katex, & th .katex-display, & td .katex-display': {
+          textAlign: 'left',
+        },
+        // Label / short columns size to content (one line); sibling columns take the rest.
+        [`& th.${CMS_HTML_CONTENT.colModelClass}, & td.${CMS_HTML_CONTENT.colModelClass}, & th.${CMS_HTML_CONTENT.colNowrapClass}, & td.${CMS_HTML_CONTENT.colNowrapClass}`]:
+          {
+            width: 'auto',
+            whiteSpace: 'nowrap',
+            overflowWrap: 'normal',
+            wordBreak: 'normal',
+          },
+        // Wider side columns (e.g. Nu family Name / Typical window) — ~2× a tight label.
+        [`& th.${CMS_HTML_CONTENT.colWideClass}, & td.${CMS_HTML_CONTENT.colWideClass}`]: {
+          minWidth: { xs: '8.5rem', sm: '11rem' },
+          width: '18%',
+          whiteSpace: 'normal',
+          overflowWrap: 'normal',
+          wordBreak: 'normal',
+          verticalAlign: 'top',
+        },
+        // Stacked display math in formula cells.
+        '& td .katex-display': {
+          margin: '0.4em 0',
+          overflow: 'visible',
+        },
+
+        // border-collapse can mute border-width; inset shadow keeps group dividers visible.
+        [`& th.${CMS_HTML_CONTENT.colGroupStartClass}, & td.${CMS_HTML_CONTENT.colGroupStartClass}`]: {
+          boxShadow: (theme) => `inset 3px 0 0 ${theme.palette.text.secondary}`,
         },
         '& figure.cms-doc-figure': {
           my: 2,
@@ -261,10 +296,35 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
           borderColor: 'divider',
         },
         '& .cms-about-job .project h4': { mt: 0, mb: 0.75 },
-        '& .katex-display': { my: 2, overflowX: 'auto', overflowY: 'visible' },
-        '& .katex-display > .katex': { whiteSpace: 'normal' },
-        [`& .${CMS_MERMAID_CLASS}`]: { my: 2, overflowX: 'auto' },
-        [`& .${CMS_MERMAID_CLASS} svg`]: { maxWidth: '100%', height: 'auto' },
+        // No scrollbars on formulas — wrap instead of overflow scrollports.
+        '& .katex-display': {
+          my: 2,
+          overflow: 'visible',
+          textAlign: 'center',
+          maxWidth: '100%',
+        },
+        '& .katex-display > .katex': {
+          whiteSpace: 'normal',
+          maxWidth: '100%',
+          display: 'inline-block',
+          overflow: 'visible',
+          padding: '0.35em 0',
+          boxSizing: 'border-box',
+          verticalAlign: 'middle',
+        },
+        [`& .${CMS_MERMAID_CLASS}`]: {
+          my: 2,
+          overflowX: 'auto',
+          textAlign: 'center',
+          WebkitOverflowScrolling: 'touch',
+        },
+        // Keep native SVG size so hub diagrams stay readable; scroll when wider than the column.
+        [`& .${CMS_MERMAID_CLASS} svg`]: {
+          display: 'inline-block',
+          maxWidth: 'none',
+          height: 'auto',
+          margin: '0 auto',
+        },
       }}
     />
   );

@@ -25,7 +25,9 @@ export class SsrShellService {
       settings.siteName ||
       SSR_CONSTANTS.DEFAULT_TITLE;
     const description =
-      page?.seoDescription || page?.resume || SSR_CONSTANTS.DEFAULT_DESCRIPTION;
+      page?.seoDescription ||
+      (page?.resume ? page.resume.replace(/<[^>]*>/g, '') : '') ||
+      SSR_CONSTANTS.DEFAULT_DESCRIPTION;
     const bootstrap = {
       path,
       page: page

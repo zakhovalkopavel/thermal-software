@@ -35,7 +35,6 @@ export function BodyGeometryCalculator() {
 
   return (
     <CalculatorPage
-      title="Body geometry"
       infoPath={SECTION_INFO_PATHS.htcBody}
       inputs={
         <Stack
