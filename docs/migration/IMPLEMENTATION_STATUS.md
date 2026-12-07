@@ -487,6 +487,8 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] SSL install/renew: relax `letsencrypt/` dir traverse after certbot so repo-root `docker compose build` is not blocked by `accounts/` `0700` — [`install-ssl-certs.sh`](../../scripts/install-ssl-certs.sh), [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
 - [x] SSL auto-renew: `--cron` flag + [`renew-ssl-certs-cron.sh`](../../scripts/renew-ssl-certs-cron.sh); `make install-ssl-renew-cron` / `renew-ssl-certs-cron` (logs `tmp/reports/ssl/`)
 - [x] `SSR_ASSET_MODE=static`: Vite `build.manifest`, frontend entrypoint build→preview on up/restart, nginx serves `/assets` from `frontend_dist` (fallback proxy for vite-dev)
+- [x] Nginx scanner blocks + log split: `conf.d/block-scanners.inc` (before app locations); status `444` → `/var/log/nginx/blocked.log`, other → `access.log`; docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
+- [x] `make nginx-access-report`: export allowlisted nginx logs; analyze in `python` container with `PYTHONPATH=` cleared (never SE) → `tmp/reports/nginx/`
 
 ---
 
