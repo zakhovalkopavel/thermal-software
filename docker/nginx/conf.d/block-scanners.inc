@@ -112,11 +112,8 @@ location ~* (?:credentials|secrets?|service-account|accessTokens|aws\.yml|wp-con
     return 444;
 }
 
-# Path traversal in the request URI
-location ~*\.\./ {
-    return 444;
-}
-location ~* \.\.\\ {
+# Path traversal in the request URI (../ or ..\ — four backslashes → one literal \ in PCRE)
+location ~* \.\.[/\\\\] {
     return 444;
 }
 
