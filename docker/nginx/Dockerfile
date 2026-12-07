@@ -9,6 +9,7 @@ LABEL description="Nginx reverse proxy for Thermosolver"
 
 # Shared location blocks (also bind-mounted from host for live edits)
 COPY conf.d/app-locations.inc /etc/nginx/conf.d/app-locations.inc
+COPY conf.d/block-scanners.inc /etc/nginx/conf.d/block-scanners.inc
 
 # Server templates — entrypoint copies one to conf.d/default.conf at start
 COPY templates/ /etc/nginx/templates/

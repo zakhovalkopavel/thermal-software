@@ -1,5 +1,8 @@
 # Logging helpers
-.PHONY: logs logs-backend logs-frontend logs-nginx logs-postgres logs-redis logs-python logs-service
+.PHONY: logs logs-backend logs-frontend logs-nginx logs-postgres logs-redis logs-python logs-service nginx-access-report
+
+# Optional: COMPOSE_FILES="-f compose.yml -f compose.production.yml"
+COMPOSE_FILES ?= -f compose.yml
 
 logs: ## View logs from all services (follow)
 	@echo "📋 Viewing logs (Ctrl+C to exit)..."
@@ -36,4 +39,9 @@ logs-service: ## Tail logs for a specific service (SERVICE=<name>)
 	fi
 	@echo "📋 Tailing logs for service: $(SERVICE)"
 	docker compose -f compose.yml logs -f $(SERVICE)
+
+# Runs analyzer in python container with PYTHONPATH cleared — never source-extractor.
+nginx-access-report: ## Export nginx logs + probe report in python container → tmp/reports/nginx/ [COMPOSE_FILES="-f compose.yml -f compose.production.yml"]
+	@chmod +x scripts/nginx-access-report.sh
+	@COMPOSE_FILES="$(COMPOSE_FILES)" ./scripts/nginx-access-report.sh
 

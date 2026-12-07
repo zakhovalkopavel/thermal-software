@@ -137,7 +137,10 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 ### 2. docker/nginx/nginx.conf
-Main nginx configuration (workers, events, etc.)
+Main nginx configuration (workers, events, access log split for status `444`).
+
+### 2b. docker/nginx/conf.d/block-scanners.inc
+Probe / malware path blocks (`return 444`); included before `app-locations.inc`.
 
 ### 3. docker/nginx/conf.d/default.conf
 **Upstream backends:**

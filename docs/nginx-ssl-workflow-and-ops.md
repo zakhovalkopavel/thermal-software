@@ -259,13 +259,49 @@ docker compose -f compose.yml -f compose.production.yml up -d
 ## Monitoring & Performance
 
 ### Access Logs
-```bash
-# View access log
-docker-compose exec nginx cat /var/log/nginx/access.log
 
-# Tail access log
-docker-compose logs -f nginx | grep "GET"
+Scanner probes are closed with `return 444` via `docker/nginx/conf.d/block-scanners.inc`
+(included before `app-locations.inc` in the HTTP/HTTPS server templates).
+
+Normal traffic and those blocks are split in `docker/nginx/nginx.conf`:
+
+| Status | File inside container |
+|--------|------------------------|
+| other  | `/var/log/nginx/access.log` |
+| `444`  | `/var/log/nginx/blocked.log` |
+
+```bash
+# Normal access log
+docker compose exec nginx cat /var/log/nginx/access.log
+
+# Blocked probes (status 444)
+docker compose exec nginx cat /var/log/nginx/blocked.log
+
+# Tail via Docker (often mirrors access.log when it is symlinked to stdout)
+docker compose logs -f nginx | grep "GET"
 ```
+
+### Access / probe report (ops)
+
+Export allowlisted nginx log files and write TSV + `summary.txt` under `tmp/reports/nginx/`:
+
+```bash
+make nginx-access-report
+# production stack:
+make nginx-access-report COMPOSE_FILES="-f compose.yml -f compose.production.yml"
+```
+
+Implementation: `scripts/nginx-access-report.sh` + `scripts/nginx_access_report.py`.
+
+Security notes:
+
+- Analyzer runs in the **`python` compose service** (`docker compose run --no-deps`),
+  **not** `source-extractor`.
+- `PYTHONPATH` is cleared for that run so `vendor/source-extract` is not importable.
+- Shell only `docker compose exec nginx cat` of fixed basenames (`access.log`,
+  `blocked.log`).
+- Analyzer is stdlib-only and path-allowlists inputs under `tmp/reports/nginx/` and
+  block rules under `docker/nginx/conf.d/`.
 
 ### Performance Metrics
 ```nginx

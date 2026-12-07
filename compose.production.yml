@@ -253,6 +253,7 @@ services:
       - thermal-network
     volumes:
       - ./docker/nginx/conf.d/app-locations.inc:/etc/nginx/conf.d/app-locations.inc:ro
+      - ./docker/nginx/conf.d/block-scanners.inc:/etc/nginx/conf.d/block-scanners.inc:ro
       - ./docker/nginx/ssl:/etc/nginx/ssl:ro
     labels:
       - "app.version=${APP_VERSION}"
