@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermosolver — architecture slides</title>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "dark",
+    flowchart: { nodeSpacing: 14, rankSpacing: 28, padding: 4, htmlLabels: true },
+  });
+  window.__mermaid = mermaid;
+  window.dispatchEvent(new Event("mermaid-ready"));
+</script>
+<style>
+  :root {
+    --bg: #0b1424;
+    --ink: #eaf1fb;
+    --muted: #9fb2cc;
+    --line: rgba(255,255,255,.14);
+    --accent: #7fd4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #060b14; color: var(--ink);
+    font-family: "Segoe UI", "Lato", "DejaVu Sans", sans-serif; }
+  #deck { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; gap: 10px; }
+  #stage {
+    width: min(1280px, 96vw); aspect-ratio: 16 / 9; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 28px 36px 24px;
+    overflow: auto; position: relative;
+  }
+  .slide { display: none; height: 100%; }
+  .slide.active { display: flex; flex-direction: column; }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: clamp(13px, 1.3vw, 16px); }
+  .body { flex: 1; min-height: 0; overflow: auto; font-size: clamp(13px, 1.25vw, 16px); line-height: 1.4; }
+  .body.nofit { overflow: hidden; }
+  .body ul { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 2em; }
+  .body ul.one-col { columns: 1; }
+  .body li { break-inside: avoid; margin: 0 0 .35em; }
+  .body h3 { margin: .6em 0 .35em; font-size: 1em; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(11px, 1.1vw, 14px); }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 700; }
+  .mermaid { display: flex; justify-content: center; align-items: center; min-height: 70%; }
+  .mermaid svg { max-width: 100%; height: auto; }
+  .note { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 1280px; }
+  .nav button { background: #152033; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font: 600 12px inherit; cursor: pointer; }
+  .nav button.active { border-color: var(--accent); background: #1d4a6b; }
+  .nav button:hover { border-color: var(--accent); }
+  .pos { color: var(--muted); font-size: 13px; margin: 0 6px; }
+  a { color: var(--accent); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; }
+  .two .panel { min-height: 0; overflow: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .phase { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: rgba(255,255,255,.04); border-top: 3px solid var(--pc); }
+  .phase b { display: block; font-size: 15px; margin: 0 0 6px; }
+  .phase b em { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pc); color: #0b1424; font-size: 12px; font-weight: 900; margin-right: 6px; }
+  .phase ul { margin: 0; padding-left: 1.1em; columns: 1; font-size: 12px; }
+  .phase li { margin: 0 0 3px; }
+  .st { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.done { background: rgba(52,211,153,.2); color: #34d399; }
+  .pill.wip { background: rgba(251,191,36,.2); color: #fbbf24; }
+  .pill.plan { background: rgba(96,165,250,.2); color: #60a5fa; }
+  .pill.risk { background: rgba(192,132,252,.2); color: #c084fc; }
+  .embed-slide {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: #0b1424; border-radius: 8px;
+  }
+  .embed-slide iframe {
+    border: 0; background: #0b1424;
+    width: var(--fw, 1080px); height: var(--fh, 850px);
+    transform: scale(var(--fs, 0.72)); transform-origin: center center;
+  }
+  .embed-slide img {
+    max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+  }
+  .group-list { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; }
+  .group-row {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 168px 1fr; gap: 12px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+    background: rgba(255,255,255,.03);
+  }
+  .group-row .name { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; color: var(--accent); line-height: 1.25; }
+  .group-row .name svg.ri { stroke: var(--accent); width: 18px; height: 18px; }
+  .group-row .role { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+  .group-row .algs { font-size: 13px; line-height: 1.35; align-self: center; }
+  .group-row ul.algs-list {
+    margin: 0; padding-left: 1.15em; columns: 1; font-size: 12px; line-height: 1.3;
+    align-self: start; max-height: 100%; overflow: hidden;
+  }
+  .group-row ul.algs-list.compact { columns: 2; column-gap: 1.2em; font-size: 12px; }
+  .group-row ul.algs-list li { margin: 0 0 2px; break-inside: avoid; }
+  .detail-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.35fr 1.45fr 1fr;
+    gap: 8px; height: 100%; min-height: 0; overflow: hidden;
+  }
+  .detail-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+    background: rgba(255,255,255,.04); border-top: 3px solid var(--dc, var(--accent));
+    display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden;
+  }
+  .detail-card.wide { grid-column: 1 / -1; }
+  .detail-card .name { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; color: var(--dc, var(--accent)); line-height: 1.15; }
+  .detail-card .name svg.ri { stroke: var(--dc, var(--accent)); width: 18px; height: 18px; }
+  .detail-card .role { font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .detail-card ul {
+    margin: 0; padding-left: 1.05em; columns: 2; column-gap: 12px;
+    font-size: 11px; line-height: 1.25; overflow: hidden; flex: 1;
+  }
+  .detail-card ul li { margin: 0 0 2px; break-inside: avoid; }
+  .tile-wrap {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0;
+  }
+  .tile-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .tile {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    background: rgba(255,255,255,.04); border-top: 3px solid var(--tc, var(--accent));
+    display: flex; flex-direction: column; gap: 5px; min-height: 0; overflow: hidden;
+  }
+  .tile .head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+  .tile .ico {
+    flex: none; width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 8px; background: rgba(255,255,255,.08); border: 1px solid var(--line);
+    color: var(--accent);
+  }
+  .tile .ico svg.ri { width: 18px; height: 18px; }
+  svg.ri {
+    width: 18px; height: 18px; flex: none;
+    stroke: currentColor; fill: none; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .tile .meta { min-width: 0; flex: 1; }
+  .tile .name { font-weight: 800; font-size: 15px; color: var(--ink); line-height: 1.2; }
+  .tile .role { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  .tile .desc { font-size: 13px; line-height: 1.3; color: var(--ink); opacity: .92; }
+  .tile.direct {
+    border-color: rgba(52,211,153,.45); border-top-color: #34d399;
+    background: rgba(52,211,153,.08);
+  }
+  .tile.direct.star { background: rgba(52,211,153,.14); box-shadow: inset 0 0 0 1px rgba(127,212,255,.25); }
+  .tile.direct .ico { border-color: rgba(52,211,153,.4); }
+  .tile.source {
+    border-color: rgba(251,191,36,.45); border-top-color: #fbbf24;
+    background: rgba(251,191,36,.08);
+  }
+  .tile.source .ico { border-color: rgba(251,191,36,.4); }
+  .layers {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0;
+    padding-top: 12px; /* room for first fieldset title above the band */
+  }
+  .layer {
+    --lc: #7fd4ff;
+    flex: 1; min-height: 0;
+    border: 2px solid color-mix(in srgb, var(--lc) 55%, transparent);
+    border-radius: 10px;
+    padding: 10px 12px 8px;
+    background: color-mix(in srgb, var(--lc) 10%, transparent);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .layer-title {
+    align-self: flex-start;
+    margin: -18px 0 2px 8px;
+    padding: 0 8px;
+    background: var(--bg);
+    color: var(--lc);
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+  .layer-nodes {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    flex: 1;
+  }
+  .layer-nodes .n {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 650;
+    background: color-mix(in srgb, var(--lc) 18%, #0f1724);
+    border: 1.5px solid color-mix(in srgb, var(--lc) 70%, transparent);
+    color: #e8eef8;
+    white-space: nowrap;
+  }
+  .layer-nodes .n .ri { stroke: var(--lc); }
+  .layer-nodes .n.dim {
+    opacity: .85;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--lc) 45%, #94a3b8);
+    color: #cbd5e1;
+  }
+  .layer-nodes .n.edge { background: #1d4a6b; border-color: #7fd4ff; }
+  .layer-nodes .n.app { background: #143528; border-color: #34d399; }
+  .layer-nodes .n.tool { background: #3b2a14; border-color: #fbbf24; }
+  .layer-nodes .n.db { background: #2a1848; border-color: #c084fc; }
+  .layer-nodes .n.mute { background: #1a2030; border-color: #6b7280; color: var(--muted); border-style: dashed; }
+  .layer-nodes .n.disk { background: #0f2a24; border-color: #5eead4; }
+  .layer-flow {
+    text-align: center; color: var(--fc, var(--accent)); font-size: 13px; line-height: 1.25;
+    margin: 0; opacity: .95; font-weight: 650;
+  }
+  .layer-flow .arr {
+    display: inline-block; margin: 0 6px; font-size: 18px; font-weight: 900;
+    color: var(--fc, var(--accent)); vertical-align: -2px;
+  }
+  .layer-nodes .arr {
+    color: var(--lc, var(--accent)); font-size: 18px; font-weight: 900; padding: 0 2px;
+    flex: none; opacity: .9;
+  }
+  .layer-nodes .arr.dim { opacity: .45; }
+  .svc-note { font-size: 12px; color: var(--muted); margin: 0; }
+  .uml-fit {
+    flex: 1; min-height: 0; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .uml-canvas {
+    position: relative; width: 1100px; height: 560px; flex: none;
+    transform: scale(var(--us, 0.92)); transform-origin: center center;
+  }
+  .uml-canvas svg.uml-links {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+  }
+  .uml-mod {
+    position: absolute; z-index: 2;
+    border: 2px solid var(--c); border-radius: 10px;
+    background: rgba(10,20,36,.82); box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .uml-mod header {
+    height: 34px; padding: 3px 10px 0; border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent), transparent 85%);
+  }
+  .uml-mod header i {
+    display: block; font-style: normal; font-size: 10px; color: var(--muted);
+    letter-spacing: .4px; line-height: 11px;
+  }
+  .uml-mod header b { display: block; font-size: 14px; font-weight: 900; line-height: 16px; }
+  .uml-mod .ub {
+    padding: 8px 10px; display: grid; gap: 4px; font-size: 12px; font-weight: 650;
+  }
+  .uml-mod .ub .row {
+    display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 8px;
+    background: rgba(255,255,255,.07); border: 1px solid var(--line);
+    border-left: 4px solid var(--c); border-radius: 6px;
+  }
+  .uml-mod.mute { opacity: .72; }
+  .uml-mod.mute .ub .row { border-left-style: dashed; color: var(--muted); }
+  .uml-lbl {
+    position: absolute; z-index: 3; font-size: 11px; color: #cfe3ff;
+    background: #0b1424; padding: 1px 6px; border: 1px solid var(--line);
+    border-radius: 5px; transform: translate(-50%, -50%); white-space: nowrap;
+  }
+  .mod-sense {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    height: 100%; min-height: 0; align-content: stretch;
+  }
+  .mod-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    background: rgba(255,255,255,.04);
+    border-top: 3px solid var(--mc);
+    display: flex; flex-direction: column; gap: 8px; min-height: 0;
+  }
+  .mod-card.wide { grid-column: 1 / -1; }
+  .mod-card .kicker {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); font-weight: 800;
+  }
+  .mod-card .kicker svg {
+    width: 18px; height: 18px; flex: none;
+    stroke: var(--mc); fill: none; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .mod-card h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .mod-card .items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .mod-card .it {
+    display: flex; align-items: center; gap: 8px; height: 28px;
+    padding: 0 9px 0 8px; font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,.07); border: 1px solid var(--line);
+    border-left: 5px solid var(--mc); border-radius: 8px;
+  }
+  .mod-card .it svg {
+    width: 17px; height: 17px; flex: none;
+    stroke: var(--mc); fill: none; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .mod-card .foot { margin-top: auto; font-size: 12px; color: var(--muted); }
+  .arch-scheme {
+    display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 0; overflow: hidden;
+  }
+  .arch-row {
+    display: grid; gap: 8px; min-height: 0;
+  }
+  .arch-row.r4 { grid-template-columns: repeat(4, 1fr); flex: 1.1; }
+  .arch-row.r5 { grid-template-columns: repeat(5, 1fr); flex: 1.2; }
+  .arch-row.r3 { grid-template-columns: repeat(3, 1fr); flex: 1; }
+  .arch-row.r3-top { grid-template-columns: 1.4fr 1fr 1fr; flex: 1.1; }
+  .arch-row.r2 { grid-template-columns: 1.2fr 1fr; flex: 0.95; }
+  .arch-box {
+    border: 2px solid var(--c, var(--accent)); border-radius: 10px;
+    background: rgba(10,20,36,.75); padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 4px; min-height: 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  .arch-box .st {
+    font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); font-weight: 800;
+  }
+  .arch-box .ttl { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 900; line-height: 1.15; }
+  .arch-box .ttl svg.ri { width: 20px; height: 20px; stroke: var(--c, var(--accent)); }
+  .layer-nodes .n svg.ri { width: 16px; height: 16px; stroke: currentColor; }
+  .uml-mod header b { display: flex; align-items: center; gap: 7px; }
+  .uml-mod header b svg.ri { width: 16px; height: 16px; stroke: var(--c); }
+  .panel h3 { display: flex; align-items: center; gap: 8px; }
+  .panel h3 svg.ri { width: 16px; height: 16px; stroke: var(--muted); }
+  .arch-box .bits {
+    margin: 0; padding-left: 1.05em; font-size: 11px; line-height: 1.25;
+    columns: 1; color: var(--ink); opacity: .92;
+  }
+  .arch-box .bits li { margin: 0 0 1px; }
+  .arch-flow {
+    text-align: center; color: var(--accent); font-size: 12px; font-weight: 700;
+    line-height: 1.2; flex: none;
+  }
+  .arch-flow .arr { font-size: 16px; margin: 0 4px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h7M9 17h7"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 5v14"/></symbol>
+    <symbol id="curve" viewBox="0 0 24 24"><path d="M3 4v16h18"/><path d="M6 8c5 0 4 8 9 8s3-5 6-5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol>
+    <symbol id="phase" viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l5 5 4-9 5 16"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></symbol>
+    <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+    <symbol id="therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="brick" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 12h18M9 6v6M15 12v6"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 12c3-6 5 6 9 0s6 6 9 0"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="gui" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+    <symbol id="seed" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+    <symbol id="bottle" viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z"/></symbol>
+    <symbol id="cli" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></symbol>
+    <symbol id="api" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+    <symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="mesh" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18M5 3v18M12 3v18M19 3v18"/></symbol>
+    <symbol id="movie" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="review" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  </defs>
+</svg>
+<div id="deck">
+  <div id="stage"></div>
+  <div class="nav" id="nav"></div>
+</div>
+
+<template id="slides-data">
+<!-- slides as JSON in script below -->
+</template>
+
+<script>
+const slides = [
+  {
+    title: 'Thermosolver <span>architecture</span>',
+    sub: 'Sources → datasets → Nest calculation core → product UI · roadmap ahead',
+    html: `<div class="body nofit"><div class="arch-scheme">
+      <div class="arch-row r3-top">
+        <div class="arch-box" style="--c:#60a5fa">
+          <div class="st">sources</div>
+          <div class="ttl"><svg class="ri"><use href="#doc"/></svg> Literature · sites &amp; repos</div>
+          <ul class="bits">
+            <li>Books: Perry, CRC, Poling, Yaws, JANAF, NASA, Slag Atlas</li>
+            <li>Repos: chemicals, CoolProp, py-janaf, Caltech, Burcat</li>
+            <li>Sites: PubChem, NIST WebBook / JANAF / cryo / salts</li>
+            <li>All cited via RefKey</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--c:#fbbf24">
+          <div class="st">pipeline</div>
+          <div class="ttl"><svg class="ri"><use href="#scan"/></svg> Python · OCR · merge</div>
+          <ul class="bits"><li>parse handbooks</li><li>digitise diagrams</li><li>build processed/</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#fbbf24">
+          <div class="st">application</div>
+          <div class="ttl"><svg class="ri"><use href="#eye"/></svg> source-extractor</div>
+          <ul class="bits"><li>API + UI</li><li>OCR / LLM door</li><li>roadmap phase 5</li></ul>
+        </div>
+      </div>
+      <div class="arch-flow"><span class="arr">↓</span> green = runtime datasets · amber = numerized sources kept <span class="arr">↓</span></div>
+      <div class="arch-row r2">
+        <div class="arch-box" style="--c:#34d399">
+          <div class="st">storage · runtime</div>
+          <div class="ttl"><svg class="ri"><use href="#folder"/></svg> shared/processed/ — direct use</div>
+          <ul class="bits"><li>compound-data · NASA · JANAF</li><li>phase-diagrams · minerals · metals</li><li>eutectic · molten salts · heat-treatment</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#fbbf24">
+          <div class="st">storage · kept packs</div>
+          <div class="ttl"><svg class="ri"><use href="#seed"/></svg> Numerized sources</div>
+          <ul class="bits"><li>yaws1999 · viscosity-gases</li><li>Lakatos OCR · nsrds21</li><li>stern-nsrds7 / 30</li></ul>
+        </div>
+      </div>
+      <div class="arch-flow"><span class="arr">↓</span> CompoundPropertyResolver + Nest modules <span class="arr">↓</span></div>
+      <div class="arch-row r5">
+        <div class="arch-box" style="--c:#7fd4ff">
+          <div class="st">algorithms</div>
+          <div class="ttl"><svg class="ri"><use href="#bolt"/></svg> Thermodynamics</div>
+          <ul class="bits"><li>properties</li><li>Nusselt · heat-transfer · emissivity</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#7fd4ff">
+          <div class="st">algorithms</div>
+          <div class="ttl"><svg class="ri"><use href="#brick"/></svg> Refractory</div>
+          <ul class="bits"><li>mix · packing</li><li>phases · viscosity</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#7fd4ff">
+          <div class="st">algorithms</div>
+          <div class="ttl"><svg class="ri"><use href="#flame"/></svg> Combustion</div>
+          <ul class="bits"><li>solid · fluid</li><li>bed · recuperator</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#7fd4ff">
+          <div class="st">algorithms</div>
+          <div class="ttl"><svg class="ri"><use href="#therm"/></svg> Solids HT</div>
+          <ul class="bits"><li>walls · metals</li><li>Thermal distribution</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#7fd4ff">
+          <div class="st">algorithms</div>
+          <div class="ttl"><svg class="ri"><use href="#gear"/></svg> Numerics</div>
+          <ul class="bits"><li>resolver</li><li>Brent · integrals</li></ul>
+        </div>
+      </div>
+      <div class="arch-flow"><span class="arr">↓</span> compose runtime <span class="arr">↓</span></div>
+      <div class="arch-row r3">
+        <div class="arch-box" style="--c:#c084fc">
+          <div class="st">edge · apps</div>
+          <div class="ttl"><svg class="ri"><use href="#gui"/></svg> nginx · frontend · backend</div>
+          <ul class="bits"><li>SPA + Nest SSR / API</li><li>postgres CMS · auth</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#c084fc">
+          <div class="st">modules</div>
+          <div class="ttl"><svg class="ri"><use href="#layers"/></svg> Properties · Process · Product</div>
+          <ul class="bits"><li>Thermo · Compounds · Metals</li><li>Combustion · Exchange · Recuperator</li><li>CMS · Auth · SSR</li></ul>
+        </div>
+        <div class="arch-box" style="--c:#60a5fa">
+          <div class="st">roadmap</div>
+          <div class="ttl"><svg class="ri"><use href="#target"/></svg> Where we go</div>
+          <ul class="bits"><li>versioned DB · HT data</li><li>quench engine · extractor</li><li>geometry · part quality</li></ul>
+        </div>
+      </div>
+    </div></div>`,
+  },
+  {
+    title: '2. Algorithm groups <span>detail</span>',
+    sub: 'Fits one screen · list items · full names · Thermal distribution (not Luikov)',
+    html: `<div class="body nofit"><div class="detail-grid">
+      <div class="detail-card" style="--dc:#7fd4ff">
+        <div class="name"><svg class="ri"><use href="#bolt"/></svg> Thermodynamics</div>
+        <div class="role">Gas / fluid / solid properties → convection → radiation</div>
+        <ul>
+          <li>NASA-7 / NASA-9 and DIPPR heat capacity, enthalpy, entropy, Gibbs energy</li>
+          <li>Helmholtz / Peng–Robinson density</li>
+          <li>Chapman–Enskog / Chung / CoolProp viscosity and thermal conductivity</li>
+          <li>Chapman–Enskog diffusivity</li>
+          <li>Reynolds, Prandtl, Grashof, Rayleigh</li>
+          <li>Nusselt → heat-transfer coefficient</li>
+          <li>Hottel–Mikheev gas emissivity</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="--dc:#34d399">
+        <div class="name"><svg class="ri"><use href="#brick"/></svg> Refractory</div>
+        <div class="role">Mix design and high-temperature material behaviour</div>
+        <ul>
+          <li>Fired mix composition</li>
+          <li>Lever-rule / CALPHAD phase equilibrium</li>
+          <li>Refractoriness</li>
+          <li>CPM / Furnas packing</li>
+          <li>Andreasen / Funk–Dinger particle-size distribution</li>
+          <li>Blend optimizer</li>
+          <li>Water demand and shrinkage</li>
+          <li>Lakatos / Fluegel / Vogel–Fulcher–Tammann glass viscosity</li>
+          <li>Slag viscosity (Iida / Nakamoto, …)</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="--dc:#fbbf24">
+        <div class="name"><svg class="ri"><use href="#flame"/></svg> Combustion</div>
+        <div class="role">Fuel conversion and flue gas</div>
+        <ul>
+          <li>Solid direct / two-step</li>
+          <li>Fluid combustion</li>
+          <li>Kinetic bed and kinetics</li>
+          <li>Product equilibrium / flame</li>
+          <li>Enthalpy core</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="--dc:#c084fc">
+        <div class="name"><svg class="ri"><use href="#therm"/></svg> Solids heat transfer</div>
+        <div class="role">Walls, metals, transient fields</div>
+        <ul>
+          <li>Multilayer wall heat-transfer coefficient</li>
+          <li>Recuperator heat-transfer coefficient</li>
+          <li>ASM metal thermal conductivity / heat capacity / coefficient of thermal expansion / density</li>
+          <li>kCT56 carbon-steel thermal conductivity</li>
+          <li>Thermal distribution transient conduction (boundary conditions I / III)</li>
+        </ul>
+      </div>
+      <div class="detail-card wide" style="--dc:#5eead4">
+        <div class="name"><svg class="ri"><use href="#gear"/></svg> Numerics and data</div>
+        <div class="role">Shared evaluation and solvers</div>
+        <ul>
+          <li>CompoundPropertyResolver (all equation values)</li>
+          <li>Closed-form integrals</li>
+          <li>Brent / Nelder–Mead / regression wrappers</li>
+        </ul>
+      </div>
+    </div></div>`,
+  },
+  {
+    title: '2b. Algorithm <span>interaction</span>',
+    sub: '',
+    html: `<div class="body"><div class="layers">
+      <div class="layer" style="--lc:#5eead4">
+        <div class="layer-title">1 · Foundation</div>
+        <div class="layer-nodes">
+          <span class="n"><svg class="ri"><use href="#gear"/></svg> CompoundPropertyResolver</span>
+          <span class="n dim"><svg class="ri"><use href="#cube"/></svg> Numeric solvers</span>
+        </div>
+      </div>
+      <div class="layer-flow" style="--fc:#7fd4ff">↓ resolver feeds properties · numerics when a root / fit is needed</div>
+      <div class="layer" style="--lc:#7fd4ff">
+        <div class="layer-title">2 · Properties</div>
+        <div class="layer-nodes">
+          <span class="n"><svg class="ri"><use href="#bolt"/></svg> Gas heat capacity · enthalpy · entropy · density</span>
+          <span class="n"><svg class="ri"><use href="#wave"/></svg> Transport viscosity · thermal conductivity · diffusivity</span>
+          <span class="n"><svg class="ri"><use href="#therm"/></svg> Metals thermal conductivity · heat capacity</span>
+          <span class="n"><svg class="ri"><use href="#brick"/></svg> Mix composition</span>
+        </div>
+      </div>
+      <div class="layer-flow" style="--fc:#a78bfa">↓ gas + transport → Nusselt / heat-transfer coefficient &amp; emissivity · mix → refractory · metals stay for solids</div>
+      <div class="layer" style="--lc:#a78bfa">
+        <div class="layer-title">3 · Derived</div>
+        <div class="layer-nodes">
+          <span class="n"><svg class="ri"><use href="#curve"/></svg> Reynolds · Prandtl · Nusselt · heat-transfer coefficient</span>
+          <span class="n"><svg class="ri"><use href="#flame"/></svg> Radiation emissivity</span>
+          <span class="n"><svg class="ri"><use href="#phase"/></svg> Phase equilibrium · packing · viscosity</span>
+        </div>
+      </div>
+      <div class="layer-flow" style="--fc:#fbbf24">↓ heat-transfer coefficient + emissivity + metals + refractory → exchange · gas + transport → combustion</div>
+      <div class="layer" style="--lc:#fbbf24">
+        <div class="layer-title">4 · Process</div>
+        <div class="layer-nodes">
+          <span class="n"><svg class="ri"><use href="#flame"/></svg> Combustion</span>
+          <span class="n"><svg class="ri"><use href="#swap"/></svg> Thermal exchange</span>
+        </div>
+      </div>
+      <div class="layer-flow" style="--fc:#c084fc">↓ combustion + exchange → recuperator · heat-transfer coefficient + metals → Thermal distribution</div>
+      <div class="layer" style="--lc:#c084fc">
+        <div class="layer-title">5 · Applications</div>
+        <div class="layer-nodes">
+          <span class="n"><svg class="ri"><use href="#gear"/></svg> Recuperator</span>
+          <span class="n"><svg class="ri"><use href="#layers"/></svg> Thermal distribution</span>
+        </div>
+      </div>
+    </div></div>`,
+  },
+  {
+    title: '3. Sources — <span>books &amp; papers</span>',
+    sub: 'Full titles we cite via RefKey',
+    html: `<div class="body two"><div class="panel">
+      <h3><svg class="ri"><use href="#doc"/></svg> Handbooks · atlases · monographs</h3>
+      <ul class="one-col">
+        <li>Perry's Chemical Engineers' Handbook</li>
+        <li>CRC Handbook of Chemistry and Physics</li>
+        <li>Poling, Prausnitz, O'Connell — The Properties of Gases and Liquids</li>
+        <li>Yaws — Chemical Properties Handbook; Thermophysical Properties…</li>
+        <li>Slag Atlas (VDEh)</li>
+        <li>NIST-JANAF Thermochemical Tables</li>
+        <li>NASA Glenn (NASA-7) and Burcat / NASA-9</li>
+        <li>ASM Handbook Volume 1</li>
+        <li>VDI Heat Atlas</li>
+        <li>White — Viscous Fluid Flow</li>
+        <li>Incropera — Fundamentals of Heat and Mass Transfer</li>
+        <li>Zabransky — Heat Capacity of Liquids</li>
+        <li>TRC — Organic compounds in the gas state</li>
+        <li>Luikov — Analytical Heat Diffusion Theory</li>
+      </ul></div><div class="panel">
+      <h3><svg class="ri"><use href="#table"/></svg> Papers · NSRDS reports</h3>
+      <ul class="one-col">
+        <li>Lakatos et al. — glass viscosity</li>
+        <li>Fluegel — glass viscosity model</li>
+        <li>Iida, Nakamoto, Kekkonen — slag viscosity</li>
+        <li>Holland–Powell, Mao, Abdul, Robie–Hemingway… — mineral thermo</li>
+        <li>Whitaker — Nusselt correlations</li>
+        <li>Mikheev &amp; Mikheeva — radiation HTC</li>
+        <li>Huber, Chung, Lemmon — gas μ / λ</li>
+        <li>Benson &amp; O'Neal — NSRDS-NBS 21</li>
+        <li>Stern &amp; Weise — NSRDS-NBS 7 / 30</li>
+        <li>NSRDS-NBS 61 (Janz) — eutectic cross-checks</li>
+        <li>Basu, Turns, Laurendeau, Higman… — combustion</li>
+      </ul></div></div>`,
+  },
+  {
+    title: '3b. What data we take <span>(books)</span>',
+    sub: 'Only sources we use',
+    html: `<div class="body"><table>
+      <tr><th>Source</th><th>Data we use</th></tr>
+      <tr><td>Perry's Handbook</td><td>DIPPR Cp; vapor μ / λ</td></tr>
+      <tr><td>CRC Handbook</td><td>Constants, formation thermo, solid densities</td></tr>
+      <tr><td>Poling et al. — Properties of Gases and Liquids</td><td>Ideal-gas Cp; Lennard-Jones σ, ε/k</td></tr>
+      <tr><td>Yaws handbooks</td><td>Critical props, Tb, formation; OCR tables</td></tr>
+      <tr><td>Slag Atlas</td><td>Binary / ternary phase diagrams</td></tr>
+      <tr><td>NSRDS-NBS 61</td><td>Eutectic / phase cross-checks</td></tr>
+      <tr><td>NIST-JANAF</td><td>Cp, H, S, formation tables</td></tr>
+      <tr><td>NASA-7 / NASA-9 (Burcat)</td><td>Gas Cp, H, S, G polynomials</td></tr>
+      <tr><td>ASM Handbook Vol. 1</td><td>Alloy λ, Cp, CTE, ρ(T)</td></tr>
+      <tr><td>VDI Heat Atlas · White · Incropera</td><td>PPDS fits; Sutherland; HT correlations</td></tr>
+      <tr><td>Lakatos · Fluegel · Iida/Nakamoto/Kekkonen</td><td>Glass / slag viscosity</td></tr>
+      <tr><td>Mineral thermo papers</td><td>Phase-equilibrium assessments</td></tr>
+      <tr><td>Whitaker · Mikheev · Huber/Chung/Lemmon</td><td>Nu, radiation HTC, gas transport</td></tr>
+      <tr><td>NSRDS-21 · Stern 7/30</td><td>Kinetics / salt Td</td></tr>
+      <tr><td>Luikov</td><td>Transient conduction (thermal distribution)</td></tr>
+      <tr><td>Combustion texts</td><td>Fuel presets, bed / gas kinetics</td></tr>
+    </table></div>`,
+  },
+  {
+    title: '4b. Sites &amp; repos — <span>links</span>',
+    sub: 'What we pull',
+    html: `<div class="body"><p class="svc-note" style="margin-bottom:8px"><svg class="ri" style="stroke:var(--accent);vertical-align:-3px"><use href="#link"/></svg> Digital sources only — repos, coefficient hosts, and NIST / PubChem APIs</p><table>
+      <tr><th>Source</th><th>URL</th><th>What we take</th></tr>
+      <tr><td>CalebBell/chemicals</td><td><a href="https://github.com/CalebBell/chemicals">github.com/CalebBell/chemicals</a></td><td>Handbook table dumps → compound-data</td></tr>
+      <tr><td>py-janaf</td><td><a href="https://github.com/n-takumasa/py-janaf">github.com/n-takumasa/py-janaf</a></td><td>JANAF table files → processed/JANAF</td></tr>
+      <tr><td>CoolProp</td><td><a href="https://github.com/CoolProp/CoolProp">github.com/CoolProp/CoolProp</a></td><td>Helmholtz EOS packs (ρ, transport)</td></tr>
+      <tr><td>Caltech SDT</td><td><a href="https://shepherd.caltech.edu/EDL/PublicResources/sdt/thermo.html">shepherd.caltech.edu/…/thermo.html</a></td><td>NASA-7 / NASA-9 coefficient files</td></tr>
+      <tr><td>Burcat ELTE</td><td><a href="https://respecth.elte.hu/burcat.php">respecth.elte.hu/burcat.php</a></td><td>Extended NASA-9 (NEWNASA.TXT)</td></tr>
+      <tr><td>PubChem</td><td><a href="https://pubchem.ncbi.nlm.nih.gov">pubchem.ncbi.nlm.nih.gov</a></td><td>CAS, CID, SMILES; experimental cues</td></tr>
+      <tr><td>NIST WebBook</td><td><a href="https://webbook.nist.gov/chemistry/">webbook.nist.gov/chemistry</a></td><td>Shomate Cp, reference fits</td></tr>
+      <tr><td>NIST-JANAF site</td><td><a href="https://janaf.nist.gov">janaf.nist.gov</a></td><td>Official tables / provenance</td></tr>
+      <tr><td>NIST Cryo</td><td><a href="https://trc.nist.gov/cryogenics/materials">trc.nist.gov/cryogenics</a></td><td>Cryogenic property references</td></tr>
+      <tr><td>NIST molten salts</td><td><a href="https://data.nist.gov/pdr/lps/ark:/88434/mds2-2298">data.nist.gov/…/mds2-2298</a></td><td>Molten-salt property references</td></tr>
+    </table>
+    <p class="note">repos + APIs → Python → shared/processed/ → NestJS / frontend</p></div>`,
+  },
+  {
+    title: '5. Datasets <span>built</span>',
+    sub: 'shared/processed/ · 3 columns · green = runtime · amber = numerized source kept · ★ = central',
+    html: `<div class="body nofit"><div class="tile-wrap">
+      <div class="legend">
+        <span><i style="background:#34d399"></i>runtime use</span>
+        <span><i style="background:#fbbf24"></i>numerized source (kept)</span>
+        <span><i style="background:#7fd4ff"></i>★ central</span>
+      </div>
+      <div class="tile-grid">
+        <div class="tile star direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#flask"/></svg></span><div class="meta"><div class="role">Core thermo</div><div class="name">★ compound-data/</div></div></div><div class="desc">~19.3k compounds · EquationValue bank Nest reads</div></div>
+        <div class="tile star direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#bolt"/></svg></span><div class="meta"><div class="role">Core thermo</div><div class="name">★ NASA/</div></div></div><div class="desc">NASA-7 / NASA-9 · via nasa7Key / nasa9Key</div></div>
+        <div class="tile star direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#table"/></svg></span><div class="meta"><div class="role">Core thermo</div><div class="name">★ JANAF/</div></div></div><div class="desc">49 element tables linked at runtime</div></div>
+        <div class="tile star direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#phase"/></svg></span><div class="meta"><div class="role">Materials</div><div class="name">★ phase-diagrams/</div></div></div><div class="desc">13 oxide systems · refractory APIs</div></div>
+        <div class="tile star direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#brick"/></svg></span><div class="meta"><div class="role">Materials</div><div class="name">★ minerals-thermodynamic/</div></div></div><div class="desc">13 assessment sets · phase equilibrium</div></div>
+        <div class="tile direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#therm"/></svg></span><div class="meta"><div class="role">Materials</div><div class="name">metal-data/</div></div></div><div class="desc">~665 alloy files · Metals module</div></div>
+        <div class="tile direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#curve"/></svg></span><div class="meta"><div class="role">Materials</div><div class="name">eutectic-data/</div></div></div><div class="desc">NSRDS-NBS 61 · ~6.3k cross-checks</div></div>
+        <div class="tile direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#drop"/></svg></span><div class="meta"><div class="role">Materials</div><div class="name">molten-salt-mixtures/</div></div></div><div class="desc">NIST molten-salt compositions</div></div>
+        <div class="tile direct"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#flame"/></svg></span><div class="meta"><div class="role">Scaffold</div><div class="name">heat-treatment/</div></div></div><div class="desc">Catalog APIs · folders only</div></div>
+        <div class="tile source"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#doc"/></svg></span><div class="meta"><div class="role">OCR / merge feed</div><div class="name">yaws1999/</div></div></div><div class="desc">OCR handbook · fed compound-data · kept</div></div>
+        <div class="tile source"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#wave"/></svg></span><div class="meta"><div class="role">OCR / merge feed</div><div class="name">viscosity-gases/</div></div></div><div class="desc">CRC / Huber tables · fed transport merge · kept</div></div>
+        <div class="tile source"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#flask"/></svg></span><div class="meta"><div class="role">OCR pack</div><div class="name">glass viscosity (Lakatos 1976)</div></div></div><div class="desc">OCR pack · coeffs in Nest · pack kept</div></div>
+        <div class="tile source"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#clock"/></svg></span><div class="meta"><div class="role">Digitised NSRDS</div><div class="name">nsrds21/</div></div></div><div class="desc">Arrhenius · python decomposition · kept</div></div>
+        <div class="tile source"><div class="head"><span class="ico" aria-hidden="true"><svg class="ri"><use href="#bottle"/></svg></span><div class="meta"><div class="role">Digitised NSRDS</div><div class="name">stern-nsrds7/ · stern-nsrds30/</div></div></div><div class="desc">Salt equilibria packs · kept</div></div>
+      </div>
+    </div></div>`,
+  },
+  {
+    title: '6. Runtime <span>services</span>',
+    sub: 'UML-style compose stack · solid = used · dashed = unused by calc',
+    html: `<div class="body nofit"><div class="legend">
+        <span><i style="background:#7fd4ff"></i>edge</span>
+        <span><i style="background:#34d399"></i>apps</span>
+        <span><i style="background:#fbbf24"></i>data tools</span>
+        <span><i style="background:#c084fc"></i>database</span>
+        <span><i style="background:#6b7280"></i>unused by calc</span>
+        <span><i style="background:#5eead4"></i>host paths</span>
+      </div>
+      <div class="uml-fit"><div class="uml-canvas" style="--us:0.90">
+        <svg class="uml-links" viewBox="0 0 1100 560" aria-hidden="true">
+          <defs>
+            <marker id="uarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7fd4ff"/></marker>
+            <marker id="uarr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker>
+          </defs>
+          <!-- nginx bottom edge y=78 → horizontal bus → each app top centre y=100 -->
+          <polyline points="165,78 975,78" fill="none" stroke="#7fd4ff" stroke-width="2.2"/>
+          <polyline points="165,78 165,100" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <polyline points="455,78 455,100" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <polyline points="735,78 735,100" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <polyline points="975,78 975,100" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- frontend right 290 → backend left 330 -->
+          <polyline points="290,175 330,175" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- SE-UI right 850 → SE left 870 -->
+          <polyline points="850,175 870,175" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- backend bottom 455,250 → postgres top 440,300 -->
+          <polyline points="455,250 455,275 440,275 440,300" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- backend right 580 → redis top centre 670,300 (dashed) -->
+          <polyline points="580,200 670,200 670,300" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#uarr-g)"/>
+          <!-- python bottom 165,380 → shared top 165,420 -->
+          <polyline points="165,380 165,420" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- backend → shared via gap between python and postgres (x=310) -->
+          <polyline points="350,250 310,250 310,420" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- SE → shared via corridor under redis (y=410) -->
+          <polyline points="900,250 900,410 480,410 480,420" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+          <!-- SE → reports -->
+          <polyline points="975,250 975,410 825,410 825,420" fill="none" stroke="#7fd4ff" stroke-width="2.2" marker-end="url(#uarr)"/>
+        </svg>
+
+        <div class="uml-mod" style="left:400px;top:8px;width:300px;height:70px;--c:#7fd4ff">
+          <header><i>&laquo;edge&raquo;</i><b><svg class="ri"><use href="#link"/></svg> nginx</b></header>
+          <div class="ub"><div class="row">ports 80 / 443 · reverse proxy</div></div>
+        </div>
+
+        <div class="uml-mod" style="left:40px;top:100px;width:250px;height:150px;--c:#34d399">
+          <header><i>&laquo;application&raquo;</i><b><svg class="ri"><use href="#gui"/></svg> frontend</b></header>
+          <div class="ub">
+            <div class="row">React SPA (Vite)</div>
+            <div class="row">route /</div>
+            <div class="row">calls backend API</div>
+          </div>
+        </div>
+        <div class="uml-mod" style="left:330px;top:100px;width:250px;height:150px;--c:#34d399">
+          <header><i>&laquo;application&raquo;</i><b><svg class="ri"><use href="#api"/></svg> backend</b></header>
+          <div class="ub">
+            <div class="row">NestJS API + SSR</div>
+            <div class="row">route /api</div>
+            <div class="row">reads shared/processed</div>
+          </div>
+        </div>
+        <div class="uml-mod" style="left:620px;top:100px;width:230px;height:150px;--c:#34d399">
+          <header><i>&laquo;application&raquo;</i><b><svg class="ri"><use href="#gui"/></svg> source-extractor-ui</b></header>
+          <div class="ub">
+            <div class="row">Vite GUI</div>
+            <div class="row">/source-extractor/</div>
+            <div class="row">calls SE API</div>
+          </div>
+        </div>
+        <div class="uml-mod" style="left:870px;top:100px;width:210px;height:150px;--c:#34d399">
+          <header><i>&laquo;application&raquo;</i><b><svg class="ri"><use href="#eye"/></svg> source-extractor</b></header>
+          <div class="ub">
+            <div class="row">FastAPI :8100</div>
+            <div class="row">OCR / LLM jobs</div>
+            <div class="row">writes datasets</div>
+          </div>
+        </div>
+
+        <div class="uml-mod" style="left:40px;top:280px;width:250px;height:100px;--c:#fbbf24">
+          <header><i>&laquo;tool&raquo;</i><b><svg class="ri"><use href="#scan"/></svg> python</b></header>
+          <div class="ub">
+            <div class="row">OCR · merge · scripts</div>
+            <div class="row">not nginx-routed</div>
+          </div>
+        </div>
+        <div class="uml-mod" style="left:330px;top:300px;width:220px;height:100px;--c:#c084fc">
+          <header><i>&laquo;database&raquo;</i><b><svg class="ri"><use href="#db"/></svg> postgres</b></header>
+          <div class="ub">
+            <div class="row">CMS pages · auth</div>
+          </div>
+        </div>
+        <div class="uml-mod mute" style="left:570px;top:300px;width:200px;height:100px;--c:#6b7280">
+          <header><i>&laquo;cache&raquo;</i><b><svg class="ri"><use href="#clock"/></svg> redis</b></header>
+          <div class="ub">
+            <div class="row">in compose</div>
+            <div class="row">unused by calc</div>
+          </div>
+        </div>
+
+        <div class="uml-mod" style="left:40px;top:420px;width:500px;height:120px;--c:#5eead4">
+          <header><i>&laquo;storage&raquo;</i><b><svg class="ri"><use href="#folder"/></svg> ./shared/processed/</b></header>
+          <div class="ub">
+            <div class="row">equation and material datasets</div>
+            <div class="row">mounted by backend · python · source-extractor</div>
+          </div>
+        </div>
+        <div class="uml-mod" style="left:570px;top:420px;width:510px;height:120px;--c:#5eead4">
+          <header><i>&laquo;storage&raquo;</i><b><svg class="ri"><use href="#folder"/></svg> ./tmp/reports/</b></header>
+          <div class="ub">
+            <div class="row">OCR and source-extractor history</div>
+            <div class="row">mounted by python · source-extractor · backend</div>
+          </div>
+        </div>
+
+        <div class="uml-lbl" style="left:165px;top:88px">/</div>
+        <div class="uml-lbl" style="left:455px;top:88px">/api</div>
+        <div class="uml-lbl" style="left:735px;top:88px">/source-extractor/</div>
+        <div class="uml-lbl" style="left:310px;top:160px">REST</div>
+        <div class="uml-lbl" style="left:860px;top:160px">API</div>
+        <div class="uml-lbl" style="left:470px;top:268px">uses</div>
+        <div class="uml-lbl" style="left:700px;top:185px">unused</div>
+      </div></div>
+      <p class="svc-note">postgres is CMS/auth only — not the equation bank.</p>
+    </div>`,
+  },
+  {
+    title: '8. Principal modules — <span>sense</span>',
+    sub: 'Packages by role · roadmap UML icons · calculation families rest on the shared foundation',
+    html: `<div class="body nofit"><div class="mod-sense">
+      <div class="mod-card" style="--mc:#7fd4ff">
+        <div class="kicker"><svg><use href="#bolt"/></svg>Properties</div>
+        <h3>Thermo · Compounds · Metals</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#bolt"/></svg><span>Gas and fluid properties</span></div>
+          <div class="it"><svg><use href="#table"/></svg><span>Compound catalogue and bounds</span></div>
+          <div class="it"><svg><use href="#therm"/></svg><span>Alloy thermal properties</span></div>
+        </div>
+      </div>
+      <div class="mod-card" style="--mc:#34d399">
+        <div class="kicker"><svg><use href="#brick"/></svg>Materials</div>
+        <h3>Refractory</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#brick"/></svg><span>Mix design and packing</span></div>
+          <div class="it"><svg><use href="#phase"/></svg><span>Phase equilibrium</span></div>
+          <div class="it"><svg><use href="#flask"/></svg><span>Glass and slag viscosity</span></div>
+        </div>
+      </div>
+      <div class="mod-card" style="--mc:#fbbf24">
+        <div class="kicker"><svg><use href="#flame"/></svg>Process</div>
+        <h3>Combustion · Exchange · Recuperator</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#flame"/></svg><span>Fuel conversion and flue gas</span></div>
+          <div class="it"><svg><use href="#swap"/></svg><span>Thermal exchange</span></div>
+          <div class="it"><svg><use href="#gear"/></svg><span>Recuperator orchestration</span></div>
+        </div>
+      </div>
+      <div class="mod-card" style="--mc:#c084fc">
+        <div class="kicker"><svg><use href="#layers"/></svg>Fields</div>
+        <h3>Distribution · Heat treatment</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#therm"/></svg><span>Thermal distribution (transient conduction)</span></div>
+          <div class="it"><svg><use href="#drop"/></svg><span>Heat-treatment APIs (scaffold)</span></div>
+        </div>
+      </div>
+      <div class="mod-card" style="--mc:#60a5fa">
+        <div class="kicker"><svg><use href="#gui"/></svg>Product</div>
+        <h3>CMS · Auth · SSR shell</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#doc"/></svg><span>Public pages and site settings</span></div>
+          <div class="it"><svg><use href="#gear"/></svg><span>JWT admin login</span></div>
+          <div class="it"><svg><use href="#gui"/></svg><span>First HTML and SEO meta</span></div>
+        </div>
+        <div class="foot"><svg style="width:14px;height:14px;vertical-align:-2px;stroke:#60a5fa;fill:none;stroke-width:1.8;margin-right:4px"><use href="#db"/></svg>postgres</div>
+      </div>
+      <div class="mod-card" style="--mc:#5eead4">
+        <div class="kicker"><svg><use href="#folder"/></svg>Foundation</div>
+        <h3>common/thermal · shared/</h3>
+        <div class="items">
+          <div class="it"><svg><use href="#gear"/></svg><span>Equation methods and resolver</span></div>
+          <div class="it"><svg><use href="#folder"/></svg><span>shared/processed/ datasets</span></div>
+          <div class="it"><svg><use href="#seed"/></svg><span>References (RefKey)</span></div>
+        </div>
+        <div class="foot">Used by Properties · Materials · Process · Fields</div>
+      </div>
+    </div></div>`,
+  },
+  {
+    title: '9. Roadmap — <span>phases</span>',
+    sub: 'Exact slide: roadmap-phases.html (unchanged)',
+    html: `<div class="body embed-slide" style="--fw:1080px;--fh:850px;--fs:0.70">
+      <iframe src="./roadmap-phases.html" title="Roadmap phases"></iframe>
+    </div>`,
+  },
+  {
+    title: '9b. Roadmap — <span>modules</span>',
+    sub: 'Exact slide: modules-uml.html (unchanged)',
+    html: `<div class="body embed-slide" style="--fw:1080px;--fh:1040px;--fs:0.58">
+      <iframe src="./modules-uml.html" title="Modules and connections"></iframe>
+    </div>`,
+  },
+  {
+    title: '9c. Roadmap — <span>target result</span>',
+    sub: 'Exact image from PROJECT_ROADMAP.md',
+    html: `<div class="body embed-slide">
+      <img src="../quench-fields-properties.png" alt="Thermal field during quenching and resulting properties">
+    </div>`,
+  },
+];
+
+const stage = document.getElementById("stage");
+const nav = document.getElementById("nav");
+let idx = 0;
+let mermaidReady = false;
+
+function renderMermaidBlocks(root) {
+  const nodes = [...root.querySelectorAll(".mermaid")];
+  return Promise.all(
+    nodes.map(async (el, i) => {
+      const src = el.dataset.inline || el.textContent;
+      const id = `m-${idx}-${i}-${Date.now()}`;
+      const { svg } = await window.__mermaid.render(id, src.trim());
+      el.innerHTML = svg;
+    }),
+  );
+}
+
+async function show(i) {
+  idx = (i + slides.length) % slides.length;
+  const s = slides[idx];
+  let inner = `<h1>${s.title}</h1>${s.sub ? `<p class="sub">${s.sub}</p>` : ""}`;
+  if (s.mermaid) {
+    inner += `<div class="body"><div class="mermaid">${s.mermaid}</div>${
+      s.note ? `<p class="note">${s.note}</p>` : ""
+    }</div>`;
+  } else {
+    inner += s.html || "";
+  }
+  stage.innerHTML = `<div class="slide active">${inner}</div>`;
+  if (mermaidReady) await renderMermaidBlocks(stage);
+  nav.querySelectorAll("button[data-i]").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.i) === idx);
+  });
+  const pos = nav.querySelector(".pos");
+  if (pos) pos.textContent = `${idx + 1} / ${slides.length}`;
+}
+
+nav.innerHTML =
+  slides
+    .map((s, i) => `<button type="button" data-i="${i}">${i + 1}</button>`)
+    .join("") +
+  `<button type="button" id="prev">←</button><span class="pos"></span><button type="button" id="next">→</button>`;
+
+nav.querySelectorAll("button[data-i]").forEach((b) => {
+  b.onclick = () => show(Number(b.dataset.i));
+});
+nav.querySelector("#prev").onclick = () => show(idx - 1);
+nav.querySelector("#next").onclick = () => show(idx + 1);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+    e.preventDefault();
+    show(idx + 1);
+  }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") {
+    e.preventDefault();
+    show(idx - 1);
+  }
+});
+
+function boot() {
+  mermaidReady = true;
+  show(0);
+}
+if (window.__mermaid) boot();
+else window.addEventListener("mermaid-ready", boot);
+</script>
+</body>
+</html>
