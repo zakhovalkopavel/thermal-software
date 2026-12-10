@@ -1,0 +1,14 @@
+/**
+ * Registered heat-treatment dataset kinds (format ids).
+ * See docs/plans/HEAT_TREATMENT_DATA.md §5.
+ */
+export enum HeatTreatmentDatasetKind {
+  QuenchCoolingCurve = 'quench-cooling-curve',
+  QuenchHtcProfile = 'quench-htc-profile',
+  QuenchantProperty = 'quenchant-property',
+  CctDiagram = 'cct-diagram',
+  SolutionPhaseEquilibrium = 'solution-phase-equilibrium',
+  QuenchantModelParameter = 'quenchant-model-parameter',
+  QuenchCoolingTimeTable = 'quench-cooling-time-table',
+  Index = 'heat-treatment-index',
+}

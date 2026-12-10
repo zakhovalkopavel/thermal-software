@@ -1,0 +1,432 @@
+"""OCR job catalog for the quench / salt-solution source pool.
+
+Refs:
+  Pick-list item ids: docs/plans/QUENCH_SOURCE_PICKLIST.md
+  File map: tmp/source_pool_register.md
+
+Large handbooks (400+ pages) are catalogued but not in the default
+``PRIORITY_ORDER`` batch — run them explicitly with ``--job``.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class OcrJob:
+    """One source file (or ordered image set) → OCR report directory."""
+
+    job_id: str
+    pick_list: str
+    ref: str
+    source_rel: str
+    pages: tuple[int, ...]
+    note: str = ""
+    # Extra raster pages for multi-image scans (relative to tmp/sources).
+    image_rels: tuple[str, ...] = ()
+    skip_reason: str = ""
+
+
+def _range(n: int) -> tuple[int, ...]:
+    return tuple(range(1, n + 1))
+
+
+_Q = "quenching"
+_TE = "thermal_exchange"
+
+# Conde: PDF page = printed page + 2. Correlation coefficient pages only
+# (SLE/VLE/ρ/σ/μ/k/cp). Not the full 31-page report.
+_A1 = OcrJob(
+    job_id="a1-conde",
+    pick_list="A1",
+    ref="Conde2014",
+    source_rel=f"{_Q}/Aqueous LiCl&CaCl2 Solution Props.pdf",
+    pages=(6, 8, 11, 12, 13, 14, 15, 16, 18),
+    note=(
+        "Conde 2014 correlation pages only: Tables 1–2 SLE (p6), Table 3 VLE (p8), "
+        "Tables 4–5 density (p11), Table 6 σ (p12), Table 7 μ (p13–14), "
+        "Tables 8–9 k (p15–16), Table 10 cp (p18)"
+    ),
+)
+# Handbook 20 °C table: first-solution salt rows only (not all 66 solutes).
+_A2 = OcrJob(
+    job_id="a2-concentrative-properties",
+    pick_list="A2",
+    ref="ConcentrativePropertiesHandbook",
+    source_rel=f"{_Q}/density freezing point viscosity aqueous solutions.pdf",
+    pages=(4, 11, 21, 22),
+    note=(
+        "20 °C concentrative properties: CaCl₂ (p4), LiCl+MgCl₂ (p11), "
+        "NaCl (p21), NaNO₃ (p22)"
+    ),
+)
+_A3_CACL2 = OcrJob(
+    job_id="a3-cacl2-diagram",
+    pick_list="A3",
+    ref="RussianPhaseEquilibriaHandbook",
+    source_rel=f"{_Q}/CaCl2.png",
+    pages=(1,),
+    note="CaCl₂–H₂O phase diagram scan",
+)
+_A3_MGCL2 = OcrJob(
+    job_id="a3-mgcl2-diagram",
+    pick_list="A3",
+    ref="RussianPhaseEquilibriaHandbook",
+    source_rel=f"{_Q}/MgCl2.png",
+    pages=(1,),
+    note="MgCl₂–H₂O phase diagram scan",
+)
+_A3_BOOK = OcrJob(
+    job_id="a3-solubility-handbook",
+    pick_list="A3",
+    ref="RussianPhaseEquilibriaHandbook",
+    source_rel=f"{_Q}/Растворимость_неорг_веществ.djvu",
+    pages=_range(248),
+    note="Russian inorganic solubility handbook (248 pp) — run explicitly",
+)
+_A4 = OcrJob(
+    job_id="a4-radebe-mgcl2",
+    pick_list="A4",
+    ref="Radebe2026",
+    source_rel=f"{_Q}/Magnesium_chloride_saltwater_solutions_a.pdf",
+    pages=(4, 7, 8, 9),
+    note="MgCl₂ PCM: methods + DSC / phase results (not full 17 pp)",
+)
+_A5 = OcrJob(
+    job_id="a5-petrash-p46",
+    pick_list="A5",
+    ref="Petrash1959",
+    source_rel=f"{_Q}/соли охлажд.png",
+    pages=(1,),
+    note="Petrash 1959 p.46 properties / solubility (single PNG)",
+)
+_B12 = OcrJob(
+    job_id="b12-petrash-cooling-rates",
+    pick_list="B12",
+    ref="Petrash1959",
+    source_rel=f"{_Q}/соли охлажд2.png",
+    pages=(1,),
+    note="Petrash 1959 p.49 cooling-rate figures (single PNG)",
+)
+_B5 = OcrJob(
+    job_id="b5-bubble-dynamics",
+    pick_list="B5",
+    ref="Maniruzzaman2001",
+    source_rel=f"{_Q}/Bubble Dynamics During Quenching of Steel !!! .pdf",
+    pages=(3, 4, 5),
+    note="Boiling / film-boiling correlation pages (theory; few constants)",
+)
+_B6 = OcrJob(
+    job_id="b6-kobasko-ht-fundamentals",
+    pick_list="B6",
+    ref="KobaskoHtFundamentals",
+    source_rel=(
+        f"{_Q}/Heat_Transfer_Fundamentals_Concerning_Quenching_"
+        "Materials_in_Cold_Fluids_(Kobasko)!!!.pdf"
+    ),
+    pages=(3, 4, 5, 11, 12, 13, 15, 16),
+    note=(
+        "Tables 1–3 HTC/qcr; Fig.7+Table6 Ω(Bi); Table7 nucleate HTC; "
+        "Tables 8–9 Kn/K (not full 20 pp)"
+    ),
+)
+_B7 = OcrJob(
+    job_id="b7-iq2-salt-solutions",
+    pick_list="B7",
+    ref="KobaskoIq2Salt",
+    source_rel=f"{_Q}/Intensive Quenching of Tools in Water Salt Solutions (IQ-2 Kobasko)!!.pdf",
+    pages=(2, 3, 4),
+    note="Fig.1 q_cr1 vs NaCl/LiCl concentration; cooling-rate figs; Table 1–2",
+)
+_B8A = OcrJob(
+    job_id="b8-basics-powder",
+    pick_list="B8",
+    ref="Kobasko2022Powder",
+    source_rel=(
+        f"{_Q}/Basics of Quench Process Hardening of Powder Materials "
+        "and Irons in Liquid Media (Kobasko)!.pdf"
+    ),
+    pages=(3, 5, 6, 8),
+    note="ϑ/τ_nb eqs + cooling curves + worked example",
+)
+_B8B = OcrJob(
+    job_id="b8-contemporary-methods",
+    pick_list="B8",
+    ref="Kobasko2022Contemporary",
+    source_rel=(
+        f"{_Q}/Contemporary Methods of Super Strong Materials Design "
+        "via Intense Quench Process(Kobasko)!!!.pdf"
+    ),
+    pages=(2, 3, 4),
+    note="Ω/k_F / Ms / worked design pages",
+)
+_B9 = OcrJob(
+    job_id="b9-polymeric-layer",
+    pick_list="B9",
+    ref="Kobasko2022Polymer",
+    source_rel=f"{_Q}/An Insulating Surface Polymeric Layer during Quenching (Kobasko)!!.pdf",
+    pages=_range(19),
+)
+_B10 = OcrJob(
+    job_id="b10-french-hamill",
+    pick_list="B10",
+    ref="FrenchHamill1929",
+    source_rel=f"{_Q}/Hot aqueous solutions for the quenching of steels.pdf",
+    pages=(4, 5, 7, 8, 16),
+    note="Cooling-curve figs + Table 2 cooling times + Table 3 liquid ranking",
+)
+_B11 = OcrJob(
+    job_id="b11-grabov-brines",
+    pick_list="B11",
+    ref="Grabov2014",
+    source_rel=f"{_Q}/Охлажд способ растворов солей.pdf",
+    pages=(2, 4),
+    note="Table 1 brine composition + Table 2 cooling times (image-check headers)",
+)
+_B13 = OcrJob(
+    job_id="b13-kobasko-cacl2-scans",
+    pick_list="B13",
+    ref="KobaskoRussianMonograph",
+    source_rel=f"{_Q}/кобаско закалка в CaCl2.png",
+    pages=_range(17),
+    image_rels=tuple(
+        [f"{_Q}/кобаско закалка в CaCl2.png"]
+        + [f"{_Q}/кобаско закалка в CaCl2 {i}.png" for i in range(2, 18)]
+    ),
+    note="17 scanned monograph pages as ordered PNGs",
+)
+_B14 = OcrJob(
+    job_id="b14-guseynov",
+    pick_list="B14",
+    ref="Guseynov2006",
+    source_rel=(
+        f"{_Q}/GuseynovKobaskoBuikisMamedovPublishedat08.01.2007"
+        "CMandNTVol.10No.32006pp.62-74.pdf"
+    ),
+    pages=_range(14),
+)
+_B15 = OcrJob(
+    job_id="b15-intensive-quenching-processes",
+    pick_list="B15",
+    ref="RimshansKobasko",
+    source_rel=f"{_Q}/INTENSIVE QUENCHING PROCESSES (Kobasko)!!.pdf",
+    pages=_range(17),
+    note="Composite file — leading pages are unrelated FEM paper",
+)
+_B16A = OcrJob(
+    job_id="b16-liscic",
+    pick_list="B16",
+    ref="Liscic2008",
+    source_rel=f"{_Q}/INTENSIVE QUENCHING TECHNOLOGY!.pdf",
+    pages=_range(25),
+)
+_B16B = OcrJob(
+    job_id="b16-aronov-application",
+    pick_list="B16",
+    ref="AronovKobaskoPowell2001",
+    source_rel=(
+        f"{_Q}/Application of Intensive Quenching Methods for Steel Parts "
+        "(Kobasko, Aronov)!"
+    ),
+    pages=_range(7),
+    note="Extensionless PDF",
+)
+_B16C = OcrJob(
+    job_id="b16-worldwide-iq",
+    pick_list="B16",
+    ref="Kobasko2001Worldwide",
+    source_rel=f"{_Q}/Worldwide Use Of Intensive Quenching (kobasko)!",
+    pages=_range(9),
+    note="Extensionless PDF",
+)
+_B17A = OcrJob(
+    job_id="b17-nanofluids",
+    pick_list="B17",
+    ref="DolinskyNanofluids",
+    source_rel=(
+        f"{_Q}/Cooling Intensity of Micro- and Nanofluids to Be Used as a "
+        "Quenchant (different Oils Kobasko)!!!.pdf"
+    ),
+    pages=_range(6),
+)
+_B17B = OcrJob(
+    job_id="b17-korad-low-carbon",
+    pick_list="B17",
+    ref="Korad2011",
+    source_rel=(
+        f"{_Q}/Improving Quench Hardening of Low Carbon Steel "
+        "AISI1015 AISI4115 (in oil, water, brine).pdf"
+    ),
+    pages=_range(8),
+)
+_A6A = OcrJob(
+    job_id="a6-ua20154",
+    pick_list="A6",
+    ref="PatentUa20154",
+    source_rel=f"{_Q}/UA20154 закалка в растворе NaCl.pdf",
+    pages=_range(8),
+)
+_A6B = OcrJob(
+    job_id="a6-ua20904",
+    pick_list="A6",
+    ref="PatentUa20904",
+    source_rel=f"{_Q}/UA20904  закалка в растворе NaCl !!!.pdf",
+    pages=_range(8),
+)
+_A6C = OcrJob(
+    job_id="a6-ua432",
+    pick_list="A6",
+    ref="PatentUa432",
+    source_rel=f"{_Q}/UA432 бишофит скорость охлаждения.pdf",
+    pages=_range(1),
+)
+_A6D = OcrJob(
+    job_id="a6-ua3591",
+    pick_list="A6",
+    ref="PatentUa3591",
+    source_rel=f"{_Q}/UA3591 закалка в растворе бишофита.pdf",
+    pages=_range(8),
+)
+_B2 = OcrJob(
+    job_id="b2-mikheev",
+    pick_list="B2",
+    ref="Mikheev1977",
+    source_rel=f"{_TE}/Основы теплопередачи (Михеев 1977)!.pdf",
+    pages=_range(353),
+    note="Full book — run explicitly; prefer boiling chapters later",
+)
+_B1 = OcrJob(
+    job_id="b1-kutateladze-1979",
+    pick_list="B1",
+    ref="Kutateladze1979",
+    source_rel=f"{_TE}/Основы теории теплообмена (Кутателадзе 1979)!!!.djvu",
+    pages=_range(417),
+    note="Full book 417 pp — run explicitly (ch. 21 boiling)",
+)
+_B3 = OcrJob(
+    job_id="b3-kutateladze-borishanskiy",
+    pick_list="B3",
+    ref="KutateladzeBorishanskiy1958",
+    source_rel=f"{_TE}/Справочник по теплотехнике (Кутателадзе, Боришанский 1958)!!!.djvu",
+    pages=_range(418),
+    note="Full handbook 418 pp — no text layer; run explicitly",
+)
+_B4 = OcrJob(
+    job_id="b4-kondratiev",
+    pick_list="B4",
+    ref="Kondratiev1954",
+    source_rel=f"{_TE}/Регулярный тепловой режим (Кондратьев 1954)!!!.djvu",
+    pages=_range(407),
+    note="Full book 407 pp — run explicitly",
+)
+_B18A = OcrJob(
+    job_id="b18-zakharchenko",
+    pick_list="B18",
+    ref="Zakharchenko2014",
+    source_rel=f"{_Q}/Расчёт охлаждающая среда.pdf",
+    pages=_range(136),
+    note="Thesis — not salt-solution primary; run explicitly",
+)
+_B18B = OcrJob(
+    job_id="b18-oil-contamination",
+    pick_list="B18",
+    ref="QuenchOilContamination",
+    source_rel=f"{_Q}/Effect of Contamination on the Cooling Rate of Quench Oils.pdf",
+    pages=_range(7),
+)
+_B18C = OcrJob(
+    job_id="b18-segerberg",
+    pick_list="B18",
+    ref="Segerberg2001",
+    source_rel=f"{_Q}/Heat Treating R&D in Sweden - Status and Challenges (Stress, FEM)!",
+    pages=_range(8),
+    note="Extensionless PDF",
+)
+_U8 = OcrJob(
+    job_id="u8-nan02-wrong-content",
+    pick_list="U8",
+    ref="MissingNaNO2HtcPaper",
+    source_rel=(
+        f"{_Q}/HTC during Quenching of Inconel and AISI 304 Cylinders "
+        "in NaNO2 Aqueous Solutions (Totten, Lozano, Canale)!.pdf"
+    ),
+    pages=_range(8),
+    skip_reason="File content is wrong paper (ASM 2012 gear-pinion); real NaNO₂ source missing",
+    note="Do not use for NaNO₂ data",
+)
+
+OCR_JOBS: dict[str, OcrJob] = {
+    j.job_id: j
+    for j in (
+        _A1,
+        _A2,
+        _A3_CACL2,
+        _A3_MGCL2,
+        _A3_BOOK,
+        _A4,
+        _A5,
+        _B12,
+        _B5,
+        _B6,
+        _B7,
+        _B8A,
+        _B8B,
+        _B9,
+        _B10,
+        _B11,
+        _B13,
+        _B14,
+        _B15,
+        _B16A,
+        _B16B,
+        _B16C,
+        _B17A,
+        _B17B,
+        _A6A,
+        _A6B,
+        _A6C,
+        _A6D,
+        _B18B,
+        _B18C,
+        _U8,
+        _B1,
+        _B2,
+        _B3,
+        _B4,
+        _B18A,
+    )
+}
+
+# Default sequential batch: high-value papers/images under ~40 pages (not giant books).
+PRIORITY_ORDER: tuple[str, ...] = (
+    "a1-conde",
+    "a2-concentrative-properties",
+    "a3-cacl2-diagram",
+    "a3-mgcl2-diagram",
+    "a4-radebe-mgcl2",
+    "a5-petrash-p46",
+    "b12-petrash-cooling-rates",
+    "b5-bubble-dynamics",
+    "b6-kobasko-ht-fundamentals",
+    "b7-iq2-salt-solutions",
+    "b8-basics-powder",
+    "b8-contemporary-methods",
+    "b10-french-hamill",
+    "b11-grabov-brines",
+    "b13-kobasko-cacl2-scans",
+    "b14-guseynov",
+    "b9-polymeric-layer",
+    "b15-intensive-quenching-processes",
+    "b16-liscic",
+    "b16-aronov-application",
+    "b16-worldwide-iq",
+    "b17-nanofluids",
+    "b17-korad-low-carbon",
+    "a6-ua20154",
+    "a6-ua20904",
+    "a6-ua432",
+    "a6-ua3591",
+    "b18-oil-contamination",
+    "b18-segerberg",
+)

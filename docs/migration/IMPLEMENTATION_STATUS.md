@@ -27,7 +27,7 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 4)** | Plan only | Gaps G1–G10, new dataset kinds, steps D7–D11; no-legacy and no-tuning rules. Split into [`QUENCH_SOURCE_PICKLIST.md`](../plans/QUENCH_SOURCE_PICKLIST.md), [`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md), [`SOLUTION_VERIFICATION_EXAMPLES.md`](../plans/SOLUTION_VERIFICATION_EXAMPLES.md); main plan [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md) |
+| **Heat-treatment data (plan, phase 3)** | Core scaffold | Formats, confidence model, empty `shared/processed/heat-treatment/`, catalog + gap APIs; **no promoted property values yet**. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md); plan [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md) (+ picklist / algorithm / verification). Next: register sources + wire data (D1+) |
 | **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm → `confirmed/`). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
 
 ---
@@ -445,6 +445,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
 - [x] Koroleva 2017 Modal Surya OCR (10 pp) + `koroleva_parse.py` → silicate/borate Tables 1–2 + regression eqs (6)(7)(10)(11) in `koroleva-2017/phases.json`
 - [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); Surya/`page-ocr` = final dataset OCR (linked from CONVENTIONS / AGENTS / staging specs)
+- [x] Shared batch dump `page_ocr.dump_pages` (`page_dump.py`); domain OCR CLIs are thin path/selection wrappers (HT, staging, NSRDS21, Stern, USGS2131)
 - [x] Malan Table 3 from page-ocr → staging (quasichemical Δg Fe³⁺–Ti⁴⁺ + hematite/rutile/FPB SS); Yazhenskikh 07/08/09 OCR inventories → `partial` staging; RefKeys `Yazhenskikh2007`…`2009`
 - [x] Abdul CCR Modal OCR complete (16 pp) + `abdul_ccr_parse.py` → tmp cross-check only (`phases.cross-check.json` under tmp); processed keeps sole `abdul-2023/` thesis TDB
 - [ ] Drop remaining Mao Papers I–V into `mao-papers/` if needed
@@ -477,6 +478,26 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [ ] Delete host `phase_diagrams/cli` handlers and local diagram-review after cutover
 
 Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md).
+
+### Heat-treatment data — core scaffold (December 2026)
+
+**Base path:** `backend/src/modules/heat-treatment/` · Store: `shared/processed/heat-treatment/` (empty index)
+
+| Artifact | Status | Notes |
+|----------|--------|-------|
+| Format kinds + confidence enums | ✅ | 7 record kinds + index; `measured`/`digitised`/`fitted`/`inferred` (no legacy) |
+| `SOLUTION_REGISTRY` | ✅ | chlorides/nitrates/nitrites Na·K·Ca·Mg; carbonates Na·K; NaOH (15 solutes; no LiCl) |
+| Dataset types + format validator | ✅ | `HeatTreatmentFormatValidator`; empty series / missing confidence rejected |
+| `HeatTreatmentDataset` loader | ✅ | mirrors metals filesystem pattern; cache + `resetCache()` |
+| Catalog + gap services / controller | ✅ | `GET /heat-treatment/catalog`, `…/gaps`, `POST …/gaps/report` → `tmp/reports/heat-treatment/` |
+| SE `FormatRegistry` entries | ✅ | heat-treatment format ids registered at v1 |
+| OCR catalog + Modal runner | ✅ | `heat_treatment_ocr/` + `make heat-treatment-ocr-*`; thin CLI → `page_ocr.dump_pages` |
+| Shared `page_ocr.dump_pages` | ✅ | HT / staging / NSRDS21 / Stern / USGS2131 CLIs thinned onto one batch helper |
+| Promoted cooling curves / properties / CCT | ❌ | deliberately empty — wire only from registered sources |
+| Solution property algorithm A1–A6 | ❌ | needs RefKeys + coefficients (ask for sources) |
+| Inverse HTC (D3), CCT adapter (D5) | ❌ | after first digitised data |
+
+Spec: [`docs/api/HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Plan: [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md).
 
 ### Ops / Nginx SSL (November 2026)
 

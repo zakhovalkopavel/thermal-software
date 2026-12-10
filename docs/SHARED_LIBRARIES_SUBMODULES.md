@@ -37,6 +37,7 @@ flowchart TB
 ## 1 — `page-ocr`
 
 - `ocr_page(image_bytes) → {blocks, …}`
+- `dump_pages(...)` — shared batch dump to `report_dir/ocr/page-NNNN.*` (host CLIs stay thin)
 - `PAGE_OCR_BACKEND=local|modal`, `PAGE_OCR_ENGINE=surya`, …
 - Modal `PageOcr(quant=bf16|q8)` — one deploy, pick quant per call
 - No handbook/diagram product logic

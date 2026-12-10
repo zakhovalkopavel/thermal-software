@@ -3,6 +3,13 @@
 **Status:** Mandatory for all PDF / scanned-source extraction.  
 **Related:** [`page-ocr`](../SHARED_LIBRARIES_SUBMODULES.md), staging specs under `docs/scripts/`.
 
+Batch dumps for host domain scripts go through **`page_ocr.dump_pages`**
+(`vendor/page-ocr/src/page_ocr/page_dump.py`): write `ocr/page-NNNN.txt` +
+`.ocr.json` (+ optional `.pdftotext.txt`) under a report dir, skip existing unless
+`--force`. Thin CLIs (`heat_treatment_page_ocr`, `thermodynamic_staging_ocr`,
+`nsrds21_ocr`, `stern_nsrds_ocr`, `usgs2131_ocr`) only resolve paths, selections,
+and `summary_extra`.
+
 ## Roles
 
 | Tool | Role | Use for |

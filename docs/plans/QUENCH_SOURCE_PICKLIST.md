@@ -77,7 +77,7 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 | U4 | Melinder, secondary-fluid property tables (brines of NaCl, CaCl₂, MgCl₂) | thermal conductivity, density, viscosity, heat capacity within brine range | no other conductivity source to saturation |
 | U5 | CRC-type tables: solubility of salts versus temperature to 100 °C and above; surface tension of aqueous electrolytes; vapour pressure of saturated solutions; boiling-point elevation | solubility, surface tension | gaps G3, G5 |
 | U6 | Primary or handbook source of 1 atm boiling points of CaCl₂ and MgCl₂ solutions (Russian reference books were found by search; authors and edition to be identified) | verification of boiling points | independent examples |
-| U7 | Data for the nitrates: NaNO₃ (partly in A2), Ca(NO₃)₂, Mg(NO₃)₂ — density, viscosity, solubility, boiling | first-solutions list | gap G4 |
+| U7 | Data for the nitrates: NaNO₃ (partly in A2), KNO₃, Ca(NO₃)₂, Mg(NO₃)₂ — density, viscosity, solubility, boiling | solution registry | gap G4 |
 | U8 | Totten, Lozano & Canale, HTC during quenching of Inconel and AISI 304 cylinders in NaNO₂ solutions | nitrite quenchant, HTC | the pool file is wrong |
 | U9 | Original works behind the boiling constants: Rohsenow (1952), Zuber (1958), Tolubinsky; Labuntsov | confirm B1 constants | gap G6 |
 | U10 | ISO 9950 and ASTM D6200 (probe and bath definition for cooling-curve tests) | conditions of cooling curves | HEAT_TREATMENT_DATA §4.1 |

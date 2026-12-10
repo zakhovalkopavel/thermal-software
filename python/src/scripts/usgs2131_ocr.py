@@ -16,12 +16,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
-
+from page_ocr import dump_pages
 from usgs_bulletin_2131.page_selections import (
     all_pdf_pages,
     default_page_selections,
@@ -46,25 +44,6 @@ def _ensure_selections(path: Path) -> dict:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"selections → {path} (scope={data.get('scope')})", flush=True)
     return data
-
-
-def _dump_pdftotext(pdf: Path, page: int, out_path: Path) -> None:
-    result = subprocess.run(
-        [
-            "pdftotext",
-            "-layout",
-            "-f",
-            str(page),
-            "-l",
-            str(page),
-            str(pdf),
-            "-",
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    out_path.write_text(result.stdout, encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -109,94 +88,17 @@ def main(argv: list[str] | None = None) -> int:
         print("no pages to OCR", file=sys.stderr)
         return 1
 
-    ocr_dir = args.report_dir / "ocr"
-    ocr_dir.mkdir(parents=True, exist_ok=True)
-
-    from page_ocr import load_ocr_config, ocr_page_image, prepare_local_predictor, render_page
-
-    cfg = load_ocr_config(quant_override=args.quant)
-    predictor = None
-    if cfg.backend == "local":
-        print(
-            f"preparing local predictor engine={cfg.engine} quant={cfg.quant}",
-            flush=True,
-        )
-        predictor = prepare_local_predictor(cfg)
-    else:
-        print(
-            f"using PAGE_OCR_BACKEND={cfg.backend} engine={cfg.engine} quant={cfg.quant}",
-            flush=True,
-        )
-
-    results: list[dict] = []
-    for page in pages:
-        text_path = ocr_dir / f"page-{page:04d}.txt"
-        raw_path = ocr_dir / f"page-{page:04d}.ocr.json"
-        layer_path = ocr_dir / f"page-{page:04d}.pdftotext.txt"
-
-        if text_path.is_file() and not args.force:
-            print(f"skip pdf page {page} (exists; use --force)", flush=True)
-            results.append(
-                {
-                    "pdfPage": page,
-                    "skipped": True,
-                    "text": str(text_path),
-                    "raw": str(raw_path),
-                    "pdftotext": str(layer_path),
-                }
-            )
-            continue
-
-        print(f"OCR pdf page {page}…", flush=True)
-        image = np.array(
-            render_page(
-                args.pdf,
-                page,
-                dpi=args.dpi,
-                cache_dir=ocr_dir / "cache",
-            )
-        )
-        lines = ocr_page_image(
-            image,
-            config=cfg,
-            predictor=predictor,
-            raw_dump_path=raw_path,
-            dpi=args.dpi,
-        )
-        text_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        _dump_pdftotext(args.pdf, page, layer_path)
-        results.append(
-            {
-                "pdfPage": page,
-                "skipped": False,
-                "lines": len(lines),
-                "text": str(text_path),
-                "raw": str(raw_path),
-                "pdftotext": str(layer_path),
-            }
-        )
-
-    summary = {
-        "source": "RobieHemingway1995",
-        "backend": cfg.backend,
-        "engine": cfg.engine,
-        "quant": cfg.quant,
-        "dpi": args.dpi,
-        "pdf": str(args.pdf),
-        "pages": results,
-    }
-    summary_path = ocr_dir / "summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(
-        json.dumps(
-            {
-                "ocrPages": len(results),
-                "ran": sum(1 for r in results if not r.get("skipped")),
-                "skipped": sum(1 for r in results if r.get("skipped")),
-                "summary": str(summary_path),
-            },
-            indent=2,
-        )
+    dump_pages(
+        source=args.pdf,
+        report_dir=args.report_dir,
+        pages=pages,
+        dpi=args.dpi,
+        force=args.force,
+        quant=args.quant,
+        summary_extra={
+            "source": "RobieHemingway1995",
+            "pdf": str(args.pdf),
+        },
     )
     return 0
 

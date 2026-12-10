@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CmsModule } from './modules/cms/cms.module';
 import { CompoundsModule } from './modules/compounds/compounds.module';
 import { CombustionModule } from './modules/combustion/combustion.module';
+import { HeatTreatmentModule } from './modules/heat-treatment/heat-treatment.module';
 import { MetalsModule } from './modules/metals/metals.module';
 import { RecuperatorModule } from './modules/recuperator/recuperator.module';
 import { RefractoryModule } from './modules/refractory/refractory.module';
@@ -32,6 +33,7 @@ import { ThermodynamicsModule } from './modules/thermodynamics/thermodynamics.mo
     MetalsModule,
     ThermalExchangeModule,
     RecuperatorModule,
+    HeatTreatmentModule,
   ],
   controllers: [AppController],
   providers: [AppService],
