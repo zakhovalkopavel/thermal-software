@@ -1,0 +1,78 @@
+# Heat-treatment / quench source pool OCR (Modal Surya via page-ocr)
+# Sources: tmp/sources/quenching + tmp/sources/thermal_exchange (untracked)
+# Output:  tmp/reports/python/heat-treatment/<job-id>/ocr/
+# Spec:    docs/plans/HEAT_TREATMENT_DATA.md, docs/scripts/OCR_POLICY.md
+
+.PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
+	heat-treatment-ocr-priority
+
+PAGE_OCR_BACKEND_DEFAULT := modal
+PAGE_OCR_ENGINE_DEFAULT := surya
+PAGE_OCR_MODEL_DEFAULT := datalab-to/surya-ocr-2.5-gguf
+PAGE_OCR_QUANT_DEFAULT := q8
+PAGE_OCR_MODAL_APP_DEFAULT := page-ocr
+PAGE_OCR_MODAL_CLASS_DEFAULT := PageOcr
+PAGE_OCR_MODAL_GPU_DEFAULT := T4
+
+# Mount untracked pool into the python container (not in compose.yml by default).
+HT_OCR_VOLUMES := -v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+	-v $(CURDIR)/tmp/reports/python:/app/reports
+
+define HT_OCR_ENV
+	-e PAGE_OCR_BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT)) \
+	-e PAGE_OCR_ENGINE=$(or $(ENGINE),$(PAGE_OCR_ENGINE),$(PAGE_OCR_ENGINE_DEFAULT)) \
+	-e PAGE_OCR_MODEL=$(or $(MODEL),$(PAGE_OCR_MODEL),$(PAGE_OCR_MODEL_DEFAULT)) \
+	-e PAGE_OCR_QUANT=$(or $(QUANT),$(PAGE_OCR_QUANT),$(PAGE_OCR_QUANT_DEFAULT)) \
+	-e PAGE_OCR_MODAL_APP=$(or $(PAGE_OCR_MODAL_APP),$(PAGE_OCR_MODAL_APP_DEFAULT)) \
+	-e PAGE_OCR_MODAL_CLASS=$(or $(PAGE_OCR_MODAL_CLASS),$(PAGE_OCR_MODAL_CLASS_DEFAULT)) \
+	-e PAGE_OCR_MODAL_GPU=$(or $(PAGE_OCR_MODAL_GPU),$(PAGE_OCR_MODAL_GPU_DEFAULT))
+endef
+
+define HT_OCR_MODAL_GUARD
+	BACKEND_EFF="$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))"; \
+	if [ "$$BACKEND_EFF" = "modal" ]; then \
+		if [ -z "$$MODAL_TOKEN_ID" ] || [ -z "$$MODAL_TOKEN_SECRET" ]; then \
+			set -a; [ -f .env ] && . ./.env; set +a; \
+		fi; \
+		if [ -z "$$MODAL_TOKEN_ID" ] || [ -z "$$MODAL_TOKEN_SECRET" ]; then \
+			echo "❌ BACKEND=modal needs MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in .env. Deploy once: make page-ocr-deploy" >&2; \
+			exit 1; \
+		fi; \
+	fi
+endef
+
+heat-treatment-ocr-list: ## List quench/salt OCR jobs + completion status
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --list
+
+heat-treatment-ocr-job: ## OCR one catalog job [JOB=a1-conde] [BACKEND=modal] [PAGE=] [FORCE=1]
+	@test -n "$(JOB)" || (echo "Usage: make heat-treatment-ocr-job JOB=a1-conde BACKEND=modal"; exit 1)
+	@$(HT_OCR_MODAL_GUARD)
+	@echo "🧪 Heat-treatment OCR job=$(JOB) BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py \
+		--job $(JOB) \
+		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI)) \
+		$(if $(FORCE),--force)
+	@echo "✅ → tmp/reports/python/heat-treatment/$(JOB)/ocr/"
+
+heat-treatment-ocr-next: ## OCR the next incomplete PRIORITY_ORDER job [BACKEND=modal]
+	@$(HT_OCR_MODAL_GUARD)
+	@echo "🧪 Heat-treatment OCR --next BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --next \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI)) \
+		$(if $(FORCE),--force)
+
+heat-treatment-ocr-priority: ## OCR all PRIORITY_ORDER jobs sequentially [BACKEND=modal]
+	@$(HT_OCR_MODAL_GUARD)
+	@echo "🧪 Heat-treatment OCR --priority BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --priority \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI)) \
+		$(if $(FORCE),--force)
+	@echo "✅ → tmp/reports/python/heat-treatment/"

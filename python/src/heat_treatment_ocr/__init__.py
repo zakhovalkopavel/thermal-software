@@ -1,0 +1,10 @@
+"""Modal/local page-ocr jobs for quench and salt-solution source pool.
+
+Refs:
+  See docs/plans/QUENCH_SOURCE_PICKLIST.md (A1–A9, B1–B19).
+  Local file map: tmp/source_pool_register.md (untracked).
+"""
+
+from heat_treatment_ocr.ocr_jobs import OCR_JOBS, PRIORITY_ORDER, OcrJob
+
+__all__ = ["OCR_JOBS", "PRIORITY_ORDER", "OcrJob"]

@@ -11,9 +11,9 @@ Predict, for a water–salt solution from dilute to saturated, at a given temper
 boiling point, saturation (solubility) limit, density, viscosity, thermal conductivity, heat capacity and
 surface tension — each with a stated uncertainty and a flag for the range it was computed in.
 
-First solutions: NaCl, CaCl₂, MgCl₂, NaNO₃, Ca(NO₃)₂, Mg(NO₃)₂; LiCl is an open question (see
-[`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md) §10). One salt per solution in the first cut; mixtures and
-solutions with organic components are out of scope.
+Solutes: `SOLUTION_REGISTRY` — chlorides / nitrates / nitrites of Na, K, Ca, Mg; carbonates of Na, K;
+NaOH. LiCl is an open question (see [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md) §10). One salt
+per solution in the first cut; mixtures and solutions with organic components are out of scope.
 
 ## 2. Rules (mandatory)
 

@@ -189,6 +189,41 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
+backend/src/modules/heat-treatment/enums/
+├── heat-treatment-confidence.enum.ts        HeatTreatmentConfidence
+├── heat-treatment-dataset-kind.enum.ts      HeatTreatmentDatasetKind
+├── heat-treatment-gap-priority.enum.ts      HeatTreatmentGapPriority
+├── solution-phase-branch.enum.ts            SolutionPhaseBranch
+├── solution-anion-class.enum.ts             SolutionAnionClass
+├── solution-cation.enum.ts                  SolutionCation
+├── solution-solute-id.enum.ts               SolutionSoluteId
+├── quenchant-model-parameter-name.enum.ts   QuenchantModelParameterName
+└── property-range-flag.enum.ts              PropertyRangeFlag
+
+backend/src/modules/heat-treatment/dto/
+├── heat-treatment-catalog-entry.dto.ts      HeatTreatmentCatalogEntryDto
+├── heat-treatment-catalog-summary.dto.ts    HeatTreatmentCatalogSummaryDto
+└── heat-treatment-gap.dto.ts                HeatTreatmentGapDto
+
+backend/src/modules/heat-treatment/data/
+├── solution-registry.data.ts                SOLUTION_REGISTRY
+└── heat-treatment-gaps.data.ts              HEAT_TREATMENT_GAPS
+
+backend/src/modules/heat-treatment/types/
+├── dataset-format-block.type.ts             DatasetFormatBlock
+├── literature-basis.type.ts / extractor-run-basis / value-basis
+├── solution-registry-entry.type.ts          SolutionRegistryEntry
+├── quench-cooling-curve.type.ts             QuenchCoolingCurve
+├── quench-htc-profile.type.ts               QuenchHtcProfile
+├── quenchant-property.type.ts               QuenchantProperty
+├── cct-diagram.type.ts (+ austenitising, phase-curves, hardness-label)
+├── solution-phase-equilibrium.type.ts       SolutionPhaseEquilibrium
+├── quenchant-model-parameter.type.ts        QuenchantModelParameter
+├── quench-cooling-time-table.type.ts        QuenchCoolingTimeTable
+├── heat-treatment-dataset-index.type.ts     HeatTreatmentDatasetIndex
+├── heat-treatment-gap.type.ts               HeatTreatmentGap
+└── format-validation-*.type.ts              FormatValidationIssue / Result
+
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)
 ├── material-group-route.enum.ts             MaterialGroupRoute (17)
