@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -121,14 +123,29 @@ class PhaseDiagramsAdapter:
     ) -> int:
         from phase_diagrams.cli.main import main as pd_main
 
-        argv = self._to_argv(command_id, params)
+        # Prefer adapter roots (SE_* env) over relative ParamSpec defaults.
+        bridged = dict(params)
+        bridged.setdefault("dataset", str(self._dataset))
+        bridged.setdefault("work_dir", str(self._work))
+        argv = self._to_argv(command_id, bridged)
         log_fn = params.get("_log_append") or log
         if callable(log_fn):
             log_fn(f"phase-diagrams argv: {' '.join(argv)}")
         previous_version: str | None = None
         if command_id == "promote":
             previous_version = self._archive_current_before_promote(params)
-        code = pd_main(argv)
+        # Capture CLI prints into the job log (otherwise only argv is visible).
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                code = pd_main(argv)
+        except SystemExit as exc:
+            # argparse exits on bad argv; surface as a normal non-zero code.
+            code = int(exc.code) if isinstance(exc.code, int) else 2
+        if callable(log_fn):
+            for line in buf.getvalue().splitlines():
+                if line.strip():
+                    log_fn(line)
         if code == 0 and command_id == "promote":
             self._write_promote_manifest(params, previous_version=previous_version)
         return code
@@ -175,7 +192,33 @@ class PhaseDiagramsAdapter:
 
     @staticmethod
     def _to_argv(command_id: str, params: dict[str, Any]) -> list[str]:
-        argv: list[str] = [command_id]
+        """Build CLI argv. Parent flags (``--dataset``, ``--work-dir``, …) must
+        precede the subcommand; subcommand flags follow ``system`` when present.
+        """
+        # Parent parser flags — see phase_diagrams.cli.parser._build_parser.
+        global_keys = ("dataset", "work_dir", "compound_data", "verbose")
+        skip = {"system", "adapter_id", "_log_append", *global_keys}
+
+        def append_flag(argv: list[str], key: str, value: Any) -> None:
+            flag = f"--{key.replace('_', '-')}"
+            if isinstance(value, bool):
+                if value:
+                    argv.append(flag)
+                return
+            if isinstance(value, (list, tuple)):
+                argv.append(flag)
+                argv.extend(str(v) for v in value)
+                return
+            argv.extend([flag, str(value)])
+
+        argv: list[str] = []
+        for key in global_keys:
+            value = params.get(key)
+            if value is None:
+                continue
+            append_flag(argv, key, value)
+
+        argv.append(command_id)
         system = params.get("system")
         if system and command_id not in {
             "index-figures",
@@ -187,20 +230,10 @@ class PhaseDiagramsAdapter:
             "tile",
         }:
             argv.append(str(system))
-        skip = {"system", "adapter_id", "_log_append"}
         for key, value in params.items():
             if key in skip or value is None:
                 continue
-            flag = f"--{key.replace('_', '-')}"
-            if isinstance(value, bool):
-                if value:
-                    argv.append(flag)
-                continue
-            if isinstance(value, (list, tuple)):
-                argv.append(flag)
-                argv.extend(str(v) for v in value)
-                continue
-            argv.extend([flag, str(value)])
+            append_flag(argv, key, value)
         return argv
 
 
