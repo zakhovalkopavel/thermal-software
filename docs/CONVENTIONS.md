@@ -24,7 +24,7 @@ or configuration in this project. All linked documents must be consulted for the
 | **Interfaces & Index** | [`docs/INTERFACES_IMPLEMENTATION_INDEX.md`](./INTERFACES_IMPLEMENTATION_INDEX.md) | Master index of all interfaces and their implementations |
 | **Test Specification** | [`docs/TEST_SPECIFICATION.md`](./TEST_SPECIFICATION.md) | Unit / integration / e2e test requirements |
 | **Service Test Spec** | [`docs/SERVICE_TEST_SPEC.md`](./SERVICE_TEST_SPEC.md) | Per-service test checklist and coverage targets |
-| **Reports Management** | [`docs/REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md) | All generated reports go to `tmp/reports/`; only `.gitkeep`/`.gitignore` under `tmp/` are tracked |
+| **Reports Management** | [`docs/REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md) | Temporary files stay in project `./tmp`, never `/tmp`; reports go to `./tmp/reports/`; only `.gitkeep`/`.gitignore` under `./tmp/` are tracked |
 | **Docker / Nginx** | [`docs/NGINX_ARCHITECTURE.md`](./NGINX_ARCHITECTURE.md) | Reverse-proxy layout, SSL termination, upstream routing |
 | **Python Container** | [`docs/PYTHON_CONTAINER.md`](./PYTHON_CONTAINER.md) | Python service conventions, package management |
 | **Docker Registry** | [`docs/DOCKER_REGISTRY.md`](./DOCKER_REGISTRY.md) | Image naming, tagging, push/pull workflow |
@@ -397,6 +397,7 @@ Before committing any file, verify:
 - [ ] File name is `kebab-case`, class name is `PascalCase`
 - [ ] File length within limits: code ≤ 300 lines, tests ≤ 500, docs ≤ 500 (data files exempt); baseline files did not grow — see § File Length Limits
 - [ ] No hardcoded magic numbers without a named constant or reference
+- [ ] Temporary files are written under project `./tmp`, never under `/tmp` (see [`REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md))
 - [ ] Imports are relative — the `@/` alias is **not configured** (examples in this doc that show `@/…` are illustrative only)
 - [ ] Tests are run **inside Docker**, not on the host machine (see § Tests section below)
 - [ ] **OCR:** dataset text from Surya/`page-ocr`; pdftotext/Tesseract only for fast understanding (Tesseract OK for deep segmentation on complicated layouts / diagrams) — see [`OCR_POLICY.md`](./scripts/OCR_POLICY.md)

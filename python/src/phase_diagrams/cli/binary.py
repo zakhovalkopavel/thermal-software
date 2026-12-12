@@ -147,6 +147,7 @@ def _cmd_extract(args, dataset: Path, registry: SourceRegistry, work: Path) -> i
         _say("calibrate", f"{args.system}: {line}")
     nbs = _load_nbs(work, dataset)
     compounds = json.loads((dataset / "compounds.json").read_text(encoding="utf-8"))
+    _say("extract", "tracing and fitting curves")
     extraction = build_binary_system(config, image, mask, result, nbs, compounds, (image.shape[1], image.shape[0]))
     for line in extraction.log:
         _say("extract", line)

@@ -9,6 +9,7 @@ specification is split into the documents listed below.
 | [WORKFLOW.md](WORKFLOW.md) | Per-diagram workflow |
 | [CONFIG.md](CONFIG.md) | Coordinate systems, Config schema |
 | [ALGORITHMS.md](ALGORITHMS.md) | Algorithms |
+| [CURVE_CONSTRUCTION.md](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md) | Binary anchors and fitted spans |
 | [AUTOMATIC.md](AUTOMATIC.md) | Fully automatic extraction |
 | [NBS.md](NBS.md) | NSRDS-NBS 61 |
 | [OUTPUT.md](OUTPUT.md) | Output: binary system JSON, Review outputs, Validation |

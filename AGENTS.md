@@ -161,7 +161,8 @@ data shapes, type hints, SRP.
 ## 8. Secrets, reports, and generated files
 
 - Secrets only via `.env` (`docs/ENV_ONLY_POLICY.md`). **Never** commit or hardcode credentials.
-- All generated reports go to `tmp/reports/`. Only `.gitkeep` / `.gitignore` under `tmp/` are tracked
+- Temporary files stay in the project folder `./tmp`, never in `/tmp`. Generated reports go to
+  `./tmp/reports/`. Only `.gitkeep` / `.gitignore` under `./tmp/` are tracked
   (`docs/REPORTS_MANAGEMENT.md`).
 
 ## 9. Definition of Done (implementation + tests + docs, same commit)
@@ -212,7 +213,7 @@ Convention docs by domain (read the ones that apply):
 - [ ] Naming follows `docs/NAMING_CONVENTIONS.md` (`kebab-case` files, `PascalCase` classes)
 - [ ] File length within limits (code ≤ 300, tests ≤ 500, docs ≤ 500; data exempt); no baseline file grew; `conventions` tests pass in Docker
 - [ ] No magic numbers — named constants or references
-- [ ] No secrets in code; reports written to `tmp/reports/`
+- [ ] No secrets in code; temporary files and reports stay under project `./tmp`, never `/tmp`
 - [ ] **OCR:** final dataset text from Surya/`page-ocr`; pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
 - [ ] Tests, build, and typecheck run **inside Docker** (no host `tsc` / `npm run build`)
 - [ ] Docs updated per §9 and `docs/migration/IMPLEMENTATION_STATUS.md` updated in the same change
