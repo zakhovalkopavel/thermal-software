@@ -5,7 +5,7 @@
 export enum HeatTreatmentDatasetKind {
   QuenchCoolingCurve = 'quench-cooling-curve',
   QuenchHtcProfile = 'quench-htc-profile',
-  QuenchantProperty = 'quenchant-property',
+  WaterSaltSolution = 'water-salt-solution',
   CctDiagram = 'cct-diagram',
   SolutionPhaseEquilibrium = 'solution-phase-equilibrium',
   QuenchantModelParameter = 'quenchant-model-parameter',

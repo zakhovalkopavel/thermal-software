@@ -153,11 +153,11 @@ All formats carry the standard `format` block and are registered in the format r
 |---|---|
 | `quench-cooling-curve` | `quenchant`, `bath_temperature`, `agitation`, `probe{material, diameter, length}`, `initial_temperature`, `series[{t, T}]`, `calibration_error`, `ref`, `page` |
 | `quench-htc-profile` | `quenchant`, `conditions`, `h(T_surface)` series, `fit_residual`, `source_curve_id`, `confidence` |
-| `quenchant-property` | `quenchant`, `property`, `T`, `concentration`, `value`, `unit`, `confidence`, `basis` |
+| `water-salt-solution` | one file per salt: `T`/`confidence`/`basis`/`units`; `rows[{concentration, density, viscosity, …}]` |
 | `cct-diagram` | `steel`, `composition`, `austenitising{T, time, grain}`, `phases[{name, start[], finish[]}]`, `ms`, `mf`, `hardness_labels[]`, `ref`, `page` |
 | `solution-phase-equilibrium` | `solute`, `branch` (`boiling`, `ice`, or a hydrate name), `pressure` (for `boiling`), `series[{concentration, temperature}]`, `valid_range`, `model` (table or fitted formula with coefficients), `confidence`, `ref`, `page` |
-| `quenchant-model-parameter` | `quenchant_class`, `parameter` (`omega_bi`, `shape_factor`, `ms_carbon`, `q_cr1_concentration`, `htc_bath_temperature`, …), `argument{name, unit}`, `series[{x, y}]`, `conditions`, `confidence`, `ref`, `page` |
-| `quench-cooling-time-table` | `quenchant`, `bath_temperature`, `agitation`, `probe`, `initial_temperature`, `rows[{position, target_temperature, time}]`, `ref`, `page` |
+| `quenchant-model-parameter` | one file per parameter: `quenchantClass`/`conditions`/`basis`/`units` + `rows[{…}]` |
+| `quench-cooling-time-table` | one file per quenchant: `rows[{concentration, temperature, targetTemperature, timeSurface, timeCenter}]` |
 
 Database tables for these kinds are listed in [`DATABASE_AND_VERSIONING.md`](DATABASE_AND_VERSIONING.md) §4.3.
 

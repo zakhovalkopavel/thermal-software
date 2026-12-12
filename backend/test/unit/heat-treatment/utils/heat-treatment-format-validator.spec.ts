@@ -54,24 +54,81 @@ describe('HeatTreatmentFormatValidator', () => {
     expect(result.issues.some((i) => i.path === 'format.id')).toBe(true);
   });
 
-  it('requires basis on quenchant-property', () => {
+  it('requires dataset-level basis on water-salt-solution', () => {
     const result = HeatTreatmentFormatValidator.validate(
-      HeatTreatmentDatasetKind.QuenchantProperty,
+      HeatTreatmentDatasetKind.WaterSaltSolution,
       {
-        format: { id: HeatTreatmentDatasetKind.QuenchantProperty, version: 1 },
-        id: 'prop-1',
-        quenchant: 'NaCl-aq',
-        property: 'density',
+        format: { id: HeatTreatmentDatasetKind.WaterSaltSolution, version: 1 },
+        id: 'a2-nacl',
+        quenchant: 'NaCl',
         T: 293.15,
-        concentration: 0.1,
-        value: 1070,
-        unit: 'kg/m3',
         confidence: HeatTreatmentConfidence.Measured,
         basis: {},
+        units: { density: 'kg/m3' },
+        rows: [{ concentration: 0.1, density: 1070 }],
       },
     );
     expect(result.ok).toBe(false);
     expect(result.issues.some((i) => i.path === 'basis')).toBe(true);
+  });
+
+  it('accepts a salt-grouped water-salt-solution file', () => {
+    const result = HeatTreatmentFormatValidator.validate(
+      HeatTreatmentDatasetKind.WaterSaltSolution,
+      {
+        format: { id: HeatTreatmentDatasetKind.WaterSaltSolution, version: 1 },
+        id: 'a2-nacl',
+        quenchant: 'NaCl',
+        T: 293.15,
+        confidence: HeatTreatmentConfidence.Measured,
+        basis: { ref: 'ConcentrativePropertiesHandbook', page: 21 },
+        units: {
+          density: 'kg/m3',
+          viscosity: 'Pa·s',
+          freezingPointDepression: 'K',
+        },
+        rows: [
+          {
+            concentration: 0.2,
+            density: 1147.8,
+            viscosity: 0.001557,
+            freezingPointDepression: 16.46,
+          },
+        ],
+      },
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  it('accepts a quenchant-grouped cooling-time table', () => {
+    const result = HeatTreatmentFormatValidator.validate(
+      HeatTreatmentDatasetKind.QuenchCoolingTimeTable,
+      {
+        format: { id: HeatTreatmentDatasetKind.QuenchCoolingTimeTable, version: 1 },
+        id: 'water',
+        quenchant: 'water',
+        concentration: 0,
+        confidence: HeatTreatmentConfidence.Measured,
+        basis: { ref: 'FrenchHamill1929', page: 8 },
+        units: {
+          concentration: '1',
+          temperature: 'K',
+          targetTemperature: 'K',
+          timeSurface: 's',
+          timeCenter: 's',
+        },
+        rows: [
+          {
+            concentration: 0,
+            temperature: 293.15,
+            targetTemperature: 473.15,
+            timeSurface: 1.2,
+            timeCenter: 8.6,
+          },
+        ],
+      },
+    );
+    expect(result.ok).toBe(true);
   });
 
   it('accepts index with empty kinds', () => {

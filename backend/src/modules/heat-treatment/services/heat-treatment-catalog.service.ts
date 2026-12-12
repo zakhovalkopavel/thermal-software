@@ -8,7 +8,7 @@ import { HeatTreatmentFormatValidator } from '../utils/heat-treatment-format-val
 const RECORD_KINDS: HeatTreatmentDatasetKind[] = [
   HeatTreatmentDatasetKind.QuenchCoolingCurve,
   HeatTreatmentDatasetKind.QuenchHtcProfile,
-  HeatTreatmentDatasetKind.QuenchantProperty,
+  HeatTreatmentDatasetKind.WaterSaltSolution,
   HeatTreatmentDatasetKind.CctDiagram,
   HeatTreatmentDatasetKind.SolutionPhaseEquilibrium,
   HeatTreatmentDatasetKind.QuenchantModelParameter,

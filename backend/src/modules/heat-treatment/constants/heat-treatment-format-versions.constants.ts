@@ -8,7 +8,7 @@ export const HEAT_TREATMENT_FORMAT_VERSIONS = {
   [HeatTreatmentDatasetKind.Index]: 1,
   [HeatTreatmentDatasetKind.QuenchCoolingCurve]: 1,
   [HeatTreatmentDatasetKind.QuenchHtcProfile]: 1,
-  [HeatTreatmentDatasetKind.QuenchantProperty]: 1,
+  [HeatTreatmentDatasetKind.WaterSaltSolution]: 1,
   [HeatTreatmentDatasetKind.CctDiagram]: 1,
   [HeatTreatmentDatasetKind.SolutionPhaseEquilibrium]: 1,
   [HeatTreatmentDatasetKind.QuenchantModelParameter]: 1,
