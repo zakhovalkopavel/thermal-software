@@ -1,13 +1,12 @@
 # Heat-treatment data — formats and catalog API
 
-Status: core scaffold (no promoted property values yet) · Plan:
+Status: core + first promoted OCR tables · Plan:
 [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md)
 
 ## Goal
 
 Versioned dataset shapes for quenching and heat treatment, with a mandatory confidence
-and basis on every stored value. This document describes the **core** shipped before any
-sourced numbers are wired.
+and basis on every stored value.
 
 ## Confidence model
 
@@ -30,11 +29,11 @@ Registered in the source-extract `FormatRegistry` and in
 | `heat-treatment-index` | catalog | `kinds.<formatId>.entries` |
 | `quench-cooling-curve` | `QuenchCoolingCurve` | quenchant, bath, agitation, probe, `series[{t,T}]`, calibrationError, confidence, ref |
 | `quench-htc-profile` | `QuenchHtcProfile` | conditions, `series[{TSurface,h}]`, fitResidual, sourceCurveId, confidence |
-| `quenchant-property` | `QuenchantProperty` | property, T, concentration, value, unit, confidence, basis |
+| `water-salt-solution` | `WaterSaltSolution` | salt file: `T`/`confidence`/`basis`/`units`; `rows[{concentration, density, viscosity, …}]` |
 | `cct-diagram` | `CctDiagram` | steel, composition, austenitising, phases, Ms/Mf, hardnessLabels |
 | `solution-phase-equilibrium` | `SolutionPhaseEquilibrium` | solute, branch, pressure?, series, validRange, model |
-| `quenchant-model-parameter` | `QuenchantModelParameter` | parameter, argument, series, conditions |
-| `quench-cooling-time-table` | `QuenchCoolingTimeTable` | probe, rows[{position, targetTemperature, time}] |
+| `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{T_bath|Bi|form, …}]` |
+| `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
 
 JSON field names are **camelCase**, matching other `shared/processed/` datasets. Every
 file carries `format: { id, version }`.
@@ -43,21 +42,39 @@ file carries `format: { id, version }`.
 
 ```
 shared/processed/heat-treatment/
-  index.json          # empty entry maps until data is wired
-  cooling-curves/
+  index.json
+  cooling-curves/                 # empty until digitised
   htc-profiles/
-  quenchant-properties/
+  water-salt-solutions/           # A2 handbook rows
   cct-diagrams/
-  solution-phase-equilibrium/
-  quenchant-model-parameters/
-  cooling-time-tables/
+  solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
+
+  quenchant-model-parameters/     # B6 / B8 tables
+  cooling-time-tables/            # B10 / B11 / B6 Table 2
 ```
 
-## HTTP API (catalog / gaps only)
+Rebuild from Surya dumps: `make heat-treatment-build`
+(`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
+
+## Promoted units (`water-salt-solution`)
+
+One JSON file per salt under `water-salt-solutions/` (e.g. `a2-nacl.json`).
+
+| Field | Convention |
+|---|---|
+| `concentration` | mass fraction `w` in **0–1** (one table row) |
+| `T` / `confidence` / `basis` | file level; row may carry `page` if pages differ |
+| `units` | map of property → SI unit (`density` kg/m³, `viscosity` Pa·s, …) |
+| property columns | numeric values on each row (`density`, `viscosity`, `freezingPointDepression`) |
+
+A2 salts promoted (registry only; LiCl skipped): NaCl, KCl, CaCl₂, MgCl₂, NaNO₃,
+KNO₃, Na₂CO₃, K₂CO₃, NaOH. Refractive index is not stored. Incomplete Δ/η cells are omitted.
+
+## HTTP API (catalog / gaps)
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/heat-treatment/catalog` | all promoted entries (currently `total: 0`) |
+| `GET` | `/heat-treatment/catalog` | all promoted entries |
 | `GET` | `/heat-treatment/catalog/:kind` | entries for one format id |
 | `GET` | `/heat-treatment/gaps` | seeded gaps G1–G10 |
 | `POST` | `/heat-treatment/gaps/report` | write `tmp/reports/heat-treatment/gaps.md` |
@@ -87,5 +104,14 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 - Format id/version must match the kind.
 - Record kinds require non-empty `confidence` from the allowed set.
 - Curves, profiles, phase series and cooling-time tables require a **non-empty** series/rows array.
-- `quenchant-property` requires `basis` with either `ref` or `runId`.
+- `water-salt-solution` requires non-empty `rows` and file-level `basis` (`ref` or `runId`).
 - The catalog never invents entries; missing data stays missing.
+
+## Code map
+
+| Area | Path |
+|---|---|
+| Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `build`) |
+| OCR catalog | `python/src/heat_treatment_ocr/` |
+| Make | `heat-treatment-build`, `heat-treatment-test`, `heat-treatment-ocr-*` |

@@ -3,6 +3,9 @@ import { HeatTreatmentDatasetKind } from '../enums/heat-treatment-dataset-kind.e
 import { HEAT_TREATMENT_FORMAT_VERSIONS } from '../constants/heat-treatment-format-versions.constants';
 import { FormatValidationIssue } from '../types/format-validation-issue.type';
 import { FormatValidationResult } from '../types/format-validation-result.type';
+import { QuenchCoolingTimeTableFormatCheck } from './quench-cooling-time-table-format-check';
+import { QuenchantModelParameterFormatCheck } from './quenchant-model-parameter-format-check';
+import { WaterSaltSolutionFormatCheck } from './water-salt-solution-format-check';
 
 const CONFIDENCE_VALUES = new Set(Object.values(HeatTreatmentConfidence));
 
@@ -23,7 +26,13 @@ export class HeatTreatmentFormatValidator {
       return { ok: issues.length === 0, issues };
     }
     HeatTreatmentFormatValidator.requireString(record, 'id', issues);
-    HeatTreatmentFormatValidator.requireConfidence(record, issues);
+    if (
+      kind !== HeatTreatmentDatasetKind.WaterSaltSolution
+      && kind !== HeatTreatmentDatasetKind.QuenchantModelParameter
+      && kind !== HeatTreatmentDatasetKind.QuenchCoolingTimeTable
+    ) {
+      HeatTreatmentFormatValidator.requireConfidence(record, issues);
+    }
     switch (kind) {
       case HeatTreatmentDatasetKind.QuenchCoolingCurve:
         HeatTreatmentFormatValidator.checkCoolingCurve(record, issues);
@@ -31,8 +40,8 @@ export class HeatTreatmentFormatValidator {
       case HeatTreatmentDatasetKind.QuenchHtcProfile:
         HeatTreatmentFormatValidator.checkHtcProfile(record, issues);
         break;
-      case HeatTreatmentDatasetKind.QuenchantProperty:
-        HeatTreatmentFormatValidator.checkQuenchantProperty(record, issues);
+      case HeatTreatmentDatasetKind.WaterSaltSolution:
+        WaterSaltSolutionFormatCheck.check(record, issues);
         break;
       case HeatTreatmentDatasetKind.CctDiagram:
         HeatTreatmentFormatValidator.checkCct(record, issues);
@@ -41,10 +50,10 @@ export class HeatTreatmentFormatValidator {
         HeatTreatmentFormatValidator.checkPhaseEquilibrium(record, issues);
         break;
       case HeatTreatmentDatasetKind.QuenchantModelParameter:
-        HeatTreatmentFormatValidator.checkModelParameter(record, issues);
+        QuenchantModelParameterFormatCheck.check(record, issues);
         break;
       case HeatTreatmentDatasetKind.QuenchCoolingTimeTable:
-        HeatTreatmentFormatValidator.checkCoolingTimeTable(record, issues);
+        QuenchCoolingTimeTableFormatCheck.check(record, issues);
         break;
       default:
         issues.push({ path: 'format.id', message: `unsupported kind ${kind}` });
@@ -109,19 +118,6 @@ export class HeatTreatmentFormatValidator {
     HeatTreatmentFormatValidator.requireNonEmptyArray(record, 'series', issues);
   }
 
-  private static checkQuenchantProperty(
-    record: Record<string, unknown>,
-    issues: FormatValidationIssue[],
-  ): void {
-    for (const key of ['quenchant', 'property', 'unit'] as const) {
-      HeatTreatmentFormatValidator.requireString(record, key, issues);
-    }
-    for (const key of ['T', 'concentration', 'value'] as const) {
-      HeatTreatmentFormatValidator.requireNumber(record, key, issues);
-    }
-    HeatTreatmentFormatValidator.requireBasis(record, issues);
-  }
-
   private static checkCct(
     record: Record<string, unknown>,
     issues: FormatValidationIssue[],
@@ -154,33 +150,6 @@ export class HeatTreatmentFormatValidator {
     if (record.validRange === null || typeof record.validRange !== 'object') {
       issues.push({ path: 'validRange', message: 'validRange object is required' });
     }
-  }
-
-  private static checkModelParameter(
-    record: Record<string, unknown>,
-    issues: FormatValidationIssue[],
-  ): void {
-    HeatTreatmentFormatValidator.requireString(record, 'quenchantClass', issues);
-    HeatTreatmentFormatValidator.requireString(record, 'parameter', issues);
-    HeatTreatmentFormatValidator.requireString(record, 'conditions', issues);
-    HeatTreatmentFormatValidator.requireString(record, 'ref', issues);
-    if (record.argument === null || typeof record.argument !== 'object') {
-      issues.push({ path: 'argument', message: 'argument object is required' });
-    }
-    HeatTreatmentFormatValidator.requireNonEmptyArray(record, 'series', issues);
-  }
-
-  private static checkCoolingTimeTable(
-    record: Record<string, unknown>,
-    issues: FormatValidationIssue[],
-  ): void {
-    HeatTreatmentFormatValidator.requireString(record, 'quenchant', issues);
-    HeatTreatmentFormatValidator.requireString(record, 'agitation', issues);
-    HeatTreatmentFormatValidator.requireString(record, 'ref', issues);
-    HeatTreatmentFormatValidator.requireNumber(record, 'bathTemperature', issues);
-    HeatTreatmentFormatValidator.requireNumber(record, 'initialTemperature', issues);
-    HeatTreatmentFormatValidator.requireProbe(record, issues);
-    HeatTreatmentFormatValidator.requireNonEmptyArray(record, 'rows', issues);
   }
 
   private static requireConfidence(

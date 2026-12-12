@@ -14,15 +14,31 @@ describe('HeatTreatmentCatalogService', () => {
     HeatTreatmentDataset.resetCache();
   });
 
-  it('returns an empty catalog until data is wired', () => {
+  it('lists promoted OCR-derived entries', () => {
     const summary = service.listAll();
-    expect(summary.total).toBe(0);
-    expect(summary.entries).toEqual([]);
+    expect(summary.total).toBeGreaterThan(0);
+    expect(
+      summary.entries.some((e) => e.kind === HeatTreatmentDatasetKind.WaterSaltSolution),
+    ).toBe(true);
   });
 
-  it('lists no entries for each record kind', () => {
+  it('lists no cooling-curve entries until digitised', () => {
     expect(service.listByKind(HeatTreatmentDatasetKind.QuenchCoolingCurve)).toEqual([]);
     expect(service.listByKind(HeatTreatmentDatasetKind.CctDiagram)).toEqual([]);
+  });
+
+  it('loads a validated A2 NaCl salt-grouped file', () => {
+    const record = service.getValidatedRecord(
+      HeatTreatmentDatasetKind.WaterSaltSolution,
+      'a2-nacl',
+    ) as {
+      quenchant: string;
+      rows: Array<{ concentration: number; density?: number }>;
+    };
+    expect(record).toBeDefined();
+    expect(record.quenchant).toBe('NaCl');
+    const row = record.rows.find((r) => r.concentration === 0.2);
+    expect(row?.density).toBe(1147.8);
   });
 
   it('returns undefined for a missing record id', () => {

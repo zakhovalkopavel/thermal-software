@@ -30,6 +30,7 @@ describe('HeatTreatmentGapReportService', () => {
     expect(fs.existsSync(outPath)).toBe(true);
     const body = fs.readFileSync(outPath, 'utf8');
     expect(body).toContain('G1');
-    expect(body).toContain('Promoted dataset records: **0**');
+    expect(body).toMatch(/Promoted dataset records: \*\*\d+\*\*/);
+    expect(body).not.toContain('Promoted dataset records: **0**');
   });
 });

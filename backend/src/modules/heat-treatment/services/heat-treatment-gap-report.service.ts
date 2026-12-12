@@ -28,7 +28,7 @@ export class HeatTreatmentGapReportService {
       '',
       `Generated: ${new Date().toISOString()}`,
       '',
-      `Promoted dataset records: **${catalog.total}** (core is empty until sourced data is wired).`,
+      `Promoted dataset records: **${catalog.total}**.`,
       '',
       '| Id | Priority | Status | Title | Closing action |',
       '|---|---|---|---|---|',
