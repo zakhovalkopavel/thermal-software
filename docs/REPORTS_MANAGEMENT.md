@@ -1,9 +1,14 @@
-# Temporary Files and Reports (`tmp/`)
+# Temporary Files and Reports (`./tmp/`)
 
 ## Rule
 
-`tmp/` is local scratch space. **ALL generated reports, logs and output files MUST be saved under `tmp/`**
-(reports in `tmp/reports/`), and **nothing in `tmp/` is committed** except `.gitkeep` and `.gitignore` files.
+Temporary files belong in the project folder `./tmp`, never in the operating-system directory `/tmp`.
+That includes generated reports, logs, screenshots, crops, scratch scripts, and other short-lived output.
+Reports go in `./tmp/reports/`. Nothing in `./tmp/` is committed except `.gitkeep` and `.gitignore` files.
+
+`./tmp` means the repository path, for example `/opt/thermal-software/tmp`. A container path is allowed
+only when it is a mount of that same folder, such as `/app/reports` for `./tmp/reports/python`.
+Host display sockets such as `/tmp/.X11-unix` are not project output and are not a place to write files.
 
 The root `.gitignore` enforces this:
 
@@ -18,8 +23,8 @@ tmp/**
 
 ## What Goes Where
 
-A file belongs in `tmp/` only if it can be deleted at any time without breaking anything. If code, a make target,
-a test or a doc depends on it, it belongs somewhere else:
+A file belongs in `./tmp/` only if it can be deleted at any time without breaking anything. If code, a make target,
+a test or a doc depends on it, it belongs somewhere else. Do not put that scratch file in `/tmp`:
 
 | Content                                                       | Location                                     |
 |---------------------------------------------------------------|----------------------------------------------|

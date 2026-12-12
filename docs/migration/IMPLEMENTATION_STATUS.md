@@ -27,7 +27,7 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 3)** | Core scaffold | Formats, confidence model, empty `shared/processed/heat-treatment/`, catalog + gap APIs; **no promoted property values yet**. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md); plan [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md) (+ picklist / algorithm / verification). Next: register sources + wire data (D1+) |
+| **Heat-treatment data (plan, phase 3)** | First OCR tables promoted | A2 properties + B6/B8 model params + B10/B11 cooling times in `shared/processed/heat-treatment/`; catalog/gaps APIs. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md); `make heat-treatment-build`. Next: Conde SLE/VLE, digitised curves, algorithm A1–A6 |
 | **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm → `confirmed/`). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
 
 ---
@@ -479,37 +479,20 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 
 Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md).
 
-### Heat-treatment data — core scaffold (December 2026)
+### Heat-treatment data (December 2026)
 
-**Base path:** `backend/src/modules/heat-treatment/` · Store: `shared/processed/heat-treatment/` (empty index)
-
-| Artifact | Status | Notes |
-|----------|--------|-------|
-| Format kinds + confidence enums | ✅ | 7 record kinds + index; `measured`/`digitised`/`fitted`/`inferred` (no legacy) |
-| `SOLUTION_REGISTRY` | ✅ | chlorides/nitrates/nitrites Na·K·Ca·Mg; carbonates Na·K; NaOH (15 solutes; no LiCl) |
-| Dataset types + format validator | ✅ | `HeatTreatmentFormatValidator`; empty series / missing confidence rejected |
-| `HeatTreatmentDataset` loader | ✅ | mirrors metals filesystem pattern; cache + `resetCache()` |
-| Catalog + gap services / controller | ✅ | `GET /heat-treatment/catalog`, `…/gaps`, `POST …/gaps/report` → `tmp/reports/heat-treatment/` |
-| SE `FormatRegistry` entries | ✅ | heat-treatment format ids registered at v1 |
-| OCR catalog + Modal runner | ✅ | `heat_treatment_ocr/` + `make heat-treatment-ocr-*`; thin CLI → `page_ocr.dump_pages` |
-| Shared `page_ocr.dump_pages` | ✅ | HT / staging / NSRDS21 / Stern / USGS2131 CLIs thinned onto one batch helper |
-| Promoted cooling curves / properties / CCT | ❌ | deliberately empty — wire only from registered sources |
-| Solution property algorithm A1–A6 | ❌ | needs RefKeys + coefficients (ask for sources) |
-| Inverse HTC (D3), CCT adapter (D5) | ❌ | after first digitised data |
-
-Spec: [`docs/api/HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Plan: [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md).
+Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
+- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR + `make heat-treatment-build` (RefKeys 86–90)
+- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
+- ❌ Digitised solubility/boiling curves (binary configs started); CCT/Conde formulas; B7 `q_cr1`; A1–A6; inverse HTC
+- ✅ A3 MgCl₂/CaCl₂ special points + saturated boiling ends → `solution-phase-equilibrium`
+- ✅ A3 aqueous binaries: `make apd-extract` keeps curve pixels, stores critical anchors and lowest-degree spans (`curveFit`); a trace mark within 16 px of the stroke is snapped onto it; MgCl₂ boiling stays on the dashed stroke and the upper freezing anchors stay on the solid stroke; curve ends stay on the drawn stroke and a freezing start is the axis crossing; temporary files stay in project `./tmp`, never `/tmp`; `make apd-se-review`; MgCl₂ candidate; SE Seed stores clicked anchors with quadratic/cubic spans; the review canvas fits the scan, a handle click selects that anchor, and the selected point id is shown as a short mark such as `L0.0`; Delete saves remaining anchors; Analyze starts a fresh interpreter, streams each traced and fitted branch, and reloads the draft
 
 ### Ops / Nginx SSL (November 2026)
 
-- [x] SSL + nginx HTTPS (`install-ssl-certs` / `ssl-self-signed`, entrypoint cert detect, `app-locations.inc`); docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] Docker-first ops: Compose V2 plugin; bash `sync-vendor-env.sh`; `.env.production.example` + `setup-production`; `compose.production.yml` matches SE/UI/OCR
-- [x] Frontend/SE host wiring: `VITE_ALLOWED_HOSTS`, `VITE_MAIN_APP_*` brand/back-link; Materials/Processes home cards; ternary review atlas crop; phase-equilibrium services unblocked from local exclude
-- [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
-- [x] SSL install/renew: relax `letsencrypt/` dir traverse after certbot so repo-root `docker compose build` is not blocked by `accounts/` `0700` — [`install-ssl-certs.sh`](../../scripts/install-ssl-certs.sh), [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] SSL auto-renew: `--cron` flag + [`renew-ssl-certs-cron.sh`](../../scripts/renew-ssl-certs-cron.sh); `make install-ssl-renew-cron` / `renew-ssl-certs-cron` (logs `tmp/reports/ssl/`)
-- [x] `SSR_ASSET_MODE=static`: Vite `build.manifest`, frontend entrypoint build→preview on up/restart, nginx serves `/assets` from `frontend_dist` (fallback proxy for vite-dev)
-- [x] Nginx scanner blocks + log split: `conf.d/block-scanners.inc` (before app locations); status `444` → `/var/log/nginx/blocked.log`, other → `access.log`; docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] `make nginx-access-report`: export allowlisted nginx logs; analyze in `python` container with `PYTHONPATH=` cleared (never SE) → `tmp/reports/nginx/`
+- [x] SSL + nginx HTTPS; Docker-first ops; frontend/SE host wiring — [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
+- [x] Agent rule: backend build/`tsc` only via Docker — [`AGENTS.md`](../../AGENTS.md) §7
+- [x] SSL install/renew + cron; `SSR_ASSET_MODE=static`; scanner blocks + `make nginx-access-report`
 
 ---
 

@@ -121,11 +121,13 @@ fixed-point steps `p ← p + (ideal target − warp(p))` when a warp is present.
 | `invariants[].secondSeedPixel` | monotectic | Junction of the second liquid (`<id>:second`)                                |
 | `invariants[].labelBox`  | no       | `[x0, y0, x1, y1]` around the printed temperature; OCR guess goes to the review list |
 | `liquidus[].segments`    | yes      | `trace` (followed along ink), `straight` (two points), `flat` (constant temperature) |
-| `segments[].seedPixel`, `segments[].waypoints` | no | Points on the stroke, visited in that order (seed first) by the tracer       |
-| `liquidus[].grid`        | yes      | wt% values to sample; endpoint values are replaced by the invariant labels           |
+| `segments[].seedPixel`, `segments[].waypoints` | no | Points on the stroke, visited in that order (seed first) by the tracer. A mark within 16 px of ink is moved onto that ink before tracing |
+| `liquidus[].grid`        | grid mode | wt% values to sample; endpoint values are replaced by the invariant labels. Unused when `curveFit` is true |
+| `curveFit`               | no       | `true` stores critical anchors and one fitted span between them ([curve construction](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md)). Default: true when `axisPointers` is true |
 | `liquidImmiscibility`    | no       | Dome traced from the monotectic through `seedPixel` and `waypoints`; critical point = middle of the traced maximum (within 0.5 °C); `criticalPointNotes`, `notes` copied |
 | `junctionTolerance_wt`   | no       | Default 1.5; see [Curve sampling](ALGORITHMS.md#curve-sampling)                                   |
 | `strokeWidth_px`         | no       | `[min, max]`: trace the liquidus on strokes of that width only (figures that overlay thinner alternative versions); see [Ink mask and stroke filter](ALGORITHMS.md#ink-mask-and-stroke-filter) |
+| `axisPointers`           | no       | `true` for aqueous salt–water figures: long H/V strokes only mark axes (not invariant isotherms); junctions use seed+label; straight guides are cleared from the trace mask and sloping curves stay |
 | `verbatim`               | no       | Blocks copied unchanged into the output (hand-written knowledge)                     |
 
 

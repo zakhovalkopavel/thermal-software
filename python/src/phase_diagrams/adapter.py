@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import os
 from pathlib import Path
@@ -41,7 +39,7 @@ class PhaseDiagramsAdapter:
 
     @property
     def display_name(self) -> str:
-        return "Phase diagrams (Slag Atlas + NSRDS-NBS 61)"
+        return "Mineral melting diagrams (Slag Atlas + NSRDS-NBS 61)"
 
     @property
     def capabilities(self) -> AdapterCapabilities:
@@ -121,12 +119,14 @@ class PhaseDiagramsAdapter:
         *,
         log: Any | None = None,
     ) -> int:
-        from phase_diagrams.cli.main import main as pd_main
+        from phase_diagrams.cli.cli_process import run_cli_process
 
-        # Prefer adapter roots (SE_* env) over relative ParamSpec defaults.
+        # Adapter roots always win. ParamValidator fills ParamSpec defaults
+        # (mineral relative paths); setdefault would leave aqueous Analyze
+        # pointed at phase-diagrams and fail to find configs.
         bridged = dict(params)
-        bridged.setdefault("dataset", str(self._dataset))
-        bridged.setdefault("work_dir", str(self._work))
+        bridged["dataset"] = str(self._dataset)
+        bridged["work_dir"] = str(self._work)
         argv = self._to_argv(command_id, bridged)
         log_fn = params.get("_log_append") or log
         if callable(log_fn):
@@ -134,18 +134,9 @@ class PhaseDiagramsAdapter:
         previous_version: str | None = None
         if command_id == "promote":
             previous_version = self._archive_current_before_promote(params)
-        # Capture CLI prints into the job log (otherwise only argv is visible).
-        buf = io.StringIO()
-        try:
-            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-                code = pd_main(argv)
-        except SystemExit as exc:
-            # argparse exits on bad argv; surface as a normal non-zero code.
-            code = int(exc.code) if isinstance(exc.code, int) else 2
-        if callable(log_fn):
-            for line in buf.getvalue().splitlines():
-                if line.strip():
-                    log_fn(line)
+        # A fresh interpreter loads the mounted modules, then each printed line
+        # is forwarded while extract is still running.
+        code = run_cli_process(argv, log_fn if callable(log_fn) else None)
         if code == 0 and command_id == "promote":
             self._write_promote_manifest(params, previous_version=previous_version)
         return code

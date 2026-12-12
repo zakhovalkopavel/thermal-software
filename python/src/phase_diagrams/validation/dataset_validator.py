@@ -261,7 +261,8 @@ def _check_liquidus(add, name: str, system: dict, points: dict, compounds: dict)
     for branch in branches:
         label = f"liquidus {branch.get('phase')} {branch.get('from')}→{branch.get('to')}"
         values = branch.get("points", [])
-        if any(b[0] < a[0] for a, b in zip(values, values[1:])):
+        parametric = any(fit.get("kind") == "parametric" for fit in branch.get("fits") or [])
+        if not parametric and any(b[0] < a[0] for a, b in zip(values, values[1:])):
             add("PD005", "error", name, f"{label}: points not sorted by composition")
         if not values:
             add("PD005", "error", name, f"{label}: no points")
