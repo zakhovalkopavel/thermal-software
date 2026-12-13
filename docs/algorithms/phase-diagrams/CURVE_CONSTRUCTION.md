@@ -21,6 +21,11 @@ Clicked points are the anchors. Each span between two consecutive clicks is fitt
 ## Review
 
 The review canvas draws the evaluated fits. Handles and delete use the stored anchors only.
+Confirm writes those anchors and fits into `systems/<system>.json`. A branch with no fits cannot be confirmed.
+A click on a freezing section selects the whole connected freezing curve. Anchors within 4 px share one coordinate, and that junction is one point.
+Moving an anchor keeps the previous stroke of each span that meets it: that stroke is shifted so the moved end follows the drop, then the span is fitted again. Spans whose anchors did not move stay as they were.
+Add point on a selected curve finds the two nearest anchors. If the click lies between them, that span becomes two spans through the new anchor. If the click is on the same side of both anchors, the curve continues from the nearer anchor to the new point. Each new span is traced again on the printed stroke and fitted to that stroke. A click within 16 px of the printed stroke is moved onto it.
+Deleting an anchor joins its two neighbours with one span. That span is traced again on the printed stroke and fitted to that stroke. The other spans stay.
 
 Config: `"curveFit": true`. Aqueous configs with `"axisPointers": true` use this construction unless `curveFit` is set false. Melt configs keep the composition grid until `curveFit` is set.
 
