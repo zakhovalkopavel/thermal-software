@@ -1,0 +1,86 @@
+{
+  "title": "Aqueous salt–water solid phases (hydrates + ice + boiling curve marker)",
+  "units": {
+    "oxideMoles": "mol of component per formula unit (H2O / anhydrous salt); wt% from molar masses",
+    "temperature_C": "°C"
+  },
+  "fields": {
+    "melting.behaviour": "congruent | incongruent | null",
+    "status": "see sources.json statusLegend"
+  },
+  "compounds": [
+    {
+      "id": "ice",
+      "notation": "ice",
+      "formula": "H2O",
+      "oxideMoles": { "H2O": 1 },
+      "notes": "Ice liquidus on the water-rich side.",
+      "melting": {
+        "behaviour": "congruent",
+        "temperature_C": 0,
+        "products": null,
+        "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "axis" }]
+      }
+    },
+    {
+      "id": "MgCl2·12H2O",
+      "notation": "MgCl2·12H2O",
+      "formula": "MgCl2·12H2O",
+      "oxideMoles": { "MgCl2": 1, "H2O": 12 },
+      "notes": "Dodecahydrate; congruent melting on Fig. 47.",
+      "melting": {
+        "behaviour": "congruent",
+        "temperature_C": -16.3,
+        "products": null,
+        "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "special-point table" }]
+      }
+    },
+    {
+      "id": "α-MgCl2·8H2O",
+      "notation": "α-MgCl2·8H2O",
+      "formula": "MgCl2·8H2O",
+      "oxideMoles": { "MgCl2": 1, "H2O": 8 },
+      "notes": "α-octahydrate field on Fig. 47.",
+      "melting": { "behaviour": "incongruent", "temperature_C": -3.4, "products": "MgCl2·6H2O", "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "special-point table" }] }
+    },
+    {
+      "id": "MgCl2·6H2O",
+      "notation": "MgCl2·6H2O",
+      "formula": "MgCl2·6H2O",
+      "oxideMoles": { "MgCl2": 1, "H2O": 6 },
+      "notes": "Hexahydrate; main rising liquidus on Fig. 47.",
+      "melting": { "behaviour": "incongruent", "temperature_C": 116.7, "products": "MgCl2·4H2O", "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "special-point table" }] }
+    },
+    {
+      "id": "MgCl2·4H2O",
+      "notation": "MgCl2·4H2O",
+      "formula": "MgCl2·4H2O",
+      "oxideMoles": { "MgCl2": 1, "H2O": 4 },
+      "notes": "Tetrahydrate branch on Fig. 47.",
+      "melting": { "behaviour": "incongruent", "temperature_C": 181.5, "products": "MgCl2·2H2O", "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "special-point table" }] }
+    },
+    {
+      "id": "MgCl2·2H2O",
+      "notation": "MgCl2·2H2O",
+      "formula": "MgCl2·2H2O",
+      "oxideMoles": { "MgCl2": 1, "H2O": 2 },
+      "notes": "Dihydrate field at the top-right of Fig. 47.",
+      "melting": { "behaviour": null, "temperature_C": null, "products": null, "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "field label" }] }
+    },
+    {
+      "id": "boiling",
+      "notation": "boil",
+      "formula": "H2O(g)+aq",
+      "oxideMoles": { "H2O": 1 },
+      "notes": "Boiling curve of the unsaturated/saturated solution (dashed toward high c on Fig. 47). Marker phase for the binary liquidus branch.",
+      "melting": { "behaviour": null, "temperature_C": 100, "products": null, "status": "measured",
+        "sources": [{ "ref": "russian-solubility-mgcl2-png", "figure": "Fig. 47", "printedPage": 1, "read": "boiling curve at c→0" }] }
+    }
+  ]
+}
