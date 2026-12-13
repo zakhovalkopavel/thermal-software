@@ -28,7 +28,7 @@
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
 | **Heat-treatment data (plan, phase 3)** | First OCR tables promoted | A2 properties + B6/B8 model params + B10/B11 cooling times in `shared/processed/heat-treatment/`; catalog/gaps APIs. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md); `make heat-treatment-build`. Next: Conde SLE/VLE, digitised curves, algorithm A1–A6 |
-| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm → `confirmed/`). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
+| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm writes `systems/<system>.json` with curve fits). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
 
 ---
 
@@ -473,7 +473,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Review REST: sessions, geometry edits, Analyze→JobRunner, confirm, guidance heuristics
 - [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary)
 - [x] Unit tests: barycentric/retrace, draft resolve prefers rich candidate, binary axes, move/undo
-- [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm → `confirmed/` (no promote)
+- [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm writes the reviewed system and its liquidus fits to `systems/<system>.json`
 - [ ] §12 cutover gate remaining: Analyze+reload in GUI end-to-end, NBS-backed extract, OCR zone re-query, LLM proposal apply, history diff
 - [ ] Delete host `phase_diagrams/cli` handlers and local diagram-review after cutover
 
@@ -486,7 +486,7 @@ Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`]
 - ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
 - ❌ Digitised solubility/boiling curves (binary configs started); CCT/Conde formulas; B7 `q_cr1`; A1–A6; inverse HTC
 - ✅ A3 MgCl₂/CaCl₂ special points + saturated boiling ends → `solution-phase-equilibrium`
-- ✅ A3 aqueous binaries: `make apd-extract` keeps curve pixels, stores critical anchors and lowest-degree spans (`curveFit`); a trace mark within 16 px of the stroke is snapped onto it; MgCl₂ boiling stays on the dashed stroke and the upper freezing anchors stay on the solid stroke; curve ends stay on the drawn stroke and a freezing start is the axis crossing; temporary files stay in project `./tmp`, never `/tmp`; `make apd-se-review`; MgCl₂ candidate; SE Seed stores clicked anchors with quadratic/cubic spans; the review canvas fits the scan, a handle click selects that anchor, and the selected point id is shown as a short mark such as `L0.0`; Delete saves remaining anchors; Analyze starts a fresh interpreter, streams each traced and fitted branch, and reloads the draft
+- ✅ A3 aqueous binaries: `make apd-extract` keeps curve pixels, stores critical anchors and lowest-degree spans (`curveFit`); a trace mark within 16 px of the stroke is snapped onto it; MgCl₂ boiling stays on the dashed stroke and continues to the drawn 4H₂O–2H₂O junction; mgcl2-6-4 sits on the drawn curve at 110 °C; the upper freezing anchors stay on the solid stroke; curve ends stay on the drawn stroke and a freezing start is the axis crossing; temporary files stay in project `./tmp`, never `/tmp`; `make apd-se-review`; MgCl₂ candidate; SE Seed stores clicked anchors with quadratic/cubic spans; the review canvas fits the scan, a handle click selects that anchor, and the selected point id is shown as a short mark such as `L0.0`; Delete saves remaining anchors; moving an invariant or liquidus handle uses the binary axes and keeps the fitted span shape; Add point inserts between the two nearest anchors or continues the curve past the nearer end and refits each new span on the printed stroke; deleting a liquidus anchor refits the joined span on the printed stroke; a freezing-curve click selects the connected sections and near section ends share one point; Confirm writes the reviewed system and its liquidus anchors and fits to `systems/<system>.json`; Analyze starts a fresh interpreter, streams each traced and fitted branch, and reloads the draft
 
 ### Ops / Nginx SSL (November 2026)
 

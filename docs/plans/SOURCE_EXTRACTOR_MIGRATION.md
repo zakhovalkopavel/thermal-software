@@ -221,7 +221,9 @@ flowchart LR
   and script execution are blocked in the UI and return 401/403 from the API.
 - **Admin:** same Bearer JWT as CMS (`JWT_SECRET`, claim `role: admin`, storage key
   `thermal.admin.accessToken`). Mutating review routes, Analyze, jobs, OCR, and Confirm require it.
-  Confirm still writes `review-data/confirmed/` only (promote stays a separate command).
+  Confirm writes the reviewed system, including liquidus anchors and fits, to the adapter
+  dataset `systems/<system>.json` and to `review-data/confirmed/`. The candidate is updated
+  to that same reviewed JSON so a later promote keeps those approximations.
 
 ## 11. Work breakdown
 

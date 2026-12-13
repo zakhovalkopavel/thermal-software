@@ -134,7 +134,7 @@ The CLI runs in the `python` container only (principle 6).
 - **Unit tests** on synthetic images drawn with Pillow (frame, ticks, horizontal lines,
 curves, a fake label, a gap): calibration and rotation, tick detection and matching, line
 detection, junction snapping, tracing (including gap bridging and not following a label),
-sampling and endpoint rules, dropped points, curve construction (curve pixels, anchors, fit degree, parametric spans, drawn ends, axis crossing), water–salt review session save, Analyze job log streaming of each traced and fitted branch, and Analyze running extract in a fresh interpreter.
+sampling and endpoint rules, dropped points, curve construction (curve pixels, anchors, fit degree, parametric spans, drawn ends, axis crossing), water–salt review session save, water–salt invariant and liquidus moves on the binary axes, a moved water–salt anchor keeps the fitted span shape, Add point inserts between the two nearest anchors or continues the curve past the nearer end and refits each new span on the printed stroke, deleting a water–salt anchor refits the joined span on the printed stroke, near liquidus anchors share one coordinate, Confirm writes the reviewed liquidus anchors and fits into the dataset, Analyze job log streaming of each traced and fitted branch, and Analyze running extract in a fresh interpreter.
 - Composition conversion (round trip, the NBS entries already in the dataset: 6095 →
 55.0 / 45.0 wt%, 6077 → 95.0 / 5.0 wt%).
 - NBS parsing on real text snippets with OCR noise; normalizer table; suggest filter.

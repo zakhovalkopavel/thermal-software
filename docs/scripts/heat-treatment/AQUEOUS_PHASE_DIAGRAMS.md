@@ -4,8 +4,10 @@ Digitise **H₂O–salt** diagrams from Kirgintsev et al. (1972) with the **same
 binary pipeline** as melts (`pd-calibrate` / `pd-extract`). With `curveFit`,
 the curve pixels are kept and reduced to anchors and fitted spans
 ([curve construction](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md)).
-Review in the **source-extractor** UI. Approximations stay in
-`candidates/<system>.json` → `systems/<system>.json` (not SPE point tables from plots).
+Review in the **source-extractor** UI. Confirm writes the reviewed system to
+`systems/<system>.json`, including `liquidus[].points` and `liquidus[].fits`
+(the approximations used in later calculations). The same JSON is written to
+`candidates/<system>.json`. These files are not SPE point tables from plots.
 
 ## Aqueous curve model
 
@@ -30,18 +32,28 @@ In the source-extractor Diagrams UI, **Seed** on Water–salt is **Freezing | Bo
 writes `phase: "boiling"`. **Delete** removes the selected liquidus branch
 (`POST …/liquidus/delete`; guest drafts apply the same removal locally).
 The diagram opens fitted to the canvas, so every invariant and anchor is on
-screen. Click a liquidus handle to select that anchor. The selected point id is drawn on the canvas and shown in the side panel (`L0.0` is liquidus branch 0, anchor 0). Click the curve body,
-then Delete or click the curve again, to remove the branch. A rectangle selection
+screen. Click a liquidus handle to select that anchor. The selected point id is drawn on the canvas and shown in the side panel (`L0.0` is liquidus branch 0, anchor 0). Click a freezing section to select the whole connected freezing curve.
+Anchors within 4 px share one coordinate, so a section junction is one point.
+Delete, or click the selected curve again, removes that freezing curve. A rectangle selection
 deletes every selected invariant and liquidus vertex in one step. Admin deletes
 are saved on the water–salt review session, so reopening the system keeps the
-remaining anchors.
+remaining anchors. Deleting a liquidus anchor joins its neighbours with one
+span traced again on the printed stroke. Moving an invariant or a liquidus handle uses the binary
+axes: the stored pixel, composition, and temperature follow the drop. Each span
+that meets the moved anchor keeps its previous shape and is fitted again; the
+other spans stay. Add point on a selected freezing or boiling curve inserts the
+click between the two nearest anchors, or continues the curve from the nearer
+anchor when the click is past both. Each new span is traced again on the
+printed stroke and fitted to that stroke. The same handles move in a guest draft.
 
 Example (MgCl₂ Fig. 47): ice 0–20.6% → 12H₂O → α-8H₂O → 6H₂O → 4H₂O → 2H₂O;
 boiling is one stroke: solid from the left axis, then dashed toward the high-c
 end. Place the boiling `seedPixel` and `waypoints` on that stroke, including
 the solid stretch and the dashes. The freezing waypoints stay on the solid
 freezing stroke. On this scan the solid boiling line meets the left axis near
-96 °C and the dashed continuation reads 160 °C at 54 wt%. Record ranges in
+96 °C, the dashed continuation reads 160 °C at 54 wt%, and the stroke then
+continues to the drawn MgCl₂·4H₂O–MgCl₂·2H₂O junction. The MgCl₂·6H₂O–MgCl₂·4H₂O
+junction sits on the drawn curve at 110 °C and 46.9 wt% MgCl₂. Record ranges in
 `verbatim.solidRanges` (copied into the system file).
 
 Set `"axisPointers": true` on aqueous configs: vertical/horizontal strokes on
@@ -116,6 +128,8 @@ make apd-se-review   # restart SE; both adapters registered
 # Open a system → background scan + curves. **Analyze** needs admin login (/admin).
 # The job log shows each traced and fitted branch while extract runs, then the draft reloads.
 # Analyze starts a fresh interpreter, so extract uses the curve construction currently on disk.
+# Confirm (admin) writes systems/<system>.json with the reviewed anchors and fits.
+# apd-promote copies that candidate only when Confirm has already stored the reviewed fits there.
 make apd-promote SYSTEM=h2o-mgcl2
 ```
 
