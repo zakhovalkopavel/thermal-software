@@ -2,15 +2,20 @@
 
 ## Extracted (review in SE)
 
-- [ ] **h2o-mgcl2** — candidate with `axisPointers: true`. Refine freezing seeds in
-  SE if a branch still wanders, then `make apd-promote SYSTEM=h2o-mgcl2`.
+- [ ] **MgCl2-H2O** — candidate with `axisPointers: true`. Refine freezing seeds in
+  SE if a branch still wanders, then `make apd-promote SYSTEM=MgCl2-H2O`.
 
 ## Next configs
 
-- [ ] **h2o-cacl2** — pool `CaCl2.png` (printed p. 26); same calibrate → extract flow.
-- [ ] **h2o-nacl**, **h2o-kcl** — handbook p. 20 (DjVu render + crop).
-- [ ] Nitrates / nitrites / carbonates — pages in
+- [ ] **CaCl2-H2O** — Figs. 49–50 on p. 26; Fig. 51 on p. 27. Fig. 48 on p. 26 is MgCl₂.
+- [ ] **NaCl-H2O**, **KCl-H2O** — plates on pp. 21–22; captions on p. 20.
+- [ ] Nitrates / nitrites / carbonates, plus LiCl and NaOH — plates in
   [`docs/scripts/heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md`](../../../docs/scripts/heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md).
+- [x] Handbook figure index and analysis of every presented water–salt system.
+  MgCl₂·6H₂O–MgCl₂·4H₂O stays 116.7 °C. `make apd-crop` writes the plate crops
+  and Water–salt drafts named salt-first, such as `NaCl-H2O`. Opening a crop draft shows the plate scan before axes
+  exist. `make apd-extract-batch` extracts every draft that still has no curves.
+  A pending system with no binary config is reported and left unchanged.
 
 ## Scope
 
