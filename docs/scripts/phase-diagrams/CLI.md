@@ -32,6 +32,7 @@ commands:
                    over the page (the overlay PNG stores its page origin)
   calibrate SYSTEM Detect frame and ticks; print tick pixels and residuals; overlay
   extract SYSTEM   Binary config → candidates/<system>.json, overlay, review list, comparison
+  extract-batch    Water-salt drafts with no curves: write a missing config, then extract
   new SYSTEM [--figure 3.226] [--triangle N] [--corners TOP LEFT RIGHT]
                    New ternary: figure from the caption index, triangle corners, corner labels
                    → starts/<system>.json and configs/<system>.curves.config.json (if absent)
@@ -134,7 +135,7 @@ The CLI runs in the `python` container only (principle 6).
 - **Unit tests** on synthetic images drawn with Pillow (frame, ticks, horizontal lines,
 curves, a fake label, a gap): calibration and rotation, tick detection and matching, line
 detection, junction snapping, tracing (including gap bridging and not following a label),
-sampling and endpoint rules, dropped points, curve construction (curve pixels, anchors, fit degree, parametric spans, drawn ends, axis crossing), water–salt review session save, water–salt invariant and liquidus moves on the binary axes, a moved water–salt anchor keeps the fitted span shape, Add point inserts between the two nearest anchors or continues the curve past the nearer end and refits each new span on the printed stroke, deleting a water–salt anchor refits the joined span on the printed stroke, near liquidus anchors share one coordinate, Confirm writes the reviewed liquidus anchors and fits into the dataset, Analyze job log streaming of each traced and fitted branch, and Analyze running extract in a fresh interpreter.
+sampling and endpoint rules, dropped points, curve construction (curve pixels, anchors, fit degree, parametric spans, drawn ends, axis crossing), water–salt review session save, water–salt invariant and liquidus moves on the binary axes, a moved water–salt anchor keeps the fitted span shape, Add point inserts between the two nearest anchors or continues the curve past the nearer end and refits each new span on the printed stroke, deleting a water–salt anchor refits the joined span on the printed stroke, near liquidus anchors share one coordinate, a named junction and its invariant are one point, deleting a junction end refits that section, and a move onto another point merges them, Confirm writes the reviewed liquidus anchors and fits into the dataset, Analyze job log streaming of each traced and fitted branch, Analyze running extract in a fresh interpreter, and water-salt Analyze writing a missing config and seeding an empty liquidus list before extract.
 - Composition conversion (round trip, the NBS entries already in the dataset: 6095 →
 55.0 / 45.0 wt%, 6077 → 95.0 / 5.0 wt%).
 - NBS parsing on real text snippets with OCR noise; normalizer table; suggest filter.

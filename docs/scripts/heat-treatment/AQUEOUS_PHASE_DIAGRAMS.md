@@ -26,22 +26,25 @@ whole path via waypoints). Extract then stores the critical anchors and one
 fit per span. Those anchors stay on the drawn stroke. A freezing or boiling
 start is the crossing where the curve leaves the temperature axis. Hand Seed
 stores the clicked points and a quadratic or cubic fit on each clicked span.
+An automatic freezing seed stays on the salt stroke and leaves a label leader.
+A pointer that touches the stroke is a seed junction only when the stroke itself has a lasting corner there.
+Freezing and boiling seeds end at the junction where those strokes meet.
 
 In the source-extractor Diagrams UI, **Seed** on Water–salt is **Freezing | Boiling**
 (minerals stay Boundary | Isotherm). Freezing asks for the solid phase; boiling
 writes `phase: "boiling"`. **Delete** removes the selected liquidus branch
 (`POST …/liquidus/delete`; guest drafts apply the same removal locally).
 The diagram opens fitted to the canvas, so every invariant and anchor is on
-screen. Click a liquidus handle to select that anchor. The selected point id is drawn on the canvas and shown in the side panel (`L0.0` is liquidus branch 0, anchor 0). Click a freezing section to select the whole connected freezing curve.
-Anchors within 4 px share one coordinate, so a section junction is one point.
+screen. Click a liquidus handle to select that anchor. The side panel shows that point id, its temperature, and its composition (`L0.0` is liquidus branch 0, anchor 0). The canvas marks the selected point with its temperature. Click a freezing section to select the whole connected freezing curve.
+A freezing or boiling section ends on the same point where the next section starts. That junction and its invariant are one point, so the curve includes the invariant. Anchors within 4 px share one coordinate. Moving a point onto another point merges them and the status names that point. A temperature read from the plot is stored and shown to 0.1 °C. Deleting a section end that belongs to a named junction keeps the section and refits it onto that junction.
 Delete, or click the selected curve again, removes that freezing curve. A rectangle selection
 deletes every selected invariant and liquidus vertex in one step. Admin deletes
 are saved on the water–salt review session, so reopening the system keeps the
 remaining anchors. Deleting a liquidus anchor joins its neighbours with one
 span traced again on the printed stroke. Moving an invariant or a liquidus handle uses the binary
 axes: the stored pixel, composition, and temperature follow the drop. Each span
-that meets the moved anchor keeps its previous shape and is fitted again; the
-other spans stay. Add point on a selected freezing or boiling curve inserts the
+that meets the moved anchor is traced again on the printed stroke and fitted to
+that stroke; the other spans stay. Add point on a selected freezing or boiling curve inserts the
 click between the two nearest anchors, or continues the curve from the nearer
 anchor when the click is past both. Each new span is traced again on the
 printed stroke and fitted to that stroke. The same handles move in a guest draft.
@@ -78,30 +81,38 @@ RefKey: `RussianPhaseEquilibriaHandbook` —
 
 ## Salts of interest
 
-Chlorides, nitrates and nitrites of **Na, K, Ca, Mg**; carbonates of **Na, K**
-(registry formulas without NaOH for this handbook pass):
+Chlorides, nitrates and nitrites of **Na, K, Ca, Mg**; carbonates of **Na, K**.
+The approved first pass also includes **LiCl** and **NaOH**:
 
 NaCl, KCl, CaCl₂, MgCl₂, NaNO₃, KNO₃, Ca(NO₃)₂, Mg(NO₃)₂, NaNO₂, KNO₂,
-Ca(NO₂)₂, Mg(NO₂)₂, Na₂CO₃, K₂CO₃.
+Ca(NO₂)₂, Mg(NO₂)₂, Na₂CO₃, K₂CO₃, LiCl, NaOH.
 
 Pool crops first: **MgCl₂**, **CaCl₂**. Formula index (OCR pp. 236–238) → printed
-pages for the rest; crop from the DjVu then add `configs/<system>.config.json`.
+pages for the rest. `make apd-crop` writes each drawn plate to
+`tmp/sources/quenching/handbook-crops/<system>.png`, a review overlay, and a
+Water–salt draft so the system appears in the review list. The review name is
+the salt first, for example `NaCl-H2O`. The caption is often
+on the page before the drawn plate. A short `Рис. N.` label marks the drawn page.
+Reviewed drafts, including MgCl₂, stay in place. Curve extract is a later step.
 
-| Salt | Printed page (index) | Notes |
-|---|---|---|
-| NaCl | 20 | Fig. 37 + boiling |
-| KCl | 20 | Fig. 39 + boiling |
-| MgCl₂ | 25 | Fig. 47 — candidate extracted |
-| CaCl₂ | 26 | Figs. 48–50 — pool PNG |
-| NaNO₂ | 142 | |
-| KNO₂ | 143 | |
-| Mg(NO₂)₂ | 144 | |
-| NaNO₃ | 148 | |
-| KNO₃ | ~148 | index OCR may say KNO₂ |
-| Mg(NO₃)₂ | ~152 | index OCR may say Mg(NO₂)₂ |
-| Na₂CO₃ | ~186 | OCR as Na₄CO₃ |
-| K₂CO₃ | ~187–188 | near KHCO₃ |
-| Ca(NO₃)₂ / Ca(NO₂)₂ | TBD | Ca index block incomplete in OCR |
+| Salt | Index page | Atmospheric plate | Closed-volume plate | Notes |
+|---|---|---|---|---|
+| LiCl | 20 | Fig. 35, p. 21 | Fig. 36, p. 21 | boiling on Fig. 35 |
+| NaCl | 20 | Fig. 37, p. 21 | Fig. 38, p. 21 | boiling on Fig. 37 |
+| KCl | 20 | Fig. 39, p. 22 | Fig. 40, p. 22 | boiling on Fig. 39 |
+| MgCl₂ | 25 | Fig. 47, p. 25 | Fig. 48, p. 26 | Fig. 47 confirmed; Fig. 48 is MgCl₂; 6H₂O–4H₂O is 116.7 °C |
+| CaCl₂ | 26 | Figs. 49–50, p. 26 | Fig. 51, p. 27 | Fig. 50 is the metastable detail |
+| NaNO₂ | 142 | Fig. 375, p. 143 | — | dashed boiling on Fig. 375 |
+| KNO₂ | 143 | Fig. 376, p. 143 | — | dashed boiling on Fig. 376 |
+| Mg(NO₂)₂ | 144 | Fig. 379, p. 144 | — | no boiling curve on the plate |
+| Ca(NO₂)₂ | 145 | Fig. 380, p. 145 | — | heading starts on p. 144 |
+| NaNO₃ | 148 | Fig. 388, p. 148 | Fig. 389, p. 148 | boiling on Fig. 388 |
+| KNO₃ | 148 | Fig. 390, p. 149 | Fig. 391, p. 149 | transitions 45 °C and 61 °C |
+| Mg(NO₃)₂ | 152 | Fig. 399, p. 153 | Fig. 401, p. 154 | Fig. 401 is Mg(NO₃)₂ |
+| Ca(NO₃)₂ | 152 | Fig. 400, p. 154 | — | boiling on Fig. 400 |
+| Na₂CO₃ | 186 | Fig. 467, p. 186 | Fig. 468, p. 187 | boiling on Fig. 467 |
+| K₂CO₃ | 187 | Fig. 470, p. 187 | Fig. 471, p. 188 | boiling on Fig. 470 |
+| NaOH | 92 | Figs. 239–240, p. 93 | Fig. 239 is the closed-volume plate | saturated boiling 314 °C |
 
 ```bash
 make heat-treatment-ocr-job JOB=a3-solubility-handbook PAGE="20 142 148 186" BACKEND=modal
@@ -118,19 +129,38 @@ from curve approximation.
 Same flow as melts ([phase-diagrams WORKFLOW](../phase-diagrams/WORKFLOW.md)):
 
 ```bash
-make apd-calibrate SYSTEM=h2o-mgcl2
-make apd-extract   SYSTEM=h2o-mgcl2
-# → tmp/reports/python/heat-treatment/aqueous-diagrams/candidates/h2o-mgcl2.json
+make apd-crop
+# optional: make apd-crop SYSTEM=LiCl-H2O
+# → tmp/sources/quenching/handbook-crops/<system>.png
+#    work overlays/<system>.png and candidates/<system>.json
+# Each PNG is the primary figure, with its axis labels, not the full book page.
+# A saved crop is cut again when its caption is another figure, its printed salt
+# is another formula, or the top frame line is missing.
+# A missing caption on a single-diagram crop uses the crop frame.
+# Restart source-extractor, then open Water–salt. A crop draft opens on that
+# diagram with no curves. Axes are filled later by calibrate / extract.
+
+make apd-calibrate SYSTEM=MgCl2-H2O
+make apd-extract   SYSTEM=MgCl2-H2O
+make apd-extract-batch
+# Batch extract runs every candidate that still has no liquidus points.
+# A missing config is written from the crop frame and the printed axis labels.
+# An empty liquidus list is seeded from the printed freezing and boiling strokes.
+# A crop that names another salt is left without a config.
+# → tmp/reports/python/heat-treatment/aqueous-diagrams/candidates/MgCl2-H2O.json
 #    overlays + review/ — liquidus[].points are the anchors; liquidus[].fits are the spans
 
 make apd-se-review   # restart SE; both adapters registered
 # In Diagrams UI: toggle **Water–salt** (minerals stay under **Minerals**).
 # Open a system → background scan + curves. **Analyze** needs admin login (/admin).
+# Analyze writes a missing config from the printed crop, seeds an empty liquidus list, then extracts.
+# Water–salt **Analyze pending** seeds and extracts every draft that still has no curves.
+# A config that already has liquidus seeds is left unchanged. Hand Seed corrects a stroke.
 # The job log shows each traced and fitted branch while extract runs, then the draft reloads.
 # Analyze starts a fresh interpreter, so extract uses the curve construction currently on disk.
 # Confirm (admin) writes systems/<system>.json with the reviewed anchors and fits.
 # apd-promote copies that candidate only when Confirm has already stored the reviewed fits there.
-make apd-promote SYSTEM=h2o-mgcl2
+make apd-promote SYSTEM=MgCl2-H2O
 ```
 
 SE adapters (do not overwrite mineral `SE_DATASET_ROOT`):
@@ -146,3 +176,5 @@ SE adapters (do not overwrite mineral `SE_DATASET_ROOT`):
 ```bash
 make heat-treatment-ocr-job JOB=a3-solubility-handbook PAGE="1 2 25 26 230 240 248" BACKEND=modal
 ```
+
+The handbook body pages now have Surya dumps. The figure index covers all 589 captions, and the all-system analysis locates each salt plate. MgCl₂·6H₂O–MgCl₂·4H₂O is 116.7 °C. Where Surya dropped a figure number, the index records the Tesseract caption for that number only. `make apd-crop` prepares the plate crops and Water–salt drafts. A saved crop is cut again when its caption is another figure, its printed salt is another formula, or the top frame line is missing. Opening a crop draft shows the diagram crop before axes exist. `make apd-extract-batch` and Water–salt **Analyze pending** write a missing binary config from the crop frame and printed axis labels, seed an empty liquidus list from the printed freezing and boiling strokes, then extract every draft that still has no liquidus points. Analyze does the same for the open draft. A config that already has seeds stays as written.

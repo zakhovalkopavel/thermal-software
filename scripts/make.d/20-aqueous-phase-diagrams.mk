@@ -16,22 +16,40 @@ APD_PY := docker compose run --rm --no-deps \
 	-v $(CURDIR)/python/src:/app/src \
 	python python -c
 
-.PHONY: apd-calibrate apd-extract apd-promote apd-validate apd-se-review
+APD_CROP := docker compose run --rm --no-deps \
+	-v $(CURDIR)/tmp/sources:/app/tmp/sources \
+	-v $(CURDIR)/tmp/reports/python:/app/reports \
+	-v $(CURDIR)/shared:/app/shared \
+	-v $(CURDIR)/python/src:/app/src \
+	python python src/scripts/crop_handbook_plates.py
 
-apd-calibrate: ## Calibrate aqueous binary: SYSTEM=h2o-mgcl2
-	@test -n "$(SYSTEM)" || (echo "usage: make apd-calibrate SYSTEM=h2o-mgcl2"; exit 2)
+.PHONY: apd-calibrate apd-extract apd-extract-batch apd-promote apd-validate apd-se-review apd-crop
+
+apd-calibrate: ## Calibrate aqueous binary: SYSTEM=MgCl2-H2O
+	@test -n "$(SYSTEM)" || (echo "usage: make apd-calibrate SYSTEM=MgCl2-H2O"; exit 2)
 	@$(APD_PY) "from phase_diagrams.cli.main import main; raise SystemExit(main(['--dataset','$(APD_DATASET)','--work-dir','$(APD_WORK)','calibrate','$(SYSTEM)']))"
 
-apd-extract: ## Extract liquidus grid slices → candidates/: SYSTEM=h2o-mgcl2
-	@test -n "$(SYSTEM)" || (echo "usage: make apd-extract SYSTEM=h2o-mgcl2"; exit 2)
+apd-extract: ## Extract liquidus grid slices → candidates/: SYSTEM=MgCl2-H2O
+	@test -n "$(SYSTEM)" || (echo "usage: make apd-extract SYSTEM=MgCl2-H2O"; exit 2)
 	@$(APD_PY) "from phase_diagrams.cli.main import main; raise SystemExit(main(['--dataset','$(APD_DATASET)','--work-dir','$(APD_WORK)','extract','$(SYSTEM)']))"
 
-apd-promote: ## Promote candidate → systems/ after SE review: SYSTEM=h2o-mgcl2
-	@test -n "$(SYSTEM)" || (echo "usage: make apd-promote SYSTEM=h2o-mgcl2"; exit 2)
+apd-extract-batch: ## Extract every water–salt draft that still has no curves
+	@docker compose run --rm --no-deps \
+		-v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+		-v $(CURDIR)/tmp/reports/python:/app/reports \
+		-v $(CURDIR)/shared:/app/shared \
+		-v $(CURDIR)/python/src:/app/src \
+		python python src/scripts/extract_aqueous_batch.py
+
+apd-promote: ## Promote candidate → systems/ after SE review: SYSTEM=MgCl2-H2O
+	@test -n "$(SYSTEM)" || (echo "usage: make apd-promote SYSTEM=MgCl2-H2O"; exit 2)
 	@$(APD_PY) "from phase_diagrams.cli.main import main; raise SystemExit(main(['--dataset','$(APD_DATASET)','--work-dir','$(APD_WORK)','promote','$(SYSTEM)']))"
 
 apd-validate: ## Validate aqueous-phase-diagrams dataset
 	@$(APD_PY) "from phase_diagrams.cli.main import main; raise SystemExit(main(['--dataset','$(APD_DATASET)','--work-dir','$(APD_WORK)','validate']))"
+
+apd-crop: ## Crop handbook plates and list Water–salt drafts: [SYSTEM=LiCl-H2O] [FORCE=1]
+	@$(APD_CROP) $(if $(SYSTEM),--system $(SYSTEM),) $(if $(FORCE),--force,)
 
 apd-se-review: ## Restart SE with both mineral + aqueous adapters (Diagrams UI toggle)
 	@echo "Restarting source-extractor (minerals + water–salt adapters)…"
