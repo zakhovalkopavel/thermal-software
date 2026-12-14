@@ -26,7 +26,7 @@ python/
       cli/
         job_log_writer.py            ← JobLogWriter: one CLI line at a time into the Analyze job log
         extract_progress.py          ← flushed tracing and fitting line for the Analyze job log
-        cli_process.py               ← run_cli_process: Analyze starts a fresh interpreter and streams its lines
+        cli_process.py               ← run_cli_process: Analyze starts a fresh interpreter and streams its lines; extract-batch writes a missing water-salt config, then extracts pending drafts
       constants/
         atomic_mass.py               ← ATOMIC_MASS (standard atomic weights; molar masses via formula_molar_mass)
         oxide_formulas.py            ← OXIDE_FORMULAS (caption display)

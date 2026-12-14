@@ -42,6 +42,7 @@ class AqueousPhaseDiagramsAdapter(PhaseDiagramsAdapter):
             kinds=(SourceKind.DIAGRAMS,),
             commands=(
                 "extract",
+                "extract-batch",
                 "calibrate",
                 "validate",
                 "promote",
