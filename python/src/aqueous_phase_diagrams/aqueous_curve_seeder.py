@@ -18,6 +18,7 @@ from PIL import Image
 from aqueous_phase_diagrams.aqueous_phase_labels import AqueousPhaseLabels
 from aqueous_phase_diagrams.aqueous_stroke_walk import AqueousStrokeWalk
 from aqueous_phase_diagrams.constants.aqueous_curves import WAYPOINT_STEP_PX
+from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
 from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
 from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
 from source_extract.diagrams.builders.binary_calibrator import calibrate_binary
@@ -67,12 +68,22 @@ class AqueousCurveSeeder:
         formula = str(config_data["components"][1])
         surya = self._surya(system_id, config_data)
         pieces = self._walk.segments(freezing)
-        return self._seeded(config_data, calibration.calibration, pieces, boiling, words, formula, surya)
+        return self._seeded(
+            config_data,
+            calibration.calibration,
+            calibration.frame,
+            pieces,
+            boiling,
+            words,
+            formula,
+            surya,
+        )
 
     def _seeded(
         self,
         data: dict[str, Any],
         calibration: Any,
+        frame: Any,
         pieces: list[list[tuple[float, float]]],
         boiling: list[tuple[float, float]] | None,
         words: list[dict[str, Any]],
@@ -82,8 +93,14 @@ class AqueousCurveSeeder:
         seeded = dict(data)
         prefix = str(data.get("idPrefix") or "aq")
         ice_wt, ice_t = calibration.to_data(*pieces[0][0])
+        water = AqueousWaterAxis()
+        water_wt = water.composition(list(data.get("components") or []), str(data["axes"]["x"]["component"]))
+        on_axis = water_wt is not None and water.on_axis(calibration, frame, water_wt)
+        ice_end = water.pinned_end("ice", float(ice_t), water_wt, on_axis)
+        if ice_end is None:
+            ice_end = (round(float(ice_wt), 1), round(float(ice_t), 1))
         end_members: dict[str, dict[str, float]] = {
-            "ice": {"x": 0.0, "labelTemperature": round(float(ice_t), 1)},
+            "ice": {"x": ice_end[0], "labelTemperature": ice_end[1]},
         }
         invariants: list[dict[str, Any]] = []
         liquidus: list[dict[str, Any]] = []
@@ -111,10 +128,12 @@ class AqueousCurveSeeder:
             previous = junction_id
         if boiling:
             boil_wt, boil_t = calibration.to_data(*boiling[0])
-            end_members["boiling"] = {"x": 0.0, "labelTemperature": round(float(boil_t), 1)}
+            boil_end = water.pinned_end("boiling", float(boil_t), water_wt, on_axis)
+            if boil_end is None:
+                boil_end = (round(float(boil_wt), 1), round(float(boil_t), 1))
+            end_members["boiling"] = {"x": boil_end[0], "labelTemperature": boil_end[1]}
             phases.append("boiling")
             liquidus.append(self._branch("boiling", "end:boiling", previous, boiling))
-            _ = boil_wt
         seeded["endMembers"] = end_members
         seeded["invariants"] = invariants
         seeded["liquidus"] = liquidus
