@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
 from aqueous_phase_diagrams.handbook_crop_writer import HandbookCropWriter
@@ -209,3 +209,117 @@ def test_caption_points_keep_a_bare_figure_number() -> None:
     words = [{"text": "31", "left": 714.0, "top": 2517.0, "width": 43.0, "height": 37.0}]
     points = HandbookAxisLabels().caption_points(words, 31)
     assert points == [(735.5, 2535.5)]
+
+
+def test_publish_refreshes_overlay_when_crop_size_changes(tmp_path: Path) -> None:
+    index = tmp_path / "figure-index.json"
+    index.write_text(
+        json.dumps(
+            {
+                "figures": [{"figure": 390, "printedPage": 148, "closedVolume": False}],
+                "systems": [{"formula": "KNO3", "system": "H2O-KNO3", "figures": [390]}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    ocr = tmp_path / "ocr"
+    ocr.mkdir()
+    (ocr / "page-0149.txt").write_text("Рис. 390.\n", encoding="utf-8")
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    (dataset / "sources.json").write_text(json.dumps({"sources": {}}), encoding="utf-8")
+    work = tmp_path / "work"
+    crops = tmp_path / "crops"
+    crops.mkdir()
+    crop = crops / "KNO3-H2O.png"
+    Image.fromarray(np.full((40, 30), 40, dtype=np.uint8)).save(crop)
+    overlay = work / "overlays" / "KNO3-H2O.png"
+    overlay.parent.mkdir(parents=True)
+    Image.fromarray(np.full((20, 15), 10, dtype=np.uint8)).save(overlay)
+
+    writer = HandbookCropWriter(
+        index_path=index,
+        ocr_dir=ocr,
+        djvu=tmp_path / "book.djvu",
+        crop_dir=crops,
+        work_dir=work,
+        dataset_dir=dataset,
+        render=lambda *_args, **_kwargs: np.full((40, 30), 40, dtype=np.uint8),
+    )
+    writer._publish(
+        "KNO3-H2O",
+        {"formula": "KNO3", "system": "H2O-KNO3", "figures": [390]},
+        {"figure": 390, "captionPage": 148, "platePage": 149, "closedVolume": False},
+        crop,
+        force=False,
+    )
+    with Image.open(overlay) as shown:
+        assert shown.size == (30, 40)
+    cache = work / "renders" / "handbook-crop-KNO3-H2O-p1-400dpi.png"
+    assert cache.is_file()
+    with Image.open(cache) as cached:
+        assert cached.size == (30, 40)
+
+
+def test_stale_crop_when_bottom_frame_line_is_missing() -> None:
+    from aqueous_phase_diagrams.handbook_diagram_crop import HandbookDiagramCrop
+
+    image = Image.new("L", (600, 700), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((80, 40, 520, 520), outline=0, width=4)
+    cropped = np.array(image)[:400, :]
+    crop = HandbookDiagramCrop()
+    assert crop.missing_frame_bottom(cropped) is True
+    assert crop.stale(cropped, 376, "KNO2", ["KNO2", "NaNO2"]) is True
+
+
+def test_crop_keeps_caption_frame_when_a_sibling_salt_plate_scores_higher(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from aqueous_phase_diagrams.handbook_diagram_crop import HandbookDiagramCrop
+
+    page = np.full((800, 1000), 255, dtype=np.uint8)
+    page[80:400, 100:400] = 20
+    page[80:400, 550:900] = 40
+    crop = HandbookDiagramCrop()
+    monkeypatch.setattr(
+        crop,
+        "_box",
+        lambda image, figure, exact=False: (100, 80, 400, 400),
+    )
+    monkeypatch.setattr(crop, "mentions", lambda image, formula: False)
+    monkeypatch.setattr(
+        crop,
+        "_named_crop",
+        lambda image, formula: image[80:400, 550:900],
+    )
+    cut = crop.crop(page, 390, formula="KNO3")
+    assert cut.shape == (320, 300)
+    assert int(cut[0, 0]) == 20
+
+
+def test_crop_replaces_a_misread_caption_with_the_named_salt_frame(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """CaCl₂ Fig. 51 band OCR as \"54\" must not become the BaCl₂ crop."""
+    from aqueous_phase_diagrams.handbook_diagram_crop import HandbookDiagramCrop
+
+    page = np.full((800, 1000), 255, dtype=np.uint8)
+    page[80:400, 100:400] = 20
+    page[450:750, 550:900] = 40
+    crop = HandbookDiagramCrop()
+    monkeypatch.setattr(
+        crop,
+        "_box",
+        lambda image, figure, exact=False: (100, 80, 400, 400),
+    )
+    monkeypatch.setattr(crop, "names_other_figure", lambda image, figure: True)
+    monkeypatch.setattr(crop, "mentions", lambda image, formula: formula == "BaCl2" and int(image[0, 0]) == 40)
+    monkeypatch.setattr(
+        crop,
+        "_named_crop",
+        lambda image, formula: image[450:750, 550:900],
+    )
+    cut = crop.crop(page, 54, formula="BaCl2")
+    assert cut.shape == (300, 350)
+    assert int(cut[0, 0]) == 40

@@ -8,6 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from aqueous_phase_diagrams.aqueous_curve_seeder import AqueousCurveSeeder
+from aqueous_phase_diagrams.aqueous_stroke_walk import AqueousStrokeWalk
+from aqueous_phase_diagrams.constants.aqueous_curves import MIN_STROKE_PX
 from aqueous_phase_diagrams.pending_extract import PendingExtract
 
 
@@ -45,6 +47,11 @@ def _config() -> dict:
         "invariants": [],
         "liquidus": [],
     }
+
+
+def test_stroke_span_keeps_a_flat_ice_curve() -> None:
+    path = [(100.0 + index, 400.0 + (index % 3) * 0.2) for index in range(MIN_STROKE_PX + 10)]
+    assert AqueousStrokeWalk()._stroke_span(path) >= MIN_STROKE_PX
 
 
 def test_empty_config_gets_freezing_and_boiling_seeds(tmp_path: Path) -> None:

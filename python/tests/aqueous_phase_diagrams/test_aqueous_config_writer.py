@@ -56,6 +56,22 @@ def test_frame_finder_picks_the_frame_above_the_caption() -> None:
     assert chosen[2] >= 700
 
 
+def test_frame_finder_merges_overlapping_split_pieces() -> None:
+    image = Image.new("L", (800, 1000), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((100, 60, 160, 720), fill=0)
+    draw.rectangle((100, 60, 660, 120), fill=0)
+    draw.rectangle((600, 220, 660, 920), fill=0)
+    draw.rectangle((140, 860, 660, 920), fill=0)
+    boxes = HandbookFrameFinder().boxes(ink_mask(np.array(image)))
+    assert len(boxes) == 1
+    x0, y0, x1, y1 = boxes[0]
+    assert x0 <= 110
+    assert y0 <= 70
+    assert x1 >= 650
+    assert y1 >= 910
+
+
 def test_axis_labels_keep_a_linear_scale_and_drop_a_bad_reading() -> None:
     words = [
         {"text": "0", "left": 114, "top": 528, "width": 12, "height": 12},
@@ -137,3 +153,13 @@ def test_config_writer_names_the_primary_figure(tmp_path: Path) -> None:
     assert config["frameSearchBox"][0] < 140
     writer.ensure("NaCl-H2O")
     assert (dataset / "configs" / "NaCl-H2O.config.json").is_file()
+    path = dataset / "configs" / "NaCl-H2O.config.json"
+    path.write_text(
+        json.dumps({**config, "liquidus": [{"phase": "stale"}], "axes": {"x": {"ticks": [0]}, "y": {"ticks": [0]}}}),
+        encoding="utf-8",
+    )
+    writer.rewrite("NaCl-H2O")
+    rebuilt = json.loads(path.read_text(encoding="utf-8"))
+    assert rebuilt["liquidus"] == []
+    assert rebuilt["axes"]["x"]["ticks"] == x_ticks
+    assert len(rebuilt["axes"]["y"]["ticks"]) >= 2

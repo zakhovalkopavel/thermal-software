@@ -63,9 +63,14 @@ class AqueousConfigWriter:
     def ensure(self, system_id: str) -> None:
         """Write the config when it is missing. Leave an existing config alone."""
         system_id = self._stem(system_id)
-        path = self._config(system_id)
-        if path.is_file():
+        if self._config(system_id).is_file():
             return
+        self.rewrite(system_id)
+
+    def rewrite(self, system_id: str) -> None:
+        """Rebuild the config from the crop. Curve seeds start empty."""
+        system_id = self._stem(system_id)
+        path = self._config(system_id)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
             json.dumps(self.build(system_id), ensure_ascii=False, indent=2) + "\n",

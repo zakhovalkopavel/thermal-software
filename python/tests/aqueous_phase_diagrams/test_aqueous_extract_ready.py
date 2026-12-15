@@ -1,4 +1,4 @@
-"""Analyze writes a missing water-salt config before extract."""
+"""Analyze rebuilds water-salt config and seeds from the crop before extract."""
 
 from __future__ import annotations
 
@@ -107,6 +107,81 @@ def test_pending_batch_writes_a_missing_config(tmp_path):
     assert extracted == ["Ba(NO3)2-H2O"]
     assert result["extracted"] == ["Ba(NO3)2-H2O"]
     assert (dataset / "configs" / "Ba(NO3)2-H2O.config.json").is_file()
+
+
+def test_analyze_rebuilds_config_seeds_and_clears_prior_curves(tmp_path, monkeypatch):
+    dataset = tmp_path / "dataset"
+    work = tmp_path / "work"
+    crops = tmp_path / "crops"
+    (dataset / "configs").mkdir(parents=True)
+    (work / "candidates").mkdir(parents=True)
+    (work / "overlays").mkdir(parents=True)
+    crops.mkdir()
+    system_id = "NaCl-H2O"
+    (crops / f"{system_id}.png").write_bytes(b"crop")
+    (work / "candidates" / f"{system_id}.json").write_text(
+        json.dumps(
+            {
+                "system": system_id,
+                "components": ["H2O", "NaCl"],
+                "source": {"figure": "Fig. 37"},
+                "liquidus": [{"phase": "ice", "points": [{"x": 1, "y": 2}]}],
+                "invariantPoints": [{"id": "old"}],
+                "digitization": {"axes": {"x": {"values": [10.0]}}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (work / "overlays" / f"{system_id}.png").write_bytes(b"old")
+    (dataset / "configs" / f"{system_id}.config.json").write_text(
+        json.dumps({"liquidus": [{"phase": "kept"}]}),
+        encoding="utf-8",
+    )
+    rewritten: list[str] = []
+    seeded: list[str] = []
+
+    class FakeWriter:
+        def rewrite(self, name: str) -> None:
+            rewritten.append(name)
+            (dataset / "configs" / f"{name}.config.json").write_text(
+                json.dumps({"liquidus": []}),
+                encoding="utf-8",
+            )
+
+    class FakeSeeder:
+        def __init__(self, **_kwargs) -> None:
+            pass
+
+        def ensure(self, name: str) -> None:
+            seeded.append(name)
+            path = dataset / "configs" / f"{name}.config.json"
+            path.write_text(
+                json.dumps({"liquidus": [{"phase": "ice", "from": "end:ice", "to": "j1"}]}),
+                encoding="utf-8",
+            )
+
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.aqueous_extract_ready.AqueousExtractReady._writer",
+        lambda self: FakeWriter(),
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.aqueous_extract_ready.AqueousCurveSeeder",
+        FakeSeeder,
+    )
+    ready = AqueousExtractReady(crop_dir=crops, work_dir=work, dataset_dir=dataset)
+    ready.ensure(system_id)
+    assert rewritten == [system_id]
+    assert seeded == [system_id]
+    config = json.loads((dataset / "configs" / f"{system_id}.config.json").read_text(encoding="utf-8"))
+    assert config["liquidus"][0]["phase"] == "ice"
+    draft = json.loads((work / "candidates" / f"{system_id}.json").read_text(encoding="utf-8"))
+    assert draft["components"] == ["H2O", "NaCl"]
+    assert draft["source"]["figure"] == "Fig. 37"
+    assert draft["liquidus"] == []
+    assert draft["invariantPoints"] == []
+    assert "digitization" not in draft
+    assert not (work / "overlays" / f"{system_id}.png").is_file()
+    assert (crops / f"{system_id}.png").is_file()
 
 
 def test_batch_analyze_starts_for_water_salt_and_rejects_minerals(monkeypatch):

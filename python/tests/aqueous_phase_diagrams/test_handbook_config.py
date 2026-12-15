@@ -42,6 +42,8 @@ def test_salt_match_names_the_printed_formula() -> None:
     assert match.other_formula(words, "Y(IO3)3", ["Y(IO3)3", "TlIO3"]) == "TlIO3"
     assert match.other_formula(["Gd2(SO4)3"], "U(SO4)2", ["U(SO4)2", "Gd2(SO4)3"]) == "Gd2(SO4)3"
     assert match.other_formula(["KNO2,", "%"], "KNO2", ["KNO2", "NaNO2"]) is None
+    assert match.score(["KNOs,", "%"], "KNO3") >= 0.78
+    assert match.other_formula(["Na2SO4"], "KNO3", ["KNO3", "Na2SO4"]) == "Na2SO4"
 
 
 def test_axis_end_ignores_a_label_outside_the_printed_scale() -> None:

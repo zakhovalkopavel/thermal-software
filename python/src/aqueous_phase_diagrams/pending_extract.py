@@ -47,21 +47,17 @@ class PendingExtract:
         missing_config: list[str] = []
         failed: list[str] = []
         for system_id in pending:
-            if not self._config(system_id).is_file():
-                if self._ensure is None:
-                    missing_config.append(system_id)
-                    print(f"[extract-batch] {system_id}: no config", flush=True)
-                    continue
+            if self._ensure is not None:
                 try:
                     self._ensure(system_id)
                 except Exception as exc:
                     failed.append(system_id)
                     print(f"[extract-batch] {system_id}: config {exc}", flush=True)
                     continue
-                if not self._config(system_id).is_file():
-                    missing_config.append(system_id)
-                    print(f"[extract-batch] {system_id}: no config", flush=True)
-                    continue
+            if not self._config(system_id).is_file():
+                missing_config.append(system_id)
+                print(f"[extract-batch] {system_id}: no config", flush=True)
+                continue
             print(f"[extract-batch] {system_id}", flush=True)
             code = self._extract(system_id)
             if code == 0:
