@@ -12,6 +12,7 @@ import re
 from typing import Any
 
 from aqueous_phase_diagrams.handbook_axis_number import HandbookAxisNumber
+from aqueous_phase_diagrams.handbook_axis_words import HandbookAxisWords
 
 import numpy as np
 from PIL import Image
@@ -205,6 +206,7 @@ class HandbookAxisLabels:
         ticks: dict[str, list[float]],
     ) -> tuple[list[float], list[float]]:
         """Printed x and y tick values, in increasing pixel order."""
+        words = HandbookAxisWords().signed(words)
         x_pairs = self._matched(
             words,
             ticks.get("bottom") or [],
@@ -237,6 +239,7 @@ class HandbookAxisLabels:
         ticks: dict[str, list[float]],
     ) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
         """Matched ``(pixel, value)`` pairs for both axes."""
+        words = HandbookAxisWords().signed(words)
         self.axis_ticks(words, corners, ticks)
         x_pairs = self._matched(
             words,
@@ -272,19 +275,72 @@ class HandbookAxisLabels:
         spacing = float(np.median(np.diff(ordered))) if len(ordered) > 1 else AXIS_LABEL_BAND_PX
         window = max(24.0, spacing * TICK_MATCH_FRACTION)
         numbers = [word for word in words if self._number(word["text"]) is not None]
-        paired: list[tuple[float, float]] = []
-        used: set[int] = set()
-        for pixel in ordered:
-            choice = self._nearest_label(numbers, used, pixel, axis, edge, window, start, end)
-            if choice is None:
-                continue
-            index, value = choice
-            used.add(index)
-            paired.append((pixel, value))
+        paired = self._nearest_pairs(numbers, ordered, axis, edge, window, start, end)
         kept = self._consistent(paired)
         if len(kept) < MIN_AXIS_TICKS:
             raise ValueError(f"{axis} axis labels do not form a scale")
         return kept
+
+    def _nearest_pairs(
+        self,
+        numbers: list[dict[str, Any]],
+        pixels: list[float],
+        axis: str,
+        edge: float,
+        window: float,
+        start: float,
+        end: float,
+    ) -> list[tuple[float, float]]:
+        """Assign each printed label to its nearest free tick."""
+        ranked: list[tuple[float, float, int, float]] = []
+        for pixel in pixels:
+            for index, word in enumerate(numbers):
+                value = self._number(word["text"])
+                if value is None:
+                    continue
+                distance = self._label_distance(word, pixel, axis, edge, window, start, end)
+                if distance is None:
+                    continue
+                ranked.append((distance, pixel, index, value))
+        ranked.sort(key=lambda item: item[0])
+        used_pixels: set[float] = set()
+        used_labels: set[int] = set()
+        paired: list[tuple[float, float]] = []
+        for _distance, pixel, index, value in ranked:
+            if pixel in used_pixels or index in used_labels:
+                continue
+            used_pixels.add(pixel)
+            used_labels.add(index)
+            paired.append((pixel, value))
+        paired.sort(key=lambda item: item[0])
+        return paired
+
+    def _label_distance(
+        self,
+        word: dict[str, Any],
+        pixel: float,
+        axis: str,
+        edge: float,
+        window: float,
+        start: float,
+        end: float,
+    ) -> float | None:
+        cx, cy = self._center(word)
+        if axis == "x":
+            if cy < edge - 4 or cy > edge + AXIS_LABEL_BAND_PX:
+                return None
+            if cx < start - window or cx > end + window:
+                return None
+            distance = abs(cx - pixel)
+        else:
+            if cx > edge + 6 or cx < edge - AXIS_LABEL_SIDE_PX:
+                return None
+            if cy < start - window or cy > end + window:
+                return None
+            distance = abs(cy - pixel)
+        if distance > window:
+            return None
+        return distance
 
     def _nearest_label(
         self,
