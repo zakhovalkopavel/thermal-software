@@ -21,27 +21,76 @@ export class AdminBootstrapService implements OnModuleInit {
   ) {}
 
   async onModuleInit(): Promise<void> {
-    const count = await this.adminUserRepository.count();
-    if (count > 0) {
+    await this.ensureSingletonAdmin();
+    await this.ensureSingletonIndex();
+  }
+
+  private async ensureSingletonAdmin(): Promise<void> {
+    const users = await this.adminUserRepository.find({
+      order: { updatedAt: 'DESC', createdAt: 'ASC' },
+    });
+    if (users.length === 0) {
+      await this.createInitialAdmin();
       return;
     }
-    const fromEnv = this.config.get<string>(AUTH_CONSTANTS.ADMIN_PASSWORD_ENV);
-    const password =
-      fromEnv && fromEnv.trim().length >= AUTH_CONSTANTS.PASSWORD_MIN_LENGTH
-        ? fromEnv.trim()
-        : this.generatePassword();
+    const keep = await this.pickCanonicalAdmin(users);
+    const extras = users.filter((user) => user.id !== keep.id);
+    if (extras.length > 0) {
+      await this.adminUserRepository.remove(extras);
+      this.logger.warn(
+        `Removed ${extras.length} extra admin_user row(s); login and password change now use one account`,
+      );
+    }
+    if (!keep.singleton) {
+      keep.singleton = AUTH_CONSTANTS.ADMIN_SINGLETON;
+      await this.adminUserRepository.save(keep);
+    }
+  }
+
+  private async pickCanonicalAdmin(users: AdminUser[]): Promise<AdminUser> {
+    const fromEnv = this.readEnvPassword();
+    if (fromEnv) {
+      for (const user of users) {
+        if (await bcrypt.compare(fromEnv, user.passwordHash)) {
+          return user;
+        }
+      }
+    }
+    return users[0];
+  }
+
+  private async createInitialAdmin(): Promise<void> {
+    const password = this.readEnvPassword() ?? this.generatePassword();
     const passwordHash = await bcrypt.hash(
       password,
       AUTH_CONSTANTS.BCRYPT_ROUNDS,
     );
     await this.adminUserRepository.save(
-      this.adminUserRepository.create({ passwordHash }),
+      this.adminUserRepository.create({
+        passwordHash,
+        singleton: AUTH_CONSTANTS.ADMIN_SINGLETON,
+      }),
     );
     await this.persistPasswordReport(password);
     this.logger.warn(
       `Initial admin password created. Change it in /admin after login. Password also written to ${CMS_ADMIN_PASSWORD_REPORT}`,
     );
     this.logger.warn(`INITIAL_ADMIN_PASSWORD=${password}`);
+  }
+
+  private async ensureSingletonIndex(): Promise<void> {
+    await this.adminUserRepository.query(`
+      CREATE UNIQUE INDEX IF NOT EXISTS "${AUTH_CONSTANTS.ADMIN_SINGLETON_INDEX}"
+      ON "admin_user" ("singleton")
+    `);
+  }
+
+  private readEnvPassword(): string | null {
+    const fromEnv = this.config.get<string>(AUTH_CONSTANTS.ADMIN_PASSWORD_ENV);
+    if (fromEnv && fromEnv.trim().length >= AUTH_CONSTANTS.PASSWORD_MIN_LENGTH) {
+      return fromEnv.trim();
+    }
+    return null;
   }
 
   private generatePassword(): string {

@@ -480,6 +480,7 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 | `CreatePageDto` / `UpdatePageDto` | `backend/src/modules/cms/dto/` |
 | `PublicSiteSettingsDto` / `UpdateSiteSettingsDto` | `backend/src/modules/cms/dto/` |
 | `LoginDto` / `ChangePasswordDto` / `LoginResponseDto` | `backend/src/modules/auth/dto/` |
+| `AdminUser` | `backend/src/modules/cms/entities/admin-user.entity.ts` (`singleton` unique) |
 
 ---
 

@@ -3,4 +3,6 @@ export const AUTH_CONSTANTS = {
   ADMIN_PASSWORD_ENV: 'ADMIN_PASSWORD',
   BCRYPT_ROUNDS: 12,
   PASSWORD_MIN_LENGTH: 8,
+  ADMIN_SINGLETON: true,
+  ADMIN_SINGLETON_INDEX: 'UQ_admin_user_singleton',
 } as const;
