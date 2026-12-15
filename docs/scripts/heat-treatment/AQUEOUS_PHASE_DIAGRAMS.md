@@ -24,7 +24,10 @@ invariants. Each segment’s `phase` is the solid in equilibrium with liquid in
 that composition range (hydrate existence field). Seed each segment (or the
 whole path via waypoints). Extract then stores the critical anchors and one
 fit per span. Those anchors stay on the drawn stroke. A freezing or boiling
-start is the crossing where the curve leaves the temperature axis. Hand Seed
+start is the crossing where the curve leaves the temperature axis. When that
+edge is 100% H2O, freezing starts on the axis at 0 °C and boiling starts on
+the axis at 100 °C. A composition offset that leaves the edge away from
+100% H2O keeps the digitized end. Hand Seed
 stores the clicked points and a quadratic or cubic fit on each clicked span.
 An automatic freezing seed stays on the salt stroke and leaves a label leader.
 A pointer that touches the stroke is a seed junction only when the stroke itself has a lasting corner there.
@@ -152,7 +155,12 @@ make apd-extract-batch
 
 make apd-se-review   # restart SE; both adapters registered
 # In Diagrams UI: toggle **Water–salt** (minerals stay under **Minerals**).
-# Open a system → background scan + curves. **Analyze** needs admin login (/admin).
+# Open a system → last active session, otherwise the last saved edit. The canvas draws the stored fits.
+# Analyze, Seed, move, add, and delete verify segments and save that new working version.
+# Confirm writes the stable verified system to systems/<system>.json. Calculations use only that file.
+# View confirmed shows the accepted dataset. Rollback restores the working version to it.
+# Clear history keeps the primary config and the confirmed version, and removes drafts and undo.
+# **Analyze** needs admin login (/admin).
 # Analyze writes a missing config from the printed crop, seeds an empty liquidus list, then extracts.
 # Water–salt **Analyze pending** seeds and extracts every draft that still has no curves.
 # A config that already has liquidus seeds is left unchanged. Hand Seed corrects a stroke.

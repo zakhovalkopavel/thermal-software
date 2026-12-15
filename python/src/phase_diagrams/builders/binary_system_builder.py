@@ -30,6 +30,7 @@ from source_extract.diagrams.detection.stroke_width_filter import stroke_width_f
 from source_extract.diagrams.models.traced_curve import TracedCurve
 from source_extract.diagrams.detection.vertical_line_detector import detect_vertical_lines
 from phase_diagrams.cli.extract_progress import extract_progress
+from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
 
 _KEY_ORDER = (
     "system", "components", "units", "source", "variantChoice", "nbsCrossCheck", "digitization",
@@ -149,7 +150,16 @@ def build_binary_system(
     # end-member references
     end_refs: dict[str, _Reference] = {}
     corners = frame.corners()
+    water = AqueousWaterAxis()
+    water_wt = water.composition(config.components, config.x_component) if config.axis_pointers else None
+    on_water_axis = water_wt is not None and water.on_axis(cal, frame, water_wt)
     for phase, (x_value, temperature) in config.end_members.items():
+        pinned = water.pinned_end(phase, float(temperature), water_wt, on_water_axis)
+        if pinned is not None:
+            x_value, temperature = pinned
+            pixel = cal.to_pixel(float(x_value), float(temperature))
+            end_refs[f"end:{phase}"] = _Reference(x_value, temperature, pixel, None, f"{phase} melting point")
+            continue
         px, py = cal.to_pixel(float(x_value), float(temperature))
         left_side = abs(px - corners["bottomLeft"][0]) < abs(px - corners["bottomRight"][0])
         px = px + _END_INSET_PX if left_side else px - _END_INSET_PX
@@ -312,9 +322,11 @@ def build_binary_system(
             extract_progress(f"fitting {branch.phase} {branch.from_ref}→{branch.to_ref}")
             fitted, fit_review = build_fitted_liquidus(
                 branch_pixels, cal,
-                cal.to_data(*start_ref.pixel),
-                cal.to_data(*end_ref.pixel),
+                (start_ref.label_wt, start_ref.temperature) if config.axis_pointers else cal.to_data(*start_ref.pixel),
+                (end_ref.label_wt, end_ref.temperature) if config.axis_pointers else cal.to_data(*end_ref.pixel),
                 f"{branch.phase} {branch.from_ref}→{branch.to_ref}",
+                water.curve_pin(branch.from_ref, water_wt, on_water_axis, start_ref.temperature),
+                water.curve_pin(branch.to_ref, water_wt, on_water_axis, end_ref.temperature),
             )
             review.extend(fit_review)
             entry["points"] = fitted.points
@@ -562,7 +574,8 @@ def _check_text(config, cal, frame, mask, lines, measured_t, drawn, compositions
         near = sorted(points, key=lambda p: abs(p[0] - x_value))[:30]
         if len(near) >= 5:
             fit = np.polyfit([p[0] for p in near], [p[1] for p in near], 1)
-            parts.append(f"{phase.capitalize()} liquidus meets the axis at {int(round(np.polyval(fit, x_value)))} °C (label {temperature}).")
+            shown = refs[f"end:{phase}"].temperature if f"end:{phase}" in refs else temperature
+            parts.append(f"{phase.capitalize()} liquidus meets the axis at {int(round(np.polyval(fit, x_value)))} °C (label {shown}).")
     comparisons = []
     for key, value in drawn.items():
         label = compositions.get(key)

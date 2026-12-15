@@ -9,6 +9,8 @@ from source_extract.diagrams.models.constructed_curve import ConstructedCurve
 from source_extract.diagrams.models.review_item import ReviewItem
 from source_extract.diagrams.tracing.curve_constructor import construct_curve
 
+from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
+
 
 def build_fitted_liquidus(
     pixels: list[tuple[float, float]],
@@ -16,9 +18,13 @@ def build_fitted_liquidus(
     start: tuple[float, float],
     end: tuple[float, float],
     label: str,
+    pin_start: tuple[float, float] | None = None,
+    pin_end: tuple[float, float] | None = None,
 ) -> tuple[ConstructedCurve, list[ReviewItem]]:
     """Fit one branch. A span above the pixel tolerance is a review item."""
     curve = construct_curve(pixels, calibration, start, end)
+    if pin_start is not None or pin_end is not None:
+        curve = AqueousWaterAxis().pin_curve(curve, pixels, calibration, pin_start, pin_end)
     review: list[ReviewItem] = []
     if curve.max_deviation_px > float(CURVE_FIT["tolerancePx"]):
         review.append(ReviewItem(

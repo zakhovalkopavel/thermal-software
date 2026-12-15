@@ -68,6 +68,7 @@ def test_empty_config_gets_freezing_and_boiling_seeds(tmp_path: Path) -> None:
     assert "ice" in phases
     assert "boiling" in phases
     assert seeded["endMembers"]["ice"]["x"] == 0.0
+    assert seeded["endMembers"]["ice"]["labelTemperature"] == 0.0
     assert seeded["endMembers"]["boiling"]["x"] == 0.0
     ice = next(branch for branch in seeded["liquidus"] if branch["phase"] == "ice")
     seed = ice["segments"][0]["seedPixel"]
@@ -157,6 +158,25 @@ def test_pointer_contact_is_not_a_seed_junction(tmp_path: Path) -> None:
         if ((left[0] - right[0]) ** 2 + (left[1] - right[1]) ** 2) ** 0.5 < 24
     ]
     assert close == []
+
+
+def test_offset_axis_keeps_the_digitized_water_end(tmp_path: Path) -> None:
+    crops = tmp_path / "crops"
+    crops.mkdir()
+    _plate().save(crops / "NaCl-H2O.png")
+    dataset = tmp_path / "dataset"
+    (dataset / "configs").mkdir(parents=True)
+    data = _config()
+    data["axes"]["x"]["ticks"] = [40.0, 50.0, 60.0]
+    (dataset / "configs" / "NaCl-H2O.config.json").write_text(json.dumps(data), encoding="utf-8")
+    seeded = AqueousCurveSeeder(
+        crop_dir=crops,
+        work_dir=tmp_path / "work",
+        dataset_dir=dataset,
+        read_words=lambda _image: [],
+    ).build("NaCl-H2O")
+    assert seeded["endMembers"]["ice"]["x"] != 0.0
+    assert seeded["endMembers"]["ice"]["labelTemperature"] != 0.0
 
 
 def test_existing_liquidus_seeds_stay(tmp_path: Path) -> None:
