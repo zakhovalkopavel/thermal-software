@@ -222,7 +222,8 @@ flowchart LR
   clear-history, reload-draft, restore, jobs, Commands, OCR, and script execution are blocked
   in the UI and return 401/403 from the API.
 - **Admin:** same Bearer JWT as CMS (`JWT_SECRET`, claim `role: admin`, storage key
-  `thermal.admin.accessToken`). Mutating review routes, Analyze, jobs, OCR, and Confirm require it.
+  `thermal.admin.accessToken`; refresh via `thermal.admin.refreshToken` / `POST /admin/auth/refresh`).
+  Mutating review routes, Analyze, jobs, OCR, and Confirm require it.
   Open reuses the active session. Confirm writes the reviewed system, including liquidus anchors
   and fits, to the adapter dataset `systems/<system>.json` and to `review-data/confirmed/`.
   The working session stays editable. Calculations read only `systems/<system>.json`.

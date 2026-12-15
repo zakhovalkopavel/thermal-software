@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { adminLogin } from '../api/admin.api';
+import {
+  adminLogin,
+  clearAdminTokens,
+  storeAdminTokens,
+} from '../api/admin.api';
 import { ADMIN_AUTH_EVENTS } from '../constants/admin-auth-events.constants';
 import { ADMIN_STORAGE_KEYS } from '../constants/admin-storage.constants';
 import { AdminAuthContext } from '../hooks/admin-auth-context';
@@ -10,13 +14,13 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   );
 
   const login = useCallback(async (password: string) => {
-    const accessToken = await adminLogin(password);
-    localStorage.setItem(ADMIN_STORAGE_KEYS.ACCESS_TOKEN, accessToken);
-    setToken(accessToken);
+    const pair = await adminLogin(password);
+    storeAdminTokens(pair);
+    setToken(pair.accessToken);
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem(ADMIN_STORAGE_KEYS.ACCESS_TOKEN);
+    clearAdminTokens();
     setToken(null);
   }, []);
 
