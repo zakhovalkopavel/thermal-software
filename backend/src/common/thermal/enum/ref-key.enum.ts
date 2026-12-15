@@ -189,4 +189,6 @@ export enum RefKey {
   Kobasko2022Contemporary = 'Kobasko2022Contemporary',
   /** [91] Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water (1972) */
   RussianPhaseEquilibriaHandbook = 'RussianPhaseEquilibriaHandbook',
+  /** [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014) */
+  Conde2014 = 'Conde2014',
 }

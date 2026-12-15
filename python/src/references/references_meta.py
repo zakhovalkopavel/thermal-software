@@ -111,4 +111,5 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.KobaskoHtFundamentals:           {'index': 89, 'name': 'Kobasko — Heat transfer fundamentals concerning quenching in cold fluids', 'year': '2023', 'url': 'https://doi.org/10.5772/intechopen.113240'},
     RefKey.Kobasko2022Contemporary:         {'index': 90, 'name': 'Kobasko — Contemporary methods of super-strong materials via intense quench', 'year': '2022'},
     RefKey.RussianPhaseEquilibriaHandbook:  {'index': 91, 'name': 'Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water', 'year': '1972'},
+    RefKey.Conde2014:                       {'index': 92, 'name': 'Conde Engineering — Aqueous LiCl and CaCl₂ property formulations', 'year': '2014'},
 }

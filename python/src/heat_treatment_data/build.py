@@ -6,6 +6,7 @@ Refs:
   [88] Grabov2014
   [89] KobaskoHtFundamentals
   [90] Kobasko2022Contemporary
+  [92] Conde2014
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Any
 
 from heat_treatment_data.parse_a2 import group_by_salt, parse_a2_ocr
 from heat_treatment_data.parse_a3_special_points import parse_a3_special_points
+from heat_treatment_data.parse_conde import parse_conde_ocr
 from heat_treatment_data.parse_french_hamill import (
     group_by_quenchant,
     parse_french_hamill,
@@ -128,6 +130,20 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
     summary["counts"]["quenchant-model-parameter-rows"] = sum(
         len(d["rows"]) for d in param_docs
     )
+
+    # --- A1 Conde transport / caloric correlations (LiCl + CaCl2) ---
+    corr_entries: dict[str, dict] = {}
+    corr_docs = parse_conde_ocr(ocr_job_dir("a1-conde", base))
+    for doc in corr_docs:
+        meta = write_record(
+            out,
+            "solution-property-correlation",
+            doc,
+            label=f"A1 {doc['solute']} {doc['property']}",
+        )
+        corr_entries[doc["id"]] = meta
+    replace_kind_entries(index, "solution-property-correlation", corr_entries)
+    summary["counts"]["solution-property-correlation"] = len(corr_entries)
 
     write_index(out, index)
     summary["processedDir"] = str(out)

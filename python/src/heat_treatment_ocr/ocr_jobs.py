@@ -42,11 +42,11 @@ _A1 = OcrJob(
     pick_list="A1",
     ref="Conde2014",
     source_rel=f"{_Q}/Aqueous LiCl&CaCl2 Solution Props.pdf",
-    pages=(6, 8, 11, 12, 13, 14, 15, 16, 18),
+    pages=(6, 8, 11, 12, 13, 14, 15, 16, 17, 18),
     note=(
         "Conde 2014 correlation pages only: Tables 1–2 SLE (p6), Table 3 VLE (p8), "
         "Tables 4–5 density (p11), Table 6 σ (p12), Table 7 μ (p13–14), "
-        "Tables 8–9 k (p15–16), Table 10 cp (p18)"
+        "Tables 8–9 k (p15–16), Cp general form (p17), Table 10 cp (p18)"
     ),
 )
 # Handbook 20 °C table: first-solution salt rows only (not all 66 solutes).

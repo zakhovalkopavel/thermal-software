@@ -153,6 +153,7 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 89 | `KobaskoHtFundamentals` | Kobasko, N.I. — Heat Transfer Fundamentals Concerning Quenching Materials in Cold Fluids. IntechOpen, 2023. DOI: https://doi.org/10.5772/intechopen.113240. Real vs effective HTC (Table 1), French sphere cooling times (Table 2), form coefficients k_F (Table 6), nucleate-boiling HTC vs bath temperature (Table 7). |
 | 90 | `Kobasko2022Contemporary` | Kobasko, N.I. — Contemporary Methods of Super Strong Materials Design via Intense Quench Process. International Journal of Innovative Research in Sciences and Engineering Studies (IJIRSES) 2(5), 2022. Ω(Bi) correlation (Table 2) for transient nucleate boiling duration. |
 | 91 | `RussianPhaseEquilibriaHandbook` | Киргинцев А. Н., Трушникова Л. Н., Лаврентьева В. Г. — *Растворимость неорганических веществ в воде. Справочник.* Изд-во «Химия», Л., 1972 (248 pp, 87 tables, 589 figures). Binary salt–water solubility diagrams with special-point tables and boiling curves; pool scans MgCl₂ Fig. 47 (p. 25) and CaCl₂ Figs. 48–50 (p. 26). |
+| 92 | `Conde2014`      | Conde Engineering (M. Conde) — Aqueous solutions of lithium and calcium chlorides: property formulations for use in air conditioning equipment design. Engineering report, 2014 (based on Conde, M.R., International Journal of Thermophysics 25, 2004). Closed formulas for SLE/VLE and transport/caloric properties of aqueous LiCl and CaCl₂. |
 
 <!-- references:end -->
 
