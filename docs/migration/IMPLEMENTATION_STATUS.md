@@ -330,7 +330,7 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 - [x] CMS migrations (`admin_user`, `page`, `site_setting`)
 - [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (in-page + overflow info shells; retires `/info/materials/gases`)
 - [x] Single-admin JWT auth + password change (`admin_user.singleton` unique; boot deletes duplicate rows; tests `auth.service.spec.ts` + `admin-bootstrap.service.spec.ts`)
-- [x] Admin access + refresh token pair (`POST /admin/auth/login` + `POST /admin/auth/refresh`; SPA refreshes on `401`; `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN`)
+- [x] Admin access + refresh token pair (`POST /admin/auth/login` + `POST /admin/auth/refresh`; SPA + SE UI refresh on a 60s tick near expiry and on `401`; `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN`)
 - [x] Public/admin page + site-settings APIs
 - [x] Nest SSR HTML shell + nginx document routing
 - [x] SSR `#ssr-content` wrapped in `<noscript>` so info pages do not flash raw TeX/HTML before SPA boot
