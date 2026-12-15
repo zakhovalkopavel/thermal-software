@@ -22,8 +22,7 @@ export class AuthService {
   ) {}
 
   async login(password: string): Promise<LoginResponseDto> {
-    const admin = await this.adminUserRepository.find({ take: 1 });
-    const user = admin[0];
+    const user = await this.findCanonicalAdmin();
     if (!user) {
       throw new UnauthorizedException('Admin user is not configured');
     }
@@ -41,19 +40,34 @@ export class AuthService {
     user: AdminUser,
     dto: ChangePasswordDto,
   ): Promise<void> {
-    const matches = await bcrypt.compare(dto.currentPassword, user.passwordHash);
+    const current = await this.adminUserRepository.findOne({
+      where: { id: user.id },
+    });
+    if (!current) {
+      throw new UnauthorizedException();
+    }
+    const matches = await bcrypt.compare(
+      dto.currentPassword,
+      current.passwordHash,
+    );
     if (!matches) {
-      throw new UnauthorizedException('Current password is incorrect');
+      throw new BadRequestException('Current password is incorrect');
     }
     if (dto.currentPassword === dto.newPassword) {
       throw new BadRequestException(
         'New password must differ from the current password',
       );
     }
-    user.passwordHash = await bcrypt.hash(
+    current.passwordHash = await bcrypt.hash(
       dto.newPassword,
       AUTH_CONSTANTS.BCRYPT_ROUNDS,
     );
-    await this.adminUserRepository.save(user);
+    await this.adminUserRepository.save(current);
+  }
+
+  private async findCanonicalAdmin(): Promise<AdminUser | null> {
+    return this.adminUserRepository.findOne({
+      where: { singleton: AUTH_CONSTANTS.ADMIN_SINGLETON },
+    });
   }
 }

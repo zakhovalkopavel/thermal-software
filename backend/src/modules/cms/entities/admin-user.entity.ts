@@ -14,6 +14,9 @@ export class AdminUser {
   @Column({ type: 'varchar', length: 255 })
   passwordHash: string;
 
+  @Column({ type: 'boolean', default: true })
+  singleton: boolean;
+
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
