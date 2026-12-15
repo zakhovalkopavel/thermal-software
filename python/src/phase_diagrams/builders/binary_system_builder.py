@@ -327,6 +327,7 @@ def build_binary_system(
                 f"{branch.phase} {branch.from_ref}→{branch.to_ref}",
                 water.curve_pin(branch.from_ref, water_wt, on_water_axis, start_ref.temperature),
                 water.curve_pin(branch.to_ref, water_wt, on_water_axis, end_ref.temperature),
+                trace_mask,
             )
             review.extend(fit_review)
             entry["points"] = fitted.points

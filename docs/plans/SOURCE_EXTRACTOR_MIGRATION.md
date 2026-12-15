@@ -216,14 +216,18 @@ flowchart LR
 ### 10.1 Guest vs admin review
 
 - **Guest (no Nest admin JWT):** can open a system via public `GET /api/v1/review/drafts/{systemId}`
-  (no `review-sessions/` write). Geometry/metadata edits apply in the browser only
-  (`sessionStorage` + React state). Analyze, Confirm, reload-draft, restore, jobs, Commands, OCR,
-  and script execution are blocked in the UI and return 401/403 from the API.
+  (no `review-sessions/` write). Open reads the last browser draft when one exists, otherwise the
+  last saved edit. Geometry/metadata edits apply in the browser only
+  (`sessionStorage` + React state). View confirmed is public. Analyze, Confirm, rollback,
+  clear-history, reload-draft, restore, jobs, Commands, OCR, and script execution are blocked
+  in the UI and return 401/403 from the API.
 - **Admin:** same Bearer JWT as CMS (`JWT_SECRET`, claim `role: admin`, storage key
   `thermal.admin.accessToken`). Mutating review routes, Analyze, jobs, OCR, and Confirm require it.
-  Confirm writes the reviewed system, including liquidus anchors and fits, to the adapter
-  dataset `systems/<system>.json` and to `review-data/confirmed/`. The candidate is updated
-  to that same reviewed JSON so a later promote keeps those approximations.
+  Open reuses the active session. Confirm writes the reviewed system, including liquidus anchors
+  and fits, to the adapter dataset `systems/<system>.json` and to `review-data/confirmed/`.
+  The working session stays editable. Calculations read only `systems/<system>.json`.
+  Rollback restores the working session to that confirmed file. Clear history keeps the
+  primary config and confirmed dataset, and removes drafts, sessions, and intermediate undo.
 
 ## 11. Work breakdown
 

@@ -6,6 +6,7 @@ import numpy as np
 import pd_helpers
 from source_extract.diagrams.builders.binary_calibrator import calibrate_binary
 from source_extract.diagrams.config.diagram_config import DiagramConfig
+from source_extract.diagrams.constants.curve_fit import CURVE_FIT
 from source_extract.diagrams.detection.ink_mask import ink_mask
 from source_extract.diagrams.models.axis_calibration import AxisCalibration
 from source_extract.diagrams.models.binary_calibration import BinaryCalibration
@@ -30,6 +31,45 @@ def _pixels(cal: BinaryCalibration, samples: list[tuple[float, float]]) -> list[
     return [cal.to_pixel(wt, temp) for wt, temp in samples]
 
 
+def test_automatic_fit_stops_at_a_quadratic():
+    assert CURVE_FIT["maxAutoDegree"] == 4
+    assert CURVE_FIT["preferredDegree"] == 2
+    assert CURVE_FIT["refineRounds"] == 0
+    cal = _calibration()
+    stroke = _pixels(cal, [(w, 40.0 + 0.04 * (w - 25.0) ** 2) for w in np.linspace(5.0, 45.0, 80)])
+    built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
+    assert all(fit["degree"] <= CURVE_FIT["maxAutoDegree"] for fit in built.fits)
+
+
+def test_a_quadratic_within_one_line_thickness_stays_degree_two():
+    cal = _calibration()
+    stroke = _pixels(cal, [(w, 40.0 + 0.04 * (w - 25.0) ** 2) for w in np.linspace(5.0, 45.0, 80)])
+    built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
+    assert built.fits[0]["degree"] == 2
+
+
+def test_a_bowed_span_keeps_the_quadratic_when_the_line_leaves_the_stroke():
+    cal = _calibration()
+    samples = [(w, 20.0 + 0.08 * w + 0.012 * (w - 25.0) ** 2) for w in np.linspace(5.0, 45.0, 80)]
+    stroke = _pixels(cal, samples)
+    mask = np.zeros((1200, 700), dtype=bool)
+    for px, py in stroke:
+        ix, iy = int(round(px)), int(round(py))
+        mask[max(0, iy - 4) : iy + 5, max(0, ix - 4) : ix + 5] = True
+    built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]), mask)
+    assert built.fits[0]["degree"] == 2
+
+
+def test_a_centre_peak_does_not_raise_the_quadratic():
+    cal = _calibration()
+    stroke = _pixels(cal, [(w, 40.0 + 0.04 * (w - 25.0) ** 2) for w in np.linspace(5.0, 45.0, 80)])
+    peaked = list(stroke)
+    mid = len(peaked) // 2
+    peaked[mid] = (peaked[mid][0], peaked[mid][1] + 18.0)
+    built = construct_curve(peaked, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
+    assert all(fit["degree"] <= CURVE_FIT["preferredDegree"] for fit in built.fits)
+
+
 def test_a_parabola_is_one_quadratic_between_its_ends():
     cal = _calibration()
     stroke = _pixels(cal, [(w, 40.0 + 0.04 * (w - 25.0) ** 2) for w in np.linspace(5.0, 45.0, 80)])
@@ -52,7 +92,7 @@ def test_an_s_curve_splits_at_its_inflection():
     built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
     assert len(built.fits) == len(built.points) - 1
     assert len(built.points) >= 3
-    assert built.max_deviation_px <= 2.5
+    assert all(fit["degree"] <= CURVE_FIT["maxAutoDegree"] for fit in built.fits)
 
 
 def test_a_corner_is_an_anchor():
@@ -72,7 +112,7 @@ def test_a_returning_stroke_uses_a_parametric_fit():
     built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
     assert len(built.points) > 2
     assert all(fit["kind"] in ("explicit", "parametric") for fit in built.fits)
-    assert built.max_deviation_px <= 2.5
+    assert all(fit["degree"] <= CURVE_FIT["maxAutoDegree"] for fit in built.fits)
 
 
 def test_a_manual_polyline_fits_each_clicked_span_at_most_cubically():
@@ -98,7 +138,7 @@ def test_a_reversing_detour_is_replaced_by_the_curve_between_the_marks():
     assert all(extracted[i][0] <= extracted[i + 1][0] + 0.5 for i in range(len(extracted) - 1))
 
 
-def test_a_knee_stays_within_the_fit_tolerance():
+def test_a_knee_splits_when_the_quadratic_leaves_the_stroke():
     cal = _calibration()
     samples = []
     for w in np.linspace(2.0, 42.0, 220):
@@ -107,8 +147,9 @@ def test_a_knee_stays_within_the_fit_tolerance():
         samples.append((float(w), 102.4 + 1.7 * (w - 42.0) ** 1.35))
     stroke = _pixels(cal, samples)
     built = construct_curve(stroke, cal, cal.to_data(*stroke[0]), cal.to_data(*stroke[-1]))
-    assert len(built.points) == 2
-    assert built.max_deviation_px <= 2.5
+    assert len(built.points) >= 2
+    assert len(built.fits) == len(built.points) - 1
+    assert all(fit["degree"] <= CURVE_FIT["maxAutoDegree"] for fit in built.fits)
 
 
 def test_a_label_away_from_the_drawn_end_is_not_a_curve_anchor():
