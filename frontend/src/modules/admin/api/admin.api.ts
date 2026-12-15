@@ -7,7 +7,9 @@ import type { CmsPage } from '@/modules/cms/types/page.type';
 import type { SiteSettings } from '@/modules/cms/types/site-settings.type';
 import { ADMIN_AUTH_EVENTS } from '../constants/admin-auth-events.constants';
 import { ADMIN_STORAGE_KEYS } from '../constants/admin-storage.constants';
+import { ADMIN_TOKEN_REFRESH } from '../constants/admin-token-refresh.constants';
 import type { AdminTokenPair } from '../types/admin-token-pair.type';
+import { AdminJwtExpiry } from '../utils/admin-jwt-expiry';
 
 type RetryableRequestConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
@@ -49,8 +51,36 @@ async function refreshAccessToken(): Promise<string | null> {
   }
 }
 
-adminApi.interceptors.request.use((config) => {
-  const token = localStorage.getItem(ADMIN_STORAGE_KEYS.ACCESS_TOKEN);
+function rotateAccessToken(): Promise<string | null> {
+  if (!refreshInFlight) {
+    refreshInFlight = refreshAccessToken().finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
+/** Return a usable access token, refreshing when near or past expiry. */
+export async function ensureFreshAdminAccessToken(): Promise<string | null> {
+  const accessToken = localStorage.getItem(ADMIN_STORAGE_KEYS.ACCESS_TOKEN);
+  if (
+    accessToken &&
+    AdminJwtExpiry.isFreshEnough(accessToken, ADMIN_TOKEN_REFRESH.LEAD_MS)
+  ) {
+    return accessToken;
+  }
+  if (localStorage.getItem(ADMIN_STORAGE_KEYS.REFRESH_TOKEN)) {
+    return rotateAccessToken();
+  }
+  if (accessToken && AdminJwtExpiry.isFreshEnough(accessToken, 0)) {
+    return accessToken;
+  }
+  clearAdminTokens();
+  return null;
+}
+
+adminApi.interceptors.request.use(async (config) => {
+  const token = await ensureFreshAdminAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -73,12 +103,7 @@ adminApi.interceptors.response.use(
     }
 
     original._retry = true;
-    if (!refreshInFlight) {
-      refreshInFlight = refreshAccessToken().finally(() => {
-        refreshInFlight = null;
-      });
-    }
-    const accessToken = await refreshInFlight;
+    const accessToken = await rotateAccessToken();
     if (!accessToken) {
       window.dispatchEvent(new Event(ADMIN_AUTH_EVENTS.UNAUTHORIZED));
       return Promise.reject(error);

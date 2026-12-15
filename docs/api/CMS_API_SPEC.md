@@ -68,7 +68,7 @@ mount. The HTML sanitizer allows `button`, `section`, and the related `role` /
 | PATCH | `/admin/pages?path=/about` | Update page fields |
 | GET/PATCH | `/admin/site-settings` | Read/update GA id and site name |
 
-Access tokens use `JWT_SECRET` / `JWT_EXPIRES_IN` (default `15m`). Refresh tokens use `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN` (default `7d`) and carry claim `typ: "refresh"`. The SPA stores both in `localStorage` (`thermal.admin.accessToken`, `thermal.admin.refreshToken`) and refreshes once on admin API `401` before signing out.
+Access tokens use `JWT_SECRET` / `JWT_EXPIRES_IN` (default `15m`). Refresh tokens use `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN` (default `7d`) and carry claim `typ: "refresh"`. The SPA stores both in `localStorage` (`thermal.admin.accessToken`, `thermal.admin.refreshToken`), refreshes proactively on a 60s tick when fewer than 2 minutes remain on the access token, and also refreshes once on admin API `401` before signing out. The source-extractor UI shares the same storage keys and Nest `POST /admin/auth/refresh` endpoint.
 
 `bodyHtml` is sanitized on write (allowlisted tags/attributes via `HtmlSanitizer`). `id` is allowed so property anchors work.
 
