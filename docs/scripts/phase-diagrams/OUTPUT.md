@@ -136,7 +136,7 @@ without a compound shows its composition, or the invariant on it.
   | `ocr-differs`     | OCR label guess differs from the config label                                                |
   | `dropped-points`  | grid points dropped near a junction                                                          |
   | `track-point-off-curve` | an isotherm track point is > 3 px off its inflection-free curve                        |
-| `fit-deviation`   | a fitted binary span stays more than 2.5 px from the stroke                                  |
+| `fit-deviation`   | a fitted binary span stays more than one printed-line thickness outside the stroke edge      |
   | `isotherm-temperature`  | `detect-isotherms`: a detected piece without a unique temperature (candidates listed)   |
   | `isotherm-conflict`     | `detect-isotherms`: two labels on one line, a label outside its boundary stretch, or a stretch whose crossing order contradicts the others |
 
