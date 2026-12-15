@@ -48,13 +48,22 @@ class HandbookDiagramCrop:
         formula: str | None = None,
     ) -> np.ndarray:
         """Return the diagram crop. A page with no matching frame stays whole."""
+        caption_matched = False
         try:
             box = self._box(image, figure, exact=exact)
             x0, y0, x1, y1 = box
             cut = image[y0:y1, x0:x1]
+            caption_matched = True
         except ValueError:
             cut = image
-        if formula and (self.is_page(cut) or not self.mentions(cut, formula)):
+        # Keep a caption-matched crop unless the cut caption is another figure
+        # (band OCR can misread CaCl₂ Fig. 51 as "54"). Do not replace a true
+        # caption hit with a same-salt sibling (KNO₃ closed volume).
+        wrong_figure = caption_matched and self.names_other_figure(cut, figure)
+        if formula and (
+            wrong_figure
+            or (not caption_matched and (self.is_page(cut) or not self.mentions(cut, formula)))
+        ):
             named = self._named_crop(image, formula)
             if named is not None:
                 return named
@@ -148,7 +157,8 @@ class HandbookDiagramCrop:
             band = image[top:bottom, left:right]
             if band.size == 0:
                 continue
-            for scale in (1, CAPTION_BAND_SCALE):
+            # Prefer the enlarged band: scale 1 often misreads 51 as 54 on CaCl₂.
+            for scale in (CAPTION_BAND_SCALE, 1):
                 words = self._labels.words(self._scaled(band, scale))
                 for point in self._labels.exact_caption_points(words, figure):
                     shifted = (point[0] / scale + left, point[1] / scale + top)
@@ -193,8 +203,10 @@ class HandbookDiagramCrop:
         return any(number != figure for number in claimed)
 
     def stale(self, image: np.ndarray, figure: int, formula: str, formulas: list[str]) -> bool:
-        """True when a saved crop is the wrong plate or has lost its top frame."""
-        if self.is_page(image) or self.names_other_figure(image, figure) or self.missing_frame_top(image):
+        """True when a saved crop is the wrong plate or has lost a frame edge."""
+        if self.is_page(image) or self.names_other_figure(image, figure):
+            return True
+        if self.missing_frame_top(image) or self.missing_frame_bottom(image):
             return True
         return self.other_salt(image, formula, formulas) is not None
 
@@ -205,13 +217,21 @@ class HandbookDiagramCrop:
 
     def missing_frame_top(self, image: np.ndarray) -> bool:
         """True when the crop starts below the top frame line."""
+        return self._missing_frame_edge(image, top=True)
+
+    def missing_frame_bottom(self, image: np.ndarray) -> bool:
+        """True when the crop ends above the bottom frame line."""
+        return self._missing_frame_edge(image, top=False)
+
+    def _missing_frame_edge(self, image: np.ndarray, *, top: bool) -> bool:
         frames = self._frames.boxes(ink_mask(image))
         if not frames:
             return False
-        x0, y0, x1, _y1 = frames[0]
-        top = max(0, y0 - FRAME_TOP_BAND_PX)
-        bottom = min(image.shape[0], y0 + FRAME_TOP_BAND_PX)
-        band = image[top:bottom, x0:x1]
+        x0, y0, x1, y1 = frames[0]
+        edge = y0 if top else y1
+        band_top = max(0, edge - FRAME_TOP_BAND_PX)
+        band_bottom = min(image.shape[0], edge + FRAME_TOP_BAND_PX)
+        band = image[band_top:band_bottom, x0:x1]
         if band.size == 0 or x1 <= x0:
             return False
         ink = int((band < INK_THRESHOLD).any(axis=0).sum())

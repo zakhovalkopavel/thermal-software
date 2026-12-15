@@ -60,5 +60,7 @@ class HandbookSaltMatch:
         folded = text.upper()
         if "2" in formula:
             folded = folded.replace("Y", "2").replace("Z", "2")
+        if "3" in formula and "S" not in formula.upper():
+            folded = folded.replace("S", "3")
         folded = folded.replace("I", "L").replace("1", "L").replace("0", "O")
         return "".join(ch for ch in folded if ch.isalnum())

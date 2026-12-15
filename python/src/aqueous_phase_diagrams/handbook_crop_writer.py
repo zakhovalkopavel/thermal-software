@@ -147,6 +147,7 @@ class HandbookCropWriter:
             return dest
         dest.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(cropped).convert("RGB").save(dest)
+        self._sync_raster_cache(system_id, dest)
         return dest
 
     def _crop_neighbor(
@@ -156,12 +157,11 @@ class HandbookCropWriter:
         cache: Path,
         formula: str,
     ) -> np.ndarray | None:
-        """Caption pages sometimes hold only the note; the drawing is a neighbour."""
+        """Try the caption page and neighbours when the first plate page is wrong."""
         start = max(1, caption_page - PLATE_SEARCH_BEFORE)
         stop = min(HANDBOOK_PAGE_COUNT, caption_page + PLATE_SEARCH_AFTER)
-        for page in range(start, stop + 1):
-            if page == caption_page:
-                continue
+        pages = [caption_page] + [page for page in range(start, stop + 1) if page != caption_page]
+        for page in pages:
             image = self._render(self._djvu, page, HANDBOOK_CROP_DPI, cache)
             cropped = self._diagram.crop(image, figure, exact=True, formula=formula)
             if not self._diagram.is_page(cropped) and self._diagram.mentions(cropped, formula):
@@ -185,6 +185,7 @@ class HandbookCropWriter:
             force
             or not overlay.is_file()
             or self._page_file(overlay)
+            or self._overlay_size_mismatch(crop, overlay)
             or self._diagram.stale(
                 np.array(Image.open(overlay).convert("L")),
                 figure,
@@ -194,6 +195,7 @@ class HandbookCropWriter:
         ):
             overlay.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(crop, overlay)
+            self._sync_raster_cache(system_id, crop)
         if candidate.is_file() and not force:
             if not self._has_curves(candidate):
                 data = json.loads(candidate.read_text(encoding="utf-8"))
@@ -214,6 +216,19 @@ class HandbookCropWriter:
     def _page_file(self, path: Path) -> bool:
         with Image.open(path) as image:
             return image.width >= 2000 and image.height >= 3000
+
+    @staticmethod
+    def _overlay_size_mismatch(crop: Path, overlay: Path) -> bool:
+        if not overlay.is_file():
+            return True
+        with Image.open(crop) as cropped, Image.open(overlay) as shown:
+            return cropped.size != shown.size
+
+    def _sync_raster_cache(self, system_id: str, crop: Path) -> None:
+        """Keep the Analyze render cache on the same pixels as the crop PNG."""
+        cache = self._work / "renders" / f"{CROP_REF_PREFIX}{system_id}-p1-{HANDBOOK_CROP_DPI}dpi.png"
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(crop, cache)
 
     @staticmethod
     def _matches(system_id: str, formula: str, requested: str) -> bool:

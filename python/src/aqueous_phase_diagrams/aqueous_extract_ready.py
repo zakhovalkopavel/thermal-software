@@ -1,8 +1,7 @@
 """Prepare a water-salt draft for extract, and run every draft that is still pending.
 
-A missing binary config is written from the crop frame and the printed
-axis labels. An empty liquidus list is then seeded from the printed
-strokes. A config that already has liquidus branches stays as it is.
+Analyze keeps the printed crop and rebuilds the binary config, axes, and
+curve seeds from that crop before extract runs.
 
 Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
@@ -13,14 +12,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from aqueous_phase_diagrams.aqueous_axis_repair import AqueousAxisRepair
 from aqueous_phase_diagrams.aqueous_config_writer import AqueousConfigWriter
 from aqueous_phase_diagrams.aqueous_curve_seeder import AqueousCurveSeeder
+from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
 from aqueous_phase_diagrams.pending_extract import ExtractOne, PendingExtract
 
 
 class AqueousExtractReady:
-    """Write a missing handbook config, then extract pending drafts."""
+    """Rebuild handbook config and seeds from the crop, then extract."""
 
     def __init__(
         self,
@@ -36,19 +35,15 @@ class AqueousExtractReady:
         self._index = index_path or work_dir.parent / "a3-solubility-handbook" / "figure-index.json"
 
     def ensure(self, system_id: str) -> None:
-        """Write a missing config, then seed curves when the liquidus list is empty."""
-        self._writer().ensure(system_id)
-        AqueousAxisRepair(
-            crop_dir=self._crops,
-            work_dir=self._work,
-            dataset_dir=self._dataset,
-            formulas=self._formulas(),
-        ).ensure(system_id)
+        """Rebuild config and seeds from the crop, then clear prior extract output."""
+        system_id = self._stem(system_id)
+        self._writer().rewrite(system_id)
         AqueousCurveSeeder(
             crop_dir=self._crops,
             work_dir=self._work,
             dataset_dir=self._dataset,
         ).ensure(system_id)
+        self._reset_draft(system_id)
 
     def run_pending(self, extract: ExtractOne) -> dict[str, Any]:
         """Extract every candidate that still has no liquidus points or axes."""
@@ -59,12 +54,38 @@ class AqueousExtractReady:
             ensure_config=self.ensure,
         ).run()
 
+    def _reset_draft(self, system_id: str) -> None:
+        """Drop prior curves so extract starts from the rebuilt seeds only."""
+        path = self._work / "candidates" / f"{system_id}.json"
+        if path.is_file():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError(f"{system_id}: crop draft is not an object")
+            data["liquidus"] = []
+            data["invariantPoints"] = []
+            data.pop("digitization", None)
+            path.write_text(
+                json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        overlay = self._work / "overlays" / f"{system_id}.png"
+        if overlay.is_file():
+            overlay.unlink()
+
     def _writer(self) -> AqueousConfigWriter:
         return AqueousConfigWriter(
             crop_dir=self._crops,
             work_dir=self._work,
             dataset_dir=self._dataset,
             formulas=self._formulas(),
+        )
+
+    def _stem(self, system_id: str) -> str:
+        return HandbookSystemStem().resolve(
+            system_id,
+            work_dir=self._work,
+            dataset_dir=self._dataset,
+            crop_dir=self._crops,
         )
 
     def _formulas(self) -> list[str]:

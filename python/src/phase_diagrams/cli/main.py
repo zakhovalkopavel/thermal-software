@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _cmd_extract_batch(args: Any, dataset: Path, work: Path) -> int:
-    """Extract pending water-salt drafts after writing any missing config."""
+    """Extract pending water-salt drafts after rebuilding config and seeds."""
     import json
 
     from aqueous_phase_diagrams.aqueous_extract_ready import AqueousExtractReady

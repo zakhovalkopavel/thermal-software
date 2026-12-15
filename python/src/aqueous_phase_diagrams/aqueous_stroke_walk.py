@@ -205,10 +205,16 @@ class AqueousStrokeWalk:
         return abs(flat[1] - current[1]) <= 3 and rise[1] < current[1] - 3
 
     def _stroke_span(self, path: list[tuple[float, float]]) -> float:
+        """Longest axis extent of the stroke.
+
+        Nearly horizontal ice or boiling curves (e.g. Na₂CO₃) have little
+        vertical travel; reject only stubs that are short in both directions.
+        """
         if len(path) < MIN_STROKE_PX:
             return 0.0
+        xs = [point[0] for point in path]
         ys = [point[1] for point in path]
-        return max(ys) - min(ys)
+        return max(max(xs) - min(xs), max(ys) - min(ys))
 
     def _until_boiling(
         self,

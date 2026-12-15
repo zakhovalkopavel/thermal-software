@@ -44,8 +44,10 @@ def test_batch_writes_a_missing_config_and_then_extracts(tmp_path: Path) -> None
     _write(work / "candidates" / "h2o-nacl.json", {"liquidus": [], "invariantPoints": []})
     (dataset / "configs").mkdir(parents=True)
     seen: list[str] = []
+    rebuilt: list[str] = []
 
     def ensure(system_id: str) -> None:
+        rebuilt.append(system_id)
         (dataset / "configs" / f"{system_id}.config.json").write_text("{}", encoding="utf-8")
 
     def extract(system_id: str) -> int:
@@ -58,9 +60,39 @@ def test_batch_writes_a_missing_config_and_then_extracts(tmp_path: Path) -> None
         extract=extract,
         ensure_config=ensure,
     ).run()
+    assert rebuilt == ["h2o-nacl"]
     assert seen == ["h2o-nacl"]
     assert result["extracted"] == ["h2o-nacl"]
     assert result["missingConfig"] == []
+    assert result["failed"] == []
+
+
+def test_batch_rebuilds_an_existing_config_before_extract(tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    dataset = tmp_path / "dataset"
+    _write(work / "candidates" / "h2o-nacl.json", {"liquidus": [], "invariantPoints": []})
+    (dataset / "configs").mkdir(parents=True)
+    (dataset / "configs" / "h2o-nacl.config.json").write_text(
+        json.dumps({"liquidus": [{"phase": "stale"}]}),
+        encoding="utf-8",
+    )
+    rebuilt: list[str] = []
+
+    def ensure(system_id: str) -> None:
+        rebuilt.append(system_id)
+        (dataset / "configs" / f"{system_id}.config.json").write_text(
+            json.dumps({"liquidus": []}),
+            encoding="utf-8",
+        )
+
+    result = PendingExtract(
+        work_dir=work,
+        dataset_dir=dataset,
+        extract=lambda system_id: 0,
+        ensure_config=ensure,
+    ).run()
+    assert rebuilt == ["h2o-nacl"]
+    assert result["extracted"] == ["h2o-nacl"]
     assert result["failed"] == []
 
 

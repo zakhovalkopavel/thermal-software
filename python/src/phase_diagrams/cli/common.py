@@ -35,10 +35,13 @@ def _page_image(registry: SourceRegistry, work: Path, ref: str, page: int):
     from PIL import Image
 
     cache = work / "renders" / f"{ref}-p{int(page)}-400dpi.png"
-    if cache.is_file():
+    source = registry.pdf_path(ref)
+    if cache.is_file() and cache.stat().st_mtime_ns >= source.stat().st_mtime_ns:
         return np.array(Image.open(cache).convert("L"))
+    if cache.is_file():
+        cache.unlink()
     return render_page(
-        registry.pdf_path(ref),
+        source,
         page,
         dpi=400,
         cache_dir=work / "renders",
