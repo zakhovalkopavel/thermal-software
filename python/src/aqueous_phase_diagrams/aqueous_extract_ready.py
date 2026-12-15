@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from aqueous_phase_diagrams.aqueous_axis_repair import AqueousAxisRepair
 from aqueous_phase_diagrams.aqueous_config_writer import AqueousConfigWriter
 from aqueous_phase_diagrams.aqueous_curve_seeder import AqueousCurveSeeder
 from aqueous_phase_diagrams.pending_extract import ExtractOne, PendingExtract
@@ -37,6 +38,12 @@ class AqueousExtractReady:
     def ensure(self, system_id: str) -> None:
         """Write a missing config, then seed curves when the liquidus list is empty."""
         self._writer().ensure(system_id)
+        AqueousAxisRepair(
+            crop_dir=self._crops,
+            work_dir=self._work,
+            dataset_dir=self._dataset,
+            formulas=self._formulas(),
+        ).ensure(system_id)
         AqueousCurveSeeder(
             crop_dir=self._crops,
             work_dir=self._work,

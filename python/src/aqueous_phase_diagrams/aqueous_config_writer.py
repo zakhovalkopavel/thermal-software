@@ -19,6 +19,9 @@ from PIL import Image
 from aqueous_phase_diagrams.constants.handbook_axes import FRAME_PAD_PX
 from aqueous_phase_diagrams.handbook_axis_ends import HandbookAxisEnds
 from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
+from aqueous_phase_diagrams.handbook_axis_levels import HandbookAxisLevels
+from aqueous_phase_diagrams.handbook_axis_ticks import HandbookAxisTicks
+from aqueous_phase_diagrams.handbook_axis_words import HandbookAxisWords
 from aqueous_phase_diagrams.handbook_frame_finder import HandbookFrameFinder
 from aqueous_phase_diagrams.handbook_salt_match import HandbookSaltMatch
 from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
@@ -50,6 +53,8 @@ class AqueousConfigWriter:
         self._frames = HandbookFrameFinder()
         self._labels = HandbookAxisLabels()
         self._ends = HandbookAxisEnds()
+        self._ticks = HandbookAxisTicks()
+        self._levels = HandbookAxisLevels(self._labels)
         self._tick_ocr = HandbookTickOcr(self._labels)
         self._read_words = read_words or self._labels.words
         self._formulas = list(formulas or [])
@@ -85,7 +90,7 @@ class AqueousConfigWriter:
         box = self._frame_box(mask, words, figure)
         search = self._search_box(box, image.shape)
         frame = detect_frame(mask, search)
-        ticks = detect_ticks(mask, frame)
+        ticks = self._scale_ticks(mask, frame, words)
         x_pairs, y_pairs = self._scales(image, words, frame.corners(), ticks)
         x_ticks = [value for _pixel, value in x_pairs]
         y_ticks = [value for _pixel, value in y_pairs]
@@ -132,14 +137,30 @@ class AqueousConfigWriter:
             try:
                 self._labels.axis_ticks(source, corners, ticks)
                 pairs = self._labels.axis_pairs(source, corners, ticks)
+                y_pairs = self._ticks.consistent(pairs[1])
+                if len(y_pairs) < 2:
+                    raise ValueError("y axis labels do not form a scale")
                 self._ends.check(source, corners, pairs[0])
-                choices.append(pairs)
+                choices.append((pairs[0], y_pairs))
             except ValueError as exc:
                 errors.append(str(exc))
         if not choices:
             raise ValueError("; ".join(errors) or "axis labels do not form a scale")
         choices.sort(key=lambda item: len(item[0]) + len(item[1]), reverse=True)
         return choices[0]
+
+    def _scale_ticks(
+        self,
+        mask: np.ndarray,
+        frame: Any,
+        words: list[dict[str, Any]],
+    ) -> dict[str, list[float]]:
+        ticks = detect_ticks(mask, frame)
+        corners = frame.corners()
+        signed = HandbookAxisWords().signed(words)
+        merged = self._ticks.merged(ticks, frame, corners)
+        leveled = self._levels.pixels(mask, frame, signed, merged)
+        return {**ticks, "left": self._ticks.even(leveled)}
 
     def _frame_box(
         self,

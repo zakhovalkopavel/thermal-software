@@ -93,7 +93,9 @@ class HandbookTickOcr:
         bottom = corners["bottomLeft"][1]
         left = corners["bottomLeft"][0]
         x_ticks = sorted(float(pixel) for pixel in ticks.get("bottom") or [])
-        y_ticks = sorted(float(pixel) for pixel in (ticks.get("left") or ticks.get("right") or []))
+        y_ticks = self._unique(
+            sorted(float(pixel) for pixel in (ticks.get("left") or ticks.get("right") or []))
+        )
         for pixel in x_ticks:
             text = self._read(picture, self._window(pixel, x_ticks, "x", bottom, picture.size))
             if self._labels.number(text) is None:
@@ -142,6 +144,16 @@ class HandbookTickOcr:
         crop = crop.resize((crop.width * 4, crop.height * 4), Image.Resampling.LANCZOS)
         text = pytesseract.image_to_string(crop, config=_TICK_OCR)
         return " ".join(text.split())
+
+    @staticmethod
+    def _unique(pixels: list[float]) -> list[float]:
+        kept: list[float] = []
+        for pixel in pixels:
+            if kept and abs(pixel - kept[-1]) <= 3.0:
+                kept[-1] = (kept[-1] + pixel) / 2.0
+                continue
+            kept.append(pixel)
+        return kept
 
     @staticmethod
     def _mark(text: str, cx: float, cy: float) -> dict[str, Any]:
