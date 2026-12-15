@@ -39,22 +39,294 @@
     "y": {
       "ticks": [
         80.0,
-        60.0,
         40.0,
-        20.0
+        0.0
       ],
       "tickPixels": [
-        367.6,
-        525.8125,
-        683.5373134328358,
-        839.9056603773585
+        368.09088322902784,
+        684.3264890979881,
+        994.0798395380089
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "KNO3",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kno3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        189.0,
+        1014.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kno3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        718.0,
+        126.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kno3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KNO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        721.0,
+        102.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kno3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            164.0,
+            1004.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kno3-j1",
+      "to": "kno3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            224.0,
+            980.0
+          ],
+          "waypoints": [
+            [
+              247.0,
+              940.0
+            ],
+            [
+              273.0,
+              900.0
+            ],
+            [
+              299.0,
+              861.0
+            ],
+            [
+              329.0,
+              821.0
+            ],
+            [
+              359.0,
+              783.0
+            ],
+            [
+              390.0,
+              743.0
+            ],
+            [
+              420.0,
+              705.0
+            ],
+            [
+              450.0,
+              665.0
+            ],
+            [
+              478.0,
+              628.0
+            ],
+            [
+              507.0,
+              588.0
+            ],
+            [
+              516.0,
+              575.0
+            ],
+            [
+              532.0,
+              550.0
+            ],
+            [
+              556.0,
+              510.0
+            ],
+            [
+              579.0,
+              470.0
+            ],
+            [
+              601.0,
+              430.0
+            ],
+            [
+              621.0,
+              391.0
+            ],
+            [
+              639.0,
+              351.0
+            ],
+            [
+              656.0,
+              311.0
+            ],
+            [
+              672.0,
+              271.0
+            ],
+            [
+              688.0,
+              231.0
+            ],
+            [
+              700.0,
+              191.0
+            ],
+            [
+              713.0,
+              151.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KNO3",
+      "from": "kno3-j2",
+      "to": "kno3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            719.0,
+            113.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "kno3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            206.0
+          ],
+          "waypoints": [
+            [
+              234.0,
+              201.0
+            ],
+            [
+              274.0,
+              197.0
+            ],
+            [
+              314.0,
+              192.0
+            ],
+            [
+              354.0,
+              188.0
+            ],
+            [
+              394.0,
+              183.0
+            ],
+            [
+              434.0,
+              179.0
+            ],
+            [
+              442.0,
+              177.0
+            ],
+            [
+              474.0,
+              173.0
+            ],
+            [
+              514.0,
+              167.0
+            ],
+            [
+              554.0,
+              160.0
+            ],
+            [
+              594.0,
+              151.0
+            ],
+            [
+              634.0,
+              141.0
+            ],
+            [
+              674.0,
+              128.0
+            ],
+            [
+              714.0,
+              113.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }
