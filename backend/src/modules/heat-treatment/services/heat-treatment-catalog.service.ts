@@ -13,6 +13,7 @@ const RECORD_KINDS: HeatTreatmentDatasetKind[] = [
   HeatTreatmentDatasetKind.SolutionPhaseEquilibrium,
   HeatTreatmentDatasetKind.QuenchantModelParameter,
   HeatTreatmentDatasetKind.QuenchCoolingTimeTable,
+  HeatTreatmentDatasetKind.SolutionPropertyCorrelation,
 ];
 
 /**

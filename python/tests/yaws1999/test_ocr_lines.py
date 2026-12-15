@@ -22,7 +22,7 @@ def test_table_html_to_lines_joins_cells_and_subscripts():
     assert lines[2].startswith("10 Al2O3 ALUMINUM OXIDE")
 
 
-def test_lines_from_prediction_prefers_largest_table():
+def test_lines_from_prediction_emits_all_tables_in_order():
     prediction = SimpleNamespace(
         blocks=[
             SimpleNamespace(skipped=False, html="<p>HEAT CAPACITY</p>"),
@@ -32,5 +32,6 @@ def test_lines_from_prediction_prefers_largest_table():
     )
     lines = lines_from_prediction(prediction)
     assert lines[0] == "HEAT CAPACITY"
-    assert lines[1].startswith("NO FORMULA NAME")
+    assert lines[1] == "1 H2"
+    assert any(ln.startswith("NO FORMULA NAME") for ln in lines)
     assert any(ln.startswith("12 Ar ARGON") for ln in lines)

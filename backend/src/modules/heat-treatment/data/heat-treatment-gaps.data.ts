@@ -12,7 +12,7 @@ export const HEAT_TREATMENT_GAPS: readonly HeatTreatmentGap[] = [
     whyItMatters: 'only primary source at high concentration',
     closingAction: 'read the formulas on the page images (pick list A1)',
     priority: HeatTreatmentGapPriority.High,
-    status: 'open',
+    status: 'closed',
   },
   {
     id: 'G2',

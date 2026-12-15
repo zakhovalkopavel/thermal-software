@@ -34,6 +34,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `solution-phase-equilibrium` | `SolutionPhaseEquilibrium` | solute, branch, pressure?, series, validRange, model |
 | `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{T_bath|Bi|form, …}]` |
 | `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
+| `solution-property-correlation` | `SolutionPropertyCorrelation` | fitted formula: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
 
 JSON field names are **camelCase**, matching other `shared/processed/` datasets. Every
 file carries `format: { id, version }`.
@@ -48,6 +49,7 @@ shared/processed/heat-treatment/
   water-salt-solutions/           # A2 handbook rows
   cct-diagrams/
   solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
+  solution-property-correlations/ # A1 Conde ρ/σ/η/k/cp (LiCl, CaCl₂)
 
   quenchant-model-parameters/     # B6 / B8 tables
   cooling-time-tables/            # B10 / B11 / B6 Table 2

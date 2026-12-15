@@ -1,0 +1,34 @@
+{
+  "format": {
+    "id": "solution-property-correlation",
+    "version": 1
+  },
+  "id": "conde-licl-thermal-conductivity",
+  "solute": "LiCl",
+  "property": "thermalConductivity",
+  "equation": "lambda_sol=lambda_H2O-alpha_R*zeta_eq; alpha_R=alpha0+alpha1*xi; zeta_eq=xi*rho_sol*I_s/M (I_s=1 LiCl, 2 CaCl2)",
+  "coefficients": {
+    "alpha0": 0.010895799999999999,
+    "alpha1": -0.0117882,
+    "ionicStrength": 1.0
+  },
+  "validRange": {
+    "concentrationMin": 0.0,
+    "concentrationMax": 1.0
+  },
+  "units": {
+    "thermalConductivity": "W/(m·K)",
+    "concentration": "1"
+  },
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Conde2014",
+    "page": 14
+  },
+  "auxiliaries": {
+    "waterThermalConductivitySubcooled": {
+      "lambda0": 0.208496,
+      "lambda1": 1.747278
+    }
+  }
+}

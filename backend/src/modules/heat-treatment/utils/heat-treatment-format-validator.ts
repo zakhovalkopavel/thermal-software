@@ -5,6 +5,7 @@ import { FormatValidationIssue } from '../types/format-validation-issue.type';
 import { FormatValidationResult } from '../types/format-validation-result.type';
 import { QuenchCoolingTimeTableFormatCheck } from './quench-cooling-time-table-format-check';
 import { QuenchantModelParameterFormatCheck } from './quenchant-model-parameter-format-check';
+import { SolutionPropertyCorrelationFormatCheck } from './solution-property-correlation-format-check';
 import { WaterSaltSolutionFormatCheck } from './water-salt-solution-format-check';
 
 const CONFIDENCE_VALUES = new Set(Object.values(HeatTreatmentConfidence));
@@ -30,6 +31,7 @@ export class HeatTreatmentFormatValidator {
       kind !== HeatTreatmentDatasetKind.WaterSaltSolution
       && kind !== HeatTreatmentDatasetKind.QuenchantModelParameter
       && kind !== HeatTreatmentDatasetKind.QuenchCoolingTimeTable
+      && kind !== HeatTreatmentDatasetKind.SolutionPropertyCorrelation
     ) {
       HeatTreatmentFormatValidator.requireConfidence(record, issues);
     }
@@ -54,6 +56,9 @@ export class HeatTreatmentFormatValidator {
         break;
       case HeatTreatmentDatasetKind.QuenchCoolingTimeTable:
         QuenchCoolingTimeTableFormatCheck.check(record, issues);
+        break;
+      case HeatTreatmentDatasetKind.SolutionPropertyCorrelation:
+        SolutionPropertyCorrelationFormatCheck.check(record, issues);
         break;
       default:
         issues.push({ path: 'format.id', message: `unsupported kind ${kind}` });

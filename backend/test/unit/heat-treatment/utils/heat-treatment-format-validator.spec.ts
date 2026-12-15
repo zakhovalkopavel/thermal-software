@@ -143,4 +143,23 @@ describe('HeatTreatmentFormatValidator', () => {
     );
     expect(result.ok).toBe(true);
   });
+
+  it('accepts a solution-property-correlation record', () => {
+    const result = HeatTreatmentFormatValidator.validate(
+      HeatTreatmentDatasetKind.SolutionPropertyCorrelation,
+      {
+        format: { id: HeatTreatmentDatasetKind.SolutionPropertyCorrelation, version: 1 },
+        id: 'conde-cacl2-density',
+        solute: 'CaCl2',
+        property: 'density',
+        equation: 'rho_sol=rho_H2O*sum rho_i*(xi/(1-xi))^i',
+        coefficients: { rho: [1.0, 0.836014, -0.4363, 0.105642] },
+        validRange: { concentrationMin: 0, concentrationMax: 0.6 },
+        units: { density: 'kg/m3', concentration: '1' },
+        confidence: HeatTreatmentConfidence.Fitted,
+        basis: { ref: 'Conde2014', page: 9 },
+      },
+    );
+    expect(result.ok).toBe(true);
+  });
 });
