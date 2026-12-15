@@ -14,20 +14,43 @@ describe('AuthService', () => {
     save: jest.fn(),
   };
   const jwtService = {
-    signAsync: jest.fn(async () => 'token'),
+    signAsync: jest.fn(async (payload: { typ?: string }) =>
+      payload.typ === AUTH_CONSTANTS.REFRESH_TOKEN_TYPE
+        ? 'refresh-token'
+        : 'access-token',
+    ),
+    verifyAsync: jest.fn(),
   };
-  const service = new AuthService(repository as never, jwtService as never);
+  const config = {
+    get: jest.fn((key: string) =>
+      key === AUTH_CONSTANTS.JWT_REFRESH_EXPIRES_ENV ? '7d' : undefined,
+    ),
+    getOrThrow: jest.fn((key: string) => {
+      if (key === AUTH_CONSTANTS.JWT_REFRESH_SECRET_ENV) {
+        return 'refresh-secret';
+      }
+      throw new Error(`missing ${key}`);
+    }),
+  };
+  const service = new AuthService(
+    repository as never,
+    jwtService as never,
+    config as never,
+  );
   const admin = { id: 'admin-1', passwordHash: 'hash', singleton: true };
 
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('returns access token for valid password', async () => {
+  it('returns access and refresh tokens for valid password', async () => {
     repository.findOne.mockResolvedValue(admin);
     (bcrypt.compare as jest.Mock).mockResolvedValue(true);
     const result = await service.login('password12');
-    expect(result.accessToken).toBe('token');
+    expect(result).toEqual({
+      accessToken: 'access-token',
+      refreshToken: 'refresh-token',
+    });
     expect(repository.findOne).toHaveBeenCalledWith({
       where: { singleton: AUTH_CONSTANTS.ADMIN_SINGLETON },
     });
@@ -35,6 +58,17 @@ describe('AuthService', () => {
       sub: 'admin-1',
       role: 'admin',
     });
+    expect(jwtService.signAsync).toHaveBeenCalledWith(
+      {
+        sub: 'admin-1',
+        role: 'admin',
+        typ: AUTH_CONSTANTS.REFRESH_TOKEN_TYPE,
+      },
+      {
+        secret: 'refresh-secret',
+        expiresIn: '7d',
+      },
+    );
   });
 
   it('rejects invalid password', async () => {
@@ -48,6 +82,54 @@ describe('AuthService', () => {
   it('rejects login when no admin user exists', async () => {
     repository.findOne.mockResolvedValue(null);
     await expect(service.login('password12')).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+  });
+
+  it('rotates tokens for a valid refresh token', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'admin-1',
+      role: 'admin',
+      typ: AUTH_CONSTANTS.REFRESH_TOKEN_TYPE,
+    });
+    repository.findOne.mockResolvedValue(admin);
+    const result = await service.refresh('refresh-token');
+    expect(result).toEqual({
+      accessToken: 'access-token',
+      refreshToken: 'refresh-token',
+    });
+    expect(jwtService.verifyAsync).toHaveBeenCalledWith('refresh-token', {
+      secret: 'refresh-secret',
+    });
+  });
+
+  it('rejects a refresh token with the wrong type claim', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'admin-1',
+      role: 'admin',
+      typ: 'access',
+    });
+    await expect(service.refresh('bad-token')).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+    expect(repository.findOne).not.toHaveBeenCalled();
+  });
+
+  it('rejects an invalid refresh token', async () => {
+    jwtService.verifyAsync.mockRejectedValue(new Error('jwt expired'));
+    await expect(service.refresh('expired-token')).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+  });
+
+  it('rejects refresh when the admin user no longer exists', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'admin-1',
+      role: 'admin',
+      typ: AUTH_CONSTANTS.REFRESH_TOKEN_TYPE,
+    });
+    repository.findOne.mockResolvedValue(null);
+    await expect(service.refresh('refresh-token')).rejects.toBeInstanceOf(
       UnauthorizedException,
     );
   });
