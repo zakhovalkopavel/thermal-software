@@ -12,6 +12,8 @@ _SCIENCE = re.compile(
     r"^[−–-]?(\d+(?:[.,]\d+)?)[x×*]10\^?([−–-]?\d+)$",
     re.I,
 )
+# Tesseract often glues a curly quote or comma onto a tick (e.g. ‘100, ‚60).
+_OCR_JUNK = "‘’'`´‚„\"“”"
 
 
 class HandbookAxisNumber:
@@ -21,6 +23,8 @@ class HandbookAxisNumber:
     def parse(text: str) -> float | None:
         token = (
             text.strip()
+            .lstrip(_OCR_JUNK)
+            .rstrip(_OCR_JUNK)
             .replace("−", "-")
             .replace("–", "-")
             .replace(">", "x")

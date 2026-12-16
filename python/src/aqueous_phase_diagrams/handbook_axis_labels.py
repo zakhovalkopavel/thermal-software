@@ -27,6 +27,7 @@ from aqueous_phase_diagrams.constants.handbook_axes import (
     OCR_CONFIG,
     OCR_LANG,
     SCALE_RESIDUAL_FRACTION,
+    SCALE_SPACING_FRACTION,
     TICK_MATCH_FRACTION,
 )
 from aqueous_phase_diagrams.constants.handbook_crop import CAPTION_DIGIT_MISREADS
@@ -392,17 +393,72 @@ class HandbookAxisLabels:
             step = float(np.median(steps)) if len(steps) else 1.0
             limit = max(step * SCALE_RESIDUAL_FRACTION, 0.6)
             worst = int(np.argmax(residuals))
+            if float(residuals[worst]) <= limit and self._monotonic(kept):
+                off_grid = self._off_grid_index(kept)
+                if off_grid is None:
+                    break
+                del kept[off_grid]
+                continue
+            # A misread label on a full-width isotherm (e.g. −20 → 0) can sit
+            # inside the residual limit and still break a strict scale.
             if float(residuals[worst]) <= limit:
-                break
+                duplicate = self._duplicate_index(kept, residuals)
+                if duplicate is not None:
+                    del kept[duplicate]
+                    continue
             del kept[worst]
-        if len(kept) < MIN_AXIS_TICKS:
-            return []
-        ordered = [value for _pixel, value in kept]
-        if not all(right < left for left, right in zip(ordered, ordered[1:])) and not all(
-            right > left for left, right in zip(ordered, ordered[1:])
-        ):
+        if len(kept) < MIN_AXIS_TICKS or not self._monotonic(kept):
             return []
         return kept
+
+    @staticmethod
+    def _monotonic(paired: list[tuple[float, float]]) -> bool:
+        ordered = [value for _pixel, value in paired]
+        return all(right < left for left, right in zip(ordered, ordered[1:])) or all(
+            right > left for left, right in zip(ordered, ordered[1:])
+        )
+
+    @staticmethod
+    def _duplicate_index(
+        paired: list[tuple[float, float]],
+        residuals: np.ndarray,
+    ) -> int | None:
+        """Index of the worse residual among an adjacent equal-value pair."""
+        for index in range(len(paired) - 1):
+            if paired[index][1] != paired[index + 1][1]:
+                continue
+            if float(residuals[index]) >= float(residuals[index + 1]):
+                return index
+            return index + 1
+        return None
+
+    @staticmethod
+    def _off_grid_index(paired: list[tuple[float, float]]) -> int | None:
+        """Drop OCR values that break the modal tick step (e.g. 65 vs 0/20/40/60)."""
+        if len(paired) < 3:
+            return None
+        values = np.array([value for _pixel, value in paired], float)
+        steps = np.abs(np.diff(values))
+        positive = steps[steps > 0]
+        if len(positive) == 0:
+            return None
+        modal = float(np.median(positive))
+        if modal <= 0:
+            return None
+        limit = max(modal * SCALE_SPACING_FRACTION, 0.5)
+        worst_index: int | None = None
+        worst_error = 0.0
+        for index, step in enumerate(steps):
+            multiples = max(1, int(round(float(step) / modal)))
+            error = abs(float(step) - multiples * modal)
+            # Strict: OCR 65 after 0/20/40 has step 25 vs modal 20 (error == limit).
+            if error < limit or error <= worst_error:
+                continue
+            worst_error = error
+            left_error = abs(values[index] - round(values[index] / modal) * modal)
+            right_error = abs(values[index + 1] - round(values[index + 1] / modal) * modal)
+            worst_index = index if left_error >= right_error else index + 1
+        return worst_index
 
     @staticmethod
     def _center(word: dict[str, Any]) -> tuple[float, float]:

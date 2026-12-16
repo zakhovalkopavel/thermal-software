@@ -5,9 +5,12 @@ Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 
 from __future__ import annotations
 
+from typing import Any, Callable
+
 import numpy as np
 
 from aqueous_phase_diagrams.constants.handbook_axes import (
+    AXIS_LABEL_BAND_PX,
     MIN_AXIS_TICKS,
     SCALE_PIXEL_RESIDUAL_PX,
     SCALE_SPACING_FRACTION,
@@ -17,6 +20,7 @@ from aqueous_phase_diagrams.constants.handbook_axes import (
 from source_extract.diagrams.models.frame import Frame
 
 _MERGE_PX = 2.5
+NumberParse = Callable[[str], float | None]
 
 
 class HandbookAxisTicks:
@@ -44,6 +48,53 @@ class HandbookAxisTicks:
                 merged.append(pixel)
         merged.extend(pixel for index, pixel in enumerate(right) if index not in used)
         return sorted(merged)
+
+    def along_x(
+        self,
+        ticks: dict[str, list[float]],
+        corners: dict[str, tuple[float, float]],
+        words: list[dict[str, Any]],
+        parse: NumberParse,
+    ) -> list[float]:
+        """Composition ticks: bottom edge, else printed labels, else top edge.
+
+        Labels beat top ticks when the bottom edge has no marks: OCR centres
+        align with the printed numbers, so a misread top match (e.g. 65 for 60)
+        does not own the scale.
+        """
+        bottom = [float(pixel) for pixel in ticks.get("bottom") or []]
+        if len(bottom) >= MIN_AXIS_TICKS:
+            return bottom
+        labels = self._label_x(corners, words, parse)
+        if len(labels) >= MIN_AXIS_TICKS:
+            return labels
+        top = [float(pixel) for pixel in ticks.get("top") or []]
+        if len(top) >= MIN_AXIS_TICKS:
+            return top
+        return labels
+
+    def _label_x(
+        self,
+        corners: dict[str, tuple[float, float]],
+        words: list[dict[str, Any]],
+        parse: NumberParse,
+    ) -> list[float]:
+        """X centres of numbers printed under the bottom frame edge."""
+        edge = corners["bottomLeft"][1]
+        start = corners["bottomLeft"][0]
+        end = corners["bottomRight"][0]
+        found: list[float] = []
+        for word in words:
+            if parse(str(word["text"])) is None:
+                continue
+            cx = float(word["left"]) + float(word["width"]) / 2.0
+            cy = float(word["top"]) + float(word["height"]) / 2.0
+            if cy < edge - 4 or cy > edge + AXIS_LABEL_BAND_PX:
+                continue
+            if cx < start - 24 or cx > end + 24:
+                continue
+            found.append(cx)
+        return sorted(found)
 
     def even(self, pixels: list[float]) -> list[float]:
         """Drop a tick whose neighbour gap is far from the modal spacing."""

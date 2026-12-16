@@ -65,7 +65,11 @@ class HandbookDiagramCrop:
             or (not caption_matched and (self.is_page(cut) or not self.mentions(cut, formula)))
         ):
             named = self._named_crop(image, formula)
-            if named is not None:
+            # Do not substitute another plate of the same salt (e.g. Atm. Fig. 390
+            # for a missing Closed Fig. 391 caption).
+            if named is not None and (
+                wrong_figure or not self.names_other_figure(named, figure)
+            ):
                 return named
         return cut
 

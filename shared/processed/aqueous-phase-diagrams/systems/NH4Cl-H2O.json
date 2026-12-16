@@ -1,0 +1,280 @@
+{
+  "system": "NH4Cl-H2O",
+  "components": [
+    "H2O",
+    "NH4Cl"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% NH4Cl, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-NH4Cl-H2O",
+    "figure": "Fig. 43",
+    "diagram": "NH4Cl\u2013H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 43 drawn on handbook p. 23; caption p. 23."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (977 \u00d7 1679 px), full page coordinates",
+    "calibration": "x: mass% NH4Cl ticks 10.0\u2192279.5, 20.0\u2192435.5, 30.0\u2192595, 40.0\u2192756 (piecewise linear); y: ticks \u00b0C 120.0\u219253.5, 80.0\u2192365, 60.0\u2192520, 40.0\u2192677.5, 20.0\u2192833.5; scan rotation: frame bottom +5.1 px over 477 px, left frame dx/dy = -0.0090",
+    "axes": {
+      "x": {
+        "values": [
+          10.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "pixels": [
+          279.3225806451613,
+          435.53846153846155,
+          595.0,
+          756.0
+        ]
+      },
+      "y": {
+        "values": [
+          120.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0
+        ],
+        "pixels": [
+          53.5,
+          365.0191332528111,
+          519.9615574952354,
+          677.7411643748424,
+          833.6483849534914
+        ]
+      },
+      "bottomSlope": 0.010759987841511078,
+      "leftSlope": -0.008961112840178375,
+      "refPixel": [
+        124.47145716855805,
+        1223.7191254246043
+      ],
+      "xComponent": "NH4Cl",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 97 \u00b0C (label 100.0). Digitized vs printed compositions (wt% NH4Cl): 18.4 / '18.4', 45.3 / '45.3', 43.1 / '43.1', 0.9 / '0.9'.",
+    "confirmedAt": "2026-12-16T00:21:39.017474+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NH4Cl",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "nh4cl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -16.3,
+      "liquid_wt": {
+        "NH4Cl": 19.48,
+        "H2O": 80.52
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NH4Cl-H2O",
+          "figure": "Fig. 43",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% NH4Cl); drawn junction at 18.4",
+          "pixel": [
+            428.3,
+            1119.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nh4cl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 114.5,
+      "liquid_wt": {
+        "NH4Cl": 46.29,
+        "H2O": 53.71
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NH4Cl-H2O",
+          "figure": "Fig. 43",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% NH4Cl); drawn junction at 45.3",
+          "pixel": [
+            867.3,
+            104.2
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "nh4cl-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          19.5,
+          -16.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.538345905126036,
+            -0.01525905286007179
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            19.5,
+            -16.3
+          ],
+          "maxDeviation_px": 4.406972294549709
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "nh4cl-j1",
+      "to": "nh4cl-j2",
+      "status": "extracted",
+      "points": [
+        [
+          19.5,
+          -16.3
+        ],
+        [
+          36.0,
+          64.1
+        ],
+        [
+          46.3,
+          114.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -111.3181818181818,
+            4.872727272727272
+          ],
+          "from": [
+            19.5,
+            -16.3
+          ],
+          "to": [
+            36.0,
+            64.1
+          ],
+          "maxDeviation_px": 4.61837413171944
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -357.6365192316148,
+            17.01903245725473,
+            -0.14733692070181756
+          ],
+          "from": [
+            36.0,
+            64.1
+          ],
+          "to": [
+            46.3,
+            114.5
+          ],
+          "maxDeviation_px": 2.328693712238503
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": null,
+      "to": null,
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          46.3,
+          114.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            100.0,
+            0.10921522372375221,
+            0.004405177587053294
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            46.3,
+            114.5
+          ],
+          "maxDeviation_px": 4.493828909498574
+        }
+      ],
+      "construction": "stroke",
+      "notes": "user-seeded boiling branch"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-NH4Cl-H2O",
+    "figure": "Fig. 43",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -15 (digitized) at 18.4, 111 (digitized) at 45.3, 115 (digitized) at 43.1, 115 (digitized) at 0.9, 100.0)."
+  }
+}

@@ -22,7 +22,9 @@ from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
 from aqueous_phase_diagrams.handbook_axis_levels import HandbookAxisLevels
 from aqueous_phase_diagrams.handbook_axis_ticks import HandbookAxisTicks
 from aqueous_phase_diagrams.handbook_axis_words import HandbookAxisWords
+from aqueous_phase_diagrams.handbook_figure_index import HandbookFigureIndex
 from aqueous_phase_diagrams.handbook_frame_finder import HandbookFrameFinder
+from aqueous_phase_diagrams.handbook_plate_draft import HandbookPlateDraft
 from aqueous_phase_diagrams.handbook_salt_match import HandbookSaltMatch
 from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
 from aqueous_phase_diagrams.handbook_tick_ocr import HandbookTickOcr
@@ -46,6 +48,7 @@ class AqueousConfigWriter:
         dataset_dir: Path,
         read_words: WordReader | None = None,
         formulas: list[str] | None = None,
+        index_path: Path | None = None,
     ) -> None:
         self._crops = crop_dir
         self._work = work_dir
@@ -59,6 +62,9 @@ class AqueousConfigWriter:
         self._read_words = read_words or self._labels.words
         self._formulas = list(formulas or [])
         self._salts = HandbookSaltMatch()
+        self._index = HandbookFigureIndex(
+            index_path or work_dir.parent / "a3-solubility-handbook" / "figure-index.json"
+        )
 
     def ensure(self, system_id: str) -> None:
         """Write the config when it is missing. Leave an existing config alone."""
@@ -99,12 +105,14 @@ class AqueousConfigWriter:
         x_pairs, y_pairs = self._scales(image, words, frame.corners(), ticks)
         x_ticks = [value for _pixel, value in x_pairs]
         y_ticks = [value for _pixel, value in y_pairs]
+        source = dict(candidate["source"])
+        self._annotate_source(source, formula, system_id)
         return {
             "system": candidate.get("system") or handbook_system_name(formula),
             "components": list(candidate["components"]),
             "output": f"systems/{system_id}.json",
             "idPrefix": _SLUG.sub("", formula).lower(),
-            "source": dict(candidate["source"]),
+            "source": source,
             "frameSearchBox": list(search),
             "axisPointers": True,
             "curveFit": True,
@@ -165,7 +173,8 @@ class AqueousConfigWriter:
         signed = HandbookAxisWords().signed(words)
         merged = self._ticks.merged(ticks, frame, corners)
         leveled = self._levels.pixels(mask, frame, signed, merged)
-        return {**ticks, "left": self._ticks.even(leveled)}
+        bottom = self._ticks.along_x(ticks, corners, signed, self._labels.number)
+        return {**ticks, "bottom": bottom, "left": self._ticks.even(leveled)}
 
     def _frame_box(
         self,
@@ -182,6 +191,23 @@ class AqueousConfigWriter:
             if not boxes:
                 raise
             return boxes[0]
+
+    def _annotate_source(self, source: dict[str, Any], formula: str, draft_id: str) -> None:
+        try:
+            figure = self._labels.figure_number(str(source.get("figure") or ""))
+        except ValueError:
+            return
+        has_boiling = self._index.has_boiling(figure, formula)
+        if has_boiling is not None:
+            source["hasBoiling"] = has_boiling
+        source["closedVolume"] = self._index.closed_volume(figure)
+        kind = self._index.kind(figure)
+        if kind is not None:
+            source["kind"] = kind
+        source["plateRole"] = self._index.plate_role(
+            figure,
+            primary=not HandbookPlateDraft.is_sibling(draft_id),
+        )
 
     def _candidate(self, system_id: str) -> dict[str, Any]:
         path = self._work / "candidates" / f"{system_id}.json"
