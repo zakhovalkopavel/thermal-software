@@ -193,4 +193,8 @@ export enum RefKey {
   Conde2014 = 'Conde2014',
   /** [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979) */
   Kutateladze1979 = 'Kutateladze1979',
+  /** [94] Kobasko et al. — Intensive quenching of tools in water salt solutions (IQ-2) (2011) */
+  KobaskoIq2Salt = 'KobaskoIq2Salt',
+  /** [95] Kobasko — Basics of quench hardening of powder materials and irons (2022) */
+  Kobasko2022Powder = 'Kobasko2022Powder',
 }

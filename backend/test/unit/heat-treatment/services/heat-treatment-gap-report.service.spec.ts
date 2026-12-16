@@ -23,8 +23,11 @@ describe('HeatTreatmentGapReportService', () => {
     ]);
     expect(gaps.find((g) => g.id === 'G1')?.status).toBe('closed');
     expect(gaps.find((g) => g.id === 'G6')?.status).toBe('closed');
+    expect(gaps.find((g) => g.id === 'G7')?.status).toBe('closed');
     expect(
-      gaps.filter((g) => g.id !== 'G1' && g.id !== 'G6').every((g) => g.status === 'open'),
+      gaps
+        .filter((g) => g.id !== 'G1' && g.id !== 'G6' && g.id !== 'G7')
+        .every((g) => g.status === 'open'),
     ).toBe(true);
   });
 

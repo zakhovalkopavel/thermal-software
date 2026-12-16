@@ -59,9 +59,10 @@ export const HEAT_TREATMENT_GAPS: readonly HeatTreatmentGap[] = [
     id: 'G7',
     title: 'Kobasko parameters only as printed tables/plots',
     whyItMatters: 'needed for ϑ_I, ϑ_II, τ_nb and the boiling window',
-    closingAction: 'quenchant-model-parameter datasets; digitise B6–B8',
+    closingAction:
+      'Ω(Bi), k_F, HTC tables, B7 q_cr1, and B8 Table V Ms vs carbon promoted',
     priority: HeatTreatmentGapPriority.High,
-    status: 'open',
+    status: 'closed',
   },
   {
     id: 'G8',

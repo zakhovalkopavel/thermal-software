@@ -9,6 +9,8 @@ Refs:
   [92] Conde2014
   [93] Kutateladze1979
   [21] Mikheev1977
+  [94] KobaskoIq2Salt
+  [95] Kobasko2022Powder
 """
 
 from __future__ import annotations
@@ -18,6 +20,8 @@ from typing import Any
 
 from heat_treatment_data.parse_a2 import group_by_salt, parse_a2_ocr
 from heat_treatment_data.parse_a3_special_points import parse_a3_special_points
+from heat_treatment_data.parse_b7_qcr1 import parse_b7_qcr1
+from heat_treatment_data.parse_b8_ms_carbon import parse_b8_ms_carbon
 from heat_treatment_data.parse_boiling_constants import parse_boiling_constants
 from heat_treatment_data.parse_conde import parse_conde_ocr
 from heat_treatment_data.parse_french_hamill import (
@@ -109,7 +113,7 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
     replace_kind_entries(index, "solution-phase-equilibrium", spe_entries)
     summary["counts"]["solution-phase-equilibrium"] = len(spe_entries)
 
-    # --- Model parameters (B6 + B8 + B1/B2 boiling), one file per parameter ---
+    # --- Model parameters (B6 + B7 + B8 + B1/B2 boiling), one file per parameter ---
     param_entries: dict[str, dict] = {}
     b6 = ocr_job_dir("b6-kobasko-ht-fundamentals", base)
     b8 = ocr_job_dir("b8-contemporary-methods", base)
@@ -119,11 +123,15 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
     param_tables.extend(parse_b6_table7_htc(b6))
     param_tables.extend(parse_b8_omega_bi(b8))
     param_tables.extend(
+        parse_b8_ms_carbon(ocr_job_dir("b8-basics-powder", base))
+    )
+    param_tables.extend(
         parse_boiling_constants(
             ocr_job_dir("b1-kutateladze-1979", base),
             ocr_job_dir("b2-mikheev", base),
         )
     )
+    param_tables.extend(parse_b7_qcr1(ocr_job_dir("b7-iq2-salt-solutions", base)))
     param_docs = [table_to_json(t) for t in param_tables]
     param_docs.sort(key=lambda d: d["id"])
     for doc in param_docs:
