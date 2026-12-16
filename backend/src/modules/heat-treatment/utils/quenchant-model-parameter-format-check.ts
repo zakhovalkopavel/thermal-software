@@ -36,6 +36,38 @@ export class QuenchantModelParameterFormatCheck {
         issues,
       );
     });
+    QuenchantModelParameterFormatCheck.checkEquations(record.equations, issues);
+  }
+
+  private static checkEquations(
+    equations: unknown,
+    issues: FormatValidationIssue[],
+  ): void {
+    if (equations === undefined) {
+      return;
+    }
+    if (!Array.isArray(equations) || equations.length === 0) {
+      issues.push({
+        path: 'equations',
+        message: 'equations must be a non-empty array when present',
+      });
+      return;
+    }
+    equations.forEach((raw, index) => {
+      if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+        issues.push({ path: `equations[${index}]`, message: 'must be an object' });
+        return;
+      }
+      const eq = raw as Record<string, unknown>;
+      for (const key of ['id', 'latex'] as const) {
+        if (typeof eq[key] !== 'string' || (eq[key] as string).length === 0) {
+          issues.push({
+            path: `equations[${index}].${key}`,
+            message: `${key} must be a non-empty string`,
+          });
+        }
+      }
+    });
   }
 
   private static checkBasis(

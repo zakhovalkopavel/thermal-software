@@ -4,7 +4,8 @@
 # Spec:    docs/plans/HEAT_TREATMENT_DATA.md, docs/scripts/OCR_POLICY.md
 
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
-	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test
+	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
+	heat-treatment-formula-report
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -87,3 +88,10 @@ heat-treatment-build: ## Promote clean OCR tables → shared/processed/heat-trea
 heat-treatment-test: ## Unit tests for heat-treatment OCR catalog + dataset parsers
 	@docker compose run --rm --no-deps python \
 		python -m pytest /app/tests/heat_treatment_ocr/ /app/tests/heat_treatment_data/ -q
+
+heat-treatment-formula-report: ## Index <math> formulas from draft OCR → source-formulas.{md,json}
+	@echo "🧪 Heat-treatment source formula index…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_formula_report.py \
+		$(if $(JOB),$(foreach j,$(JOB),--job $(j)))
+	@echo "✅ → tmp/reports/python/heat-treatment/source-formulas.md"

@@ -53,7 +53,7 @@ export const HEAT_TREATMENT_GAPS: readonly HeatTreatmentGap[] = [
     whyItMatters: 'nucleate-boiling HTC cannot be computed without sourced constants',
     closingAction: 'Kutateladze and Mikheev boiling chapters (B1, B2); confirm in originals (U9)',
     priority: HeatTreatmentGapPriority.High,
-    status: 'open',
+    status: 'closed',
   },
   {
     id: 'G7',

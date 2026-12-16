@@ -32,7 +32,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `water-salt-solution` | `WaterSaltSolution` | salt file: `T`/`confidence`/`basis`/`units`; `rows[{concentration, density, viscosity, …}]` |
 | `cct-diagram` | `CctDiagram` | steel, composition, austenitising, phases, Ms/Mf, hardnessLabels |
 | `solution-phase-equilibrium` | `SolutionPhaseEquilibrium` | solute, branch, pressure?, series, validRange, model |
-| `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{T_bath|Bi|form, …}]` |
+| `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{…}]`; boiling constants also carry `equations[{id, latex}]` from OCR |
 | `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
 | `solution-property-correlation` | `SolutionPropertyCorrelation` | fitted formula: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
 
@@ -51,12 +51,25 @@ shared/processed/heat-treatment/
   solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
   solution-property-correlations/ # A1 Conde ρ/σ/η/k/cp (LiCl, CaCl₂)
 
-  quenchant-model-parameters/     # B6 / B8 tables
+  quenchant-model-parameters/     # B6 / B8 tables + B1/B2 boiling constants (G6)
   cooling-time-tables/            # B10 / B11 / B6 Table 2
 ```
 
 Rebuild from Surya dumps: `make heat-treatment-build`
 (`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
+
+**Draft OCR location (host):** `tmp/reports/python/heat-treatment/<job-id>/ocr/`
+(`page-NNNN.txt`, `page-NNNN.ocr.json`, optional `page-NNNN.pdftotext.txt`).
+Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
+
+**Source formula index** (all `<math>` blocks in current draft OCR):
+`make heat-treatment-formula-report` →
+`tmp/reports/python/heat-treatment/source-formulas.md` (+ `.json`).
+
+Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
+`nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
+`film_boiling_beta`, `film_boiling_bromley`, `film_boiling_radiation`,
+`bubble_growth_beta` — each with `basis.ref` (`Kutateladze1979` or `Mikheev1977`).
 
 ## Promoted units (`water-salt-solution`)
 
@@ -114,6 +127,6 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Area | Path |
 |---|---|
 | Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
-| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `build`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_boiling_constants`, `parse_conde`, `build`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
 | Make | `heat-treatment-build`, `heat-treatment-test`, `heat-treatment-ocr-*` |

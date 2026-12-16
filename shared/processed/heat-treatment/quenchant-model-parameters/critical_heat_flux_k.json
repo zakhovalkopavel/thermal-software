@@ -1,0 +1,38 @@
+{
+  "format": {
+    "id": "quenchant-model-parameter",
+    "version": 1
+  },
+  "id": "critical_heat_flux_k",
+  "parameter": "critical_heat_flux_k",
+  "quenchantClass": "general",
+  "conditions": "large-volume pool boiling; k in (22.2.5); Fig. 22.2 uses recommended k; Zuber model (22.2.7); Mikheev (4-12) A≈0.14 from [47]",
+  "confidence": "measured",
+  "basis": {
+    "ref": "Kutateladze1979",
+    "page": 306
+  },
+  "units": {
+    "k": "1"
+  },
+  "rows": [
+    {
+      "role": "kutateladzeRecommended",
+      "k": 0.14
+    },
+    {
+      "role": "zuberApprox",
+      "k": 0.13
+    }
+  ],
+  "equations": [
+    {
+      "id": "22.2.5",
+      "latex": "q_{кр} = kr \\sqrt{\\rho'' / \\sqrt[4]{g\\sigma (\\rho' - \\rho'')}}"
+    },
+    {
+      "id": "22.2.7",
+      "latex": "k \\approx \\pi / 24 \\approx 0,13"
+    }
+  ]
+}

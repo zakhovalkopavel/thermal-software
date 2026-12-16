@@ -30,6 +30,8 @@ class ModelParameterTable:
     units: dict[str, str]
     rows: list[dict]
     label: str
+    # Source LaTeX equations from OCR (boiling-window / theory constants).
+    equations: tuple[dict[str, str], ...] = ()
 
 
 def _read(ocr_dir: Path, page: int) -> str:
@@ -44,7 +46,7 @@ def _floats(line: str) -> list[float]:
 
 
 def table_to_json(table: ModelParameterTable) -> dict:
-    return {
+    out: dict = {
         "format": {"id": "quenchant-model-parameter", "version": 1},
         "id": table.parameter,
         "parameter": table.parameter,
@@ -55,6 +57,9 @@ def table_to_json(table: ModelParameterTable) -> dict:
         "units": table.units,
         "rows": table.rows,
     }
+    if table.equations:
+        out["equations"] = list(table.equations)
+    return out
 
 
 def parse_b6_table1_htc_ratio(ocr_dir: Path) -> list[ModelParameterTable]:

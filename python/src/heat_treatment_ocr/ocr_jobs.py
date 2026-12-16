@@ -294,7 +294,7 @@ _B2 = OcrJob(
     ref="Mikheev1977",
     source_rel=f"{_TE}/Основы теплопередачи (Михеев 1977)!.pdf",
     pages=_range(353),
-    note="Full book — run explicitly; prefer boiling chapters later",
+    note="Boiling ch. 4 constants promoted (G6); full book otherwise on demand",
 )
 _B1 = OcrJob(
     job_id="b1-kutateladze-1979",
@@ -302,7 +302,7 @@ _B1 = OcrJob(
     ref="Kutateladze1979",
     source_rel=f"{_TE}/Основы теории теплообмена (Кутателадзе 1979)!!!.djvu",
     pages=_range(417),
-    note="Full book 417 pp — run explicitly (ch. 21 boiling)",
+    note="Full book 417 pp — ch. 21–22 boiling constants promoted (G6)",
 )
 _B3 = OcrJob(
     job_id="b3-kutateladze-borishanskiy",

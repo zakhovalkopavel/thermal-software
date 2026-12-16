@@ -103,4 +103,5 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.Kobasko2022Contemporary]:         { index: 90, name: 'Kobasko — Contemporary methods of super-strong materials via intense quench', year: '2022' },
   [RefKey.RussianPhaseEquilibriaHandbook]:  { index: 91, name: 'Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water', year: '1972' },
   [RefKey.Conde2014]:                       { index: 92, name: 'Conde Engineering — Aqueous LiCl and CaCl₂ property formulations', year: '2014' },
+  [RefKey.Kutateladze1979]:                 { index: 93, name: 'Кутателадзе С. С. — Основы теории теплообмена, 1979', year: '1979' },
 };
