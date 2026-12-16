@@ -1,0 +1,38 @@
+{
+  "format": {
+    "id": "quenchant-model-parameter",
+    "version": 1
+  },
+  "id": "film_boiling_radiation",
+  "parameter": "film_boiling_radiation",
+  "quenchantClass": "general",
+  "conditions": "film cessation: Δt_cr2 = c Δt_n (4-15); Kutateladze adds radiation HTC separately (21.7.6)",
+  "confidence": "measured",
+  "basis": {
+    "ref": "Mikheev1977",
+    "page": 136
+  },
+  "units": {
+    "c": "1"
+  },
+  "rows": [
+    {
+      "role": "cessationFactorMin",
+      "c": 0.8
+    },
+    {
+      "role": "cessationFactorMax",
+      "c": 1.0
+    }
+  ],
+  "equations": [
+    {
+      "id": "4-15",
+      "latex": "\\Delta t_{kp,2} = c\\Delta t_n"
+    },
+    {
+      "id": "4-16",
+      "latex": "q_{ph,2} = a\\Delta t_{ph,2}"
+    }
+  ]
+}

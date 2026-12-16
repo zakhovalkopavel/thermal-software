@@ -191,4 +191,6 @@ export enum RefKey {
   RussianPhaseEquilibriaHandbook = 'RussianPhaseEquilibriaHandbook',
   /** [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014) */
   Conde2014 = 'Conde2014',
+  /** [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979) */
+  Kutateladze1979 = 'Kutateladze1979',
 }

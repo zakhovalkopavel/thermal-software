@@ -105,3 +105,4 @@ class RefKey(str, Enum):
     Kobasko2022Contemporary         = 'Kobasko2022Contemporary'  # [90] Kobasko — Contemporary methods of super-strong materials via intense quench (2022)
     RussianPhaseEquilibriaHandbook  = 'RussianPhaseEquilibriaHandbook'  # [91] Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water (1972)
     Conde2014                       = 'Conde2014'  # [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014)
+    Kutateladze1979                 = 'Kutateladze1979'  # [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979)

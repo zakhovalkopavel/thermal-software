@@ -19,4 +19,9 @@ export type QuenchantModelParameter = {
   /** Column name → unit (numeric columns only). */
   units: Record<string, string>;
   rows: QuenchantModelParameterRow[];
+  /**
+   * Optional source LaTeX from OCR (boiling-window theory).
+   * Each entry: `{ id, latex }` with printed equation number when available.
+   */
+  equations?: Array<{ id: string; latex: string }>;
 };

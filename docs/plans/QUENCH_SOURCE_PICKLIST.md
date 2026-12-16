@@ -34,8 +34,8 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 
 | # | Source | Pick | Goes to | Method | Pri | State |
 |---|---|---|---|---|---|---|
-| B1 | Kutateladze (1979), fundamentals of heat-transfer theory, ch. 21 (boiling) | nucleate boiling `α ∼ q^(2/3)` (about 0.6–0.7 power), pressure dependence, critical flux, film boiling (Bromley), bubble departure; single-phase convection chapters | `quenchant-model-parameter` (constants with `ref`) | formulas; text layer of moderate quality, check on page images | H | 🟡 §21.5 located and read, constants not yet taken; **closes gap G6** |
-| B2 | Mikheev (1977), fundamentals of heat transfer | same topics as B1 (cross-check); water property tables | cross-check, water layer | formulas and tables; text layer | M | ⚪ |
+| B1 | Kutateladze (1979), fundamentals of heat-transfer theory, ch. 21–22 (boiling) | nucleate boiling `α ∼ q^(2/3)` (about 0.6–0.7 power), pressure dependence, critical flux `k=0.14` / Zuber `≈0.13`, film boiling β/β₁, Labuntsov bubble `β_*≈3.5` | `quenchant-model-parameter` (constants with `ref`) | formulas; text layer of moderate quality, check on page images | H | ✅ constants promoted (`Kutateladze1979`); **closes gap G6** with B2 |
+| B2 | Mikheev (1977), fundamentals of heat transfer, ch. 4 (boiling) | cross-check B1: α∼q^(2/3), water (4-11), A≈0.14, Bromley 0.62, film-cessation c∈[0.8,1.0], q_cr1≈1.2e6 W/m² | `quenchant-model-parameter` | formulas and tables; text layer | M | ✅ constants promoted (`Mikheev1977`); **closes gap G6** with B1 |
 | B3 | Kutateladze & Borishanskiy (1958), heat-engineering handbook | boiling and convection tables; salt-solution property tables if present | cross-check; property tables | **needs OCR** (no text layer); survey first | M | ⚪ |
 | B4 | Kondratiev (1954), regular thermal regime | `Kn(Bi)`, shape factors `K`, regular-regime formulas | support for effective-HTC inverse sizing | **needs OCR**; formulas | M | ⚪ |
 | B5 | Maniruzzaman & Sisson (2001), bubble dynamics during quenching of steel | regime definitions, dimensionless groups, film-boiling correlation with radiation | `quenchant-model-parameter`; theory text | formulas; page-image check of garbled ones | H | ✅ read; constants for nucleate boiling are **not** in the paper |
@@ -79,7 +79,7 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 | U6 | Primary or handbook source of 1 atm boiling points of CaCl₂ and MgCl₂ solutions (Russian reference books were found by search; authors and edition to be identified) | verification of boiling points | independent examples |
 | U7 | Data for the nitrates: NaNO₃ (partly in A2), KNO₃, Ca(NO₃)₂, Mg(NO₃)₂ — density, viscosity, solubility, boiling | solution registry | gap G4 |
 | U8 | Totten, Lozano & Canale, HTC during quenching of Inconel and AISI 304 cylinders in NaNO₂ solutions | nitrite quenchant, HTC | the pool file is wrong |
-| U9 | Original works behind the boiling constants: Rohsenow (1952), Zuber (1958), Tolubinsky; Labuntsov | confirm B1 constants | gap G6 |
+| U9 | Original works behind the boiling constants: Rohsenow (1952), Zuber (1958), Tolubinsky; Labuntsov | confirm B1/B2 constants already promoted | G6 closed from handbooks; U9 confirms originals |
 | U10 | ISO 9950 and ASTM D6200 (probe and bath definition for cooling-curve tests) | conditions of cooling curves | HEAT_TREATMENT_DATA §4.1 |
 | U11 | Measured thermal conductivity and surface tension of NaCl, CaCl₂, MgCl₂ solutions at high concentration and temperature | gap G5 | no source in the pool |
 

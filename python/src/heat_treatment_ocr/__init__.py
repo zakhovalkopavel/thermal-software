@@ -6,5 +6,6 @@ Refs:
 """
 
 from heat_treatment_ocr.ocr_jobs import OCR_JOBS, PRIORITY_ORDER, OcrJob
+from heat_treatment_ocr.source_formula_index import SourceFormulaIndex
 
-__all__ = ["OCR_JOBS", "PRIORITY_ORDER", "OcrJob"]
+__all__ = ["OCR_JOBS", "PRIORITY_ORDER", "OcrJob", "SourceFormulaIndex"]

@@ -1,0 +1,66 @@
+{
+  "format": {
+    "id": "quenchant-model-parameter",
+    "version": 1
+  },
+  "id": "film_boiling_beta",
+  "parameter": "film_boiling_beta",
+  "quenchantClass": "general",
+  "conditions": "laminar vapor film on vertical plate (21.7.8, 21.7.13–14); α_sum=α_n+α_p (21.7.6)",
+  "confidence": "measured",
+  "basis": {
+    "ref": "Kutateladze1979",
+    "page": 298
+  },
+  "units": {
+    "value": "1"
+  },
+  "rows": [
+    {
+      "role": "betaMin",
+      "value": 0.436
+    },
+    {
+      "role": "betaMax",
+      "value": 0.69
+    },
+    {
+      "role": "beta1Min",
+      "value": 0.5
+    },
+    {
+      "role": "beta1Max",
+      "value": 0.705
+    },
+    {
+      "role": "horizontalCylinderMin",
+      "value": 0.53
+    },
+    {
+      "role": "horizontalCylinderMax",
+      "value": 0.72
+    },
+    {
+      "role": "meanToLocal",
+      "value": 1.3333333333333333
+    }
+  ],
+  "equations": [
+    {
+      "id": "21.7.6",
+      "latex": "\\alpha_{\\text{сум}} = \\alpha_{\\text{н}} + \\alpha_{\\text{п}}"
+    },
+    {
+      "id": "21.7.8",
+      "latex": "\\alpha_x = \\beta \\lambda'' \\sqrt[3]{\\frac{\\varphi r'' g (\\rho' - \\rho'')}{\\mu'' q x}}"
+    },
+    {
+      "id": "21.7.13",
+      "latex": "\\alpha_x = \\beta_1 \\sqrt[4]{\\frac{\\lambda''^* \\varphi r'' g (\\rho' - \\rho'')}{\\mu'' \\Delta T x (1 + \\psi)}}"
+    },
+    {
+      "id": "21.7.14",
+      "latex": "\\bar{\\alpha} = \\frac{4}{3} \\beta_1 \\sqrt[4]{\\frac{\\lambda''^* \\varphi r'' g (\\rho' - \\rho'')}{\\mu'' \\Delta T L (1 + \\psi)}}"
+    }
+  ]
+}
