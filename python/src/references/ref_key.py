@@ -106,3 +106,5 @@ class RefKey(str, Enum):
     RussianPhaseEquilibriaHandbook  = 'RussianPhaseEquilibriaHandbook'  # [91] Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water (1972)
     Conde2014                       = 'Conde2014'  # [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014)
     Kutateladze1979                 = 'Kutateladze1979'  # [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979)
+    KobaskoIq2Salt                  = 'KobaskoIq2Salt'  # [94] Kobasko et al. — Intensive quenching of tools in water salt solutions (IQ-2) (2011)
+    Kobasko2022Powder               = 'Kobasko2022Powder'  # [95] Kobasko — Basics of quench hardening of powder materials and irons (2022)

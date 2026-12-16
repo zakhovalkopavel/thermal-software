@@ -32,7 +32,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `water-salt-solution` | `WaterSaltSolution` | salt file: `T`/`confidence`/`basis`/`units`; `rows[{concentration, density, viscosity, …}]` |
 | `cct-diagram` | `CctDiagram` | steel, composition, austenitising, phases, Ms/Mf, hardnessLabels |
 | `solution-phase-equilibrium` | `SolutionPhaseEquilibrium` | solute, branch, pressure?, series, validRange, model |
-| `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{…}]`; boiling constants also carry `equations[{id, latex}]` from OCR |
+| `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{…}]`; boiling constants also carry `equations[{id, latex}]` from OCR; digitised plots may carry `calibrationError` |
 | `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
 | `solution-property-correlation` | `SolutionPropertyCorrelation` | fitted formula: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
 
@@ -51,7 +51,7 @@ shared/processed/heat-treatment/
   solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
   solution-property-correlations/ # A1 Conde ρ/σ/η/k/cp (LiCl, CaCl₂)
 
-  quenchant-model-parameters/     # B6 / B8 tables + B1/B2 boiling constants (G6)
+  quenchant-model-parameters/     # B6/B8 tables + B7 q_cr1 + B1/B2 boiling (G6)
   cooling-time-tables/            # B10 / B11 / B6 Table 2
 ```
 
@@ -70,6 +70,10 @@ Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
 `nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
 `film_boiling_beta`, `film_boiling_bromley`, `film_boiling_radiation`,
 `bubble_growth_beta` — each with `basis.ref` (`Kutateladze1979` or `Mikheev1977`).
+
+Kobasko model parameters (G7 / D8 closed): `omega_bi`, `shape_factor` (`k_F`),
+`htc_real_to_effective_ratio`, `htc_bath_temperature`, `q_cr1_concentration`
+(B7 Fig.1, digitised NaCl/LiCl vs density), `ms_carbon` (B8 powder Table V).
 
 ## Promoted units (`water-salt-solution`)
 
@@ -127,6 +131,6 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Area | Path |
 |---|---|
 | Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
-| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_boiling_constants`, `parse_conde`, `build`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `build`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
 | Make | `heat-treatment-build`, `heat-treatment-test`, `heat-treatment-ocr-*` |

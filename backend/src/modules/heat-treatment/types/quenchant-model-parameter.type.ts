@@ -24,4 +24,6 @@ export type QuenchantModelParameter = {
    * Each entry: `{ id, latex }` with printed equation number when available.
    */
   equations?: Array<{ id: string; latex: string }>;
+  /** Axis-calibration uncertainty for digitised plots (same keys as ``units``). */
+  calibrationError?: Record<string, number>;
 };

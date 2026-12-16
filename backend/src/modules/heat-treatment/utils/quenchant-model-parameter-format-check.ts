@@ -37,6 +37,46 @@ export class QuenchantModelParameterFormatCheck {
       );
     });
     QuenchantModelParameterFormatCheck.checkEquations(record.equations, issues);
+    QuenchantModelParameterFormatCheck.checkCalibrationError(
+      record.calibrationError,
+      issues,
+    );
+  }
+
+  private static checkCalibrationError(
+    calibrationError: unknown,
+    issues: FormatValidationIssue[],
+  ): void {
+    if (calibrationError === undefined) {
+      return;
+    }
+    if (
+      calibrationError === null ||
+      typeof calibrationError !== 'object' ||
+      Array.isArray(calibrationError)
+    ) {
+      issues.push({
+        path: 'calibrationError',
+        message: 'calibrationError must be an object of numeric uncertainties',
+      });
+      return;
+    }
+    const entries = Object.entries(calibrationError as Record<string, unknown>);
+    if (entries.length === 0) {
+      issues.push({
+        path: 'calibrationError',
+        message: 'calibrationError must list at least one column',
+      });
+      return;
+    }
+    for (const [key, value] of entries) {
+      if (typeof value !== 'number' || Number.isNaN(value) || value < 0) {
+        issues.push({
+          path: `calibrationError.${key}`,
+          message: 'uncertainty must be a non-negative number',
+        });
+      }
+    }
   }
 
   private static checkEquations(

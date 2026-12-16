@@ -32,6 +32,9 @@ class ModelParameterTable:
     label: str
     # Source LaTeX equations from OCR (boiling-window / theory constants).
     equations: tuple[dict[str, str], ...] = ()
+    confidence: str = "measured"
+    # Axis-calibration uncertainty for digitised plots (same units as ``units``).
+    calibration_error: dict[str, float] | None = None
 
 
 def _read(ocr_dir: Path, page: int) -> str:
@@ -52,13 +55,15 @@ def table_to_json(table: ModelParameterTable) -> dict:
         "parameter": table.parameter,
         "quenchantClass": table.quenchant_class,
         "conditions": table.conditions,
-        "confidence": "measured",
+        "confidence": table.confidence,
         "basis": {"ref": table.ref, "page": table.page},
         "units": table.units,
         "rows": table.rows,
     }
     if table.equations:
         out["equations"] = list(table.equations)
+    if table.calibration_error:
+        out["calibrationError"] = dict(table.calibration_error)
     return out
 
 

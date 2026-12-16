@@ -147,8 +147,8 @@ _B8A = OcrJob(
         f"{_Q}/Basics of Quench Process Hardening of Powder Materials "
         "and Irons in Liquid Media (Kobasko)!.pdf"
     ),
-    pages=(3, 5, 6, 8),
-    note="ϑ/τ_nb eqs + cooling curves + worked example",
+    pages=(3, 5, 6, 7, 8),
+    note="ϑ/τ_nb eqs + Table V Ms vs C + cooling curves + worked example",
 )
 _B8B = OcrJob(
     job_id="b8-contemporary-methods",
