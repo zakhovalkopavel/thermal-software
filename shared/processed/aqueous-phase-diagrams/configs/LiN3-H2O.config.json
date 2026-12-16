@@ -12,7 +12,11 @@
     "diagram": "LiN3–H2O (RussianPhaseEquilibriaHandbook)",
     "printedPage": 1,
     "pdfPage": 1,
-    "caption": "Fig. 370 drawn on handbook p. 141; caption p. 141."
+    "caption": "Fig. 370 drawn on handbook p. 141; caption p. 141.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
   },
   "frameSearchBox": [
     96,
@@ -26,7 +30,7 @@
     "x": {
       "component": "LiN3",
       "ticks": [
-        0.0,
+        10.0,
         20.0,
         30.0,
         40.0
@@ -43,20 +47,281 @@
         80.0,
         40.0,
         20.0,
+        0.0,
         -20.0
       ],
       "tickPixels": [
         215.0,
-        529.5492957746479,
-        684.1447368421053,
-        998.453488372093
+        529.2259438809451,
+        684.8363819514877,
+        840.9482574329077,
+        998.2703107110685
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "LiN3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "lin3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        524.0,
+        1180.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "lin3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        651.0,
+        1086.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "lin3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "LiN3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        900.0,
+        69.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "lin3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            200.0,
+            876.0
+          ],
+          "waypoints": [
+            [
+              249.0,
+              902.0
+            ],
+            [
+              295.0,
+              929.0
+            ],
+            [
+              340.0,
+              961.0
+            ],
+            [
+              375.0,
+              990.0
+            ],
+            [
+              381.0,
+              996.0
+            ],
+            [
+              418.0,
+              1035.0
+            ],
+            [
+              455.0,
+              1082.0
+            ],
+            [
+              486.0,
+              1123.0
+            ],
+            [
+              508.0,
+              1154.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "lin3-j1",
+      "to": "lin3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            579.0,
+            1170.0
+          ],
+          "waypoints": [
+            [
+              602.0,
+              1143.0
+            ],
+            [
+              613.0,
+              1130.0
+            ],
+            [
+              639.0,
+              1099.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "LiN3",
+      "from": "lin3-j2",
+      "to": "lin3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            665.0,
+            1046.0
+          ],
+          "waypoints": [
+            [
+              677.0,
+              1006.0
+            ],
+            [
+              689.0,
+              966.0
+            ],
+            [
+              700.0,
+              926.0
+            ],
+            [
+              711.0,
+              886.0
+            ],
+            [
+              723.0,
+              846.0
+            ],
+            [
+              734.0,
+              806.0
+            ],
+            [
+              747.0,
+              766.0
+            ],
+            [
+              758.0,
+              726.0
+            ],
+            [
+              770.0,
+              686.0
+            ],
+            [
+              782.0,
+              646.0
+            ],
+            [
+              794.0,
+              606.0
+            ],
+            [
+              802.0,
+              577.0
+            ],
+            [
+              806.0,
+              566.0
+            ],
+            [
+              818.0,
+              526.0
+            ],
+            [
+              828.0,
+              486.0
+            ],
+            [
+              840.0,
+              446.0
+            ],
+            [
+              852.0,
+              406.0
+            ],
+            [
+              864.0,
+              366.0
+            ],
+            [
+              876.0,
+              326.0
+            ],
+            [
+              884.0,
+              286.0
+            ],
+            [
+              887.0,
+              246.0
+            ],
+            [
+              890.0,
+              206.0
+            ],
+            [
+              893.0,
+              166.0
+            ],
+            [
+              896.0,
+              126.0
+            ],
+            [
+              899.0,
+              86.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

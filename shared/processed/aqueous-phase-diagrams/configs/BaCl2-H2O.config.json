@@ -1,0 +1,190 @@
+{
+  "system": "BaCl2-H2O",
+  "components": [
+    "H2O",
+    "BaCl2"
+  ],
+  "output": "systems/BaCl2-H2O.json",
+  "idPrefix": "bacl2",
+  "source": {
+    "ref": "handbook-crop-BaCl2-H2O",
+    "figure": "Fig. 54",
+    "diagram": "BaCl2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 54 drawn on handbook p. 27; caption p. 28.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    794,
+    1097
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "BaCl2",
+      "ticks": [
+        0.0,
+        3.0
+      ],
+      "tickPixels": [
+        279.1730769230769,
+        599.1960784313726
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        20.0
+      ],
+      "tickPixels": [
+        129.38614398594606,
+        286.35387766314636,
+        442.31342034486033,
+        754.8947396017916
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "BaCl2",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "bacl2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        456.0,
+        966.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "bacl2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "BaCl2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        401.0,
+        953.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "bacl2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            186.0,
+            921.0
+          ],
+          "waypoints": [
+            [
+              241.0,
+              926.0
+            ],
+            [
+              282.0,
+              931.0
+            ],
+            [
+              304.0,
+              934.0
+            ],
+            [
+              327.0,
+              937.0
+            ],
+            [
+              369.0,
+              945.0
+            ],
+            [
+              408.0,
+              954.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "BaCl2",
+      "from": "bacl2-j1",
+      "to": "bacl2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            444.0,
+            963.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "bacl2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            185.0,
+            89.0
+          ],
+          "waypoints": [
+            [
+              195.0,
+              89.0
+            ],
+            [
+              225.0,
+              89.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

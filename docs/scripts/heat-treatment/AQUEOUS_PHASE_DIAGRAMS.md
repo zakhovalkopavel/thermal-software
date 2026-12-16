@@ -1,8 +1,8 @@
 # Aqueous salt–water phase diagrams (A3)
 
 Digitise **H₂O–salt** diagrams from Kirgintsev et al. (1972) with the **same
-binary pipeline** as melts (`pd-calibrate` / `pd-extract`). With `curveFit`,
-the curve pixels are kept and reduced to anchors and fitted spans
+binary pipeline** as melts (`pd-calibrate` / `pd-extract`). Binary extraction
+keeps the curve pixels and reduces them to anchors and fitted spans
 ([curve construction](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md)).
 Review in the **source-extractor** UI. Confirm writes the reviewed system to
 `systems/<system>.json`, including `liquidus[].points` and `liquidus[].fits`
@@ -32,7 +32,7 @@ ticks together. A tick whose neighbour gaps are both much shorter than the
 modal spacing is dropped, and a pair more than 6 px off the straight line is
 dropped. Composition ticks prefer bottom-edge ink; when that edge is empty
 they use bottom OCR labels, then the top edge. An OCR value that breaks the
-modal step (e.g. 65 on a 0/20/40 scale) is dropped. A split minus stays with
+modal step (e.g. 65 on a 0/20/40 scale) is dropped. A composition reading outside 0–100 wt% is dropped, a clipped digit (0 or 2 where another read of that tick is 20) keeps the longer value, and a point past the composition axis is stored on 0% or 100% at the same temperature. A split minus stays with
 its number, so `−20` is negative. A labeled line that crosses the frame is
 kept as a tick. Analyze keeps the crop and rebuilds the binary config, axes,
 and curve seeds from that crop. Hand Seed stores the clicked points and a
@@ -46,7 +46,7 @@ In the source-extractor Diagrams UI, **Seed** on Water–salt is **Freezing | Bo
 writes `phase: "boiling"`. **Delete** removes the selected liquidus branch
 (`POST …/liquidus/delete`; guest drafts apply the same removal locally).
 The diagram opens fitted to the canvas, so every invariant and anchor is on
-screen. Click a liquidus handle to select that anchor. The side panel shows that point id, its temperature, and its composition (`L0.0` is liquidus branch 0, anchor 0). The canvas marks the selected point with its temperature. The canvas draws a temperature ruler every 10 °C. **Correct tick** takes a temperature and an axis wt% (0% salt is 100% H2O; use another percent when the plot does not start at pure water). The click is that point on the leaned axis: both the temperature scale and the composition scale shift together. 0 °C also sets L0.0 there, and 100 °C sets the boiling end on that axis. Click a freezing section to select the whole connected freezing curve.
+screen. Click a liquidus handle to select that anchor. The side panel shows that point id, its temperature, and its composition (`L0.0` is liquidus branch 0, anchor 0). The canvas marks the selected point with its temperature. The canvas draws a temperature ruler on the same interval as the printed ticks (10 °C, 20 °C, 50 °C, 100 °C, or whatever the plate uses), and only inside the plot frame. **Correct tick** takes a temperature and an axis wt% (0% salt is 100% H2O; use another percent when the plot does not start at pure water). The click is that point on the leaned axis: both the temperature scale and the composition scale shift together. 0 °C also sets L0.0 there, and 100 °C sets the boiling end on that axis. Click a freezing section to select the whole connected freezing curve.
 A freezing or boiling section ends on the same point where the next section starts. That junction and its invariant are one point, so the curve includes the invariant. Anchors within 4 px share one coordinate. Moving a point onto another point merges them and the status names that point. A section left with one anchor after that merge is removed, and Confirm writes the remaining fitted spans. A temperature read from the plot is stored and shown to 0.1 °C. Deleting a section end that belongs to a named junction keeps the section and refits it onto that junction.
 Delete, or click the selected curve again, removes that freezing curve. A rectangle selection
 deletes every selected invariant and liquidus vertex in one step. Admin deletes

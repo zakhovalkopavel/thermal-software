@@ -10,7 +10,7 @@ import numpy as np
 from source_extract.diagrams.models.binary_extraction import BinaryExtraction
 from source_extract.diagrams.models.calibration_result import CalibrationResult
 from phase_diagrams.nbs.composition_converter import convert_composition
-from phase_diagrams.builders.binary_liquidus_builder import build_fitted_liquidus
+from phase_diagrams.builders.binary_liquidus_builder import fit_liquidus_segments
 from source_extract.diagrams.tracing.curve_sampler import sample_curve
 from source_extract.diagrams.tracing.curve_point_extract import extract_curve_points
 from source_extract.diagrams.tracing.curve_tracer import trace_path
@@ -31,6 +31,7 @@ from source_extract.diagrams.models.traced_curve import TracedCurve
 from source_extract.diagrams.detection.vertical_line_detector import detect_vertical_lines
 from phase_diagrams.cli.extract_progress import extract_progress
 from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
+from aqueous_phase_diagrams.composition_bounds import CompositionBounds
 
 _KEY_ORDER = (
     "system", "components", "units", "source", "variantChoice", "nbsCrossCheck", "digitization",
@@ -157,6 +158,8 @@ def build_binary_system(
         pinned = water.pinned_end(phase, float(temperature), water_wt, on_water_axis)
         if pinned is not None:
             x_value, temperature = pinned
+        x_value = CompositionBounds().project(x_value)
+        if pinned is not None:
             pixel = cal.to_pixel(float(x_value), float(temperature))
             end_refs[f"end:{phase}"] = _Reference(x_value, temperature, pixel, None, f"{phase} melting point")
             continue
@@ -237,6 +240,7 @@ def build_binary_system(
     compositions: dict[str, float] = {}
     for spec in config.invariants:
         composition, composition_text = _composition(spec, config, drawn, stoichiometric, review)
+        composition = CompositionBounds().project(composition)
         compositions[spec.id] = composition
         refs[spec.id] = _Reference(float(composition), temperatures[spec.id], junctions[spec.id], drawn.get(spec.id), spec.id)
         if spec.type == "monotectic":
@@ -245,6 +249,7 @@ def build_binary_system(
             if second is None:
                 second = round(second_drawn, 1)
                 review.append(ReviewItem("unlabelled", f"{spec.id}:second", f"second liquid not labelled; digitized {second} wt% {x_name}"))
+            second = CompositionBounds().project(second)
             compositions[f"{spec.id}:second"] = second
             refs[f"{spec.id}:second"] = _Reference(float(second), temperatures[spec.id], junctions[f"{spec.id}:second"], second_drawn, f"{spec.id}:second")
 
@@ -257,7 +262,7 @@ def build_binary_system(
     segment_notes: list[str] = []
     for branch_index, branch in enumerate(config.liquidus):
         points: list[list[float]] = []
-        branch_pixels: list[tuple[float, float]] = []
+        spans: list[tuple] = []
         for segment_index, segment in enumerate(branch.resolved_segments()):
             start, end = refs[segment.from_ref], refs[segment.to_ref]
             label = f"{branch.phase} {segment.from_ref}→{segment.to_ref}"
@@ -267,7 +272,7 @@ def build_binary_system(
                 curves.append(curve)
                 traced = [cal.to_data(px, py) for px, py in curve.pixels]
                 curve.points = traced
-                branch_pixels.extend(curve.pixels if not branch_pixels else curve.pixels[1:])
+                span_pixels = list(curve.pixels)
                 for ref_id in (segment.from_ref, segment.to_ref):
                     traced_data.setdefault(ref_id, []).extend(traced)
                 if curve.gap_px > _TRACE_GAP_PX:
@@ -279,23 +284,33 @@ def build_binary_system(
                 traced = [cal.to_data(*start_px), cal.to_data(*end_px)] if config.curve_fit else [
                     (start.label_wt, start.temperature), (end.label_wt, end.temperature)
                 ]
-                branch_pixels.extend([start_px, end_px] if not branch_pixels else [end_px])
+                span_pixels = [start_px, end_px]
                 grid = branch.grid
                 segment_notes.append(
                     f"The {branch.phase} branch is a straight segment between {_ref_text(segment.from_ref)} and {_ref_text(segment.to_ref)}"
                 )
             else:
                 traced = [(start.label_wt, start.temperature), (end.label_wt, start.temperature)]
-                branch_pixels.extend(
-                    [cal.to_pixel(start.label_wt, start.temperature), cal.to_pixel(end.label_wt, start.temperature)]
-                    if not branch_pixels else [cal.to_pixel(end.label_wt, start.temperature)]
-                )
+                span_pixels = [
+                    cal.to_pixel(start.label_wt, start.temperature),
+                    cal.to_pixel(end.label_wt, start.temperature),
+                ]
                 grid = branch.grid
                 segment_notes.append(
                     f"the {branch.phase} branch is flat at the {_ref_text(segment.from_ref)} temperature between "
                     f"{_fmt(start.label_wt)} and {_fmt(end.label_wt)} wt% {x_name}"
                 )
             if config.curve_fit:
+                spans.append((
+                    span_pixels,
+                    (start.label_wt, start.temperature),
+                    (end.label_wt, end.temperature),
+                    label,
+                    water.curve_pin(segment.from_ref, water_wt, on_water_axis, start.temperature)
+                    or (start.label_wt, start.temperature),
+                    water.curve_pin(segment.to_ref, water_wt, on_water_axis, end.temperature)
+                    or (end.label_wt, end.temperature),
+                ))
                 continue
             sample = sample_curve(
                 traced, grid, (start.label_wt, start.temperature), (end.label_wt, end.temperature),
@@ -318,17 +333,8 @@ def build_binary_system(
             "status": "extracted",
         }
         if config.curve_fit:
-            start_ref, end_ref = refs[branch.from_ref], refs[branch.to_ref]
             extract_progress(f"fitting {branch.phase} {branch.from_ref}→{branch.to_ref}")
-            fitted, fit_review = build_fitted_liquidus(
-                branch_pixels, cal,
-                (start_ref.label_wt, start_ref.temperature) if config.axis_pointers else cal.to_data(*start_ref.pixel),
-                (end_ref.label_wt, end_ref.temperature) if config.axis_pointers else cal.to_data(*end_ref.pixel),
-                f"{branch.phase} {branch.from_ref}→{branch.to_ref}",
-                water.curve_pin(branch.from_ref, water_wt, on_water_axis, start_ref.temperature),
-                water.curve_pin(branch.to_ref, water_wt, on_water_axis, end_ref.temperature),
-                trace_mask,
-            )
+            fitted, fit_review = fit_liquidus_segments(spans, cal, trace_mask)
             review.extend(fit_review)
             entry["points"] = fitted.points
             entry["fits"] = fitted.fits
@@ -342,7 +348,7 @@ def build_binary_system(
             log.append(summary)
             extract_progress(summary)
         else:
-            entry["points"] = [[_round_wt(p[0]), p[1]] for p in points]
+            entry["points"] = [[_round_wt(CompositionBounds().project(p[0])), p[1]] for p in points]
         liquidus.append(entry)
 
     # invariant points
@@ -475,7 +481,7 @@ def _composition(spec: InvariantSpec, config: DiagramConfig, drawn, stoichiometr
 
 
 def _liquid(config: DiagramConfig, composition: float) -> dict[str, float]:
-    x = round(float(composition), 1)
+    x = round(CompositionBounds().project(composition), 1)
     values = {config.x_component: x, config.other_component: round(100.0 - x, 1)}
     return {c: values[c] for c in config.components}
 

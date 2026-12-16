@@ -19,6 +19,7 @@ from PIL import Image
 from aqueous_phase_diagrams.constants.handbook_axes import FRAME_PAD_PX
 from aqueous_phase_diagrams.handbook_axis_ends import HandbookAxisEnds
 from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
+from aqueous_phase_diagrams.handbook_composition_scale import HandbookCompositionScale
 from aqueous_phase_diagrams.handbook_axis_levels import HandbookAxisLevels
 from aqueous_phase_diagrams.handbook_axis_ticks import HandbookAxisTicks
 from aqueous_phase_diagrams.handbook_axis_words import HandbookAxisWords
@@ -140,13 +141,13 @@ class AqueousConfigWriter:
         corners: dict[str, tuple[float, float]],
         ticks: dict[str, list[float]],
     ) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
-        choices: list[tuple[list[tuple[float, float]], list[tuple[float, float]]]] = []
+        found: list[tuple[int, list[tuple[float, float]], list[tuple[float, float]]]] = []
         errors: list[str] = []
         sources = [words]
         if self._read_words == self._labels.words:
             sources.insert(0, self._tick_ocr.words(image, corners, ticks))
             sources.insert(0, self._tick_ocr.strip_words(image, corners, ticks) + words)
-        for source in sources:
+        for index, source in enumerate(sources):
             try:
                 self._labels.axis_ticks(source, corners, ticks)
                 pairs = self._labels.axis_pairs(source, corners, ticks)
@@ -154,13 +155,19 @@ class AqueousConfigWriter:
                 if len(y_pairs) < 2:
                     raise ValueError("y axis labels do not form a scale")
                 self._ends.check(source, corners, pairs[0])
-                choices.append((pairs[0], y_pairs))
+                found.append((index, pairs[0], y_pairs))
             except ValueError as exc:
                 errors.append(str(exc))
-        if not choices:
+        if not found:
             raise ValueError("; ".join(errors) or "axis labels do not form a scale")
-        choices.sort(key=lambda item: len(item[0]) + len(item[1]), reverse=True)
-        return choices[0]
+        # Tick-window reads, then the bottom strip, then the page. The first wins a tie.
+        rank = {1: 0, 0: 1, 2: 2}
+        found.sort(key=lambda item: rank.get(item[0], item[0]))
+        x_pairs = HandbookCompositionScale().choose([item[1] for item in found])
+        if len(x_pairs) < 2:
+            raise ValueError("x axis labels do not form a scale")
+        y_pairs = max((item[2] for item in found), key=len)
+        return x_pairs, y_pairs
 
     def _scale_ticks(
         self,
