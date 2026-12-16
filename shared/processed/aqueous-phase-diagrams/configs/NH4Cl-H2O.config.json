@@ -41,26 +41,441 @@
     "y": {
       "ticks": [
         120.0,
-        100.0,
         80.0,
         60.0,
         40.0,
         20.0
       ],
       "tickPixels": [
-        88.0,
-        215.0,
-        364.0,
-        519.0,
-        678.4727272727273,
-        833.5918367346939
+        53.5,
+        365.0191332528111,
+        519.9615574952354,
+        677.7411643748424,
+        833.6483849534914
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NH4Cl",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh4cl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        411.0,
+        1107.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nh4cl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        851.0,
+        132.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh4cl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        816.0,
+        101.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh4cl-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NH4Cl"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        148.0,
+        90.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nh4cl-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            196.0,
+            1013.0
+          ],
+          "waypoints": [
+            [
+              242.0,
+              1030.0
+            ],
+            [
+              289.0,
+              1048.0
+            ],
+            [
+              299.0,
+              1053.0
+            ],
+            [
+              302.0,
+              1055.0
+            ],
+            [
+              383.0,
+              1092.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh4cl-j1",
+      "to": "nh4cl-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            446.0,
+            1083.0
+          ],
+          "waypoints": [
+            [
+              464.0,
+              1043.0
+            ],
+            [
+              482.0,
+              1003.0
+            ],
+            [
+              500.0,
+              963.0
+            ],
+            [
+              517.0,
+              923.0
+            ],
+            [
+              534.0,
+              883.0
+            ],
+            [
+              551.0,
+              843.0
+            ],
+            [
+              568.0,
+              803.0
+            ],
+            [
+              585.0,
+              763.0
+            ],
+            [
+              601.0,
+              723.0
+            ],
+            [
+              618.0,
+              683.0
+            ],
+            [
+              634.0,
+              643.0
+            ],
+            [
+              641.0,
+              628.0
+            ],
+            [
+              652.0,
+              604.0
+            ],
+            [
+              670.0,
+              564.0
+            ],
+            [
+              686.0,
+              524.0
+            ],
+            [
+              701.0,
+              484.0
+            ],
+            [
+              715.0,
+              444.0
+            ],
+            [
+              730.0,
+              404.0
+            ],
+            [
+              745.0,
+              364.0
+            ],
+            [
+              761.0,
+              324.0
+            ],
+            [
+              775.0,
+              284.0
+            ],
+            [
+              793.0,
+              244.0
+            ],
+            [
+              813.0,
+              204.0
+            ],
+            [
+              834.0,
+              164.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh4cl-j2",
+      "to": "nh4cl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            855.0,
+            114.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "NH4Cl",
+      "from": "nh4cl-j3",
+      "to": "nh4cl-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            774.0,
+            100.0
+          ],
+          "waypoints": [
+            [
+              734.0,
+              99.0
+            ],
+            [
+              694.0,
+              98.0
+            ],
+            [
+              654.0,
+              98.0
+            ],
+            [
+              614.0,
+              97.0
+            ],
+            [
+              574.0,
+              96.0
+            ],
+            [
+              534.0,
+              95.0
+            ],
+            [
+              494.0,
+              94.0
+            ],
+            [
+              481.0,
+              94.0
+            ],
+            [
+              454.0,
+              94.0
+            ],
+            [
+              414.0,
+              93.0
+            ],
+            [
+              374.0,
+              92.0
+            ],
+            [
+              334.0,
+              92.0
+            ],
+            [
+              294.0,
+              91.0
+            ],
+            [
+              254.0,
+              90.0
+            ],
+            [
+              214.0,
+              90.0
+            ],
+            [
+              174.0,
+              90.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "nh4cl-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            195.0,
+            207.0
+          ],
+          "waypoints": [
+            [
+              235.0,
+              205.0
+            ],
+            [
+              275.0,
+              201.0
+            ],
+            [
+              315.0,
+              196.0
+            ],
+            [
+              355.0,
+              192.0
+            ],
+            [
+              395.0,
+              187.0
+            ],
+            [
+              435.0,
+              181.0
+            ],
+            [
+              475.0,
+              175.0
+            ],
+            [
+              515.0,
+              170.0
+            ],
+            [
+              532.0,
+              168.0
+            ],
+            [
+              555.0,
+              164.0
+            ],
+            [
+              595.0,
+              159.0
+            ],
+            [
+              635.0,
+              153.0
+            ],
+            [
+              675.0,
+              147.0
+            ],
+            [
+              715.0,
+              140.0
+            ],
+            [
+              755.0,
+              134.0
+            ],
+            [
+              795.0,
+              125.0
+            ],
+            [
+              835.0,
+              113.0
+            ],
+            [
+              875.0,
+              102.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

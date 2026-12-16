@@ -20,6 +20,7 @@ from aqueous_phase_diagrams.aqueous_stroke_walk import AqueousStrokeWalk
 from aqueous_phase_diagrams.constants.aqueous_curves import WAYPOINT_STEP_PX
 from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
 from aqueous_phase_diagrams.handbook_axis_labels import HandbookAxisLabels
+from aqueous_phase_diagrams.handbook_figure_index import HandbookFigureIndex
 from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
 from source_extract.diagrams.builders.binary_calibrator import calibrate_binary
 from source_extract.diagrams.config.diagram_config import DiagramConfig
@@ -38,6 +39,7 @@ class AqueousCurveSeeder:
         work_dir: Path,
         dataset_dir: Path,
         read_words: WordReader | None = None,
+        index_path: Path | None = None,
     ) -> None:
         self._crops = crop_dir
         self._work = work_dir
@@ -45,6 +47,9 @@ class AqueousCurveSeeder:
         self._walk = AqueousStrokeWalk()
         self._labels = AqueousPhaseLabels()
         self._read_words = read_words or HandbookAxisLabels().words
+        self._index = HandbookFigureIndex(
+            index_path or work_dir.parent / "a3-solubility-handbook" / "figure-index.json"
+        )
 
     def ensure(self, system_id: str) -> None:
         """Seed an empty config. Leave a config that already has liquidus branches."""
@@ -64,11 +69,18 @@ class AqueousCurveSeeder:
         config = DiagramConfig.from_dict(config_data, name=system_id)
         calibration = calibrate_binary(mask, config)
         words = self._read_words(image)
-        freezing, boiling = self._walk.paths(mask, calibration.frame, calibration.calibration, words)
         formula = str(config_data["components"][1])
+        allow_boiling = self._allow_boiling(config_data, formula)
+        freezing, boiling = self._walk.paths(
+            mask,
+            calibration.frame,
+            calibration.calibration,
+            words,
+            allow_boiling=allow_boiling,
+        )
         surya = self._surya(system_id, config_data)
         pieces = self._walk.segments(freezing)
-        return self._seeded(
+        seeded = self._seeded(
             config_data,
             calibration.calibration,
             calibration.frame,
@@ -78,6 +90,22 @@ class AqueousCurveSeeder:
             formula,
             surya,
         )
+        source = dict(seeded.get("source") or {})
+        if allow_boiling is not None:
+            source["hasBoiling"] = allow_boiling
+        seeded["source"] = source
+        return seeded
+
+    def _allow_boiling(self, data: dict[str, Any], formula: str) -> bool | None:
+        source = data.get("source") or {}
+        if "hasBoiling" in source:
+            return bool(source["hasBoiling"])
+        figure_text = str(source.get("figure") or "")
+        try:
+            figure = HandbookAxisLabels().figure_number(figure_text)
+        except ValueError:
+            return None
+        return self._index.has_boiling(figure, formula)
 
     def _seeded(
         self,

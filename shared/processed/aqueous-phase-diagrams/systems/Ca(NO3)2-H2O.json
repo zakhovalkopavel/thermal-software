@@ -1,0 +1,891 @@
+{
+  "system": "Ca(NO3)2-H2O",
+  "components": [
+    "H2O",
+    "Ca(NO3)2"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% Ca(NO3)2, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-Ca(NO3)2-H2O",
+    "figure": "Fig. 400",
+    "diagram": "Ca(NO3)2\u2013H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 400 drawn on handbook p. 154; caption p. 152."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (1393 \u00d7 2638 px), full page coordinates",
+    "calibration": "x: mass% Ca(NO3)2 ticks 20.0\u2192363.5, 40.0\u2192606, 50.0\u2192847, 80.0\u21921086.5 (piecewise linear); y: ticks \u00b0C 140.0\u2192182, 120.0\u2192418, 100.0\u2192656.5, 60.0\u21921130.5, 40.0\u21921367.5, 20.0\u21921601.5, 0.0\u21921831.5; scan rotation: frame bottom +1.8 px over 723 px, left frame dx/dy = -0.0020",
+    "axes": {
+      "x": {
+        "values": [
+          20.0,
+          40.0,
+          50.0,
+          80.0
+        ],
+        "pixels": [
+          363.49122807017545,
+          605.8196721311475,
+          847.0555555555555,
+          1086.7254901960785
+        ]
+      },
+      "y": {
+        "values": [
+          140.0,
+          120.0,
+          100.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0
+        ],
+        "pixels": [
+          182.13127362946636,
+          418.0919540229885,
+          656.3851131759184,
+          1130.6808319270706,
+          1367.4622700905275,
+          1601.5311935448249,
+          1831.65
+        ]
+      },
+      "bottomSlope": 0.0025457939141739845,
+      "leftSlope": -0.0019786606686344375,
+      "refPixel": [
+        123.00813491960459,
+        2305.1158808700943
+      ],
+      "xComponent": "Ca(NO3)2",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% Ca(NO3)2): 41.4 / '41.4', 61.6 / '61.6', 66.1 / '66.1', 70.3 / '70.3', 74.0 / '74', 71.5 / '71.5', 74.1 / '74.1'.",
+    "confirmedAt": "2026-12-16T00:50:42.216269+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Ca(NO3)2",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "cano32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -29.1,
+      "liquid_wt": {
+        "Ca(NO3)2": 41.38,
+        "H2O": 58.62
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 41.4",
+          "pixel": [
+            639.4,
+            2167.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cano32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 41.7,
+      "liquid_wt": {
+        "Ca(NO3)2": 66.36,
+        "H2O": 33.64
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 61.6",
+          "pixel": [
+            979.6,
+            1349.1
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano32-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 41.7,
+      "liquid_wt": {
+        "Ca(NO3)2": 66.36,
+        "H2O": 33.64
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 66.1",
+          "pixel": [
+            979.6,
+            1349.1
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano32-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 50,
+      "liquid_wt": {
+        "H2O": 29.7,
+        "Ca(NO3)2": 70.3
+      },
+      "status": "extracted",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 70.3",
+          "pixel": [
+            1011,
+            1255
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano32-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 51,
+      "liquid_wt": {
+        "H2O": 26.0,
+        "Ca(NO3)2": 74.0
+      },
+      "status": "extracted",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 74.0",
+          "pixel": [
+            1041,
+            1236
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano32-j6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 49.7,
+      "liquid_wt": {
+        "Ca(NO3)2": 76.36,
+        "H2O": 23.64
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 71.5",
+          "pixel": [
+            1059.7,
+            1254.5
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano32-j7",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ca(NO3)2"
+      ],
+      "temperature_C": 51.7,
+      "liquid_wt": {
+        "Ca(NO3)2": 77.83,
+        "H2O": 22.17
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO3)2-H2O",
+          "figure": "Fig. 400",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO3)2); drawn junction at 74.1",
+          "pixel": [
+            1071.5,
+            1230.9
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "cano32-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          40.0,
+          -24.7
+        ],
+        [
+          41.4,
+          -29.1
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.04406719071485883,
+            -0.014335820232128529
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            40.0,
+            -24.7
+          ],
+          "maxDeviation_px": 5.9336587197844315
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            101.0142857142859,
+            -3.1428571428571477
+          ],
+          "from": [
+            40.0,
+            -24.7
+          ],
+          "to": [
+            41.4,
+            -29.1
+          ],
+          "maxDeviation_px": 2.5719186296296948
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano32-j1",
+      "to": "cano32-j2",
+      "status": "extracted",
+      "points": [
+        [
+          41.4,
+          -29.1
+        ],
+        [
+          44.0,
+          -9.4
+        ],
+        [
+          47.4,
+          15.9
+        ],
+        [
+          49.7,
+          28.2
+        ],
+        [
+          49.9,
+          29
+        ],
+        [
+          50.4,
+          29.8
+        ],
+        [
+          51.7,
+          31.5
+        ],
+        [
+          60.5,
+          40.8
+        ],
+        [
+          64.0,
+          42.9
+        ],
+        [
+          65.7,
+          42.6
+        ],
+        [
+          66.4,
+          41.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -342.7846153846153,
+            7.576923076923074
+          ],
+          "from": [
+            41.4,
+            -29.1
+          ],
+          "to": [
+            44.0,
+            -9.4
+          ],
+          "maxDeviation_px": 2.924956592155896
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -336.8117647058825,
+            7.441176470588239
+          ],
+          "from": [
+            44.0,
+            -9.4
+          ],
+          "to": [
+            47.4,
+            15.9
+          ],
+          "maxDeviation_px": 3.2629374236461137
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -1912.5569836207442,
+            74.38635669308842,
+            -0.711004434666652
+          ],
+          "from": [
+            47.4,
+            15.9
+          ],
+          "to": [
+            49.7,
+            28.2
+          ],
+          "maxDeviation_px": 1.2568681269475002
+        },
+        {
+          "kind": "parametric",
+          "degree": 1,
+          "x": [
+            49.7,
+            0.19999999999999574
+          ],
+          "y": [
+            28.2,
+            0.8000000000000007
+          ],
+          "from": [
+            49.7,
+            28.2
+          ],
+          "to": [
+            49.9,
+            29.0
+          ],
+          "maxDeviation_px": 0.29150015831854653
+        },
+        {
+          "kind": "parametric",
+          "degree": 1,
+          "x": [
+            49.9,
+            0.5
+          ],
+          "y": [
+            29.0,
+            0.8000000000000007
+          ],
+          "from": [
+            49.9,
+            29.0
+          ],
+          "to": [
+            50.4,
+            29.8
+          ],
+          "maxDeviation_px": 1.8549511019285059
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -36.10769230769206,
+            1.3076923076923028
+          ],
+          "from": [
+            50.4,
+            29.8
+          ],
+          "to": [
+            51.7,
+            31.5
+          ],
+          "maxDeviation_px": 1.8916656482797654
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -111.44529185536825,
+            4.224532185422037,
+            -0.02823274513015914
+          ],
+          "from": [
+            51.7,
+            31.5
+          ],
+          "to": [
+            60.5,
+            40.8
+          ],
+          "maxDeviation_px": 1.303577272655298
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -448.761368950656,
+            15.174132343583851,
+            -0.11706130396452892
+          ],
+          "from": [
+            60.5,
+            40.8
+          ],
+          "to": [
+            64.0,
+            42.9
+          ],
+          "maxDeviation_px": 1.2401909856560474
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            54.1941176470587,
+            -0.17647058823529216
+          ],
+          "from": [
+            64.0,
+            42.9
+          ],
+          "to": [
+            65.7,
+            42.6
+          ],
+          "maxDeviation_px": 1.1512264299955248
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            127.0714285714281,
+            -1.2857142857142785
+          ],
+          "from": [
+            65.7,
+            42.6
+          ],
+          "to": [
+            66.4,
+            41.7
+          ],
+          "maxDeviation_px": 1.3852271493547528
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano32-j3",
+      "to": "cano32-j4",
+      "status": "extracted",
+      "points": [
+        [
+          66.4,
+          41.7
+        ],
+        [
+          70.3,
+          49.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            189.13819429750086,
+            -5.821972522806661,
+            0.06903142803946016
+          ],
+          "from": [
+            66.4,
+            41.7
+          ],
+          "to": [
+            70.3,
+            49.7
+          ],
+          "maxDeviation_px": 2.1400510833875472
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano32-j4",
+      "to": "cano32-j5",
+      "status": "extracted",
+      "points": [
+        [
+          70.3,
+          49.7
+        ],
+        [
+          74.0,
+          51.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -695.3000218189829,
+            20.254196906785445,
+            -0.13736496517223157
+          ],
+          "from": [
+            70.3,
+            49.7
+          ],
+          "to": [
+            74.0,
+            51.3
+          ],
+          "maxDeviation_px": 0.4248810833196407
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano32-j5",
+      "to": "cano32-j6",
+      "status": "extracted",
+      "points": [
+        [
+          74.0,
+          51.3
+        ],
+        [
+          75.3,
+          50.8
+        ],
+        [
+          76.4,
+          49.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            79.76153846153852,
+            -0.38461538461538547
+          ],
+          "from": [
+            74.0,
+            51.3
+          ],
+          "to": [
+            75.3,
+            50.8
+          ],
+          "maxDeviation_px": 0.8126922204979523
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            126.09999999999903,
+            -0.9999999999999871
+          ],
+          "from": [
+            75.3,
+            50.8
+          ],
+          "to": [
+            76.4,
+            49.7
+          ],
+          "maxDeviation_px": 1.8580472820740754
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "Ca(NO3)2",
+      "from": "cano32-j6",
+      "to": "cano32-j7",
+      "status": "extracted",
+      "points": [
+        [
+          76.4,
+          49.7
+        ],
+        [
+          77.8,
+          51.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -8402.76633795747,
+            217.87503785840448,
+            -1.4036735825540403
+          ],
+          "from": [
+            76.4,
+            49.7
+          ],
+          "to": [
+            77.8,
+            51.7
+          ],
+          "maxDeviation_px": 3.5429145318280204
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "cano32-j7",
+      "status": "extracted",
+      "points": [
+        [
+          78.5,
+          143.1
+        ],
+        [
+          77.8,
+          51.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -10106.7571428571,
+            130.57142857142802
+          ],
+          "from": [
+            78.5,
+            143.1
+          ],
+          "to": [
+            77.8,
+            51.7
+          ],
+          "maxDeviation_px": 2.4867985709441647
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": null,
+      "to": null,
+      "status": "extracted",
+      "points": [
+        [
+          0.2,
+          100
+        ],
+        [
+          40.4,
+          106.5
+        ],
+        [
+          49.8,
+          116.1
+        ],
+        [
+          78.5,
+          143.1
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            99.98084778165037,
+            0.09543470337910799,
+            0.0016319418450603262
+          ],
+          "from": [
+            0.2,
+            100.0
+          ],
+          "to": [
+            40.4,
+            106.5
+          ],
+          "maxDeviation_px": 4.803291062351199
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            165.52299329645518,
+            -3.474671360616175,
+            0.049844212376506165
+          ],
+          "from": [
+            40.4,
+            106.5
+          ],
+          "to": [
+            49.8,
+            116.1
+          ],
+          "maxDeviation_px": 4.90112506175822
+        },
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            -268.42784069306134,
+            4.102391027015404,
+            -0.011726188518720839
+          ],
+          "from": [
+            49.8,
+            116.1
+          ],
+          "to": [
+            78.5,
+            143.1
+          ],
+          "maxDeviation_px": 5.882606520163333
+        }
+      ],
+      "construction": "stroke",
+      "notes": "user-seeded boiling branch"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-Ca(NO3)2-H2O",
+    "figure": "Fig. 400",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -27 (digitized) at 41.4, 42 (digitized) at 61.6, 43 (digitized) at 66.1, 50 (digitized) at 70.3, 51 (digitized) at 74, 55 (digitized) at 71.5, 53 (digitized) at 74.1, 100.0)."
+  }
+}

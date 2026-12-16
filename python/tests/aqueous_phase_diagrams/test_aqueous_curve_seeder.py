@@ -203,6 +203,72 @@ def test_existing_liquidus_seeds_stay(tmp_path: Path) -> None:
     assert kept["liquidus"][0]["to"] == "kept"
 
 
+def _guide_only_plate() -> Image.Image:
+    """Ice + salt stroke plus a flat mid-T horizontal guide (false boiling)."""
+    image = Image.new("L", (520, 560), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((70, 40, 470, 460), outline=0, width=3)
+    for x in (150, 250, 350):
+        draw.line((x, 448, x, 460), fill=0, width=2)
+    for y in (120, 220, 320, 400):
+        draw.line((70, y, 82, y), fill=0, width=2)
+    draw.line((78, 330, 230, 410), fill=0, width=3)
+    draw.line((230, 410, 360, 200), fill=0, width=3)
+    draw.line((78, 220, 400, 220), fill=0, width=3)
+    return image
+
+
+def test_index_flag_blocks_false_boiling_seed(tmp_path: Path) -> None:
+    crops = tmp_path / "crops"
+    crops.mkdir()
+    _guide_only_plate().save(crops / "Salt-H2O.png")
+    dataset = tmp_path / "dataset"
+    (dataset / "configs").mkdir(parents=True)
+    data = _config()
+    data["system"] = "Salt-H2O"
+    data["components"] = ["H2O", "Salt"]
+    data["source"] = {
+        "figure": "Fig. 478",
+        "caption": "Fig. 478 drawn on handbook p. 191",
+        "hasBoiling": False,
+    }
+    (dataset / "configs" / "Salt-H2O.config.json").write_text(json.dumps(data), encoding="utf-8")
+    seeded = AqueousCurveSeeder(
+        crop_dir=crops,
+        work_dir=tmp_path / "work",
+        dataset_dir=dataset,
+        read_words=lambda _image: [],
+    ).build("Salt-H2O")
+    phases = [branch["phase"] for branch in seeded["liquidus"]]
+    assert "boiling" not in phases
+    assert "boiling" not in seeded["endMembers"]
+    assert seeded["source"]["hasBoiling"] is False
+
+
+def test_flat_axis_guide_is_not_seeded_as_boiling(tmp_path: Path) -> None:
+    crops = tmp_path / "crops"
+    crops.mkdir()
+    image = Image.new("L", (520, 560), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((70, 40, 470, 460), outline=0, width=3)
+    for y in (120, 220, 320, 400):
+        draw.line((70, y, 82, y), fill=0, width=2)
+    draw.line((78, 330, 230, 410), fill=0, width=3)
+    draw.line((230, 410, 360, 200), fill=0, width=3)
+    draw.line((78, 200, 420, 200), fill=0, width=3)
+    image.save(crops / "NaCl-H2O.png")
+    dataset = tmp_path / "dataset"
+    (dataset / "configs").mkdir(parents=True)
+    (dataset / "configs" / "NaCl-H2O.config.json").write_text(json.dumps(_config()), encoding="utf-8")
+    seeded = AqueousCurveSeeder(
+        crop_dir=crops,
+        work_dir=tmp_path / "work",
+        dataset_dir=dataset,
+        read_words=lambda _image: [],
+    ).build("NaCl-H2O")
+    assert "boiling" not in [branch["phase"] for branch in seeded["liquidus"]]
+
+
 def test_axes_without_liquidus_points_stay_pending(tmp_path: Path) -> None:
     work = tmp_path / "work"
     (work / "candidates").mkdir(parents=True)

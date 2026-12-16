@@ -248,8 +248,16 @@ def test_publish_refreshes_overlay_when_crop_size_changes(tmp_path: Path) -> Non
     )
     writer._publish(
         "KNO3-H2O",
+        "KNO3-H2O",
         {"formula": "KNO3", "system": "H2O-KNO3", "figures": [390]},
-        {"figure": 390, "captionPage": 148, "platePage": 149, "closedVolume": False},
+        {
+            "figure": 390,
+            "captionPage": 148,
+            "platePage": 149,
+            "closedVolume": False,
+            "draftId": "KNO3-H2O",
+            "plateRole": "atmospheric",
+        },
         crop,
         force=False,
     )
@@ -323,3 +331,189 @@ def test_crop_replaces_a_misread_caption_with_the_named_salt_frame(
     cut = crop.crop(page, 54, formula="BaCl2")
     assert cut.shape == (300, 350)
     assert int(cut[0, 0]) == 40
+
+
+def test_crop_writes_closed_volume_sibling_draft(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    index = tmp_path / "figure-index.json"
+    index.write_text(
+        json.dumps(
+            {
+                "figures": [
+                    {
+                        "figure": 390,
+                        "printedPage": 148,
+                        "closedVolume": False,
+                        "boilingMentioned": True,
+                        "kind": "solubility",
+                        "formula": "KNO3",
+                    },
+                    {
+                        "figure": 391,
+                        "printedPage": 148,
+                        "closedVolume": True,
+                        "boilingMentioned": True,
+                        "kind": "solubility",
+                        "formula": "KNO3",
+                    },
+                ],
+                "systems": [
+                    {
+                        "formula": "KNO3",
+                        "system": "H2O-KNO3",
+                        "figures": [390, 391],
+                        "boiling": True,
+                        "closedVolume": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    ocr = tmp_path / "ocr"
+    ocr.mkdir()
+    (ocr / "page-0149.txt").write_text("Рис. 390.\nРис. 391.\n", encoding="utf-8")
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    (dataset / "sources.json").write_text(json.dumps({"sources": {}}), encoding="utf-8")
+    work = tmp_path / "work"
+    crops = tmp_path / "crops"
+
+    def render(_djvu: Path, page: int, _dpi: int, _cache: Path) -> np.ndarray:
+        return np.full((12, 16), 180, dtype=np.uint8)
+
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.is_page",
+        lambda self, image: False,
+    )
+
+    def crop(_self: object, image: np.ndarray, figure: int, **_kwargs: object) -> np.ndarray:
+        # Distinct rasters so the closed plate is not dropped as a duplicate.
+        if int(figure) == 391:
+            return np.full_like(image, 90)
+        return image
+
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.crop",
+        crop,
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.mentions",
+        lambda self, image, formula: True,
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.stale",
+        lambda self, image, figure, formula, formulas: True,
+    )
+    result = HandbookCropWriter(
+        index_path=index,
+        ocr_dir=ocr,
+        djvu=tmp_path / "book.djvu",
+        crop_dir=crops,
+        work_dir=work,
+        dataset_dir=dataset,
+        render=render,
+    ).run()
+    assert result["systems"] == 1
+    row = result["rows"][0]
+    assert row["primaryDraftId"] == "KNO3-H2O"
+    assert [plate["draftId"] for plate in row["plates"]] == ["KNO3-H2O", "KNO3-H2O-f391"]
+    assert (crops / "KNO3-H2O.png").is_file()
+    assert (crops / "KNO3-H2O-f391.png").is_file()
+    sibling = json.loads((work / "candidates" / "KNO3-H2O-f391.json").read_text(encoding="utf-8"))
+    assert sibling["source"]["figure"] == "Fig. 391"
+    assert sibling["source"]["closedVolume"] is True
+    assert sibling["source"]["hasBoiling"] is True
+    sources = json.loads((dataset / "sources.json").read_text(encoding="utf-8"))
+    assert "handbook-crop-KNO3-H2O-f391" in sources["sources"]
+    manifest = json.loads((work / "crops.json").read_text(encoding="utf-8"))
+    assert len(manifest["systems"][0]["plates"]) == 2
+
+
+def test_crop_drops_closed_sibling_that_matches_primary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """KNO₃ Fig. 391 fell back onto Fig. 390 pixels — keep only the atmospheric plate."""
+    index = tmp_path / "figure-index.json"
+    index.write_text(
+        json.dumps(
+            {
+                "figures": [
+                    {
+                        "figure": 390,
+                        "printedPage": 148,
+                        "closedVolume": False,
+                        "boilingMentioned": True,
+                        "kind": "solubility",
+                        "formula": "KNO3",
+                    },
+                    {
+                        "figure": 391,
+                        "printedPage": 148,
+                        "closedVolume": True,
+                        "boilingMentioned": False,
+                        "kind": "closed-volume",
+                        "formula": "KNO3",
+                    },
+                ],
+                "systems": [
+                    {
+                        "formula": "KNO3",
+                        "system": "H2O-KNO3",
+                        "figures": [390, 391],
+                        "boiling": True,
+                        "closedVolume": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    ocr = tmp_path / "ocr"
+    ocr.mkdir()
+    (ocr / "page-0149.txt").write_text("Рис. 390.\n", encoding="utf-8")
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    (dataset / "sources.json").write_text(
+        json.dumps({"sources": {"handbook-crop-KNO3-H2O-f391": {"file": "old.png"}}}),
+        encoding="utf-8",
+    )
+    work = tmp_path / "work"
+    crops = tmp_path / "crops"
+    (work / "candidates").mkdir(parents=True)
+    (work / "candidates" / "KNO3-H2O-f391.json").write_text("{}", encoding="utf-8")
+
+    def render(_djvu: Path, page: int, _dpi: int, _cache: Path) -> np.ndarray:
+        return np.full((12, 16), 180, dtype=np.uint8)
+
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.is_page",
+        lambda self, image: False,
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.crop",
+        lambda self, image, figure, **_kwargs: image,
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.mentions",
+        lambda self, image, formula: True,
+    )
+    monkeypatch.setattr(
+        "aqueous_phase_diagrams.handbook_diagram_crop.HandbookDiagramCrop.stale",
+        lambda self, image, figure, formula, formulas: True,
+    )
+    result = HandbookCropWriter(
+        index_path=index,
+        ocr_dir=ocr,
+        djvu=tmp_path / "book.djvu",
+        crop_dir=crops,
+        work_dir=work,
+        dataset_dir=dataset,
+        render=render,
+    ).run()
+    row = result["rows"][0]
+    assert [plate["draftId"] for plate in row["plates"]] == ["KNO3-H2O"]
+    assert not (crops / "KNO3-H2O-f391.png").is_file()
+    assert not (work / "candidates" / "KNO3-H2O-f391.json").is_file()
+    sources = json.loads((dataset / "sources.json").read_text(encoding="utf-8"))
+    assert "handbook-crop-KNO3-H2O-f391" not in sources["sources"]
+    assert "handbook-crop-KNO3-H2O" in sources["sources"]

@@ -24,6 +24,7 @@ from scipy import ndimage
 from aqueous_phase_diagrams.constants.aqueous_curves import (
     AXIS_BAND_PX,
     BOIL_BAND_PX,
+    BOIL_POINTER_DY_PX,
     CLOSE_RADIUS_PX,
     CORNER_DEG,
     CORNER_SPAN_PX,
@@ -50,8 +51,13 @@ class AqueousStrokeWalk:
         frame: Frame,
         calibration: BinaryCalibration,
         words: list[dict[str, Any]],
+        allow_boiling: bool | None = None,
     ) -> tuple[list[tuple[float, float]], list[tuple[float, float]] | None]:
-        """Freezing path, and the boiling path when an upper stroke leaves the axis."""
+        """Freezing path, and the boiling path when an upper stroke leaves the axis.
+
+        ``allow_boiling=False`` skips boiling (handbook index says none).
+        ``None`` keeps stroke detection, then drops pointer-like guides.
+        """
         guide = self._guide_mask(mask, frame, calibration, words)
         skeleton = skeletonize(guide)
         starts = [
@@ -61,24 +67,27 @@ class AqueousStrokeWalk:
         ]
         if not starts:
             raise ValueError("no freezing stroke leaves the temperature axis")
-        boiling_start = self._boiling_start(starts, skeleton, frame)
         boiling = None
+        boiling_start = None
         blocked: set[tuple[int, int]] = set()
-        if boiling_start is not None:
-            boiling = self._walk(
-                skeleton,
-                boiling_start,
-                frame,
-                blocked,
-                join=False,
-                limit_y=boiling_start[1] + BOIL_BAND_PX,
-                hold_y=True,
-            )
-            boiling = AqueousDashWalk().extend(guide, boiling)
-        if boiling is None or len(boiling) < MIN_STROKE_PX:
-            boiling = AqueousBoilingDashes().path(guide, frame, max(point[1] for point in starts))
-        if boiling:
-            blocked = {(int(round(x)), int(round(y))) for x, y in boiling[:-1]}
+        if allow_boiling is not False:
+            boiling_start = self._boiling_start(starts, skeleton, frame)
+            if boiling_start is not None:
+                boiling = self._walk(
+                    skeleton,
+                    boiling_start,
+                    frame,
+                    blocked,
+                    join=False,
+                    limit_y=boiling_start[1] + BOIL_BAND_PX,
+                    hold_y=True,
+                )
+                boiling = AqueousDashWalk().extend(guide, boiling)
+            if boiling is None or len(boiling) < MIN_STROKE_PX:
+                boiling = AqueousBoilingDashes().path(guide, frame, max(point[1] for point in starts))
+            boiling = self._real_boiling(boiling)
+            if boiling:
+                blocked = {(int(round(x)), int(round(y))) for x, y in boiling[:-1]}
         freezing_start = max(
             (start for start in starts if start != boiling_start),
             key=lambda point: point[1],
@@ -103,6 +112,18 @@ class AqueousStrokeWalk:
         if len(freezing) < MIN_STROKE_PX:
             raise ValueError("no freezing stroke leaves the temperature axis")
         return freezing, boiling
+
+    def _real_boiling(
+        self,
+        boiling: list[tuple[float, float]] | None,
+    ) -> list[tuple[float, float]] | None:
+        """Drop a flat axis-pointer mistaken for boiling."""
+        if boiling is None or len(boiling) < MIN_STROKE_PX:
+            return None
+        ys = [point[1] for point in boiling]
+        if max(ys) - min(ys) <= BOIL_POINTER_DY_PX:
+            return None
+        return boiling
 
     def segments(self, path: list[tuple[float, float]]) -> list[list[tuple[float, float]]]:
         """Split one stroke at corners. Each piece keeps the shared junction pixel."""

@@ -30,10 +30,13 @@ the axis at 100 °C. A composition offset that leaves the edge away from
 100% H2O keeps the digitized end. The temperature scale uses left and right
 ticks together. A tick whose neighbour gaps are both much shorter than the
 modal spacing is dropped, and a pair more than 6 px off the straight line is
-dropped. A split minus stays with its number, so `−20` is negative. A labeled
-line that crosses the frame is kept as a tick. Analyze keeps the crop and
-rebuilds the binary config, axes, and curve seeds from that crop. Hand Seed
-stores the clicked points and a quadratic or cubic fit on each clicked span.
+dropped. Composition ticks prefer bottom-edge ink; when that edge is empty
+they use bottom OCR labels, then the top edge. An OCR value that breaks the
+modal step (e.g. 65 on a 0/20/40 scale) is dropped. A split minus stays with
+its number, so `−20` is negative. A labeled line that crosses the frame is
+kept as a tick. Analyze keeps the crop and rebuilds the binary config, axes,
+and curve seeds from that crop. Hand Seed stores the clicked points and a
+quadratic or cubic fit on each clicked span.
 An automatic freezing seed stays on the salt stroke and leaves a label leader.
 A pointer that touches the stroke is a seed junction only when the stroke itself has a lasting corner there.
 Freezing and boiling seeds end at the junction where those strokes meet.
@@ -43,7 +46,7 @@ In the source-extractor Diagrams UI, **Seed** on Water–salt is **Freezing | Bo
 writes `phase: "boiling"`. **Delete** removes the selected liquidus branch
 (`POST …/liquidus/delete`; guest drafts apply the same removal locally).
 The diagram opens fitted to the canvas, so every invariant and anchor is on
-screen. Click a liquidus handle to select that anchor. The side panel shows that point id, its temperature, and its composition (`L0.0` is liquidus branch 0, anchor 0). The canvas marks the selected point with its temperature. The canvas draws a temperature ruler every 10 °C. **Correct tick** sets the typed temperature on the clicked tick and remaps every stored point; 0 °C also moves L0.0 to 100% H2O at 0 °C on that zero row. Click a freezing section to select the whole connected freezing curve.
+screen. Click a liquidus handle to select that anchor. The side panel shows that point id, its temperature, and its composition (`L0.0` is liquidus branch 0, anchor 0). The canvas marks the selected point with its temperature. The canvas draws a temperature ruler every 10 °C. **Correct tick** takes a temperature and an axis wt% (0% salt is 100% H2O; use another percent when the plot does not start at pure water). The click is that point on the leaned axis: both the temperature scale and the composition scale shift together. 0 °C also sets L0.0 there, and 100 °C sets the boiling end on that axis. Click a freezing section to select the whole connected freezing curve.
 A freezing or boiling section ends on the same point where the next section starts. That junction and its invariant are one point, so the curve includes the invariant. Anchors within 4 px share one coordinate. Moving a point onto another point merges them and the status names that point. A section left with one anchor after that merge is removed, and Confirm writes the remaining fitted spans. A temperature read from the plot is stored and shown to 0.1 °C. Deleting a section end that belongs to a named junction keeps the section and refits it onto that junction.
 Delete, or click the selected curve again, removes that freezing curve. A rectangle selection
 deletes every selected invariant and liquidus vertex in one step. Admin deletes
@@ -102,8 +105,11 @@ Water–salt draft so the system appears in the review list. The review name is
 the salt first, for example `NaCl-H2O`. The caption is often
 on the page before the drawn plate. A short `Рис. N.` label marks the drawn page.
 Reviewed drafts, including MgCl₂, stay in place. Curve extract is a later step.
-The Water–salt review crop is the atmospheric plate; a closed-volume boiling
-plate for the same salt is indexed but not used as the primary crop.
+The Water–salt review crop defaults to the atmospheric plate. Closed-volume and
+other sibling figures are also cropped as ``Salt-H2O-fN`` drafts (same salt in
+the systems list; plate switch buttons pick the active diagram). Curve seeding
+reads figure-index ``boilingMentioned`` / ``kind``: solubility-only plates do
+not get a boiling branch.
 
 | Salt | Index page | Atmospheric plate | Closed-volume plate | Notes |
 |---|---|---|---|---|
@@ -118,7 +124,7 @@ plate for the same salt is indexed but not used as the primary crop.
 | Mg(NO₂)₂ | 144 | Fig. 379, p. 144 | — | no boiling curve on the plate |
 | Ca(NO₂)₂ | 145 | Fig. 380, p. 145 | — | heading starts on p. 144 |
 | NaNO₃ | 148 | Fig. 388, p. 148 | Fig. 389, p. 148 | boiling on Fig. 388 |
-| KNO₃ | 148 | Fig. 390, p. 149 | Fig. 391, p. 149 | primary crop is Fig. 390; Fig. 391 closed-volume boiling is skipped; transitions 45 °C and 61 °C |
+| KNO₃ | 148 | Fig. 390, p. 149 | Fig. 391, p. 149 | primary Fig. 390; closed-volume Fig. 391 as `KNO3-H2O-f391`; transitions 45 °C and 61 °C |
 | Mg(NO₃)₂ | 152 | Fig. 399, p. 153 | Fig. 401, p. 154 | Fig. 401 is Mg(NO₃)₂ |
 | Ca(NO₃)₂ | 152 | Fig. 400, p. 154 | — | boiling on Fig. 400 |
 | Na₂CO₃ | 186 | Fig. 467, p. 186 | Fig. 468, p. 187 | boiling on Fig. 467 |
@@ -160,6 +166,9 @@ make apd-extract-batch
 # Batch extract runs every candidate that still has no liquidus points.
 # A missing config is written from the crop frame and the printed axis labels.
 # An empty liquidus list is seeded from the printed freezing and boiling strokes.
+# Seeding skips boiling when figure-index boilingMentioned/kind say the plate has none.
+# Sibling plates (closed volume, etc.) are Salt-H2O-fN crops/configs; SE shows one salt
+# row with plate switch buttons next to Analyze/tools.
 # A short flat ice liquidus (Na₂CO₃) still counts: stroke length uses the longer of
 # horizontal and vertical travel, not vertical span alone.
 # A crop that names another salt is left without a config.
@@ -198,4 +207,4 @@ SE adapters (do not overwrite mineral `SE_DATASET_ROOT`):
 make heat-treatment-ocr-job JOB=a3-solubility-handbook PAGE="1 2 25 26 230 240 248" BACKEND=modal
 ```
 
-The handbook body pages now have Surya dumps. The figure index covers all 589 captions, and the all-system analysis locates each salt plate. MgCl₂·6H₂O–MgCl₂·4H₂O is 116.7 °C. Where Surya dropped a figure number, the index records the Tesseract caption for that number only. `make apd-crop` prepares the plate crops and Water–salt drafts. A saved crop is cut again when its caption is another figure, its printed salt is another formula, or a top or bottom frame line is missing. Split overlapping ink pieces of one plate are merged into one crop box. Opening a crop draft shows the diagram crop before axes exist. `make apd-extract-batch` and Water–salt **Analyze pending** rebuild the binary config from the crop frame and printed axis labels, seed freezing and boiling strokes, clear prior draft curves, then extract every draft that still has no liquidus points. Analyze does the same for the open draft: the crop stays; axes, seeds, and extract output start over.
+The handbook body pages now have Surya dumps. The figure index covers all 589 captions, and the all-system analysis locates each salt plate. MgCl₂·6H₂O–MgCl₂·4H₂O is 116.7 °C. Where Surya dropped a figure number, the index records the Tesseract caption for that number only. `make apd-crop` prepares the plate crops and Water–salt drafts. A closed-volume sibling whose crop matches the atmospheric plate (same top pixels) is dropped so it does not appear as a second system. A saved crop is cut again when its caption is another figure, its printed salt is another formula, or a top or bottom frame line is missing. Split overlapping ink pieces of one plate are merged into one crop box. Opening a crop draft shows the diagram crop before axes exist. `make apd-extract-batch` and Water–salt **Analyze pending** rebuild the binary config from the crop frame and printed axis labels, seed freezing and boiling strokes, clear prior draft curves, then extract every draft that still has no liquidus points. Analyze does the same for the open draft: the crop stays; axes, seeds, and extract output start over.

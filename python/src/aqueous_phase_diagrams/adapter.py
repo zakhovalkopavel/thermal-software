@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Any
 
+from aqueous_phase_diagrams.aqueous_draft_lister import AqueousDraftLister
 from phase_diagrams.adapter import PhaseDiagramsAdapter
 from source_extract.adapters.adapter_capabilities import AdapterCapabilities
 from source_extract.adapters.source_kind import SourceKind
@@ -52,6 +54,15 @@ class AqueousPhaseDiagramsAdapter(PhaseDiagramsAdapter):
             has_nbs_cross_check=False,
             has_compound_catalog=True,
             format_ids=("phase-diagram-system",),
+        )
+
+    def list_systems(self, source_id: str | None = None) -> list[dict[str, Any]]:
+        return AqueousDraftLister(work_root=self._work, dataset_root=self._dataset).list_systems()
+
+    def resolve_system(self, system_id: str, preferred: str | None = None) -> dict[str, Any]:
+        return AqueousDraftLister(work_root=self._work, dataset_root=self._dataset).resolve(
+            system_id,
+            preferred=preferred,
         )
 
 

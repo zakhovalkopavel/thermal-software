@@ -1,0 +1,219 @@
+{
+  "system": "KN3-H2O",
+  "components": [
+    "H2O",
+    "KN3"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% KN3, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-KN3-H2O",
+    "figure": "Fig. 372",
+    "diagram": "KN3\u2013H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 372 drawn on handbook p. 141; caption p. 141."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (1023 \u00d7 1372 px), full page coordinates",
+    "calibration": "x: mass% KN3 ticks 10.0\u2192281, 20.0\u2192440.5, 30.0\u2192598, 40.0\u2192756, 50.0\u2192914 (piecewise linear); y: ticks \u00b0C 100.0\u2192130, 80.0\u2192289, 60.0\u2192447, 40.0\u2192606.5, 20.0\u2192761; scan rotation: frame bottom +3.3 px over 633 px, left frame dx/dy = -0.0066",
+    "axes": {
+      "x": {
+        "values": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0
+        ],
+        "pixels": [
+          281.21311475409834,
+          440.53333333333336,
+          597.9285714285714,
+          756.25,
+          914.1607142857143
+        ]
+      },
+      "y": {
+        "values": [
+          100.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0
+        ],
+        "pixels": [
+          130.15768278226875,
+          289.02042033391035,
+          446.8575049194569,
+          606.3686088718106,
+          760.8109572621645
+        ]
+      },
+      "bottomSlope": 0.005228978579311623,
+      "leftSlope": -0.00660275030439413,
+      "refPixel": [
+        123.09812204719103,
+        1075.7453511744468
+      ],
+      "xComponent": "KN3",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Digitized vs printed compositions (wt% KN3): 24.3 / '24.3', 50.8 / '50.8', 51.7 / '51.7'.",
+    "confirmedAt": "2026-12-16T00:24:42.483063+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KN3"
+  ],
+  "invariantPoints": [
+    {
+      "id": "kn3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -13.6,
+      "liquid_wt": {
+        "KN3": 25.89,
+        "H2O": 74.11
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KN3-H2O",
+          "figure": "Fig. 372",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% KN3); drawn junction at 24.3",
+          "pixel": [
+            533.7,
+            1022.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kn3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 109.5,
+      "liquid_wt": {
+        "KN3": 51.75,
+        "H2O": 48.25
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KN3-H2O",
+          "figure": "Fig. 372",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KN3); drawn junction at 50.8",
+          "pixel": [
+            948.5,
+            58.8
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "kn3-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          25.9,
+          -13.6
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            0.0,
+            -0.5250965250965252
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            25.9,
+            -13.6
+          ],
+          "maxDeviation_px": 6.871117583636035
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "kn3-j1",
+      "to": "kn3-j2",
+      "status": "extracted",
+      "points": [
+        [
+          25.9,
+          -13.6
+        ],
+        [
+          51.7,
+          109.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -116.38262563930448,
+            3.566226325348748,
+            0.015529529692121336
+          ],
+          "from": [
+            25.9,
+            -13.6
+          ],
+          "to": [
+            51.7,
+            109.5
+          ],
+          "maxDeviation_px": 10.125469164921851
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-KN3-H2O",
+    "figure": "Fig. 372",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -13 (digitized) at 24.3, 106 (digitized) at 50.8, 108 (digitized) at 51.7)."
+  }
+}
