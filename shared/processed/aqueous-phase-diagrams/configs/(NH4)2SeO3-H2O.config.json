@@ -12,13 +12,17 @@
     "diagram": "(NH4)2SeO3–H2O (RussianPhaseEquilibriaHandbook)",
     "printedPage": 1,
     "pdfPage": 1,
-    "caption": "Fig. 345 drawn on handbook p. 132; caption p. 132."
+    "caption": "Fig. 345 drawn on handbook p. 132; caption p. 132.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
   },
   "frameSearchBox": [
     96,
     24,
-    762,
-    870
+    954,
+    898
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -26,31 +30,308 @@
     "x": {
       "component": "(NH4)2SeO3",
       "ticks": [
-        25.0,
-        50.0
+        20.0,
+        40.0,
+        60.0,
+        80.0
       ],
       "tickPixels": [
-        324.46753246753246,
-        520.4202898550725
+        288.97014925373134,
+        447.0,
+        605.469387755102,
+        764.7142857142857
       ]
     },
     "y": {
       "ticks": [
         60.0,
+        40.0,
         20.0,
         0.0
       ],
       "tickPixels": [
-        64.0,
-        452.7692307692308,
-        604.92
+        208.4607729770717,
+        363.59500999074595,
+        519.4044184620216,
+        669.7727272727273
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "(NH4)2SeO3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh42seo3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        501.0,
+        799.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nh42seo3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        734.0,
+        445.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42seo3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        794.0,
+        419.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42seo3-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        822.0,
+        331.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42seo3-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "(NH4)2SeO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        847.0,
+        135.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nh42seo3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            197.0,
+            685.0
+          ],
+          "waypoints": [
+            [
+              240.0,
+              697.0
+            ],
+            [
+              291.0,
+              713.0
+            ],
+            [
+              332.0,
+              727.0
+            ],
+            [
+              336.0,
+              729.0
+            ],
+            [
+              382.0,
+              746.0
+            ],
+            [
+              428.0,
+              766.0
+            ],
+            [
+              466.0,
+              783.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42seo3-j1",
+      "to": "nh42seo3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            528.0,
+            784.0
+          ],
+          "waypoints": [
+            [
+              548.0,
+              744.0
+            ],
+            [
+              570.0,
+              704.0
+            ],
+            [
+              589.0,
+              664.0
+            ],
+            [
+              605.0,
+              634.0
+            ],
+            [
+              610.0,
+              626.0
+            ],
+            [
+              632.0,
+              586.0
+            ],
+            [
+              657.0,
+              547.0
+            ],
+            [
+              684.0,
+              507.0
+            ],
+            [
+              713.0,
+              468.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42seo3-j2",
+      "to": "nh42seo3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            762.0,
+            428.0
+          ],
+          "waypoints": [
+            [
+              779.0,
+              422.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42seo3-j3",
+      "to": "nh42seo3-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            807.0,
+            387.0
+          ],
+          "waypoints": [
+            [
+              810.0,
+              375.0
+            ],
+            [
+              814.0,
+              347.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "(NH4)2SeO3",
+      "from": "nh42seo3-j4",
+      "to": "nh42seo3-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            822.0,
+            293.0
+          ],
+          "waypoints": [
+            [
+              827.0,
+              253.0
+            ],
+            [
+              831.0,
+              234.0
+            ],
+            [
+              834.0,
+              213.0
+            ],
+            [
+              840.0,
+              173.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

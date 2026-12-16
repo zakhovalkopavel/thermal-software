@@ -12,7 +12,11 @@
     "diagram": "(NH4)2S2O5–H2O (RussianPhaseEquilibriaHandbook)",
     "printedPage": 1,
     "pdfPage": 1,
-    "caption": "Fig. 266 drawn on handbook p. 105; caption p. 105."
+    "caption": "Fig. 266 drawn on handbook p. 105; caption p. 105.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
   },
   "frameSearchBox": [
     96,
@@ -26,35 +30,100 @@
     "x": {
       "component": "(NH4)2S2O5",
       "ticks": [
-        2.0,
-        50.0,
+        20.0,
+        40.0,
+        60.0,
         80.0
       ],
       "tickPixels": [
         283.0,
+        440.0263157894737,
         599.530612244898,
         759.0
       ]
     },
     "y": {
       "ticks": [
+        60.0,
         40.0,
         20.0,
         0.0,
         -20.0
       ],
       "tickPixels": [
-        205.0,
-        360.0,
-        516.1323529411765,
-        670.05
+        47.5,
+        205.09186367978816,
+        359.6284055692712,
+        515.6521577974352,
+        670.4544595877165
       ]
     }
   },
   "phases": [
     "ice"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh42s2o5-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        375.0,
+        759.0
+      ],
+      "nbs": [],
+      "notes": null
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nh42s2o5-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            184.0,
+            757.0
+          ],
+          "waypoints": [
+            [
+              238.0,
+              757.0
+            ],
+            [
+              267.0,
+              758.0
+            ],
+            [
+              278.0,
+              758.0
+            ],
+            [
+              318.0,
+              759.0
+            ],
+            [
+              358.0,
+              759.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

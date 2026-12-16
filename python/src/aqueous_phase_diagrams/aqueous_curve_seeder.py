@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image
 
 from aqueous_phase_diagrams.aqueous_phase_labels import AqueousPhaseLabels
+from aqueous_phase_diagrams.composition_bounds import CompositionBounds
 from aqueous_phase_diagrams.aqueous_stroke_walk import AqueousStrokeWalk
 from aqueous_phase_diagrams.constants.aqueous_curves import WAYPOINT_STEP_PX
 from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
@@ -127,6 +128,7 @@ class AqueousCurveSeeder:
         ice_end = water.pinned_end("ice", float(ice_t), water_wt, on_axis)
         if ice_end is None:
             ice_end = (round(float(ice_wt), 1), round(float(ice_t), 1))
+        ice_end = (CompositionBounds().project(ice_end[0]), ice_end[1])
         end_members: dict[str, dict[str, float]] = {
             "ice": {"x": ice_end[0], "labelTemperature": ice_end[1]},
         }
@@ -159,6 +161,7 @@ class AqueousCurveSeeder:
             boil_end = water.pinned_end("boiling", float(boil_t), water_wt, on_axis)
             if boil_end is None:
                 boil_end = (round(float(boil_wt), 1), round(float(boil_t), 1))
+            boil_end = (CompositionBounds().project(boil_end[0]), boil_end[1])
             end_members["boiling"] = {"x": boil_end[0], "labelTemperature": boil_end[1]}
             phases.append("boiling")
             liquidus.append(self._branch("boiling", "end:boiling", previous, boiling))

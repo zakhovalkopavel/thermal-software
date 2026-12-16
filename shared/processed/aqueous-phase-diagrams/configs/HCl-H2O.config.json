@@ -1,0 +1,313 @@
+{
+  "system": "HCl-H2O",
+  "components": [
+    "H2O",
+    "HCl"
+  ],
+  "output": "systems/HCl-H2O.json",
+  "idPrefix": "hcl",
+  "source": {
+    "ref": "handbook-crop-HCl-H2O",
+    "figure": "Fig. 33",
+    "diagram": "HCl–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 33 drawn on handbook p. 19; caption p. 19.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    959,
+    1259
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "HCl",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        295.9347826086956,
+        453.1272727272727,
+        612.0327868852459,
+        771.4333333333333
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        -20.0
+      ],
+      "tickPixels": [
+        214.25,
+        371.0504642420118,
+        528.5116279069767,
+        684.7560975609756,
+        840.8354430379746,
+        1149.972972972973
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "HCl"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "hcl-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        267.0,
+        137.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hcl-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        300.0,
+        140.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hcl-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        551.0,
+        1199.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hcl-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "HCl"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        533.0,
+        1128.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "hcl-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            146.0
+          ],
+          "waypoints": [
+            [
+              211.0,
+              141.0
+            ],
+            [
+              239.0,
+              138.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "hcl-j1",
+      "to": "hcl-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            285.0,
+            138.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "hcl-j2",
+      "to": "hcl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            327.0,
+            189.0
+          ],
+          "waypoints": [
+            [
+              346.0,
+              237.0
+            ],
+            [
+              356.0,
+              273.0
+            ],
+            [
+              365.0,
+              317.0
+            ],
+            [
+              373.0,
+              362.0
+            ],
+            [
+              382.0,
+              405.0
+            ],
+            [
+              391.0,
+              455.0
+            ],
+            [
+              399.0,
+              502.0
+            ],
+            [
+              407.0,
+              545.0
+            ],
+            [
+              415.0,
+              591.0
+            ],
+            [
+              423.0,
+              635.0
+            ],
+            [
+              433.0,
+              675.0
+            ],
+            [
+              434.0,
+              679.0
+            ],
+            [
+              442.0,
+              721.0
+            ],
+            [
+              450.0,
+              763.0
+            ],
+            [
+              459.0,
+              807.0
+            ],
+            [
+              468.0,
+              852.0
+            ],
+            [
+              478.0,
+              895.0
+            ],
+            [
+              488.0,
+              944.0
+            ],
+            [
+              498.0,
+              986.0
+            ],
+            [
+              509.0,
+              1032.0
+            ],
+            [
+              520.0,
+              1079.0
+            ],
+            [
+              531.0,
+              1121.0
+            ],
+            [
+              542.0,
+              1162.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "HCl",
+      "from": "hcl-j3",
+      "to": "hcl-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            554.0,
+            1212.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}
