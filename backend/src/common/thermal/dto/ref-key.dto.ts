@@ -106,4 +106,6 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.Kutateladze1979]:                 { index: 93, name: 'Кутателадзе С. С. — Основы теории теплообмена, 1979', year: '1979' },
   [RefKey.KobaskoIq2Salt]:                  { index: 94, name: 'Kobasko et al. — Intensive quenching of tools in water salt solutions (IQ-2)', year: '2011' },
   [RefKey.Kobasko2022Powder]:               { index: 95, name: 'Kobasko — Basics of quench hardening of powder materials and irons', year: '2022' },
+  [RefKey.LaliberteCooper2004]:             { index: 96, name: 'Laliberté & Cooper — density of aqueous electrolyte solutions', year: '2004', url: 'https://doi.org/10.1021/je0498659' },
+  [RefKey.Zemaitis1986]:                    { index: 97, name: 'Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics', year: '1986' },
 };

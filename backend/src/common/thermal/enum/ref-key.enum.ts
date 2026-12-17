@@ -197,4 +197,8 @@ export enum RefKey {
   KobaskoIq2Salt = 'KobaskoIq2Salt',
   /** [95] Kobasko — Basics of quench hardening of powder materials and irons (2022) */
   Kobasko2022Powder = 'Kobasko2022Powder',
+  /** [96] Laliberté & Cooper — density of aqueous electrolyte solutions (2004) */
+  LaliberteCooper2004 = 'LaliberteCooper2004',
+  /** [97] Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics (1986) */
+  Zemaitis1986 = 'Zemaitis1986',
 }

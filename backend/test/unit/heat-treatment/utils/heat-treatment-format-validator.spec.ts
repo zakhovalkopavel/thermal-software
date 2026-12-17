@@ -162,4 +162,40 @@ describe('HeatTreatmentFormatValidator', () => {
     );
     expect(result.ok).toBe(true);
   });
+
+  it('rejects a calculated column on a solution-density-dataset row', () => {
+    const result = HeatTreatmentFormatValidator.validate(
+      HeatTreatmentDatasetKind.SolutionDensityDataset,
+      {
+        format: { id: HeatTreatmentDatasetKind.SolutionDensityDataset, version: 1 },
+        id: 'laliberte-alcl3-density',
+        solute: 'AlCl3',
+        property: 'density',
+        equation: 'v_app',
+        coefficients: { c0: 1, c1: 1, c2: 0, c3: 0, c4: 0 },
+        validRange: {
+          temperatureMinC: 25,
+          temperatureMaxC: 25,
+          massFractionMin: 0,
+          massFractionMax: 0.2,
+        },
+        statistics: { correlationPointCount: 1 },
+        references: [{ number: '23', text: 'Dolian' }],
+        pages: [2],
+        units: { densityKgM3: 'kg/m3' },
+        confidence: HeatTreatmentConfidence.Measured,
+        basis: { ref: 'LaliberteCooper2004', pages: [2] },
+        rows: [{
+          usedInFit: true,
+          temperatureC: 25,
+          massFraction: 0.0023,
+          densityKgM3: 999.5,
+          ref: '23',
+          densityCalcKgM3: 999.04,
+        }],
+      },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.issues.some((issue) => issue.path === 'rows[0].densityCalcKgM3')).toBe(true);
+  });
 });

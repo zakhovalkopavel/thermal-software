@@ -1,0 +1,69 @@
+# Aqueous solution properties (A1–A6)
+
+Status: implemented for registered Conde models · Plan:
+[`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md)
+
+## Chain
+
+`POST /api/v1/heat-treatment/solution-properties` takes a solute, mass fraction ξ,
+temperature and pressure. Each field of the result is `in_range` or `refused`.
+There is no guessed value outside a registered range.
+
+1. **Activity.** Conde relative vapour pressure π(ξ, T/Tc) for LiCl and CaCl₂.
+   Tc and the pure-water saturation pressure come from the catalogue water
+   vapour-pressure equation (`CompoundPropertyResolver.vaporPressure`).
+2. **Boiling point.** `brentq` on π(ξ, T)·Psat(T) − P inside the published
+   water temperature window.
+3. **Saturation.** Invert the upper envelope of the Conde crystallization
+   polynomials (the solid reached first on cooling), starting where that
+   envelope meets the ice line. A temperature with no root is refused.
+4. **Saturation at boiling.** `brentq` on w_sat(T_b(w, P)) − w. No root is
+   reported as crystallisation before boiling.
+5. **Transport.** Conde density and surface tension. Viscosity, thermal
+   conductivity and heat capacity stay refused: the pure-water factor is an
+   IAPWS appendix or a figure, and those coefficients are not in the correlation.
+
+NaCl, KCl, MgCl₂, nitrates, nitrites, carbonates and NaOH have no Conde model,
+so the property endpoint refuses every property for those salts. Laliberté 2004
+density coefficients for 59 solutes, including those salts, are
+`solution-density-dataset` files (`make heat-treatment-laliberte-dataset`,
+`LaliberteCooper2004`). `LaliberteDensity` evaluates that fit. The endpoint
+still calls Conde.
+
+## Laliberté density
+
+Apparent specific volume, with t in °C and w the mass fraction:
+
+v_app = (w + c2 + c3·t) / ((c0·w + c1) · exp(10⁻⁶ · (t + c4)²))
+
+Solution density. Pure-water density is an argument; the dataset does not store
+the sheet's water-density column:
+
+ρ = 1 / ((1 − w) / ρ_water + w · v_app)
+
+`LaliberteDensity.densityForSolute` loads `laliberte-<solute>-density`.
+The arithmetic does not clip to `validRange`. `withinFit` reports whether the
+point lies in the published window.
+
+## Coverage table
+
+`POST /api/v1/heat-treatment/solution-properties/report` writes
+`tmp/reports/heat-treatment/solution-property-coverage.md`
+(property × salt × concentration range × stated uncertainty × evaluator).
+Conde does not print a numeric uncertainty for these fits, so the column is
+“not stated”. Verification examples are step D11 and are not used to change
+coefficients.
+
+## Code
+
+| Piece | Path |
+|---|---|
+| Orchestration | `backend/src/modules/heat-treatment/services/solution-property.service.ts` |
+| Water Psat | `services/water-saturation-pressure.service.ts` |
+| Formulas | `utils/conde-relative-pressure.ts`, `conde-solubility.ts`, `conde-transport.ts`, `laliberte-density.ts` |
+| OCR promotion | `python/src/heat_treatment_data/parse_conde_equilibrium.py` |
+| Zemaitis page map | `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md` |
+| Zemaitis Surya | `make heat-treatment-zemaitis-ocr` → `zemaitis-1986/ocr/page-NNNN.txt` (`PAGE=204` for one page) |
+| Zemaitis parameters | `make heat-treatment-zemaitis-datasets` → `formulas.md` and `solution-property-correlations/zemaitis-*.json` |
+
+The Zemaitis map is pdftotext orientation: which pages hold numbered formulas and which pages hold the tables those formulas use. `make heat-treatment-zemaitis-datasets` stores the Surya parameter tables and the formula list. The single-salt steps that use those tables — Pitzer, Bromley, Meissner, Chen, water activity, and a solubility product fixed at a known saturation molality — are written up in [`zemaitis/README.md`](./zemaitis/README.md). The evaluator does not apply them yet. Density polynomials and partial molal enthalpy from the same book are not on this chain.
