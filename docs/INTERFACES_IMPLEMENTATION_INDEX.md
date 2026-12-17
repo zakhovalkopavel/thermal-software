@@ -189,7 +189,7 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
-Heat-treatment (`backend/.../heat-treatment/`): water-salt-solutions / model params (incl. B1/B2 boiling constants, B7 digitised `q_cr1_concentration`, B8 `ms_carbon`) / cooling times / Conde property correlations — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md).
+Heat-treatment (`backend/.../heat-treatment/`): water-salt-solutions / model params (incl. B1/B2 boiling constants, B7 digitised `q_cr1_concentration`, B8 `ms_carbon`) / cooling times / Conde property correlations and the solution-property algorithm — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md).
 
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)

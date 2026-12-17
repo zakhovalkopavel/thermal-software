@@ -262,6 +262,9 @@ const cp = resolver.heatCapacity(1000, 0);
 const h = resolver.enthalpy(1000);     // J/mol
 const s = resolver.entropy(1000);      // J/(mol·K)
 const g = resolver.gibbsEnergy(1000);  // J/mol
+
+// Saturation pressure [Pa] when `vaporPressure` is present on the compound
+const psat = resolver.vaporPressure(373.15);
 ```
 
 Default for `heatCapacity`, `enthalpy`, `entropy`, `gibbsEnergy`: **NASA-9 > NASA-7** (> `def` index
