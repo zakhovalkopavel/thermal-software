@@ -5,7 +5,8 @@
 
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
 	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
-	heat-treatment-formula-report
+	heat-treatment-formula-report heat-treatment-zemaitis-pages \
+	heat-treatment-zemaitis-ocr heat-treatment-laliberte-density
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -86,8 +87,14 @@ heat-treatment-build: ## Promote clean OCR tables → shared/processed/heat-trea
 	@echo "✅ → shared/processed/heat-treatment/"
 
 heat-treatment-test: ## Unit tests for heat-treatment OCR catalog + dataset parsers
-	@docker compose run --rm --no-deps python \
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
 		python -m pytest /app/tests/heat_treatment_ocr/ /app/tests/heat_treatment_data/ -q
+
+heat-treatment-laliberte-density: ## Text-layer extract of the Laliberté–Cooper 2004 density SI
+	@echo "🧪 Laliberté–Cooper density text-layer extract…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
+		python src/scripts/extract_laliberte_density.py
+	@echo "✅ → tmp/reports/python/heat-treatment/u2-laliberte-density/"
 
 heat-treatment-formula-report: ## Index <math> formulas from draft OCR → source-formulas.{md,json}
 	@echo "🧪 Heat-treatment source formula index…"
@@ -95,3 +102,20 @@ heat-treatment-formula-report: ## Index <math> formulas from draft OCR → sourc
 		python src/scripts/heat_treatment_formula_report.py \
 		$(if $(JOB),$(foreach j,$(JOB),--job $(j)))
 	@echo "✅ → tmp/reports/python/heat-treatment/source-formulas.md"
+
+heat-treatment-zemaitis-pages: ## pdftotext page map: Zemaitis formulas ↔ data tables
+	@echo "🧪 Zemaitis formula/data page map (pdftotext, not a dataset)…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
+		python src/scripts/zemaitis_page_map.py
+	@echo "✅ → tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md"
+
+heat-treatment-zemaitis-ocr: ## Surya OCR of Zemaitis ocrPages [BACKEND=modal] [PAGE=204] [FORCE=1]
+	@$(HT_OCR_MODAL_GUARD)
+	@echo "🧪 Zemaitis Surya OCR BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/zemaitis_page_ocr.py \
+		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI)) \
+		$(if $(FORCE),--force)
+	@echo "✅ → tmp/reports/python/heat-treatment/zemaitis-1986/ocr/"
