@@ -32,5 +32,17 @@ def processed_dir(root: Path | None = None) -> Path:
     return root / "shared" / "processed" / "heat-treatment"
 
 
+def solution_density_dir(root: Path | None = None) -> Path:
+    """Laliberté density files: ``shared/processed/solution/density/<formula>.json``."""
+    root = root or repo_root()
+    return root / "shared" / "processed" / "solution" / "density"
+
+
+def solution_source_dir(source: str, root: Path | None = None) -> Path:
+    """One directory per literature source: ``shared/processed/solution/<source>/``."""
+    root = root or repo_root()
+    return root / "shared" / "processed" / "solution" / source
+
+
 def ocr_job_dir(job_id: str, root: Path | None = None) -> Path:
     return ocr_report_dir(root) / job_id / "ocr"

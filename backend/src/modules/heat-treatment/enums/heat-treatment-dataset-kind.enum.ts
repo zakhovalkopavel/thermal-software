@@ -11,6 +11,7 @@ export enum HeatTreatmentDatasetKind {
   QuenchantModelParameter = 'quenchant-model-parameter',
   QuenchCoolingTimeTable = 'quench-cooling-time-table',
   SolutionPropertyCorrelation = 'solution-property-correlation',
+  SolutionCompound = 'solution-compound',
   SolutionDensityDataset = 'solution-density-dataset',
   Index = 'heat-treatment-index',
 }

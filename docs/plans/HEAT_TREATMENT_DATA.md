@@ -158,7 +158,7 @@ All formats carry the standard `format` block and are registered in the format r
 | `solution-phase-equilibrium` | `solute`, `branch` (`boiling`, `ice`, or a hydrate name), `pressure` (for `boiling`), `series[{concentration, temperature}]`, `valid_range`, `model` (table or fitted formula with coefficients), `confidence`, `ref`, `page` |
 | `quenchant-model-parameter` | one file per parameter: `quenchantClass`/`conditions`/`basis`/`units` + `rows[{…}]`; boiling-window files also store OCR `equations[{id, latex}]` |
 | `quench-cooling-time-table` | one file per quenchant: `rows[{concentration, temperature, targetTemperature, timeSurface, timeCenter}]` |
-| `solution-property-correlation` | fitted formula per salt×property: `equation`, `coefficients`, `validRange`, `confidence`, `basis` |
+| `solution-compound` | one file per compound under `shared/processed/solution/<source>/`: `correlations[]` of `solution-property-correlation` rows |
 
 Database tables for these kinds are listed in [`DATABASE_AND_VERSIONING.md`](DATABASE_AND_VERSIONING.md) §4.3.
 

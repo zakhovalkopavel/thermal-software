@@ -5,9 +5,8 @@ Aqueous Electrolyte Thermodynamics* (AIChE/DIPPR, Wiley, 1986), pick-list
 A10. The map says which PDF pages hold numbered formulas and which pages hold
 the tables those formulas use.
 
-This is **not a dataset**. The text comes from pdftotext
-([`OCR_POLICY.md`](../OCR_POLICY.md)). Coefficient rows are parsed only after
-Surya `page-NNNN.txt` exists for the pages listed as `ocrPages`.
+This page map is orientation. Coefficient rows are the Surya parse
+`make heat-treatment-zemaitis-datasets` (`RefKey.Zemaitis1986`).
 
 ## Commands
 
@@ -28,8 +27,27 @@ make heat-treatment-zemaitis-ocr PAGE=204
 ```
 
 `page-map.json` and `page-map.md` are the orientation report.
-Surya dumps are `ocr/page-NNNN.txt` in the same directory. `Zemaitis1986` on
-the dump is a label, not a literature key.
+Surya dumps are `ocr/page-NNNN.txt` in the same directory.
+
+Formula list and parameter datasets, after that OCR exists:
+
+```bash
+make heat-treatment-zemaitis-datasets
+```
+
+`formulas.md` lists every Surya math block, numbered equations first.
+Parameter rows go to `shared/processed/solution/zemaitis1986/<compound>.json`,
+one file per compound, `source` `Zemaitis1986`. Properties are `pitzerBeta`,
+`pitzerBetaDerivative`, `bromleyB`, `bromleyIon`, `meissnerQ`, and `chenTau`.
+The solution-property evaluator still reads only the Conde `waterActivity`
+files. Scaled Pitzer columns are stored as printed. A Bromley row whose OCR
+line has no column heading does not get an ionic-strength limit. Meissner
+`q` keeps the printed maximum-I letter. Guggenheim's multi-column β table,
+Criss–Cobble, and Appendix B are not in those files.
+
+The single-salt calculations that use the stored parameters are
+[`docs/algorithms/zemaitis/README.md`](../../algorithms/zemaitis/README.md).
+The evaluator does not call them yet.
 
 ## What is paired
 
@@ -61,7 +79,10 @@ formula and data pages: the Surya job for the later parse.
 | Page-map CLI | `python/src/scripts/zemaitis_page_map.py` |
 | Surya run | `python/src/heat_treatment_ocr/zemaitis_page_ocr.py` |
 | Surya CLI | `python/src/scripts/zemaitis_page_ocr.py` |
-| Tests | `python/tests/heat_treatment_ocr/test_zemaitis_page_survey.py`, `test_zemaitis_page_ocr.py` |
+| Formula list | `python/src/heat_treatment_ocr/zemaitis_formula_list.py` |
+| Parameter parse | `python/src/heat_treatment_data/zemaitis_parameter_tables.py` |
+| Dataset CLI | `python/src/scripts/zemaitis_datasets.py` |
+| Tests | `python/tests/heat_treatment_ocr/test_zemaitis_page_survey.py`, `test_zemaitis_page_ocr.py`, `python/tests/heat_treatment_data/test_zemaitis_parameters.py` |
 
 `make heat-treatment-test` runs the tests. The handbook PDF stays in the
 local source pool and is mounted only for the page-map command.

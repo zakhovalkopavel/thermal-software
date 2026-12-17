@@ -14,5 +14,6 @@ export const HEAT_TREATMENT_FORMAT_VERSIONS = {
   [HeatTreatmentDatasetKind.QuenchantModelParameter]: 1,
   [HeatTreatmentDatasetKind.QuenchCoolingTimeTable]: 1,
   [HeatTreatmentDatasetKind.SolutionPropertyCorrelation]: 1,
+  [HeatTreatmentDatasetKind.SolutionCompound]: 1,
   [HeatTreatmentDatasetKind.SolutionDensityDataset]: 1,
 } as const;

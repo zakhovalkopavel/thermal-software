@@ -19,8 +19,6 @@ KIND_DIRS = {
     "quench-htc-profile": "htc-profiles",
     "cct-diagram": "cct-diagrams",
     "solution-phase-equilibrium": "solution-phase-equilibrium",
-    "solution-property-correlation": "solution-property-correlations",
-    "solution-density-dataset": "solution-density-datasets",
 }
 
 PROMOTED_KINDS = (
@@ -28,7 +26,6 @@ PROMOTED_KINDS = (
     "quench-cooling-time-table",
     "quenchant-model-parameter",
     "solution-phase-equilibrium",
-    "solution-property-correlation",
 )
 
 

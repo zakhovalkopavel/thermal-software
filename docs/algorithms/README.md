@@ -74,4 +74,7 @@ Common library reference:
 | [algorithms-refractory-and-thermal.md](./algorithms-refractory-and-thermal.md) | Refractory, thermal-distribution, HTC, recuperator/combustion index notes |
 | [algorithms-component-effects-and-viscosity.md](./algorithms-component-effects-and-viscosity.md) | Component effects, mineral phases, refractoriness, glass viscosity |
 | [algorithms-foundations-and-organization.md](./algorithms-foundations-and-organization.md) | Data structures, theory, validation, architecture, file tree, status |
+| [SOLUTION_PROPERTIES.md](./SOLUTION_PROPERTIES.md) | Aqueous salt activity, boiling, saturation, transport |
+| [LALIBERTE_DENSITY.md](./LALIBERTE_DENSITY.md) | Laliberté–Cooper 2004 apparent volume and solution density |
+| [zemaitis/README.md](./zemaitis/README.md) | Zemaitis 1986 single-salt activity, water activity, solubility product |
 
