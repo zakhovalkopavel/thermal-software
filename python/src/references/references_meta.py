@@ -117,4 +117,5 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.Kobasko2022Powder:               {'index': 95, 'name': 'Kobasko — Basics of quench hardening of powder materials and irons', 'year': '2022'},
     RefKey.LaliberteCooper2004:             {'index': 96, 'name': 'Laliberté & Cooper — density of aqueous electrolyte solutions', 'year': '2004', 'url': 'https://doi.org/10.1021/je0498659'},
     RefKey.Zemaitis1986:                    {'index': 97, 'name': 'Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics', 'year': '1986'},
+    RefKey.Laliberte2009:                   {'index': 98, 'name': 'Laliberté — heat capacity of aqueous solutions, with updated density and viscosity', 'year': '2009', 'url': 'https://doi.org/10.1021/je8008123'},
 }

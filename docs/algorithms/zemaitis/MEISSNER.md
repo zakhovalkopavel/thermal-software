@@ -24,20 +24,29 @@ Nitrites and the carbonates have no Meissner row.
 
 PDF page 118, equations (4.46)–(4.46c):
 
-```
-Γ° = { 1 + B (1 + 0.1 I)^q − B } Γ*
-B = 0.75 − 0.065 q
-log Γ* = −0.5107 √I / (1 + C √I)
-C = 1 + 0.055 q exp(−0.023 I³)
-```
+\[
+\Gamma^\circ = \bigl\{1 + B (1 + 0.1 I)^q - B\bigr\} \Gamma^*
+\]
+
+\[
+B = 0.75 - 0.065 q
+\]
+
+\[
+\log \Gamma^* = -0.5107 \frac{\sqrt{I}}{1 + C \sqrt{I}}
+\]
+
+\[
+C = 1 + 0.055 q \exp(-0.023 I^3)
+\]
 
 Equation (4.45):
 
-```
-Γ° = γ± ^ (1 / |z₊ z₋|)
-```
+\[
+\Gamma^\circ = \gamma_\pm^{1/|z_+ z_-|}.
+\]
 
-`I = ½ Σ mᵢ zᵢ²`. These equations trace the isothermal curves of the book’s
+\(I = \tfrac12 \sum_i m_i z_i^2\). These equations trace the isothermal curves of the book’s
 Figure 4.6. They are for a pure electrolyte.
 
 ## Temperature
@@ -46,25 +55,30 @@ PDF page 110 presents equation (4.96) as the later improvement, and PDF page
 118 repeats it as the way to move `q` off 25 °C. It applies at any ionic
 strength:
 
-```
-q(t) = q(25 °C) [ 1 − 0.0027 (t − 25) / |z₊ z₋| ]
-```
+\[
+q(t) = q(25^\circ\mathrm{C})
+  \left[1 - \frac{0.0027\,(t - 25)}{|z_+ z_-|}\right].
+\]
 
-`t` is in °C. Rebuild `Γ` from (4.46) with `q(t)`.
+\(t\) is in °C. Rebuild \(\Gamma\) from (4.46) with \(q(t)\).
 
 Equation (4.94) is the other temperature relation, used when what is known is
 `Γ` at 25 °C rather than a shift of `q`. PDF pages 110 and 118:
 
-```
-log Γ(t) = (1.125 − 0.005 t) log Γ(25 °C)
-         − (0.125 − 0.005 t) log Γ_ref
-```
+\[
+\begin{aligned}
+\log \Gamma(t)
+  &= (1.125 - 0.005\, t)\, \log \Gamma(25^\circ\mathrm{C}) \\
+  &\quad - (0.125 - 0.005\, t)\, \log \Gamma_{\mathrm{ref}}.
+\end{aligned}
+\]
 
-```
-log Γ_ref = −0.41 √I / (1 + √I) + 0.039 I^0.92
-```
+\[
+\log \Gamma_{\mathrm{ref}}
+  = -0.41 \frac{\sqrt{I}}{1 + \sqrt{I}} + 0.039\, I^{0.92}.
+\]
 
-`Γ_ref` is the reduced activity at 25 °C for `q = 1.7`. Equation (4.93) is
+\(\Gamma_{\mathrm{ref}}\) is the reduced activity at 25 °C for \(q = 1.7\). Equation (4.93) is
 only for ionic strength 10 and is not the general rule. The older slope
 (4.95) is superseded by (4.96) on the same page.
 
@@ -76,28 +90,35 @@ one used here.
 
 PDF page 93 defines
 
-```
-a_w° = (vapour pressure of water over the solution)
-     / (vapour pressure of pure water)          (4.47)
-```
+\[
+a_w^\circ
+  = \frac{\text{vapour pressure of water over the solution}}
+         {\text{vapour pressure of pure water}}
+  \qquad (4.47)
+\]
 
 and gives the Gibbs–Duhem integral. The working form is equation (5.52)
 on PDF page 265, which starts the integral at 1 (the reduced activity at
 infinite dilution):
 
-```
-−55.51 log a_w° = 2 I / |z₊ z₋| + 2 ∫₁^(Γ°) I d(ln Γ°)
-```
+\[
+-55.51 \log a_w^\circ
+  = \frac{2 I}{|z_+ z_-|}
+  + 2 \int_1^{\Gamma^\circ} I \,\mathrm{d}(\ln \Gamma^\circ).
+\]
 
 Equation (4.48) on PDF page 93 is the same relation. Its Surya line writes the
 lower limit as 0. No closed form is printed. The integral is the Meissner
 route to `a_w`.
 Equation (4.50) is the direct route once an osmotic coefficient is known:
 
-```
-log a_w° = − φ Σ νᵢ mᵢ / (55.51 × 2.303)
-         = − φ I / (55.51 × 2.303 |z₊ z₋|)
-```
+\[
+\begin{aligned}
+\log a_w^\circ
+  &= - \frac{\phi \sum_i \nu_i m_i}{55.51 \times 2.303} \\
+  &= - \frac{\phi I}{55.51 \times 2.303\, |z_+ z_-|}.
+\end{aligned}
+\]
 
 The constant 55.51 belongs to these two equations. The density chapter uses
 55.508 in a different derivation and is not substituted here.

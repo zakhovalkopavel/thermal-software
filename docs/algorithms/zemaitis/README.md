@@ -34,38 +34,53 @@ rows are mapped and are not in these files.
 
 ## Quantities shared by the four methods
 
-For one salt of molality m, with ν+ cations of charge z+ and ν− anions of
-charge z−:
+For one salt of molality \(m\), with \(\nu_+\) cations of charge \(z_+\) and
+\(\nu_-\) anions of charge \(z_-\):
 
-I = ½ m (ν+ z+² + ν− z−²)
+\[
+I = \tfrac{1}{2} m \bigl(\nu_+ z_+^2 + \nu_- z_-^2\bigr).
+\]
 
-The mean activity coefficient γ± is the output of Bromley, Meissner, Pitzer, or
-Chen. Water activity and a solubility product are computed from that γ± and
-from the companion osmotic relation of the same method. Two methods that both
-have coefficients for the salt are both kept; their difference is reported
-rather than averaged.
+The mean activity coefficient \(\gamma_\pm\) is the output of Bromley, Meissner,
+Pitzer, or Chen. Water activity and a solubility product are computed from that
+\(\gamma_\pm\) and from the companion osmotic relation of the same method. Two
+methods that both have coefficients for the salt are both kept; their difference
+is reported rather than averaged.
 
 The Debye–Hückel constant is not a column in these files.
 
-- Bromley’s log₁₀ form uses A from (8.44), pdf 596:
-  A = 0.49192 + 0.71445×10⁻³ t + 0.21063×10⁻⁵ t² + 0.11776×10⁻⁷ t³
-- Pitzer’s Aφ is (4.64), which needs the solvent dielectric constant D and the
-  pure-water density d0. (4.98), (4.99a), and (4.99b) are dielectric fits on
-  pdf 113 and 120. Their U and e_ij coefficients are not in the promoted files,
-  so Aφ is an extra input.
+- Bromley’s \(\log_{10}\) form uses \(A\) from (8.44), pdf 596:
+
+\[
+A = 0.49192 + 0.71445\times 10^{-3}\, t + 0.21063\times 10^{-5}\, t^2
+  + 0.11776\times 10^{-7}\, t^3.
+\]
+
+- Pitzer’s \(A_\phi\) is (4.64), which needs the solvent dielectric constant
+  \(D\) and the pure-water density \(d_0\). (4.98), (4.99a), and (4.99b) are
+  dielectric fits on pdf 113 and 120. Their \(U\) and \(e_{ij}\) coefficients
+  are not in the promoted files, so \(A_\phi\) is an extra input.
 
 ## Bromley
 
 Use (4.44) as printed on pdf 116. The same equation number on pdf 90 omits the
 minus on the first term:
 
-log γ± = − A |z+ z−| √I / (1 + √I)
-        + (0.06 + 0.6 B) |z+ z−| I / (1 + 1.5 I / |z+ z−|)²
-        + B I
+\[
+\begin{aligned}
+\log \gamma_\pm
+  &= - A |z_+ z_-| \frac{\sqrt{I}}{1 + \sqrt{I}} \\
+  &\quad + (0.06 + 0.6 B) |z_+ z_-|
+    \frac{I}{\bigl(1 + 1.5 I / |z_+ z_-|\bigr)^2}
+    + B I.
+\end{aligned}
+\]
 
-When the salt has no `bromleyB` row, build B from the ion files (4.45):
+When the salt has no `bromleyB` row, build \(B\) from the ion files (4.45):
 
-B = B+ + B− + δ+ δ−
+\[
+B = B_+ + B_- + \delta_+ \delta_-.
+\]
 
 `bromleyB` rows are at 298.15 K. A row whose OCR line had no ionic-strength
 heading has `concentrationMax` 0 and no stored limit.
@@ -74,22 +89,36 @@ heading has `concentrationMax` 0 and no stored limit.
 
 q is `meissnerQ.coefficients.q`. On pdf 265:
 
-B = 0.75 − 0.065 q                                          (4.46a)
+\[
+B = 0.75 - 0.065 q \qquad (4.46\mathrm{a})
+\]
 
-log Γ* = −0.5107 √I / (1 + C √I)                           (4.46b)
+\[
+\log \Gamma^* = -0.5107 \frac{\sqrt{I}}{1 + C \sqrt{I}} \qquad (4.46\mathrm{b})
+\]
 
-C = 1 + 0.055 q exp(−0.023 I³)                             (4.46c)
+\[
+C = 1 + 0.055 q \exp(-0.023 I^3) \qquad (4.46\mathrm{c})
+\]
 
-Γ° = {1 + B (1 + 0.1 I)^q − B} Γ*                         (4.46)
+\[
+\Gamma^\circ = \bigl\{1 + B (1 + 0.1 I)^q - B\bigr\} \Gamma^* \qquad (4.46)
+\]
 
-Γ° = γ± ^ (1 / |z+ z−|)                                    (4.45, pdf 116)
+\[
+\Gamma^\circ = \gamma_\pm^{1/|z_+ z_-|} \qquad (4.45,\ \mathrm{pdf\ 116})
+\]
 
-Reduced activity is Γ°. Raise it to |z+ z−| to recover γ±.
+Reduced activity is \(\Gamma^\circ\). Raise it to \(|z_+ z_-|\) to recover
+\(\gamma_\pm\).
 
 Water activity of the 1–1 reference solution is the integral (4.48). For any
 other charge type the book scales that 1–1 value (4.49):
 
-log (a_w°)_(z+z−) = 0.0156 I (1 − 1/|z+ z−|) + log (a_w°)_(1–1)
+\[
+\log (a_w^\circ)_{z_+ z_-}
+  = 0.0156\, I \bigl(1 - 1/|z_+ z_-|\bigr) + \log (a_w^\circ)_{1\text{–}1}.
+\]
 
 (4.50) is the same water activity written with the osmotic coefficient φ.
 The integral in (4.48) has no closed form in the formula list.
@@ -101,22 +130,41 @@ molality, so the fit window is that printed mark.
 
 For a 1–1 row, pdf 119:
 
-f^γ = −Aφ [ √I / (1 + b √I) + (2/b) ln(1 + b √I) ]         (4.62)
+\[
+f^\gamma = -A_\phi \left[
+  \frac{\sqrt{I}}{1 + b \sqrt{I}} + \frac{2}{b} \ln(1 + b \sqrt{I})
+\right] \qquad (4.62)
+\]
 
-with b = 1.2 printed in (4.62) on pdf 99.
+with \(b = 1.2\) printed in (4.62) on pdf 99.
 
-B±^γ = 2 β0 + (2 β1 / (α1² I)) {1 − (1 + α1 √I − ½ α1² I) exp(−α1 √I)}   (4.63)
+\[
+B_\pm^\gamma = 2 \beta_0
+  + \frac{2 \beta_1}{\alpha_1^2 I}
+  \Bigl\{1 - \bigl(1 + \alpha_1 \sqrt{I} - \tfrac{1}{2} \alpha_1^2 I\bigr)
+  \exp(-\alpha_1 \sqrt{I})\Bigr\}
+  \qquad (4.63)
+\]
 
 A 2–2 header adds the β2 term with α2 (4.66). α1 and α2 appear as symbols in
 those equations and are not columns in `pitzerBeta`.
 
-C±^γ = (3/2) C±^φ                                           (4.65)
+\[
+C_\pm^\gamma = \tfrac{3}{2} C_\pm^\phi \qquad (4.65)
+\]
 
-ln γ± = |z+ z−| f^γ + m (2 ν+ ν− / ν) B±^γ
-        + m² (2 (ν+ ν−)^1.5 / ν) C±^γ                      (4.61)
+\[
+\begin{aligned}
+\ln \gamma_\pm
+  &= |z_+ z_-| f^\gamma + m \frac{2 \nu_+ \nu_-}{\nu} B_\pm^\gamma \\
+  &\quad + m^2 \frac{2 (\nu_+ \nu_-)^{3/2}}{\nu} C_\pm^\gamma
+  \qquad (4.61)
+\end{aligned}
+\]
 
-ν = ν+ + ν−. (4.67) is the shorter writing of the same mean coefficient.
-β0, β1, β2, and Cφ are the scaled coefficients from `pitzerBeta`.
+\(\nu = \nu_+ + \nu_-\). (4.67) is the shorter writing of the same mean
+coefficient. \(\beta_0\), \(\beta_1\), \(\beta_2\), and \(C^\phi\) are the
+scaled coefficients from `pitzerBeta`.
 
 Appendix 4.5 stores the temperature slopes. The numbered blocks do not write
 the β(T) expression those slopes enter; use the relation printed beside
@@ -128,46 +176,75 @@ Appendix 4.5, after undoing `printedTimes10To`.
 compositions use pdf 121, which is the clean printing. Pdf 106’s (4.84) and
 (4.85) are a damaged reading of the same numbers.
 
-F_cm = F_am = exp(−α τ_ca,m)
+\[
+F_{\mathrm{cm}} = F_{\mathrm{am}} = \exp(-\alpha \tau_{\mathrm{ca},m}),
+\qquad
+F_{\mathrm{ma}} = F_{\mathrm{mc}} = \exp(-\alpha \tau_{m,\mathrm{ca}}).
+\]
 
-F_ma = F_mc = exp(−α τ_m,ca)
-
-α is the non-randomness factor in (4.70b). It is not a column in `chenTau`.
+\(\alpha\) is the non-randomness factor in (4.70b). It is not a column in
+`chenTau`.
 
 On pdf 121 the cation and anion local-composition terms are (4.84) and (4.85).
 The cation subscript in the Surya reading of (4.84) is printed f±; the anion
 line is f−:
 
-ln f±^lc = x_m² τ_ca,m F_cm / (x_c F_cm + x_a F_am + x_m)²
-         − z− x_a τ_m,ca x_m F_ma / (x_c + x_m F_ma)²
-         + z− x_m τ_m,ca F_mc / (x_a + x_m F_mc)
-         − z− τ_m,ca − F_cm τ_ca,m
+\[
+\begin{aligned}
+\ln f_\pm^{\mathrm{lc}}
+  &= \frac{x_m^2 \tau_{\mathrm{ca},m} F_{\mathrm{cm}}}
+          {(x_c F_{\mathrm{cm}} + x_a F_{\mathrm{am}} + x_m)^2} \\
+  &\quad - \frac{z_- x_a \tau_{m,\mathrm{ca}} x_m F_{\mathrm{ma}}}
+          {(x_c + x_m F_{\mathrm{ma}})^2} \\
+  &\quad + \frac{z_- x_m \tau_{m,\mathrm{ca}} F_{\mathrm{mc}}}
+          {x_a + x_m F_{\mathrm{mc}}}
+    - z_- \tau_{m,\mathrm{ca}} - F_{\mathrm{cm}} \tau_{\mathrm{ca},m}
+\end{aligned}
+\]
 
-ln f−^lc = x_m² τ_ca,m F_am / (x_c F_cm + x_a F_am + x_m)²
-         − z− x_c τ_m,ca x_m F_mc / (x_a + x_m F_mc)²
-         + z− x_m τ_m,ca F_ma / (x_c + x_m F_ma)
-         − z− τ_m,ca − F_am τ_ca,m
+\[
+\begin{aligned}
+\ln f_-^{\mathrm{lc}}
+  &= \frac{x_m^2 \tau_{\mathrm{ca},m} F_{\mathrm{am}}}
+          {(x_c F_{\mathrm{cm}} + x_a F_{\mathrm{am}} + x_m)^2} \\
+  &\quad - \frac{z_- x_c \tau_{m,\mathrm{ca}} x_m F_{\mathrm{mc}}}
+          {(x_a + x_m F_{\mathrm{mc}})^2} \\
+  &\quad + \frac{z_- x_m \tau_{m,\mathrm{ca}} F_{\mathrm{ma}}}
+          {x_c + x_m F_{\mathrm{ma}}}
+    - z_- \tau_{m,\mathrm{ca}} - F_{\mathrm{am}} \tau_{\mathrm{ca},m}
+\end{aligned}
+\]
 
 The mean is (4.88) on pdf 122:
 
-ln f±^lc = (1/ν) (ν+ ln f+^lc + ν− ln f−^lc)
+\[
+\ln f_\pm^{\mathrm{lc}}
+  = \frac{1}{\nu} \bigl(\nu_+ \ln f_+^{\mathrm{lc}} + \nu_- \ln f_-^{\mathrm{lc}}\bigr).
+\]
 
-The long-range piece on a mole-fraction ionic strength Ix is (4.87). The
+The long-range piece on a mole-fraction ionic strength \(I_x\) is (4.87). The
 sum is (4.69):
 
-ln f± = ln f±^P + ln f±^lc
+\[
+\ln f_\pm = \ln f_\pm^{P} + \ln f_\pm^{\mathrm{lc}}.
+\]
 
-Molal mean activity follows (4.89), with Ms the molar mass of the solvent
+Molal mean activity follows (4.89), with \(M_s\) the molar mass of the solvent
 in g/mol:
 
-ln γ± = ln f± − ln(1 + 0.001 Ms ν m)
+\[
+\ln \gamma_\pm = \ln f_\pm - \ln(1 + 0.001 M_s \nu m).
+\]
 
 ## Water activity and a solubility product
 
 For one salt, Meissner water activity is (4.48)–(4.50) above. The mixture
 rule (5.31),
 
-log (a_w)_mix = Σ_i Σ_j W_ij log (a_w°)_ij + r
+\[
+\log (a_w)_{\mathrm{mix}}
+  = \sum_i \sum_j W_{ij} \log (a_w^\circ)_{ij} + r
+\]
 
 is the several-salt extension. A single salt keeps that salt’s term. r is
 the remainder printed with (5.31).
@@ -175,14 +252,20 @@ the remainder printed with (5.31).
 Once γ± and a_w are known, the solubility product at a known saturation
 molality is (3.13) and, when the solid brings hydration water, (5.55):
 
-K_sp = a_c^νc a_a^νa a_w^νw = (γ_c m_c)^νc (γ_a m_a)^νa a_w^νw
+\[
+K_{\mathrm{sp}}
+  = a_c^{\nu_c} a_a^{\nu_a} a_w^{\nu_w}
+  = (\gamma_c m_c)^{\nu_c} (\gamma_a m_a)^{\nu_a} a_w^{\nu_w}.
+\]
 
-(5.56) packs the same product as K_sp = (Q γ± m)^ν a_w^h. Q and h are the
-stoichiometric factors in that equation. (3.15) is the same K_sp from
-ΔG°_Ksp when that Gibbs energy is known. The saturation molality itself is
-not in the parameter files; it comes from a solubility source. With m_sat(T)
-known, K_sp(T) follows from the activity model, and the boiling relation
-already used for Conde is P = a_w(T, m) · Psat_water(T).
+(5.56) packs the same product as
+\(K_{\mathrm{sp}} = (Q \gamma_\pm m)^\nu a_w^h\). \(Q\) and \(h\) are the
+stoichiometric factors in that equation. (3.15) is the same \(K_{\mathrm{sp}}\)
+from \(\Delta G^\circ_{K_{\mathrm{sp}}}\) when that Gibbs energy is known. The
+saturation molality itself is not in the parameter files; it comes from a
+solubility source. With \(m_{\mathrm{sat}}(T)\) known, \(K_{\mathrm{sp}}(T)\)
+follows from the activity model, and the boiling relation already used for
+Conde is \(P = a_w(T, m)\, P_{\mathrm{sat,water}}(T)\).
 
 ## Code
 

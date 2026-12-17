@@ -110,3 +110,4 @@ class RefKey(str, Enum):
     Kobasko2022Powder               = 'Kobasko2022Powder'  # [95] Kobasko — Basics of quench hardening of powder materials and irons (2022)
     LaliberteCooper2004             = 'LaliberteCooper2004'  # [96] Laliberté & Cooper — density of aqueous electrolyte solutions (2004)
     Zemaitis1986                    = 'Zemaitis1986'  # [97] Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics (1986)
+    Laliberte2009                   = 'Laliberte2009'  # [98] Laliberté — heat capacity of aqueous solutions, with updated density and viscosity (2009)

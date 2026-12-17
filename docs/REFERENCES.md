@@ -159,6 +159,7 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 95 | `Kobasko2022Powder` | Kobasko, N.I. — Basics of Quench Process Hardening of Powder Materials and Irons in Liquid Media. European Journal of Applied Physics 4(3), 2022. DOI: http://dx.doi.org/10.24018/ejphysics.2022.4.3.173. Table V: martensite start temperature Ms versus carbon content in powder material. |
 | 96 | `LaliberteCooper2004` | Laliberté, M.; Cooper, W.E. — A Model for Calculating the Density of Aqueous Electrolyte Solutions. J. Chem. Eng. Data 2004, 49(5), 1141–1151. DOI: https://doi.org/10.1021/je0498659. Supporting Information Part 1 (326 pp, one electrolyte in water): apparent specific volume (w+c2+c3 t)/((c0 w+c1) exp(1e-6 (t+c4)^2)), t in °C. |
 | 97 | `Zemaitis1986`   | Zemaitis, J.F. Jr.; Clark, D.M.; Rafal, M.; Scrivner, N.C. — Handbook of Aqueous Electrolyte Thermodynamics. AIChE/DIPPR, Design Institute for Physical Property Data, 1986. Numbered activity and equilibrium formulas, and the Pitzer, Bromley, Meissner and Chen parameter tables those formulas use. |
+| 98 | `Laliberte2009`  | Laliberté, M. — A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data. J. Chem. Eng. Data 2009, 54(6), 1725–1733. DOI: https://doi.org/10.1021/je8008123. Supporting dataset (figshare 2850472, file 4548211): solute coefficients and the measurements behind apparent density, viscosity, and heat capacity. |
 
 <!-- references:end -->
 

@@ -57,14 +57,14 @@ flowchart TD
 | Property | Primary approach | Cross-check | Coefficients come from | Range found so far | Open |
 |---|---|---|---|---|---|
 | Water activity `a_w` | Pitzer ion-interaction model (parameters per ion pair, temperature-dependent); for CaCl₂ and LiCl the closed vapour-pressure formula of Conde | the other of the two; tabulated 1 atm boiling points | original Pitzer parameter papers (a high-temperature set for Na, Ca, Cl, SO₄ to 250 °C; a Mg set); Conde report | Pitzer: NaCl, CaCl₂ to saturation at 1 atm; Mg set unreliable near 45 % MgCl₂ | identify and register the original publication of the Mg set; nitrates |
-| Boiling point `T_b(w, P)` | solve `P = a_w(T, w)·P_sat,w(T)` for `T` | Dühring lines per concentration | as above; water `P_sat` from the water module | 1 atm to saturation for NaCl and CaCl₂ | MgCl₂ above 125 °C; pressures below ≈ 0.7 atm near saturation (crystallisation) |
+| Boiling point \(T_b(w, P)\) | solve \(P = a_w(T, w)\,P_{\mathrm{sat},w}(T)\) for \(T\) | Dühring lines per concentration | as above; water \(P_{\mathrm{sat}}\) from the water module | 1 atm to saturation for NaCl and CaCl₂ | MgCl₂ above 125 °C; pressures below ≈ 0.7 atm near saturation (crystallisation) |
 | Solubility `w_sat(T)` | solid–liquid equilibrium branches: ice line, hydrate lines, anhydrous line; Conde closed formulas for LiCl and CaCl₂; tables for NaCl, MgCl₂, nitrates | handbook tables | Conde; handbook tables (to pick) | CaCl₂ to 176 °C (point D); NaCl to boiling (28.9 % at ≈ 108 °C, from a handbook cited in a patent); MgCl₂ only to 116.7 °C | MgCl₂ above 116.7 °C; nitrates |
-| Saturation at the boiling temperature `w*` | root of `w = w_sat(T_b(w, P))` | — | derived | exists when the boiling curve crosses the solubility curve | no root → solution crystallises before it boils; report that |
+| Saturation at the boiling temperature \(w^*\) | root of \(w = w_{\mathrm{sat}}(T_b(w, P))\) | — | derived | exists when the boiling curve crosses the solubility curve | no root → solution crystallises before it boils; report that |
 | Density | Laliberté–Cooper apparent-density mixing model | tables at 20 °C (CRC-type) and a wider-range table source | Laliberté & Cooper (2004) | NaCl to 26.6 wt %, CaCl₂ to 51 wt %, T ≤ 100–154 °C (library fit ranges) | MgCl₂, nitrates; ranges to confirm from the paper |
 | Viscosity | Laliberté model | 20 °C tables | Laliberté (2007) | same as density | MgCl₂ at high concentration |
 | Heat capacity | Laliberté model | tables | Laliberté (2009) | CaCl₂ to 41.8 wt % | above that: refuse or `extrapolated` |
-| Thermal conductivity | no single primary correlation to saturation: candidates are the brine correlations of Melinder (limited concentration and temperature range), Conde's formula for LiCl and CaCl₂, a mixing rule `k = k_w + Σ α_i C_i` with tabulated `α_i` | any measured table | Melinder; Conde; handbook tables (to pick) | brines to about 23–30 wt % | the central open risk (gap G5) |
-| Surface tension | linear molality increment `σ = σ_w + K_s·m` with tabulated `K_s`; thermodynamic models (Dutcher; Li & Lu) | Conde (LiCl, CaCl₂) | handbook tables, Conde, original model papers | none verified | all salts (gap G5) |
+| Thermal conductivity | no single primary correlation to saturation: candidates are the brine correlations of Melinder (limited concentration and temperature range), Conde's formula for LiCl and CaCl₂, a mixing rule \(k = k_w + \sum_i \alpha_i C_i\) with tabulated \(\alpha_i\) | any measured table | Melinder; Conde; handbook tables (to pick) | brines to about 23–30 wt % | the central open risk (gap G5) |
+| Surface tension | linear molality increment \(\sigma = \sigma_w + K_s m\) with tabulated \(K_s\); thermodynamic models (Dutcher; Li & Lu) | Conde (LiCl, CaCl₂) | handbook tables, Conde, original model papers | none verified | all salts (gap G5) |
 
 Notes:
 
@@ -75,24 +75,30 @@ Notes:
 
 ## 5. Boiling point, pressure and saturation (the main algorithm)
 
-1. Compute `a_w(T, w)` from the chosen model for the salt (Pitzer or Conde).
-2. For pressure `P` find `T_b` with `brentq` on `f(T) = a_w(T, w)·P_sat,w(T) − P`. `P_sat,w` comes from the
+1. Compute \(a_w(T, w)\) from the chosen model for the salt (Pitzer or Conde).
+2. For pressure \(P\) find \(T_b\) with `brentq` on \(f(T) = a_w(T, w)\,P_{\mathrm{sat},w}(T) - P\). \(P_{\mathrm{sat},w}\) comes from the
    water module, not from a local formula.
-3. Compute `w_sat(T_b)` from the solubility branches. Select the branch by temperature: ice, then the
+3. Compute \(w_{\mathrm{sat}}(T_b)\) from the solubility branches. Select the branch by temperature: ice, then the
    hydrate lines in order, then the anhydrous line. Transition temperatures between hydrates are data
    (for example CaCl₂ points C and D; MgCl₂ hexa- to tetrahydrate at 116.7 °C).
-4. Saturation at the boiling temperature: solve `w* = w_sat(T_b(w*, P))` with `brentq` on `w`.
-   - If `w < w*` the solution boils before it saturates.
+4. Saturation at the boiling temperature: solve \(w^* = w_{\mathrm{sat}}(T_b(w^*, P))\) with `brentq` on \(w\).
+   - If \(w < w^*\) the solution boils before it saturates.
    - If no root exists in `(0, 1)` the solution is saturated at every boiling point of the pressure range;
      the algorithm returns "crystallises before boiling" and the temperature where it does.
-5. A concentration given as "x % below saturation at the boiling temperature" is `w = w* − x`; with
-   pressure varying, `w*` is recomputed at each pressure. Near saturation the boiling point falls with
+5. A concentration given as "x % below saturation at the boiling temperature" is \(w = w^* - x\); with
+   pressure varying, \(w^*\) is recomputed at each pressure. Near saturation the boiling point falls with
    pressure, the solubility falls with temperature, and for CaCl₂ the solution can crystallise below
    about 0.7 atm.
 
 Uncertainty propagation for the boiling point (derived from the Clausius–Clapeyron relation, not a data
-point): `δT_b ≈ (R·T_b² / ΔH_vap)·δ(ln a_w)`, which is about 28 K per unit of `ln a_w` near 100 °C. A
-1 % error in `a_w` therefore shifts `T_b` by about 0.3 K. The activity model's stated uncertainty is
+point):
+
+\[
+\delta T_b \approx \frac{R T_b^2}{\Delta H_{\mathrm{vap}}}\,\delta(\ln a_w),
+\]
+
+which is about 28 K per unit of \(\ln a_w\) near \(100^\circ\mathrm{C}\). A
+1 % error in \(a_w\) therefore shifts \(T_b\) by about 0.3 K. The activity model's stated uncertainty is
 turned into a boiling-point uncertainty with this relation.
 
 ## 6. Uncertainty and confidence
