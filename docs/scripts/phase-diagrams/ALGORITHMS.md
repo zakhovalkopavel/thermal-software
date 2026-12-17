@@ -231,9 +231,10 @@ the dash test. The copy decision below still uses a trace on the mask without th
 
 ### Curve construction
 
-With `curveFit`, a traced binary branch is reduced to anchors and fitted spans.
+A traced binary branch is reduced to anchors and fitted spans.
+Each configured segment is fitted on its own, so a flat or straight segment keeps both ends.
 See [CURVE_CONSTRUCTION.md](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md).
-Melt configs without that flag still use the grid below.
+`curveFit: false` keeps the composition grid below. Ternary polylines are unchanged.
 
 ### Curve sampling
 

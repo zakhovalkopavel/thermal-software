@@ -123,7 +123,7 @@ fixed-point steps `p ← p + (ideal target − warp(p))` when a warp is present.
 | `liquidus[].segments`    | yes      | `trace` (followed along ink), `straight` (two points), `flat` (constant temperature) |
 | `segments[].seedPixel`, `segments[].waypoints` | no | Points on the stroke, visited in that order (seed first) by the tracer. A mark within 16 px of ink is moved onto that ink before tracing |
 | `liquidus[].grid`        | grid mode | wt% values to sample; endpoint values are replaced by the invariant labels. Unused when `curveFit` is true |
-| `curveFit`               | no       | `true` stores critical anchors and one fitted span between them ([curve construction](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md)). Default: true when `axisPointers` is true |
+| `curveFit`               | no       | Default true for every binary: critical anchors and one fitted span between them ([curve construction](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md)). `false` keeps the composition grid |
 | `liquidImmiscibility`    | no       | Dome traced from the monotectic through `seedPixel` and `waypoints`; critical point = middle of the traced maximum (within 0.5 °C); `criticalPointNotes`, `notes` copied |
 | `junctionTolerance_wt`   | no       | Default 1.5; see [Curve sampling](ALGORITHMS.md#curve-sampling)                                   |
 | `strokeWidth_px`         | no       | `[min, max]`: trace the liquidus on strokes of that width only (figures that overlay thinner alternative versions); see [Ink mask and stroke filter](ALGORITHMS.md#ink-mask-and-stroke-filter) |

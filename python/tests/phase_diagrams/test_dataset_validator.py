@@ -215,6 +215,20 @@ def _compound_end(composition):
     return modify
 
 
+def test_a_steep_temperature_span_may_step_back_in_composition(dataset_factory):
+    def modify(data):
+        branch = data[BINARY]["liquidus"][0]
+        branch["points"] = [[0, 2822], [30, 2400], [29.9, 2200], [38.0, 1850]]
+        branch["fits"] = [
+            {"kind": "explicit", "variable": "wt", "from": [0, 2822], "to": [30, 2400]},
+            {"kind": "explicit", "variable": "temperature", "from": [30, 2400], "to": [29.9, 2200]},
+            {"kind": "explicit", "variable": "wt", "from": [29.9, 2200], "to": [38.0, 1850]},
+        ]
+
+    issues = validate_dataset(dataset_factory(modify))
+    assert not [issue for issue in issues if issue.code == "PD005" and "sorted" in issue.message]
+
+
 def test_compound_end_member_at_stoichiometry_is_valid(dataset_factory):
     assert validate_dataset(dataset_factory(_compound_end(42.7))) == []
 
