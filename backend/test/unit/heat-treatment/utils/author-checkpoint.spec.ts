@@ -2,10 +2,13 @@ import { RefKey } from '../../../../src/common/thermal/enum/ref-key.enum';
 import { HeatTreatmentDatasetKind } from '../../../../src/modules/heat-treatment/enums/heat-treatment-dataset-kind.enum';
 import { HeatTreatmentCatalogService } from '../../../../src/modules/heat-treatment/services/heat-treatment-catalog.service';
 import { SolutionConductivityModel } from '../../../../src/modules/heat-treatment/types/solution-conductivity-model.type';
+import { SolutionSurfaceTensionModel } from '../../../../src/modules/heat-treatment/types/solution-surface-tension-model.type';
 import { AuthorCheckpoint } from '../../../../src/modules/heat-treatment/utils/author-checkpoint';
 import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
 import { MagomedovConductivity } from '../../../../src/modules/heat-treatment/utils/magomedov-conductivity';
 import {
+  LILU_INPUT_NOT_PRINTED_EQUATIONS,
+  LILU_NO_PRINTED_RESULT_SALTS,
   MAGOMEDOV_CHECKED_EQUATIONS,
   MAGOMEDOV_CHECKED_SALTS,
   MAGOMEDOV_INPUT_NOT_PRINTED_EQUATIONS,
@@ -127,5 +130,17 @@ describe('author checkpoints for solution conductivity', () => {
       ...(record.systems ?? []).map((system) => `system:${String(system.formula)}`),
     ].sort();
     expect([...MOHAMAD_INPUT_NOT_PRINTED].sort()).toEqual(groups);
+  });
+
+  it('registers every Li–Lu salt and equation once', () => {
+    const kind = HeatTreatmentDatasetKind.SolutionSurfaceTensionModel;
+    const record = new HeatTreatmentCatalogService()
+      .getValidatedRecord(kind, 'li-lu-2001-coefficients') as SolutionSurfaceTensionModel;
+    expect(record.basis.ref).toBe(RefKey.LiLu2001);
+    const formulas = (record.salts ?? []).map((salt) => String(salt.formula)).sort();
+    expect([...LILU_NO_PRINTED_RESULT_SALTS].sort()).toEqual(formulas);
+    expect(new Set(LILU_NO_PRINTED_RESULT_SALTS).size).toBe(LILU_NO_PRINTED_RESULT_SALTS.length);
+    const equations = (record.equations ?? []).map((equation) => equation.id).sort();
+    expect([...LILU_INPUT_NOT_PRINTED_EQUATIONS].sort()).toEqual(equations);
   });
 });

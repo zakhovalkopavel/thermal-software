@@ -114,6 +114,23 @@ is stored as the formula (5) checkpoint file. Formula (5) still needs
 and every Mohamad group stays `input-not-printed`. Table 2 is Riedel's
 formula (1) conductivity at 293 K, not a measurement.
 
+Li and Lu print Table 1 Γ∞ and K, and Table 5 calculated σ for HNO₃–KNO₃.
+Every Table 5 row needs electrolyte activities that are not printed, so
+equations (14), (25), and (29) are `input-not-printed`. Every salt group is
+`no-printed-result`. Detail:
+[`algorithms/LI_LU_2001_SURFACE_TENSION.md`](algorithms/LI_LU_2001_SURFACE_TENSION.md).
+
+## Aseyev
+
+`AseyevSurfaceTension` and `AseyevVaporPressure` evaluate equations (5.4),
+(5.5), (3.2), (3.1), and (2.32) from coefficients the caller supplies.
+The coefficient files under `shared/processed/solution/aseyev-methods/` are
+written only from Surya pages. Until those files exist, the register lists
+the equation ids and no salt groups. A later file must list every Table 3.1
+formula in `aseyev-checkpoint-register.data.ts`. One printed temperature is
+not a checkpoint. The property endpoint stays on Conde.
+Detail: [`algorithms/ASEYEV_SURFACE_TENSION.md`](algorithms/ASEYEV_SURFACE_TENSION.md).
+
 ## Adding a later method
 
 1. Add the evaluator, reading coefficients from the stored dataset.

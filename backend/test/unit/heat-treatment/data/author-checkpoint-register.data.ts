@@ -83,3 +83,19 @@ export const MOHAMAD_INPUT_NOT_PRINTED = [
   'system:(NH4)2SO4', 'system:NiBr2', 'system:NaBrO3', 'system:SrBr2',
   'system:H2SO4', 'system:ZnBr2', 'system:H2CrO4',
 ] as const;
+
+/** Table 1 only. Printed calculated σ always needs an unprinted activity. */
+export const LILU_NO_PRINTED_RESULT_SALTS = [
+  'AgNO3', 'BaCl2', 'CaCl2', 'CsCl', 'CuSO4', 'HCl', 'HClO4', 'HNO3', 'H2SO4',
+  'KBr', 'KCl', 'KC2H3O2', 'K2CrO4', 'K3Fe(CN)6', 'KI', 'KNO2', 'KNO3', 'KOH',
+  'K2SO4', 'LaCl3', 'LiBr', 'LiCl', 'MgCl2', 'MgSO4', 'MnCl2', 'NaBr', 'NaCl',
+  'NaCHO2', 'NaC2H3O2', 'NaC3H5O2', 'NaC4H7O2', 'Na2CrO4', 'NaI', 'NaNO3',
+  'NaOH', 'Na2SO4', 'NH4Cl', 'NH4NO3', '(NH4)2SO4', 'RbCl', 'SrCl2', 'Sr(NO3)2',
+  'UO2SO4', 'Zn(NO3)2', 'ZnSO4',
+] as const;
+
+/**
+ * Table 5 prints Model 1/2 σ for HNO₃–KNO₃, but a_MX is not printed.
+ * Temperature AAPD tables likewise need Pitzer activities.
+ */
+export const LILU_INPUT_NOT_PRINTED_EQUATIONS = ['14', '25', '29'] as const;

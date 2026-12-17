@@ -112,4 +112,9 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.WangAnderko2012]:                 { index: 99, name: 'Wang & Anderko — thermal conductivity of electrolyte mixtures', year: '2012', url: 'https://doi.org/10.1007/s10765-012-1154-8' },
   [RefKey.Magomedov1998]:                   { index: 100, name: 'Магомедов — теплопроводность водных растворов неорганических веществ', year: '1998' },
   [RefKey.MohamadJawad2022]:                { index: 101, name: 'Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water', year: '2022', url: 'https://doi.org/10.32604/fdmp.2022.019485' },
+  [RefKey.AseyevProperties1999]:            { index: 102, name: 'Aseyev — Electrolytes: Properties of Solutions', year: '1999', url: 'https://doi.org/10.1615/978-1-56700-106-8.0' },
+  [RefKey.AseyevEquilibria1999]:            { index: 103, name: 'Aseyev — Electrolytes: Equilibria in Solutions and Phase Equilibria', year: '1999', url: 'https://www.begellhouse.com/books/7b1975610b3a3402.html' },
+  [RefKey.AseyevMethods2001]:               { index: 104, name: 'Aseyev — Electrolytes: Methods for Calculation of the Physicochemical Parameters of Multicomponent Systems', year: '2001', url: 'https://doi.org/10.1615/978-1-56700-157-0.0' },
+  [RefKey.Matubayasi2014]:                  { index: 105, name: 'Matubayasi — Surface Tension and Related Thermodynamic Quantities of Aqueous Electrolyte Solutions', year: '2014' },
+  [RefKey.LiLu2001]:                        { index: 106, name: 'Li & Lu — surface tension of aqueous electrolyte solutions at high concentrations', year: '2001', url: 'https://doi.org/10.1016/S0009-2509(00)00525-X' },
 };

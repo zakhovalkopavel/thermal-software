@@ -1,0 +1,459 @@
+{
+  "format": {
+    "id": "solution-surface-tension-model",
+    "version": 1
+  },
+  "id": "li-lu-2001-coefficients",
+  "content": "coefficients",
+  "properties": [
+    "surfaceTension"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "LiLu2001",
+    "pages": "2879-2888"
+  },
+  "equations": [
+    {
+      "id": "14",
+      "text": "sigma = sigma_w + R T Gamma_inf ln(1 / (1 + K a_MX))"
+    },
+    {
+      "id": "25",
+      "text": "Model 1: sigma = sigma_w + R T sum_i Gamma_inf,i ln(1 / (1 + K_i a_i))"
+    },
+    {
+      "id": "29",
+      "text": "Model 2: sigma = sigma_w + R T sum_i Gamma_inf,i ln(1 - K_i a_i / (1 + sum_j K_j a_j))"
+    }
+  ],
+  "ranges": [
+    {
+      "formula": "14",
+      "molalityMax": 36.02,
+      "note": "Table 1 m_max; single-salt fit temperature per salt row"
+    }
+  ],
+  "units": {
+    "surfaceTension": "N/m",
+    "temperature": "K",
+    "gammaInfinity": "mol/m^2",
+    "k": "1",
+    "molality": "mol/kg",
+    "aapd": "%"
+  },
+  "salts": [
+    {
+      "formula": "AgNO3",
+      "temperatureK": 373.15,
+      "gammaInfinity": -3.24e-6,
+      "k": 4.86e-1,
+      "aapd": 0.45,
+      "pointCount": 6,
+      "molalityMax": 13.6
+    },
+    {
+      "formula": "BaCl2",
+      "temperatureK": 303.15,
+      "gammaInfinity": -5.84e-7,
+      "k": 2.6e1,
+      "aapd": 0.56,
+      "pointCount": 5,
+      "molalityMax": 1.6
+    },
+    {
+      "formula": "CaCl2",
+      "temperatureK": 303.15,
+      "gammaInfinity": -4.88e-7,
+      "k": 1.5e1,
+      "aapd": 0.67,
+      "pointCount": 7,
+      "molalityMax": 7.37
+    },
+    {
+      "formula": "CsCl",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.3e-6,
+      "k": 1.42e0,
+      "aapd": 0.28,
+      "pointCount": 11,
+      "molalityMax": 8.89
+    },
+    {
+      "formula": "CuSO4",
+      "temperatureK": 303.15,
+      "gammaInfinity": -4.5e-6,
+      "k": 1.4e2,
+      "aapd": 0.16,
+      "pointCount": 3,
+      "molalityMax": 1.11
+    },
+    {
+      "formula": "HCl",
+      "temperatureK": 293.15,
+      "gammaInfinity": 4.12e-7,
+      "k": 4.68e-3,
+      "aapd": 0.51,
+      "pointCount": 7,
+      "molalityMax": 14.98
+    },
+    {
+      "formula": "HClO4",
+      "temperatureK": 298.15,
+      "gammaInfinity": 5.69e-8,
+      "k": 1.12e6,
+      "aapd": 0.9,
+      "pointCount": 6,
+      "molalityMax": 11.56
+    },
+    {
+      "formula": "HNO3",
+      "temperatureK": 303.15,
+      "gammaInfinity": 8.05e-7,
+      "k": 1.06e-1,
+      "aapd": 1.04,
+      "pointCount": 9,
+      "molalityMax": 29.09
+    },
+    {
+      "formula": "H2SO4",
+      "temperatureK": 303.15,
+      "gammaInfinity": -6.75e-8,
+      "k": 1.65e3,
+      "aapd": 0.88,
+      "pointCount": 7,
+      "molalityMax": 16.0
+    },
+    {
+      "formula": "KBr",
+      "temperatureK": 293.15,
+      "gammaInfinity": -9.7e-7,
+      "k": 1.7e0,
+      "aapd": 0.71,
+      "pointCount": 5,
+      "molalityMax": 5.6
+    },
+    {
+      "formula": "KCl",
+      "temperatureK": 293.15,
+      "gammaInfinity": -7.31e-7,
+      "k": 4.16e0,
+      "aapd": 0.33,
+      "pointCount": 4,
+      "molalityMax": 3.35
+    },
+    {
+      "formula": "KC2H3O2",
+      "temperatureK": 303.15,
+      "gammaInfinity": 8.57e-7,
+      "k": 1.21e-3,
+      "aapd": 0.69,
+      "pointCount": 5,
+      "molalityMax": 23.79
+    },
+    {
+      "formula": "K2CrO4",
+      "temperatureK": 298.15,
+      "gammaInfinity": -3.67e-7,
+      "k": 1.73e2,
+      "aapd": 0.14,
+      "pointCount": 6,
+      "molalityMax": 1.37
+    },
+    {
+      "formula": "K3Fe(CN)6",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.85e-7,
+      "k": 1.72e4,
+      "aapd": 0.62,
+      "pointCount": 16,
+      "molalityMax": 1.45
+    },
+    {
+      "formula": "KI",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.13e-6,
+      "k": 4.65e-1,
+      "aapd": 0.44,
+      "pointCount": 11,
+      "molalityMax": 7.29
+    },
+    {
+      "formula": "KNO2",
+      "temperatureK": 293.15,
+      "gammaInfinity": -1.02e-5,
+      "k": 3.92e-2,
+      "aapd": 1.57,
+      "pointCount": 8,
+      "molalityMax": 36.02
+    },
+    {
+      "formula": "KNO3",
+      "temperatureK": 298.15,
+      "gammaInfinity": -2.38e-6,
+      "k": 1.02e0,
+      "aapd": 0.12,
+      "pointCount": 6,
+      "molalityMax": 2.63
+    },
+    {
+      "formula": "KOH",
+      "temperatureK": 291.15,
+      "gammaInfinity": -5.44e-7,
+      "k": 8e0,
+      "aapd": 0.31,
+      "pointCount": 4,
+      "molalityMax": 3.8
+    },
+    {
+      "formula": "K2SO4",
+      "temperatureK": 298.15,
+      "gammaInfinity": -7.05e-6,
+      "k": 9.58e0,
+      "aapd": 0.5,
+      "pointCount": 12,
+      "molalityMax": 1.05
+    },
+    {
+      "formula": "LaCl3",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.82e-7,
+      "k": 3.38e3,
+      "aapd": 0.39,
+      "pointCount": 11,
+      "molalityMax": 1.03
+    },
+    {
+      "formula": "LiBr",
+      "temperatureK": 303.15,
+      "gammaInfinity": -4.84e-7,
+      "k": 3.39e0,
+      "aapd": 0.35,
+      "pointCount": 6,
+      "molalityMax": 17.27
+    },
+    {
+      "formula": "LiCl",
+      "temperatureK": 298.15,
+      "gammaInfinity": -6.01e-7,
+      "k": 2.61e0,
+      "aapd": 0.38,
+      "pointCount": 8,
+      "molalityMax": 15.67
+    },
+    {
+      "formula": "MgCl2",
+      "temperatureK": 293.15,
+      "gammaInfinity": -2.49e-7,
+      "k": 2.27e2,
+      "aapd": 0.26,
+      "pointCount": 5,
+      "molalityMax": 3.51
+    },
+    {
+      "formula": "MgSO4",
+      "temperatureK": 283.15,
+      "gammaInfinity": -1.25e-4,
+      "k": 3.79e0,
+      "aapd": 0.42,
+      "pointCount": 3,
+      "molalityMax": 2.26
+    },
+    {
+      "formula": "MnCl2",
+      "temperatureK": 291.15,
+      "gammaInfinity": -5.15e-7,
+      "k": 1.36e1,
+      "aapd": 0.52,
+      "pointCount": 6,
+      "molalityMax": 5.62
+    },
+    {
+      "formula": "NaBr",
+      "temperatureK": 293.15,
+      "gammaInfinity": -6.54e-7,
+      "k": 9.1e0,
+      "aapd": 0.5,
+      "pointCount": 4,
+      "molalityMax": 6.48
+    },
+    {
+      "formula": "NaCl",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.05e-6,
+      "k": 1.2e0,
+      "aapd": 0.31,
+      "pointCount": 5,
+      "molalityMax": 5.5
+    },
+    {
+      "formula": "NaCHO2",
+      "temperatureK": 303.15,
+      "gammaInfinity": -8.56e-7,
+      "k": 1.07e0,
+      "aapd": 0.31,
+      "pointCount": 11,
+      "molalityMax": 9.8
+    },
+    {
+      "formula": "NaC2H3O2",
+      "temperatureK": 303.15,
+      "gammaInfinity": 8.74e-7,
+      "k": 6.23e-3,
+      "aapd": 0.61,
+      "pointCount": 11,
+      "molalityMax": 10.3
+    },
+    {
+      "formula": "NaC3H5O2",
+      "temperatureK": 303.15,
+      "gammaInfinity": 9.58e-7,
+      "k": 1.02e0,
+      "aapd": 0.25,
+      "pointCount": 11,
+      "molalityMax": 4.4
+    },
+    {
+      "formula": "NaC4H7O2",
+      "temperatureK": 303.15,
+      "gammaInfinity": 2.09e-6,
+      "k": 1.25e0,
+      "aapd": 0.96,
+      "pointCount": 11,
+      "molalityMax": 5.86
+    },
+    {
+      "formula": "Na2CrO4",
+      "temperatureK": 303.15,
+      "gammaInfinity": -8.06e-7,
+      "k": 3.77e1,
+      "aapd": 0.28,
+      "pointCount": 4,
+      "molalityMax": 6.6
+    },
+    {
+      "formula": "NaI",
+      "temperatureK": 298.15,
+      "gammaInfinity": -4.8e-7,
+      "k": 1.84e0,
+      "aapd": 0.34,
+      "pointCount": 8,
+      "molalityMax": 8.82
+    },
+    {
+      "formula": "NaNO3",
+      "temperatureK": 291.15,
+      "gammaInfinity": -1.66e-6,
+      "k": 1.25e0,
+      "aapd": 0.22,
+      "pointCount": 10,
+      "molalityMax": 9.84
+    },
+    {
+      "formula": "NaOH",
+      "temperatureK": 291.15,
+      "gammaInfinity": -1.13e-6,
+      "k": 1.17e0,
+      "aapd": 0.84,
+      "pointCount": 5,
+      "molalityMax": 14.0
+    },
+    {
+      "formula": "Na2SO4",
+      "temperatureK": 303.15,
+      "gammaInfinity": -8.37e-7,
+      "k": 7.57e1,
+      "aapd": 0.25,
+      "pointCount": 3,
+      "molalityMax": 1.24
+    },
+    {
+      "formula": "NH4Cl",
+      "temperatureK": 293.15,
+      "gammaInfinity": -1.01e-6,
+      "k": 1.3e0,
+      "aapd": 0.27,
+      "pointCount": 5,
+      "molalityMax": 5.63
+    },
+    {
+      "formula": "NH4NO3",
+      "temperatureK": 293.15,
+      "gammaInfinity": -3.08e-6,
+      "k": 4.89e-1,
+      "aapd": 0.55,
+      "pointCount": 8,
+      "molalityMax": 19.36
+    },
+    {
+      "formula": "(NH4)2SO4",
+      "temperatureK": 303.15,
+      "gammaInfinity": -8.79e-7,
+      "k": 3.84e1,
+      "aapd": 0.21,
+      "pointCount": 4,
+      "molalityMax": 5.06
+    },
+    {
+      "formula": "RbCl",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.22e-6,
+      "k": 1.19e0,
+      "aapd": 0.29,
+      "pointCount": 11,
+      "molalityMax": 6.94
+    },
+    {
+      "formula": "SrCl2",
+      "temperatureK": 293.15,
+      "gammaInfinity": -4e-7,
+      "k": 9.68e1,
+      "aapd": 0.27,
+      "pointCount": 9,
+      "molalityMax": 2.82
+    },
+    {
+      "formula": "Sr(NO3)2",
+      "temperatureK": 291.15,
+      "gammaInfinity": -8.48e-7,
+      "k": 2.05e1,
+      "aapd": 0.37,
+      "pointCount": 7,
+      "molalityMax": 3.12
+    },
+    {
+      "formula": "UO2SO4",
+      "temperatureK": 293.15,
+      "gammaInfinity": -2.68e-5,
+      "k": 2.28e0,
+      "aapd": 0.54,
+      "pointCount": 12,
+      "molalityMax": 2.34
+    },
+    {
+      "formula": "Zn(NO3)2",
+      "temperatureK": 313.15,
+      "gammaInfinity": -2.89e-7,
+      "k": 3.22e1,
+      "aapd": 0.16,
+      "pointCount": 5,
+      "molalityMax": 7.01
+    },
+    {
+      "formula": "ZnSO4",
+      "temperatureK": 298.15,
+      "gammaInfinity": -1.67e-6,
+      "k": 2.64e2,
+      "aapd": 0.22,
+      "pointCount": 6,
+      "molalityMax": 2.86
+    }
+  ],
+  "notes": [
+    "Paper reports surface tension in mN/m; the stored unit and evaluator use N/m.",
+    "Activity a_MX is from the Pitzer equation with Kim & Frederick (1988) parameters at 25 °C; those parameters are not in this paper.",
+    "Pure-water surface tension is an argument; the paper does not print a water equation.",
+    "Overall Table 1 AAPD is 0.47. Temperature extrapolation AAPD (Table 2) is 0.91.",
+    "Model 1 is preferred for most mixed salts (Table 3 overall AAPD 1.69); Model 2 for HNO3–KNO3 (Table 4 overall AAPD 1.87)."
+  ]
+}

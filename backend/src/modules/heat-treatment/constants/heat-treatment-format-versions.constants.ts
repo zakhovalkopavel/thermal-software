@@ -17,4 +17,5 @@ export const HEAT_TREATMENT_FORMAT_VERSIONS = {
   [HeatTreatmentDatasetKind.SolutionCompound]: 1,
   [HeatTreatmentDatasetKind.SolutionDensityDataset]: 1,
   [HeatTreatmentDatasetKind.SolutionConductivityModel]: 1,
+  [HeatTreatmentDatasetKind.SolutionSurfaceTensionModel]: 1,
 } as const;
