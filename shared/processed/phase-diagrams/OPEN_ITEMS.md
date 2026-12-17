@@ -439,6 +439,7 @@ Config `configs/cao-mgo-sio2.curves.config.json`; all pixels are PDF p. 154 page
 
 ## 5. Digitize curves
 
+- [ ] Ternary curves later use the same anchor fit as binaries. Boundary curves, isotherms, inversion curves, and two-liquid branches stay as polylines for now. That step stores anchors at the ends and at corners and inflections, with one fitted span between them. Binary liquidus already does this (`curveFit` defaults on). Leave `ternary_curve_filler` unchanged until then.
 - [ ] CAS: 29 boundary curves (`boundaryCurves[].polyline_wt`)
 - [ ] CAS: 15 labelled isotherms (silica 1400/1600; anorthite 1300/1400/1500; gehlenite 1400/1500; corundum 1600–1900; lime 1800–2400)
 - [ ] CAS: identify the unlabelled dash-dot curve in the silica field (probably cristobalite/tridymite)

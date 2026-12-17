@@ -13,6 +13,7 @@ from source_extract.diagrams.models.binary_calibration import BinaryCalibration
 from source_extract.diagrams.tracing.critical_point_finder import find_critical_points
 from source_extract.diagrams.tracing.curve_constructor import construct_curve, construct_manual_curve
 from source_extract.diagrams.tracing.curve_point_extract import extract_curve_points
+from phase_diagrams.builders.binary_liquidus_builder import fit_liquidus_segments
 from phase_diagrams.builders.binary_system_builder import build_binary_system
 
 
@@ -176,6 +177,29 @@ def test_an_axis_walk_starts_where_the_curve_leaves_the_axis():
     assert abs(start_px[0] - crossing[0]) <= 12.0
     assert abs(start_px[1] - axis[0][1]) > 30.0
     assert built.points[0] != [0.0, 0.0]
+
+
+def test_a_flat_segment_keeps_both_invariant_ends():
+    cal = _calibration()
+    rise = _pixels(cal, [(w, 20.0 + 2.0 * w) for w in np.linspace(10.0, 40.0, 40)])
+    flat = [cal.to_pixel(40.0, 100.0), cal.to_pixel(80.0, 100.0)]
+    finish = _pixels(cal, [(w, 100.0 + (w - 80.0)) for w in np.linspace(80.0, 95.0, 20)])
+    spans = [
+        (rise, (10.0, 40.0), (40.0, 100.0), "rise", (10.0, 40.0), (40.0, 100.0)),
+        (flat, (40.0, 100.0), (80.0, 100.0), "flat", (40.0, 100.0), (80.0, 100.0)),
+        (finish, (80.0, 100.0), (95.0, 115.0), "end", (80.0, 100.0), (95.0, 115.0)),
+    ]
+    curve, _review = fit_liquidus_segments(spans, cal, None)
+    assert any(abs(point[0] - 40.0) <= 0.2 and abs(point[1] - 100.0) <= 0.2 for point in curve.points)
+    assert any(abs(point[0] - 80.0) <= 0.2 and abs(point[1] - 100.0) <= 0.2 for point in curve.points)
+    assert len(curve.fits) == len(curve.points) - 1
+
+
+def test_a_binary_config_fits_curves_unless_opted_out():
+    assert DiagramConfig.from_dict(pd_helpers.binary_config_dict(), name="test").curve_fit
+    opted_out = pd_helpers.binary_config_dict()
+    opted_out["curveFit"] = False
+    assert not DiagramConfig.from_dict(opted_out, name="test").curve_fit
 
 
 def test_curve_fit_extract_stores_anchors_and_fits(binary_image):

@@ -20,7 +20,7 @@ Same schema and key order as the existing binary files (`al2o3-mgo.json`, `mgo-s
 | `invariantPoints[]`              | config (id, type, reaction, phases, label values, notes) + generated (`liquid_wt`, `status`, atlas source reading text and `pixel`, NBS sources) |
 | `liquidImmiscibility`            | generated from the config block (boundary points, critical point)                                                                                |
 | `solidSolutions`, `inversions`   | config `verbatim`                                                                                                                                |
-| `liquidus[]`                     | generated points; `from`/`to` from config; `status` `extracted`. With `curveFit`, `points` are the anchors and `fits` are the spans |
+| `liquidus[]`                     | generated points; `from`/`to` from config; `status` `extracted`. Points are the anchors and `fits` are the spans. `curveFit: false` stores the composition grid instead |
 | `liquidusSource`                 | generated text: label end points, dropped points                                                                                                 |
 
 
@@ -159,7 +159,7 @@ warnings do not.
 | PD002 | error   | `liquid_wt` / `secondLiquid_wt` sum to 100 ± 0.1 (inclusive: rounded values summing to 100.1 pass)                                          |
 | PD003 | error   | Invariant ids unique across all system files                                                                                                 |
 | PD004 | error   | Every phase id (system `phases`, invariant phases, liquidus phases, boundary-curve fields, isotherm fields) exists in `compounds.json`; `null` = unlabelled field |
-| PD005 | error   | Liquidus points sorted by composition, except a branch with a parametric fit, which stays in path order; first/last point equal the referenced invariant or end-member (composition ± 0.05, temperature exact; a compound end member of a sub-system, e.g. K2O·SiO2 in Fig. 3.117, at its stoichiometric wt%) |
+| PD005 | error   | Liquidus points sorted by composition, except a parametric span or an explicit temperature span, which stays in path order; first/last point equal the referenced invariant or end-member (composition ± 0.05, temperature exact; a compound end member of a sub-system, e.g. K2O·SiO2 in Fig. 3.117, at its stoichiometric wt%) |
 | PD006 | error   | `status` is one of the `statusLegend` keys                                                                                                   |
 | PD007 | error   | `confirmed` has at least one NBS source within tolerance; `conflict` has NBS sources and none within tolerance, or — without NBS sources — at least two sources that disagree (atlas-internal conflict, e.g. `nas-1063`) |
 | PD008 | error   | Every cited atlas figure is listed in `sources.json` → `figures` with the same pages                                                         |

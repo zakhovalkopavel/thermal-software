@@ -29,6 +29,6 @@ Moving an anchor traces each span that meets it again on the printed stroke and 
 Add point on a selected curve finds the two nearest anchors. If the click lies between them, that span becomes two spans through the new anchor. If the click is on the same side of both anchors, the curve continues from the nearer anchor to the new point. Each new span is traced again on the printed stroke and fitted to that stroke. A click within 16 px of the printed stroke is moved onto it.
 Deleting an anchor joins its two neighbours with one span. That span is traced again on the printed stroke and fitted to that stroke. The other spans stay. Deleting a section end that belongs to a named junction keeps the section and refits it onto that junction.
 
-Config: `"curveFit": true`. Aqueous configs with `"axisPointers": true` use this construction unless `curveFit` is set false. Melt configs keep the composition grid until `curveFit` is set.
+Every binary uses this construction. Each configured segment (`trace`, `straight`, `flat`) is fitted on its own, so a segment end stays an anchor. `"curveFit": false` keeps the composition grid. Ternary boundary curves, isotherms, inversion curves, and two-liquid branches stay on their polylines until the follow-up in `shared/processed/phase-diagrams/OPEN_ITEMS.md` §5.
 
 Implementation: `snap_trace_mark`, `extract_curve_points`, `trim_axis_run`, `construct_curve`, `construct_manual_curve`, `fit_curve_segment`, `find_critical_points`.

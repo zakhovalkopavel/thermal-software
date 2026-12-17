@@ -65,7 +65,8 @@ phase-diagram rework, see `docs/algorithms/phase-equilibrium/FULL_PHASE_EQUILIBR
 4. **Printed labels win over the drawing.** Temperatures and compositions of invariant points
   are the printed labels. Where the drawing differs from a label (for example Fig. 3.125
    draws the "38" eutectic at 39.3 wt%), the label is used, the difference is reported, and
-   traced points near that junction are dropped (see [Curve sampling](ALGORITHMS.md#curve-sampling)).
+   traced grid points near that junction are dropped when `curveFit` is false (see [Curve sampling](ALGORITHMS.md#curve-sampling)).
+   Binary liquidus stores the stroke anchors and the fitted spans. The branch ends are the invariant and end-member values.
    Values without a printed label are digitized and flagged as such.
 5. **Statuses follow** `sources.json` **→** `statusLegend`**.** The tool computes `extracted`,
   `confirmed` and `conflict`; it never writes `recalled`.
