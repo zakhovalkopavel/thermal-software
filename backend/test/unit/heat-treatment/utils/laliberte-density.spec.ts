@@ -1,7 +1,4 @@
 import { LaliberteDensity } from '../../../../src/modules/heat-treatment/utils/laliberte-density';
-import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
-import { HeatTreatmentDatasetKind } from '../../../../src/modules/heat-treatment/enums/heat-treatment-dataset-kind.enum';
-import { HeatTreatmentCatalogService } from '../../../../src/modules/heat-treatment/services/heat-treatment-catalog.service';
 import { SolutionDensityDataset } from '../../../../src/modules/heat-treatment/types/solution-density-dataset.type';
 
 /**
@@ -17,10 +14,6 @@ const ALCL3 = {
 };
 
 describe('LaliberteDensity', () => {
-  afterEach(() => {
-    HeatTreatmentDataset.resetCache();
-  });
-
   it('reproduces the AlCl3 apparent volume and density', () => {
     const volume = LaliberteDensity.apparentSpecificVolume(0.0023, 25, ALCL3);
     const density = LaliberteDensity.density(0.0023, 25, 997.0449, ALCL3);
@@ -38,10 +31,7 @@ describe('LaliberteDensity', () => {
   });
 
   it('loads the promoted AlCl3 dataset and evaluates its first row', () => {
-    const dataset = new HeatTreatmentCatalogService().getValidatedRecord(
-      HeatTreatmentDatasetKind.SolutionDensityDataset,
-      'laliberte-alcl3-density',
-    ) as SolutionDensityDataset;
+    const dataset = LaliberteDensity.loadDataset('AlCl3') as SolutionDensityDataset;
     const row = dataset.rows[0];
     expect(dataset.coefficients.c0).toBe(221.6811);
     expect(dataset.basis.ref).toBe('LaliberteCooper2004');

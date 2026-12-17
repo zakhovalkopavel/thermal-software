@@ -10,17 +10,10 @@ Refs:
 
 from __future__ import annotations
 
-import re
+import json
 from pathlib import Path
 from typing import Any
 
-from heat_treatment_data.writers import (
-    clear_kind_dir,
-    load_or_empty_index,
-    replace_kind_entries,
-    write_index,
-    write_record,
-)
 from references import RefKey
 
 KIND = "solution-density-dataset"
@@ -97,9 +90,11 @@ class LaliberteDensityDataset:
     """One ``solution-density-dataset`` record per solute."""
 
     @staticmethod
-    def record_id(solute: str) -> str:
-        slug = re.sub(r"[^a-z0-9]", "", solute.lower())
-        return f"laliberte-{slug}-density"
+    def file_name(solute: str) -> str:
+        """File stem is the printed formula, for example ``Al2(SO4)3.json``."""
+        if not solute or solute in {".", ".."} or "/" in solute or "\\" in solute:
+            raise ValueError(f"solute is not a file name: {solute!r}")
+        return f"{solute}.json"
 
     @staticmethod
     def records(document: dict[str, Any]) -> list[dict[str, Any]]:
@@ -114,22 +109,19 @@ class LaliberteDensityDataset:
         return built
 
     @staticmethod
-    def write(processed: Path, document: dict[str, Any]) -> dict[str, Any]:
+    def write(directory: Path, document: dict[str, Any]) -> dict[str, Any]:
         records = LaliberteDensityDataset.records(document)
-        clear_kind_dir(processed, KIND)
-        index = load_or_empty_index(processed)
-        entries: dict[str, dict] = {}
+        directory.mkdir(parents=True, exist_ok=True)
+        for stale in directory.glob("*.json"):
+            stale.unlink()
         for record in records:
-            entries[record["id"]] = write_record(
-                processed,
-                KIND,
-                record,
-                label=f"{record['solute']} density ({len(record['rows'])} rows)",
+            path = directory / LaliberteDensityDataset.file_name(record["solute"])
+            path.write_text(
+                json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
             )
-        replace_kind_entries(index, KIND, entries)
-        write_index(processed, index)
         return {
-            "kind": KIND,
+            "directory": str(directory),
             "soluteCount": len(records),
             "pointCount": sum(len(record["rows"]) for record in records),
         }
@@ -147,7 +139,7 @@ class LaliberteDensityDataset:
         pages = list(solute["pages"])
         return {
             "format": {"id": KIND, "version": 1},
-            "id": LaliberteDensityDataset.record_id(name),
+            "id": name,
             "solute": name,
             "property": "density",
             "equation": solute["equation"],

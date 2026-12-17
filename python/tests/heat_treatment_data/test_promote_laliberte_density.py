@@ -83,14 +83,15 @@ def _document() -> dict:
     }
 
 
-def test_build_leaves_laliberte_files_in_place() -> None:
-    assert KIND_DIRS["solution-density-dataset"] == "solution-density-datasets"
+def test_heat_treatment_build_does_not_own_solution_density() -> None:
+    assert "solution-density-dataset" not in KIND_DIRS
     assert "solution-density-dataset" not in PROMOTED_KINDS
 
 
 def test_record_keeps_measurements_and_drops_fit_columns() -> None:
     record = LaliberteDensityDataset.records(_document())[0]
-    assert record["id"] == "laliberte-alcl3-density"
+    assert record["id"] == "AlCl3"
+    assert LaliberteDensityDataset.file_name("AlCl3") == "AlCl3.json"
     assert record["basis"]["ref"] == RefKey.LaliberteCooper2004.value
     assert record["coefficients"]["c0"] == 221.6811
     assert record["statistics"]["correlationPointCount"] == 21
@@ -107,8 +108,9 @@ def test_record_keeps_measurements_and_drops_fit_columns() -> None:
     assert "overflow" not in excluded
 
 
-def test_parentheses_are_stripped_from_the_file_id() -> None:
-    assert LaliberteDensityDataset.record_id("(NH4)2SO4") == "laliberte-nh42so4-density"
+def test_file_name_is_the_printed_formula() -> None:
+    assert LaliberteDensityDataset.file_name("(NH4)2SO4") == "(NH4)2SO4.json"
+    assert LaliberteDensityDataset.file_name("Al2(SO4)3") == "Al2(SO4)3.json"
 
 
 def test_report_promotes_every_solute_without_calculated_columns() -> None:
