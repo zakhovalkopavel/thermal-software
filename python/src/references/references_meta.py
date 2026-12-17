@@ -118,4 +118,7 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.LaliberteCooper2004:             {'index': 96, 'name': 'Laliberté & Cooper — density of aqueous electrolyte solutions', 'year': '2004', 'url': 'https://doi.org/10.1021/je0498659'},
     RefKey.Zemaitis1986:                    {'index': 97, 'name': 'Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics', 'year': '1986'},
     RefKey.Laliberte2009:                   {'index': 98, 'name': 'Laliberté — heat capacity of aqueous solutions, with updated density and viscosity', 'year': '2009', 'url': 'https://doi.org/10.1021/je8008123'},
+    RefKey.WangAnderko2012:                 {'index': 99, 'name': 'Wang & Anderko — thermal conductivity of electrolyte mixtures', 'year': '2012', 'url': 'https://doi.org/10.1007/s10765-012-1154-8'},
+    RefKey.Magomedov1998:                   {'index': 100, 'name': 'Магомедов — теплопроводность водных растворов неорганических веществ', 'year': '1998'},
+    RefKey.MohamadJawad2022:                {'index': 101, 'name': 'Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water', 'year': '2022', 'url': 'https://doi.org/10.32604/fdmp.2022.019485'},
 }

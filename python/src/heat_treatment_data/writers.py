@@ -28,6 +28,9 @@ PROMOTED_KINDS = (
     "solution-phase-equilibrium",
 )
 
+# Hand-written solution files. heat-treatment-build must not drop their catalog entries.
+PRESERVED_INDEX_KINDS = frozenset({"solution-conductivity-model"})
+
 
 def _dump(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -57,7 +60,7 @@ def load_or_empty_index(processed: Path) -> dict:
         index = {"format": {"id": "heat-treatment-index", "version": 1}, "kinds": {}}
     kinds = index.setdefault("kinds", {})
     for stale in list(kinds):
-        if stale not in KIND_DIRS:
+        if stale not in KIND_DIRS and stale not in PRESERVED_INDEX_KINDS:
             del kinds[stale]
     for kind in KIND_DIRS:
         kinds.setdefault(kind, {"entries": {}})

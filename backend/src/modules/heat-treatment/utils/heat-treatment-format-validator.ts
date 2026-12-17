@@ -6,6 +6,7 @@ import { FormatValidationResult } from '../types/format-validation-result.type';
 import { QuenchCoolingTimeTableFormatCheck } from './quench-cooling-time-table-format-check';
 import { QuenchantModelParameterFormatCheck } from './quenchant-model-parameter-format-check';
 import { SolutionCompoundFormatCheck } from './solution-compound-format-check';
+import { SolutionConductivityModelFormatCheck } from './solution-conductivity-model-format-check';
 import { SolutionDensityDatasetFormatCheck } from './solution-density-dataset-format-check';
 import { SolutionPropertyCorrelationFormatCheck } from './solution-property-correlation-format-check';
 import { WaterSaltSolutionFormatCheck } from './water-salt-solution-format-check';
@@ -69,6 +70,9 @@ export class HeatTreatmentFormatValidator {
         break;
       case HeatTreatmentDatasetKind.SolutionDensityDataset:
         SolutionDensityDatasetFormatCheck.check(record, issues);
+        break;
+      case HeatTreatmentDatasetKind.SolutionConductivityModel:
+        SolutionConductivityModelFormatCheck.check(record, issues);
         break;
       default:
         issues.push({ path: 'format.id', message: `unsupported kind ${kind}` });

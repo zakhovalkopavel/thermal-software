@@ -343,6 +343,39 @@ _B18C = OcrJob(
     pages=_range(8),
     note="Extensionless PDF",
 )
+_WANG = OcrJob(
+    job_id="wang-anderko-2012",
+    pick_list="solutions",
+    ref="WangAnderko2012",
+    source_rel=(
+        f"{_Q}/solutions/Modeling Thermal Conductivity of Electrolyte Mixtures "
+        "(Wang, Anderko).pdf"
+    ),
+    pages=_range(26),
+    note="Full paper. Tables 3–5 are drawn rotated on upright pages.",
+)
+_MAGOMEDOV = OcrJob(
+    job_id="magomedov-1998",
+    pick_list="solutions",
+    ref="Magomedov1998",
+    source_rel=(
+        f"{_Q}/solutions/Теплопроводность бинарных и многокомпонентных водных "
+        "раствов неорганических веществ (Магомедов 1998).pdf"
+    ),
+    pages=_range(7),
+    note="Scan. Text layer is not usable for the equations.",
+)
+_MOHAMAD = OcrJob(
+    job_id="mohamad-jawad-2022",
+    pick_list="solutions",
+    ref="MohamadJawad2022",
+    source_rel=(
+        f"{_Q}/solutions/Thermal Conductivity and Dynamic Viscosity of Highly "
+        "Mineralized Water (Dadang Mohamad1, Mohammed Abed Jawad).pdf"
+    ),
+    pages=_range(16),
+    note="Born-digital. Footnote marks sit on Table 1 coefficients.",
+)
 _U8 = OcrJob(
     job_id="u8-nan02-wrong-content",
     pick_list="U8",
@@ -389,6 +422,9 @@ OCR_JOBS: dict[str, OcrJob] = {
         _A6D,
         _B18B,
         _B18C,
+        _WANG,
+        _MAGOMEDOV,
+        _MOHAMAD,
         _U8,
         _B1,
         _B2,

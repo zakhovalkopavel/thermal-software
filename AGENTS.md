@@ -186,7 +186,7 @@ A service, module, or utility is **not complete** until all three hold:
 test file, or doc entry is added or changed. If it was not updated, the work is incomplete.
 
 Convention docs by domain (read the ones that apply):
-`docs/NAMING_CONVENTIONS.md`, `docs/CODE_QUALITY_STANDARDS.md`, `docs/api/THERMODYNAMICS_API_SPEC.md`,
+`docs/NAMING_CONVENTIONS.md`, `docs/CODE_QUALITY_STANDARDS.md`, `docs/DATASET_ORGANIZATION.md`, `docs/AUTHOR_CHECKPOINT_TESTS.md`, `docs/api/THERMODYNAMICS_API_SPEC.md`,
 `docs/services/THERMODYNAMICS_SERVICES.md`, `docs/services/COMMON_THERMAL_LIBRARY.md`,
 `docs/NUMERICAL_METHODS_CONVENTION.md`, `docs/REFERENCES.md`, `docs/PYTHON_CODE_STANDARDS.md`,
 `docs/INTERFACES_IMPLEMENTATION_INDEX.md`, `docs/TEST_SPECIFICATION.md`, `docs/SERVICE_TEST_SPEC.md`,

@@ -203,4 +203,10 @@ export enum RefKey {
   Zemaitis1986 = 'Zemaitis1986',
   /** [98] Laliberté — heat capacity of aqueous solutions, with updated density and viscosity (2009) */
   Laliberte2009 = 'Laliberte2009',
+  /** [99] Wang & Anderko — thermal conductivity of electrolyte mixtures (2012) */
+  WangAnderko2012 = 'WangAnderko2012',
+  /** [100] Магомедов — теплопроводность водных растворов неорганических веществ (1998) */
+  Magomedov1998 = 'Magomedov1998',
+  /** [101] Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water (2022) */
+  MohamadJawad2022 = 'MohamadJawad2022',
 }
