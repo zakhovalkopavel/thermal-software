@@ -1,0 +1,208 @@
+{
+  "format": {
+    "id": "solution-density-dataset",
+    "version": 1
+  },
+  "id": "HCN",
+  "solute": "HCN",
+  "property": "density",
+  "equation": "Curve fit for the model App vol=(w+c2+c3*t °C)/(c0*w + c1)/e^(0.000001*(t °C+c4)^2)",
+  "coefficients": {
+    "c0": 255.8148,
+    "c1": 283.1092,
+    "c2": 0.668883,
+    "c3": 0.006206,
+    "c4": 891.0008
+  },
+  "validRange": {
+    "temperatureMinC": 0.0,
+    "temperatureMaxC": 15.0,
+    "massFractionMin": 0.01,
+    "massFractionMax": 1.0
+  },
+  "statistics": {
+    "averageDensityResidualKgM3": 0.1518,
+    "averageApparentVolumeResidualM3Kg": -9e-06,
+    "sumChiSquare": 77.337,
+    "stdDensityResidualKgM3": 2.1272,
+    "stdApparentVolumeResidualM3Kg": 2.5e-05,
+    "averageMinus4StdDensityResidualKgM3": -8.3569,
+    "averageMinus4StdApparentVolumeResidualM3Kg": -0.000108,
+    "averagePlus4StdDensityResidualKgM3": 8.6605,
+    "averagePlus4StdApparentVolumeResidualM3Kg": 8.9e-05,
+    "correlationPointCount": 18.0,
+    "inconsistentPointCount": 0.0
+  },
+  "references": [
+    {
+      "number": "53",
+      "text": "Kortüm, G., Reber, H., Density, viscosity, and dielectric constant of pure hydrocyanic acid and of hydrocyanic acid – water mixtures at 0°, Z. Elektrochem. , 1961, 65 , 809"
+    },
+    {
+      "number": "90",
+      "text": "Perry, R. H.; Green, D. W. Perry's Chemical Engineers' Handbook; McGraw Hill: New York, 7th edition, 1997."
+    }
+  ],
+  "pages": [
+    69
+  ],
+  "units": {
+    "temperatureC": "°C",
+    "massFraction": "1",
+    "densityKgM3": "kg/m3",
+    "apparentVolumeExpM3Kg": "m3/kg"
+  },
+  "confidence": "measured",
+  "basis": {
+    "ref": "LaliberteCooper2004",
+    "pages": [
+      69
+    ]
+  },
+  "rows": [
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.1536,
+      "densityKgM3": 978.2,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001145
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.2372,
+      "densityKgM3": 957.5,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001186
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.319,
+      "densityKgM3": 932.9,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001225
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.414,
+      "densityKgM3": 902.7,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.00126
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.4964,
+      "densityKgM3": 875.1,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001287
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.5853,
+      "densityKgM3": 846.7,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001309
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.727,
+      "densityKgM3": 799.4,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001345
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.9757,
+      "densityKgM3": 720.4,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001398
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 1.0,
+      "densityKgM3": 715.5,
+      "ref": "53",
+      "apparentVolumeExpM3Kg": 0.001398
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.01,
+      "densityKgM3": 998.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001111
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.02,
+      "densityKgM3": 996.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001157
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.04,
+      "densityKgM3": 993.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001155
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.08,
+      "densityKgM3": 984.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001193
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.12,
+      "densityKgM3": 971.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001242
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.16,
+      "densityKgM3": 956.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001283
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.82,
+      "densityKgM3": 752.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001402
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.9,
+      "densityKgM3": 724.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001423
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 1.0,
+      "densityKgM3": 691.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.001447
+    }
+  ]
+}

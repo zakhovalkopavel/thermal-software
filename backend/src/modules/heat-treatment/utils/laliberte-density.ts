@@ -1,7 +1,7 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { LaliberteDensityCoefficients } from '../types/laliberte-density-coefficients.type';
 import { SolutionDensityDataset } from '../types/solution-density-dataset.type';
-import { HeatTreatmentDatasetKind } from '../enums/heat-treatment-dataset-kind.enum';
-import { HeatTreatmentDataset } from './heat-treatment-dataset';
 
 /**
  * Laliberté–Cooper 2004 apparent specific volume and solution density.
@@ -68,8 +68,8 @@ export class LaliberteDensity {
   }
 
   /**
-   * Load `laliberte-<solute>-density` and apply its coefficients.
-   * Parentheses and other non-alphanumeric characters are stripped from the solute, matching the file id.
+   * Load `shared/processed/solution/density/<formula>.json` and apply its coefficients.
+   * The file name is the printed formula, parentheses included.
    */
   static densityForSolute(
     solute: string,
@@ -77,11 +77,7 @@ export class LaliberteDensity {
     temperatureC: number,
     waterDensityKgM3: number,
   ): number | undefined {
-    const id = `laliberte-${solute.toLowerCase().replace(/[^a-z0-9]/g, '')}-density`;
-    const dataset = HeatTreatmentDataset.loadRecord<SolutionDensityDataset>(
-      HeatTreatmentDatasetKind.SolutionDensityDataset,
-      id,
-    );
+    const dataset = LaliberteDensity.loadDataset(solute);
     if (!dataset) return undefined;
     return LaliberteDensity.densityFromDataset(
       dataset,
@@ -89,6 +85,22 @@ export class LaliberteDensity {
       temperatureC,
       waterDensityKgM3,
     );
+  }
+
+  static loadDataset(solute: string): SolutionDensityDataset | undefined {
+    const file = path.join(LaliberteDensity.densityDir(), `${solute}.json`);
+    if (!fs.existsSync(file)) return undefined;
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as SolutionDensityDataset;
+  }
+
+  private static densityDir(): string {
+    for (let dir = __dirname; ; dir = path.dirname(dir)) {
+      const candidate = path.join(dir, 'shared', 'processed', 'solution', 'density');
+      if (fs.existsSync(candidate)) return candidate;
+      if (path.dirname(dir) === dir) {
+        throw new Error(`solution density directory not found above ${__dirname}`);
+      }
+    }
   }
 
   static withinFit(

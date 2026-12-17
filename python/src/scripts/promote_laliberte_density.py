@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write one Laliberté–Cooper density dataset per solute.
 
-Reads the text-layer report and writes ``solution-density-dataset`` files
-under ``shared/processed/heat-treatment/``. Calculated fit columns stay out.
+Reads the text-layer report and writes one file per formula under
+``shared/processed/solution/density/``. Calculated fit columns stay out.
 
 Refs:
   [96] LaliberteCooper2004
@@ -15,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-from heat_treatment_data.paths import ocr_report_dir, processed_dir
+from heat_treatment_data.paths import ocr_report_dir, solution_density_dir
 from heat_treatment_data.promote_laliberte_density import LaliberteDensityDataset
 
 DEFAULT_REPORT = (
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"missing report: {report}", file=sys.stderr)
         return 1
     document = json.loads(report.read_text(encoding="utf-8"))
-    summary = LaliberteDensityDataset.write(args.out or processed_dir(), document)
+    summary = LaliberteDensityDataset.write(args.out or solution_density_dir(), document)
     print(json.dumps(summary, indent=2))
     return 0
 
