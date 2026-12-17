@@ -45,18 +45,225 @@
         20.0
       ],
       "tickPixels": [
-        177.31666666666666,
-        305.609756097561,
-        561.56,
-        689.0,
-        814.4736842105264
+        178.31167075474957,
+        306.25347409088636,
+        562.4160960421059,
+        690.1492539368427,
+        815.6586524330833
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "UO2CrO4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "uo2cro4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        243.0,
+        816.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "uo2cro4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        576.0,
+        520.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "uo2cro4-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "UO2CrO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        573.0,
+        66.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "uo2cro4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            172.0,
+            893.0
+          ],
+          "waypoints": [
+            [
+              187.0,
+              869.0
+            ],
+            [
+              196.0,
+              854.0
+            ],
+            [
+              233.0,
+              815.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "uo2cro4-j1",
+      "to": "uo2cro4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            260.0,
+            794.0
+          ],
+          "waypoints": [
+            [
+              300.0,
+              771.0
+            ],
+            [
+              340.0,
+              751.0
+            ],
+            [
+              380.0,
+              731.0
+            ],
+            [
+              420.0,
+              707.0
+            ],
+            [
+              423.0,
+              706.0
+            ],
+            [
+              460.0,
+              679.0
+            ],
+            [
+              495.0,
+              644.0
+            ],
+            [
+              526.0,
+              604.0
+            ],
+            [
+              550.0,
+              564.0
+            ],
+            [
+              567.0,
+              524.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "UO2CrO4",
+      "from": "uo2cro4-j2",
+      "to": "uo2cro4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            571.0,
+            468.0
+          ],
+          "waypoints": [
+            [
+              571.0,
+              428.0
+            ],
+            [
+              571.0,
+              388.0
+            ],
+            [
+              572.0,
+              348.0
+            ],
+            [
+              572.0,
+              308.0
+            ],
+            [
+              572.0,
+              287.0
+            ],
+            [
+              572.0,
+              268.0
+            ],
+            [
+              572.0,
+              228.0
+            ],
+            [
+              572.0,
+              188.0
+            ],
+            [
+              572.0,
+              148.0
+            ],
+            [
+              573.0,
+              108.0
+            ],
+            [
+              573.0,
+              68.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

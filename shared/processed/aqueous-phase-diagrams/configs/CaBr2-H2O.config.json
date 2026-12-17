@@ -43,16 +43,279 @@
         -80.0
       ],
       "tickPixels": [
-        364.48979591836735,
-        523.0204081632653,
-        995.0
+        363.259659161968,
+        520.0740602206947,
+        990.6910856610078
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "CaBr2",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cabr2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        478.0,
+        1013.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cabr2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        494.0,
+        986.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cabr2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CaBr2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        623.0,
+        555.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cabr2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            1008.0
+          ],
+          "waypoints": [
+            [
+              230.0,
+              1009.0
+            ],
+            [
+              270.0,
+              1009.0
+            ],
+            [
+              310.0,
+              1011.0
+            ],
+            [
+              314.0,
+              1011.0
+            ],
+            [
+              350.0,
+              1011.0
+            ],
+            [
+              390.0,
+              1012.0
+            ],
+            [
+              430.0,
+              1012.0
+            ],
+            [
+              470.0,
+              1013.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cabr2-j1",
+      "to": "cabr2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            494.0,
+            1004.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "CaBr2",
+      "from": "cabr2-j2",
+      "to": "cabr2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            504.0,
+            941.0
+          ],
+          "waypoints": [
+            [
+              509.0,
+              901.0
+            ],
+            [
+              516.0,
+              861.0
+            ],
+            [
+              524.0,
+              821.0
+            ],
+            [
+              533.0,
+              781.0
+            ],
+            [
+              537.0,
+              767.0
+            ],
+            [
+              543.0,
+              741.0
+            ],
+            [
+              555.0,
+              701.0
+            ],
+            [
+              570.0,
+              662.0
+            ],
+            [
+              586.0,
+              622.0
+            ],
+            [
+              606.0,
+              582.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "cabr2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            199.0,
+            286.0
+          ],
+          "waypoints": [
+            [
+              239.0,
+              285.0
+            ],
+            [
+              279.0,
+              285.0
+            ],
+            [
+              319.0,
+              284.0
+            ],
+            [
+              359.0,
+              283.0
+            ],
+            [
+              399.0,
+              282.0
+            ],
+            [
+              439.0,
+              280.0
+            ],
+            [
+              473.0,
+              277.0
+            ],
+            [
+              479.0,
+              277.0
+            ],
+            [
+              519.0,
+              269.0
+            ],
+            [
+              559.0,
+              255.0
+            ],
+            [
+              599.0,
+              236.0
+            ],
+            [
+              639.0,
+              212.0
+            ],
+            [
+              677.0,
+              182.0
+            ],
+            [
+              713.0,
+              144.0
+            ],
+            [
+              739.0,
+              111.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

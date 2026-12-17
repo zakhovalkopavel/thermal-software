@@ -48,19 +48,320 @@
         0.0
       ],
       "tickPixels": [
-        239.17857142857142,
+        242.9226870959776,
         429.0,
         617.6290322580645,
-        807.9166666666666,
+        808.6469496085948,
         993.1940298507462,
         1180.125
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "Ni(NO3)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nino32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        450.0,
+        1408.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nino32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        700.0,
+        681.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nino32-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        775.0,
+        382.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nino32-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ni(NO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        802.0,
+        71.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nino32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            201.0,
+            1198.0
+          ],
+          "waypoints": [
+            [
+              250.0,
+              1223.0
+            ],
+            [
+              295.0,
+              1250.0
+            ],
+            [
+              316.0,
+              1265.0
+            ],
+            [
+              336.0,
+              1281.0
+            ],
+            [
+              378.0,
+              1321.0
+            ],
+            [
+              418.0,
+              1366.0
+            ],
+            [
+              450.0,
+              1407.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nino32-j1",
+      "to": "nino32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            484.0,
+            1394.0
+          ],
+          "waypoints": [
+            [
+              494.0,
+              1354.0
+            ],
+            [
+              506.0,
+              1314.0
+            ],
+            [
+              518.0,
+              1274.0
+            ],
+            [
+              533.0,
+              1235.0
+            ],
+            [
+              545.0,
+              1195.0
+            ],
+            [
+              551.0,
+              1155.0
+            ],
+            [
+              558.0,
+              1115.0
+            ],
+            [
+              567.0,
+              1075.0
+            ],
+            [
+              571.0,
+              1057.0
+            ],
+            [
+              576.0,
+              1035.0
+            ],
+            [
+              587.0,
+              995.0
+            ],
+            [
+              598.0,
+              957.0
+            ],
+            [
+              610.0,
+              917.0
+            ],
+            [
+              623.0,
+              877.0
+            ],
+            [
+              636.0,
+              837.0
+            ],
+            [
+              649.0,
+              797.0
+            ],
+            [
+              664.0,
+              757.0
+            ],
+            [
+              681.0,
+              717.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nino32-j2",
+      "to": "nino32-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            706.0,
+            641.0
+          ],
+          "waypoints": [
+            [
+              712.0,
+              601.0
+            ],
+            [
+              720.0,
+              561.0
+            ],
+            [
+              727.0,
+              531.0
+            ],
+            [
+              730.0,
+              521.0
+            ],
+            [
+              741.0,
+              481.0
+            ],
+            [
+              752.0,
+              441.0
+            ],
+            [
+              766.0,
+              401.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Ni(NO3)2",
+      "from": "nino32-j3",
+      "to": "nino32-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            777.0,
+            342.0
+          ],
+          "waypoints": [
+            [
+              780.0,
+              302.0
+            ],
+            [
+              781.0,
+              262.0
+            ],
+            [
+              784.0,
+              226.0
+            ],
+            [
+              784.0,
+              222.0
+            ],
+            [
+              788.0,
+              182.0
+            ],
+            [
+              793.0,
+              142.0
+            ],
+            [
+              798.0,
+              102.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

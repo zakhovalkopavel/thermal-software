@@ -44,23 +44,240 @@
         120.0,
         80.0,
         40.0,
-        9.0,
         -80.0
       ],
       "tickPixels": [
-        287.93650793650795,
-        445.1060606060606,
-        602.5,
-        758.0655737704918,
-        912.0,
-        1221.0
+        287.8049176140722,
+        445.04122847570284,
+        601.5470217020843,
+        757.7756290207667,
+        1231.4244650111764
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "SrI2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "sri2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        567.0,
+        1181.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "sri2-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        570.0,
+        1218.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "sri2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        159.0,
+        1223.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "sri2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "SrI2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        144.0,
+        1223.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "sri2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            202.0,
+            924.0
+          ],
+          "waypoints": [
+            [
+              254.0,
+              933.0
+            ],
+            [
+              300.0,
+              944.0
+            ],
+            [
+              356.0,
+              961.0
+            ],
+            [
+              400.0,
+              984.0
+            ],
+            [
+              405.0,
+              987.0
+            ],
+            [
+              450.0,
+              1017.0
+            ],
+            [
+              491.0,
+              1053.0
+            ],
+            [
+              525.0,
+              1096.0
+            ],
+            [
+              548.0,
+              1143.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "sri2-j1",
+      "to": "sri2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            571.0,
+            1200.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "sri2-j2",
+      "to": "sri2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            529.0,
+            1227.0
+          ],
+          "waypoints": [
+            [
+              489.0,
+              1227.0
+            ],
+            [
+              449.0,
+              1226.0
+            ],
+            [
+              409.0,
+              1226.0
+            ],
+            [
+              369.0,
+              1226.0
+            ],
+            [
+              364.0,
+              1226.0
+            ],
+            [
+              329.0,
+              1225.0
+            ],
+            [
+              289.0,
+              1225.0
+            ],
+            [
+              249.0,
+              1225.0
+            ],
+            [
+              209.0,
+              1225.0
+            ],
+            [
+              169.0,
+              1224.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "SrI2",
+      "from": "sri2-j3",
+      "to": "sri2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            147.0,
+            1223.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

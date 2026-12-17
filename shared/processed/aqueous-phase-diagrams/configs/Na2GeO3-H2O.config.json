@@ -43,16 +43,159 @@
         20.0
       ],
       "tickPixels": [
-        289.97402597402595,
-        448.6842105263158,
-        606.3456790123457
+        290.3395099397594,
+        449.6762488711359,
+        607.0279724189636
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Na2GeO3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "na2geo3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        196.0,
+        781.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "na2geo3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Na2GeO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        574.0,
+        107.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "na2geo3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            170.0,
+            774.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Na2GeO3",
+      "from": "na2geo3-j1",
+      "to": "na2geo3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            227.0,
+            750.0
+          ],
+          "waypoints": [
+            [
+              241.0,
+              710.0
+            ],
+            [
+              254.0,
+              670.0
+            ],
+            [
+              268.0,
+              630.0
+            ],
+            [
+              282.0,
+              590.0
+            ],
+            [
+              298.0,
+              550.0
+            ],
+            [
+              316.0,
+              510.0
+            ],
+            [
+              334.0,
+              470.0
+            ],
+            [
+              349.0,
+              443.0
+            ],
+            [
+              356.0,
+              430.0
+            ],
+            [
+              377.0,
+              390.0
+            ],
+            [
+              398.0,
+              350.0
+            ],
+            [
+              422.0,
+              311.0
+            ],
+            [
+              447.0,
+              271.0
+            ],
+            [
+              474.0,
+              231.0
+            ],
+            [
+              501.0,
+              192.0
+            ],
+            [
+              529.0,
+              157.0
+            ],
+            [
+              562.0,
+              117.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

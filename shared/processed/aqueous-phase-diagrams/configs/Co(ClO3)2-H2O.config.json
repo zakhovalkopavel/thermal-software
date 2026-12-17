@@ -46,17 +46,112 @@
       ],
       "tickPixels": [
         89.56410256410257,
-        249.02898550724638,
-        404.49411764705883,
-        560.7628865979382,
-        717.5
+        248.75250991548063,
+        404.7932692626978,
+        560.906225166709,
+        717.7402991091192
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Co(ClO3)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "coclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        402.0,
+        709.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "coclo32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Co(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        415.0,
+        736.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "coclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            579.0
+          ],
+          "waypoints": [
+            [
+              239.0,
+              593.0
+            ],
+            [
+              271.0,
+              607.0
+            ],
+            [
+              274.0,
+              608.0
+            ],
+            [
+              323.0,
+              632.0
+            ],
+            [
+              365.0,
+              665.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Co(ClO3)2",
+      "from": "coclo32-j1",
+      "to": "coclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            410.0,
+            725.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

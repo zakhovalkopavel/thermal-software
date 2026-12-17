@@ -35,7 +35,7 @@
         697.61,
         933.9134615384615,
         1170.6868686868686,
-        1353.0
+        1410.3063063063064
       ]
     },
     "y": {
@@ -47,16 +47,504 @@
       ],
       "tickPixels": [
         150.73529411764707,
-        510.4727272727273,
-        869.2149532710281,
+        510.9155851987018,
+        869.7811446991481,
         1224.0535714285713
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "KOH"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "koh-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        811.0,
+        1784.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "koh-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        919.0,
+        1722.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        956.0,
+        1708.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        992.0,
+        1706.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1094.0,
+        1508.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1144.0,
+        1470.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j7",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1324.0,
+        1093.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j8",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1360.0,
+        1076.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "koh-j9",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "KOH"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1355.0,
+        1931.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "koh-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            536.0,
+            1588.0
+          ],
+          "waypoints": [
+            [
+              581.0,
+              1601.0
+            ],
+            [
+              630.0,
+              1623.0
+            ],
+            [
+              657.0,
+              1637.0
+            ],
+            [
+              676.0,
+              1650.0
+            ],
+            [
+              719.0,
+              1683.0
+            ],
+            [
+              762.0,
+              1723.0
+            ],
+            [
+              807.0,
+              1779.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j1",
+      "to": "koh-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            853.0,
+            1774.0
+          ],
+          "waypoints": [
+            [
+              868.0,
+              1761.0
+            ],
+            [
+              892.0,
+              1744.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j2",
+      "to": "koh-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            939.0,
+            1716.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j3",
+      "to": "koh-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            974.0,
+            1705.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j4",
+      "to": "koh-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1015.0,
+            1662.0
+          ],
+          "waypoints": [
+            [
+              1029.0,
+              1622.0
+            ],
+            [
+              1037.0,
+              1604.0
+            ],
+            [
+              1046.0,
+              1582.0
+            ],
+            [
+              1070.0,
+              1542.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j5",
+      "to": "koh-j6",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1118.0,
+            1487.0
+          ],
+          "waypoints": [
+            [
+              1130.0,
+              1479.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j6",
+      "to": "koh-j7",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1158.0,
+            1432.0
+          ],
+          "waypoints": [
+            [
+              1169.0,
+              1392.0
+            ],
+            [
+              1184.0,
+              1352.0
+            ],
+            [
+              1200.0,
+              1312.0
+            ],
+            [
+              1216.0,
+              1278.0
+            ],
+            [
+              1218.0,
+              1272.0
+            ],
+            [
+              1238.0,
+              1232.0
+            ],
+            [
+              1258.0,
+              1193.0
+            ],
+            [
+              1276.0,
+              1154.0
+            ],
+            [
+              1302.0,
+              1117.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "koh-j7",
+      "to": "koh-j8",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1342.0,
+            1082.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "KOH",
+      "from": "koh-j8",
+      "to": "koh-j9",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1366.0,
+            1111.0
+          ],
+          "waypoints": [
+            [
+              1365.0,
+              1151.0
+            ],
+            [
+              1365.0,
+              1191.0
+            ],
+            [
+              1364.0,
+              1244.0
+            ],
+            [
+              1364.0,
+              1284.0
+            ],
+            [
+              1364.0,
+              1324.0
+            ],
+            [
+              1363.0,
+              1364.0
+            ],
+            [
+              1362.0,
+              1409.0
+            ],
+            [
+              1362.0,
+              1449.0
+            ],
+            [
+              1361.0,
+              1489.0
+            ],
+            [
+              1361.0,
+              1510.0
+            ],
+            [
+              1361.0,
+              1529.0
+            ],
+            [
+              1361.0,
+              1569.0
+            ],
+            [
+              1360.0,
+              1609.0
+            ],
+            [
+              1360.0,
+              1649.0
+            ],
+            [
+              1358.0,
+              1689.0
+            ],
+            [
+              1358.0,
+              1729.0
+            ],
+            [
+              1357.0,
+              1769.0
+            ],
+            [
+              1357.0,
+              1809.0
+            ],
+            [
+              1356.0,
+              1849.0
+            ],
+            [
+              1356.0,
+              1889.0
+            ],
+            [
+              1355.0,
+              1929.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

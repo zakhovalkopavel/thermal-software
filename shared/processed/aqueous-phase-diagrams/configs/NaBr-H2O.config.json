@@ -38,6 +38,7 @@
     },
     "y": {
       "ticks": [
+        100.0,
         80.0,
         60.0,
         40.0,
@@ -45,18 +46,240 @@
         0.0
       ],
       "tickPixels": [
-        367.280701754386,
-        523.9032258064516,
-        682.741935483871,
-        838.9571428571429,
-        969.0
+        207.06287802837468,
+        366.55271020563396,
+        523.7616136541837,
+        680.0901507556474,
+        838.062535695284,
+        995.930505989158
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NaBr",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nabr-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        393.0,
+        1169.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nabr-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        272.0,
+        998.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nabr-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        268.0,
+        993.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nabr-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "NaBr"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        415.0,
+        1162.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nabr-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            196.0,
+            1023.0
+          ],
+          "waypoints": [
+            [
+              246.0,
+              1049.0
+            ],
+            [
+              279.0,
+              1071.0
+            ],
+            [
+              290.0,
+              1077.0
+            ],
+            [
+              333.0,
+              1113.0
+            ],
+            [
+              373.0,
+              1148.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nabr-j1",
+      "to": "nabr-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            398.0,
+            1144.0
+          ],
+          "waypoints": [
+            [
+              364.0,
+              1105.0
+            ],
+            [
+              357.0,
+              1097.0
+            ],
+            [
+              331.0,
+              1067.0
+            ],
+            [
+              285.0,
+              1014.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nabr-j2",
+      "to": "nabr-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            260.0,
+            984.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "NaBr",
+      "from": "nabr-j3",
+      "to": "nabr-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            342.0,
+            1079.0
+          ],
+          "waypoints": [
+            [
+              343.0,
+              1080.0
+            ],
+            [
+              415.0,
+              1164.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "nabr-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            192.0,
+            204.0
+          ],
+          "waypoints": [
+            [
+              219.0,
+              203.0
+            ],
+            [
+              232.0,
+              201.0
+            ],
+            [
+              272.0,
+              197.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

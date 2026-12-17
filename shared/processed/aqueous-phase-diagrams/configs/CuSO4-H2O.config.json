@@ -40,27 +40,174 @@
     },
     "y": {
       "ticks": [
-        100.0,
         80.0,
         60.0,
         40.0,
-        20.0,
-        0.0
+        20.0
       ],
       "tickPixels": [
-        174.0,
-        404.4761904761905,
-        643.4953271028037,
-        880.0291262135922,
-        1118.7672413793102,
-        1355.0
+        404.70676761815685,
+        643.514501069078,
+        880.7682427297356,
+        1118.7709401350423
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "CuSO4",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cuso4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        183.0,
+        1383.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cuso4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        248.0,
+        1366.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cuso4-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "CuSO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        202.0,
+        1383.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cuso4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            165.0,
+            1383.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cuso4-j1",
+      "to": "cuso4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            214.0,
+            1365.0
+          ],
+          "waypoints": [
+            [
+              224.0,
+              1365.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CuSO4",
+      "from": "cuso4-j2",
+      "to": "cuso4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            239.0,
+            1383.0
+          ],
+          "waypoints": [
+            [
+              236.0,
+              1383.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "cuso4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            197.0,
+            166.0
+          ],
+          "waypoints": [
+            [
+              229.0,
+              165.0
+            ],
+            [
+              237.0,
+              165.0
+            ],
+            [
+              277.0,
+              164.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

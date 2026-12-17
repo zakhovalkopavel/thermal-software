@@ -40,23 +40,122 @@
       "ticks": [
         100.0,
         80.0,
-        60.0,
         40.0,
         20.0
       ],
       "tickPixels": [
-        121.0,
+        159.9383431719908,
         364.6829268292683,
-        576.0987654320987,
         788.0380952380953,
-        999.39
+        1000.6294200003717
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "Na2B4O7"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "na2b4o7-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        185.0,
+        990.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "na2b4o7-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Na2B4O7"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        248.0,
+        971.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "na2b4o7-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            155.0,
+            1164.0
+          ],
+          "waypoints": [
+            [
+              160.0,
+              1124.0
+            ],
+            [
+              164.0,
+              1097.0
+            ],
+            [
+              166.0,
+              1084.0
+            ],
+            [
+              173.0,
+              1044.0
+            ],
+            [
+              181.0,
+              1004.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Na2B4O7",
+      "from": "na2b4o7-j1",
+      "to": "na2b4o7-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            213.0,
+            978.0
+          ],
+          "waypoints": [
+            [
+              217.0,
+              977.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

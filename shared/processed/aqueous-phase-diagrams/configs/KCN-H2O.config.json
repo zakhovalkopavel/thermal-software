@@ -42,15 +42,175 @@
         0.0
       ],
       "tickPixels": [
-        133.5,
-        290.07608695652175
+        133.99214859044292,
+        522.1206608172495
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "KCN"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kcn-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        643.0,
+        500.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kcn-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KCN"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        806.0,
+        100.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kcn-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            305.0
+          ],
+          "waypoints": [
+            [
+              235.0,
+              316.0
+            ],
+            [
+              288.0,
+              332.0
+            ],
+            [
+              338.0,
+              350.0
+            ],
+            [
+              384.0,
+              367.0
+            ],
+            [
+              407.0,
+              376.0
+            ],
+            [
+              430.0,
+              386.0
+            ],
+            [
+              466.0,
+              402.0
+            ],
+            [
+              497.0,
+              417.0
+            ],
+            [
+              547.0,
+              442.0
+            ],
+            [
+              597.0,
+              471.0
+            ],
+            [
+              639.0,
+              497.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KCN",
+      "from": "kcn-j1",
+      "to": "kcn-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            679.0,
+            478.0
+          ],
+          "waypoints": [
+            [
+              692.0,
+              438.0
+            ],
+            [
+              705.0,
+              398.0
+            ],
+            [
+              718.0,
+              358.0
+            ],
+            [
+              731.0,
+              318.0
+            ],
+            [
+              735.0,
+              309.0
+            ],
+            [
+              745.0,
+              278.0
+            ],
+            [
+              758.0,
+              238.0
+            ],
+            [
+              772.0,
+              198.0
+            ],
+            [
+              785.0,
+              158.0
+            ],
+            [
+              799.0,
+              118.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

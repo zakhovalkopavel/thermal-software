@@ -47,16 +47,218 @@
       ],
       "tickPixels": [
         91.1,
-        248.81,
-        406.86138613861385,
-        564.5301204819277
+        248.87340881574175,
+        406.0607241610777,
+        563.9456865708299
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "PtBr4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "ptbr4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        509.0,
+        700.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "ptbr4-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        509.0,
+        736.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "ptbr4-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "PtBr4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        139.0,
+        741.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "ptbr4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            198.0,
+            112.0
+          ],
+          "waypoints": [
+            [
+              242.0,
+              133.0
+            ],
+            [
+              288.0,
+              164.0
+            ],
+            [
+              336.0,
+              211.0
+            ],
+            [
+              369.0,
+              254.0
+            ],
+            [
+              395.0,
+              300.0
+            ],
+            [
+              416.0,
+              348.0
+            ],
+            [
+              420.0,
+              360.0
+            ],
+            [
+              433.0,
+              397.0
+            ],
+            [
+              447.0,
+              445.0
+            ],
+            [
+              459.0,
+              492.0
+            ],
+            [
+              471.0,
+              539.0
+            ],
+            [
+              483.0,
+              589.0
+            ],
+            [
+              491.0,
+              633.0
+            ],
+            [
+              499.0,
+              676.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "ptbr4-j1",
+      "to": "ptbr4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            510.0,
+            718.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "PtBr4",
+      "from": "ptbr4-j2",
+      "to": "ptbr4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            468.0,
+            745.0
+          ],
+          "waypoints": [
+            [
+              428.0,
+              744.0
+            ],
+            [
+              388.0,
+              744.0
+            ],
+            [
+              348.0,
+              744.0
+            ],
+            [
+              323.0,
+              744.0
+            ],
+            [
+              308.0,
+              743.0
+            ],
+            [
+              268.0,
+              743.0
+            ],
+            [
+              228.0,
+              742.0
+            ],
+            [
+              188.0,
+              742.0
+            ],
+            [
+              148.0,
+              741.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

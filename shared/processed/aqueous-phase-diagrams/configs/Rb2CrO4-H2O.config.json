@@ -41,16 +41,164 @@
         0.0
       ],
       "tickPixels": [
-        91.99047619047619,
-        407.22105263157897,
-        560.5555555555555
+        91.37037467391936,
+        406.5963934880781,
+        560.9735358253856
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Rb2CrO4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "rb2cro4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        394.0,
+        619.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "rb2cro4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Rb2CrO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        521.0,
+        106.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "rb2cro4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            573.0
+          ],
+          "waypoints": [
+            [
+              235.0,
+              581.0
+            ],
+            [
+              266.0,
+              587.0
+            ],
+            [
+              280.0,
+              589.0
+            ],
+            [
+              326.0,
+              599.0
+            ],
+            [
+              373.0,
+              610.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Rb2CrO4",
+      "from": "rb2cro4-j1",
+      "to": "rb2cro4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            424.0,
+            590.0
+          ],
+          "waypoints": [
+            [
+              436.0,
+              550.0
+            ],
+            [
+              446.0,
+              510.0
+            ],
+            [
+              453.0,
+              470.0
+            ],
+            [
+              462.0,
+              430.0
+            ],
+            [
+              470.0,
+              390.0
+            ],
+            [
+              475.0,
+              368.0
+            ],
+            [
+              478.0,
+              350.0
+            ],
+            [
+              485.0,
+              310.0
+            ],
+            [
+              492.0,
+              270.0
+            ],
+            [
+              499.0,
+              230.0
+            ],
+            [
+              505.0,
+              190.0
+            ],
+            [
+              512.0,
+              150.0
+            ],
+            [
+              520.0,
+              110.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

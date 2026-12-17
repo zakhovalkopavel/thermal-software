@@ -46,17 +46,96 @@
       ],
       "tickPixels": [
         103.90163934426229,
-        369.020202020202,
-        635.2015503875969,
+        369.82875654009973,
+        636.1092562440831,
         897.7395833333334,
-        1161.2727272727273
+        1162.3521999292147
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "KB5O8"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 40.7,
+      "labelTemperature": 117.4
+    }
+  },
+  "invariants": [
+    {
+      "id": "kb5o8-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        196.0,
+        1344.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kb5o8-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KB5O8"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        209.0,
+        1331.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kb5o8-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            173.0,
+            1340.0
+          ],
+          "waypoints": [
+            [
+              189.0,
+              1343.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KB5O8",
+      "from": "kb5o8-j1",
+      "to": "kb5o8-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            209.0,
+            1344.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

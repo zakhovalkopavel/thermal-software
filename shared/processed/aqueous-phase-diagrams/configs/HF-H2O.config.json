@@ -40,21 +40,154 @@
     },
     "y": {
       "ticks": [
+        0.0,
         -20.0,
         -40.0,
+        -60.0,
         -80.0
       ],
       "tickPixels": [
-        289.5274725274725,
-        526.41,
-        998.2016806722689
+        52.0,
+        288.8906922832132,
+        526.0972284758413,
+        763.1837560991264,
+        997.963460368534
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "HF"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "hf-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        189.0,
+        126.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "hf-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        319.0,
+        336.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hf-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "HF"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        320.0,
+        338.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "hf-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            168.0,
+            99.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "hf-j1",
+      "to": "hf-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            206.0,
+            147.0
+          ],
+          "waypoints": [
+            [
+              230.0,
+              181.0
+            ],
+            [
+              245.0,
+              206.0
+            ],
+            [
+              251.0,
+              214.0
+            ],
+            [
+              279.0,
+              260.0
+            ],
+            [
+              304.0,
+              308.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "HF",
+      "from": "hf-j2",
+      "to": "hf-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            324.0,
+            348.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

@@ -27,34 +27,186 @@
       "component": "ZnB2O4",
       "ticks": [
         20.0,
+        40.0,
         60.0
       ],
       "tickPixels": [
         248.06060606060606,
+        375.537037037037,
         505.30882352941177
       ]
     },
     "y": {
       "ticks": [
-        100.0,
         80.0,
         60.0,
         40.0,
         20.0
       ],
       "tickPixels": [
-        113.61538461538461,
-        241.5,
-        368.8813559322034,
-        495.82608695652175,
-        620.4342105263158
+        240.8003268868525,
+        368.4346601559845,
+        494.85192698393314,
+        620.0144923037869
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "ZnB2O4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "znb2o4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        245.0,
+        814.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "znb2o4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ZnB2O4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        523.0,
+        123.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "znb2o4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            188.0,
+            782.0
+          ],
+          "waypoints": [
+            [
+              189.0,
+              783.0
+            ],
+            [
+              230.0,
+              806.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "ZnB2O4",
+      "from": "znb2o4-j1",
+      "to": "znb2o4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            275.0,
+            786.0
+          ],
+          "waypoints": [
+            [
+              289.0,
+              746.0
+            ],
+            [
+              305.0,
+              706.0
+            ],
+            [
+              321.0,
+              666.0
+            ],
+            [
+              336.0,
+              626.0
+            ],
+            [
+              351.0,
+              586.0
+            ],
+            [
+              366.0,
+              546.0
+            ],
+            [
+              381.0,
+              506.0
+            ],
+            [
+              394.0,
+              474.0
+            ],
+            [
+              397.0,
+              466.0
+            ],
+            [
+              411.0,
+              426.0
+            ],
+            [
+              425.0,
+              386.0
+            ],
+            [
+              440.0,
+              346.0
+            ],
+            [
+              455.0,
+              306.0
+            ],
+            [
+              468.0,
+              266.0
+            ],
+            [
+              485.0,
+              226.0
+            ],
+            [
+              501.0,
+              186.0
+            ],
+            [
+              515.0,
+              146.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

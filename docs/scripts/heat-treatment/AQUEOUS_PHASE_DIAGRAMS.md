@@ -177,7 +177,7 @@ make apd-extract-batch
 
 make apd-se-review   # restart SE; both adapters registered
 # In Diagrams UI: toggle **Water–salt** (minerals stay under **Minerals**).
-# Open a system → last active session, otherwise the last saved edit. The canvas draws the stored fits.
+# Open a system → last active session, otherwise the last saved edit. The canvas and the review overlay draw the stored fits, so a dashed limb is the fitted stroke and not the chord between its anchors.
 # Analyze, Seed, move, add, and delete verify segments and save that new working version.
 # Confirm writes the stable verified system to systems/<system>.json. Calculations use only that file.
 # View confirmed shows the accepted dataset. Rollback restores the working version to it.

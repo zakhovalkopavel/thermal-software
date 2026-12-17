@@ -38,6 +38,7 @@
     },
     "y": {
       "ticks": [
+        120.0,
         80.0,
         60.0,
         40.0,
@@ -45,18 +46,290 @@
         0.0
       ],
       "tickPixels": [
-        367.57142857142856,
-        522.2765957446809,
-        682.0,
-        838.0285714285715,
-        994.9411764705883
+        49.5,
+        368.20773299845575,
+        523.2490185081589,
+        682.634569320029,
+        837.6093813501042,
+        994.3303897534655
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "RbCl",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "rbcl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        418.0,
+        1117.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "rbcl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        593.0,
+        132.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "rbcl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "RbCl"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        574.0,
+        126.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "rbcl-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            193.0,
+            1013.0
+          ],
+          "waypoints": [
+            [
+              231.0,
+              1026.0
+            ],
+            [
+              278.0,
+              1045.0
+            ],
+            [
+              324.0,
+              1066.0
+            ],
+            [
+              373.0,
+              1091.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "rbcl-j1",
+      "to": "rbcl-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            448.0,
+            1098.0
+          ],
+          "waypoints": [
+            [
+              458.0,
+              1058.0
+            ],
+            [
+              466.0,
+              1018.0
+            ],
+            [
+              475.0,
+              978.0
+            ],
+            [
+              484.0,
+              938.0
+            ],
+            [
+              492.0,
+              898.0
+            ],
+            [
+              498.0,
+              858.0
+            ],
+            [
+              505.0,
+              818.0
+            ],
+            [
+              512.0,
+              778.0
+            ],
+            [
+              518.0,
+              738.0
+            ],
+            [
+              524.0,
+              698.0
+            ],
+            [
+              529.0,
+              658.0
+            ],
+            [
+              532.0,
+              634.0
+            ],
+            [
+              534.0,
+              618.0
+            ],
+            [
+              540.0,
+              578.0
+            ],
+            [
+              547.0,
+              539.0
+            ],
+            [
+              553.0,
+              499.0
+            ],
+            [
+              558.0,
+              459.0
+            ],
+            [
+              563.0,
+              419.0
+            ],
+            [
+              567.0,
+              379.0
+            ],
+            [
+              572.0,
+              339.0
+            ],
+            [
+              576.0,
+              299.0
+            ],
+            [
+              580.0,
+              259.0
+            ],
+            [
+              584.0,
+              219.0
+            ],
+            [
+              588.0,
+              179.0
+            ],
+            [
+              593.0,
+              139.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "RbCl",
+      "from": "rbcl-j2",
+      "to": "rbcl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            590.0,
+            121.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "rbcl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            196.0,
+            212.0
+          ],
+          "waypoints": [
+            [
+              236.0,
+              210.0
+            ],
+            [
+              276.0,
+              206.0
+            ],
+            [
+              296.0,
+              203.0
+            ],
+            [
+              316.0,
+              200.0
+            ],
+            [
+              356.0,
+              194.0
+            ],
+            [
+              396.0,
+              188.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

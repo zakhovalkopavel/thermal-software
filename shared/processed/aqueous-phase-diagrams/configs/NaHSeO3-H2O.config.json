@@ -40,23 +40,161 @@
     },
     "y": {
       "ticks": [
-        80.0,
-        60.0,
-        40.0,
-        20.0
+        100.0,
+        40.0
       ],
       "tickPixels": [
-        211.69148936170214,
-        370.19565217391306,
-        528.0416666666666,
-        684.3913043478261
+        51.5,
+        529.086244693626
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NaHSeO3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nahseo3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        351.0,
+        901.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nahseo3-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        334.0,
+        914.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nahseo3-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "NaHSeO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        138.0,
+        913.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nahseo3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            193.0,
+            859.0
+          ],
+          "waypoints": [
+            [
+              236.0,
+              870.0
+            ],
+            [
+              247.0,
+              874.0
+            ],
+            [
+              283.0,
+              883.0
+            ],
+            [
+              329.0,
+              895.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nahseo3-j1",
+      "to": "nahseo3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            370.0,
+            910.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "NaHSeO3",
+      "from": "nahseo3-j2",
+      "to": "nahseo3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            294.0,
+            913.0
+          ],
+          "waypoints": [
+            [
+              254.0,
+              913.0
+            ],
+            [
+              236.0,
+              913.0
+            ],
+            [
+              214.0,
+              913.0
+            ],
+            [
+              174.0,
+              913.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

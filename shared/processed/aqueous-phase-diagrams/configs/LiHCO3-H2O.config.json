@@ -31,24 +31,72 @@
       ],
       "tickPixels": [
         289.42,
-        546.0
+        451.109375
       ]
     },
     "y": {
       "ticks": [
-        40.0,
+        80.0,
+        60.0,
         20.0
       ],
       "tickPixels": [
-        455.5,
-        616.671875
+        137.5165721218262,
+        296.6702746268313,
+        616.5698538130139
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "LiHCO3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 24.9,
+      "labelTemperature": 88.5
+    }
+  },
+  "invariants": [
+    {
+      "id": "lihco3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "LiHCO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        140.0,
+        69.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "LiHCO3",
+      "from": "end:ice",
+      "to": "lihco3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            155.0,
+            96.0
+          ],
+          "waypoints": [
+            [
+              148.0,
+              72.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

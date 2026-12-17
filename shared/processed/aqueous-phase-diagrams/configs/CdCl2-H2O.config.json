@@ -28,7 +28,7 @@
       "ticks": [
         20.0,
         40.0,
-        60.0
+        50.0
       ],
       "tickPixels": [
         291.5769230769231,
@@ -38,27 +38,394 @@
     },
     "y": {
       "ticks": [
+        120.0,
         100.0,
         80.0,
         60.0,
         40.0,
-        20.0,
-        0.0
+        20.0
       ],
       "tickPixels": [
+        53.5,
         210.2112676056338,
         368.5,
-        524.92,
-        684.5,
-        841.1428571428571,
-        999.2191780821918
+        525.8699658987147,
+        684.3707921095408,
+        840.9999129886618
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "CdCl2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cdcl2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        679.0,
+        1089.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cdcl2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        701.0,
+        1057.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cdcl2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        506.0,
+        1044.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cdcl2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        503.0,
+        1025.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cdcl2-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        586.0,
+        735.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cdcl2-j6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CdCl2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        620.0,
+        69.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "cdcl2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            198.0,
+            1090.0
+          ],
+          "waypoints": [
+            [
+              243.0,
+              1089.0
+            ],
+            [
+              283.0,
+              1090.0
+            ],
+            [
+              323.0,
+              1090.0
+            ],
+            [
+              363.0,
+              1090.0
+            ],
+            [
+              403.0,
+              1090.0
+            ],
+            [
+              409.0,
+              1090.0
+            ],
+            [
+              455.0,
+              1086.0
+            ],
+            [
+              507.0,
+              1090.0
+            ],
+            [
+              547.0,
+              1089.0
+            ],
+            [
+              587.0,
+              1089.0
+            ],
+            [
+              627.0,
+              1089.0
+            ],
+            [
+              667.0,
+              1089.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cdcl2-j1",
+      "to": "cdcl2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            701.0,
+            1075.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cdcl2-j2",
+      "to": "cdcl2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            657.0,
+            1043.0
+          ],
+          "waypoints": [
+            [
+              617.0,
+              1043.0
+            ],
+            [
+              602.0,
+              1044.0
+            ],
+            [
+              577.0,
+              1044.0
+            ],
+            [
+              537.0,
+              1044.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cdcl2-j3",
+      "to": "cdcl2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            456.0,
+            1012.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cdcl2-j4",
+      "to": "cdcl2-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            515.0,
+            985.0
+          ],
+          "waypoints": [
+            [
+              525.0,
+              945.0
+            ],
+            [
+              535.0,
+              905.0
+            ],
+            [
+              542.0,
+              880.0
+            ],
+            [
+              545.0,
+              866.0
+            ],
+            [
+              556.0,
+              826.0
+            ],
+            [
+              569.0,
+              786.0
+            ],
+            [
+              581.0,
+              746.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CdCl2",
+      "from": "cdcl2-j5",
+      "to": "cdcl2-j6",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            586.0,
+            695.0
+          ],
+          "waypoints": [
+            [
+              585.0,
+              655.0
+            ],
+            [
+              585.0,
+              615.0
+            ],
+            [
+              586.0,
+              575.0
+            ],
+            [
+              586.0,
+              535.0
+            ],
+            [
+              588.0,
+              495.0
+            ],
+            [
+              589.0,
+              455.0
+            ],
+            [
+              590.0,
+              415.0
+            ],
+            [
+              591.0,
+              402.0
+            ],
+            [
+              591.0,
+              375.0
+            ],
+            [
+              592.0,
+              335.0
+            ],
+            [
+              594.0,
+              295.0
+            ],
+            [
+              597.0,
+              255.0
+            ],
+            [
+              600.0,
+              215.0
+            ],
+            [
+              604.0,
+              175.0
+            ],
+            [
+              608.0,
+              135.0
+            ],
+            [
+              615.0,
+              95.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }
