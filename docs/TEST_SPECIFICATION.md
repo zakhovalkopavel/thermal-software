@@ -23,6 +23,7 @@ This document defines:
 | Doc | Contents |
 |-----|----------|
 | [test-types-and-coverage.md](./test-types-and-coverage.md) | Coverage thresholds; unit / integration / e2e / DTO tests |
+| [AUTHOR_CHECKPOINT_TESTS.md](./AUTHOR_CHECKPOINT_TESTS.md) | Printed author results as checkpoints for stored coefficients |
 | [test-implementation-and-structure.md](./test-implementation-and-structure.md) | TDD order, naming, file templates |
 | [test-running-ci-and-examples.md](./test-running-ci-and-examples.md) | Docker runs, CI, module examples, troubleshooting |
 

@@ -111,3 +111,6 @@ class RefKey(str, Enum):
     LaliberteCooper2004             = 'LaliberteCooper2004'  # [96] Laliberté & Cooper — density of aqueous electrolyte solutions (2004)
     Zemaitis1986                    = 'Zemaitis1986'  # [97] Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics (1986)
     Laliberte2009                   = 'Laliberte2009'  # [98] Laliberté — heat capacity of aqueous solutions, with updated density and viscosity (2009)
+    WangAnderko2012                 = 'WangAnderko2012'  # [99] Wang & Anderko — thermal conductivity of electrolyte mixtures (2012)
+    Magomedov1998                   = 'Magomedov1998'  # [100] Магомедов — теплопроводность водных растворов неорганических веществ (1998)
+    MohamadJawad2022                = 'MohamadJawad2022'  # [101] Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water (2022)

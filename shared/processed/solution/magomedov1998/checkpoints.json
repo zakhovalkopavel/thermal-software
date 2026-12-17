@@ -1,0 +1,166 @@
+{
+  "format": {
+    "id": "solution-conductivity-model",
+    "version": 1
+  },
+  "id": "magomedov-1998-checkpoints",
+  "content": "checkpoints",
+  "properties": [
+    "thermalConductivity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Magomedov1998",
+    "pages": "48-54"
+  },
+  "units": {
+    "temperatureK": "K",
+    "pressureMPa": "MPa",
+    "massPercent": "wt%",
+    "thermalConductivity": "W/(m·K)"
+  },
+  "tables": [
+    {
+      "id": "3",
+      "pages": "50",
+      "equation": "2",
+      "mixtures": [
+        {
+          "components": [
+            {
+              "formula": "MgCl2",
+              "massPercent": 2
+            },
+            {
+              "formula": "MgSO4",
+              "massPercent": 1
+            }
+          ],
+          "points": [
+            {
+              "temperatureK": 293.15,
+              "pressureMPa": 20,
+              "thermalConductivity": 5.98e-1,
+              "deltaTimes1e3": 1.96
+            },
+            {
+              "temperatureK": 473.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 6.84e-1,
+              "deltaTimes1e3": 1.61
+            }
+          ]
+        },
+        {
+          "components": [
+            {
+              "formula": "MgCl2",
+              "massPercent": 5
+            },
+            {
+              "formula": "MgSO4",
+              "massPercent": 5
+            }
+          ],
+          "points": [
+            {
+              "temperatureK": 293.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 5.97e-1,
+              "deltaTimes1e3": -0.08
+            },
+            {
+              "temperatureK": 473.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 6.69e-1,
+              "deltaTimes1e3": 2.3
+            }
+          ]
+        },
+        {
+          "components": [
+            {
+              "formula": "MgCl2",
+              "massPercent": 3
+            },
+            {
+              "formula": "MgSO4",
+              "massPercent": 2
+            }
+          ],
+          "points": [
+            {
+              "temperatureK": 293.15,
+              "pressureMPa": 20,
+              "thermalConductivity": 5.95e-1,
+              "deltaTimes1e3": 1.6
+            },
+            {
+              "temperatureK": 473.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 6.79e-1,
+              "deltaTimes1e3": 2.27
+            }
+          ]
+        },
+        {
+          "components": [
+            {
+              "formula": "MgCl2",
+              "massPercent": 10
+            },
+            {
+              "formula": "MgSO4",
+              "massPercent": 5
+            }
+          ],
+          "points": [
+            {
+              "temperatureK": 293.15,
+              "pressureMPa": 20,
+              "thermalConductivity": 5.74e-1,
+              "deltaTimes1e3": 2.14
+            },
+            {
+              "temperatureK": 473.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 6.52e-1,
+              "deltaTimes1e3": 3.42
+            }
+          ]
+        },
+        {
+          "components": [
+            {
+              "formula": "MgCl2",
+              "massPercent": 10
+            },
+            {
+              "formula": "MgSO4",
+              "massPercent": 10
+            }
+          ],
+          "points": [
+            {
+              "temperatureK": 293.15,
+              "pressureMPa": 20,
+              "thermalConductivity": 5.70e-1,
+              "deltaTimes1e3": 1.63
+            },
+            {
+              "temperatureK": 473.15,
+              "pressureMPa": 40,
+              "thermalConductivity": 6.46e-1,
+              "deltaTimes1e3": 3.05
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Printed formula (2) results from Table 3. thermalConductivity is W/(m·K); the printed 598 is 5.98e-1.",
+    "deltaTimes1e3 is the locked difference, on the printed ×10³ scale, between this formula and that printed cell.",
+    "Two cells are kept for each mixture. The other calculated columns need a water conductivity, a density, or a pressure that is not printed."
+  ]
+}

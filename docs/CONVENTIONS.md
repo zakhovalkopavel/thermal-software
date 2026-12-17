@@ -12,6 +12,8 @@ or configuration in this project. All linked documents must be consulted for the
 |--------|------|-----------|
 | **Naming** | [`docs/NAMING_CONVENTIONS.md`](./NAMING_CONVENTIONS.md) | `kebab-case` files, `PascalCase` classes, `camelCase` vars/methods, `UPPER_SNAKE_CASE` constants, chemical formula exception |
 | **Code Quality** | [`docs/CODE_QUALITY_STANDARDS.md`](./CODE_QUALITY_STANDARDS.md) | No hardcoded values, DTOs at API boundary, SRP, constants in config files |
+| **Dataset organization** | [`docs/DATASET_ORGANIZATION.md`](./DATASET_ORGANIZATION.md) | Lift a repeated citation, page, or composition off the point; table, group, then point |
+| **Author checkpoints** | [`docs/AUTHOR_CHECKPOINT_TESTS.md`](./AUTHOR_CHECKPOINT_TESTS.md) | Printed author results in `checkpoints.json`; one register row per coefficient group |
 | **Thermodynamics API** | [`docs/api/THERMODYNAMICS_API_SPEC.md`](./api/THERMODYNAMICS_API_SPEC.md) | Flat fluid interface, `dimensions` field, Prandtl geometry-free, HTC = Nusselt input, `FLUID_REGISTRY` as named-fluid source of truth |
 | **Solid properties API** | [`docs/api/SOLID_PROPERTIES_API_SPEC.md`](./api/SOLID_PROPERTIES_API_SPEC.md) | Solids are not fluids; `/thermodynamics/solid/*`; `compoundId` + `T_K` only; no Pr / viscosity |
 | **Thermodynamics Services** | [`docs/services/THERMODYNAMICS_SERVICES.md`](./services/THERMODYNAMICS_SERVICES.md) | Implemented service methods, formulas, correlations (incl. `SolidPropertyService`) |

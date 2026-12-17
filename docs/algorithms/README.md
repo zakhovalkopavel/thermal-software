@@ -75,7 +75,11 @@ Common library reference:
 | [algorithms-component-effects-and-viscosity.md](./algorithms-component-effects-and-viscosity.md) | Component effects, mineral phases, refractoriness, glass viscosity |
 | [algorithms-foundations-and-organization.md](./algorithms-foundations-and-organization.md) | Data structures, theory, validation, architecture, file tree, status |
 | [SOLUTION_PROPERTIES.md](./SOLUTION_PROPERTIES.md) | Aqueous salt activity, boiling, saturation, transport |
+| [AUTHOR_CHECKPOINT_TESTS.md](../AUTHOR_CHECKPOINT_TESTS.md) | Printed author results used to check stored coefficients |
 | [LALIBERTE_DENSITY.md](./LALIBERTE_DENSITY.md) | Laliberté–Cooper 2004 apparent volume and solution density |
 | [LALIBERTE_2009.md](./LALIBERTE_2009.md) | Laliberté 2009 density, viscosity, and heat capacity |
+| [WANG_ANDERKO_THERMAL_CONDUCTIVITY.md](./WANG_ANDERKO_THERMAL_CONDUCTIVITY.md) | Wang–Anderko 2012 electrolyte and seawater thermal conductivity |
+| [MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md](./MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md) | Magomedov 1998 binary and multicomponent aqueous thermal conductivity |
+| [MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md](./MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md) | Mohamad–Jawad 2022 mineralized-water conductivity and viscosity |
 | [zemaitis/README.md](./zemaitis/README.md) | Zemaitis 1986 single-salt activity, water activity, solubility product |
 

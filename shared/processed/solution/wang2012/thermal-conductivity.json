@@ -1,0 +1,936 @@
+{
+  "format": {
+    "id": "solution-conductivity-model",
+    "version": 1
+  },
+  "id": "wang-anderko-2012",
+  "content": "coefficients",
+  "properties": [
+    "thermalConductivity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "WangAnderko2012",
+    "pages": "235-258"
+  },
+  "equations": [
+    {
+      "id": "1",
+      "text": "lambda = lambda_H2O(T,P) + sum_i x_i alpha_i + sum_i sum_k f_i f_k beta_ik"
+    },
+    {
+      "id": "3",
+      "text": "alpha_i = alpha1_i + alpha2_i exp(-K (T - T0)); alpha(Na+) = 0"
+    },
+    {
+      "id": "5",
+      "text": "f_i = (x_i / max(1, |z_i|)) / sum_m (x_m / max(1, |z_m|))"
+    },
+    {
+      "id": "6",
+      "text": "beta = beta1 + beta2 Ix^2 + beta3 exp(beta0 Ix); beta_m = beta_m0 exp(beta_mT (T-T0)) + beta_mP (P-P0) for m=1,2,3"
+    },
+    {
+      "id": "7",
+      "text": "Ix = (1/2) sum_ions z_i^2 x_i + sum_ion-pairs x_n"
+    }
+  ],
+  "constants": {
+    "KPerK": 0.023,
+    "referenceTemperatureK": 273.15,
+    "referencePressureBar": 1
+  },
+  "ranges": [
+    {
+      "formula": "1-9",
+      "temperatureMinK": 273,
+      "temperatureMaxK": 573,
+      "pressureUpToBar": 1400
+    }
+  ],
+  "units": {
+    "thermalConductivity": "W/(m·K)",
+    "temperature": "K",
+    "pressure": "bar",
+    "moleFraction": "1",
+    "molality": "mol/kg",
+    "alpha": "W/(m·K)",
+    "beta": "W/(m·K)"
+  },
+  "ions": [
+    {
+      "species": "Na+",
+      "alpha1": 0.0,
+      "alpha2": 0.0,
+      "referenceSeawaterMolality": 0.4860597
+    },
+    {
+      "species": "Mg2+",
+      "alpha1": -0.49625,
+      "alpha2": 0.052652,
+      "referenceSeawaterMolality": 0.0547421
+    },
+    {
+      "species": "Ca2+",
+      "alpha1": -0.052799,
+      "alpha2": 0.126519,
+      "referenceSeawaterMolality": 0.0106568
+    },
+    {
+      "species": "K+",
+      "alpha1": -0.382485,
+      "alpha2": 0.044932,
+      "referenceSeawaterMolality": 0.0105797
+    },
+    {
+      "species": "Cl-",
+      "alpha1": -0.360439,
+      "alpha2": 0.006076,
+      "referenceSeawaterMolality": 0.5657647
+    },
+    {
+      "species": "SO42-",
+      "alpha1": -0.029457,
+      "alpha2": 0.044903,
+      "referenceSeawaterMolality": 0.0292643
+    },
+    {
+      "species": "HCO3-",
+      "alpha1": -0.21569,
+      "alpha2": -0.167037,
+      "referenceSeawaterMolality": 0.0017803
+    },
+    {
+      "species": "Br-",
+      "alpha1": -1.147163,
+      "alpha2": 0.249998,
+      "referenceSeawaterMolality": 0.0008728
+    },
+    {
+      "species": "CO32-",
+      "alpha1": 0.341711,
+      "alpha2": 0.0,
+      "referenceSeawaterMolality": 0.0002477
+    }
+  ],
+  "conductivityPairs": [
+    {
+      "i": "Ca2+",
+      "j": "Na+",
+      "beta10": 0.393279,
+      "beta20": 53.6907,
+      "beta1T": -0.0127655,
+      "beta2T": 0.0032884,
+      "beta1P": -5.7153e-05,
+      "beta2P": -0.131628
+    },
+    {
+      "i": "Cl-",
+      "j": "SO42-",
+      "beta10": -0.476331,
+      "beta20": 7.39369,
+      "beta30": 0.64766,
+      "beta0": -6.7955,
+      "beta1T": 0.0011964,
+      "beta2T": 0.0022777
+    },
+    {
+      "i": "K+",
+      "j": "Ca2+",
+      "beta20": 0.140609,
+      "beta2T": 0.032807,
+      "beta2P": 1.71576
+    },
+    {
+      "i": "K+",
+      "j": "Cl-",
+      "beta20": -0.109253,
+      "beta2T": 0.024143,
+      "beta2P": -0.0181361
+    },
+    {
+      "i": "K+",
+      "j": "Na+",
+      "beta20": 28.4987,
+      "beta2T": 0.0045518
+    },
+    {
+      "i": "K+",
+      "j": "SO42-",
+      "beta20": -4.88329,
+      "beta2T": 0.0085209,
+      "beta2P": -0.00601
+    },
+    {
+      "i": "Mg2+",
+      "j": "Ca2+",
+      "beta10": 0.000757,
+      "beta20": -113.373,
+      "beta1T": 0.0330266,
+      "beta2T": 0.0022158,
+      "beta1P": 0.0149972,
+      "beta2P": -1.71478
+    },
+    {
+      "i": "Mg2+",
+      "j": "Cl-",
+      "beta10": 0.0344483,
+      "beta20": -0.79766,
+      "beta30": -0.0374002,
+      "beta0": 0.820409,
+      "beta1T": -0.0204675,
+      "beta2T": -0.0906346,
+      "beta2P": 0.00799346
+    },
+    {
+      "i": "Mg2+",
+      "j": "Na+",
+      "beta10": 0.392105,
+      "beta20": 28.504,
+      "beta1T": -0.10477,
+      "beta2T": -0.00152455,
+      "beta1P": -0.00123718,
+      "beta2P": 0.245534
+    },
+    {
+      "i": "Mg2+",
+      "j": "SO42-",
+      "beta20": -0.879678,
+      "beta2T": 0.00777823,
+      "beta2P": -0.0416195
+    },
+    {
+      "i": "Na+",
+      "j": "Br-",
+      "beta10": 0.008051
+    },
+    {
+      "i": "Na+",
+      "j": "Cl-",
+      "beta10": 0.00348241,
+      "beta20": -3.00155,
+      "beta1T": 0.00718169,
+      "beta2T": -0.00069711,
+      "beta1P": -4.3196e-06,
+      "beta2P": -0.0083663
+    },
+    {
+      "i": "Na+",
+      "j": "CO32-",
+      "beta10": -0.12133,
+      "beta20": -19.0519,
+      "beta30": 0.104008,
+      "beta0": 9.82429,
+      "beta1T": -0.00160097,
+      "beta2T": -0.0042375
+    },
+    {
+      "i": "Na+",
+      "j": "HCO3-",
+      "beta20": -77.1356,
+      "printedCharge": "2-",
+      "note": "The row is printed as HCO3 with charge 2-. The ion list in the paper is HCO3-."
+    }
+  ],
+  "speciation": {
+    "confidence": "fitted",
+    "basis": {
+      "ref": "WangAnderko2012",
+      "pages": "235-258"
+    },
+    "closed": false,
+    "constants": {
+      "debyeHuckelRho": 14.0,
+      "ionicInteractionA1": 0.01
+    },
+    "standardStates": [
+      {
+        "species": "Na+",
+        "deltaGfKJPerMol": -261.881,
+        "entropyJPerMolK": 58.4086,
+        "a1": 0.1839,
+        "a2": -228.5,
+        "a3": 3.256,
+        "a4": -27260,
+        "c1": 18.18,
+        "c2": -29810,
+        "omega": 33060,
+        "origin": "cited"
+      },
+      {
+        "species": "K+",
+        "deltaGfKJPerMol": -282.462,
+        "entropyJPerMolK": 101.044,
+        "a1": 0.3559,
+        "a2": -147.3,
+        "a3": 5.435,
+        "a4": -27120,
+        "c1": 7.4,
+        "c2": -17910,
+        "omega": 19270,
+        "origin": "cited"
+      },
+      {
+        "species": "Mg2+",
+        "deltaGfKJPerMol": -453.96,
+        "entropyJPerMolK": -138.1,
+        "a1": -0.08217,
+        "a2": -859.9,
+        "a3": 8.39,
+        "a4": -23900,
+        "c1": 20.8,
+        "c2": -58920,
+        "omega": 153720,
+        "origin": "cited"
+      },
+      {
+        "species": "Ca2+",
+        "deltaGfKJPerMol": -552.79,
+        "entropyJPerMolK": -56.484,
+        "a1": -0.01947,
+        "a2": -725.2,
+        "a3": 5.2966,
+        "a4": -24792,
+        "c1": 9,
+        "c2": -25220,
+        "omega": 123660,
+        "origin": "cited"
+      },
+      {
+        "species": "Cl-",
+        "deltaGfKJPerMol": -131.29,
+        "entropyJPerMolK": 56.735,
+        "a1": 0.4032,
+        "a2": 480.1,
+        "a3": 5.563,
+        "a4": -28470,
+        "c1": -4.4,
+        "c2": -57140,
+        "omega": 145600,
+        "origin": "cited"
+      },
+      {
+        "species": "SO42-",
+        "deltaGfKJPerMol": -744.495,
+        "entropyJPerMolK": 18.828,
+        "a1": 0.83014,
+        "a2": -198.46,
+        "a3": -6.2122,
+        "a4": -26970,
+        "c1": 1.64,
+        "c2": -179980,
+        "omega": 314630,
+        "origin": "cited"
+      },
+      {
+        "species": "Br-",
+        "deltaGfKJPerMol": -104.053,
+        "entropyJPerMolK": 82.8432,
+        "a1": 0.5269,
+        "a2": 659.4,
+        "a3": 4.745,
+        "a4": -31430,
+        "c1": -3.8,
+        "c2": -68110,
+        "omega": 138580,
+        "origin": "cited"
+      },
+      {
+        "species": "MgCl2(aq)",
+        "deltaGfKJPerMol": -623.223,
+        "entropyJPerMolK": 2.892,
+        "a1": 0.62187,
+        "a2": 740.58,
+        "a3": 2.8322,
+        "a4": -30851,
+        "c1": 23.961,
+        "c2": 32720,
+        "omega": -3800,
+        "origin": "adjusted"
+      },
+      {
+        "species": "CaCl2(aq)",
+        "deltaGfKJPerMol": -794.04,
+        "entropyJPerMolK": 67.7344,
+        "a1": 0.62187,
+        "a2": 740.58,
+        "a3": 2.8322,
+        "a4": -30851,
+        "c1": 23.961,
+        "c2": 32720,
+        "omega": -3800,
+        "origin": "adjusted"
+      },
+      {
+        "species": "MgSO4(aq)",
+        "deltaGfKJPerMol": -1192.38,
+        "entropyJPerMolK": 10.6358,
+        "a1": 0,
+        "a2": 0,
+        "a3": 0,
+        "a4": 0,
+        "c1": 0,
+        "c2": 0,
+        "omega": 0,
+        "origin": "adjusted"
+      },
+      {
+        "species": "CaSO4(aq)",
+        "deltaGfKJPerMol": -1311.0,
+        "entropyJPerMolK": 27.5149,
+        "a1": 0.24079,
+        "a2": -189.92,
+        "a3": 6.4895,
+        "a4": -27004,
+        "c1": -8.4942,
+        "c2": -81271,
+        "omega": -100,
+        "origin": "adjusted"
+      },
+      {
+        "species": "MgCO3(aq)",
+        "deltaGfKJPerMol": -1004.34,
+        "entropyJPerMolK": 57.4894,
+        "a1": -0.07355,
+        "a2": -957.45,
+        "a3": 9.5062,
+        "a4": -23831,
+        "c1": -10.2416,
+        "c2": -86159,
+        "omega": -3800,
+        "origin": "adjusted"
+      },
+      {
+        "species": "CaCO3(aq)",
+        "deltaGfKJPerMol": -1099.61,
+        "entropyJPerMolK": 41.2383,
+        "a1": -0.03907,
+        "a2": -873.25,
+        "a3": 9.1753,
+        "a4": -24179,
+        "c1": -11.5309,
+        "c2": -90641,
+        "omega": -3800,
+        "origin": "adjusted"
+      }
+    ],
+    "interactions": [
+      {
+        "i": "Na+",
+        "j": "Cl-",
+        "b0": 15611,
+        "b1": 7.9642,
+        "b2": -357990,
+        "b3": -0.0036431,
+        "b4": -2892.7,
+        "c0": -30086,
+        "c1": -15.01,
+        "c2": 699850,
+        "c3": 0.006821,
+        "c4": 5552.3
+      },
+      {
+        "i": "Na+",
+        "j": "SO42-",
+        "b0": 54889,
+        "b1": 25.452,
+        "b2": -1320670,
+        "b3": -0.010792,
+        "b4": -10024,
+        "c0": -99000,
+        "c1": -45.463,
+        "c2": 2.4044,
+        "c3": 0.019281,
+        "c4": 18048,
+        "note": "c2 is printed as 2.4044."
+      },
+      {
+        "i": "Na+",
+        "j": "HCO3-",
+        "b0": 115.42,
+        "b1": -0.16614,
+        "b2": -19956,
+        "b3": 0,
+        "b4": 0,
+        "c0": -223.57,
+        "c1": 0.33162,
+        "c2": 39807,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Na+",
+        "j": "CO32-",
+        "b0": -185.3,
+        "b1": 0.77147,
+        "b2": 4695.4,
+        "b3": -0.0009064,
+        "b4": 0,
+        "c0": 141.71,
+        "c1": -0.9779,
+        "c2": 19526,
+        "c3": 0.0014692,
+        "c4": 0
+      },
+      {
+        "i": "K+",
+        "j": "Cl-",
+        "b0": 15088,
+        "b1": 7.2361,
+        "b2": -354190,
+        "b3": -0.0031415,
+        "b4": -2771.6,
+        "c0": -26853,
+        "c1": -12.857,
+        "c2": 635046,
+        "c3": 0.0056499,
+        "c4": 4927.6
+      },
+      {
+        "i": "K+",
+        "j": "SO42-",
+        "b0": 242.38,
+        "b1": -0.33309,
+        "b2": -50023,
+        "b3": 0,
+        "b4": 0,
+        "c0": -491.11,
+        "c1": 0.71822,
+        "c2": 99893,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "K+",
+        "j": "HCO3-",
+        "b0": -65.408,
+        "b1": 0.093347,
+        "b2": 10980,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 2380.9,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "K+",
+        "j": "CO32-",
+        "b0": 103.87,
+        "b1": -0.12725,
+        "b2": -29244,
+        "b3": 0,
+        "b4": 0,
+        "c0": -322.26,
+        "c1": 0.46417,
+        "c2": 71799,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Mg2+",
+        "j": "Cl-",
+        "b0": -46.09,
+        "b1": 0.036682,
+        "b2": -12896,
+        "b3": 8.2938e-06,
+        "b4": 0,
+        "c0": 110.43,
+        "c1": -0.24025,
+        "c2": 11645,
+        "c3": 0.00031976,
+        "c4": 0
+      },
+      {
+        "i": "Mg2+",
+        "j": "SO42-",
+        "b0": -179.74,
+        "b1": 0.27012,
+        "b2": 14930,
+        "b3": 0,
+        "b4": 0,
+        "c0": 86.576,
+        "c1": 0,
+        "c2": 8980.2,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Mg2+",
+        "j": "HCO3-",
+        "b0": 0,
+        "b1": 0,
+        "b2": 2479.1,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Ca2+",
+        "j": "Cl-",
+        "b0": -95.993,
+        "b1": 0.47023,
+        "b2": -17371,
+        "b3": -0.00056755,
+        "b4": 0,
+        "c0": -0.69437,
+        "c1": -0.42158,
+        "c2": 43726,
+        "c3": 0.00079111,
+        "c4": 0
+      },
+      {
+        "i": "Ca2+",
+        "j": "SO42-",
+        "b0": 10888,
+        "b1": -16.973,
+        "b2": -1770400,
+        "b3": 0,
+        "b4": 0,
+        "c0": -15416,
+        "c1": 24.216,
+        "c2": 2508590,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Ca2+",
+        "j": "HCO3-",
+        "b0": -287.82,
+        "b1": 0.51115,
+        "b2": 48333,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Ca2+",
+        "j": "CO32-",
+        "b0": 0,
+        "b1": 0,
+        "b2": -155596,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 265383,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Na+",
+        "j": "K+",
+        "b0": -93.0411,
+        "b1": -0.234488,
+        "b2": 37002.7,
+        "b3": 0.000562879,
+        "b4": 0,
+        "c0": -64.633,
+        "c1": 0.881525,
+        "c2": -29428.5,
+        "c3": -0.0012859,
+        "c4": 0
+      },
+      {
+        "i": "Na+",
+        "j": "Mg2+",
+        "b0": -28.8624,
+        "b1": 0.0351923,
+        "b2": 8744.27,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": -6373.88,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Na+",
+        "j": "Ca2+",
+        "b0": 11.2685,
+        "b1": -0.026379,
+        "b2": 2905.5,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": -6685.21,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "K+",
+        "j": "Mg2+",
+        "b0": -28.2506,
+        "b1": 0.0311345,
+        "b2": 16139.0,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": -13262.6,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "K+",
+        "j": "Ca2+",
+        "b0": -43.804,
+        "b1": 0.0468862,
+        "b2": 23092.5,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": -18687.4,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Cl-",
+        "j": "SO42-",
+        "b0": -7.1362,
+        "b1": 0.010742,
+        "b2": 1712.4,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Cl-",
+        "j": "HCO3-",
+        "b0": -4.5121,
+        "b1": 0.010091,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "Cl-",
+        "j": "CO32-",
+        "b0": 0.84118,
+        "b1": 0,
+        "b2": 504.19,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "SO42-",
+        "j": "CO32-",
+        "b0": 41.194,
+        "b1": -0.034779,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "c0": -50.512,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaCl2(aq)",
+        "j": "Na+",
+        "b0": -27.3022,
+        "b1": 0,
+        "b2": 17433,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0,
+        "note": "b2 is printed as 17433. with a trailing decimal and no further digits."
+      },
+      {
+        "i": "CaCl2(aq)",
+        "j": "K+",
+        "b0": -24.2268,
+        "b1": 0,
+        "b2": 18665.2,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaCl2(aq)",
+        "j": "H2O",
+        "b0": -9.09197,
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "MgCl2(aq)",
+        "j": "Na+",
+        "b0": 0,
+        "b1": 0,
+        "b2": -11710.7,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "MgCl2(aq)",
+        "j": "K+",
+        "b0": 0,
+        "b1": 0,
+        "b2": -9228.3,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "MgSO4(aq)",
+        "j": "Cl-",
+        "b0": 0,
+        "b1": 0,
+        "b2": -1669.9,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaSO4(aq)",
+        "j": "Na+",
+        "b0": -194.69,
+        "b1": 0.33604,
+        "b2": 28460,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaSO4(aq)",
+        "j": "K+",
+        "b0": 372.48,
+        "b1": -0.34581,
+        "b2": -86359,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaSO4(aq)",
+        "j": "Mg2+",
+        "b0": 0,
+        "b1": 0,
+        "b2": -10443,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaSO4(aq)",
+        "j": "Cl-",
+        "b0": 205.01,
+        "b1": -0.27042,
+        "b2": -41233,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaCO3(aq)",
+        "j": "Na+",
+        "b0": 0,
+        "b1": 0,
+        "b2": 2791.9,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      {
+        "i": "CaCO3(aq)",
+        "j": "K+",
+        "b0": 0,
+        "b1": 0,
+        "b2": 2791.9,
+        "b3": 0,
+        "b4": 0,
+        "c0": 0,
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      }
+    ]
+  },
+  "notes": [
+    "A missing beta key is a blank Table 3 cell and means zero.",
+    "The double sum is printed over both index orders. The paper does not say whether a tabulated beta is applied once or as both (i,k) and (k,i).",
+    "An ion-pair alpha is the sum of the constituent ion alphas. No stoichiometric multiplier is printed.",
+    "Table 4 repeats the header a_HKF,2 and prints a_HKF,3 in the fourth a column. Stored order is a1, a2, a3, a4, c1, c2, omega.",
+    "Ion a1..omega values are the calorie-based HKF coefficients cited by the table. The table does not print that unit.",
+    "Table 4 prints the ion-pair subscript as (ab). The text says (aq). Species ids use (aq).",
+    "Speciation is not a closed program. The HKF equation, solvent density, dielectric constant, activity conversion, and solver are not in the paper.",
+    "Pure-water conductivity is IAPWS 2011. Those coefficients are not in the paper and are not stored."
+  ]
+}

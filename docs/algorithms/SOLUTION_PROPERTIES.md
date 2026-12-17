@@ -64,6 +64,33 @@ measurements those fits used. `make heat-treatment-laliberte-figshare` writes
 The procedure and the NaCl check are in [`LALIBERTE_2009.md`](./LALIBERTE_2009.md).
 The property endpoint does not read those files yet.
 
+## Wang–Anderko thermal conductivity
+
+Wang and Anderko, *Int. J. Thermophys.* 2012, 33, 235–258, give thermal
+conductivity of aqueous Na⁺, K⁺, Mg²⁺, Ca²⁺, Cl⁻, SO₄²⁻, HCO₃⁻, CO₃²⁻, and
+Br⁻, including seawater. The procedure and the printed coefficients are in
+[`WANG_ANDERKO_THERMAL_CONDUCTIVITY.md`](./WANG_ANDERKO_THERMAL_CONDUCTIVITY.md).
+The coefficients are `shared/processed/solution/wang2012/thermal-conductivity.json`.
+The property endpoint does not call that model.
+
+## Magomedov and Mohamad–Jawad
+
+Магомедов, *Теплофизика высоких температур* 1998, том 36, № 1, с. 48–54, gives
+thermal conductivity of binary and multicomponent aqueous salts, with measured
+columns for the chloride and sulfate mixtures. Mohamad, Jawad, and coauthors,
+*FDMP* 2022, 18, 851–866, give an ion formula, a high-pressure system formula,
+and a viscosity pressure correction. The procedures are in
+[`MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md`](./MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md)
+and
+[`MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md`](./MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md).
+The files are `shared/processed/solution/magomedov1998/` and
+`shared/processed/solution/mohamad2022/conductivity-viscosity.json`.
+The property endpoint does not call either model. Formula (2) of Magomedov
+is evaluated from the stored coefficients and checked against ten printed
+Table 3 cells. The rule, and the register of every coefficient group that
+has no closed printed result, is
+[`AUTHOR_CHECKPOINT_TESTS.md`](../AUTHOR_CHECKPOINT_TESTS.md).
+
 ## Coverage table
 
 `POST /api/v1/heat-treatment/solution-properties/report` writes

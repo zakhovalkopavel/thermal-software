@@ -6,7 +6,9 @@ Status: core + first promoted OCR tables · Plan:
 ## Goal
 
 Versioned dataset shapes for quenching and heat treatment, with a mandatory confidence
-and basis on every stored value.
+and basis on every stored value. A new table groups a shared citation, page, and
+composition above the point:
+[`DATASET_ORGANIZATION.md`](../DATASET_ORGANIZATION.md).
 
 ## Confidence model
 
@@ -37,6 +39,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `solution-property-correlation` | `SolutionPropertyCorrelation` | one property inside a compound file: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
 | `solution-compound` | `SolutionCompound` | one compound: `source`, `correlations[]` of the rows above |
 | `solution-density-dataset` | `SolutionDensityDataset` | one solute: measurements, `c0`–`c4`, fit statistics, `basis.ref` |
+| `solution-conductivity-model` | `SolutionConductivityModel` | one source: coefficient tables, or measured rows, with `basis.ref` |
 | `laliberte-aqueous-dataset` | Laliberté 2009 workbook | one solute or mixture: density, viscosity, heat capacity |
 | `laliberte-water-properties` | Laliberté 2009 water | density polynomial, viscosity quotient, heat-capacity table |
 | `laliberte-reference-list` | Laliberté 2009 bibliography | numbered citation list |
@@ -119,6 +122,32 @@ The block under “Inconsistent data not used” often lists more rows than
 “No of inconsistent”; every printed row is stored. `LaliberteDensity` evaluates
 apparent specific volume and solution density from the stored coefficients and a
 caller-supplied pure-water density. `POST /solution-properties` still uses Conde.
+
+**Wang, Magomedov, and Mohamad–Jawad conductivity.** Format
+`solution-conductivity-model`. Files:
+`shared/processed/solution/wang2012/thermal-conductivity.json` (`WangAnderko2012`),
+`shared/processed/solution/magomedov1998/coefficients.json` and
+`measurements.json` (`Magomedov1998`), and
+`shared/processed/solution/mohamad2022/conductivity-viscosity.json`
+(`MohamadJawad2022`). Coefficient files and measurement files are separate.
+Wang has no measurement table, and its figures were not digitised. Magomedov
+stores the experimental columns as thermal conductivity in W/(m·K): the
+printed 586 is `5.86e-1`. Table 1 stores \(A\), so the printed 16500 is
+`1.65e-3`. Mohamad Table 3 stores \(A\), so the printed 168 is `1.68e-3`.
+Formula (2) cells for Magomedov and Mohamad Table 4 are `checkpoints.json`
+beside those sources. Mohamad Table 2 is Riedel's formula (1) conductivity,
+not a measurement. The three cited papers are listed once in
+`sources`. Each table carries its journal page and one source id, and the
+temperatures for one composition stay in one mixture. Mohamad Tables 5–9
+stay unstored. `make heat-treatment-build` does not clear these files or their
+catalog entries. The procedures are in
+[`WANG_ANDERKO_THERMAL_CONDUCTIVITY.md`](../algorithms/WANG_ANDERKO_THERMAL_CONDUCTIVITY.md),
+[`MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md`](../algorithms/MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md),
+and
+[`MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md`](../algorithms/MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md).
+The property endpoint does not call them. Wang and Mohamad were read from
+born-digital text and checked on the page image. Magomedov’s scan was read
+from the page image; none of the three is a Surya transcription.
 
 Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
 `nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
