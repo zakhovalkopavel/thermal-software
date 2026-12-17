@@ -1,0 +1,100 @@
+{
+  "format": {
+    "id": "solution-density-dataset",
+    "version": 1
+  },
+  "id": "laliberte-crcl3-density",
+  "solute": "CrCl3",
+  "property": "density",
+  "equation": "Curve fit for the model App vol=(w+c2+c3*t °C)/(c0*w + c1)/e^(0.000001*(t °C+c4)^2)",
+  "coefficients": {
+    "c0": 3.146896,
+    "c1": 232.1545,
+    "c2": 0.201907,
+    "c3": 0.0025,
+    "c4": 1500.0
+  },
+  "validRange": {
+    "temperatureMinC": 18.0,
+    "temperatureMaxC": 18.0,
+    "massFractionMin": 0.01,
+    "massFractionMax": 0.12
+  },
+  "statistics": {
+    "averageDensityResidualKgM3": -0.0692,
+    "averageApparentVolumeResidualM3Kg": 0.0,
+    "sumChiSquare": 0.1007,
+    "stdDensityResidualKgM3": 0.138535,
+    "stdApparentVolumeResidualM3Kg": 2.83e-06,
+    "averageMinus4StdDensityResidualKgM3": -0.6233,
+    "averageMinus4StdApparentVolumeResidualM3Kg": -8e-06,
+    "averagePlus4StdDensityResidualKgM3": 0.4849,
+    "averagePlus4StdApparentVolumeResidualM3Kg": 1.4e-05,
+    "correlationPointCount": 5.0,
+    "inconsistentPointCount": 0.0
+  },
+  "references": [
+    {
+      "number": "90",
+      "text": "Perry, R. H.; Green, D. W. Perry's Chemical Engineers' Handbook; McGraw Hill: New York, 7th edition, 1997. References"
+    }
+  ],
+  "pages": [
+    37
+  ],
+  "units": {
+    "temperatureC": "°C",
+    "massFraction": "1",
+    "densityKgM3": "kg/m3",
+    "apparentVolumeExpM3Kg": "m3/kg"
+  },
+  "confidence": "measured",
+  "basis": {
+    "ref": "LaliberteCooper2004",
+    "pages": [
+      37
+    ]
+  },
+  "rows": [
+    {
+      "usedInFit": true,
+      "temperatureC": 18.0,
+      "massFraction": 0.01,
+      "densityKgM3": 1007.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000116
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 18.0,
+      "massFraction": 0.02,
+      "densityKgM3": 1016.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000119
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 18.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1034.7,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000128
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 18.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1072.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000142
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 18.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1111.1,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000156
+    }
+  ]
+}

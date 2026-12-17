@@ -6,7 +6,8 @@
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
 	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
 	heat-treatment-formula-report heat-treatment-zemaitis-pages \
-	heat-treatment-zemaitis-ocr heat-treatment-laliberte-density
+	heat-treatment-zemaitis-ocr heat-treatment-zemaitis-datasets \
+	heat-treatment-laliberte-density heat-treatment-laliberte-dataset
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -96,6 +97,13 @@ heat-treatment-laliberte-density: ## Text-layer extract of the Laliberté–Coop
 		python src/scripts/extract_laliberte_density.py
 	@echo "✅ → tmp/reports/python/heat-treatment/u2-laliberte-density/"
 
+heat-treatment-laliberte-dataset: ## One density dataset per solute from the text-layer extract
+	@echo "🧪 Laliberté density datasets…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python src/scripts/promote_laliberte_density.py
+	@echo "✅ → shared/processed/heat-treatment/solution-density-datasets/"
+
 heat-treatment-formula-report: ## Index <math> formulas from draft OCR → source-formulas.{md,json}
 	@echo "🧪 Heat-treatment source formula index…"
 	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
@@ -119,3 +127,10 @@ heat-treatment-zemaitis-ocr: ## Surya OCR of Zemaitis ocrPages [BACKEND=modal] [
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
 	@echo "✅ → tmp/reports/python/heat-treatment/zemaitis-1986/ocr/"
+
+heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets from Surya dumps
+	@echo "🧪 Zemaitis formulas and parameter datasets…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python src/scripts/zemaitis_datasets.py
+	@echo "✅ → zemaitis-1986/formulas.md and solution-property-correlations/zemaitis-*.json"

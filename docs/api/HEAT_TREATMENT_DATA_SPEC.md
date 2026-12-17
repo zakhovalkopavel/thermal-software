@@ -35,6 +35,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{…}]`; boiling constants also carry `equations[{id, latex}]` from OCR; digitised plots may carry `calibrationError` |
 | `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
 | `solution-property-correlation` | `SolutionPropertyCorrelation` | fitted formula: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
+| `solution-density-dataset` | `SolutionDensityDataset` | one solute: measurements, `c0`–`c4`, fit statistics, `basis.ref` |
 
 JSON field names are **camelCase**, matching other `shared/processed/` datasets. Every
 file carries `format: { id, version }`.
@@ -50,6 +51,7 @@ shared/processed/heat-treatment/
   cct-diagrams/
   solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
   solution-property-correlations/ # A1 Conde ρ/σ/η/k/cp (LiCl, CaCl₂)
+  solution-density-datasets/     # Laliberté–Cooper 2004 density, one file per solute
 
   quenchant-model-parameters/     # B6/B8 tables + B7 q_cr1 + B1/B2 boiling (G6)
   cooling-time-tables/            # B10 / B11 / B6 Table 2
@@ -65,6 +67,37 @@ Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
 **Source formula index** (all `<math>` blocks in current draft OCR):
 `make heat-treatment-formula-report` →
 `tmp/reports/python/heat-treatment/source-formulas.md` (+ `.json`).
+
+**Zemaitis page map** (pdftotext orientation, not a dataset):
+`make heat-treatment-zemaitis-pages` →
+`tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`.
+`make heat-treatment-zemaitis-ocr` runs Surya on that `ocrPages` list
+(`PAGE=204` checks one page). Dumps: `zemaitis-1986/ocr/page-NNNN.txt`.
+`make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
+and `solution-property-correlations/zemaitis-*.json` (`Zemaitis1986`).
+Those properties are the printed parameter tables. The single-salt steps
+that use them are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
+The evaluator still uses Conde `waterActivity` only.
+Spec: [`ZEMAITIS_PAGE_MAP.md`](../scripts/heat-treatment/ZEMAITIS_PAGE_MAP.md).
+
+**Laliberté–Cooper 2004 density** (`solution-density-dataset`): one file per
+solute under `solution-density-datasets/` (for example `laliberte-alcl3-density.json`).
+`make heat-treatment-laliberte-density` writes the text-layer report;
+`make heat-treatment-laliberte-dataset` promotes it. Surya drops the short
+residual-statistic rows, so this PDF stays the documented `pdftotext -bbox-layout`
+exception. `basis.ref` is `LaliberteCooper2004`. `make heat-treatment-build` does
+not clear this folder.
+
+Each file keeps the printed measurements, the row `ref`, `usedInFit`, `pages`,
+the apparent-volume equation, coefficients `c0`–`c4`, `validRange`, and the fit
+statistics (`correlationPointCount`, `inconsistentPointCount`, residual mean and
+standard deviation). A blank cell is omitted. These calculated columns are not
+stored: `apparentVolumeCalcM3Kg`, `densityCalcKgM3`, `densityResidualKgM3`,
+`apparentVolumeResidualM3Kg`, `densityResidualSquare`, `waterDensityKgM3`.
+The block under “Inconsistent data not used” often lists more rows than
+“No of inconsistent”; every printed row is stored. `LaliberteDensity` evaluates
+apparent specific volume and solution density from the stored coefficients and a
+caller-supplied pure-water density. `POST /solution-properties` still uses Conde.
 
 Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
 `nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
@@ -97,10 +130,11 @@ KNO₃, Na₂CO₃, K₂CO₃, NaOH. Refractive index is not stored. Incomplete 
 | `GET` | `/heat-treatment/catalog/:kind` | entries for one format id |
 | `GET` | `/heat-treatment/gaps` | seeded gaps G1–G10 |
 | `POST` | `/heat-treatment/gaps/report` | write `tmp/reports/heat-treatment/gaps.md` |
+| `POST` | `/heat-treatment/solution-properties` | activity, boiling, saturation, transport; refuse outside range |
+| `POST` | `/heat-treatment/solution-properties/report` | property × salt coverage table |
 
-Property prediction and quench simulation belong to later steps
-([`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md),
-[`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md)).
+The prediction chain is [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md).
+Quench simulation remains [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md).
 
 ## Solution registry
 
@@ -131,6 +165,7 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Area | Path |
 |---|---|
 | Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
-| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `build`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `build`) |
+| Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
-| Make | `heat-treatment-build`, `heat-treatment-test`, `heat-treatment-ocr-*` |
+| Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*` |

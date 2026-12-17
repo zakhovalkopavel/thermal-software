@@ -1,0 +1,2334 @@
+{
+  "format": {
+    "id": "solution-density-dataset",
+    "version": 1
+  },
+  "id": "laliberte-zncl2-density",
+  "solute": "ZnCl2",
+  "property": "density",
+  "equation": "Curve fit for the model App vol=(w+c2+c3*t °C)/(c0*w + c1)/e^(0.000001*(t °C+c4)^2)",
+  "coefficients": {
+    "c0": 1943.596,
+    "c1": 304.335,
+    "c2": -0.013753,
+    "c3": 0.001154,
+    "c4": 573.7902
+  },
+  "validRange": {
+    "temperatureMinC": 0.0,
+    "temperatureMaxC": 100.0,
+    "massFractionMin": 0.0014,
+    "massFractionMax": 0.7
+  },
+  "statistics": {
+    "averageDensityResidualKgM3": -0.024,
+    "averageApparentVolumeResidualM3Kg": 4e-06,
+    "sumChiSquare": 175.41,
+    "stdDensityResidualKgM3": 0.8564,
+    "stdApparentVolumeResidualM3Kg": 1.4e-05,
+    "averageMinus4StdDensityResidualKgM3": -3.4495,
+    "averageMinus4StdApparentVolumeResidualM3Kg": -5.3e-05,
+    "averagePlus4StdDensityResidualKgM3": 3.4014,
+    "averagePlus4StdApparentVolumeResidualM3Kg": 6e-05,
+    "correlationPointCount": 240.0,
+    "inconsistentPointCount": 7.0
+  },
+  "references": [
+    {
+      "number": "37",
+      "text": "Herrington, Thelma M.; Roffey, Michael G.; Smith, David P.; Densities of Aqueous Electrolytes MnCl , CoCl , NiCl , ZnCl and CdCl from 25 to 72°C at 1 atm, J. Chem. Eng. Data , 1986, 31 , 221-225"
+    },
+    {
+      "number": "90",
+      "text": "Perry, R. H.; Green, D. W. Perry's Chemical Engineers' Handbook; McGraw Hill: New York, 7th edition, 1997."
+    },
+    {
+      "number": "100",
+      "text": "Pogue, R. F.; Atkinson, G. Solution Thermodynamics of First-Row Transition Elements. 3. Apparent Molal Volumes of Aqueous ZnCl2 and Zn(ClO4)2 from 15 to 55°C and an Examination of Solute-Solute and Solute-Solvent Interactions. J. Sol. Chem. 1989, 18 , 249-264."
+    },
+    {
+      "number": "104",
+      "text": "Rard, J. A.; Miller, D. G. Densities and Apparent Molal Volumes of Aqueous Manganese, Cadmium, and Zinc Chlorides at 25 °C. J. Chem. Eng. Data 1984, 29 , 151-156."
+    },
+    {
+      "number": "132",
+      "text": "Weingärtner, H.; Müller, K. J.; Hertz, H. G.; Edge, A. V. J.; Mills, R. Unusual Behavior of Transport Coefficients in Aqueous Solutions of Zinc Chloride. J. Phys. Chem. 1984, 88 , 2173-2178."
+    }
+  ],
+  "pages": [
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318
+  ],
+  "units": {
+    "temperatureC": "°C",
+    "massFraction": "1",
+    "molality": "mol/kg",
+    "densityKgM3": "kg/m3",
+    "apparentVolumeExpM3Kg": "m3/kg",
+    "deltaDensity": "kg/m3"
+  },
+  "confidence": "measured",
+  "basis": {
+    "ref": "LaliberteCooper2004",
+    "pages": [
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318
+    ]
+  },
+  "rows": [
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.02,
+      "densityKgM3": 1019.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 5e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1038.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 7.2e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1076.9,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000106
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1115.9,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000133
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 0.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1155.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000157
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 15.0,
+      "massFraction": 0.0014,
+      "molality": 0.01012,
+      "densityKgM3": 1000.37,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 7.8e-05,
+      "inconsistentApparentVolume": "!",
+      "deltaDensity": 1.27
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 15.0,
+      "massFraction": 0.0027,
+      "molality": 0.02017,
+      "densityKgM3": 1001.64,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 7.5e-05,
+      "inconsistentApparentVolume": "!",
+      "deltaDensity": 2.54
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 15.0,
+      "massFraction": 0.0041,
+      "molality": 0.02986,
+      "densityKgM3": 1002.84,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8e-05,
+      "inconsistentApparentVolume": "!",
+      "deltaDensity": 3.74
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.0101,
+      "molality": 0.07469,
+      "densityKgM3": 1008.38,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.7e-05,
+      "deltaDensity": 9.28
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.0127,
+      "molality": 0.09463,
+      "densityKgM3": 1010.83,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.9e-05,
+      "deltaDensity": 11.73
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.0267,
+      "molality": 0.2009,
+      "densityKgM3": 1023.82,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.4e-05,
+      "deltaDensity": 24.72
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.0307,
+      "molality": 0.2322,
+      "densityKgM3": 1027.56,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.7e-05,
+      "deltaDensity": 28.46
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.064,
+      "molality": 0.5014,
+      "densityKgM3": 1058.94,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000117,
+      "deltaDensity": 59.84
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.092,
+      "molality": 0.7432,
+      "densityKgM3": 1085.46,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000135,
+      "deltaDensity": 86.36
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.1183,
+      "molality": 0.9842,
+      "densityKgM3": 1110.03,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000155,
+      "deltaDensity": 110.93
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.2096,
+      "molality": 1.9458,
+      "densityKgM3": 1198.44,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000207,
+      "deltaDensity": 199.34
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 15.0,
+      "massFraction": 0.2772,
+      "molality": 2.814,
+      "densityKgM3": 1270.09,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000231,
+      "deltaDensity": 270.99
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.02,
+      "densityKgM3": 1016.7,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 9.1e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1035.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000111
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1071.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000145
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1108.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000171
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1146.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000191
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1186.6,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000207
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1292.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000241
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 20.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1417.3,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000261,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 20.0,
+      "massFraction": 0.7,
+      "densityKgM3": 1962.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000299
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0014,
+      "molality": 0.01012,
+      "densityKgM3": 998.3,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.4e-05,
+      "deltaDensity": 1.26
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0027,
+      "molality": 0.02018,
+      "densityKgM3": 999.56,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.1e-05,
+      "deltaDensity": 2.52
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0041,
+      "molality": 0.02986,
+      "densityKgM3": 1000.76,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.3e-05,
+      "deltaDensity": 3.72
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0054,
+      "molality": 0.04001,
+      "densityKgM3": 1002.0,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 8.8e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0062,
+      "molality": 0.04595,
+      "densityKgM3": 1002.74,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.7e-05,
+      "deltaDensity": 5.7
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0101,
+      "molality": 0.07469,
+      "densityKgM3": 1006.27,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9e-05,
+      "deltaDensity": 9.23
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0121,
+      "molality": 0.089958,
+      "densityKgM3": 1008.14,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 9.2e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0127,
+      "molality": 0.09463,
+      "densityKgM3": 1008.7,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.3e-05,
+      "deltaDensity": 11.66
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0134,
+      "molality": 0.09964,
+      "densityKgM3": 1009.3,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 9.4e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0213,
+      "molality": 0.15994,
+      "densityKgM3": 1016.61,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 9.8e-05
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0261,
+      "molality": 0.1968,
+      "densityKgM3": 1021.0,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000102
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0267,
+      "molality": 0.2009,
+      "densityKgM3": 1021.46,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000103,
+      "deltaDensity": 24.42
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0307,
+      "molality": 0.2322,
+      "densityKgM3": 1025.14,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000107,
+      "deltaDensity": 28.1
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1025.39,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000109
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0317,
+      "molality": 0.23987,
+      "densityKgM3": 1026.07,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000107
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.038,
+      "molality": 0.28986,
+      "densityKgM3": 1031.91,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000111
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0393,
+      "molality": 0.29985,
+      "densityKgM3": 1033.03,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000113
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0393,
+      "molality": 0.29985,
+      "densityKgM3": 1033.07,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000112
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0428,
+      "molality": 0.3279,
+      "densityKgM3": 1036.3,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000115
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0433,
+      "molality": 0.33191,
+      "densityKgM3": 1036.79,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000115
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0433,
+      "molality": 0.33194,
+      "densityKgM3": 1036.78,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000115
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0492,
+      "molality": 0.37981,
+      "densityKgM3": 1042.11,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000122
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0515,
+      "molality": 0.398,
+      "densityKgM3": 1044.24,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000122
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0541,
+      "molality": 0.41978,
+      "densityKgM3": 1046.68,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000124
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1051.55,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000131
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0614,
+      "molality": 0.47991,
+      "densityKgM3": 1053.3,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.00013
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.064,
+      "molality": 0.5014,
+      "densityKgM3": 1055.99,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000128,
+      "deltaDensity": 58.95
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0662,
+      "molality": 0.51976,
+      "densityKgM3": 1057.67,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000134
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0747,
+      "molality": 0.592,
+      "densityKgM3": 1065.36,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000142
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1076.35,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000151
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0921,
+      "molality": 0.7439,
+      "densityKgM3": 1081.58,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000151,
+      "deltaDensity": 84.54
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0927,
+      "molality": 0.74978,
+      "densityKgM3": 1081.74,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000156
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.0969,
+      "molality": 0.787,
+      "densityKgM3": 1085.51,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000159
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1121,
+      "molality": 0.92673,
+      "densityKgM3": 1099.42,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.00017
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1100.33,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000169
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1146,
+      "molality": 0.94975,
+      "densityKgM3": 1101.61,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000172
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.117,
+      "molality": 0.97261,
+      "densityKgM3": 1103.89,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000174
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1183,
+      "molality": 0.9842,
+      "densityKgM3": 1105.55,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000171,
+      "deltaDensity": 108.51
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1195,
+      "molality": 0.99563,
+      "densityKgM3": 1106.11,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000175
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1123.71,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000185
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1433,
+      "molality": 1.2275,
+      "densityKgM3": 1128.06,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.00019
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1438,
+      "molality": 1.2324,
+      "densityKgM3": 1128.52,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.00019
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1477,
+      "molality": 1.2711,
+      "densityKgM3": 1132.12,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000193
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1146.27,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000198
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1672,
+      "molality": 1.4733,
+      "densityKgM3": 1150.45,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000203
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1721,
+      "molality": 1.5253,
+      "densityKgM3": 1155.13,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000205
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1168.51,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00021
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.1926,
+      "molality": 1.7505,
+      "densityKgM3": 1174.96,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000215
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2083,
+      "molality": 1.9309,
+      "densityKgM3": 1190.43,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000221
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1190.75,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00022
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2096,
+      "molality": 1.9458,
+      "densityKgM3": 1192.46,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000219,
+      "deltaDensity": 195.42
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2113,
+      "molality": 1.965,
+      "densityKgM3": 1193.26,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000222
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2116,
+      "molality": 1.9693,
+      "densityKgM3": 1193.64,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000222
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2133,
+      "molality": 1.9893,
+      "densityKgM3": 1195.34,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000223
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2167,
+      "molality": 2.0298,
+      "densityKgM3": 1198.77,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000224
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1218.77,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00023
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1233.57,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000234
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2541,
+      "molality": 2.4998,
+      "densityKgM3": 1237.29,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000237
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1247.97,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000237
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2772,
+      "molality": 2.814,
+      "densityKgM3": 1263.29,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.00024,
+      "deltaDensity": 266.25
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2872,
+      "molality": 2.956,
+      "densityKgM3": 1273.06,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000246
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2879,
+      "molality": 2.9664,
+      "densityKgM3": 1273.83,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000246
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1278.58,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00024
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.2925,
+      "molality": 3.0332,
+      "densityKgM3": 1278.9,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000247
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.3228,
+      "molality": 3.4979,
+      "densityKgM3": 1313.66,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000254
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.3488,
+      "molality": 3.93,
+      "densityKgM3": 1344.67,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.00026
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.3508,
+      "molality": 3.9653,
+      "densityKgM3": 1347.12,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.00026
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.3547,
+      "molality": 4.0332,
+      "densityKgM3": 1351.91,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000261
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.3799,
+      "molality": 4.4945,
+      "densityKgM3": 1383.49,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000265
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.401,
+      "molality": 4.911,
+      "densityKgM3": 1411.05,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000269
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4054,
+      "molality": 5.0018,
+      "densityKgM3": 1416.9,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.00027
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4283,
+      "molality": 5.4975,
+      "densityKgM3": 1448.26,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000273
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4458,
+      "molality": 5.902,
+      "densityKgM3": 1472.94,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000276
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4499,
+      "molality": 6.001,
+      "densityKgM3": 1478.89,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000277
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4699,
+      "molality": 6.5043,
+      "densityKgM3": 1508.36,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000279
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4848,
+      "molality": 6.9026,
+      "densityKgM3": 1530.87,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000281
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.492,
+      "molality": 7.106,
+      "densityKgM3": 1542.15,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000282
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.4995,
+      "molality": 7.3213,
+      "densityKgM3": 1553.83,
+      "ref": "104",
+      "apparentVolumeExpM3Kg": 0.000283
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 25.0,
+      "massFraction": 0.5195,
+      "molality": 7.933,
+      "densityKgM3": 1585.57,
+      "ref": "132",
+      "apparentVolumeExpM3Kg": 0.000286
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0014,
+      "molality": 0.01012,
+      "densityKgM3": 995.28,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.9e-05,
+      "deltaDensity": 1.25
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0027,
+      "molality": 0.02018,
+      "densityKgM3": 996.52,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9e-05,
+      "deltaDensity": 2.49
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0041,
+      "molality": 0.02986,
+      "densityKgM3": 997.71,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.1e-05,
+      "deltaDensity": 3.68
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0062,
+      "molality": 0.04595,
+      "densityKgM3": 999.68,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.2e-05,
+      "deltaDensity": 5.65
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0101,
+      "molality": 0.07469,
+      "densityKgM3": 1003.18,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.6e-05,
+      "deltaDensity": 9.15
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0127,
+      "molality": 0.09462,
+      "densityKgM3": 1005.6,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.7e-05,
+      "deltaDensity": 11.57
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0267,
+      "molality": 0.2009,
+      "densityKgM3": 1018.19,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.00011,
+      "deltaDensity": 24.16
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0307,
+      "molality": 0.2322,
+      "densityKgM3": 1021.81,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000114,
+      "deltaDensity": 27.78
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1021.87,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000122
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1047.52,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000145
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.064,
+      "molality": 0.5014,
+      "densityKgM3": 1051.92,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000141,
+      "deltaDensity": 57.89
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1071.82,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000164
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.0921,
+      "molality": 0.7439,
+      "densityKgM3": 1076.84,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000166,
+      "deltaDensity": 82.81
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1095.31,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000182
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.1183,
+      "molality": 0.9842,
+      "densityKgM3": 1100.26,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000185,
+      "deltaDensity": 106.23
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1118.24,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000197
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1140.36,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00021
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1162.25,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000222
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1184.19,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000231
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.2096,
+      "molality": 1.9458,
+      "densityKgM3": 1185.86,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.00023,
+      "deltaDensity": 191.83
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1211.95,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00024
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1226.69,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000243
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1241.07,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000245
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.2772,
+      "molality": 2.814,
+      "densityKgM3": 1255.89,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000249,
+      "deltaDensity": 261.86
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 35.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1271.84,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000246
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.02,
+      "densityKgM3": 1009.99,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000121
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1027.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000145
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1062.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000176
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1098.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000199
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1135.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000215
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1173.6,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000229
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1277.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000257
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 40.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1400.3,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000274
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 40.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1549.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000283,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0014,
+      "molality": 0.01012,
+      "densityKgM3": 991.46,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.6e-05,
+      "deltaDensity": 1.25
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0027,
+      "molality": 0.02018,
+      "densityKgM3": 992.7,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.6e-05,
+      "deltaDensity": 2.49
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0041,
+      "molality": 0.02986,
+      "densityKgM3": 993.88,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9e-05,
+      "deltaDensity": 3.67
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0062,
+      "molality": 0.04595,
+      "densityKgM3": 995.84,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.3e-05,
+      "deltaDensity": 5.63
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0101,
+      "molality": 0.07469,
+      "densityKgM3": 999.3,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.8e-05,
+      "deltaDensity": 9.09
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0127,
+      "molality": 0.09463,
+      "densityKgM3": 1001.67,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000103,
+      "deltaDensity": 11.46
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0267,
+      "molality": 0.2009,
+      "densityKgM3": 1014.06,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000119,
+      "deltaDensity": 23.85
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0307,
+      "molality": 0.2322,
+      "densityKgM3": 1017.53,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000126,
+      "deltaDensity": 27.32
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1017.52,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000136
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1042.68,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000158
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.064,
+      "molality": 0.5014,
+      "densityKgM3": 1046.78,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000157,
+      "deltaDensity": 56.57
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1066.52,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000177
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.0921,
+      "molality": 0.7439,
+      "densityKgM3": 1071.08,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000182,
+      "deltaDensity": 80.87
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1089.59,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000194
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.1183,
+      "molality": 0.9842,
+      "densityKgM3": 1093.93,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.0002,
+      "deltaDensity": 103.72
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1112.11,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000209
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1133.89,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000221
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1155.45,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000232
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1177.12,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00024
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.2096,
+      "molality": 1.9458,
+      "densityKgM3": 1178.07,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000242,
+      "deltaDensity": 187.86
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1204.61,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000248
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1219.25,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000251
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1233.56,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000253
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.2772,
+      "molality": 2.814,
+      "densityKgM3": 1247.13,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000259,
+      "deltaDensity": 256.92
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 45.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1264.27,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000253
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0014,
+      "molality": 0.01012,
+      "densityKgM3": 986.94,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.9e-05,
+      "deltaDensity": 1.24
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0027,
+      "molality": 0.02018,
+      "densityKgM3": 988.17,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9e-05,
+      "deltaDensity": 2.47
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0041,
+      "molality": 0.02986,
+      "densityKgM3": 989.34,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.4e-05,
+      "deltaDensity": 3.64
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0062,
+      "molality": 0.04595,
+      "densityKgM3": 991.28,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 9.7e-05,
+      "deltaDensity": 5.58
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0101,
+      "molality": 0.07469,
+      "densityKgM3": 994.69,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000105,
+      "deltaDensity": 8.99
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0127,
+      "molality": 0.09463,
+      "densityKgM3": 997.06,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000107,
+      "deltaDensity": 11.36
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0267,
+      "molality": 0.2009,
+      "densityKgM3": 1009.25,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000126,
+      "deltaDensity": 23.55
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0307,
+      "molality": 0.2322,
+      "densityKgM3": 1012.67,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000134,
+      "deltaDensity": 26.97
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1012.49,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000149
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1037.17,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00017
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.064,
+      "molality": 0.5014,
+      "densityKgM3": 1041.82,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.00016,
+      "deltaDensity": 56.12
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1060.59,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000189
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.0921,
+      "molality": 0.7439,
+      "densityKgM3": 1065.01,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000194,
+      "deltaDensity": 79.31
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1083.27,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000205
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.1183,
+      "molality": 0.9842,
+      "densityKgM3": 1087.44,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000212,
+      "deltaDensity": 101.74
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1105.45,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000219
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1126.93,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000231
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1148.22,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000241
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1169.66,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000249
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.2096,
+      "molality": 1.9458,
+      "densityKgM3": 1170.43,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000251,
+      "deltaDensity": 184.73
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1196.92,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000256
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1211.46,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000258
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1225.69,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00026
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.2772,
+      "molality": 2.814,
+      "densityKgM3": 1238.94,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 0.000266,
+      "deltaDensity": 253.24
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 55.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1256.27,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000259
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.02,
+      "densityKgM3": 1000.3,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000148
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1017.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000167
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1050.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000199
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1085.3,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.00022
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1121.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000235
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1159.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000246
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1261.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000269
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1382.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000283
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 60.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1530.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.00029
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1006.79,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000163
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1031.03,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000183
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1054.06,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.0002
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1076.41,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000215
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1098.31,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000228
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1119.56,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000239
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1140.65,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000249
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1161.91,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000256
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1188.96,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000262
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1203.39,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000264
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1217.51,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000266
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 65.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1247.83,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000265
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.031,
+      "molality": 0.2348,
+      "densityKgM3": 1000.34,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000183
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.0597,
+      "molality": 0.4654,
+      "densityKgM3": 1024.08,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000199
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.0867,
+      "molality": 0.6969,
+      "densityKgM3": 1046.77,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000213
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.1129,
+      "molality": 0.9333,
+      "densityKgM3": 1068.89,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000226
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.1381,
+      "molality": 1.1759,
+      "densityKgM3": 1090.64,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000237
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.1622,
+      "molality": 1.4209,
+      "densityKgM3": 1111.79,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000247
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.1856,
+      "molality": 1.6722,
+      "densityKgM3": 1132.79,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000255
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.2084,
+      "molality": 1.9317,
+      "densityKgM3": 1153.92,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000262
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.236,
+      "molality": 2.2667,
+      "densityKgM3": 1180.67,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000268
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.25,
+      "molality": 2.4457,
+      "densityKgM3": 1194.84,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.00027
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.2631,
+      "molality": 2.6199,
+      "densityKgM3": 1208.64,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000272
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 75.0,
+      "massFraction": 0.2893,
+      "molality": 2.9867,
+      "densityKgM3": 1237.93,
+      "ref": "37",
+      "apparentVolumeExpM3Kg": 0.000272
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.02,
+      "densityKgM3": 988.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000175
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.04,
+      "densityKgM3": 1004.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000194
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1036.9,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000221
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1070.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000239
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1105.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000251
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1142.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000259
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1243.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000279
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1363.7,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.00029
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 80.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1509.7,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000296
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.02,
+      "densityKgM3": 973.9,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000211
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.04,
+      "densityKgM3": 989.4,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000225
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.08,
+      "densityKgM3": 1021.1,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000242
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.12,
+      "densityKgM3": 1054.1,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000254
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.16,
+      "densityKgM3": 1088.8,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000262
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1125.5,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000269
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1225.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000286
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1344.1,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000295
+    },
+    {
+      "usedInFit": true,
+      "temperatureC": 100.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1489.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.0003
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 0.0,
+      "massFraction": 0.2,
+      "densityKgM3": 1197.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000176,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 0.0,
+      "massFraction": 0.3,
+      "densityKgM3": 1306.2,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000218,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 0.0,
+      "massFraction": 0.4,
+      "densityKgM3": 1432.9,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000244,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 0.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1586.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000261,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 15.0,
+      "massFraction": 0.0062,
+      "molality": 0.04595,
+      "densityKgM3": 1004.81,
+      "ref": "100",
+      "apparentVolumeExpM3Kg": 8.7e-05,
+      "inconsistentApparentVolume": "!",
+      "deltaDensity": 5.71
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 20.0,
+      "massFraction": 0.5,
+      "densityKgM3": 1568.1,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000274,
+      "inconsistentDensity": "!"
+    },
+    {
+      "usedInFit": false,
+      "temperatureC": 20.0,
+      "massFraction": 0.6,
+      "densityKgM3": 1749.0,
+      "ref": "90",
+      "apparentVolumeExpM3Kg": 0.000285,
+      "inconsistentDensity": "!"
+    }
+  ]
+}
