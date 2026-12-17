@@ -111,6 +111,17 @@ This directory contains documentation for Python processing scripts.
 
 ---
 
+## Quench / salt-solution sources
+
+### [heat-treatment/ZEMAITIS_PAGE_MAP.md](heat-treatment/ZEMAITIS_PAGE_MAP.md)
+**Zemaitis 1986: which pages hold formulas, which hold the tables**
+- pdftotext orientation only; coefficients are not stored
+- `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`
+- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `zemaitis-1986/ocr/page-NNNN.txt`
+- Aqueous phase diagrams: [heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md](heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md)
+
+---
+
 ## 📚 OCR Extraction
 
 ### [OCR_SCRIPTS_GUIDE.md](OCR_SCRIPTS_GUIDE.md)

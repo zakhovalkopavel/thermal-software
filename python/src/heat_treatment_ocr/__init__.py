@@ -7,5 +7,14 @@ Refs:
 
 from heat_treatment_ocr.ocr_jobs import OCR_JOBS, PRIORITY_ORDER, OcrJob
 from heat_treatment_ocr.source_formula_index import SourceFormulaIndex
+from heat_treatment_ocr.zemaitis_page_ocr import ZemaitisPageOcr
+from heat_treatment_ocr.zemaitis_page_survey import ZemaitisPageSurvey
 
-__all__ = ["OCR_JOBS", "PRIORITY_ORDER", "OcrJob", "SourceFormulaIndex"]
+__all__ = [
+    "OCR_JOBS",
+    "PRIORITY_ORDER",
+    "OcrJob",
+    "SourceFormulaIndex",
+    "ZemaitisPageOcr",
+    "ZemaitisPageSurvey",
+]
