@@ -42,19 +42,369 @@
       "ticks": [
         80.0,
         60.0,
-        20.0
+        40.0,
+        0.0,
+        -20.0
       ],
       "tickPixels": [
         316.02777777777777,
         472.22222222222223,
-        1096.968253968254
+        627.7966101694915,
+        939.5454545454545,
+        1097.0281548822672
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NiCl2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nicl2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        624.0,
+        1319.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nicl2-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        625.0,
+        1355.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nicl2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        779.0,
+        717.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nicl2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        846.0,
+        445.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nicl2-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NiCl2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        863.0,
+        68.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nicl2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            191.0,
+            950.0
+          ],
+          "waypoints": [
+            [
+              238.0,
+              959.0
+            ],
+            [
+              287.0,
+              970.0
+            ],
+            [
+              331.0,
+              985.0
+            ],
+            [
+              379.0,
+              1008.0
+            ],
+            [
+              426.0,
+              1034.0
+            ],
+            [
+              442.0,
+              1045.0
+            ],
+            [
+              469.0,
+              1065.0
+            ],
+            [
+              509.0,
+              1099.0
+            ],
+            [
+              545.0,
+              1142.0
+            ],
+            [
+              573.0,
+              1189.0
+            ],
+            [
+              596.0,
+              1241.0
+            ],
+            [
+              609.0,
+              1284.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nicl2-j1",
+      "to": "nicl2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            625.0,
+            1337.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nicl2-j2",
+      "to": "nicl2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            638.0,
+            1282.0
+          ],
+          "waypoints": [
+            [
+              643.0,
+              1242.0
+            ],
+            [
+              647.0,
+              1202.0
+            ],
+            [
+              653.0,
+              1162.0
+            ],
+            [
+              658.0,
+              1122.0
+            ],
+            [
+              663.0,
+              1082.0
+            ],
+            [
+              670.0,
+              1042.0
+            ],
+            [
+              673.0,
+              1018.0
+            ],
+            [
+              676.0,
+              1002.0
+            ],
+            [
+              684.0,
+              962.0
+            ],
+            [
+              693.0,
+              922.0
+            ],
+            [
+              704.0,
+              882.0
+            ],
+            [
+              713.0,
+              842.0
+            ],
+            [
+              729.0,
+              804.0
+            ],
+            [
+              749.0,
+              764.0
+            ],
+            [
+              773.0,
+              724.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nicl2-j3",
+      "to": "nicl2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            783.0,
+            677.0
+          ],
+          "waypoints": [
+            [
+              787.0,
+              637.0
+            ],
+            [
+              794.0,
+              597.0
+            ],
+            [
+              797.0,
+              581.0
+            ],
+            [
+              802.0,
+              557.0
+            ],
+            [
+              814.0,
+              517.0
+            ],
+            [
+              830.0,
+              477.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NiCl2",
+      "from": "nicl2-j4",
+      "to": "nicl2-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            850.0,
+            405.0
+          ],
+          "waypoints": [
+            [
+              851.0,
+              365.0
+            ],
+            [
+              853.0,
+              325.0
+            ],
+            [
+              854.0,
+              285.0
+            ],
+            [
+              856.0,
+              256.0
+            ],
+            [
+              857.0,
+              245.0
+            ],
+            [
+              859.0,
+              205.0
+            ],
+            [
+              860.0,
+              165.0
+            ],
+            [
+              861.0,
+              125.0
+            ],
+            [
+              862.0,
+              85.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -15,10 +15,10 @@
     "caption": "Fig. 35 drawn on handbook p. 21; caption p. 20."
   },
   "frameSearchBox": [
-    527,
-    102,
-    1928,
-    1646
+    96,
+    24,
+    1497,
+    1568
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -29,15 +29,13 @@
         10.0,
         20.0,
         30.0,
-        40.0,
         50.0
       ],
       "tickPixels": [
-        773.0,
-        988.2857142857143,
-        1201.0,
-        1416.0,
-        1628.7209302325582
+        342.0,
+        557.2857142857143,
+        770.0,
+        1411.423076923077
       ]
     },
     "y": {
@@ -48,17 +46,374 @@
         40.0
       ],
       "tickPixels": [
-        191.625,
-        448.9516129032258,
-        661.0746268656717,
-        873.0701754385965
+        158.24074074074073,
+        370.9516129032258,
+        583.0746268656717,
+        795.0701754385965
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "LiCl",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "licl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        519.0,
+        1199.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "licl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        565.0,
+        1200.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "licl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        592.0,
+        1178.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "licl-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        627.0,
+        1186.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "licl-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "LiCl"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        627.0,
+        1175.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "licl-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            188.0,
+            1019.0
+          ],
+          "waypoints": [
+            [
+              230.0,
+              1030.0
+            ],
+            [
+              279.0,
+              1046.0
+            ],
+            [
+              326.0,
+              1066.0
+            ],
+            [
+              330.0,
+              1067.0
+            ],
+            [
+              377.0,
+              1094.0
+            ],
+            [
+              424.0,
+              1123.0
+            ],
+            [
+              465.0,
+              1151.0
+            ],
+            [
+              505.0,
+              1186.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "licl-j1",
+      "to": "licl-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            540.0,
+            1201.0
+          ],
+          "waypoints": [
+            [
+              556.0,
+              1201.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "licl-j2",
+      "to": "licl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            578.0,
+            1192.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "licl-j3",
+      "to": "licl-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            609.0,
+            1173.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "LiCl",
+      "from": "licl-j4",
+      "to": "licl-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            627.0,
+            1193.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "licl-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            186.0,
+            473.0
+          ],
+          "waypoints": [
+            [
+              226.0,
+              472.0
+            ],
+            [
+              266.0,
+              471.0
+            ],
+            [
+              306.0,
+              468.0
+            ],
+            [
+              346.0,
+              465.0
+            ],
+            [
+              386.0,
+              461.0
+            ],
+            [
+              426.0,
+              457.0
+            ],
+            [
+              466.0,
+              451.0
+            ],
+            [
+              506.0,
+              446.0
+            ],
+            [
+              546.0,
+              438.0
+            ],
+            [
+              586.0,
+              430.0
+            ],
+            [
+              626.0,
+              421.0
+            ],
+            [
+              666.0,
+              410.0
+            ],
+            [
+              706.0,
+              398.0
+            ],
+            [
+              746.0,
+              383.0
+            ],
+            [
+              779.0,
+              372.0
+            ],
+            [
+              786.0,
+              370.0
+            ],
+            [
+              826.0,
+              355.0
+            ],
+            [
+              866.0,
+              339.0
+            ],
+            [
+              906.0,
+              323.0
+            ],
+            [
+              946.0,
+              309.0
+            ],
+            [
+              986.0,
+              294.0
+            ],
+            [
+              1026.0,
+              277.0
+            ],
+            [
+              1066.0,
+              261.0
+            ],
+            [
+              1106.0,
+              245.0
+            ],
+            [
+              1146.0,
+              228.0
+            ],
+            [
+              1186.0,
+              212.0
+            ],
+            [
+              1226.0,
+              195.0
+            ],
+            [
+              1266.0,
+              179.0
+            ],
+            [
+              1306.0,
+              163.0
+            ],
+            [
+              1346.0,
+              147.0
+            ],
+            [
+              1386.0,
+              131.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -17,8 +17,8 @@
   "frameSearchBox": [
     96,
     24,
-    795,
-    865
+    712,
+    866
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -26,31 +26,83 @@
     "x": {
       "component": "Nd2(SeO4)3",
       "ticks": [
+        10.0,
         20.0,
         30.0
       ],
       "tickPixels": [
-        445.69117647058823,
-        604.074074074074
+        285.4,
+        442.5,
+        599.2037037037037
       ]
     },
     "y": {
       "ticks": [
+        100.0,
         80.0,
         60.0,
+        40.0,
         20.0
       ],
       "tickPixels": [
-        210.34177215189874,
-        367.51851851851853,
-        677.0952380952381
+        48.0,
+        207.67139707457073,
+        361.9032258064516,
+        518.3272653237788,
+        671.3719332123169
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Nd2(SeO4)3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nd2seo43-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Nd2(SeO4)3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        138.0,
+        670.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "Nd2(SeO4)3",
+      "from": "end:ice",
+      "to": "nd2seo43-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            144.0,
+            694.0
+          ],
+          "waypoints": [
+            [
+              138.0,
+              678.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

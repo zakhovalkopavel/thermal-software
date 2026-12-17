@@ -46,23 +46,307 @@
         60.0,
         50.0,
         40.0,
-        10.0
+        10.0,
+        0.0
       ],
       "tickPixels": [
         526.3660714285714,
-        765.972972972973,
+        762.3774020140274,
         999.2258064516129,
-        1237.2285714285715,
-        1471.5,
+        1232.0267040228798,
+        1470.4734449986543,
         1709.105882352941,
-        2418.4553571428573
+        2413.7971215979264,
+        2661.5
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "Na2HPO4",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "na2hpo4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        261.0,
+        2272.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "na2hpo4-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        293.0,
+        2272.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "na2hpo4-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Na2HPO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        293.0,
+        2271.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "na2hpo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            172.0,
+            2620.0
+          ],
+          "waypoints": [
+            [
+              180.0,
+              2580.0
+            ],
+            [
+              188.0,
+              2540.0
+            ],
+            [
+              197.0,
+              2500.0
+            ],
+            [
+              204.0,
+              2466.0
+            ],
+            [
+              205.0,
+              2460.0
+            ],
+            [
+              216.0,
+              2420.0
+            ],
+            [
+              226.0,
+              2380.0
+            ],
+            [
+              237.0,
+              2340.0
+            ],
+            [
+              251.0,
+              2300.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "na2hpo4-j1",
+      "to": "na2hpo4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            274.0,
+            2263.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Na2HPO4",
+      "from": "na2hpo4-j2",
+      "to": "na2hpo4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            300.0,
+            2275.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "na2hpo4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            185.0,
+            283.0
+          ],
+          "waypoints": [
+            [
+              225.0,
+              282.0
+            ],
+            [
+              265.0,
+              280.0
+            ],
+            [
+              305.0,
+              277.0
+            ],
+            [
+              345.0,
+              275.0
+            ],
+            [
+              385.0,
+              273.0
+            ],
+            [
+              425.0,
+              270.0
+            ],
+            [
+              465.0,
+              268.0
+            ],
+            [
+              505.0,
+              265.0
+            ],
+            [
+              545.0,
+              262.0
+            ],
+            [
+              585.0,
+              259.0
+            ],
+            [
+              625.0,
+              256.0
+            ],
+            [
+              665.0,
+              253.0
+            ],
+            [
+              705.0,
+              247.0
+            ],
+            [
+              733.0,
+              245.0
+            ],
+            [
+              745.0,
+              243.0
+            ],
+            [
+              785.0,
+              239.0
+            ],
+            [
+              825.0,
+              235.0
+            ],
+            [
+              865.0,
+              230.0
+            ],
+            [
+              905.0,
+              226.0
+            ],
+            [
+              945.0,
+              220.0
+            ],
+            [
+              985.0,
+              214.0
+            ],
+            [
+              1025.0,
+              208.0
+            ],
+            [
+              1065.0,
+              202.0
+            ],
+            [
+              1105.0,
+              195.0
+            ],
+            [
+              1145.0,
+              188.0
+            ],
+            [
+              1185.0,
+              180.0
+            ],
+            [
+              1225.0,
+              171.0
+            ],
+            [
+              1265.0,
+              160.0
+            ],
+            [
+              1305.0,
+              148.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

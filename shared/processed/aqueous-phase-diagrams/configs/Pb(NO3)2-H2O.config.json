@@ -45,18 +45,236 @@
         20.0
       ],
       "tickPixels": [
-        131.0,
+        130.32599891574503,
         286.93650793650795,
-        445.24615384615385,
-        601.2352941176471,
-        757.0298507462686
+        446.14399109305924,
+        602.4382418969464,
+        757.8389302709331
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "Pb(NO3)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "pbno32-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        556.0,
+        101.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "pbno32-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        353.0,
+        893.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "pbno32-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Pb(NO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        356.0,
+        887.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "pbno32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            183.0,
+            124.0
+          ],
+          "waypoints": [
+            [
+              223.0,
+              122.0
+            ],
+            [
+              263.0,
+              120.0
+            ],
+            [
+              303.0,
+              117.0
+            ],
+            [
+              343.0,
+              115.0
+            ],
+            [
+              350.0,
+              115.0
+            ],
+            [
+              383.0,
+              113.0
+            ],
+            [
+              423.0,
+              111.0
+            ],
+            [
+              463.0,
+              107.0
+            ],
+            [
+              503.0,
+              106.0
+            ],
+            [
+              543.0,
+              102.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "pbno32-j1",
+      "to": "pbno32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            572.0,
+            133.0
+          ],
+          "waypoints": [
+            [
+              565.0,
+              181.0
+            ],
+            [
+              556.0,
+              225.0
+            ],
+            [
+              548.0,
+              265.0
+            ],
+            [
+              539.0,
+              310.0
+            ],
+            [
+              527.0,
+              353.0
+            ],
+            [
+              516.0,
+              395.0
+            ],
+            [
+              505.0,
+              436.0
+            ],
+            [
+              493.0,
+              482.0
+            ],
+            [
+              492.0,
+              484.0
+            ],
+            [
+              480.0,
+              529.0
+            ],
+            [
+              465.0,
+              579.0
+            ],
+            [
+              452.0,
+              628.0
+            ],
+            [
+              436.0,
+              678.0
+            ],
+            [
+              423.0,
+              722.0
+            ],
+            [
+              407.0,
+              766.0
+            ],
+            [
+              389.0,
+              811.0
+            ],
+            [
+              372.0,
+              853.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Pb(NO3)2",
+      "from": "pbno32-j2",
+      "to": "pbno32-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            349.0,
+            900.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

@@ -17,8 +17,8 @@
   "frameSearchBox": [
     96,
     24,
-    718,
-    1032
+    793,
+    1030
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -26,37 +26,198 @@
     "x": {
       "component": "KBrO3",
       "ticks": [
-        50.0,
-        70.0,
-        90.0
+        10.0,
+        20.0,
+        30.0
       ],
       "tickPixels": [
-        283.15555555555557,
-        441.5074626865672,
-        600.0
+        279.74603174603175,
+        437.125,
+        594.1864406779661
       ]
     },
     "y": {
       "ticks": [
-        350.0,
-        300.0,
-        250.0,
-        200.0,
-        150.0
+        80.0,
+        20.0,
+        0.0
       ],
       "tickPixels": [
-        207.5,
-        366.05357142857144,
-        525.08,
-        683.936507936508,
-        840.3561643835617
+        290.1740476932574,
+        759.0880525317025,
+        915.9471821106015
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "KBrO3"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kbro3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        664.0,
+        127.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kbro3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KBrO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        752.0,
+        105.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "kbro3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            177.0,
+            883.0
+          ],
+          "waypoints": [
+            [
+              191.0,
+              843.0
+            ],
+            [
+              206.0,
+              803.0
+            ],
+            [
+              225.0,
+              763.0
+            ],
+            [
+              244.0,
+              723.0
+            ],
+            [
+              265.0,
+              684.0
+            ],
+            [
+              286.0,
+              644.0
+            ],
+            [
+              310.0,
+              604.0
+            ],
+            [
+              335.0,
+              564.0
+            ],
+            [
+              363.0,
+              525.0
+            ],
+            [
+              367.0,
+              520.0
+            ],
+            [
+              390.0,
+              486.0
+            ],
+            [
+              418.0,
+              446.0
+            ],
+            [
+              447.0,
+              407.0
+            ],
+            [
+              474.0,
+              370.0
+            ],
+            [
+              503.0,
+              331.0
+            ],
+            [
+              532.0,
+              292.0
+            ],
+            [
+              564.0,
+              253.0
+            ],
+            [
+              595.0,
+              214.0
+            ],
+            [
+              626.0,
+              175.0
+            ],
+            [
+              657.0,
+              136.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KBrO3",
+      "from": "kbro3-j1",
+      "to": "kbro3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            696.0,
+            104.0
+          ],
+          "waypoints": [
+            [
+              704.0,
+              104.0
+            ],
+            [
+              736.0,
+              104.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -12,13 +12,17 @@
     "diagram": "Ni(ClO3)2–H2O (RussianPhaseEquilibriaHandbook)",
     "printedPage": 1,
     "pdfPage": 1,
-    "caption": "Fig. 172 drawn on handbook p. 68; caption p. 68."
+    "caption": "Fig. 172 drawn on handbook p. 68; caption p. 68.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
   },
   "frameSearchBox": [
     96,
     24,
-    789,
-    829
+    1013,
+    1251
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -31,32 +35,136 @@
         60.0
       ],
       "tickPixels": [
-        284.44444444444446,
-        443.2758620689655,
-        602.566265060241
+        336.3125,
+        546.83,
+        756.9090909090909
       ]
     },
     "y": {
       "ticks": [
         60.0,
         40.0,
-        20.0,
-        0.0,
-        -20.0
+        20.0
       ],
       "tickPixels": [
-        89.56410256410257,
-        249.02898550724638,
-        404.49411764705883,
-        560.7628865979382,
-        717.5
+        365.53616473584685,
+        576.4243761379387,
+        785.7189674015262
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Ni(ClO3)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "niclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        455.0,
+        1132.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "niclo32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ni(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        316.0,
+        1046.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "niclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            1004.0
+          ],
+          "waypoints": [
+            [
+              243.0,
+              1019.0
+            ],
+            [
+              289.0,
+              1036.0
+            ],
+            [
+              300.0,
+              1040.0
+            ],
+            [
+              320.0,
+              1047.0
+            ],
+            [
+              357.0,
+              1066.0
+            ],
+            [
+              403.0,
+              1093.0
+            ],
+            [
+              447.0,
+              1126.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Ni(ClO3)2",
+      "from": "niclo32-j1",
+      "to": "niclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            407.0,
+            1096.0
+          ],
+          "waypoints": [
+            [
+              403.0,
+              1092.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

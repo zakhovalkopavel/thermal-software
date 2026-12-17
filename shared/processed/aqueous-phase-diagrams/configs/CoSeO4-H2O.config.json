@@ -26,11 +26,13 @@
     "x": {
       "component": "CoSeO4",
       "ticks": [
+        10.0,
         20.0,
         30.0,
         40.0
       ],
       "tickPixels": [
+        365.3050847457627,
         604.4095238095238,
         843.8504672897196,
         1082.3578947368421
@@ -38,23 +40,187 @@
     },
     "y": {
       "ticks": [
-        80.0,
-        50.0,
-        40.0,
+        700.0,
         20.0
       ],
       "tickPixels": [
-        284.4752475247525,
-        524.2549019607843,
-        762.025974025974,
-        997.5274725274726
+        49.5,
+        998.6172355366916
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "CoSeO4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "coseo4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        827.0,
+        1320.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "coseo4-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "CoSeO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1188.0,
+        1332.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "coseo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            1237.0
+          ],
+          "waypoints": [
+            [
+              229.0,
+              1238.0
+            ],
+            [
+              269.0,
+              1239.0
+            ],
+            [
+              311.0,
+              1242.0
+            ],
+            [
+              351.0,
+              1243.0
+            ],
+            [
+              393.0,
+              1246.0
+            ],
+            [
+              445.0,
+              1249.0
+            ],
+            [
+              487.0,
+              1253.0
+            ],
+            [
+              492.0,
+              1253.0
+            ],
+            [
+              532.0,
+              1257.0
+            ],
+            [
+              575.0,
+              1262.0
+            ],
+            [
+              615.0,
+              1268.0
+            ],
+            [
+              660.0,
+              1275.0
+            ],
+            [
+              701.0,
+              1282.0
+            ],
+            [
+              746.0,
+              1291.0
+            ],
+            [
+              753.0,
+              1292.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CoSeO4",
+      "from": "coseo4-j1",
+      "to": "coseo4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            883.0,
+            1326.0
+          ],
+          "waypoints": [
+            [
+              923.0,
+              1327.0
+            ],
+            [
+              963.0,
+              1328.0
+            ],
+            [
+              1003.0,
+              1329.0
+            ],
+            [
+              1016.0,
+              1329.0
+            ],
+            [
+              1043.0,
+              1330.0
+            ],
+            [
+              1083.0,
+              1330.0
+            ],
+            [
+              1123.0,
+              1331.0
+            ],
+            [
+              1163.0,
+              1332.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

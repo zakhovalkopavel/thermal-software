@@ -44,15 +44,127 @@
         4.0
       ],
       "tickPixels": [
-        129.64367816091954,
-        444.8481012658228
+        130.42145363350488,
+        444.5245896851861
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "KOCN"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kocn-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        503.0,
+        422.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kocn-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KOCN"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        563.0,
+        384.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kocn-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            188.0,
+            297.0
+          ],
+          "waypoints": [
+            [
+              234.0,
+              308.0
+            ],
+            [
+              279.0,
+              321.0
+            ],
+            [
+              321.0,
+              335.0
+            ],
+            [
+              323.0,
+              335.0
+            ],
+            [
+              363.0,
+              351.0
+            ],
+            [
+              411.0,
+              374.0
+            ],
+            [
+              451.0,
+              394.0
+            ],
+            [
+              500.0,
+              420.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KOCN",
+      "from": "kocn-j1",
+      "to": "kocn-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            533.0,
+            417.0
+          ],
+          "waypoints": [
+            [
+              552.0,
+              396.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -15,10 +15,10 @@
     "caption": "Fig. 284 drawn on handbook p. 112; caption p. 111."
   },
   "frameSearchBox": [
-    418,
-    194,
-    1687,
-    1957
+    96,
+    24,
+    1365,
+    1787
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -26,14 +26,16 @@
     "x": {
       "component": "BeSO4",
       "ticks": [
+        10.0,
         20.0,
         30.0,
         40.0
       ],
       "tickPixels": [
-        918.4111111111112,
-        1154.5,
-        1392.7435897435898
+        360.6875,
+        596.4111111111112,
+        832.5,
+        1070.7435897435898
       ]
     },
     "y": {
@@ -42,23 +44,235 @@
         80.0,
         60.0,
         40.0,
-        20.0,
-        0.0
+        20.0
       ],
       "tickPixels": [
-        341.0315789473684,
-        583.0689655172414,
-        826.3214285714286,
-        1067.0357142857142,
-        1309.4264705882354,
-        1548.655172413793
+        171.03157894736842,
+        413.0689655172414,
+        656.3214285714286,
+        897.0357142857143,
+        1140.4286459024993
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "BeSO4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "beso4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        694.0,
+        1604.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "beso4-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1285.0,
+        1623.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "beso4-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "BeSO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1297.0,
+        1640.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "beso4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            193.0,
+            1389.0
+          ],
+          "waypoints": [
+            [
+              233.0,
+              1395.0
+            ],
+            [
+              281.0,
+              1403.0
+            ],
+            [
+              331.0,
+              1413.0
+            ],
+            [
+              371.0,
+              1422.0
+            ],
+            [
+              418.0,
+              1433.0
+            ],
+            [
+              430.0,
+              1436.0
+            ],
+            [
+              460.0,
+              1444.0
+            ],
+            [
+              508.0,
+              1459.0
+            ],
+            [
+              551.0,
+              1477.0
+            ],
+            [
+              588.0,
+              1497.0
+            ],
+            [
+              637.0,
+              1534.0
+            ],
+            [
+              673.0,
+              1577.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "beso4-j1",
+      "to": "beso4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            733.0,
+            1613.0
+          ],
+          "waypoints": [
+            [
+              773.0,
+              1615.0
+            ],
+            [
+              813.0,
+              1614.0
+            ],
+            [
+              853.0,
+              1616.0
+            ],
+            [
+              893.0,
+              1616.0
+            ],
+            [
+              933.0,
+              1617.0
+            ],
+            [
+              973.0,
+              1618.0
+            ],
+            [
+              989.0,
+              1619.0
+            ],
+            [
+              1013.0,
+              1619.0
+            ],
+            [
+              1053.0,
+              1620.0
+            ],
+            [
+              1093.0,
+              1621.0
+            ],
+            [
+              1133.0,
+              1621.0
+            ],
+            [
+              1173.0,
+              1622.0
+            ],
+            [
+              1213.0,
+              1622.0
+            ],
+            [
+              1253.0,
+              1623.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "BeSO4",
+      "from": "beso4-j2",
+      "to": "beso4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1296.0,
+            1623.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

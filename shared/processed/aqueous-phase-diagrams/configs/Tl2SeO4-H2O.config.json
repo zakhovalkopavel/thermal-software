@@ -40,21 +40,69 @@
     },
     "y": {
       "ticks": [
+        100.0,
         60.0,
         40.0,
         20.0
       ],
       "tickPixels": [
-        365.4776119402985,
-        518.9589041095891,
-        676.9577464788732
+        62.276884823726874,
+        366.11751153990747,
+        519.4612277999913,
+        676.8638021377865
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Tl2SeO4"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "tl2seo4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Tl2SeO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        184.0,
+        671.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "Tl2SeO4",
+      "from": "end:ice",
+      "to": "tl2seo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            162.0,
+            702.0
+          ],
+          "waypoints": [
+            [
+              168.0,
+              693.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

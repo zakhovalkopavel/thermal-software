@@ -43,16 +43,310 @@
         20.0
       ],
       "tickPixels": [
-        157.93103448275863,
-        369.47058823529414,
-        526.9642857142857
+        157.41467871174592,
+        369.1404770255924,
+        578.6894349462297
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NaClO",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 18.5
+    }
+  },
+  "invariants": [
+    {
+      "id": "naclo-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        315.0,
+        940.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "naclo-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        447.0,
+        612.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naclo-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        619.0,
+        537.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naclo-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        775.0,
+        190.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naclo-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaClO"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        787.0,
+        152.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "naclo-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            188.0,
+            830.0
+          ],
+          "waypoints": [
+            [
+              233.0,
+              867.0
+            ],
+            [
+              235.0,
+              868.0
+            ],
+            [
+              277.0,
+              905.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "naclo-j1",
+      "to": "naclo-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            332.0,
+            922.0
+          ],
+          "waypoints": [
+            [
+              339.0,
+              882.0
+            ],
+            [
+              347.0,
+              842.0
+            ],
+            [
+              357.0,
+              802.0
+            ],
+            [
+              363.0,
+              787.0
+            ],
+            [
+              372.0,
+              762.0
+            ],
+            [
+              387.0,
+              722.0
+            ],
+            [
+              406.0,
+              682.0
+            ],
+            [
+              429.0,
+              642.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "naclo-j2",
+      "to": "naclo-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            484.0,
+            579.0
+          ],
+          "waypoints": [
+            [
+              524.0,
+              553.0
+            ],
+            [
+              531.0,
+              549.0
+            ],
+            [
+              564.0,
+              536.0
+            ],
+            [
+              604.0,
+              533.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "naclo-j3",
+      "to": "naclo-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            647.0,
+            509.0
+          ],
+          "waypoints": [
+            [
+              657.0,
+              469.0
+            ],
+            [
+              670.0,
+              429.0
+            ],
+            [
+              683.0,
+              389.0
+            ],
+            [
+              691.0,
+              367.0
+            ],
+            [
+              696.0,
+              349.0
+            ],
+            [
+              711.0,
+              311.0
+            ],
+            [
+              728.0,
+              271.0
+            ],
+            [
+              748.0,
+              231.0
+            ],
+            [
+              772.0,
+              191.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaClO",
+      "from": "naclo-j4",
+      "to": "naclo-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            783.0,
+            171.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "naclo-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            167.7,
+            542.2
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

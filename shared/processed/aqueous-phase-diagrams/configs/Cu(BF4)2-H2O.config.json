@@ -17,8 +17,8 @@
   "frameSearchBox": [
     96,
     24,
-    870,
-    907
+    784,
+    1019
   ],
   "axisPointers": true,
   "curveFit": true,
@@ -26,39 +26,188 @@
     "x": {
       "component": "Cu(BF4)2",
       "ticks": [
-        0.0,
-        2.0,
-        4.0,
-        6.0,
-        8.0
+        20.0,
+        40.0,
+        50.0
       ],
       "tickPixels": [
-        182.58064516129033,
-        294.0169491525424,
-        450.53333333333336,
-        607.7105263157895,
-        765.8823529411765
+        281.0,
+        444.44444444444446,
+        596.5090909090909
       ]
     },
     "y": {
       "ticks": [
-        100.0,
-        80.0,
         60.0,
-        40.0
+        20.0,
+        0.0
       ],
       "tickPixels": [
-        99.95714285714286,
-        256.97222222222223,
-        413.4727272727273,
-        569.5
+        208.26785393569796,
+        524.8913600200092,
+        682.1069174589098
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "Cu(BF4)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cubf42-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        438.0,
+        963.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cubf42-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        357.0,
+        795.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cubf42-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Cu(BF4)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        185.0,
+        686.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cubf42-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            687.0
+          ],
+          "waypoints": [
+            [
+              241.0,
+              706.0
+            ],
+            [
+              289.0,
+              735.0
+            ],
+            [
+              332.0,
+              771.0
+            ],
+            [
+              335.0,
+              774.0
+            ],
+            [
+              373.0,
+              817.0
+            ],
+            [
+              401.0,
+              863.0
+            ],
+            [
+              422.0,
+              911.0
+            ],
+            [
+              437.0,
+              958.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cubf42-j1",
+      "to": "cubf42-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            419.0,
+            902.0
+          ],
+          "waypoints": [
+            [
+              405.0,
+              868.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Cu(BF4)2",
+      "from": "cubf42-j2",
+      "to": "cubf42-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            306.0,
+            747.0
+          ],
+          "waypoints": [
+            [
+              294.0,
+              738.0
+            ],
+            [
+              206.0,
+              691.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

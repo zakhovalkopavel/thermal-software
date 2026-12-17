@@ -40,23 +40,151 @@
     },
     "y": {
       "ticks": [
+        80.0,
         60.0,
-        40.0,
         20.0,
         0.0
       ],
       "tickPixels": [
-        210.96052631578948,
-        368.0,
-        521.4411764705883,
-        677.1190476190476
+        49.0,
+        210.93122515225866,
+        522.2585067513971,
+        678.0297165731185
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Cd(ClO3)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cdclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        677.0,
+        855.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cdclo32-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "Cd(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        825.0,
+        865.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cdclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            192.0,
+            693.0
+          ],
+          "waypoints": [
+            [
+              235.0,
+              702.0
+            ],
+            [
+              286.0,
+              713.0
+            ],
+            [
+              333.0,
+              725.0
+            ],
+            [
+              379.0,
+              737.0
+            ],
+            [
+              399.0,
+              743.0
+            ],
+            [
+              425.0,
+              750.0
+            ],
+            [
+              470.0,
+              763.0
+            ],
+            [
+              520.0,
+              781.0
+            ],
+            [
+              569.0,
+              798.0
+            ],
+            [
+              622.0,
+              823.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Cd(ClO3)2",
+      "from": "cdclo32-j1",
+      "to": "cdclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            721.0,
+            862.0
+          ],
+          "waypoints": [
+            [
+              753.0,
+              862.0
+            ],
+            [
+              761.0,
+              863.0
+            ],
+            [
+              801.0,
+              863.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

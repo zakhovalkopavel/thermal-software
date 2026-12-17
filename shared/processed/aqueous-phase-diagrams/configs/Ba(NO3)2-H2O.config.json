@@ -41,16 +41,156 @@
         20.0
       ],
       "tickPixels": [
-        292.77894736842103,
-        606.2526315789473,
-        762.972972972973
+        292.21405290409143,
+        605.4519645280711,
+        761.8257715887204
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "Ba(NOs)2"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "bano32-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ba(NOs)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        212.0,
+        266.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "bano32-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "Ba(NOs)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        242.0,
+        268.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "bano32-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ba(NOs)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        276.0,
+        256.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "bano32-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ba(NOs)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        291.0,
+        260.0
+      ],
+      "nbs": [],
+      "notes": null
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "Ba(NOs)2",
+      "from": "end:ice",
+      "to": "bano32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            170.0,
+            270.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Ba(NOs)2",
+      "from": "bano32-j1",
+      "to": "bano32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            225.0,
+            254.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Ba(NOs)2",
+      "from": "bano32-j2",
+      "to": "bano32-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            253.0,
+            259.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Ba(NOs)2",
+      "from": "bano32-j3",
+      "to": "bano32-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            293.0,
+            269.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
 }

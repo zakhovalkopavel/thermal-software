@@ -38,23 +38,387 @@
     },
     "y": {
       "ticks": [
+        100.0,
         80.0,
         60.0,
         40.0,
         20.0
       ],
       "tickPixels": [
+        53.5,
         264.8478260869565,
         476.8045977011494,
-        691.5535714285714,
-        901.5238095238095
+        691.8487387543718,
+        902.4376078019908
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "CaCr2O7"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cacr2o7-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        664.0,
+        1450.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cacr2o7-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        694.0,
+        1467.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacr2o7-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        757.0,
+        897.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacr2o7-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        815.0,
+        640.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacr2o7-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CaCr2O7"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        914.0,
+        64.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cacr2o7-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            200.0,
+            1123.0
+          ],
+          "waypoints": [
+            [
+              239.0,
+              1130.0
+            ],
+            [
+              281.0,
+              1140.0
+            ],
+            [
+              322.0,
+              1152.0
+            ],
+            [
+              357.0,
+              1164.0
+            ],
+            [
+              400.0,
+              1181.0
+            ],
+            [
+              420.0,
+              1192.0
+            ],
+            [
+              452.0,
+              1209.0
+            ],
+            [
+              498.0,
+              1240.0
+            ],
+            [
+              547.0,
+              1282.0
+            ],
+            [
+              586.0,
+              1325.0
+            ],
+            [
+              618.0,
+              1368.0
+            ],
+            [
+              646.0,
+              1414.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacr2o7-j1",
+      "to": "cacr2o7-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            661.0,
+            1444.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacr2o7-j2",
+      "to": "cacr2o7-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            694.0,
+            1427.0
+          ],
+          "waypoints": [
+            [
+              693.0,
+              1387.0
+            ],
+            [
+              693.0,
+              1347.0
+            ],
+            [
+              693.0,
+              1307.0
+            ],
+            [
+              694.0,
+              1267.0
+            ],
+            [
+              695.0,
+              1227.0
+            ],
+            [
+              698.0,
+              1187.0
+            ],
+            [
+              698.0,
+              1182.0
+            ],
+            [
+              701.0,
+              1147.0
+            ],
+            [
+              706.0,
+              1107.0
+            ],
+            [
+              712.0,
+              1067.0
+            ],
+            [
+              718.0,
+              1027.0
+            ],
+            [
+              726.0,
+              987.0
+            ],
+            [
+              737.0,
+              947.0
+            ],
+            [
+              752.0,
+              907.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacr2o7-j3",
+      "to": "cacr2o7-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            760.0,
+            857.0
+          ],
+          "waypoints": [
+            [
+              765.0,
+              817.0
+            ],
+            [
+              772.0,
+              777.0
+            ],
+            [
+              776.0,
+              769.0
+            ],
+            [
+              784.0,
+              738.0
+            ],
+            [
+              794.0,
+              698.0
+            ],
+            [
+              807.0,
+              658.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CaCr2O7",
+      "from": "cacr2o7-j4",
+      "to": "cacr2o7-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            817.0,
+            600.0
+          ],
+          "waypoints": [
+            [
+              819.0,
+              560.0
+            ],
+            [
+              821.0,
+              520.0
+            ],
+            [
+              824.0,
+              480.0
+            ],
+            [
+              828.0,
+              440.0
+            ],
+            [
+              833.0,
+              400.0
+            ],
+            [
+              838.0,
+              360.0
+            ],
+            [
+              840.0,
+              351.0
+            ],
+            [
+              845.0,
+              320.0
+            ],
+            [
+              854.0,
+              280.0
+            ],
+            [
+              865.0,
+              240.0
+            ],
+            [
+              873.0,
+              200.0
+            ],
+            [
+              883.0,
+              160.0
+            ],
+            [
+              893.0,
+              120.0
+            ],
+            [
+              904.0,
+              80.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

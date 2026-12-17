@@ -44,15 +44,194 @@
       "tickPixels": [
         259.3047619047619,
         465.4431818181818,
-        677.2142857142857,
-        887.629213483146
+        678.233490622109,
+        888.3232633521164
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "K2B4O7"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "k2b4o7-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        193.0,
+        1107.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "k2b4o7-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "K2B4O7"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        617.0,
+        69.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "k2b4o7-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            170.0,
+            1115.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "K2B4O7",
+      "from": "k2b4o7-j1",
+      "to": "k2b4o7-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            203.0,
+            1067.0
+          ],
+          "waypoints": [
+            [
+              214.0,
+              1027.0
+            ],
+            [
+              226.0,
+              987.0
+            ],
+            [
+              239.0,
+              947.0
+            ],
+            [
+              250.0,
+              907.0
+            ],
+            [
+              263.0,
+              867.0
+            ],
+            [
+              275.0,
+              827.0
+            ],
+            [
+              289.0,
+              787.0
+            ],
+            [
+              304.0,
+              747.0
+            ],
+            [
+              322.0,
+              708.0
+            ],
+            [
+              339.0,
+              668.0
+            ],
+            [
+              357.0,
+              628.0
+            ],
+            [
+              376.0,
+              588.0
+            ],
+            [
+              378.0,
+              586.0
+            ],
+            [
+              395.0,
+              548.0
+            ],
+            [
+              415.0,
+              508.0
+            ],
+            [
+              435.0,
+              468.0
+            ],
+            [
+              454.0,
+              429.0
+            ],
+            [
+              474.0,
+              389.0
+            ],
+            [
+              492.0,
+              349.0
+            ],
+            [
+              509.0,
+              310.0
+            ],
+            [
+              526.0,
+              270.0
+            ],
+            [
+              543.0,
+              232.0
+            ],
+            [
+              562.0,
+              192.0
+            ],
+            [
+              578.0,
+              153.0
+            ],
+            [
+              597.0,
+              113.0
+            ],
+            [
+              616.0,
+              73.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }

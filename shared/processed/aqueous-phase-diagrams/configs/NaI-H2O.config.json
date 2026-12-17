@@ -27,32 +27,411 @@
       "component": "NaI",
       "ticks": [
         20.0,
-        40.0,
         60.0,
         80.0
       ],
       "tickPixels": [
         283.52941176470586,
-        440.3695652173913,
         598.2857142857143,
         757.077922077922
       ]
     },
     "y": {
       "ticks": [
+        120.0,
+        80.0,
         40.0,
-        0.0
+        -40.0
       ],
       "tickPixels": [
-        523.3055555555555,
-        677.5555555555555
+        206.88711488911582,
+        364.4891289767231,
+        522.1529879049888,
+        835.1699706543727
       ]
     }
   },
   "phases": [
-    "ice"
+    "ice",
+    "solid",
+    "NaI",
+    "boiling"
   ],
-  "endMembers": {},
-  "invariants": [],
-  "liquidus": []
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nai-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        401.0,
+        736.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nai-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        471.0,
+        777.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nai-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        592.0,
+        728.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nai-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        708.0,
+        415.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nai-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        724.0,
+        152.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nai-j6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaI"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        721.0,
+        129.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nai-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            187.0,
+            687.0
+          ],
+          "waypoints": [
+            [
+              227.0,
+              692.0
+            ],
+            [
+              272.0,
+              699.0
+            ],
+            [
+              294.0,
+              704.0
+            ],
+            [
+              318.0,
+              710.0
+            ],
+            [
+              362.0,
+              723.0
+            ],
+            [
+              411.0,
+              742.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nai-j1",
+      "to": "nai-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            461.0,
+            770.0
+          ],
+          "waypoints": [
+            [
+              478.0,
+              783.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nai-j2",
+      "to": "nai-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            513.0,
+            783.0
+          ],
+          "waypoints": [
+            [
+              534.0,
+              765.0
+            ],
+            [
+              548.0,
+              752.0
+            ],
+            [
+              586.0,
+              732.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nai-j3",
+      "to": "nai-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            605.0,
+            693.0
+          ],
+          "waypoints": [
+            [
+              614.0,
+              653.0
+            ],
+            [
+              626.0,
+              613.0
+            ],
+            [
+              639.0,
+              573.0
+            ],
+            [
+              653.0,
+              533.0
+            ],
+            [
+              669.0,
+              495.0
+            ],
+            [
+              686.0,
+              455.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nai-j4",
+      "to": "nai-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            714.0,
+            375.0
+          ],
+          "waypoints": [
+            [
+              716.0,
+              335.0
+            ],
+            [
+              719.0,
+              295.0
+            ],
+            [
+              719.0,
+              283.0
+            ],
+            [
+              720.0,
+              255.0
+            ],
+            [
+              722.0,
+              215.0
+            ],
+            [
+              724.0,
+              175.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaI",
+      "from": "nai-j5",
+      "to": "nai-j6",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            725.0,
+            142.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "nai-j6",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            186.0,
+            284.0
+          ],
+          "waypoints": [
+            [
+              226.0,
+              283.0
+            ],
+            [
+              266.0,
+              282.0
+            ],
+            [
+              306.0,
+              281.0
+            ],
+            [
+              346.0,
+              279.0
+            ],
+            [
+              386.0,
+              276.0
+            ],
+            [
+              426.0,
+              271.0
+            ],
+            [
+              439.0,
+              268.0
+            ],
+            [
+              466.0,
+              263.0
+            ],
+            [
+              506.0,
+              251.0
+            ],
+            [
+              546.0,
+              236.0
+            ],
+            [
+              586.0,
+              219.0
+            ],
+            [
+              625.0,
+              197.0
+            ],
+            [
+              664.0,
+              173.0
+            ],
+            [
+              704.0,
+              144.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }
