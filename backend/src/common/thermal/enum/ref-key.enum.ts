@@ -201,4 +201,6 @@ export enum RefKey {
   LaliberteCooper2004 = 'LaliberteCooper2004',
   /** [97] Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics (1986) */
   Zemaitis1986 = 'Zemaitis1986',
+  /** [98] Laliberté — heat capacity of aqueous solutions, with updated density and viscosity (2009) */
+  Laliberte2009 = 'Laliberte2009',
 }

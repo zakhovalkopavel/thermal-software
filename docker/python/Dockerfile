@@ -125,9 +125,10 @@ RUN pip install --no-cache-dir \
 
 # source-extract API stack (FastAPI) — baked here so source-extractor does not
 # pip-install on every container start (avoids PyPI/DNS 502 crash-loops).
-RUN pip install --no-cache-dir \
+RUN     pip install --no-cache-dir \
       --timeout 600 \
       --retries 5 \
+      "xlrd==2.0.2" \
       "fastapi>=0.115" \
       "uvicorn[standard]>=0.32" \
       "pydantic-settings>=2.0" \

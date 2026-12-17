@@ -1,0 +1,183 @@
+{
+  "format": {
+    "id": "laliberte-aqueous-dataset",
+    "version": 1
+  },
+  "id": "MgCl2-SrCl2",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "confidence": "measured",
+  "properties": {
+    "density": {
+      "equation": "Apparent density ρ_app = (c0*w + c1) / (w + c2 + c3*t) * exp(1e-6*(t + c4)^2), t in °C, w the solute mass fraction. For more than one solute, w is the total solute mass fraction 1 - w_water. Solution density ρ = 1 / (w_water/ρ_water + Σ w_i/ρ_app,i).",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 15.0,
+          "massFraction1": 0.0,
+          "massFraction2": 0.0,
+          "massFraction3": 0.0,
+          "massFractionWater": 1.0,
+          "molality1": 0.0,
+          "molality2": 0.0,
+          "molality3": 0.0,
+          "densityKgM3": 999.0996087908144
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0,
+          "massFraction2": 0.0,
+          "massFraction3": 0.0,
+          "massFractionWater": 1.0,
+          "molality1": 0.0,
+          "molality2": 0.0,
+          "molality3": 0.0,
+          "densityKgM3": 1277.5
+        },
+        {
+          "usedInFit": true,
+          "densityKgM3": 1138.2998043954071,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "densityKgM3": "kg/m3"
+      },
+      "statistics": {
+        "averageExperimentalDensityKgM3": 1138.2998043954071
+      },
+      "title": "Density of a solution of MgCl2 and SrCl2",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of density residual kg/m³",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    },
+    "heatCapacity": {
+      "equation": "Apparent heat capacity cp_app = a1*exp(a2*t + a3*exp(0.01*t) + a4*w) + a5*w^a6, in kJ/kg/K. For more than one solute, w is the total solute mass fraction. Solution heat capacity cp = cp_water*w_water + Σ cp_app,i*w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0695927148425046,
+          "massFraction2": 0.04180216453364624,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8886051206238492,
+          "molality1": 0.49405,
+          "molality2": 0.49405,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.562676,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.9881
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.1283867141232672,
+          "massFraction2": 0.07711787878746691,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.7944954070892659,
+          "molality1": 1.0194,
+          "molality2": 1.0194,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.104528,
+          "ref": "108",
+          "printed": {
+            "Total molality": 2.0388
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.1701482475413079,
+          "massFraction2": 0.1022027241634384,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.7276490282952537,
+          "molality1": 1.4751,
+          "molality2": 1.4751,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 2.8438648,
+          "ref": "108",
+          "printed": {
+            "Total molality": 2.9502
+          }
+        },
+        {
+          "usedInFit": true,
+          "heatCapacityKjKgK": 3.170356266666667,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "heatCapacityKjKgK": "kJ/kg/K"
+      },
+      "statistics": {
+        "averageExperimentalHeatCapacityKjKgK": 3.170356266666667,
+        "averageHeatCapacityResidualKjKgK": -0.0007199292948906569
+      },
+      "title": "Heat capacity of a solution of MgCl2 and SrCl2",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of heat capacity residual / kJ/kg/C",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    }
+  },
+  "references": [
+    {
+      "number": "108",
+      "text": "Fedyainov, N. V. Specific heat of two- and three-component aqueous solutions of beryllium subgroup metal chlorides at 25°C. Russ. J. Phys. Chem. 1970, 44, 1817-xxx."
+    }
+  ],
+  "name": "Density of a solution of MgCl2 and SrCl2",
+  "solutes": [
+    {
+      "formula": "MgCl2",
+      "molarMassGMol": 158.52
+    },
+    {
+      "formula": "SrCl2",
+      "molarMassGMol": 95.218
+    }
+  ]
+}

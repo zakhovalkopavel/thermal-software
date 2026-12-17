@@ -1,0 +1,316 @@
+{
+  "format": {
+    "id": "laliberte-aqueous-dataset",
+    "version": 1
+  },
+  "id": "KHSO3",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "confidence": "measured",
+  "properties": {
+    "density": {
+      "equation": "Curve fit for the model Apparent density = e^(0.000001*(t °C+c4)^2)*(c0*w + c1)/(w+c2+c3*t °C). Note that App volume = 1 / App density",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.02791878490859078,
+          "molality": 0.239,
+          "densityKgM3": 1015.1098712738917,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2749.885583524071,
+          "apparentMolalVolumeCm3Mol": 43.7
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.038232412130152896,
+          "molality": 0.3308,
+          "densityKgM3": 1021.7706510670014,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2716.3200723327063,
+          "apparentMolalVolumeCm3Mol": 44.24
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.05462181140102953,
+          "molality": 0.4808,
+          "densityKgM3": 1032.8174879644002,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2724.943310657585,
+          "apparentMolalVolumeCm3Mol": 44.1
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.060333037835950516,
+          "molality": 0.5343,
+          "densityKgM3": 1036.2805317144107,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2676.9881933615425,
+          "apparentMolalVolumeCm3Mol": 44.89
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.07469968503869133,
+          "molality": 0.6718,
+          "densityKgM3": 1046.0897321141188,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2677.5846702317303,
+          "apparentMolalVolumeCm3Mol": 44.88
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.0815218787890265,
+          "molality": 0.7386,
+          "densityKgM3": 1050.458503487372,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2649.8346196251373,
+          "apparentMolalVolumeCm3Mol": 45.35
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.09579334563797037,
+          "molality": 0.8816,
+          "densityKgM3": 1060.6993379770322,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2669.258107507791,
+          "apparentMolalVolumeCm3Mol": 45.02
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.10646357399800244,
+          "molality": 0.9915,
+          "densityKgM3": 1067.780967506251,
+          "ref": "37",
+          "apparentDensityExpKgM3": 2639.35866461673,
+          "apparentMolalVolumeCm3Mol": 45.53
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "densityKgM3": "kg/m3",
+        "apparentDensityExpKgM3": "kg/m3",
+        "apparentMolalVolumeCm3Mol": "cm3/mol"
+      },
+      "coefficients": {
+        "c0": 0.0015145742556234077,
+        "c1": 637.3040139717511,
+        "c2": 2.221682611882736,
+        "c3": 0.004097192219533006,
+        "c4": 1494.963129819998
+      },
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.10646357399800244
+      },
+      "statistics": {
+        "averageExperimentalDensityKgM3": 1041.3758853880597,
+        "averageDensityResidualKgM3": 0.005562033979629177,
+        "stdDensityResidualKgM3": 0.16354461357268493,
+        "averageApparentDensityResidualKgM3": 2.3055816911468696,
+        "stdApparentDensityResidualKgM3": 16.354460841934323,
+        "correlationPointCount": 8.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.18747537417639626
+      },
+      "title": "Density of aqueous solutions of KHSO3"
+    },
+    "heatCapacity": {
+      "equation": "Apparent heat capacity cp_app = a1*exp(a2*t + a3*exp(0.01*t) + a4*w) + a5*w^a6, in kJ/kg/K. For more than one solute, w is the total solute mass fraction. Solution heat capacity cp = cp_water*w_water + Σ cp_app,i*w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.02791878490859078,
+          "molality": 0.239,
+          "heatCapacityKjKgK": 4.069467723224331,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.15478072730298745,
+          "soluteHeatCapacityExpKjKmolK": 18.6
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.038232412130152896,
+          "molality": 0.3308,
+          "heatCapacityKjKgK": 4.029715171490143,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.20138137638345677,
+          "soluteHeatCapacityExpKjKmolK": 24.2
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.05462181140102953,
+          "molality": 0.4808,
+          "heatCapacityKjKgK": 3.9665677364946923,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.23966048098527087,
+          "soluteHeatCapacityExpKjKmolK": 28.8
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.060333037835950516,
+          "molality": 0.5343,
+          "heatCapacityKjKgK": 3.947115304693998,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.2904219023050678,
+          "soluteHeatCapacityExpKjKmolK": 34.9
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.07469968503869133,
+          "molality": 0.6718,
+          "heatCapacityKjKgK": 3.8930105003468367,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.314554381293168,
+          "soluteHeatCapacityExpKjKmolK": 37.8
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.0815218787890265,
+          "molality": 0.7386,
+          "heatCapacityKjKgK": 3.8693402709978146,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.34784055920778895,
+          "soluteHeatCapacityExpKjKmolK": 41.8
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.09579334563797037,
+          "molality": 0.8816,
+          "heatCapacityKjKgK": 3.815818341671396,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.3603228759257718,
+          "soluteHeatCapacityExpKjKmolK": 43.3
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.10646357399800244,
+          "molality": 0.9915,
+          "heatCapacityKjKgK": 3.7786736006642117,
+          "ref": "37",
+          "soluteHeatCapacityExpKjKgK": 0.3944412082882583,
+          "soluteHeatCapacityExpKjKmolK": 47.4
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "heatCapacityKjKgK": "kJ/kg/K",
+        "soluteHeatCapacityExpKjKgK": "kJ/kg/K",
+        "soluteHeatCapacityExpKjKmolK": "kJ/kmol/K"
+      },
+      "coefficients": {
+        "a1": -0.09834861207452801,
+        "a2": -0.02716693132217614,
+        "a3": 1.2634502296851688,
+        "a4": 1.3281748933640642,
+        "a5": 1.5863300801192108,
+        "a6": 0.37641541684424046
+      },
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.10646357399800244
+      },
+      "statistics": {
+        "averageExperimentalHeatCapacityKjKgK": 3.921213581197928,
+        "averageHeatCapacityResidualKjKgK": 2.3086725193244284e-06,
+        "stdHeatCapacityResidualKjKgK": 0.000719741181651258,
+        "correlationPointCount": 8.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.036262342197036564
+      },
+      "title": "Heat capacity of an aqueous solution of KHSO3",
+      "notes": [
+        "Cp_app = a_1*(EXP(a_2*t (C))+a_3*EXP(0,01*t (C))+a_4*w_i)+a_5*w_i2^a_6"
+      ]
+    }
+  },
+  "references": [
+    {
+      "number": "37",
+      "text": "Barbero, J. A.; Hepler, L. G.; McCurdy, K. G.; Tremaine, P. R. Thermodynamics of aqueous carbon dioxide and sulfur dioxide: heat capacities, volumes, and the temperature dependence of ionization. Can. J. Chem. 1983, 61, 2509-2519."
+    }
+  ],
+  "solute": "KHSO3",
+  "name": "Potassium hydrogen sulfite",
+  "molarMassGMol": 120.17,
+  "heatOfFormation": {
+    "aqueous": {
+      "entries": [
+        {
+          "source": "Lange 14th",
+          "kcalPerKmol": 0.0
+        },
+        {
+          "source": "NIST Thermo",
+          "kcalPerKmol": 0.0
+        },
+        {
+          "source": "Average",
+          "kcalPerKmol": 0.0
+        }
+      ]
+    },
+    "normal": {
+      "entries": [
+        {
+          "source": "Lange 14th",
+          "kcalPerKmol": 0.0
+        },
+        {
+          "source": "NIST Thermo",
+          "kcalPerKmol": 0.0
+        },
+        {
+          "source": "Average",
+          "kcalPerKmol": 0.0
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "property": "density",
+      "massFraction": 0.1,
+      "temperatureC": 25.0,
+      "value": 1063.363052654043
+    },
+    {
+      "property": "density",
+      "massFraction": 0.2,
+      "temperatureC": 100.0,
+      "value": 1105.509741482042
+    },
+    {
+      "property": "heatCapacity",
+      "massFraction": 0.1,
+      "temperatureC": 25.0,
+      "value": 3.8015439627068304
+    },
+    {
+      "property": "heatCapacity",
+      "massFraction": 0.2,
+      "temperatureC": 100.0,
+      "value": 3.493836051079343
+    }
+  ]
+}

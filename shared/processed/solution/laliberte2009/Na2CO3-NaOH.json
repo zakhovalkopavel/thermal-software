@@ -1,0 +1,395 @@
+{
+  "format": {
+    "id": "laliberte-aqueous-dataset",
+    "version": 1
+  },
+  "id": "Na2CO3-NaOH",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "confidence": "measured",
+  "properties": {
+    "density": {
+      "equation": "Apparent density ρ_app = (c0*w + c1) / (w + c2 + c3*t) * exp(1e-6*(t + c4)^2), t in °C, w the solute mass fraction. For more than one solute, w is the total solute mass fraction 1 - w_water. Solution density ρ = 1 / (w_water/ρ_water + Σ w_i/ρ_app,i).",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0010566442539006618,
+          "massFraction2": 0.002005698158366823,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9969376575877326,
+          "molality1": 0.01,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "densityKgM3": 1000.4,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0021131644674908198,
+          "massFraction2": 0.0020035768562584643,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9958832586762507,
+          "molality1": 0.02002,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "densityKgM3": 1001.49,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.005262031970280411,
+          "massFraction2": 0.0019972544980236782,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9927407135316959,
+          "molality1": 0.05001,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "densityKgM3": 1004.74,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.010466904389592108,
+          "massFraction2": 0.001986804052594617,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9875462915578133,
+          "molality1": 0.1,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "densityKgM3": 1010.1,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.02071696627395235,
+          "massFraction2": 0.00196622377631934,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9773168099497284,
+          "molality1": 0.2,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "densityKgM3": 1020.62,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "densityKgM3": 1007.47,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "densityKgM3": "kg/m3"
+      },
+      "statistics": {
+        "averageExperimentalDensityKgM3": 1007.47
+      },
+      "title": "Density of aqueous solutions of Na2CO3 and NaOH",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of density residual kg/m³",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    },
+    "viscosity": {
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction1": 0.14069541870388422,
+          "massFraction2": 0.02389248186549876,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.835412099430617,
+          "viscosityMilliPas": 3.006,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.56,
+            "Molarity NaOH": 0.702
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 22.0,
+          "massFraction1": 0.0776788649242375,
+          "massFraction2": 0.058662477572554085,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8636586575032084,
+          "viscosityMilliPas": 2.837,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 0.839,
+            "Molarity NaOH": 1.679
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction1": 0.05824409532126816,
+          "massFraction2": 0.11555302553320064,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8262028791455311,
+          "viscosityMilliPas": 3.437,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 0.653,
+            "Molarity NaOH": 3.433
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction1": 0.11689682895689789,
+          "massFraction2": 0.05799608043613221,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.82510709060697,
+          "viscosityMilliPas": 2.446,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.306,
+            "Molarity NaOH": 1.717
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction1": 0.13119459141171144,
+          "massFraction2": 0.11517471465704535,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.7536306939312432,
+          "viscosityMilliPas": 7.141,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.572,
+            "Molarity NaOH": 3.657
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 23.0,
+          "massFraction1": 0.09113834789609049,
+          "massFraction2": 0.10608077872483879,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8027808733790707,
+          "viscosityMilliPas": 3.839,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.043,
+            "Molarity NaOH": 3.217
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.13197144182990994,
+          "massFraction2": 0.1036166522177353,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.7644119059523548,
+          "viscosityMilliPas": 5.153,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.564,
+            "Molarity NaOH": 3.254
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 27.0,
+          "massFraction1": 0.08852834751511199,
+          "massFraction2": 0.09712031094874315,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8143513415361449,
+          "viscosityMilliPas": 2.895,
+          "ref": "254",
+          "printed": {
+            "Molarity Na2CO3": 1.001,
+            "Molarity NaOH": 2.91
+          }
+        },
+        {
+          "usedInFit": true,
+          "viscosityMilliPas": 3.8442499999999993,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "viscosityMilliPas": "mPa.s"
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.8442499999999993,
+        "averageViscosityResidualMilliPas": 0.09795524995525401
+      },
+      "title": "Viscosity of aqueous solutions of Na2CO3 and NaOH",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of viscosity residual / cP",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    },
+    "heatCapacity": {
+      "equation": "Apparent heat capacity cp_app = a1*exp(a2*t + a3*exp(0.01*t) + a4*w) + a5*w^a6, in kJ/kg/K. For more than one solute, w is the total solute mass fraction. Solution heat capacity cp = cp_water*w_water + Σ cp_app,i*w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0010566442539006618,
+          "massFraction2": 0.002005698158366823,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9969376575877326,
+          "molality1": 0.01,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 4.16277,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0021131644674908198,
+          "massFraction2": 0.0020035768562584643,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9958832586762507,
+          "molality1": 0.02002,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 4.1568,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.005262031970280411,
+          "massFraction2": 0.0019972544980236782,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9927407135316959,
+          "molality1": 0.05001,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 4.1395,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.010466904389592108,
+          "massFraction2": 0.001986804052594617,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9875462915578133,
+          "molality1": 0.1,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 4.11207,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.02071696627395235,
+          "massFraction2": 0.00196622377631934,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9773168099497284,
+          "molality1": 0.2,
+          "molality2": 0.0503,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 4.06188,
+          "ref": "215"
+        },
+        {
+          "usedInFit": true,
+          "heatCapacityKjKgK": 4.126604,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "heatCapacityKjKgK": "kJ/kg/K"
+      },
+      "statistics": {
+        "averageExperimentalHeatCapacityKjKgK": 4.126604,
+        "averageHeatCapacityResidualKjKgK": -0.00218548094725044
+      },
+      "title": "Heat capacity of aqueous solutions of Na2CO3 and NaOH",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of heat capacity residual / kJ/kg/C",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    }
+  },
+  "references": [
+    {
+      "number": "215",
+      "text": "Magalhães, M. C. F.; Königsberger, E.; May, P. M.; Hefter, G. Heat Capacities of Concentrated Aqueous Solutions of Sodium Sulfate, Sodium Carbonate, and Sodium Hydroxide at 25 °C. J. Chem. Eng. Data 2002, 47, 590-598."
+    },
+    {
+      "number": "254",
+      "text": "Palaty, Z. Viscosity of diluted aqueous NaOH/Na2CO3 solutions. Chem. Eng. Sc. 1989, 44, 1585-1589."
+    }
+  ],
+  "name": "Na2CO3 and NaOH",
+  "solutes": [
+    {
+      "formula": "Na2CO3",
+      "molarMassGMol": 105.989
+    },
+    {
+      "formula": "NaOH",
+      "molarMassGMol": 39.9972
+    }
+  ]
+}

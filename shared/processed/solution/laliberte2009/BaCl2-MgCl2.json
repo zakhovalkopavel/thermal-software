@@ -1,0 +1,247 @@
+{
+  "format": {
+    "id": "laliberte-aqueous-dataset",
+    "version": 1
+  },
+  "id": "BaCl2-MgCl2",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "confidence": "measured",
+  "properties": {
+    "density": {
+      "equation": "Apparent density ρ_app = (c0*w + c1) / (w + c2 + c3*t) * exp(1e-6*(t + c4)^2), t in °C, w the solute mass fraction. For more than one solute, w is the total solute mass fraction 1 - w_water. Solution density ρ = 1 / (w_water/ρ_water + Σ w_i/ρ_app,i).",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 15.0,
+          "massFraction1": 0.0,
+          "massFraction2": 0.0,
+          "massFraction3": 0.0,
+          "massFractionWater": 1.0,
+          "molality1": 0.0,
+          "molality2": 0.0,
+          "molality3": 0.0,
+          "densityKgM3": 999.0996087908144
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.0,
+          "massFraction2": 0.0,
+          "massFraction3": 0.0,
+          "massFractionWater": 1.0,
+          "molality1": 0.0,
+          "molality2": 0.0,
+          "molality3": 0.0,
+          "densityKgM3": 1277.5
+        },
+        {
+          "usedInFit": true,
+          "densityKgM3": 1138.2998043954071,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "densityKgM3": "kg/m3"
+      },
+      "statistics": {
+        "averageExperimentalDensityKgM3": 1138.2998043954071
+      },
+      "title": "Density of aqueous solutions of BaCl2 and MgCl2",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of density residual kg/m³",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    },
+    "heatCapacity": {
+      "equation": "Apparent heat capacity cp_app = a1*exp(a2*t + a3*exp(0.01*t) + a4*w) + a5*w^a6, in kJ/kg/K. For more than one solute, w is the total solute mass fraction. Solution heat capacity cp = cp_water*w_water + Σ cp_app,i*w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.027150145411818954,
+          "massFraction2": 0.01241443788812225,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9604354167000588,
+          "molality1": 0.13575,
+          "molality2": 0.13575,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.9404912,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.2715
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.04633143294658556,
+          "massFraction2": 0.021185105562370264,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.9324834614910442,
+          "molality1": 0.2386,
+          "molality2": 0.2386,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.8045112000000003,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.4772
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.07055604838770732,
+          "massFraction2": 0.03226184121869341,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8971821103935993,
+          "molality1": 0.37765,
+          "molality2": 0.37765,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.6225072000000003,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.7553
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.07822840856386704,
+          "massFraction2": 0.03577003748863951,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8860015539474935,
+          "molality1": 0.424,
+          "molality2": 0.424,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.5672784,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.848
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.08935741557292495,
+          "massFraction2": 0.04085878983875705,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.869783794588318,
+          "molality1": 0.49335,
+          "molality2": 0.49335,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.4882008,
+          "ref": "108",
+          "printed": {
+            "Total molality": 0.9867
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.10821401233538533,
+          "massFraction2": 0.04948099225197234,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8423049954126424,
+          "molality1": 0.61695,
+          "molality2": 0.61695,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.3601704000000003,
+          "ref": "108",
+          "printed": {
+            "Total molality": 1.2339
+          }
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction1": 0.1331106689130804,
+          "massFraction2": 0.060865019557076884,
+          "massFraction3": 0.0,
+          "massFractionWater": 0.8060243115298427,
+          "molality1": 0.79305,
+          "molality2": 0.79305,
+          "molality3": 0.0,
+          "heatCapacityKjKgK": 3.1949023999999997,
+          "ref": "108",
+          "printed": {
+            "Total molality": 1.5861
+          }
+        },
+        {
+          "usedInFit": true,
+          "heatCapacityKjKgK": 3.5682945142857148,
+          "printed": {
+            "massFractionWater": "Average"
+          }
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction1": "1",
+        "massFraction2": "1",
+        "massFraction3": "1",
+        "massFractionWater": "1",
+        "molality1": "mol/kg",
+        "molality2": "mol/kg",
+        "molality3": "mol/kg",
+        "heatCapacityKjKgK": "kJ/kg/K"
+      },
+      "statistics": {
+        "averageExperimentalHeatCapacityKjKgK": 3.5682945142857148,
+        "averageHeatCapacityResidualKjKgK": -0.002559421284848223
+      },
+      "title": "Heat capacity of a solution of BaCl2 and MgCl2",
+      "notes": [
+        "Solute 1",
+        "Solute 2",
+        "Solute 3",
+        "Standard deviation of heat capacity residual / kJ/kg/C",
+        "Number of points used in the correlation",
+        "Number of inconsistent points",
+        "T min °C",
+        "T max °C",
+        "w max Solute 1",
+        "w max Solute 2",
+        "w max Solute 3"
+      ]
+    }
+  },
+  "references": [
+    {
+      "number": "108",
+      "text": "Fedyainov, N. V. Specific heat of two- and three-component aqueous solutions of beryllium subgroup metal chlorides at 25°C. Russ. J. Phys. Chem. 1970, 44, 1817-xxx."
+    }
+  ],
+  "name": "BaCl2 and MgCl2",
+  "solutes": [
+    {
+      "formula": "BaCl2",
+      "molarMassGMol": 208.24
+    },
+    {
+      "formula": "MgCl2",
+      "molarMassGMol": 95.218
+    }
+  ]
+}

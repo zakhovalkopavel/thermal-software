@@ -1,0 +1,837 @@
+{
+  "format": {
+    "id": "laliberte-aqueous-dataset",
+    "version": 1
+  },
+  "id": "CrCl3",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "confidence": "measured",
+  "properties": {
+    "density": {
+      "equation": "Curve fit for the model Apparent density = e^(0.000001*(t °C+c4)^2)*(c0*w + c1)/(w+c2+c3*t °C). Note that App volume = 1 / App density",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.01,
+          "densityKgM3": 1007.5,
+          "ref": "236",
+          "apparentDensityExpKgM3": 8594.714439547244
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.02,
+          "densityKgM3": 1016.5,
+          "ref": "236",
+          "apparentDensityExpKgM3": 8369.709455847202
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.04,
+          "densityKgM3": 1034.7,
+          "ref": "236",
+          "apparentDensityExpKgM3": 7822.315337815293
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.06,
+          "densityKgM3": 1053.3,
+          "ref": "236",
+          "apparentDensityExpKgM3": 7430.223870937611
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.08,
+          "densityKgM3": 1072.2,
+          "ref": "236",
+          "apparentDensityExpKgM3": 7037.335684714179
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.1,
+          "densityKgM3": 1091.5,
+          "ref": "236",
+          "apparentDensityExpKgM3": 6709.312280152189
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 18.0,
+          "massFraction": 0.12,
+          "densityKgM3": 1111.1,
+          "ref": "236",
+          "apparentDensityExpKgM3": 6392.711475759435
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "densityKgM3": "kg/m3",
+        "apparentDensityExpKgM3": "kg/m3"
+      },
+      "coefficients": {
+        "c0": -1.3854626382545463,
+        "c1": 641.0711281807426,
+        "c2": 0.23743939070532133,
+        "c3": 0.004203495277994007,
+        "c4": 1191.7307157158125
+      },
+      "validRange": {
+        "temperatureMinC": 18.0,
+        "temperatureMaxC": 18.0,
+        "massFractionMax": 0.12
+      },
+      "statistics": {
+        "averageExperimentalDensityKgM3": 1055.2571428571428,
+        "averageDensityResidualKgM3": 0.0011395611343232304,
+        "stdDensityResidualKgM3": 0.012955144978342187,
+        "averageApparentDensityResidualKgM3": 8.296611240411949,
+        "stdApparentDensityResidualKgM3": 24.394418556916346,
+        "correlationPointCount": 7.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.001016104885511209
+      },
+      "title": "Density of aqueous solutions of CrCl3",
+      "notes": [
+        "The ICT data for \"equilibirum between violet and green forms\" was used."
+      ]
+    },
+    "viscosity": {
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "rows": [
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 1.059,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 34.08569452085458
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 1.184,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 77.63028195773812
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 1.382,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 75.9246205898463
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 1.621,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 85.69829691230937
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.937,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 110.62440769663253
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 2.296,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 129.7497053704464
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 2.836,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 184.86977593641197
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 3.423,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 224.4263574515249
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 20.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 4.639,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 423.3384382887212
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.942,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 33.154956371359006
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 1.043,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 55.52913710531236
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 1.223,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 64.13762991532678
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 1.431,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 71.8961603389857
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.703,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 91.32786729187423
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 2.014,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 107.07047874493148
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 2.485,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 153.3636532120562
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 2.985,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 183.80900163539044
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 25.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 4.035,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 346.1359747292411
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.847,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 38.55726511252082
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 0.938,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 55.608750495390346
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 1.096,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 58.019926267912865
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 1.284,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 65.5839930653727
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.523,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 81.0177998428546
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 1.798,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 94.17686559852248
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 2.203,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 130.57724039005896
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 2.642,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 156.34927662279827
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 30.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 3.548,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 288.4479336317938
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.766,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 41.32611809328374
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 0.845,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 48.615899771163235
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 0.989,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 52.67649482708356
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 1.154,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 57.252956092697865
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.366,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 70.22057090211555
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 1.611,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 81.71426212752621
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 1.966,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 111.67326134084516
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 2.346,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 131.64694847011145
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 35.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 3.138,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 240.81798591842144
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.695,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 36.469953570232136
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 0.763,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 38.482117881701
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 0.893,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 44.53455079486604
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 1.044,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 50.385528976773244
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.227,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 59.14354210176159
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 1.446,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 69.44606597492619
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 1.754,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 92.95489910597419
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 2.089,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 109.80714765705365
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 40.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 2.771,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 196.07931447436772
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.635,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 35.09521303143341
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 0.697,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 35.721003816052935
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 0.8111,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 37.966115942771694
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 0.945,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 42.5120484211264
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.112,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 51.25133569766931
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 1.314,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 61.70535857625087
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 1.574,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 77.85877798495984
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 1.868,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 91.50532523681765
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 45.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 2.47,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 162.9089502839731
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.01564502716064453,
+          "molarity": 0.1,
+          "viscosityMilliPas": 0.581,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 26.74501430201481
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.03833484649658203,
+          "molarity": 0.25,
+          "viscosityMilliPas": 0.637,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 29.49398920887046
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.0742635726928711,
+          "molarity": 0.5,
+          "viscosityMilliPas": 0.739,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 31.65134829748945
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.10809803009033203,
+          "molarity": 0.75,
+          "viscosityMilliPas": 0.862,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 36.91694760029136
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.1400918960571289,
+          "molarity": 1.0,
+          "viscosityMilliPas": 1.01,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 43.71392632768149
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.19937610626220703,
+          "molarity": 1.5,
+          "viscosityMilliPas": 1.425,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 66.77420562246499
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.22699642181396484,
+          "molarity": 1.75,
+          "viscosityMilliPas": 1.683,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 77.45623441048944
+        },
+        {
+          "usedInFit": true,
+          "temperatureC": 50.0,
+          "massFraction": 0.2534475326538086,
+          "molarity": 2.0,
+          "viscosityMilliPas": 2.207,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 134.5866383598675
+        },
+        {
+          "usedInFit": false,
+          "temperatureC": 50.0,
+          "massFraction": 0.17045879364013672,
+          "molarity": 1.25,
+          "viscosityMilliPas": 1.888,
+          "ref": "18",
+          "pressureMpa": 0.1,
+          "apparentViscosityExpMilliPas": 786.0426593461171,
+          "inconsistent": true
+        }
+      ],
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "coefficients": {
+        "v1": -120.1951811633634,
+        "v2": 4.813893485249671,
+        "v3": 5.655041200499625,
+        "v4": 0.012999592928823838,
+        "v5": -11.341350578505011,
+        "v6": 1.919977234971535
+      },
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.2534475326538086
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.6379048387096775,
+        "averageViscosityResidualMilliPas": -0.001263462761593575,
+        "stdViscosityResidualMilliPas": 0.02319261372840159,
+        "correlationPointCount": 62.0,
+        "inconsistentPointCount": 1.0,
+        "sumChiSquare": 0.032910710190141246
+      },
+      "title": "Viscosity of an aqueous solution of CrCl3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note: Afzal does not specify at which temperature did he measure his molarities. We have assumed 20 C.",
+        "Furthermore there is no density data for mass frac > 0.12, so conversions of molarities to mass fraction above this concentration are suspect."
+      ]
+    }
+  },
+  "references": [
+    {
+      "number": "18",
+      "text": "Afzal, M.; Saleem, M.; Mahmood, M. T. Temperature and Concentration Dependence of Viscosity of Aqueous Electrolytes from 20 to 50 °C. Chlorides of Na+, K+, Mg2+, Ca2+, Ba2+, Sr2+, Co2+, Ni2+, Cu2+, and Cr3+. J. Chem. Eng. Data 1989, 34, 339-346."
+    },
+    {
+      "number": "236",
+      "text": "National Research Council, International Critical Tables of Physical and Numerical Data, Physics, Chemistry, and Technology. McGraw-Hill, New York, 1928."
+    }
+  ],
+  "solute": "CrCl3",
+  "name": "Chromium III chloride",
+  "molarMassGMol": 158.35,
+  "heatOfFormation": {
+    "normal": {
+      "entries": [
+        {
+          "source": "Lange 14th",
+          "kjPerKmol": -552300.0,
+          "kcalPerKmol": -132002.86806883366
+        },
+        {
+          "source": "Other",
+          "kcalPerKmol": -134600.0
+        },
+        {
+          "source": "Average",
+          "kcalPerKmol": -133301.43403441683
+        }
+      ],
+      "phase": "Solid"
+    }
+  },
+  "checks": [
+    {
+      "property": "density",
+      "massFraction": 0.1,
+      "temperatureC": 25.0,
+      "value": 1088.8765841454444
+    },
+    {
+      "property": "density",
+      "massFraction": 0.2,
+      "temperatureC": 100.0,
+      "value": 1129.6534893565674
+    },
+    {
+      "property": "viscosity",
+      "massFraction": 0.1,
+      "temperatureC": 25.0,
+      "value": 1.4001896544761234
+    },
+    {
+      "property": "viscosity",
+      "massFraction": 0.2,
+      "temperatureC": 100.0,
+      "value": 0.6844265261654727
+    }
+  ]
+}

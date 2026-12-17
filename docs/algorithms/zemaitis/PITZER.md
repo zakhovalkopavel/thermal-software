@@ -19,44 +19,52 @@ not a coefficient. `validRange.concentrationMax` is the printed maximum
 molality, in mol/kg. Above it the value is refused. PDF page 100 says the
 error grows past that maximum.
 
-`b = 1.2` for every solute. For 1–1, 2–1, 1–2, 3–1, 4–1 and 5–1 salts,
-`α = 2.0`. For a 2–2 salt, `α₁ = 1.4` and `α₂ = 12`, and the second virial
+\(b = 1.2\) for every solute. For 1–1, 2–1, 1–2, 3–1, 4–1 and 5–1 salts,
+\(\alpha = 2.0\). For a 2–2 salt, \(\alpha_1 = 1.4\) and \(\alpha_2 = 12\), and the second virial
 term uses `β₂` when that coefficient is present (equation (4.66), PDF page 99).
 
 ## Activity at the table temperature
 
 Ionic strength of one strong electrolyte:
 
-`I = ½ Σ mᵢ zᵢ²`
+\[
+I = \tfrac{1}{2} \sum_i m_i z_i^2.
+\]
 
 PDF page 119 writes the working activity coefficient as equation (4.67):
 
-```
-ln γ± = |z₊ z₋| fᵞ + m Bᵞ± + m² Cᵞ±
-```
+\[
+\ln \gamma_\pm = |z_+ z_-| f^\gamma + m B^\gamma_\pm + m^2 C^\gamma_\pm.
+\]
 
 with equation (4.62):
 
-```
-fᵞ = −Aφ [ √I / (1 + b √I) + (2/b) ln(1 + b √I) ]
-```
+\[
+f^\gamma = -A_\phi \left[
+  \frac{\sqrt{I}}{1 + b \sqrt{I}} + \frac{2}{b} \ln(1 + b \sqrt{I})
+\right].
+\]
 
 and equation (4.63):
 
-```
-Bᵞ± = 2 β₀ + (2 β₁ / α² I) { 1 − (1 + α √I − ½ α² I) exp(−α √I) }
-```
+\[
+B^\gamma_\pm = 2 \beta_0
+  + \frac{2 \beta_1}{\alpha^2 I}
+  \Bigl\{1 - \bigl(1 + \alpha \sqrt{I} - \tfrac{1}{2} \alpha^2 I\bigr)
+  \exp(-\alpha \sqrt{I})\Bigr\}.
+\]
 
-Equation (4.65): `Cᵞ± = (3/2) Cφ`. The stored coefficient is Cφ. The 3/2 is
+Equation (4.65): \(C^\gamma_\pm = \tfrac{3}{2} C^\phi\). The stored coefficient is \(C^\phi\). The 3/2 is
 this relation. It is not the 4/3 already baked into a 2–1 column.
 
 `Aφ` is equation (4.64) on PDF page 99. The summary card on PDF page 119 drops
 the square root on `DkT`. The form to use is the page 99 expression, which
 PDF page 122 repeats:
 
-```
-Aφ = (1/3) ( e / √(DkT) )³ √(2π d₀ N_A / 1000)
-```
+\[
+A_\phi = \frac{1}{3} \left(\frac{e}{\sqrt{DkT}}\right)^3
+  \sqrt{\frac{2\pi d_0 N_A}{1000}}.
+\]
 
 `log` in the Bromley and Meissner chapters is the common logarithm. This
 chapter uses `ln`.
@@ -72,9 +80,9 @@ move β very little. The page gives no sharper cutoff.
 The stored derivative is the printed column entry. `auxiliaries.printedTimes10To`
 is the power of ten in that column’s header. Divide by that power, then
 
-```
-β(T) = β(25 °C) + (dβ/dT) (T − 298.15 K)
-```
+\[
+\beta(T) = \beta(25^\circ\mathrm{C}) + \frac{\mathrm{d}\beta}{\mathrm{d}T}\,(T - 298.15\,\mathrm{K}).
+\]
 
 and the same for Cφ. Refuse the shift outside the derivative row’s own
 maximum molality. For CaCl₂ and MgCl₂ that maximum is 0.1 mol/kg. Do not use
@@ -88,16 +96,20 @@ the earlier dielectric remains the one for Appendices 4.4 and 4.5.
 
 PDF page 266, equation (5.53), for one salt:
 
-```
-φ − 1 = |z_c z_a| fφ + m (2 ν_c ν_a / ν) Bφ + m² [2 (ν_c ν_a)^(3/2) / ν] Cφ
-```
+\[
+\phi - 1
+  = |z_c z_a| f^\phi
+  + m \frac{2 \nu_c \nu_a}{\nu} B^\phi
+  + m^2 \frac{2 (\nu_c \nu_a)^{3/2}}{\nu} C^\phi.
+\]
 
-```
-fφ = −Aφ √I / (1 + 1.2 √I)
-Bφ = β₀ + β₁ exp(−α₁ √I) + β₂ exp(−α₂ √I)
-```
+\[
+f^\phi = -A_\phi \frac{\sqrt{I}}{1 + 1.2 \sqrt{I}},
+\qquad
+B^\phi = \beta_0 + \beta_1 \exp(-\alpha_1 \sqrt{I}) + \beta_2 \exp(-\alpha_2 \sqrt{I}).
+\]
 
-`α₂ = 0` when the salt is not 2–2. Water activity from this `φ` is
+\(\alpha_2 = 0\) when the salt is not 2–2. Water activity from this \(\phi\) is
 [WATER_ACTIVITY.md](./WATER_ACTIVITY.md).
 
 For a 1–1 salt the factor `2 ν_c ν_a / ν` is 1, which matches PDF page 100.

@@ -37,6 +37,9 @@ Registered in the source-extract `FormatRegistry` and in
 | `solution-property-correlation` | `SolutionPropertyCorrelation` | one property inside a compound file: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
 | `solution-compound` | `SolutionCompound` | one compound: `source`, `correlations[]` of the rows above |
 | `solution-density-dataset` | `SolutionDensityDataset` | one solute: measurements, `c0`–`c4`, fit statistics, `basis.ref` |
+| `laliberte-aqueous-dataset` | Laliberté 2009 workbook | one solute or mixture: density, viscosity, heat capacity |
+| `laliberte-water-properties` | Laliberté 2009 water | density polynomial, viscosity quotient, heat-capacity table |
+| `laliberte-reference-list` | Laliberté 2009 bibliography | numbered citation list |
 
 JSON field names are **camelCase**, matching other `shared/processed/` datasets. Every
 file carries `format: { id, version }`.
@@ -87,6 +90,16 @@ Conde is the same shape at `shared/processed/solution/conde2014/LiCl.json` and
 for the Zemaitis coefficients are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
 The evaluator does not apply the Zemaitis files.
 Spec: [`ZEMAITIS_PAGE_MAP.md`](../scripts/heat-treatment/ZEMAITIS_PAGE_MAP.md).
+
+**Laliberté 2009 workbook** (`laliberte-aqueous-dataset`): one file per formula
+or mixture under `shared/processed/solution/laliberte2009/` (`NaCl.json`,
+`BaCl2-MgCl2.json`). `make heat-treatment-laliberte-figshare` reads the
+figshare `.xls` set. `water.json` (`laliberte-water-properties`) holds the
+workbook’s pure-water density polynomial, viscosity quotient, and heat-capacity
+table. `references.json` (`laliberte-reference-list`) is the numbered
+bibliography. `basis.ref` is `Laliberte2009`. Density coefficients here are the
+2009 update, not the 2004 files in `solution/density/`. The property endpoint
+does not read this folder. Detail: [`LALIBERTE_2009.md`](../algorithms/LALIBERTE_2009.md).
 
 **Laliberté–Cooper 2004 density** (`solution-density-dataset`): one file per
 formula under `shared/processed/solution/density/` (`AlCl3.json`,
@@ -173,7 +186,7 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Area | Path |
 |---|---|
 | Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
-| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `build`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `build`) |
 | Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
 | Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*` |

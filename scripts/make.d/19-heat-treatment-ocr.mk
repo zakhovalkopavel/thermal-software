@@ -7,7 +7,8 @@
 	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
 	heat-treatment-formula-report heat-treatment-zemaitis-pages \
 	heat-treatment-zemaitis-ocr heat-treatment-zemaitis-datasets \
-	heat-treatment-laliberte-density heat-treatment-laliberte-dataset
+	heat-treatment-laliberte-density heat-treatment-laliberte-dataset \
+	heat-treatment-laliberte-figshare
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -96,6 +97,13 @@ heat-treatment-laliberte-density: ## Text-layer extract of the Laliberté–Coop
 	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
 		python src/scripts/extract_laliberte_density.py
 	@echo "✅ → tmp/reports/python/heat-treatment/u2-laliberte-density/"
+
+heat-treatment-laliberte-figshare: ## Laliberté 2009 figshare workbooks → solution/laliberte2009
+	@echo "🧪 Laliberté 2009 aqueous workbooks…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python src/scripts/extract_laliberte_figshare.py
+	@echo "✅ → shared/processed/solution/laliberte2009/"
 
 heat-treatment-laliberte-dataset: ## One density dataset per solute from the text-layer extract
 	@echo "🧪 Laliberté density datasets…"

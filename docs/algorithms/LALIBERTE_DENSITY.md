@@ -33,44 +33,51 @@ of the formula below.
 
 ## Apparent specific volume
 
-t is °C and w is the solute mass fraction (0–1):
+\(t\) is °C and \(w\) is the solute mass fraction (\(0\)–\(1\)):
 
-v_app = (w + c2 + c3·t) / ((c0·w + c1) · exp(10⁻⁶ · (t + c4)²))
+\[
+v_{\mathrm{app}}
+  = \frac{w + c_2 + c_3 t}{(c_0 w + c_1)\,\exp\bigl(10^{-6}(t + c_4)^2\bigr)}.
+\]
 
-v_app is m³/kg. This is the curve printed on each solute sheet:
+\(v_{\mathrm{app}}\) is m³/kg. This is the curve printed on each solute sheet:
 
 `App vol = (w+c2+c3*t °C) / ((c0*w + c1) * e^(0.000001*(t °C+c4)^2))`
 
 ## Solution density
 
-ρ_water is the pure-water density at the same temperature, in kg/m³. The
-dataset does not store it. The caller supplies it (the sheet’s own water
-density, or a water-density model at that temperature):
+\(\rho_{\mathrm{w}}\) is the pure-water density at the same temperature, in
+kg/m³. The dataset does not store it. The caller supplies it (the sheet’s own
+water density, or a water-density model at that temperature):
 
-ρ = 1 / ((1 − w) / ρ_water + w · v_app)
+\[
+\rho = \left( \frac{1 - w}{\rho_{\mathrm{w}}} + w\, v_{\mathrm{app}} \right)^{-1}.
+\]
 
-At w = 0 the expression returns ρ_water. A mass fraction of 1, a non-positive
-water density, or a zero (c0·w + c1) has no density.
+At \(w = 0\) the expression returns \(\rho_{\mathrm{w}}\). A mass fraction of
+1, a non-positive water density, or a zero \((c_0 w + c_1)\) has no density.
 
 `LaliberteDensity.apparentSpecificVolume` and `LaliberteDensity.density`
 implement these two expressions.
 `LaliberteDensity.densityForSolute` loads `shared/processed/solution/density/<formula>.json`.
 
 The arithmetic does not clip to `validRange`. `LaliberteDensity.withinFit`
-reports whether (w, t) lies in the published window. Outside that window the
+reports whether \((w, t)\) lies in the published window. Outside that window the
 result is an extrapolation and the property endpoint must still refuse it
 until a range check is wired in front of the formula.
 
 ## Check against the sheet
 
-For AlCl₃, c0 = 221.6811, c1 = 160.896, c2 = 0.151254, c3 = 0.0025, c4 = 1500,
-w = 0.0023, t = 25 °C, and ρ_water = 997.0449 kg/m³, the formula returns
-999.043 kg/m³. The sheet prints 999.04 kg/m³. The measured density on that row
-is 999.5 kg/m³ and stays in `rows`, separate from the fit.
+For AlCl₃, \(c_0 = 221.6811\), \(c_1 = 160.896\), \(c_2 = 0.151254\),
+\(c_3 = 0.0025\), \(c_4 = 1500\), \(w = 0.0023\), \(t = 25^\circ\mathrm{C}\),
+and \(\rho_{\mathrm{w}} = 997.0449\,\mathrm{kg\,m^{-3}}\), the formula returns
+\(999.043\,\mathrm{kg\,m^{-3}}\). The sheet prints \(999.04\,\mathrm{kg\,m^{-3}}\).
+The measured density on that row is \(999.5\,\mathrm{kg\,m^{-3}}\) and stays
+in `rows`, separate from the fit.
 
-NaCl’s stored window is 0–140 °C and mass fraction 0.0001–0.2603, with
-c0 = −0.004329. That window is the fit range, not a guarantee that every
-quenchant concentration is inside it.
+NaCl’s stored window is \(0\)–\(140^\circ\mathrm{C}\) and mass fraction
+\(0.0001\)–\(0.2603\), with \(c_0 = -0.004329\). That window is the fit range,
+not a guarantee that every quenchant concentration is inside it.
 
 ## Code
 

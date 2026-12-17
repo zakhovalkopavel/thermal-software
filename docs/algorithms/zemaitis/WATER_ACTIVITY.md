@@ -6,17 +6,18 @@ and [MEISSNER.md](./MEISSNER.md).
 
 Water activity is the ratio the book prints as equation (4.47):
 
-```
-a_w = (vapour pressure of water over the solution)
-    / (vapour pressure of pure water)
-```
+\[
+a_w
+  = \frac{\text{vapour pressure of water over the solution}}
+         {\text{vapour pressure of pure water}}.
+\]
 
 The boiling step does not add a handbook root finder. Once `a_w(T, w)` is
 known, the existing solution-property solver finds `T_b` with `brentq` on
 
-```
-a_w(T, w) · P_sat,w(T) − P = 0
-```
+\[
+a_w(T, w)\, P_{\mathrm{sat},w}(T) - P = 0
+\]
 
 inside the published water temperature window. `P_sat,w` comes from
 `CompoundPropertyResolver`. Outside a model’s stored concentration range the
@@ -37,11 +38,11 @@ replacement.
 
 Equation (2.30), PDF page 627, is the natural-log form:
 
-```
-ln a_w° = − (M_s ν m / 1000) φ
-```
+\[
+\ln a_w^\circ = -\frac{M_s \nu m}{1000}\, \phi.
+\]
 
-`M_s = 18.02` for water (PDF page 264). `ν` is the number of ions the salt
+\(M_s = 18.02\) for water (PDF page 264). \(\nu\) is the number of ions the salt
 dissociates into. Equation (4.50) is the common-log form of the same
 relation, with the factor `55.51 × 2.303` written out. Use the constant that
 belongs to the equation being evaluated. Do not replace 55.51 with the 55.508
