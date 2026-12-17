@@ -91,6 +91,17 @@ Table 3 cells. The rule, and the register of every coefficient group that
 has no closed printed result, is
 [`AUTHOR_CHECKPOINT_TESTS.md`](../AUTHOR_CHECKPOINT_TESTS.md).
 
+## Li & Lu surface tension
+
+Li and Lu, *Chem. Eng. Sci.* 2001, 56, 2879–2888, give Langmuir adsorption
+surface tension with Pitzer activities for 45 single electrolytes and two
+mixture models. The procedure is in
+[`LI_LU_2001_SURFACE_TENSION.md`](./LI_LU_2001_SURFACE_TENSION.md).
+Coefficients are `shared/processed/solution/lilu2001/coefficients.json`
+(`solution-surface-tension-model`, `LiLu2001`). The property endpoint does not
+call that model. `LiLuSurfaceTension` evaluates equations (14), (25), and (29)
+when σ_w and electrolyte activities are supplied.
+
 ## Coverage table
 
 `POST /api/v1/heat-treatment/solution-properties/report` writes
@@ -106,7 +117,7 @@ coefficients.
 |---|---|
 | Orchestration | `backend/src/modules/heat-treatment/services/solution-property.service.ts` |
 | Water Psat | `services/water-saturation-pressure.service.ts` |
-| Formulas | `utils/conde-relative-pressure.ts`, `conde-solubility.ts`, `conde-transport.ts`, `laliberte-density.ts` |
+| Formulas | `utils/conde-relative-pressure.ts`, `conde-solubility.ts`, `conde-transport.ts`, `laliberte-density.ts`, `li-lu-surface-tension.ts` |
 | 2009 workbook | `python/src/heat_treatment_data/parse_laliberte_figshare.py` |
 | OCR promotion | `python/src/heat_treatment_data/parse_conde_equilibrium.py` |
 | Zemaitis page map | `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md` |

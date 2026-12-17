@@ -14,5 +14,6 @@ export enum HeatTreatmentDatasetKind {
   SolutionCompound = 'solution-compound',
   SolutionDensityDataset = 'solution-density-dataset',
   SolutionConductivityModel = 'solution-conductivity-model',
+  SolutionSurfaceTensionModel = 'solution-surface-tension-model',
   Index = 'heat-treatment-index',
 }

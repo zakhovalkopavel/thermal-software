@@ -209,4 +209,14 @@ export enum RefKey {
   Magomedov1998 = 'Magomedov1998',
   /** [101] Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water (2022) */
   MohamadJawad2022 = 'MohamadJawad2022',
+  /** [102] Aseyev — Electrolytes: Properties of Solutions (1999) */
+  AseyevProperties1999 = 'AseyevProperties1999',
+  /** [103] Aseyev — Electrolytes: Equilibria in Solutions and Phase Equilibria (1999) */
+  AseyevEquilibria1999 = 'AseyevEquilibria1999',
+  /** [104] Aseyev — Electrolytes: Methods for Calculation of the Physicochemical Parameters of Multicomponent Systems (2001) */
+  AseyevMethods2001 = 'AseyevMethods2001',
+  /** [105] Matubayasi — Surface Tension and Related Thermodynamic Quantities of Aqueous Electrolyte Solutions (2014) */
+  Matubayasi2014 = 'Matubayasi2014',
+  /** [106] Li & Lu — surface tension of aqueous electrolyte solutions at high concentrations (2001) */
+  LiLu2001 = 'LiLu2001',
 }

@@ -29,7 +29,10 @@ PROMOTED_KINDS = (
 )
 
 # Hand-written solution files. heat-treatment-build must not drop their catalog entries.
-PRESERVED_INDEX_KINDS = frozenset({"solution-conductivity-model"})
+PRESERVED_INDEX_KINDS = frozenset({
+    "solution-conductivity-model",
+    "solution-surface-tension-model",
+})
 
 
 def _dump(path: Path, obj: Any) -> None:

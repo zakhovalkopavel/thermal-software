@@ -40,6 +40,7 @@ Registered in the source-extract `FormatRegistry` and in
 | `solution-compound` | `SolutionCompound` | one compound: `source`, `correlations[]` of the rows above |
 | `solution-density-dataset` | `SolutionDensityDataset` | one solute: measurements, `c0`–`c4`, fit statistics, `basis.ref` |
 | `solution-conductivity-model` | `SolutionConductivityModel` | one source: coefficient tables, or measured rows, with `basis.ref` |
+| `solution-surface-tension-model` | `SolutionSurfaceTensionModel` | one source: Γ∞/K coefficient table, with `basis.ref` |
 | `laliberte-aqueous-dataset` | Laliberté 2009 workbook | one solute or mixture: density, viscosity, heat capacity |
 | `laliberte-water-properties` | Laliberté 2009 water | density polynomial, viscosity quotient, heat-capacity table |
 | `laliberte-reference-list` | Laliberté 2009 bibliography | numbered citation list |
@@ -93,6 +94,20 @@ Conde is the same shape at `shared/processed/solution/conde2014/LiCl.json` and
 for the Zemaitis coefficients are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
 The evaluator does not apply the Zemaitis files.
 Spec: [`ZEMAITIS_PAGE_MAP.md`](../scripts/heat-treatment/ZEMAITIS_PAGE_MAP.md).
+
+**Aseyev and Matubayasi page map** (Tesseract orientation, not a dataset):
+`make heat-treatment-solution-pages` →
+`tmp/reports/python/heat-treatment/solution-ocr/page-map.md`.
+`make heat-treatment-solution-ocr STEP=coefficients` (then
+`surface-tension`, `thermal-conductivity`, `equilibria`) runs Surya on that
+step only. Methods is the coefficient copy. Properties Section I, Equilibria
+Part I, and the whole interparticle volume are not scanned.
+`make heat-treatment-solution-datasets STEP=…` reads `page-NNNN.txt` and
+stops when a mapped page is missing. Coefficient, measurement, and checkpoint
+files stay separate. Printed formula results need two temperatures for one
+composition. The surface-tension and vapor-pressure evaluators are
+[`ASEYEV_SURFACE_TENSION.md`](../algorithms/ASEYEV_SURFACE_TENSION.md).
+The property endpoint stays on Conde.
 
 **Laliberté 2009 workbook** (`laliberte-aqueous-dataset`): one file per formula
 or mixture under `shared/processed/solution/laliberte2009/` (`NaCl.json`,
@@ -148,6 +163,17 @@ and
 The property endpoint does not call them. Wang and Mohamad were read from
 born-digital text and checked on the page image. Magomedov’s scan was read
 from the page image; none of the three is a Surya transcription.
+
+**Li & Lu 2001 surface tension.** Format `solution-surface-tension-model`.
+File: `shared/processed/solution/lilu2001/coefficients.json` (`LiLu2001`).
+Table 1 stores Γ∞ (mol/m²) and K for 45 single electrolytes. Activities use
+Kim & Frederick (1988) Pitzer parameters, which are not in this paper.
+`LiLuSurfaceTension` evaluates equations (14), (25), and (29) from supplied
+σ_w and activities. The PDF is born-digital; numbers were checked on the page
+image. `make heat-treatment-build` does not clear this file or its catalog
+entry. Procedure:
+[`LI_LU_2001_SURFACE_TENSION.md`](../algorithms/LI_LU_2001_SURFACE_TENSION.md).
+The property endpoint does not call this model.
 
 Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
 `nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
@@ -218,4 +244,4 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `build`) |
 | Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
-| Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*` |
+| Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*`, `heat-treatment-solution-pages`, `heat-treatment-solution-ocr`, `heat-treatment-solution-datasets` |
