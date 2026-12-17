@@ -34,7 +34,8 @@ Registered in the source-extract `FormatRegistry` and in
 | `solution-phase-equilibrium` | `SolutionPhaseEquilibrium` | solute, branch, pressure?, series, validRange, model |
 | `quenchant-model-parameter` | `QuenchantModelParameter` | one file per parameter: `basis`/`units` + `rows[{…}]`; boiling constants also carry `equations[{id, latex}]` from OCR; digitised plots may carry `calibrationError` |
 | `quench-cooling-time-table` | `QuenchCoolingTimeTable` | one file per quenchant; single-source `basis.page(s)`; mixed sources keep `ref`/`page` on rows |
-| `solution-property-correlation` | `SolutionPropertyCorrelation` | fitted formula: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
+| `solution-property-correlation` | `SolutionPropertyCorrelation` | one property inside a compound file: `solute`, `property`, `equation`, `coefficients`, `validRange`, `basis` |
+| `solution-compound` | `SolutionCompound` | one compound: `source`, `correlations[]` of the rows above |
 | `solution-density-dataset` | `SolutionDensityDataset` | one solute: measurements, `c0`–`c4`, fit statistics, `basis.ref` |
 
 JSON field names are **camelCase**, matching other `shared/processed/` datasets. Every
@@ -50,12 +51,18 @@ shared/processed/heat-treatment/
   water-salt-solutions/           # A2 handbook rows
   cct-diagrams/
   solution-phase-equilibrium/ # A3 special points (+ digitised curves later)
-  solution-property-correlations/ # A1 Conde ρ/σ/η/k/cp (LiCl, CaCl₂)
-  solution-density-datasets/     # Laliberté–Cooper 2004 density, one file per solute
-
   quenchant-model-parameters/     # B6/B8 tables + B7 q_cr1 + B1/B2 boiling (G6)
   cooling-time-tables/            # B10 / B11 / B6 Table 2
+
+shared/processed/solution/
+  conde2014/LiCl.json             # A1: one file, every Conde correlation
+  conde2014/CaCl2.json
+  zemaitis1986/NaCl.json          # A10: one file per compound
+  density/                        # Laliberté, one formula per file
 ```
+
+`index.json` kind `solution-compound` records those compound files with a path
+relative to `heat-treatment/`, for example `../solution/conde2014/LiCl.json`.
 
 Rebuild from Surya dumps: `make heat-treatment-build`
 (`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
@@ -74,19 +81,20 @@ Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
 `make heat-treatment-zemaitis-ocr` runs Surya on that `ocrPages` list
 (`PAGE=204` checks one page). Dumps: `zemaitis-1986/ocr/page-NNNN.txt`.
 `make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
-and `solution-property-correlations/zemaitis-*.json` (`Zemaitis1986`).
-Those properties are the printed parameter tables. The single-salt steps
-that use them are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
-The evaluator still uses Conde `waterActivity` only.
+and one file per compound at `shared/processed/solution/zemaitis1986/<compound>.json`.
+Conde is the same shape at `shared/processed/solution/conde2014/LiCl.json` and
+`CaCl2.json`. The evaluator reads those two Conde files. The single-salt steps
+for the Zemaitis coefficients are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
+The evaluator does not apply the Zemaitis files.
 Spec: [`ZEMAITIS_PAGE_MAP.md`](../scripts/heat-treatment/ZEMAITIS_PAGE_MAP.md).
 
 **Laliberté–Cooper 2004 density** (`solution-density-dataset`): one file per
-solute under `solution-density-datasets/` (for example `laliberte-alcl3-density.json`).
-`make heat-treatment-laliberte-density` writes the text-layer report;
-`make heat-treatment-laliberte-dataset` promotes it. Surya drops the short
-residual-statistic rows, so this PDF stays the documented `pdftotext -bbox-layout`
-exception. `basis.ref` is `LaliberteCooper2004`. `make heat-treatment-build` does
-not clear this folder.
+formula under `shared/processed/solution/density/` (`AlCl3.json`,
+`Al2(SO4)3.json`). `make heat-treatment-laliberte-density` writes the text-layer
+report; `make heat-treatment-laliberte-dataset` promotes it. Surya drops the
+short residual-statistic rows, so this PDF stays the documented
+`pdftotext -bbox-layout` exception. `basis.ref` is `LaliberteCooper2004`.
+`make heat-treatment-build` does not clear this folder.
 
 Each file keeps the printed measurements, the row `ref`, `usedInFit`, `pages`,
 the apparent-volume equation, coefficients `c0`–`c4`, `validRange`, and the fit

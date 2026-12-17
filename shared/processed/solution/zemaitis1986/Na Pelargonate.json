@@ -1,0 +1,81 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Na Pelargonate",
+  "solute": "Na Pelargonate",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-na-pelargonate",
+      "solute": "Na Pelargonate",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": -0.304,
+        "sigma": 0.08
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 196
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-na-pelargonate",
+      "solute": "Na Pelargonate",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 10.931,
+        "tauCam": -4.657,
+        "sigma": 0.042
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 2.5,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 217
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "1-1"
+      }
+    }
+  ]
+}

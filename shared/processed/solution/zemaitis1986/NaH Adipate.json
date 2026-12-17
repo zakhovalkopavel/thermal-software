@@ -1,0 +1,78 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "NaH Adipate",
+  "solute": "NaH Adipate",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-nah-adipate",
+      "solute": "NaH Adipate",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": 0.0461,
+        "sigma": 0.001
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 195
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-nah-adipate",
+      "solute": "NaH Adipate",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.0472,
+        "beta1": 0.3168,
+        "sigma": 0.001
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.7
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 206
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1"
+      }
+    }
+  ]
+}

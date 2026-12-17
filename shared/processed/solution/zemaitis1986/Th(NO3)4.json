@@ -1,0 +1,78 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Th(NO3)4",
+  "solute": "Th(NO3)4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-th-no3-4",
+      "solute": "Th(NO3)4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": 0.0894,
+        "sigma": 0.079
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 197
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-th-no3-4",
+      "solute": "Th(NO3)4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 1.546,
+        "beta1": 18.22,
+        "cPhi": -0.5906,
+        "sigma": 0.01
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 211
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species 8/5 \\beta_0 8/5 \\beta_1 16/5 C\\phi Max m \\sigma",
+        "chargeType": "4-1"
+      }
+    }
+  ]
+}

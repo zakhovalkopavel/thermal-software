@@ -11,6 +11,7 @@ Refs:
   [21] Mikheev1977
   [94] KobaskoIq2Salt
   [95] Kobasko2022Powder
+  [97] Zemaitis1986
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from heat_treatment_data.parse_b7_qcr1 import parse_b7_qcr1
 from heat_treatment_data.parse_b8_ms_carbon import parse_b8_ms_carbon
 from heat_treatment_data.parse_boiling_constants import parse_boiling_constants
 from heat_treatment_data.parse_conde import parse_conde_ocr
+from heat_treatment_data.parse_conde_equilibrium import parse_conde_equilibrium
 from heat_treatment_data.parse_french_hamill import (
     group_by_quenchant,
     parse_french_hamill,
@@ -37,7 +39,15 @@ from heat_treatment_data.parse_kobasko_params import (
     parse_b8_omega_bi,
     table_to_json,
 )
-from heat_treatment_data.paths import ocr_job_dir, processed_dir, repo_root
+from heat_treatment_data.paths import (
+    ocr_job_dir,
+    ocr_report_dir,
+    processed_dir,
+    repo_root,
+    solution_source_dir,
+)
+from heat_treatment_data.solution_compound_files import SolutionCompoundFiles
+from heat_treatment_data.zemaitis_parameter_tables import ZemaitisParameterTables
 from heat_treatment_data.writers import (
     PROMOTED_KINDS,
     clear_kind_dir,
@@ -148,19 +158,42 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
         len(d["rows"]) for d in param_docs
     )
 
-    # --- A1 Conde transport / caloric correlations (LiCl + CaCl2) ---
-    corr_entries: dict[str, dict] = {}
-    corr_docs = parse_conde_ocr(ocr_job_dir("a1-conde", base))
-    for doc in corr_docs:
-        meta = write_record(
-            out,
-            "solution-property-correlation",
-            doc,
-            label=f"A1 {doc['solute']} {doc['property']}",
+    # --- A1 Conde: one file per compound under shared/processed/solution/ ---
+    a1 = ocr_job_dir("a1-conde", base)
+    if a1.is_dir():
+        conde_docs = parse_conde_ocr(a1)
+        conde_docs.extend(parse_conde_equilibrium(a1))
+        summary["counts"]["conde2014"] = SolutionCompoundFiles.write(
+            solution_source_dir("conde2014", base),
+            conde_docs,
+            "Conde2014",
         )
-        corr_entries[doc["id"]] = meta
-    replace_kind_entries(index, "solution-property-correlation", corr_entries)
-    summary["counts"]["solution-property-correlation"] = len(corr_entries)
+    else:
+        summary["warnings"].append("a1-conde OCR not present; Conde compounds left unchanged")
+
+    # --- A10 Zemaitis: one file per compound ---
+    zemaitis_ocr = ocr_report_dir(base) / "zemaitis-1986" / "ocr"
+    if zemaitis_ocr.is_dir():
+        summary["counts"]["zemaitis1986"] = SolutionCompoundFiles.write(
+            solution_source_dir("zemaitis1986", base),
+            ZemaitisParameterTables.parse_dir(zemaitis_ocr),
+            "Zemaitis1986",
+        )
+    else:
+        summary["warnings"].append(
+            "zemaitis-1986 OCR not present; parameter tables skipped"
+        )
+
+    compound_entries: dict[str, dict] = {}
+    for source_dir in ("conde2014", "zemaitis1986"):
+        compound_entries.update(
+            SolutionCompoundFiles.index_entries(
+                solution_source_dir(source_dir, base),
+                source_dir,
+            )
+        )
+    replace_kind_entries(index, "solution-compound", compound_entries)
+    summary["counts"]["solution-compound"] = len(compound_entries)
 
     write_index(out, index)
     summary["processedDir"] = str(out)

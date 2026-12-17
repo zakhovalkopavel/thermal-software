@@ -5,6 +5,7 @@ import { FormatValidationIssue } from '../types/format-validation-issue.type';
 import { FormatValidationResult } from '../types/format-validation-result.type';
 import { QuenchCoolingTimeTableFormatCheck } from './quench-cooling-time-table-format-check';
 import { QuenchantModelParameterFormatCheck } from './quenchant-model-parameter-format-check';
+import { SolutionCompoundFormatCheck } from './solution-compound-format-check';
 import { SolutionDensityDatasetFormatCheck } from './solution-density-dataset-format-check';
 import { SolutionPropertyCorrelationFormatCheck } from './solution-property-correlation-format-check';
 import { WaterSaltSolutionFormatCheck } from './water-salt-solution-format-check';
@@ -33,6 +34,7 @@ export class HeatTreatmentFormatValidator {
       && kind !== HeatTreatmentDatasetKind.QuenchantModelParameter
       && kind !== HeatTreatmentDatasetKind.QuenchCoolingTimeTable
       && kind !== HeatTreatmentDatasetKind.SolutionPropertyCorrelation
+      && kind !== HeatTreatmentDatasetKind.SolutionCompound
       && kind !== HeatTreatmentDatasetKind.SolutionDensityDataset
     ) {
       HeatTreatmentFormatValidator.requireConfidence(record, issues);
@@ -61,6 +63,9 @@ export class HeatTreatmentFormatValidator {
         break;
       case HeatTreatmentDatasetKind.SolutionPropertyCorrelation:
         SolutionPropertyCorrelationFormatCheck.check(record, issues);
+        break;
+      case HeatTreatmentDatasetKind.SolutionCompound:
+        SolutionCompoundFormatCheck.check(record, issues);
         break;
       case HeatTreatmentDatasetKind.SolutionDensityDataset:
         SolutionDensityDatasetFormatCheck.check(record, issues);

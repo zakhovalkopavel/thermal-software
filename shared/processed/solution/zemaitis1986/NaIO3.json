@@ -1,0 +1,47 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "NaIO3",
+  "solute": "NaIO3",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-naio3",
+      "solute": "NaIO3",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 20.66,
+        "dBeta1dT": 60.57
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.1
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 214
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left( \\frac{\\partial \\beta_0}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial \\beta_1}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial C^\\phi}{\\partial T} \\right)_P \\times 10^5 Max. m",
+        "chargeType": "1-1",
+        "printedTimes10To": [
+          4,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

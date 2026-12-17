@@ -1,0 +1,146 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "HClO4",
+  "solute": "HClO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-hclo4",
+      "solute": "HClO4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": 0.1639,
+        "sigma": 0.019
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 195
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-hclo4",
+      "solute": "HClO4",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 10.601,
+        "tauCam": -5.422,
+        "sigma": 0.063
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 216
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-1 electrolyte \\tau_{m, \\text{ca}} \\tau_{ca, m} \\sigma Max m",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-hclo4",
+      "solute": "HClO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.1747,
+        "beta1": 0.2931,
+        "cPhi": 0.00819,
+        "sigma": 0.002
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 204
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-hclo4",
+      "solute": "HClO4",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 4.905,
+        "dBeta1dT": 19.31,
+        "dCPhidT": -11.77
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 213
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left(\\frac{\\partial \\beta_0}{\\partial T}\\right)_P \\left(\\frac{\\partial \\beta_1}{\\partial T}\\right)_P \\left(\\frac{\\partial C^\\phi}{\\partial T}\\right)_P Max. m",
+        "chargeType": "1-1"
+      }
+    }
+  ]
+}

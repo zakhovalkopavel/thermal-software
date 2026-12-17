@@ -1,0 +1,112 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "UO2SO4",
+  "solute": "UO2SO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-uo2so4",
+      "solute": "UO2SO4",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 11.201,
+        "tauCam": -6.764,
+        "sigma": 0.05
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 219
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "2-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-uo2so4",
+      "solute": "UO2SO4",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 0.066
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 202
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "b",
+        "equationRef": "4.46",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-uo2so4",
+      "solute": "UO2SO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer 2–2 β0, β1, β2, Cφ; range is molality",
+      "coefficients": {
+        "beta0": 0.322,
+        "beta1": 1.827,
+        "cPhi": -0.0176,
+        "sigma": 0.003
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 212
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 \\beta_2 C^\\phi range \\sigma",
+        "molalityMin": 0.1,
+        "molalityMax": 5.0,
+        "chargeType": "2-2"
+      }
+    }
+  ]
+}

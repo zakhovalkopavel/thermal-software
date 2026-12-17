@@ -1,0 +1,147 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "NiSO4",
+  "solute": "NiSO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-niso4",
+      "solute": "NiSO4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": -0.0296,
+        "sigma": 0.052
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 197
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-niso4",
+      "solute": "NiSO4",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 11.378,
+        "tauCam": -6.837,
+        "sigma": 0.031
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 2.5,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 219
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "2-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-niso4",
+      "solute": "NiSO4",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 0.025
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 202
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "c",
+        "equationRef": "4.46",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-niso4",
+      "solute": "NiSO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer 2–2 β0, β1, β2, Cφ; range is molality",
+      "coefficients": {
+        "beta0": 0.1702,
+        "beta1": 2.907,
+        "beta2": -40.06,
+        "cPhi": 0.0366,
+        "sigma": 0.005
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 2.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 212
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 \\beta_2 C^\\phi range \\sigma",
+        "molalityMin": 0.005,
+        "molalityMax": 2.5,
+        "chargeType": "2-2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "ZnBr2",
+  "solute": "ZnBr2",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-znbr2",
+      "solute": "ZnBr2",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": 0.0911,
+        "sigma": 0.057
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 197
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-znbr2",
+      "solute": "ZnBr2",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.6213,
+        "beta1": 2.179,
+        "cPhi": -0.2035,
+        "sigma": 0.007
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.6
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 209
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species 4/3 \\beta_0 4/3 \\beta_1 2^{5/2}/3 C\\phi Max m \\sigma",
+        "chargeType": "2-1"
+      }
+    }
+  ]
+}

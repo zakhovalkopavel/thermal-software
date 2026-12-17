@@ -1,0 +1,182 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "NaOH",
+  "solute": "NaOH",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-naoh",
+      "solute": "NaOH",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": 0.0747,
+        "sigma": 0.01
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 196
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-naoh",
+      "solute": "NaOH",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 9.372,
+        "tauCam": -4.777,
+        "sigma": 0.029
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 217
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-naoh",
+      "solute": "NaOH",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 3.0
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 201
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "a",
+        "equationRef": "4.46",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-naoh",
+      "solute": "NaOH",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.0864,
+        "beta1": 0.253,
+        "cPhi": 0.0044
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 205
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1",
+        "sigmaQuality": "b"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-naoh",
+      "solute": "NaOH",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 7.0,
+        "dBeta1dT": 1.34,
+        "dCPhidT": -18.94
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 4.2
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 214
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left( \\frac{\\partial \\beta_0}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial \\beta_1}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial C^\\phi}{\\partial T} \\right)_P \\times 10^5 Max. m",
+        "chargeType": "1-1",
+        "printedTimes10To": [
+          4,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

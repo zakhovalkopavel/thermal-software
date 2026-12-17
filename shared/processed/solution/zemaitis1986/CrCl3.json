@@ -1,0 +1,113 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "CrCl3",
+  "solute": "CrCl3",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-crcl3",
+      "solute": "CrCl3",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": 0.1026,
+        "sigma": 0.015
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 197
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-crcl3",
+      "solute": "CrCl3",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 6.567,
+        "tauCam": -4.916,
+        "sigma": 0.069
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.2,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 219
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "2-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "3-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-crcl3",
+      "solute": "CrCl3",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 1.1046,
+        "beta1": 7.883,
+        "cPhi": -0.1172,
+        "sigma": 0.005
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.2
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 210
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species 3/2 \\beta_0 3/2 \\beta_1 3^{5/2}/2 C\\phi Max m \\sigma",
+        "chargeType": "3-1"
+      }
+    }
+  ]
+}

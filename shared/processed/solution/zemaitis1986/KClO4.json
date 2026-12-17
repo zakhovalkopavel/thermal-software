@@ -1,0 +1,77 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "KClO4",
+  "solute": "KClO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-kclo4",
+      "solute": "KClO4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": -0.1637,
+        "sigma": 0.0
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 195
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-kclo4",
+      "solute": "KClO4",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 0.6,
+        "dBeta1dT": 100.7
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.1
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 213
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left(\\frac{\\partial \\beta_0}{\\partial T}\\right)_P \\left(\\frac{\\partial \\beta_1}{\\partial T}\\right)_P \\left(\\frac{\\partial C^\\phi}{\\partial T}\\right)_P Max. m",
+        "chargeType": "1-1"
+      }
+    }
+  ]
+}

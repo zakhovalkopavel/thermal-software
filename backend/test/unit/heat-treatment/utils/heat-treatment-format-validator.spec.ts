@@ -163,6 +163,33 @@ describe('HeatTreatmentFormatValidator', () => {
     expect(result.ok).toBe(true);
   });
 
+  it('accepts a solution-compound file of correlation rows', () => {
+    const result = HeatTreatmentFormatValidator.validate(
+      HeatTreatmentDatasetKind.SolutionCompound,
+      {
+        format: { id: HeatTreatmentDatasetKind.SolutionCompound, version: 1 },
+        id: 'CaCl2',
+        solute: 'CaCl2',
+        source: 'Conde2014',
+        correlations: [
+          {
+            format: { id: HeatTreatmentDatasetKind.SolutionPropertyCorrelation, version: 1 },
+            id: 'conde-cacl2-density',
+            solute: 'CaCl2',
+            property: 'density',
+            equation: 'rho',
+            coefficients: { rho: [1] },
+            validRange: { concentrationMin: 0, concentrationMax: 0.6 },
+            units: { density: 'kg/m3' },
+            confidence: HeatTreatmentConfidence.Fitted,
+            basis: { ref: 'Conde2014', page: 9 },
+          },
+        ],
+      },
+    );
+    expect(result.ok).toBe(true);
+  });
+
   it('rejects a calculated column on a solution-density-dataset row', () => {
     const result = HeatTreatmentFormatValidator.validate(
       HeatTreatmentDatasetKind.SolutionDensityDataset,

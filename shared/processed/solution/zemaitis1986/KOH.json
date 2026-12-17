@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "KOH",
+  "solute": "KOH",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-koh",
+      "solute": "KOH",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C",
+      "coefficients": {
+        "B": 0.1131,
+        "sigma": 0.011
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 195
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "concentrationBasis": "ionic strength",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-koh",
+      "solute": "KOH",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 9.868,
+        "tauCam": -5.059,
+        "sigma": 0.023
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 6.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 216
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-1 electrolyte \\tau_{m, \\text{ca}} \\tau_{ca, m} \\sigma Max m",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-koh",
+      "solute": "KOH",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 4.77
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 200
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "b",
+        "equationRef": "4.46",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-koh",
+      "solute": "KOH",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.1298,
+        "beta1": 0.32,
+        "cPhi": 0.0041
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 204
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1",
+        "sigmaQuality": "b"
+      }
+    }
+  ]
+}

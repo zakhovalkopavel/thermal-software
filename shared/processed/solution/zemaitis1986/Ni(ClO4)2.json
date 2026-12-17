@@ -1,0 +1,48 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Ni(ClO4)2",
+  "solute": "Ni(ClO4)2",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-ni-clo4-2",
+      "solute": "Ni(ClO4)2",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 0.888,
+        "dBeta1dT": 6.35,
+        "dCPhidT": -7.21
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 4.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 215
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\frac{4}{3} \\left( \\frac{\\partial \\beta_0}{\\partial T} \\right)_P \\times 10^3 \\frac{4}{3} \\left( \\frac{\\partial \\beta_1}{\\partial T} \\right)_P \\times 10^3 \\frac{2^{5/2}}{3} \\left( \\frac{\\partial C^\\phi}{\\partial T} \\right)_P \\times 1",
+        "chargeType": "2-1",
+        "printedTimes10To": [
+          3,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

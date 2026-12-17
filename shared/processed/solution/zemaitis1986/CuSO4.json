@@ -1,0 +1,185 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "CuSO4",
+  "solute": "CuSO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-cuso4",
+      "solute": "CuSO4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": -0.0364,
+        "sigma": 0.066
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 197
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-cuso4",
+      "solute": "CuSO4",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 11.703,
+        "tauCam": -6.993,
+        "sigma": 0.037
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.4,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 219
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "2-1 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-cuso4",
+      "solute": "CuSO4",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 0.0
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 202
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "c",
+        "equationRef": "4.46",
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-cuso4",
+      "solute": "CuSO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer 2–2 β0, β1, β2, Cφ; range is molality",
+      "coefficients": {
+        "beta0": 0.234,
+        "beta1": 2.527,
+        "beta2": -48.33,
+        "cPhi": 0.0044,
+        "sigma": 0.003
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.4
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 212
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 \\beta_2 C^\\phi range \\sigma",
+        "molalityMin": 0.005,
+        "molalityMax": 1.4,
+        "chargeType": "2-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-cuso4",
+      "solute": "CuSO4",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": -4.4,
+        "dBeta1dT": 2.38,
+        "dBeta2dT": -4.73,
+        "dCPhidT": 4.8
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 1.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 215
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\frac{\\partial \\beta_0}{\\partial T} \\times 10^3 \\frac{\\partial \\beta_1}{\\partial T} \\times 10^2 \\frac{\\partial \\beta_2}{\\partial T} \\times 10 \\frac{\\partial C^\\phi}{\\partial T} \\times 10^3 Max. m",
+        "chargeType": "3-1",
+        "printedTimes10To": [
+          3,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

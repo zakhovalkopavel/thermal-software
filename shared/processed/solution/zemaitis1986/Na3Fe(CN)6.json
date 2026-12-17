@@ -1,0 +1,47 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Na3Fe(CN)6",
+  "solute": "Na3Fe(CN)6",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-na3fe-cn-6",
+      "solute": "Na3Fe(CN)6",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 3.05,
+        "dBeta1dT": 1.52
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.1
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 215
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\frac{\\partial \\beta_0}{\\partial T} \\times 10^3 \\frac{\\partial \\beta_1}{\\partial T} \\times 10^2 \\frac{\\partial \\beta_2}{\\partial T} \\times 10 \\frac{\\partial C^\\phi}{\\partial T} \\times 10^3 Max. m",
+        "chargeType": "3-1",
+        "printedTimes10To": [
+          3,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -102,7 +102,7 @@ heat-treatment-laliberte-dataset: ## One density dataset per solute from the tex
 	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
 		-v $(CURDIR)/shared:/app/shared \
 		python python src/scripts/promote_laliberte_density.py
-	@echo "✅ → shared/processed/heat-treatment/solution-density-datasets/"
+	@echo "✅ → shared/processed/solution/density/"
 
 heat-treatment-formula-report: ## Index <math> formulas from draft OCR → source-formulas.{md,json}
 	@echo "🧪 Heat-treatment source formula index…"
@@ -133,4 +133,4 @@ heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets 
 	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
 		-v $(CURDIR)/shared:/app/shared \
 		python python src/scripts/zemaitis_datasets.py
-	@echo "✅ → zemaitis-1986/formulas.md and solution-property-correlations/zemaitis-*.json"
+	@echo "✅ → zemaitis-1986/formulas.md and shared/processed/solution/zemaitis1986/"

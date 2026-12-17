@@ -1,0 +1,180 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "MgCl2",
+  "solute": "MgCl2",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-mgcl2",
+      "solute": "MgCl2",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": 0.1129,
+        "sigma": 0.01
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 196
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-mgcl2",
+      "solute": "MgCl2",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 11.579,
+        "tauCam": -6.338,
+        "sigma": 0.202
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 218
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-2 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "2-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-mgcl2",
+      "solute": "MgCl2",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": 2.9
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 202
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "d",
+        "equationRef": "4.46",
+        "chargeType": "2-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-mgcl2",
+      "solute": "MgCl2",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.4698,
+        "beta1": 2.242,
+        "cPhi": 0.00979,
+        "sigma": 0.003
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 4.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 209
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species 4/3 \\beta_0 4/3 \\beta_1 2^{5/2}/3 C\\phi Max m \\sigma",
+        "chargeType": "2-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-mgcl2",
+      "solute": "MgCl2",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": -0.572,
+        "dBeta1dT": 4.87
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.1
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 215
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\frac{4}{3} \\left( \\frac{\\partial \\beta_0}{\\partial T} \\right)_P \\times 10^3 \\frac{4}{3} \\left( \\frac{\\partial \\beta_1}{\\partial T} \\right)_P \\times 10^3 \\frac{2^{5/2}}{3} \\left( \\frac{\\partial C^\\phi}{\\partial T} \\right)_P \\times 1",
+        "chargeType": "2-1",
+        "printedTimes10To": [
+          3,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

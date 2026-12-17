@@ -1,0 +1,79 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Pr4NI",
+  "solute": "Pr4NI",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-pr4ni",
+      "solute": "Pr4NI",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": -0.2839,
+        "beta1": -0.863,
+        "sigma": 0.005
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 206
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-pr4ni",
+      "solute": "Pr4NI",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": -23.4,
+        "dBeta1dT": 107.0
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 214
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left( \\frac{\\partial \\beta_0}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial \\beta_1}{\\partial T} \\right)_P \\times 10^4 \\left( \\frac{\\partial C^\\phi}{\\partial T} \\right)_P \\times 10^5 Max. m",
+        "chargeType": "1-1",
+        "printedTimes10To": [
+          4,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

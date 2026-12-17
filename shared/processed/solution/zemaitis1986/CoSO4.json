@@ -1,0 +1,46 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "CoSO4",
+  "solute": "CoSO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-coso4",
+      "solute": "CoSO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer 2–2 β0, β1, β2, Cφ; range is molality",
+      "coefficients": {
+        "beta0": 0.2,
+        "beta1": 2.7,
+        "beta2": -30.7,
+        "sigma": 0.003
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.1
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 212
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 \\beta_2 C^\\phi range \\sigma",
+        "molalityMin": 0.006,
+        "molalityMax": 0.1,
+        "chargeType": "2-2"
+      }
+    }
+  ]
+}

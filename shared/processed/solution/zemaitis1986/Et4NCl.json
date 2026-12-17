@@ -1,0 +1,76 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "Et4NCl",
+  "solute": "Et4NCl",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-et4ncl",
+      "solute": "Et4NCl",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.0617,
+        "beta1": -0.099,
+        "cPhi": 0.0105,
+        "sigma": 0.002
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 3.0
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 206
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species \\beta_0 \\beta_1 C^\\phi Max m \\sigma",
+        "chargeType": "1-1"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-et4ncl",
+      "solute": "Et4NCl",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 2.0,
+        "dBeta1dT": 61.4,
+        "dCPhidT": -13.1
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.3
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 213
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\left(\\frac{\\partial \\beta_0}{\\partial T}\\right)_P \\left(\\frac{\\partial \\beta_1}{\\partial T}\\right)_P \\left(\\frac{\\partial C^\\phi}{\\partial T}\\right)_P Max. m",
+        "chargeType": "1-1"
+      }
+    }
+  ]
+}

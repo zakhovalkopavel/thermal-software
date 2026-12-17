@@ -1,0 +1,81 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "K4Fe(CN)6",
+  "solute": "K4Fe(CN)6",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-k4fe-cn-6",
+      "solute": "K4Fe(CN)6",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": 0.0085,
+        "sigma": 0.009
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 196
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-dbeta-dt-k4fe-cn-6",
+      "solute": "K4Fe(CN)6",
+      "property": "pitzerBetaDerivative",
+      "equation": "Appendix 4.5 Pitzer ∂β/∂T, printed column values",
+      "coefficients": {
+        "dBeta0dT": 4.74,
+        "dBeta1dT": 3.92
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.2
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 215
+      },
+      "auxiliaries": {
+        "appendix": "4.5",
+        "columnHeader": "species \\frac{\\partial \\beta_0}{\\partial T} \\times 10^3 \\frac{\\partial \\beta_1}{\\partial T} \\times 10^2 \\frac{\\partial \\beta_2}{\\partial T} \\times 10 \\frac{\\partial C^\\phi}{\\partial T} \\times 10^3 Max. m",
+        "chargeType": "3-1",
+        "printedTimes10To": [
+          3,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

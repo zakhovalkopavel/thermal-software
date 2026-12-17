@@ -1,0 +1,144 @@
+{
+  "format": {
+    "id": "solution-compound",
+    "version": 1
+  },
+  "id": "(NH4)2SO4",
+  "solute": "(NH4)2SO4",
+  "source": "Zemaitis1986",
+  "correlations": [
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-bromley-b-nh4-2so4",
+      "solute": "(NH4)2SO4",
+      "property": "bromleyB",
+      "equation": "Appendix 4.2 Bromley B at 25 °C. Ionic-strength limit is not stored: the OCR line has no column heading.",
+      "coefficients": {
+        "B": -0.0287,
+        "sigma": 0.024
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "B": "kg/mol",
+        "sigma": "1",
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 196
+      },
+      "auxiliaries": {
+        "appendix": "4.2",
+        "ionicStrengthLimit": "not stored; this OCR line has no column heading"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-chen-tau-nh4-2so4",
+      "solute": "(NH4)2SO4",
+      "property": "chenTau",
+      "equation": "Appendix 4.6 Chen τ(m,ca) and τ(ca,m) at 298.15 K",
+      "coefficients": {
+        "tauMca": 8.623,
+        "tauCam": -4.602,
+        "sigma": 0.017
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 4.0,
+        "temperatureMin": 298.15,
+        "temperatureMax": 298.15
+      },
+      "units": {
+        "concentration": "mol/kg",
+        "sigma": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 218
+      },
+      "auxiliaries": {
+        "appendix": "4.6",
+        "columnHeader": "1-2 electrolyte \\tau_{m,ca} \\tau_{ca,m} \\sigma Max m",
+        "chargeType": "1-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-meissner-q-nh4-2so4",
+      "solute": "(NH4)2SO4",
+      "property": "meissnerQ",
+      "equation": "Appendix 4.3 Meissner q for equation (4.46). The printed maximum-I key is auxiliaries.maximumIKey; these pages do not give that key as a molality.",
+      "coefficients": {
+        "q": -0.25
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 0.0
+      },
+      "units": {
+        "q": "1"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 201
+      },
+      "auxiliaries": {
+        "appendix": "4.3",
+        "maximumIKey": "c",
+        "equationRef": "4.46",
+        "chargeType": "1-2"
+      }
+    },
+    {
+      "format": {
+        "id": "solution-property-correlation",
+        "version": 1
+      },
+      "id": "zemaitis-pitzer-beta-nh4-2so4",
+      "solute": "(NH4)2SO4",
+      "property": "pitzerBeta",
+      "equation": "Appendix 4.4 Pitzer β0, β1, Cφ as printed in the column header",
+      "coefficients": {
+        "beta0": 0.0545,
+        "beta1": 0.878,
+        "cPhi": -0.00219,
+        "sigma": 0.004
+      },
+      "validRange": {
+        "concentrationMin": 0.0,
+        "concentrationMax": 5.5
+      },
+      "units": {
+        "concentration": "mol/kg"
+      },
+      "confidence": "fitted",
+      "basis": {
+        "ref": "Zemaitis1986",
+        "page": 209
+      },
+      "auxiliaries": {
+        "appendix": "4.4",
+        "columnHeader": "species 4/3 \\beta_0 4/3 \\beta_1 2^{5/2}/3 C\\phi Max m \\sigma",
+        "chargeType": "2-1"
+      }
+    }
+  ]
+}

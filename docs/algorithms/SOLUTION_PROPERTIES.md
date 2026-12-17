@@ -32,7 +32,9 @@ still calls Conde.
 
 ## Laliberté density
 
-Apparent specific volume, with t in °C and w the mass fraction:
+The procedure, the sheet check, and the code map are in
+[`LALIBERTE_DENSITY.md`](./LALIBERTE_DENSITY.md). Apparent specific volume, with
+t in °C and w the mass fraction:
 
 v_app = (w + c2 + c3·t) / ((c0·w + c1) · exp(10⁻⁶ · (t + c4)²))
 
@@ -41,7 +43,7 @@ the sheet's water-density column:
 
 ρ = 1 / ((1 − w) / ρ_water + w · v_app)
 
-`LaliberteDensity.densityForSolute` loads `laliberte-<solute>-density`.
+`LaliberteDensity.densityForSolute` loads `shared/processed/solution/density/<formula>.json`.
 The arithmetic does not clip to `validRange`. `withinFit` reports whether the
 point lies in the published window.
 
@@ -64,6 +66,7 @@ coefficients.
 | OCR promotion | `python/src/heat_treatment_data/parse_conde_equilibrium.py` |
 | Zemaitis page map | `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md` |
 | Zemaitis Surya | `make heat-treatment-zemaitis-ocr` → `zemaitis-1986/ocr/page-NNNN.txt` (`PAGE=204` for one page) |
-| Zemaitis parameters | `make heat-treatment-zemaitis-datasets` → `formulas.md` and `solution-property-correlations/zemaitis-*.json` |
+| Zemaitis parameters | `make heat-treatment-zemaitis-datasets` → `formulas.md` and `shared/processed/solution/zemaitis1986/<compound>.json` |
+| Conde compounds | `shared/processed/solution/conde2014/LiCl.json`, `CaCl2.json` |
 
 The Zemaitis map is pdftotext orientation: which pages hold numbered formulas and which pages hold the tables those formulas use. `make heat-treatment-zemaitis-datasets` stores the Surya parameter tables and the formula list. The single-salt steps that use those tables — Pitzer, Bromley, Meissner, Chen, water activity, and a solubility product fixed at a known saturation molality — are written up in [`zemaitis/README.md`](./zemaitis/README.md). The evaluator does not apply them yet. Density polynomials and partial molal enthalpy from the same book are not on this chain.
