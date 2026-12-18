@@ -20,7 +20,7 @@ OCR is delegated entirely to the **`page-ocr`** submodule (`vendor/page-ocr`). Y
 | `PAGE_OCR_QUANT` | `q8` (default) \| `bf16` (Modal: choose at call time after one dual-quant deploy) |
 | `PAGE_OCR_MODAL_APP` / `PAGE_OCR_MODAL_CLASS` / `PAGE_OCR_MODAL_GPU` | Required when backend=`modal` |
 
-Deploy Modal: `make page-ocr-deploy` (alias `make yaws1999-modal-deploy`). See [YAWS1999_MODAL.md](YAWS1999_MODAL.md) and `vendor/page-ocr/README.md`.
+Deploy Modal: `make page-ocr-deploy-surya` (or `page-ocr-deploy-all` for every engine). See [YAWS1999_MODAL.md](YAWS1999_MODAL.md), [PAGE_OCR_MODAL.md](PAGE_OCR_MODAL.md), and `vendor/page-ocr/README.md`.
 
 ## Flow
 
@@ -70,7 +70,7 @@ make yaws1999-parse TABLE=2-2 FORCE=1
 make yaws1999-parse TABLE=1-1 BACKEND=local QUANT=q8 PAGE=37 FORCE=1
 make yaws1999-rebuild              # all tables from dumps
 make yaws1999-rebuild TABLE=1-1    # one table from dumps
-make page-ocr-deploy               # deploy page-ocr Modal app
+make page-ocr-deploy-surya               # deploy page-ocr Modal app
 PAGE_OCR_BACKEND=modal make yaws1999-parse TABLE=2-2 FORCE=1
 make yaws1999-test
 ```

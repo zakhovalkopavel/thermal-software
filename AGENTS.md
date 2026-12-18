@@ -214,6 +214,6 @@ Convention docs by domain (read the ones that apply):
 - [ ] File length within limits (code ≤ 300, tests ≤ 500, docs ≤ 500; data exempt); no baseline file grew; `conventions` tests pass in Docker
 - [ ] No magic numbers — named constants or references
 - [ ] No secrets in code; temporary files and reports stay under project `./tmp`, never `/tmp`
-- [ ] **OCR:** final dataset text from Surya/`page-ocr`; pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
+- [ ] **OCR:** final dataset text from `page-ocr` (Surya default; **Chandra for Russian**; MinerU / Qwen optional for comparison); pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
 - [ ] Tests, build, and typecheck run **inside Docker** (no host `tsc` / `npm run build`)
 - [ ] Docs updated per §9 and `docs/migration/IMPLEMENTATION_STATUS.md` updated in the same change

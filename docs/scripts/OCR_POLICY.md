@@ -25,16 +25,18 @@ Each Modal engine is a **separate** `modal.App` / container (never share the Sur
 | Engine | When to use | Modal deploy | Notes |
 |--------|-------------|--------------|-------|
 | **`surya`** (default) | General / Latin scientific pages | `make page-ocr-deploy-surya` | Dual quant `q8`/`bf16` |
-| **`mineru`** | **Russian / Cyrillic** literature | `make page-ocr-deploy-mineru` | `backend=pipeline`, `PAGE_OCR_LANG=ru` → MinerU `east_slavic` (DocLayout-YOLO + UniMERNet + PP-OCR) |
-| **`chandra`** | Multilingual / hard layouts (Chandra OCR 2) | `make page-ocr-deploy-chandra` | HF method on Modal; 90+ languages |
-| **`qwen`** | Side-by-side comparison (Qwen3.5-9B) | `make page-ocr-deploy-qwen` | llama.cpp **Q8_0** on **T4** by default; Markdown OCR, thinking off |
+| **`chandra`** | **Russian / Cyrillic** (preferred) and hard multilingual layouts | `make page-ocr-deploy-chandra` | HF **BF16** on **A10G**; best formula/layout quality on Mikheev-class RU pages |
+| **`mineru`** | Optional Russian pipeline comparison | `make page-ocr-deploy-mineru` | `backend=pipeline`, `PAGE_OCR_LANG=ru` → `east_slavic`; weaker on dense math/tables than Chandra |
+| **`qwen`** | Side-by-side comparison (Qwen3.5-9B) | `make page-ocr-deploy-qwen` | llama.cpp **Q8_0** on **T4** by default; can match Chandra on formulas, unreliable on tables |
 
 Deploy all four: `make page-ocr-deploy-all`. See [`PAGE_OCR_MODAL.md`](PAGE_OCR_MODAL.md).
+
+Bake-off note (Mikheev 1977 sample pages): for **Russian** scientific OCR, prefer **`chandra`** over Surya / MinerU / Qwen when quality matters (equations + structured layout). Surya remains the fast Latin default.
 
 ## Rules
 
 1. **Final extract text comes from AI OCR** (through `vendor/page-ocr`). Prefer Modal for batch pages; local when appropriate. Do not ship `pdftotext` / raw Tesseract text as the authoritative dump for calculable JSON.
-2. **Russian sources → MinerU** (`PAGE_OCR_ENGINE=mineru`, `PAGE_OCR_LANG=ru`) unless a domain spec explicitly picks Chandra. Do not rely on Surya alone for dense Cyrillic tables when MinerU is deployed.
+2. **Russian sources → Chandra** (`PAGE_OCR_ENGINE=chandra`, Modal A10G BF16). Do not rely on Surya alone for dense Cyrillic equations/tables. MinerU / Qwen are optional comparisons, not the RU default.
 3. **pdftotext and Tesseract are for understanding the document quickly** — page maps, “where is Table 2?”, rough formulas. Keep their dumps under `tmp/reports/` (e.g. `*.pdftotext.txt`) for analysis/debug only.
 4. **Complicated layout → Tesseract for segmentation.** When the page needs deep region/line/cell structure (dense multipanel figures, diagram axes/labels, heavily nested tables), use Tesseract (or CV+Tesseract pipelines as for phase diagrams) to **segment**; still prefer page-ocr AI OCR for the **final recognition string** when feeding staging/processed parsers, unless the segmentation pipeline’s Tesseract output is the established product path for that domain (diagrams).
 5. **Parsers that build datasets must read `page-NNNN.txt`** (or the documented page-ocr product), not `*.pdftotext.txt`, unless the source has a trustworthy born-digital text layer **and** the domain spec explicitly allows it (rare). Documented exception: the Laliberté–Cooper 2004 density supporting information (`make heat-treatment-laliberte-density`). Surya drops the short residual-statistic rows; the JSON stays under `tmp/reports/` and is not promoted. See [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).

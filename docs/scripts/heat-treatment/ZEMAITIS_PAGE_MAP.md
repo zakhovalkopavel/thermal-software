@@ -17,7 +17,7 @@ make heat-treatment-zemaitis-pages
 ```
 
 Surya of every page in `ocrPages`. Needs `MODAL_TOKEN_ID` and
-`MODAL_TOKEN_SECRET` in `.env`, and a one-time `make page-ocr-deploy`.
+`MODAL_TOKEN_SECRET` in `.env`, and a one-time `make page-ocr-deploy-surya`.
 Existing `page-NNNN.txt` files are skipped unless `FORCE=1`. `PAGE` is a
 subset of the map (a smoke of the Pitzer table is page 204).
 

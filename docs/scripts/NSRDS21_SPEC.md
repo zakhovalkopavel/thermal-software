@@ -77,7 +77,7 @@ Parsers **must not invent** preferred A/E when the Preferred block is missing or
 `PAGE_OCR_MODAL_APP/CLASS/GPU` from the host env or `.env.example` defaults
 (`local` / `surya` / `datalab-to/surya-ocr-2.5-gguf` / `q8` / `page-ocr` / `PageOcr` / `T4`).
 Modal also requires `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET` in `.env`, and a deployed app
-(`make page-ocr-deploy`).
+(`make page-ocr-deploy-surya`).
 
 ```bash
 # smoke one data-sheet page (PDF 85 = printed chloroethane sheet)
@@ -95,7 +95,7 @@ make nsrds21-build
 make compound-data-decomposition-estimate
 ```
 
-Optional Modal: `BACKEND=modal` (after `make page-ocr-deploy`).
+Optional Modal: `BACKEND=modal` (after `make page-ocr-deploy-surya`).
 
 ## Package
 
