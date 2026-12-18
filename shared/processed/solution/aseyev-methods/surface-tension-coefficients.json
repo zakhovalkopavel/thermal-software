@@ -1,0 +1,36 @@
+{
+  "format": {
+    "id": "solution-coefficient-table",
+    "version": 1
+  },
+  "id": "aseyev-methods-surface-tension",
+  "content": "coefficients",
+  "properties": [
+    "surfaceTension"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "AseyevMethods2001",
+    "pages": [
+      39,
+      40
+    ]
+  },
+  "equations": [
+    {
+      "id": "5.4",
+      "expression": "sigma = sigma_w + factor * (1 - a_w)"
+    },
+    {
+      "id": "5.5",
+      "expression": "sigma_w = B * tau^mu * (1 + b * tau); tau = (Tc - T) / Tc"
+    }
+  ],
+  "constants": {
+    "factor": 0.049,
+    "B": 0.2356,
+    "Tc": 647.15,
+    "b": -0.625,
+    "mu": 1.256
+  }
+}
