@@ -8,7 +8,9 @@
 	heat-treatment-formula-report heat-treatment-zemaitis-pages \
 	heat-treatment-zemaitis-ocr heat-treatment-zemaitis-datasets \
 	heat-treatment-laliberte-density heat-treatment-laliberte-dataset \
-	heat-treatment-laliberte-figshare
+	heat-treatment-laliberte-figshare \
+	heat-treatment-solution-pages heat-treatment-solution-ocr \
+	heat-treatment-solution-datasets
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -39,7 +41,7 @@ define HT_OCR_MODAL_GUARD
 			set -a; [ -f .env ] && . ./.env; set +a; \
 		fi; \
 		if [ -z "$$MODAL_TOKEN_ID" ] || [ -z "$$MODAL_TOKEN_SECRET" ]; then \
-			echo "❌ BACKEND=modal needs MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in .env. Deploy once: make page-ocr-deploy" >&2; \
+			echo "❌ BACKEND=modal needs MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in .env. Deploy once: make page-ocr-deploy-surya" >&2; \
 			exit 1; \
 		fi; \
 	fi
@@ -142,3 +144,31 @@ heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets 
 		-v $(CURDIR)/shared:/app/shared \
 		python python src/scripts/zemaitis_datasets.py
 	@echo "✅ → zemaitis-1986/formulas.md and shared/processed/solution/zemaitis1986/"
+
+heat-treatment-solution-pages: ## Tesseract page map for Aseyev and Matubayasi (not a dataset)
+	@echo "🧪 Solution handbook page map (Tesseract orientation, not a dataset)…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) python \
+		python src/scripts/solution_page_map.py
+	@echo "✅ → tmp/reports/python/heat-treatment/solution-ocr/page-map.md"
+
+heat-treatment-solution-ocr: ## Surya one solution step [STEP=coefficients] [BACKEND=modal] [PAGE=67] [FORCE=1]
+	@test -n "$(STEP)" || (echo "Usage: make heat-treatment-solution-ocr STEP=coefficients BACKEND=modal"; exit 1)
+	@$(HT_OCR_MODAL_GUARD)
+	@echo "🧪 Solution Surya OCR STEP=$(STEP) BACKEND=$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/solution_page_ocr.py \
+		--step $(STEP) \
+		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI)) \
+		$(if $(FORCE),--force)
+	@echo "✅ → tmp/reports/python/heat-treatment/<source>/ocr/"
+
+heat-treatment-solution-datasets: ## Datasets from Surya dumps for one step [STEP=coefficients]
+	@test -n "$(STEP)" || (echo "Usage: make heat-treatment-solution-datasets STEP=coefficients"; exit 1)
+	@echo "🧪 Solution datasets STEP=$(STEP)…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python src/scripts/solution_datasets.py \
+		--step $(STEP)
+	@echo "✅ → shared/processed/solution/ (only when every mapped Surya page is present)"

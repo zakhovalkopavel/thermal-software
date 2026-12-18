@@ -104,8 +104,15 @@ step only. Methods is the coefficient copy. Properties Section I, Equilibria
 Part I, and the whole interparticle volume are not scanned.
 `make heat-treatment-solution-datasets STEP=…` reads `page-NNNN.txt` and
 stops when a mapped page is missing. Coefficient, measurement, and checkpoint
-files stay separate. Printed formula results need two temperatures for one
-composition. The surface-tension and vapor-pressure evaluators are
+files stay separate. Coefficient files keep `basis.pages` once (no `page` on
+groups or tables). Measurements are one file per compound
+(`aseyev-properties/NaCl.json`, `aseyev-equilibria/BaBr2.json`,
+`matubayasi2013/NaCl.json`). `basis.pages` lists the compound once; groups are
+by concentration (`massPercent` and/or `molality`); temperature rows under a
+group share surface tension and thermal conductivity (or vapor pressure,
+water activity, and osmotic coefficient) when the state matches. Printed
+formula results need two temperatures for one composition. The surface-tension
+and vapor-pressure evaluators are
 [`ASEYEV_SURFACE_TENSION.md`](../algorithms/ASEYEV_SURFACE_TENSION.md).
 The property endpoint stays on Conde.
 
