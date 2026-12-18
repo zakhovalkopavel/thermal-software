@@ -113,6 +113,12 @@ This directory contains documentation for Python processing scripts.
 
 ## Quench / salt-solution sources
 
+### [SOLUTION_DATA.md](SOLUTION_DATA.md)
+**Compound-centric solution-data catalog**
+- Inputs: `shared/processed/solution/` + heat-treatment A2/A3
+- Output: `shared/processed/solution-data/{compounds,models}/`
+- Make: `solution-data-build`, `solution-data-test`; links `solutionData` on compound-data
+
 ### [heat-treatment/ZEMAITIS_PAGE_MAP.md](heat-treatment/ZEMAITIS_PAGE_MAP.md)
 **Zemaitis 1986: which pages hold formulas, which hold the tables**
 - parameter tables are stored; the single-salt steps are `docs/algorithms/zemaitis/`

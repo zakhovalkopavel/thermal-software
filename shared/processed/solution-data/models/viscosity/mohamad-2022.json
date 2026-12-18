@@ -1,0 +1,642 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "mohamad-jawad-2022",
+  "content": "coefficients",
+  "properties": [
+    "viscosity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "MohamadJawad2022",
+    "pages": "851-866"
+  },
+  "equations": [
+    {
+      "id": "1",
+      "text": "lambda_E(N, 293 K) = lambda_W(293 K) + 1.163 sum_i a_i N_i"
+    },
+    {
+      "id": "4",
+      "text": "lambda_E(Ps, N, T) = lambda_W(Ps, T) * (1 + 1.938 sum_i a_i N_i)"
+    },
+    {
+      "id": "5",
+      "text": "lambda_E(P,T,c) = lambda_W(P,T) * ((1 - sum_i (A_i c_i + 2e-4 c^3)) - 2e-8 P T sum_i c_i)"
+    },
+    {
+      "id": "6",
+      "text": "lambda_E(P,T,c) = lambda_E(Ps,T,c) * ((1.7 rho_W(P,T)/rho_W(Ps,T) - 0.7) - 2.5e-8 P T sum_i c_i)"
+    },
+    {
+      "id": "7",
+      "text": "lambda_W(P,T) = lambda_W(Ps,T) * (1.7 rho_W(P,T)/rho_W(Ps,T) - 0.7)"
+    },
+    {
+      "id": "8",
+      "text": "eta_E(P,T,c) = eta_E(Ps,T,c) * ((1.7 rho_W(P,T)/rho_W(Ps,T) - 0.7) - 2.5e-8 P T c) + 1.6e-4 P T / (P1 T1)"
+    },
+    {
+      "id": "9",
+      "text": "eta_W(P,T) = eta_W(Ps,T) * (1.7 rho_W(P,T)/rho_W(Ps,T) - 0.7) + 1.6e-4 P T / (P1 T1)"
+    }
+  ],
+  "constants": {
+    "kcalToWattPerMetreKelvinHour": 1.163,
+    "saturationBracket": 1.938,
+    "cubicMassPercent": 0.0002,
+    "conductivityPressureTerm": 2e-08,
+    "densityRatioSlope": 1.7,
+    "densityRatioIntercept": 0.7,
+    "viscosityPressureTerm": 2.5e-08,
+    "viscosityAdditive": 0.00016,
+    "referencePressureMPa": 1,
+    "referenceTemperatureK": 1
+  },
+  "ranges": [
+    {
+      "formula": "1",
+      "temperatureK": 293
+    },
+    {
+      "formula": "4",
+      "pressureMinMPa": 0.1,
+      "pressureMaxMPa": 2,
+      "temperatureMinK": 293,
+      "temperatureMaxK": 473
+    },
+    {
+      "formula": "5",
+      "temperatureMinK": 293,
+      "temperatureMaxK": 473,
+      "pressureMinMPa": 0.1,
+      "pressureMaxMPa": 100,
+      "massPercentMin": 0,
+      "massPercentMax": 25
+    },
+    {
+      "formula": "6-7",
+      "pressureMinMPa": 0.1,
+      "pressureMaxMPa": 2,
+      "temperatureMinK": 273,
+      "temperatureMaxK": 473
+    },
+    {
+      "formula": "8",
+      "temperatureMinK": 333,
+      "temperatureMaxK": 473,
+      "pressureMinMPa": 0.1,
+      "pressureMaxMPa": 100,
+      "massPercentMin": 0,
+      "massPercentMax": 25
+    }
+  ],
+  "units": {
+    "thermalConductivity": "W/(m·K)",
+    "viscosity": "uPa·s",
+    "temperature": "K",
+    "pressure": "MPa",
+    "massPercent": "wt%",
+    "molarity": "mol/dm3",
+    "a": "1/wt% for a system; kcal/(m·h·K) for an ion",
+    "molarMassGPerMol": "g/mol"
+  },
+  "ions": [
+    {
+      "species": "OH-",
+      "a": 0.018,
+      "note": "below 1 mol/L"
+    },
+    {
+      "species": "F-",
+      "a": 0.0018,
+      "note": "high-concentration deviations"
+    },
+    {
+      "species": "Cl-",
+      "a": -0.0047
+    },
+    {
+      "species": "Br-",
+      "a": -0.015
+    },
+    {
+      "species": "I-",
+      "a": -0.0236
+    },
+    {
+      "species": "NO2-",
+      "a": -0.004
+    },
+    {
+      "species": "NO3-",
+      "a": -0.006
+    },
+    {
+      "species": "ClO3-",
+      "a": -0.0122,
+      "note": "one solution"
+    },
+    {
+      "species": "ClO4-",
+      "a": -0.015,
+      "note": "one solution"
+    },
+    {
+      "species": "BrO3-",
+      "a": -0.0122,
+      "note": "one solution"
+    },
+    {
+      "species": "CO32-",
+      "a": -0.0065,
+      "note": "below 1 mol/L"
+    },
+    {
+      "species": "SiO32-",
+      "a": -0.008,
+      "note": "one solution"
+    },
+    {
+      "species": "SO32-",
+      "a": -0.002,
+      "note": "one solution"
+    },
+    {
+      "species": "SO42-",
+      "a": 0.001
+    },
+    {
+      "species": "S2O32-",
+      "a": -0.007,
+      "note": "below 1 mol/L"
+    },
+    {
+      "species": "CrO42-",
+      "a": 0.001,
+      "note": "one solution"
+    },
+    {
+      "species": "Cr2O72-",
+      "a": -0.0137,
+      "note": "one solution"
+    },
+    {
+      "species": "H+",
+      "a": -0.0078
+    },
+    {
+      "species": "Li+",
+      "a": -0.003,
+      "note": "high-concentration deviations"
+    },
+    {
+      "species": "Na+",
+      "a": 0.0
+    },
+    {
+      "species": "K+",
+      "a": -0.0065
+    },
+    {
+      "species": "NH4+",
+      "a": -0.01,
+      "note": "little data"
+    },
+    {
+      "species": "Mg2+",
+      "a": -0.008
+    },
+    {
+      "species": "Ca2+",
+      "a": -0.0005
+    },
+    {
+      "species": "Sr2+",
+      "a": -0.0034
+    },
+    {
+      "species": "Ba2+",
+      "a": -0.0066
+    },
+    {
+      "species": "Ag+",
+      "a": -0.009,
+      "note": "one solution"
+    },
+    {
+      "species": "Cu2+",
+      "a": -0.014,
+      "note": "little data"
+    },
+    {
+      "species": "Zn2+",
+      "a": -0.014,
+      "note": "little data"
+    },
+    {
+      "species": "Pb2+",
+      "a": -0.008,
+      "note": "little data"
+    },
+    {
+      "species": "Co2+",
+      "a": -0.01,
+      "note": "one solution"
+    },
+    {
+      "species": "Al3+",
+      "a": -0.028,
+      "note": "one solution"
+    },
+    {
+      "species": "Th4+",
+      "a": -0.0375,
+      "note": "one solution"
+    }
+  ],
+  "systems": [
+    {
+      "formula": "AgF",
+      "a": 0.00119,
+      "molarMassGPerMol": 126.866
+    },
+    {
+      "formula": "KI",
+      "a": 0.0038,
+      "molarMassGPerMol": 166.003
+    },
+    {
+      "formula": "KF",
+      "a": 0.00185,
+      "molarMassGPerMol": 58.096
+    },
+    {
+      "formula": "LiI",
+      "a": 0.00417,
+      "molarMassGPerMol": 133.846
+    },
+    {
+      "formula": "KCl",
+      "a": 0.00315,
+      "molarMassGPerMol": 74.551
+    },
+    {
+      "formula": "NaI",
+      "a": 0.0031,
+      "molarMassGPerMol": 149.894
+    },
+    {
+      "formula": "LiCl",
+      "a": 0.0038,
+      "molarMassGPerMol": 42.394
+    },
+    {
+      "formula": "NH4I",
+      "a": 0.00487,
+      "molarMassGPerMol": 144.943
+    },
+    {
+      "formula": "NaCl",
+      "a": 0.00168,
+      "molarMassGPerMol": 58.443
+    },
+    {
+      "formula": "RbI",
+      "a": 0.00317,
+      "molarMassGPerMol": 212.372
+    },
+    {
+      "formula": "RbCl",
+      "a": 0.00229,
+      "molarMassGPerMol": 120.921
+    },
+    {
+      "formula": "BaI2",
+      "a": 0.00289,
+      "molarMassGPerMol": 391.139
+    },
+    {
+      "formula": "BaCl2",
+      "a": 0.0016,
+      "molarMassGPerMol": 208.236
+    },
+    {
+      "formula": "CaI2",
+      "a": 0.0034,
+      "molarMassGPerMol": 293.889
+    },
+    {
+      "formula": "CaCl2",
+      "a": 0.00187,
+      "molarMassGPerMol": 110.986
+    },
+    {
+      "formula": "CoI2",
+      "a": 0.00384,
+      "molarMassGPerMol": 312.813
+    },
+    {
+      "formula": "CdCl2",
+      "a": 0.0017,
+      "molarMassGPerMol": 183.316
+    },
+    {
+      "formula": "MgI2",
+      "a": 0.00417,
+      "molarMassGPerMol": 278.113
+    },
+    {
+      "formula": "CoCl2",
+      "a": 0.00314,
+      "molarMassGPerMol": 129.839
+    },
+    {
+      "formula": "NiI2",
+      "a": 0.00392,
+      "molarMassGPerMol": 312.496
+    },
+    {
+      "formula": "CuCl2",
+      "a": 0.0035,
+      "molarMassGPerMol": 134.452
+    },
+    {
+      "formula": "SrI2",
+      "a": 0.0031,
+      "molarMassGPerMol": 341.425
+    },
+    {
+      "formula": "FeCl2",
+      "a": 0.0028,
+      "molarMassGPerMol": 126.753
+    },
+    {
+      "formula": "ZnI2",
+      "a": 0.00403,
+      "molarMassGPerMol": 319.189
+    },
+    {
+      "formula": "FeCl3",
+      "a": 0.00286,
+      "molarMassGPerMol": 162.206
+    },
+    {
+      "formula": "HNO3",
+      "a": 0.0035,
+      "molarMassGPerMol": 63.012
+    },
+    {
+      "formula": "MgCl2",
+      "a": 0.00384,
+      "molarMassGPerMol": 95.211
+    },
+    {
+      "formula": "AgNO3",
+      "a": 0.00185,
+      "molarMassGPerMol": 169.872
+    },
+    {
+      "formula": "MnCl2",
+      "a": 0.00265,
+      "molarMassGPerMol": 125.844
+    },
+    {
+      "formula": "KNO3",
+      "a": 0.0026,
+      "molarMassGPerMol": 101.102
+    },
+    {
+      "formula": "NiCl2",
+      "a": 0.0033,
+      "molarMassGPerMol": 129.606
+    },
+    {
+      "formula": "LiNO3",
+      "a": 0.00274,
+      "molarMassGPerMol": 68.945
+    },
+    {
+      "formula": "SrCl2",
+      "a": 0.0017,
+      "molarMassGPerMol": 158.526
+    },
+    {
+      "formula": "NaNO3",
+      "a": 0.00148,
+      "molarMassGPerMol": 84.994
+    },
+    {
+      "formula": "ZnCl2",
+      "a": 0.0036,
+      "molarMassGPerMol": 136.286
+    },
+    {
+      "formula": "RbNO3",
+      "a": 0.00206,
+      "molarMassGPerMol": 147.48
+    },
+    {
+      "formula": "NaClO3",
+      "a": 0.0024,
+      "molarMassGPerMol": 106.44
+    },
+    {
+      "formula": "Ca(NO3)2",
+      "a": 0.0016,
+      "molarMassGPerMol": 164.087
+    },
+    {
+      "formula": "NaClO4",
+      "a": 0.0025,
+      "molarMassGPerMol": 122.438
+    },
+    {
+      "formula": "Cd(NO3)2",
+      "a": 0.00155,
+      "molarMassGPerMol": 236.417
+    },
+    {
+      "formula": "K2CrO4",
+      "a": 0.0013,
+      "molarMassGPerMol": 194.19
+    },
+    {
+      "formula": "Co(NO3)2",
+      "a": 0.00252,
+      "molarMassGPerMol": 182.941
+    },
+    {
+      "formula": "Na2CrO4",
+      "a": -0.00013,
+      "molarMassGPerMol": 161.972
+    },
+    {
+      "formula": "Cu(NO3)2",
+      "a": 0.0028,
+      "molarMassGPerMol": 187.553
+    },
+    {
+      "formula": "Na2S2O3",
+      "a": 0.00093,
+      "molarMassGPerMol": 158.11
+    },
+    {
+      "formula": "Mg(NO3)2",
+      "a": 0.00283,
+      "molarMassGPerMol": 148.312
+    },
+    {
+      "formula": "KBr",
+      "a": 0.00362,
+      "molarMassGPerMol": 119.002
+    },
+    {
+      "formula": "Ni(NO3)2",
+      "a": 0.00255,
+      "molarMassGPerMol": 182.717
+    },
+    {
+      "formula": "LiBr",
+      "a": 0.0041,
+      "molarMassGPerMol": 86.845
+    },
+    {
+      "formula": "Pb(NO3)2",
+      "a": 0.00127,
+      "molarMassGPerMol": 331.224
+    },
+    {
+      "formula": "NaBr",
+      "a": 0.0028,
+      "molarMassGPerMol": 102.894
+    },
+    {
+      "formula": "Sr(NO3)2",
+      "a": 0.00153,
+      "molarMassGPerMol": 211.627
+    },
+    {
+      "formula": "NH4Br",
+      "a": 0.00514,
+      "molarMassGPerMol": 97.942
+    },
+    {
+      "formula": "Zn(NO3)2",
+      "a": 0.00288,
+      "molarMassGPerMol": 189.387
+    },
+    {
+      "formula": "RbBr",
+      "a": 0.00286,
+      "molarMassGPerMol": 165.372
+    },
+    {
+      "formula": "CoSO4",
+      "a": 0.00118,
+      "molarMassGPerMol": 154.989
+    },
+    {
+      "formula": "BaBr2",
+      "a": 0.00244,
+      "molarMassGPerMol": 297.138
+    },
+    {
+      "formula": "CuSO4",
+      "a": 0.00168,
+      "molarMassGPerMol": 159.602
+    },
+    {
+      "formula": "CaBr2",
+      "a": 0.00297,
+      "molarMassGPerMol": 199.888
+    },
+    {
+      "formula": "MgSO4",
+      "a": 0.00122,
+      "molarMassGPerMol": 120.361
+    },
+    {
+      "formula": "CdBr2",
+      "a": 0.00258,
+      "molarMassGPerMol": 272.218
+    },
+    {
+      "formula": "NiSO4",
+      "a": 0.00121,
+      "molarMassGPerMol": 154.756
+    },
+    {
+      "formula": "CoBr2",
+      "a": 0.00364,
+      "molarMassGPerMol": 218.741
+    },
+    {
+      "formula": "ZnSO4",
+      "a": 0.00169,
+      "molarMassGPerMol": 161.436
+    },
+    {
+      "formula": "FeBr2",
+      "a": 0.0035,
+      "molarMassGPerMol": 215.655
+    },
+    {
+      "formula": "Li2SO4",
+      "a": 0.00096,
+      "molarMassGPerMol": 109.938
+    },
+    {
+      "formula": "MgBr2",
+      "a": 0.0041,
+      "molarMassGPerMol": 184.113
+    },
+    {
+      "formula": "(NH4)2SO4",
+      "a": 0.00302,
+      "molarMassGPerMol": 132.133
+    },
+    {
+      "formula": "NiBr2",
+      "a": 0.00362,
+      "molarMassGPerMol": 218.496
+    },
+    {
+      "formula": "NaBrO3",
+      "a": 0.0017,
+      "molarMassGPerMol": 150.891
+    },
+    {
+      "formula": "SrBr2",
+      "a": 0.00266,
+      "molarMassGPerMol": 247.428
+    },
+    {
+      "formula": "H2SO4",
+      "a": 0.0029,
+      "molarMassGPerMol": 98.077
+    },
+    {
+      "formula": "ZnBr2",
+      "a": 0.00392,
+      "molarMassGPerMol": 225.21
+    },
+    {
+      "formula": "H2CrO4",
+      "a": 0.0026,
+      "molarMassGPerMol": 118.009
+    }
+  ],
+  "notes": [
+    "N is printed as 10 r c / m, with N in mol/dm3, c in wt%, m in g/mol, and r described as g/dm3. With r in g/dm3 the molarity is r c / (100 m). With r in g/cm3, N = 10 r c / m.",
+    "In formula (5) the cubic term is c^3 with no salt index, inside the sum, and the pressure term is inside the bracket that multiplies lambda_W.",
+    "a on a system is the A of formula (5). The printed Table 3 number 168 is stored as 1.68e-3. Formula (5) does not use the molar mass.",
+    "A Table 1 footnote is a reliability note, not an extra digit. CO32- is -0.0065.",
+    "Table 4 is checkpoints.json. Table 2 is Riedel's formula (1) conductivity at 293 K, not a measurement. Tables 5–9 and the figures are not stored.",
+    "Numbered citations in the paper do not match its bibliography. Those numbers are not stored as sources.",
+    "Saturation-line conductivity, saturation-line viscosity, and water density are inputs. They are not printed and are not stored."
+  ],
+  "model": "mohamad-2022"
+}

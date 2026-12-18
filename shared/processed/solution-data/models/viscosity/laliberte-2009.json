@@ -1,0 +1,3581 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "laliberte-2009-viscosity",
+  "model": "laliberte-2009",
+  "content": "coefficients",
+  "properties": [
+    "viscosity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Laliberte2009"
+  },
+  "solutes": {
+    "(NH4)2SO4": {
+      "coefficients": {
+        "v1": 11.96842221230579,
+        "v2": 2.6059214529116708,
+        "v3": 1.908301282131416,
+        "v4": 0.0073129160122931665,
+        "v5": 141.45934062183449,
+        "v6": 6.778378485746092
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.4629430719656284
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.1485429193762078,
+        "averageViscosityResidualMilliPas": 0.0007666161352039749,
+        "stdViscosityResidualMilliPas": 0.012778172804323501,
+        "correlationPointCount": 148.0,
+        "inconsistentPointCount": 1.0,
+        "sumChiSquare": 0.0240893895761372
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of (NH4)2SO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Invalid data points"
+      ]
+    },
+    "Al2(SO4)3": {
+      "coefficients": {
+        "v1": 1.9295467103377297,
+        "v2": 0.2508487588250163,
+        "v3": 7.836441423094553,
+        "v4": 0.016647242420206758,
+        "v5": 0.7118814592348297,
+        "v6": 1.1117080158178143
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 35.0,
+        "massFractionMax": 0.033082128070205975
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8827142857142857,
+        "averageViscosityResidualMilliPas": -0.00019652359342279903,
+        "stdViscosityResidualMilliPas": 0.0005500872195442124,
+        "correlationPointCount": 14.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 4.4744486571818085e-06
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Al2(SO4)3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "AlCl3": {
+      "coefficients": {
+        "v1": -8335.517107672307,
+        "v2": 4823.661301250467,
+        "v3": 18.290396158559716,
+        "v4": 0.008371254450192558,
+        "v5": 19265.114945967944,
+        "v6": 0.3705814433749045
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.0361
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.984,
+        "averageViscosityResidualMilliPas": 0.00036537167535508617,
+        "stdViscosityResidualMilliPas": 0.0021964851122776973,
+        "correlationPointCount": 5.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 1.9965669699589183e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of AlCl3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Ba(NO3)2": {
+      "coefficients": {
+        "v1": 19.389619195461194,
+        "v2": 1.5598854133132163,
+        "v3": 1.9903662106772166,
+        "v4": 0.0639877898997282,
+        "v5": 1.1111614114789345,
+        "v6": 0.5697447790786697
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.1716
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.792424887178944,
+        "averageViscosityResidualMilliPas": -2.0908818985317566e-05,
+        "stdViscosityResidualMilliPas": 0.0008613187634203006,
+        "correlationPointCount": 15.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 1.0392737851748672e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Ba(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "BaCl2": {
+      "coefficients": {
+        "v1": 2.970082608163712,
+        "v2": 1.0974757858486954,
+        "v3": 4.037437743751559,
+        "v4": 0.0029789825572512003,
+        "v5": 20.068872521628727,
+        "v6": 0.09722978500408885
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 10.0,
+        "temperatureMaxC": 70.0,
+        "massFractionMax": 0.33063144053040555
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9504414769458286,
+        "averageViscosityResidualMilliPas": 3.750571505762004e-05,
+        "stdViscosityResidualMilliPas": 0.008784576340522841,
+        "correlationPointCount": 172.0,
+        "inconsistentPointCount": 5.0,
+        "sumChiSquare": 0.013196103582232858
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of BaCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Inconsistant data"
+      ]
+    },
+    "CH3CH2OH": {
+      "coefficients": {
+        "v1": -28.755310054108786,
+        "v2": 0.19723326317962803,
+        "v3": 32.16578678084243,
+        "v4": 0.007163035307955192,
+        "v5": 16.417205084944097,
+        "v6": -1.890886078891838
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": -5.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 1.0
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.240758333333333,
+        "averageViscosityResidualMilliPas": -0.0017069857317647448,
+        "stdViscosityResidualMilliPas": 0.08062353490952512,
+        "correlationPointCount": 120.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.7738680274101962
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of ethanol",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Ca(CH3CO2)2": {
+      "coefficients": {
+        "v1": 6.102852292758049,
+        "v2": 9.600009113184614,
+        "v3": 6.102849131852116,
+        "v4": 0.010467659207359323,
+        "v5": 1.5196609819109548,
+        "v6": 0.36630733880821487
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 45.0,
+        "massFractionMax": 0.040297508239746094
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9020962096281578,
+        "averageViscosityResidualMilliPas": 0.00011161890966098815,
+        "stdViscosityResidualMilliPas": 0.0011017062607181877,
+        "correlationPointCount": 22.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 2.5762983564884657e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Ca(CH3CO2)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Ca(NO3)2": {
+      "coefficients": {
+        "v1": 101.79486606215626,
+        "v2": 6.2990823054202165,
+        "v3": 4.101915719236866,
+        "v4": 0.011495227504196378,
+        "v5": 3761.3444941740427,
+        "v6": 16.08440774218664
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": -10.0,
+        "temperatureMaxC": 100.0,
+        "massFractionMax": 0.6772851783439895
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 16.48369760479042,
+        "averageViscosityResidualMilliPas": -0.04586627869834519,
+        "stdViscosityResidualMilliPas": 0.5035016687597726,
+        "correlationPointCount": 167.0,
+        "inconsistentPointCount": 5.0,
+        "sumChiSquare": 42.43463294579631
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Ca(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CaCl2": {
+      "coefficients": {
+        "v1": 32.014369944653055,
+        "v2": 0.7881040858577943,
+        "v3": -1.141204538905466,
+        "v4": 0.0027001069320176305,
+        "v5": 776516.7469071941,
+        "v6": 5.838881306722491
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 100.0,
+        "massFractionMax": 0.5132
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.5302672932330834,
+        "averageViscosityResidualMilliPas": 0.008624167695679651,
+        "stdViscosityResidualMilliPas": 0.1657812796343883,
+        "correlationPointCount": 532.0,
+        "inconsistentPointCount": 17.0,
+        "sumChiSquare": 14.633270926413081
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of CaCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Cd(NO3)2": {
+      "coefficients": {
+        "v1": 7.748398609733534,
+        "v2": 2.1518008881277955,
+        "v3": 2.5049222709105194,
+        "v4": 0.009616333742710877,
+        "v5": 0.8601528759431498,
+        "v6": -0.06829857428375521
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.5417258604096971
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.6903668638417817,
+        "averageViscosityResidualMilliPas": 0.0002167643135657054,
+        "stdViscosityResidualMilliPas": 0.00339236643528755,
+        "correlationPointCount": 84.0,
+        "inconsistentPointCount": 7.0,
+        "sumChiSquare": 0.0009591233410764326
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Cd(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CdCl2": {
+      "coefficients": {
+        "v1": 6.742292516401252,
+        "v2": 4.1078737923143445,
+        "v3": 0.043425575454438516,
+        "v4": -0.03882136465885092,
+        "v5": -0.7780845181444022,
+        "v6": 4.066210652586956
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.15931224822998047
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9903437499999999,
+        "averageViscosityResidualMilliPas": 0.002331832421191081,
+        "stdViscosityResidualMilliPas": 0.0056589499338295015,
+        "correlationPointCount": 16.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0005673547943521195
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of CdCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CdSO4": {
+      "coefficients": {
+        "v1": 34.26819481500925,
+        "v2": 2.9192494237426625,
+        "v3": 4.3750381563910725,
+        "v4": 0.01231813702272065,
+        "v5": -27.966354497430505,
+        "v6": 35.28466105311345
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 18.0,
+        "temperatureMaxC": 75.0,
+        "massFractionMax": 0.3574126377163033
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.5011355932203398,
+        "averageViscosityResidualMilliPas": -0.008440218103393895,
+        "stdViscosityResidualMilliPas": 0.06429197022678183,
+        "correlationPointCount": 59.0,
+        "inconsistentPointCount": 1.0,
+        "sumChiSquare": 0.24394353088353996
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of CdSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CoCl2": {
+      "coefficients": {
+        "v1": 15.624127220023881,
+        "v2": 2.2627075520393687,
+        "v3": 7.828830443235658,
+        "v4": 0.004226497549450966,
+        "v5": 44.05469442825725,
+        "v6": -0.13308510257700268
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.3445168890205215
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.557542055052039,
+        "averageViscosityResidualMilliPas": -0.0004390813007500793,
+        "stdViscosityResidualMilliPas": 0.008553791303512843,
+        "correlationPointCount": 61.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.004401801075551888
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of CoCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CoSO4": {
+      "coefficients": {
+        "v1": 26.3429173996073,
+        "v2": 2.6995156536414333,
+        "v3": 5.190055248949496,
+        "v4": 0.012926386924241494,
+        "v5": -0.09959387042159505,
+        "v6": 1.0
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 75.0,
+        "massFractionMax": 0.3305
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.3656206896551717,
+        "averageViscosityResidualMilliPas": 0.007044642858305315,
+        "stdViscosityResidualMilliPas": 0.05058072347074037,
+        "correlationPointCount": 29.0,
+        "inconsistentPointCount": 1.0,
+        "sumChiSquare": 0.07307465122808926
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of CoSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Inconsistant Data Points"
+      ]
+    },
+    "Cr2(SO4)3": {
+      "coefficients": {
+        "v1": 12.880638471401538,
+        "v2": 1.9542159601306115,
+        "v3": 13.708484653315907,
+        "v4": 0.003831002798844973,
+        "v5": 5986.165841288148,
+        "v6": 0.9042243142853557
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.0014938470827079934
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.894041515282313,
+        "averageViscosityResidualMilliPas": 8.187923728598945e-05,
+        "stdViscosityResidualMilliPas": 0.00013729003547222375,
+        "correlationPointCount": 16.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 3.8999565957603264e-07
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Cr2(SO4)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CrCl3": {
+      "coefficients": {
+        "v1": -120.1951811633634,
+        "v2": 4.813893485249671,
+        "v3": 5.655041200499625,
+        "v4": 0.012999592928823838,
+        "v5": -11.341350578505011,
+        "v6": 1.919977234971535
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.2534475326538086
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.6379048387096775,
+        "averageViscosityResidualMilliPas": -0.001263462761593575,
+        "stdViscosityResidualMilliPas": 0.02319261372840159,
+        "correlationPointCount": 62.0,
+        "inconsistentPointCount": 1.0,
+        "sumChiSquare": 0.032910710190141246
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of CrCl3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note: Afzal does not specify at which temperature did he measure his molarities. We have assumed 20 C.",
+        "Furthermore there is no density data for mass frac > 0.12, so conversions of molarities to mass fraction above this concentration are suspect."
+      ]
+    },
+    "Cu(NO3)2": {
+      "coefficients": {
+        "v1": 10.727975926800093,
+        "v2": 1.7784145906503224,
+        "v3": 2.1116197534098866,
+        "v4": 0.008371254450192558,
+        "v5": -3.497544470005069,
+        "v6": 2.0696686358597187
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.4577065324671099
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.469602866538188,
+        "averageViscosityResidualMilliPas": 0.0006083520716956726,
+        "stdViscosityResidualMilliPas": 0.008893809953805903,
+        "correlationPointCount": 10.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0007155996218811167
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Cu(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Only data from Doan is available. Since Doan data is inconsistent for densities, his viscosities are suspect. Doan did not test for purity of his chemicals, so",
+        "it is possible that his chemicals were impure. However for some other solutes such as Cd(NO3)2, Doan density data is inconsistent but his viscosities are consistent.",
+        "Use this data with caution."
+      ]
+    },
+    "CuCl2": {
+      "coefficients": {
+        "v1": 6.931393007957735,
+        "v2": 1.8697679693165266,
+        "v3": 7.576556971849669,
+        "v4": 0.005909124461212542,
+        "v5": 71.72817638143503,
+        "v6": 0.15476472686606763
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.37510013580322266
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.5033216106275744,
+        "averageViscosityResidualMilliPas": 2.735573087613266e-05,
+        "stdViscosityResidualMilliPas": 0.014209331882192746,
+        "correlationPointCount": 73.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.014537222731286405
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of CuCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "CuSO4": {
+      "coefficients": {
+        "v1": -129.88730452230578,
+        "v2": 4.030196203826791,
+        "v3": 10.019880590314497,
+        "v4": 0.061016499309495924,
+        "v5": -2125.9929625177783,
+        "v6": 9.169656538382867
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.4129043621205894
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0171120773358149,
+        "averageViscosityResidualMilliPas": -0.00423814806147982,
+        "stdViscosityResidualMilliPas": 0.04944086592169219,
+        "correlationPointCount": 180.0,
+        "inconsistentPointCount": 5.0,
+        "sumChiSquare": 0.4407806027509117
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of CuSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Fe2(SO4)3": {
+      "coefficients": {
+        "v1": 15.773257475692757,
+        "v2": 1.3783962136126882,
+        "v3": 4.924040854286357,
+        "v4": 0.01783169232020132,
+        "v5": -16.98016642231069,
+        "v6": 3.3671112163548456
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.30088138580322266
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.018142076518162,
+        "averageViscosityResidualMilliPas": -0.0017169094386039483,
+        "stdViscosityResidualMilliPas": 0.01114629892696766,
+        "correlationPointCount": 35.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.00432733154286975
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of aqueous solutions of Fe2(SO4)3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "FeCl2": {
+      "coefficients": {
+        "v1": -0.2959188983278097,
+        "v2": 18.532581689975157,
+        "v3": 8.81647813836314,
+        "v4": 0.0021966183138272762,
+        "v5": 385.5201434726417,
+        "v6": 0.23964030222077262
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 18.0,
+        "temperatureMaxC": 40.0,
+        "massFractionMax": 0.036566734313964844
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8527363515589771,
+        "averageViscosityResidualMilliPas": 0.0001605009788941648,
+        "stdViscosityResidualMilliPas": 0.00029926260737279703,
+        "correlationPointCount": 43.0,
+        "inconsistentPointCount": 2.0,
+        "sumChiSquare": 4.8691448049230855e-06
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of FeCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "FeCl3": {
+      "coefficients": {
+        "v1": 30.76786105277327,
+        "v2": 2.526022589235684,
+        "v3": 5.103190739384054,
+        "v4": 0.01101250149046059,
+        "v5": 511.0204842616495,
+        "v6": 6.079166871505564
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 35.0,
+        "massFractionMax": 0.43258168185286144
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.824833147012275,
+        "averageViscosityResidualMilliPas": 0.0025732756695979945,
+        "stdViscosityResidualMilliPas": 0.02994706966104762,
+        "correlationPointCount": 38.0,
+        "inconsistentPointCount": 2.0,
+        "sumChiSquare": 0.033434224719020945
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of FeCl3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "FeSO4": {
+      "coefficients": {
+        "v1": 27.073588073977582,
+        "v2": 0.8847390028726835,
+        "v3": 0.8614297039248888,
+        "v4": 0.005116500800298289,
+        "v5": 7322.940316849633,
+        "v6": 3.924818568324494
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 75.0,
+        "massFractionMax": 0.21091
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9081000000000002,
+        "averageViscosityResidualMilliPas": 0.0009374541888639565,
+        "stdViscosityResidualMilliPas": 0.011350731181512898,
+        "correlationPointCount": 30.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.003762698462980664
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of FeSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Bakeev data is inconsistent for density"
+      ]
+    },
+    "H2O2": {
+      "coefficients": {
+        "v1": 227.7239839650675,
+        "v2": 0.0009402022131074284,
+        "v3": -226.88559267514088,
+        "v4": 0.04473985380365502,
+        "v5": 0.2678238013384189,
+        "v6": 3.3224051002408403
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 20.0,
+        "massFractionMax": 1.0
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.5143913043478263,
+        "averageViscosityResidualMilliPas": -0.001376800486524955,
+        "stdViscosityResidualMilliPas": 0.009416051290387275,
+        "correlationPointCount": 46.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.00407698764631016
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of H2O2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "H2SO4": {
+      "coefficients": {
+        "v1": 7.776994775165781,
+        "v2": 1.2344305677903507,
+        "v3": 1.9164339263312906,
+        "v4": 0.005636315369442144,
+        "v5": 46.006539345723176,
+        "v6": 2.830719653293225
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": -10.0,
+        "temperatureMaxC": 75.0,
+        "massFractionMax": 0.782
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.6180995376393428,
+        "averageViscosityResidualMilliPas": -0.0139499546933839,
+        "stdViscosityResidualMilliPas": 0.11325898091428878,
+        "correlationPointCount": 141.0,
+        "inconsistentPointCount": 17.0,
+        "sumChiSquare": 1.8233023203526448
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of H2SO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note that the \"molality\" in Gillespie has been interpreted to be based on sulfuric acid as the solvent."
+      ]
+    },
+    "H3AsO4": {
+      "coefficients": {
+        "v1": 6.0687362817966255,
+        "v2": 1.8557309906680757,
+        "v3": 1.9782665323288382,
+        "v4": 0.008847991929004324,
+        "v5": -4.6329946851453405,
+        "v6": 3.7907447670303402
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.12429970247206691
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9938711549092767,
+        "averageViscosityResidualMilliPas": -0.000418875079214176,
+        "stdViscosityResidualMilliPas": 0.0013838357694153757,
+        "correlationPointCount": 4.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 6.446829638087065e-06
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of H3AsO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "H3PO4": {
+      "coefficients": {
+        "v1": 5.409363811813841,
+        "v2": 2.851130059229254,
+        "v3": 4.1830980050258475,
+        "v4": 0.016066779589723093,
+        "v5": 3.4709124824548,
+        "v6": 4.242365716758224
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.8
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 4.812828279428924,
+        "averageViscosityResidualMilliPas": -0.02233380091212018,
+        "stdViscosityResidualMilliPas": 0.05177074254778431,
+        "correlationPointCount": 25.0,
+        "inconsistentPointCount": 12.0,
+        "sumChiSquare": 0.07679500139433065
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of H3PO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data from Simon inconsistent and excluded. All data sets are however old."
+      ]
+    },
+    "HBr": {
+      "coefficients": {
+        "v1": 2.271902922150551,
+        "v2": 3.254015649325451,
+        "v3": 6.690457671763487,
+        "v4": 0.0006266044622154163,
+        "v5": 552.4723210865889,
+        "v6": 0.008493575177449884
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.19533940583861725
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.2161697969303202,
+        "averageViscosityResidualMilliPas": -7.62584036450424e-05,
+        "stdViscosityResidualMilliPas": 0.001789790109817394,
+        "correlationPointCount": 11.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 3.2097455157392985e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of HBr",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "HCH3CO2": {
+      "coefficients": {
+        "v1": -1.4322810344873596,
+        "v2": 9.987833136521905,
+        "v3": 3.55995040464663,
+        "v4": 0.015191228286103437,
+        "v5": 3.1883307408485537,
+        "v6": 0.4302940387739367
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 1.0
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.359617975944518,
+        "averageViscosityResidualMilliPas": -0.003163451351449963,
+        "stdViscosityResidualMilliPas": 0.018524888252931228,
+        "correlationPointCount": 238.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.08371340891352244
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of acetic acid",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "HCHO2": {
+      "coefficients": {
+        "v1": 10.991136581874189,
+        "v2": 0.03954278950676319,
+        "v3": -6.9252479581563255,
+        "v4": 0.006414371744988455,
+        "v5": 19.11349572405848,
+        "v6": 0.371672471850703
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 1.0
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9758235294117644,
+        "averageViscosityResidualMilliPas": 0.00034267305099629463,
+        "stdViscosityResidualMilliPas": 0.013740891732073383,
+        "correlationPointCount": 153.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.028717406047511027
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of formic acid",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "HCN": {
+      "coefficients": {
+        "v1": 1.1508653835528442,
+        "v2": 3.8268232082634257,
+        "v3": -0.3875126734958701,
+        "v4": 0.008371254450192558,
+        "v5": 7.3850467943137215,
+        "v6": 2.0696686358597187
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 0.0,
+        "massFractionMax": 1.0
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9135,
+        "averageViscosityResidualMilliPas": 0.0203284137703676,
+        "stdViscosityResidualMilliPas": 0.07309798753913968,
+        "correlationPointCount": 12.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.06373540648202568
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of HCN",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "HCl": {
+      "coefficients": {
+        "v1": 10.325968604251784,
+        "v2": 1.7137827001450603,
+        "v3": 1.4861318196103217,
+        "v4": 0.0012790744923139076,
+        "v5": 23.764418892625564,
+        "v6": 2.1827423115052045
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 10.0,
+        "temperatureMaxC": 42.5,
+        "massFractionMax": 0.36
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.14306479470995,
+        "averageViscosityResidualMilliPas": 0.0012532187205101285,
+        "stdViscosityResidualMilliPas": 0.013359322482789444,
+        "correlationPointCount": 163.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.029168383363578725
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of HCl",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "HNO3": {
+      "coefficients": {
+        "v1": 8.22640393251524e-05,
+        "v2": -1.397188114192515,
+        "v3": 0.1196188420450198,
+        "v4": -0.019919791600809124,
+        "v5": -1.4448116397068669,
+        "v6": 0.9069400983150676
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 4.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.30850696563720703
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.12999375,
+        "averageViscosityResidualMilliPas": 7.137455404308823e-06,
+        "stdViscosityResidualMilliPas": 0.002694007315494941,
+        "correlationPointCount": 16.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.00010886594633141827
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of HNO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "K2CO3": {
+      "coefficients": {
+        "v1": 41.38745648802627,
+        "v2": 3.677913493103733,
+        "v3": 3.2680740003954285,
+        "v4": 0.008767024124039973,
+        "v5": 8684.043981411824,
+        "v6": 12.727629546036386
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 19.0,
+        "temperatureMaxC": 89.0,
+        "massFractionMax": 0.5111455917358398
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.6416934426229515,
+        "averageViscosityResidualMilliPas": 0.013614590681922736,
+        "stdViscosityResidualMilliPas": 0.10450174090098228,
+        "correlationPointCount": 61.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.6665436129257762
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of K2CO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "K2Cr2O7": {
+      "coefficients": {
+        "v1": 3.2419460751008806,
+        "v2": 1.1035339321038875,
+        "v3": 14.601552514226105,
+        "v4": 0.00024668848645349143,
+        "v5": 5404952.671720419,
+        "v6": 0.26452463847131163
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.2,
+        "temperatureMaxC": 89.3,
+        "massFractionMax": 0.4
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.6097373673960433,
+        "averageViscosityResidualMilliPas": -0.0011956164387982434,
+        "stdViscosityResidualMilliPas": 0.02293845867013237,
+        "correlationPointCount": 43.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.022160729661532735
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of K2Cr2O7",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "K2HPO4": {
+      "coefficients": {
+        "v1": 1.641163559044814,
+        "v2": -1.3677183688121943,
+        "v3": 177.31822312573627,
+        "v4": 10.010454370675232,
+        "v5": -1.0105620127025323,
+        "v6": 0.09279247380824959
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.95,
+        "temperatureMaxC": 49.95,
+        "massFractionMax": 0.181
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0165794931277052,
+        "averageViscosityResidualMilliPas": 0.00015339531308547878,
+        "stdViscosityResidualMilliPas": 0.004963373125838744,
+        "correlationPointCount": 42.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0010110262493654458
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of K2HPO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note that density data is available only at 25 °C, and therefore conversions of kinematic to dynamic viscosities at other temperatures",
+        "are subject to systematic errors."
+      ]
+    },
+    "K2SO4": {
+      "coefficients": {
+        "v1": 18.96836066304691,
+        "v2": 0.2432088272642513,
+        "v3": -3.2155161092537665,
+        "v4": 0.0009337934330220166,
+        "v5": 129432.40122015076,
+        "v6": 2.391917653561232
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 89.5,
+        "massFractionMax": 0.15467637089176095
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.787333650588089,
+        "averageViscosityResidualMilliPas": 0.001225338949396374,
+        "stdViscosityResidualMilliPas": 0.007794995995229201,
+        "correlationPointCount": 214.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.013263609512235437
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of K2SO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "K3PO4": {
+      "coefficients": {
+        "v1": 10.597231204006091,
+        "v2": 1.8230010597376618,
+        "v3": 5.994742607372945,
+        "v4": 0.004712893033975239,
+        "v5": 6.61832367913971,
+        "v6": -0.25113919108532184
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 19.95,
+        "temperatureMaxC": 49.95,
+        "massFractionMax": 0.20941
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9168398233871532,
+        "averageViscosityResidualMilliPas": 1.4730204684787473e-05,
+        "stdViscosityResidualMilliPas": 0.003015191619870156,
+        "correlationPointCount": 42.0,
+        "inconsistentPointCount": 9.0,
+        "sumChiSquare": 0.0003727557138010062
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of K3PO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "See note on density page. Note also that density data is available only at 25 °C, and therefore conversions of kinematic to dynamic viscosities at other temperatures",
+        "are subject to systematic errors."
+      ]
+    },
+    "KBr": {
+      "coefficients": {
+        "v1": 348.3197260560896,
+        "v2": -0.0003025293056659522,
+        "v3": -349.1531985512676,
+        "v4": -0.00425795862818544,
+        "v5": -1.1043612362924582,
+        "v6": 0.7631537894811992
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 95.0,
+        "massFractionMax": 0.4622100816362611
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.834552277819817,
+        "averageViscosityResidualMilliPas": 6.779385574173759e-06,
+        "stdViscosityResidualMilliPas": 0.008868708949417534,
+        "correlationPointCount": 347.0,
+        "inconsistentPointCount": 6.0,
+        "sumChiSquare": 0.027214299404743472
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of KBr",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KCH3CO2": {
+      "coefficients": {
+        "v1": 7.60301705616051,
+        "v2": 2.142283056042356,
+        "v3": 3.0929679255987814,
+        "v4": 0.012006471564176642,
+        "v5": 2.296682912076594,
+        "v6": 2.078479684458601
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.5954856195137737
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.0034510415547273,
+        "averageViscosityResidualMilliPas": -0.0030302297097933614,
+        "stdViscosityResidualMilliPas": 0.01376334211092227,
+        "correlationPointCount": 148.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.02920512838108501
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of KCH3CO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KCHO2": {
+      "coefficients": {
+        "v1": 15.043973646185202,
+        "v2": 4.50859870181832,
+        "v3": 1.592366493134576,
+        "v4": 0.01133117535950036,
+        "v5": 81.00864720179904,
+        "v6": 11.89596323903463
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.8131113052368164
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.7717000781346521,
+        "averageViscosityResidualMilliPas": -0.009419934784710432,
+        "stdViscosityResidualMilliPas": 0.06016522899437395,
+        "correlationPointCount": 140.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.5155827384011661
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of KCHO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KCl": {
+      "coefficients": {
+        "v1": 6.488059671164873,
+        "v2": 1.3175313126525503,
+        "v3": -0.7778205529771385,
+        "v4": 0.09271560223600081,
+        "v5": -1.30020256174307,
+        "v6": 2.0812073175822547
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 150.0,
+        "massFractionMax": 0.3055669413642461
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.7877540312337373,
+        "averageViscosityResidualMilliPas": -6.40426662405609e-05,
+        "stdViscosityResidualMilliPas": 0.0030271380999844035,
+        "correlationPointCount": 647.0,
+        "inconsistentPointCount": 7.0,
+        "sumChiSquare": 0.0059223166859648435
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of aqueous solutions of KCl",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KF": {
+      "coefficients": {
+        "v1": 15.947440694687227,
+        "v2": 1.7777573389871757,
+        "v3": 2.333134759609082,
+        "v4": 0.006268088264086193,
+        "v5": 123.05098761449008,
+        "v6": 4.036028750146022
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.4240052715037552
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.7462602040816317,
+        "averageViscosityResidualMilliPas": 0.002476064268854235,
+        "stdViscosityResidualMilliPas": 0.025493964185117818,
+        "correlationPointCount": 98.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.06364522199541345
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of KF",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KH2PO4": {
+      "coefficients": {
+        "v1": 36.37858006636416,
+        "v2": 1.737499941643046,
+        "v3": 1.064875772955825,
+        "v4": 0.023567553394377036,
+        "v5": -4.140487941308138,
+        "v6": 1.865461737187559
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 19.95,
+        "temperatureMaxC": 49.95,
+        "massFractionMax": 0.23209373970556865
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.935126363985384,
+        "averageViscosityResidualMilliPas": 0.00043142635470416377,
+        "stdViscosityResidualMilliPas": 0.059120354514194506,
+        "correlationPointCount": 60.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.20622893047713028
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of KH2PO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The data published for this solute in our previous publication on viscosity was incorrect at t=44,95 and 49,95 for Chenlo",
+        "There might be a local minimum in the apparent viscosity near w=0,1, which would not be correctly modelled. The data is however a bit scattered and difficult to interpret."
+      ]
+    },
+    "KHCO3": {
+      "coefficients": {
+        "v1": 0.23545396225935972,
+        "v2": -1.070847259097778,
+        "v3": 2.3593789274408947,
+        "v4": 0.0639877898997282,
+        "v5": -1.0003473712054896,
+        "v6": 0.5012159100819857
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.2474985122680664
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.2219999999999998,
+        "averageViscosityResidualMilliPas": -9.973286400436858e-08,
+        "stdViscosityResidualMilliPas": 0.004358570130926187,
+        "correlationPointCount": 12.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0002089684695675809
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of KHCO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KI": {
+      "coefficients": {
+        "v1": 2.985838520513376,
+        "v2": 2.37765263680441,
+        "v3": 0.49977486681403,
+        "v4": 0.009342480883396218,
+        "v5": 1.708938639315871,
+        "v6": -0.001650481802543917
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 95.0,
+        "massFractionMax": 0.6274217585692996
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8196313029443939,
+        "averageViscosityResidualMilliPas": -0.00011563486021731082,
+        "stdViscosityResidualMilliPas": 0.009888772976393815,
+        "correlationPointCount": 245.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.023863506756912095
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of KI",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KNO2": {
+      "coefficients": {
+        "v1": 0.1647077313497176,
+        "v2": 1.5383391465026026,
+        "v3": -0.015037053653553593,
+        "v4": -0.03772803122751758,
+        "v5": -14.224857456270165,
+        "v6": 11.204103643250026
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.6227598190307617
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0961999999999998,
+        "averageViscosityResidualMilliPas": 0.0011086171223554302,
+        "stdViscosityResidualMilliPas": 0.004250153299960046,
+        "correlationPointCount": 15.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0002713287218839523
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of KNO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KNO3": {
+      "coefficients": {
+        "v1": 12.218782122624308,
+        "v2": 0.21780970814692588,
+        "v3": -4.082350679231826,
+        "v4": 0.0010744821378782814,
+        "v5": 757.6550129485678,
+        "v6": 1.345684751858489
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.4949735782822019
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.7888847200840218,
+        "averageViscosityResidualMilliPas": 0.00013589488678914687,
+        "stdViscosityResidualMilliPas": 0.007114724768492851,
+        "correlationPointCount": 146.0,
+        "inconsistentPointCount": 3.0,
+        "sumChiSquare": 0.0073424959804111135
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of KNO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "KOH": {
+      "coefficients": {
+        "v1": 57.41981571973633,
+        "v2": 3.804814061712957,
+        "v3": 2.622700936596359,
+        "v4": 0.010314477648705665,
+        "v5": 5202.7104805324425,
+        "v6": 10.942587422181544
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": -14.1,
+        "temperatureMaxC": 40.0,
+        "massFractionMax": 0.51861
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 4.001914,
+        "averageViscosityResidualMilliPas": 0.0282304218067849,
+        "stdViscosityResidualMilliPas": 0.10965369998472338,
+        "correlationPointCount": 50.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.6290205978660963
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of aqueous solutions of KOH",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Li2SO4": {
+      "coefficients": {
+        "v1": 42.49096031540369,
+        "v2": 2.2133335337441165,
+        "v3": 6.0640299904402735,
+        "v4": 0.00814290129030605,
+        "v5": 24.167439708767656,
+        "v6": 2.9600493860725856
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 128.58,
+        "massFractionMax": 0.2602081464959909
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.0437132533149875,
+        "averageViscosityResidualMilliPas": 0.0003702361396409804,
+        "stdViscosityResidualMilliPas": 0.013782925198226884,
+        "correlationPointCount": 179.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.03383902319858357
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Li2SO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "LiCH3CO2": {
+      "coefficients": {
+        "v1": -1.7434783466569204,
+        "v2": 13.781522800175333,
+        "v3": 7.82377158989942,
+        "v4": 0.011740789879871157,
+        "v5": 0.23734195351949053,
+        "v6": 0.2803937184679977
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 45.0,
+        "massFractionMax": 0.038964271545410156
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8971025736173821,
+        "averageViscosityResidualMilliPas": 0.00023438500273190418,
+        "stdViscosityResidualMilliPas": 0.0011176424089976043,
+        "correlationPointCount": 22.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 2.74402148913133e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of LiCH3CO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "There is an unexplained inversion in the (mass frac vs concentration) slope at 25 C."
+      ]
+    },
+    "LiCl": {
+      "coefficients": {
+        "v1": 18.617823458875108,
+        "v2": 0.7730363184831339,
+        "v3": 2.1566016613734202,
+        "v4": 0.004354452180191514,
+        "v5": 1023.4533325775749,
+        "v6": 2.3808933677927255
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": -5.0,
+        "temperatureMaxC": 100.0,
+        "massFractionMax": 0.46
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.243495952744009,
+        "averageViscosityResidualMilliPas": 0.014086254444894579,
+        "stdViscosityResidualMilliPas": 0.2060184304212045,
+        "correlationPointCount": 651.0,
+        "inconsistentPointCount": 12.0,
+        "sumChiSquare": 27.71750897694123
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of LiCl",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The viscosity of LiCl solutions at high concentration is very high, and the data is somewhat scattered.",
+        "The data from Lengyel and Rehman seems inconsistent, but both data sets have been kept in the fit, except for Rehman at m=17,8."
+      ]
+    },
+    "LiNO3": {
+      "coefficients": {
+        "v1": 15.056516325592513,
+        "v2": 1.439621591228483,
+        "v3": 1.345070418538437,
+        "v4": 0.007837365573398524,
+        "v5": 123.54676354765812,
+        "v6": 3.313537963856574
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 110.0,
+        "massFractionMax": 0.671
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.4709198350834263,
+        "averageViscosityResidualMilliPas": -0.0005194438798425405,
+        "stdViscosityResidualMilliPas": 0.03944573566009963,
+        "correlationPointCount": 104.0,
+        "inconsistentPointCount": 25.0,
+        "sumChiSquare": 0.16029256584415275
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of LiNO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data from Roy seems offset by about 0,05 mPa*s when comparing viscosity at low concentration and viscosity of water at same temperature.",
+        "The viscosity also increases much too rapidly with concentration, as shown by the apparent viscosity. No explanation is given in the original paper.",
+        "This data was therefore excluded. Mass concentrations are calculated in the Density sheet. Density data is not inconsistent."
+      ]
+    },
+    "LiOH": {
+      "coefficients": {
+        "v1": 39.02643433633118,
+        "v2": 0.8978522295007119,
+        "v3": 10.89401749767217,
+        "v4": 0.009135818727606418,
+        "v5": 2.743066066941977,
+        "v6": 3.264264041238514
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 40.0,
+        "massFractionMax": 0.1133
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.146319540229886,
+        "averageViscosityResidualMilliPas": 0.006098910588474227,
+        "stdViscosityResidualMilliPas": 0.12268306192059573,
+        "correlationPointCount": 29.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.42251044770257623
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of LiOH",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The data is very scattered."
+      ]
+    },
+    "Mg(CH3CO2)2": {
+      "coefficients": {
+        "v1": 13.623565164459306,
+        "v2": 1.4093097334985472,
+        "v3": 8.524471296507288,
+        "v4": 0.01282969242311857,
+        "v5": 1.534427113674605,
+        "v6": 0.360228729799427
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 45.0,
+        "massFractionMax": 0.04242420196533203
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9043606872364166,
+        "averageViscosityResidualMilliPas": 0.0005230613617838467,
+        "stdViscosityResidualMilliPas": 0.0018072461327601577,
+        "correlationPointCount": 22.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 7.460796041211324e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Mg(CH3CO2)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The data is noisy and may extrapolate badly."
+      ]
+    },
+    "Mg(NO3)2": {
+      "coefficients": {
+        "v1": 69.5769240055845,
+        "v2": 4.17047793905946,
+        "v3": 3.578175536221887,
+        "v4": 0.011667799675439731,
+        "v5": 13897.665265055617,
+        "v6": 20.80276898402511
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 120.0,
+        "massFractionMax": 0.72
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 5.475143188874209,
+        "averageViscosityResidualMilliPas": 0.02901659741298587,
+        "stdViscosityResidualMilliPas": 0.20888653916833755,
+        "correlationPointCount": 235.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 10.408120468975163
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Mg(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "MgCl2": {
+      "coefficients": {
+        "v1": 35.39962778595512,
+        "v2": 2.7327142899918067,
+        "v3": 3.929738277794354,
+        "v4": 0.020432081758469684,
+        "v5": -1.1196461540918556,
+        "v6": 0.14494238171532006
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 70.0,
+        "massFractionMax": 0.38555562441428853
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.648518164123827,
+        "averageViscosityResidualMilliPas": 0.0047141305284472065,
+        "stdViscosityResidualMilliPas": 0.08502700894106545,
+        "correlationPointCount": 332.0,
+        "inconsistentPointCount": 85.0,
+        "sumChiSquare": 2.400373079416819
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of MgCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data from Berek at 5.501 m is inconsistent. Data from Afzal at 0.5 M and 30 C assumed to be 0.96 mPa*s, not 1.96.",
+        "Data from Afzal excluded because many points are inconsistent."
+      ]
+    },
+    "MgSO4": {
+      "coefficients": {
+        "v1": 75.33223716079698,
+        "v2": 2.227989295505773,
+        "v3": 6.58441504882381,
+        "v4": 0.007845007615852282,
+        "v5": 1650.8445499245784,
+        "v6": 5.488234595761846
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 150.0,
+        "massFractionMax": 0.2984743118286133
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.4766424896899413,
+        "averageViscosityResidualMilliPas": 0.0025022488694749065,
+        "stdViscosityResidualMilliPas": 0.017969511570789385,
+        "correlationPointCount": 182.0,
+        "inconsistentPointCount": 11.0,
+        "sumChiSquare": 0.05958505303445627
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of MgSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data available at higher concentration in Chatterji. Including this data in the overall data set however increase the standard deviation significantly. This data is therefore regretfully excluded."
+      ]
+    },
+    "Mn(NO3)2": {
+      "coefficients": {
+        "v1": 5.598149785344055,
+        "v2": 1.9188947961035783,
+        "v3": 2.2229568918409877,
+        "v4": 0.008756284201514737,
+        "v5": -4.05763255510591,
+        "v6": 4.0172810180009515
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.3493184110355597
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.334359929430368,
+        "averageViscosityResidualMilliPas": -0.0004641246654166579,
+        "stdViscosityResidualMilliPas": 0.0012399344447226659,
+        "correlationPointCount": 6.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 8.979657366337274e-06
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Mn(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "MnCl2": {
+      "coefficients": {
+        "v1": 28.17167897162686,
+        "v2": 2.469430888112292,
+        "v3": 3.840793519068542,
+        "v4": 0.008371254450192558,
+        "v5": 7.3850467943137215,
+        "v6": 2.0696686358597187
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMin": 0.012538450622089302,
+        "massFractionMax": 0.420370153799192
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.998513915944955,
+        "averageViscosityResidualMilliPas": -0.0010878945376628052,
+        "stdViscosityResidualMilliPas": 0.007500638096790819,
+        "correlationPointCount": 14.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0007479436375184593
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of MnCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "MnSO4": {
+      "coefficients": {
+        "v1": 24.037785439266173,
+        "v2": 2.1340733312297004,
+        "v3": 6.472404055613304,
+        "v4": 0.007480813629017637,
+        "v5": 0.6739900703648753,
+        "v6": -0.5388368090547141
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 80.0,
+        "massFractionMax": 0.3629789352416992
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.0000076758747514,
+        "averageViscosityResidualMilliPas": 0.012860611136804546,
+        "stdViscosityResidualMilliPas": 0.052297290889612824,
+        "correlationPointCount": 93.0,
+        "inconsistentPointCount": 15.0,
+        "sumChiSquare": 0.2670023750136612
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of MnSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note",
+        "Deckwer data is ambiguous; he is using constant molarity concentrations at different temperatures. We assumed that he measured the concentrations",
+        "at 20 °C, and then reused the same solutions at different temperatures to measure their viscosity."
+      ]
+    },
+    "NH3": {
+      "coefficients": {
+        "v1": 214.09314969327144,
+        "v2": 8.024132934769426,
+        "v3": 6.626458257432324,
+        "v4": 0.005794295953042882,
+        "v5": 255.27303826555544,
+        "v6": 0.24308639611327304
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 19.85,
+        "temperatureMaxC": 39.85,
+        "massFractionMax": 0.19998583787420765
+      },
+      "statistics": {
+        "averageExperimentalResidual": 0.93745442794878,
+        "averageViscosityResidualMilliPas": 0.022907502333094285,
+        "stdViscosityResidualMilliPas": 0.02873319212378124,
+        "correlationPointCount": 25.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.03293315348944899
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NH3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NH4Cl": {
+      "coefficients": {
+        "v1": 12.395807058205536,
+        "v2": 1.503908058580878,
+        "v3": -1.7755949507666502,
+        "v4": 0.23470687017796346,
+        "v5": -2.759145439460265,
+        "v6": 2.8408189521515887
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 10.0,
+        "temperatureMaxC": 73.5,
+        "massFractionMax": 0.32432432432432434
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8022591767304464,
+        "averageViscosityResidualMilliPas": 0.0005460808874730577,
+        "stdViscosityResidualMilliPas": 0.0023746849045469887,
+        "correlationPointCount": 265.0,
+        "inconsistentPointCount": 9.0,
+        "sumChiSquare": 0.0015618167127324464
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NH4Cl",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NH4NO3": {
+      "coefficients": {
+        "v1": 3.528692415056423,
+        "v2": 2.5639312416786533,
+        "v3": 0.7862658965283585,
+        "v4": 0.009503283566999466,
+        "v5": 0.6500029089030888,
+        "v6": -0.4877783177464581
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.7849462365591398
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9256607797745047,
+        "averageViscosityResidualMilliPas": 0.0013046091879459819,
+        "stdViscosityResidualMilliPas": 0.011001190808456884,
+        "correlationPointCount": 277.0,
+        "inconsistentPointCount": 24.0,
+        "sumChiSquare": 0.03387468640224168
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of aqueous solutions of NH4NO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Na2C2O4": {
+      "coefficients": {
+        "v1": -6548.1289088138565,
+        "v2": 3024.3608054782667,
+        "v3": 7.439035579636732,
+        "v4": 0.0018492740818689523,
+        "v5": 258.58346411758555,
+        "v6": 0.49888941028828476
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.032416467304142944
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.1144615384615384,
+        "averageViscosityResidualMilliPas": 0.00030620416871845595,
+        "stdViscosityResidualMilliPas": 0.002553639686537327,
+        "correlationPointCount": 13.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 7.947180069212875e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Na2C2O4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data available at lower concentration in Taft"
+      ]
+    },
+    "Na2CO3": {
+      "coefficients": {
+        "v1": 27.68319968167429,
+        "v2": 1.5632404066549876,
+        "v3": 6.805294719730681,
+        "v4": 0.015077705082226067,
+        "v5": 22452.34407205742,
+        "v6": 28.2362397327323
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 90.0,
+        "massFractionMax": 0.3057851791381836
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.1996,
+        "averageViscosityResidualMilliPas": 0.025897921177576076,
+        "stdViscosityResidualMilliPas": 0.08587632803753922,
+        "correlationPointCount": 63.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.4994883567102413
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Na2CO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Molarities for Palaty interpreted as being measured at 25 C"
+      ]
+    },
+    "Sodium chromate": {
+      "coefficients": {
+        "v1": 32.976619000943465,
+        "v2": 2.3744652186854815,
+        "v3": 3.1357058978807606,
+        "v4": 0.012878563469310305,
+        "v5": 223.19009136396727,
+        "v6": 6.36521050964452
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.2,
+        "temperatureMaxC": 89.3,
+        "massFractionMax": 0.5
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.242083333333334,
+        "averageViscosityResidualMilliPas": 0.007527035910013634,
+        "stdViscosityResidualMilliPas": 0.04791713756210766,
+        "correlationPointCount": 48.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.11063394833121004
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Na2CrO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Na2HPO4": {
+      "coefficients": {
+        "v1": -70.61126263663115,
+        "v2": 0.00028432020698671397,
+        "v3": 70.81203910549642,
+        "v4": -0.01724108840146788,
+        "v5": -1.014680309456958,
+        "v6": 0.01244983580610596
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.0987
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9451333322508929,
+        "averageViscosityResidualMilliPas": 0.00022406061436420197,
+        "stdViscosityResidualMilliPas": 0.016161642375847916,
+        "correlationPointCount": 41.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.010450005700907405
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Na2HPO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Na2S2O3": {
+      "coefficients": {
+        "v1": 22.645612140735246,
+        "v2": 2.4737776522589434,
+        "v3": 3.56865484126635,
+        "v4": 0.012630185060951402,
+        "v5": 2203.195308552459,
+        "v6": 9.559373632520229
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 11.85,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.4938028723194964
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.5961423529411762,
+        "averageViscosityResidualMilliPas": -0.001246843244286804,
+        "stdViscosityResidualMilliPas": 0.111946574490156,
+        "correlationPointCount": 85.0,
+        "inconsistentPointCount": 13.0,
+        "sumChiSquare": 1.052823127903169
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Na2S2O3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The data from Kalita at higher concentration does not seem to be very accurate. The experimental apparent density at x=0.18 is lower than at x=0.14, while if the trend was maintained it should have been lower.",
+        "In no other solute can a \"s\" curve like this be seen. There is a high apparent density value at w=0, a low around w=0.1, another high around w=0.6, followed by another low around w=0.65.",
+        "The model can fit all the data, but at the cost of a significant decrease in accuracy at lower concentration. The fit has therefore been limited to w<0.5."
+      ]
+    },
+    "Na2SO3": {
+      "coefficients": {
+        "v1": 4.407811072963579e-05,
+        "v2": -2.2823304957430324,
+        "v3": 5.587140990651504,
+        "v4": 0.01462990637462109,
+        "v5": -0.25189586123307905,
+        "v6": 4.716915446416521
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 40.0,
+        "massFractionMax": 0.06034564971923828
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.8910000000000002,
+        "averageViscosityResidualMilliPas": -2.8922146615103666e-05,
+        "stdViscosityResidualMilliPas": 0.0028653383452080902,
+        "correlationPointCount": 20.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.00010674384069066543
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Na2SO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Na2SO4": {
+      "coefficients": {
+        "v1": 26.519030558821015,
+        "v2": 1.5746138886212286,
+        "v3": 3.496628456577781,
+        "v4": 0.010387955538409691,
+        "v5": 106.22528468667696,
+        "v6": 2.9737711198272256
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 150.0,
+        "massFractionMax": 0.331293819357543
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.1242020607314505,
+        "averageViscosityResidualMilliPas": 0.0009700776554867423,
+        "stdViscosityResidualMilliPas": 0.006389248132802079,
+        "correlationPointCount": 222.0,
+        "inconsistentPointCount": 3.0,
+        "sumChiSquare": 0.009230683912259556
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1",
+        "moleFraction": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Na2SO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Na3PO4": {
+      "coefficients": {
+        "v1": 25.155119950393043,
+        "v2": 0.5514610950834633,
+        "v3": 12.218826248238885,
+        "v4": 0.0023338103550497743,
+        "v5": 6965445.675424833,
+        "v6": 1.8308806953571006
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 19.95,
+        "temperatureMaxC": 49.95,
+        "massFractionMax": 0.07584
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9930926923822003,
+        "averageViscosityResidualMilliPas": 2.5505630184853777e-05,
+        "stdViscosityResidualMilliPas": 0.002559920335542589,
+        "correlationPointCount": 35.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.00022283130102802179
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of Na3PO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaBr": {
+      "coefficients": {
+        "v1": 13.029053954280025,
+        "v2": 1.7478369828933513,
+        "v3": 0.6041270087908757,
+        "v4": 0.010803695691220179,
+        "v5": 17.68074142053219,
+        "v6": 2.383059109860803
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMin": 0.001072559505701065,
+        "massFractionMax": 0.5404693235692452
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.1806579529311727,
+        "averageViscosityResidualMilliPas": -0.0017554096760332366,
+        "stdViscosityResidualMilliPas": 0.014742957600198768,
+        "correlationPointCount": 217.0,
+        "inconsistentPointCount": 12.0,
+        "sumChiSquare": 0.04761731404043618
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaBr",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Goldsack 1978 data at m=6 and 7 mol kg-1 inconsistent and excluded."
+      ]
+    },
+    "NaCH3CO2": {
+      "coefficients": {
+        "v1": 9.054470059863446,
+        "v2": 1.0242169105651542,
+        "v3": 5.118730341254289,
+        "v4": 0.020740548785478694,
+        "v5": 1.4591669567557393,
+        "v6": 2.8351353361140306
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.45593035908596297
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.793906892023078,
+        "averageViscosityResidualMilliPas": 0.007490373752444369,
+        "stdViscosityResidualMilliPas": 0.03805116473476881,
+        "correlationPointCount": 47.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.06923996018364706
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaCH3CO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Viscosity available in Kharat but source is missing!"
+      ]
+    },
+    "NaCHO2": {
+      "coefficients": {
+        "v1": 3.7183862739328966,
+        "v2": 3.72713477520443,
+        "v3": 3.7999451877321793,
+        "v4": 0.019892232296783666,
+        "v5": 2.845561234942,
+        "v6": 2.75661653053348
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.007930857000249564
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.90070630486646,
+        "averageViscosityResidualMilliPas": 4.727360918805878e-05,
+        "stdViscosityResidualMilliPas": 0.00018857437345751418,
+        "correlationPointCount": 5.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 1.5341514792790266e-07
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaCHO2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "This fit is really more an indication than anything else as the maximum available concentration is too low."
+      ]
+    },
+    "NaCl": {
+      "coefficients": {
+        "v1": 16.221788633395988,
+        "v2": 1.322930867700113,
+        "v3": 1.4848598501043067,
+        "v4": 0.007469125596573769,
+        "v5": 30.780200754057528,
+        "v6": 2.058268523225583
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 154.0,
+        "massFractionMax": 0.2644987106323242
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9383232577842755,
+        "averageViscosityResidualMilliPas": 0.0005879982004117039,
+        "stdViscosityResidualMilliPas": 0.004480291371493078,
+        "correlationPointCount": 552.0,
+        "inconsistentPointCount": 17.0,
+        "sumChiSquare": 0.01125107845598035
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaCl",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaClO3": {
+      "coefficients": {
+        "v1": 9.094376447606942,
+        "v2": 1.7563213479602073,
+        "v3": 0.7829375626577013,
+        "v4": 0.020394698995419278,
+        "v5": 1.6882692356926472,
+        "v6": 3.932462862374292
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 65.0,
+        "massFractionMax": 0.58264
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.418155183576708,
+        "averageViscosityResidualMilliPas": -0.0002813735962967996,
+        "stdViscosityResidualMilliPas": 0.018146993635408722,
+        "correlationPointCount": 46.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.01482274388079229
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaClO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaF": {
+      "coefficients": {
+        "v1": 17.68442913569751,
+        "v2": 0.01710468326679436,
+        "v3": -11.086391417416808,
+        "v4": 0.0018620666564473484,
+        "v5": 0.42269100210629673,
+        "v6": 6.188698214468718
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.038947105407714844
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 0.9744958722146392,
+        "averageViscosityResidualMilliPas": 0.0003305052896881996,
+        "stdViscosityResidualMilliPas": 0.005123098946684611,
+        "correlationPointCount": 67.0,
+        "inconsistentPointCount": 3.0,
+        "sumChiSquare": 0.0017395640869726804
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaF",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data available at lower concentration in Nightingale. Nightingale refer to his concentrations in the text as in molar, but in Table II they are labelled as in moles/1000 g.",
+        "We have assumed the text is correct."
+      ]
+    },
+    "NaH2PO4": {
+      "coefficients": {
+        "v1": 19.936413132408607,
+        "v2": 0.10317562088303123,
+        "v3": -4.310738889527542,
+        "v4": 0.002808173633555417,
+        "v5": 25365.413086570203,
+        "v6": 1.2632453720635
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.2997
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0178551436300922,
+        "averageViscosityResidualMilliPas": 0.0016182377527313785,
+        "stdViscosityResidualMilliPas": 0.006999608418230196,
+        "correlationPointCount": 53.0,
+        "inconsistentPointCount": 3.0,
+        "sumChiSquare": 0.0026865056879364197
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of NaH2PO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaHCO3": {
+      "coefficients": {
+        "v1": 31.581920709273927,
+        "v2": 0.07945325617181667,
+        "v3": -16.909625504076143,
+        "v4": 0.0013751751230388954,
+        "v5": 44188.655171811566,
+        "v6": 1.8890223550257503
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 20.0,
+        "temperatureMaxC": 30.0,
+        "massFractionMax": 0.0844564437866211
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0359166666666668,
+        "averageViscosityResidualMilliPas": 5.584092332727719e-05,
+        "stdViscosityResidualMilliPas": 0.00201728256768851,
+        "correlationPointCount": 12.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 4.4801137041515946e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of NaHCO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Molarities from Palaty 1991 interpreted as being measured at 25 C."
+      ]
+    },
+    "NaHSO4": {
+      "coefficients": {
+        "v1": 4.164731031227873,
+        "v2": 1.4688749809929167,
+        "v3": 2.2747465969688103,
+        "v4": 0.008809185313928028,
+        "v5": -3.73178073127544,
+        "v6": 4.388817917038189
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 18.0,
+        "temperatureMaxC": 18.0,
+        "massFractionMax": 0.37511989886940444
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.65157540079013,
+        "averageViscosityResidualMilliPas": 0.0003840509378768342,
+        "stdViscosityResidualMilliPas": 0.0047544464679576,
+        "correlationPointCount": 5.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 9.115652048111836e-05
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaHSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaI": {
+      "coefficients": {
+        "v1": 12.34956830187353,
+        "v2": 1.7913394450355768,
+        "v3": -0.2274243482204673,
+        "v4": 0.008405453253687738,
+        "v5": 43.30754171042728,
+        "v6": 3.1406340920920814
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 5.0,
+        "temperatureMaxC": 97.83,
+        "massFractionMax": 0.6285285773262639
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0470170702692585,
+        "averageViscosityResidualMilliPas": 0.0004961987390569501,
+        "stdViscosityResidualMilliPas": 0.022075965204606866,
+        "correlationPointCount": 166.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.08045333094229168
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaI",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Note that data from Satoh is inconsistent if using absolute viscosity, but is consistent if interpreted as relative viscosity",
+        "Data at higher pressure available in Abdulagatov"
+      ]
+    },
+    "NaNO3": {
+      "coefficients": {
+        "v1": 6.731347315314602,
+        "v2": 1.056121384659548,
+        "v3": 0.8777188914363567,
+        "v4": 0.010728528866473477,
+        "v5": 3.0565529456501643,
+        "v6": 0.9558954437782979
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 10.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.5520562488343664
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.2894004572950462,
+        "averageViscosityResidualMilliPas": 0.00011826501282564904,
+        "stdViscosityResidualMilliPas": 0.030007896906678964,
+        "correlationPointCount": 338.0,
+        "inconsistentPointCount": 2.0,
+        "sumChiSquare": 0.3034644239440326
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaNO3",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "NaOH": {
+      "coefficients": {
+        "v1": 448.4575667133749,
+        "v2": 0.008714524089831024,
+        "v3": -431.9721233469697,
+        "v4": 0.016014420204945173,
+        "v5": 104.0117386701484,
+        "v6": 4.644936844888157
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 12.5,
+        "temperatureMaxC": 70.0,
+        "massFractionMax": 0.56
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 4.227715624349563,
+        "averageViscosityResidualMilliPas": 0.01644135950368245,
+        "stdViscosityResidualMilliPas": 0.11520110736622999,
+        "correlationPointCount": 180.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 2.42421912419389
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NaOH",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Molarity from Vazquez interpreted to have been measured at 25 C"
+      ]
+    },
+    "Ni(NO3)2": {
+      "coefficients": {
+        "v1": 21.40166228210595,
+        "v2": 1.938567867721643,
+        "v3": 1.8947740796081987,
+        "v4": 0.008371254450192558,
+        "v5": 52.4652429937696,
+        "v6": 3.382086591157675
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 24.710000000000036,
+        "temperatureMaxC": 102.66000000000003,
+        "massFractionMax": 0.4222324936445574
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.0705749614328952,
+        "averageViscosityResidualMilliPas": 0.000461756981486527,
+        "stdViscosityResidualMilliPas": 0.0041499059396186404,
+        "correlationPointCount": 48.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0008196553439387315
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Ni(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Data at higher pressure and temperature available in Abdulagatov"
+      ]
+    },
+    "NiCl2": {
+      "coefficients": {
+        "v1": 59.35496749530206,
+        "v2": 3.8164962947991765,
+        "v3": 5.721134122132124,
+        "v4": 0.0087645991700653,
+        "v5": 0.4517721925749469,
+        "v6": -0.936508514878937
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 14.850000000000023,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.42427109090137344
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.7596627576083903,
+        "averageViscosityResidualMilliPas": 0.004730886775526753,
+        "stdViscosityResidualMilliPas": 0.10374068588664438,
+        "correlationPointCount": 160.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 1.714759661758052
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of NiCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "Molarity from Afzal was interpreted to have been measured at 25 C"
+      ]
+    },
+    "NiSO4": {
+      "coefficients": {
+        "v1": 26.187439990598982,
+        "v2": 1.8869958550977044,
+        "v3": 5.310825588548577,
+        "v4": 0.010251936146922552,
+        "v5": -0.3145880649372431,
+        "v6": 0.4146509395704909
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 60.0,
+        "massFractionMax": 0.35329421325111626
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 2.144464646464646,
+        "averageViscosityResidualMilliPas": -0.000867231466202948,
+        "stdViscosityResidualMilliPas": 0.023007103908915662,
+        "correlationPointCount": 99.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.05194848631819424
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of NiSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Pb(NO3)2": {
+      "coefficients": {
+        "v1": 3.9903591979261397,
+        "v2": 1.3861782845020592,
+        "v3": 1.3591320510122935,
+        "v4": 0.028370078989515126,
+        "v5": 62.50072069719481,
+        "v6": 5.340955942493105
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.375
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.1111841943627163,
+        "averageViscosityResidualMilliPas": 0.00017095757493725192,
+        "stdViscosityResidualMilliPas": 0.05982926226284431,
+        "correlationPointCount": 14.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.046534437268804685
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Pb(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Sr(NO3)2": {
+      "coefficients": {
+        "v1": 12.44922396584434,
+        "v2": 1.6545709854124402,
+        "v3": 1.0764731284220672,
+        "v4": 0.008371254450192558,
+        "v5": 7.391235736428808,
+        "v6": 2.0696686358597187
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.38836050032111075
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.4485556043211016,
+        "averageViscosityResidualMilliPas": 0.0001056247976792189,
+        "stdViscosityResidualMilliPas": 0.0009770729492971316,
+        "correlationPointCount": 7.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 5.806125474682603e-06
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Sr(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "SrCl2": {
+      "coefficients": {
+        "v1": 8.033093164383125,
+        "v2": 1.8531481252189232,
+        "v3": 1.9935822640308531,
+        "v4": 0.008486500779679695,
+        "v5": -4.985027018900927,
+        "v6": 2.8870493268760526
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 10.0,
+        "temperatureMaxC": 91.34,
+        "massFractionMax": 0.4537443855847951
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.2178257446879892,
+        "averageViscosityResidualMilliPas": -0.0013685130825816278,
+        "stdViscosityResidualMilliPas": 0.03934078423651217,
+        "correlationPointCount": 195.0,
+        "inconsistentPointCount": 2.0,
+        "sumChiSquare": 0.30061847851385143
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of SrCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "C12H22O11": {
+      "coefficients": {
+        "v1": 16.23918308188038,
+        "v2": 1.4693091093861268,
+        "v3": 3.284857828094268,
+        "v4": 0.010284575914918066,
+        "v5": 33.93894957621687,
+        "v6": 2.281724255567932
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.5066357491736149
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.4748790123456774,
+        "averageViscosityResidualMilliPas": -0.006877134614048069,
+        "stdViscosityResidualMilliPas": 0.024545619991038863,
+        "correlationPointCount": 81.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.05202989028003772
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of sucrose",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "Zn(NO3)2": {
+      "coefficients": {
+        "v1": 18.766778306828282,
+        "v2": 2.006362499615156,
+        "v3": 1.8327724122662203,
+        "v4": 0.007542948556088738,
+        "v5": 65.06125435515045,
+        "v6": 4.054907499122284
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 0.0,
+        "temperatureMaxC": 50.0,
+        "massFractionMax": 0.581922426040614
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 3.1406608852822293,
+        "averageViscosityResidualMilliPas": -0.00037996209038720317,
+        "stdViscosityResidualMilliPas": 0.03810929001510578,
+        "correlationPointCount": 222.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.32099432518986176
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "pressureMpa": "MPa",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of Zn(NO3)2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "ZnCl2": {
+      "coefficients": {
+        "v1": 12.697398182847163,
+        "v2": 2.8244611366457693,
+        "v3": 2.8195462644877436,
+        "v4": 0.008371254450192558,
+        "v5": 7.3850467943137215,
+        "v6": 2.0696686358597187
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 25.0,
+        "temperatureMaxC": 25.0,
+        "massFractionMax": 0.5195236519046876
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.914246153846154,
+        "averageViscosityResidualMilliPas": 0.004951248703101246,
+        "stdViscosityResidualMilliPas": 0.011400914237408348,
+        "correlationPointCount": 13.0,
+        "inconsistentPointCount": 0.0,
+        "sumChiSquare": 0.0018784633737443878
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s"
+      },
+      "title": "Viscosity of an aqueous solution of ZnCl2",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)"
+      ]
+    },
+    "ZnSO4": {
+      "coefficients": {
+        "v1": 13.592526274258192,
+        "v2": 1.3540038104339884,
+        "v3": 10.55591243478973,
+        "v4": 0.003603424547400792,
+        "v5": 613.2229528016497,
+        "v6": 0.1958260733918028
+      },
+      "equation": "Apparent viscosity η_app = exp((v1*w^v2 + v3) / (v4*t + 1)) / (v5*w^v6 + 1), in mPa·s. For more than one solute, w is the total solute mass fraction. Solution viscosity η = η_water^w_water * Π η_app,i^w_i.",
+      "validRange": {
+        "temperatureMinC": 15.0,
+        "temperatureMaxC": 55.0,
+        "massFractionMax": 0.3180093765258789
+      },
+      "statistics": {
+        "averageExperimentalViscosityMilliPas": 1.7448918586513114,
+        "averageViscosityResidualMilliPas": -9.725848136464241e-05,
+        "stdViscosityResidualMilliPas": 0.031078142693141693,
+        "correlationPointCount": 46.0,
+        "inconsistentPointCount": 138.0,
+        "sumChiSquare": 0.04346372802024852
+      },
+      "units": {
+        "temperatureC": "°C",
+        "massFraction": "1",
+        "molality": "mol/kg",
+        "molarity": "mol/L",
+        "viscosityMilliPas": "mPa.s",
+        "apparentViscosityExpMilliPas": "mPa.s",
+        "relativeViscosity": "1"
+      },
+      "title": "Viscosity of an aqueous solution of ZnSO4",
+      "notes": [
+        "Mixing rule: mu=Product of mui^wi",
+        "App visc model: mui=exp((v_1*wi^v_2+v_3)/(v_4*T+1))/(v_5*wi^v_6+1)",
+        "The data from Bakeev and Suryanarayana is not consistent with the data from Isono and Herz. The latter looks more self consistent and is generally",
+        "more reliable than the former, but this is not based on any statistical analysis. Therefore, the results for ZnSO4 should be used with caution."
+      ]
+    }
+  }
+}

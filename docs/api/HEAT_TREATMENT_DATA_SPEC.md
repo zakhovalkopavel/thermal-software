@@ -66,10 +66,16 @@ shared/processed/solution/
   conde2014/CaCl2.json
   zemaitis1986/NaCl.json          # A10: one file per compound
   density/                        # Laliberté, one formula per file
+
+shared/processed/solution-data/   # derived catalog (make solution-data-build)
+  compounds/<formula>.json        # experimental + approximation links
+  models/<property>/<model>.json  # all coefficients for that model
 ```
 
 `index.json` kind `solution-compound` records those compound files with a path
 relative to `heat-treatment/`, for example `../solution/conde2014/LiCl.json`.
+The compound-centric rebuild is documented in
+[`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md).
 
 Rebuild from Surya dumps: `make heat-treatment-build`
 (`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
@@ -251,4 +257,5 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `build`) |
 | Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
-| Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*`, `heat-treatment-solution-pages`, `heat-treatment-solution-ocr`, `heat-treatment-solution-datasets` |
+| Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*`, `heat-treatment-solution-pages`, `heat-treatment-solution-ocr`, `heat-treatment-solution-datasets`, `solution-data-build`, `solution-data-test` |
+| Compound-centric catalog | `make solution-data-build` → `shared/processed/solution-data/` ([`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)); sources under `solution/` and A2/A3 stay; links `solutionData` on matching compound-data entries |
