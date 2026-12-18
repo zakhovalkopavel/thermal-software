@@ -1,0 +1,84 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "conde-2014-viscosity",
+  "model": "conde-2014",
+  "content": "coefficients",
+  "properties": [
+    "viscosity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Conde2014"
+  },
+  "solutes": {
+    "CaCl2": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-viscosity",
+          "solute": "CaCl2",
+          "property": "viscosity",
+          "equation": "eta_sol=eta_H2O(theta)*exp(eta1*zeta^3.6+eta2*zeta+eta3*zeta/theta+eta4*zeta^2); zeta=xi/(1-xi)^(1/0.6)",
+          "coefficients": {
+            "eta1": -0.16931,
+            "eta2": 0.81735,
+            "eta3": 0.57423,
+            "eta4": 0.39875
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "viscosity": "Pa·s",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 12
+          }
+        }
+      ]
+    },
+    "LiCl": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-viscosity",
+          "solute": "LiCl",
+          "property": "viscosity",
+          "equation": "eta_sol=eta_H2O(theta)*exp(eta1*zeta^3.6+eta2*zeta+eta3*zeta/theta+eta4*zeta^2); zeta=xi/(1-xi)^(1/0.6)",
+          "coefficients": {
+            "eta1": 0.090481,
+            "eta2": 1.390262,
+            "eta3": 0.675875,
+            "eta4": -0.583517
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "viscosity": "Pa·s",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 12
+          }
+        }
+      ]
+    }
+  }
+}

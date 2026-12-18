@@ -10,7 +10,8 @@
 	heat-treatment-laliberte-density heat-treatment-laliberte-dataset \
 	heat-treatment-laliberte-figshare \
 	heat-treatment-solution-pages heat-treatment-solution-ocr \
-	heat-treatment-solution-datasets
+	heat-treatment-solution-datasets \
+	solution-data-build solution-data-test
 
 PAGE_OCR_BACKEND_DEFAULT := modal
 PAGE_OCR_ENGINE_DEFAULT := surya
@@ -172,3 +173,15 @@ heat-treatment-solution-datasets: ## Datasets from Surya dumps for one step [STE
 		python python src/scripts/solution_datasets.py \
 		--step $(STEP)
 	@echo "✅ → shared/processed/solution/ (only when every mapped Surya page is present)"
+
+solution-data-build: ## Compound-centric solution-data + compound-data solutionData links
+	@echo "🧪 Solution-data dataset build…"
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python src/scripts/build_solution_data.py
+	@echo "✅ → shared/processed/solution-data/ (+ compound-data links)"
+
+solution-data-test: ## Unit tests for solution-data build and linker
+	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
+		-v $(CURDIR)/shared:/app/shared \
+		python python -m pytest /app/tests/solution_data/ -q
