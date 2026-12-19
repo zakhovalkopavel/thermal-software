@@ -41,4 +41,10 @@ export const MATERIALS_SECTIONS = [
     description: 'Mix of raw materials in size fractions → chemistry, granulometry, packing, water, shrinkage',
     step: 9,
   },
+  {
+    route: 'solutions',
+    label: 'Aqueous solutions',
+    description: 'One or more salts covered by a method or measured property → activity, boiling, transport',
+    step: 14,
+  },
 ] as const;

@@ -1,7 +1,9 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import { SOLUTION_DATA_MODEL } from '../constants/solution-data-model.constants';
+import { HeatTreatmentConfidence } from '../enums/heat-treatment-confidence.enum';
 import { LaliberteDensityCoefficients } from '../types/laliberte-density-coefficients.type';
 import { SolutionDensityDataset } from '../types/solution-density-dataset.type';
+import { SolutionDensityMeasurement } from '../types/solution-density-measurement.type';
+import { SolutionDataStore } from './solution-data-store';
 
 /**
  * Laliberté–Cooper 2004 apparent specific volume and solution density.
@@ -12,6 +14,7 @@ import { SolutionDensityDataset } from '../types/solution-density-dataset.type';
  * t is °C, w is mass fraction, v_app is m³/kg, densities are kg/m³.
  * ρ_water is an input: the dataset does not store the sheet's water-density column.
  * The arithmetic does not clip to validRange.
+ * Coefficients load from compound-data → solution-data (not `solution/density/`).
  */
 export class LaliberteDensity {
   /** Printed factor in exp(scale · (t + c4)²). */
@@ -68,8 +71,8 @@ export class LaliberteDensity {
   }
 
   /**
-   * Load `shared/processed/solution/density/<formula>.json` and apply its coefficients.
-   * The file name is the printed formula, parentheses included.
+   * Load Laliberté–Cooper 2004 coefficients from solution-data and apply them.
+   * The solute id is the printed formula, parentheses included.
    */
   static densityForSolute(
     solute: string,
@@ -88,19 +91,51 @@ export class LaliberteDensity {
   }
 
   static loadDataset(solute: string): SolutionDensityDataset | undefined {
-    const file = path.join(LaliberteDensity.densityDir(), `${solute}.json`);
-    if (!fs.existsSync(file)) return undefined;
-    return JSON.parse(fs.readFileSync(file, 'utf8')) as SolutionDensityDataset;
-  }
-
-  private static densityDir(): string {
-    for (let dir = __dirname; ; dir = path.dirname(dir)) {
-      const candidate = path.join(dir, 'shared', 'processed', 'solution', 'density');
-      if (fs.existsSync(candidate)) return candidate;
-      if (path.dirname(dir) === dir) {
-        throw new Error(`solution density directory not found above ${__dirname}`);
-      }
+    const block = SolutionDataStore.soluteBlock(
+      solute,
+      'density',
+      SOLUTION_DATA_MODEL.LALIBERTE_COOPER_2004,
+    );
+    if (!block?.coefficients) return undefined;
+    const coefficients = block.coefficients as LaliberteDensityCoefficients;
+    if (
+      ![coefficients.c0, coefficients.c1, coefficients.c2, coefficients.c3, coefficients.c4]
+        .every((value) => typeof value === 'number')
+    ) {
+      return undefined;
     }
+    const range = block.validRange;
+    if (
+      !range
+      || typeof range.temperatureMinC !== 'number'
+      || typeof range.temperatureMaxC !== 'number'
+      || typeof range.massFractionMin !== 'number'
+      || typeof range.massFractionMax !== 'number'
+    ) {
+      return undefined;
+    }
+    const basisRef = block.basis?.ref ?? 'LaliberteCooper2004';
+    return {
+      format: { id: 'solution-density-dataset', version: 1 },
+      id: `laliberte-cooper-2004-${solute}`,
+      solute,
+      property: 'density',
+      equation: block.equation ?? '',
+      coefficients,
+      validRange: {
+        temperatureMinC: range.temperatureMinC,
+        temperatureMaxC: range.temperatureMaxC,
+        massFractionMin: range.massFractionMin,
+        massFractionMax: range.massFractionMax,
+      },
+      statistics: block.statistics ?? {},
+      references: block.references ?? [],
+      pages: block.pages ?? block.basis?.pages ?? [],
+      units: block.units ?? {},
+      confidence: HeatTreatmentConfidence.Fitted,
+      basis: { ref: basisRef, page: block.basis?.page },
+      rows: LaliberteDensity.measurementRows(solute),
+    };
   }
 
   static withinFit(
@@ -113,6 +148,41 @@ export class LaliberteDensity {
       && temperatureC <= range.temperatureMaxC
       && massFraction >= range.massFractionMin
       && massFraction <= range.massFractionMax;
+  }
+
+  private static measurementRows(solute: string): SolutionDensityMeasurement[] {
+    const blocks = SolutionDataStore.experimentalProperty(solute, 'density') ?? [];
+    const rows: SolutionDensityMeasurement[] = [];
+    for (const block of blocks) {
+      if (block.source !== 'laliberte-cooper-2004') continue;
+      const groups = block.groups;
+      if (!Array.isArray(groups)) continue;
+      for (const group of groups) {
+        if (!group || typeof group !== 'object') continue;
+        const massFraction = (group as { massFraction?: number }).massFraction;
+        const molality = (group as { molality?: number }).molality;
+        const points = (group as { points?: Array<Record<string, number>> }).points;
+        if (typeof massFraction !== 'number' || !Array.isArray(points)) continue;
+        for (const point of points) {
+          const temperatureC = point.temperatureC;
+          const densityKgM3 = point.density ?? point.densityKgM3;
+          if (typeof temperatureC !== 'number' || typeof densityKgM3 !== 'number') continue;
+          const row: SolutionDensityMeasurement = {
+            usedInFit: true,
+            temperatureC,
+            massFraction,
+            densityKgM3,
+            ref: '',
+          };
+          if (typeof molality === 'number') row.molality = molality;
+          if (typeof point.apparentVolumeExpM3Kg === 'number') {
+            row.apparentVolumeExpM3Kg = point.apparentVolumeExpM3Kg;
+          }
+          rows.push(row);
+        }
+      }
+    }
+    return rows;
   }
 
   private static usableFraction(massFraction: number, temperatureC: number): boolean {

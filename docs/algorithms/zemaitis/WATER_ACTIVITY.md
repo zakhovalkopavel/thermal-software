@@ -23,17 +23,17 @@ inside the published water temperature window. `P_sat,w` comes from
 `CompoundPropertyResolver`. Outside a model’s stored concentration range the
 activity is refused, and so is the boiling point.
 
-LiCl and CaCl₂ keep the Conde relative vapour pressure. A handbook `a_w` for
-those two salts, if it is later evaluated, is a second result, not a
-replacement.
+LiCl and CaCl₂ keep Conde as primary `waterActivity`. Handbook a_w (Pitzer
+1–1 or Bromley when in range) is a calculation method for that same
+`waterActivity` field when Conde is absent. It is not a separate property.
 
 ## Which model supplies `a_w`
 
 | Model | Route | Ready for a 1–1 salt with a stored range |
 |---|---|---|
-| Pitzer | `φ` from (5.53), then (2.30) or (4.50) | Yes. A 2–1 salt waits on the scaled-column check in [PITZER.md](./PITZER.md) |
-| Bromley | `φ` from (5.51), then (2.30) or (4.50) | Yes when the ionic-strength limit is stored |
-| Meissner | integral (4.48) | The formula is this one. The call stays refused while the q row has no molality bound |
+| Pitzer | `φ` from (5.53), then (2.30) via `PitzerActivity` / `ZemaitisWaterActivity` | Yes for 1–1. A 2–1 salt waits on the scaled-column check in [PITZER.md](./PITZER.md) |
+| Bromley | `φ` from (5.51), then (2.30) via `BromleyActivity` | Yes when the ionic-strength limit is stored |
+| Meissner | integral (4.48) | The formula is this one. The call stays refused (no closed form; q row often has no molality bound) |
 | Chen | none printed | Activity coefficient only. See [CHEN.md](./CHEN.md) |
 
 Equation (2.30), PDF page 627, is the natural-log form:

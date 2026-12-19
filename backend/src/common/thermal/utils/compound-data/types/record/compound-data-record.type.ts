@@ -60,4 +60,9 @@ export type CompoundDataRecord = {
    * Fluids: `sources.json` → `coolprop.dataset` → `<NAME>.json`.
    */
   coolprop?: string[];
+  /**
+   * Id of the matching `shared/processed/solution-data/compounds/<id>.json`
+   * (usually the printed formula). Set by `make solution-data-build`.
+   */
+  solutionData?: string;
 }

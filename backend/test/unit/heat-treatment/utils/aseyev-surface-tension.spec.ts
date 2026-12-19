@@ -1,10 +1,14 @@
 import { PropertyRangeFlag } from '../../../../src/modules/heat-treatment/enums/property-range-flag.enum';
 import { SolutionPropertyService } from '../../../../src/modules/heat-treatment/services/solution-property.service';
+import { SolutionSinglePropertyService } from '../../../../src/modules/heat-treatment/services/solution-single-property.service';
+import { WaterLiquidTransportService } from '../../../../src/modules/heat-treatment/services/water-liquid-transport.service';
 import { WaterSaturationPressureService } from '../../../../src/modules/heat-treatment/services/water-saturation-pressure.service';
+import { ZemaitisSolutionActivityService } from '../../../../src/modules/heat-treatment/services/zemaitis-solution-activity.service';
 import { AseyevMethodsDataset } from '../../../../src/modules/heat-treatment/utils/aseyev-methods-dataset';
 import { AseyevSurfaceTension } from '../../../../src/modules/heat-treatment/utils/aseyev-surface-tension';
 import { AseyevVaporPressure } from '../../../../src/modules/heat-treatment/utils/aseyev-vapor-pressure';
 import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
+import { SolutionDataStore } from '../../../../src/modules/heat-treatment/utils/solution-data-store';
 import {
   ASEYEV_SURFACE_TENSION_EQUATIONS,
   ASEYEV_VAPOR_PRESSURE_EQUATIONS,
@@ -40,7 +44,7 @@ describe('Aseyev surface tension and vapor pressure', () => {
     expect(AseyevVaporPressure.waterActivity(2000, 1000)).toBeUndefined();
   });
 
-  it('registers every stored group and leaves the endpoint on Conde', () => {
+  it('registers every stored group and leaves surface tension on Conde', () => {
     const surface = AseyevMethodsDataset.readSurfaceTension();
     if (surface) {
       expect(surface.equations.map((equation) => equation.id).sort())
@@ -49,14 +53,29 @@ describe('Aseyev surface tension and vapor pressure', () => {
       expect(surface).toBeUndefined();
     }
     const vapor = AseyevMethodsDataset.readVaporPressure();
-    const groups = (vapor?.tables ?? [])
-      .flatMap((table) => table.groups ?? [])
-      .map((group) => String(group.formula))
-      .sort();
+    expect(vapor).toBeDefined();
+    const groups = [
+      ...new Set(
+        (vapor?.tables ?? [])
+          .flatMap((table) => table.groups ?? [])
+          .map((group) => String(group.formula)),
+      ),
+    ].sort();
     expect(groups).toEqual([...ASEYEV_VAPOR_PRESSURE_GROUPS].sort());
 
     HeatTreatmentDataset.resetCache();
-    const service = new SolutionPropertyService(new WaterSaturationPressureService());
+    SolutionDataStore.resetCache();
+    const waterSat = new WaterSaturationPressureService();
+    const zemaitis = new ZemaitisSolutionActivityService();
+    const service = new SolutionPropertyService(
+      waterSat,
+      zemaitis,
+      new SolutionSinglePropertyService(
+        waterSat,
+        new WaterLiquidTransportService(),
+        zemaitis,
+      ),
+    );
     const calcium = service.predict({
       solute: 'CaCl2',
       massFraction: 0.2,
@@ -70,6 +89,12 @@ describe('Aseyev surface tension and vapor pressure', () => {
       pressurePa: 101325,
     });
     expect(calcium.surfaceTension.flag).toBe(PropertyRangeFlag.InRange);
-    expect(sodium.surfaceTension.flag).toBe(PropertyRangeFlag.Refused);
+    expect(sodium.surfaceTension.flag).toBe(PropertyRangeFlag.InRange);
+    expect(sodium.surfaceTension.value).toBeGreaterThan(0);
+    if (sodium.surfaceTension.message === 'measured') {
+      expect(sodium.surfaceTension.measuredNearby).toBeUndefined();
+    } else {
+      expect(sodium.surfaceTension.measuredNearby?.temperatureK).toBeDefined();
+    }
   });
 });

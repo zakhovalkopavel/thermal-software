@@ -1,15 +1,19 @@
 # Single-salt activity from Zemaitis 1986
 
-Status: coefficients stored. The property endpoint still evaluates Conde.
-These are the calculations the stored coefficients support for one salt in
-water.
+Status: coefficients in `solution-data/models/…` (linked from compound-data).
+`SolutionDataStore` loads them; `ZemaitisSolutionActivityService` feeds
+`SolutionPropertyService` (γ± always when in range; a_w/boiling when Conde
+is absent). Conde remains primary a_w for LiCl/CaCl₂.
 
 Source: Zemaitis, Clark, Rafal, and Scrivner, *Handbook of Aqueous Electrolyte
 Thermodynamics* (AIChE/DIPPR, 1986), `RefKey.Zemaitis1986`. Equation numbers
 below are the Surya formula list
 `tmp/reports/python/heat-treatment/zemaitis-1986/formulas.md`
-(`make heat-treatment-zemaitis-datasets`). Coefficients are
-`shared/processed/solution/zemaitis1986/<compound>.json`, one file per compound.
+(`make heat-treatment-zemaitis-datasets`). Promoted OCR files are
+`shared/processed/solution/zemaitis1986/<compound>.json`. Runtime coefficients
+are the merged copies under
+`shared/processed/solution-data/models/{pitzer-beta,bromley-b,meissner-q,chen-tau,pitzer-beta-derivative}/zemaitis-1986.json`,
+reached only through compound-data `solutionData`.
 
 Chapter 8 density polynomials and the partial-molal enthalpy block are in that
 formula list and have no promoted coefficient files. Solution density for the

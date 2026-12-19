@@ -4,12 +4,8 @@ import { HeatTreatmentDatasetKind } from '../enums/heat-treatment-dataset-kind.e
 import { HeatTreatmentCatalogEntryDto } from '../dto/heat-treatment-catalog-entry.dto';
 import { HeatTreatmentCatalogSummaryDto } from '../dto/heat-treatment-catalog-summary.dto';
 import { HeatTreatmentGapDto } from '../dto/heat-treatment-gap.dto';
-import { SolutionPropertyQueryDto } from '../dto/solution-property-query.dto';
-import { SolutionPropertyResultDto } from '../dto/solution-property-result.dto';
 import { HeatTreatmentCatalogService } from '../services/heat-treatment-catalog.service';
 import { HeatTreatmentGapReportService } from '../services/heat-treatment-gap-report.service';
-import { SolutionPropertyReportService } from '../services/solution-property-report.service';
-import { SolutionPropertyService } from '../services/solution-property.service';
 
 @ApiTags('heat-treatment')
 @Controller('heat-treatment')
@@ -17,8 +13,6 @@ export class HeatTreatmentController {
   constructor(
     private readonly catalog: HeatTreatmentCatalogService,
     private readonly gaps: HeatTreatmentGapReportService,
-    private readonly properties: SolutionPropertyService,
-    private readonly propertyReport: SolutionPropertyReportService,
   ) {}
 
   @Get('catalog')
@@ -47,19 +41,5 @@ export class HeatTreatmentController {
   @ApiOkResponse({ schema: { type: 'object', properties: { path: { type: 'string' } } } })
   writeGapReport(): { path: string } {
     return { path: this.gaps.writeReport() };
-  }
-
-  @Post('solution-properties')
-  @ApiOperation({ summary: 'Activity, boiling, saturation and transport; refuse outside range' })
-  @ApiOkResponse({ type: SolutionPropertyResultDto })
-  predict(@Body() query: SolutionPropertyQueryDto): SolutionPropertyResultDto {
-    return this.properties.predict(query);
-  }
-
-  @Post('solution-properties/report')
-  @ApiOperation({ summary: 'Write the property × salt coverage table under tmp/reports/heat-treatment/' })
-  @ApiOkResponse({ schema: { type: 'object', properties: { path: { type: 'string' } } } })
-  writePropertyReport(): { path: string } {
-    return { path: this.propertyReport.writeReport() };
   }
 }

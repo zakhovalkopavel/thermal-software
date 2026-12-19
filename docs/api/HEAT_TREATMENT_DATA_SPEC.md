@@ -95,10 +95,12 @@ Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
 (`PAGE=204` checks one page). Dumps: `zemaitis-1986/ocr/page-NNNN.txt`.
 `make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
 and one file per compound at `shared/processed/solution/zemaitis1986/<compound>.json`.
-Conde is the same shape at `shared/processed/solution/conde2014/LiCl.json` and
-`CaCl2.json`. The evaluator reads those two Conde files. The single-salt steps
-for the Zemaitis coefficients are [`docs/algorithms/zemaitis/README.md`](../algorithms/zemaitis/README.md).
-The evaluator does not apply the Zemaitis files.
+`make solution-data-build` merges coefficients into `solution-data/models/…`
+and sets compound-data `solutionData`. Conde stays at
+`shared/processed/solution/conde2014/LiCl.json` and `CaCl2.json` for VLE/SLE
+and transport. Runtime Zemaitis γ± / a_w load via compound-data →
+solution-data only ([`zemaitis/README.md`](../algorithms/zemaitis/README.md),
+[`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)).
 Spec: [`ZEMAITIS_PAGE_MAP.md`](../scripts/heat-treatment/ZEMAITIS_PAGE_MAP.md).
 
 **Aseyev and Matubayasi page map** (Tesseract orientation, not a dataset):
@@ -120,7 +122,7 @@ water activity, and osmotic coefficient) when the state matches. Printed
 formula results need two temperatures for one composition. The surface-tension
 and vapor-pressure evaluators are
 [`ASEYEV_SURFACE_TENSION.md`](../algorithms/ASEYEV_SURFACE_TENSION.md).
-The property endpoint stays on Conde.
+Aseyev σ / vapour-pressure evaluators are not on the property endpoint.
 
 **Laliberté 2009 workbook** (`laliberte-aqueous-dataset`): one file per formula
 or mixture under `shared/processed/solution/laliberte2009/` (`NaCl.json`,
@@ -149,7 +151,8 @@ stored: `apparentVolumeCalcM3Kg`, `densityCalcKgM3`, `densityResidualKgM3`,
 The block under “Inconsistent data not used” often lists more rows than
 “No of inconsistent”; every printed row is stored. `LaliberteDensity` evaluates
 apparent specific volume and solution density from the stored coefficients and a
-caller-supplied pure-water density. `POST /solution-properties` still uses Conde.
+caller-supplied pure-water density. The property endpoint density field still
+uses Conde when registered (not this Laliberté folder).
 
 **Wang, Magomedov, and Mohamad–Jawad conductivity.** Format
 `solution-conductivity-model`. Files:
@@ -219,9 +222,10 @@ KNO₃, Na₂CO₃, K₂CO₃, NaOH. Refractive index is not stored. Incomplete 
 | `GET` | `/heat-treatment/catalog/:kind` | entries for one format id |
 | `GET` | `/heat-treatment/gaps` | seeded gaps G1–G10 |
 | `POST` | `/heat-treatment/gaps/report` | write `tmp/reports/heat-treatment/gaps.md` |
-| `POST` | `/heat-treatment/solution-properties` | activity, boiling, saturation, transport; refuse outside range |
-| `POST` | `/heat-treatment/solution-properties/report` | property × salt coverage table |
 
+Solution property calculation is a separate API:
+[`SOLUTIONS_API_SPEC.md`](./SOLUTIONS_API_SPEC.md)
+(`POST /api/v1/solutions/properties/...`).
 The prediction chain is [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md).
 Quench simulation remains [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md).
 
@@ -253,9 +257,12 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 
 | Area | Path |
 |---|---|
-| Nest module | `backend/src/modules/heat-treatment/` (`enums/`, `types/`, `dto/`, `data/`, `services/`, `utils/`) |
+| Nest modules | `heat-treatment/` (catalog / gaps) and `solutions/` (`/api/v1/solutions`, [`SOLUTIONS_API_SPEC.md`](./SOLUTIONS_API_SPEC.md)) |
 | Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `build`) |
 | Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
+| Solution runtime | `SolutionDataStore` / `SolutionSinglePropertyService` (compound-data → solution-data) for Conde, Zemaitis, Laliberté, Magomedov, Mohamad, Wang, LiLu, Matubayasi, Aseyev — not `solution/<source>/` at runtime |
+| Zemaitis activity | utils + `ZemaitisSolutionActivityService`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md)) |
+| Model ranking | `constants/solution-property-models.constants.ts` |
 | OCR catalog | `python/src/heat_treatment_ocr/` |
 | Make | `heat-treatment-build`, `heat-treatment-laliberte-dataset`, `heat-treatment-test`, `heat-treatment-ocr-*`, `heat-treatment-solution-pages`, `heat-treatment-solution-ocr`, `heat-treatment-solution-datasets`, `solution-data-build`, `solution-data-test` |
 | Compound-centric catalog | `make solution-data-build` → `shared/processed/solution-data/` ([`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)); sources under `solution/` and A2/A3 stay; links `solutionData` on matching compound-data entries |

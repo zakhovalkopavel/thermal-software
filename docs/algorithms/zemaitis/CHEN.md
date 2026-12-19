@@ -4,16 +4,17 @@
 `property` `chenTau`, coefficients `tauMca` and `tauCam`, at 298.15 K
 (the table caption).
 
-The evaluator does not call this yet. It is a second model for the mean
-activity coefficient. The mapped pages do not print a Chen osmotic
-coefficient, so this model does not yet produce a water activity. Anhydrous
-solubility can use the activity coefficient alone;
-[SOLUBILITY.md](./SOLUBILITY.md).
+`ChenActivity` evaluates γ± from (4.87)/(4.84)/(4.85)/(4.89) and A_φ(T)
+from (4.100). The mapped pages do not print a Chen osmotic coefficient, so
+this model does not produce a water activity. Anhydrous solubility can use
+the activity coefficient alone; [SOLUBILITY.md](./SOLUBILITY.md).
+Coefficients load from compound-data → solution-data; γ± is the last
+preference after Pitzer, Bromley, and Meissner on the property endpoint.
 
 ## Coefficients
 
-`τ(ca,m)` is `tauMca` in the file (`τ_ca,m` on the summary card). `τ(m,ca)` is
-`tauCam`. \(\sigma\) and the maximum molality are stored with them.
+`τ(m,ca)` is `tauMca` in the file; `τ(ca,m)` is `tauCam` (README naming).
+\(\sigma\) and the maximum molality are stored with them.
 \(\alpha = 0.2\) (PDF page 121). The long-range closest-approach parameter is
 \(\rho = 14.9\) (PDF page 122).
 
@@ -67,11 +68,9 @@ F_{\mathrm{ma}} = F_{\mathrm{mc}} = \exp(-\alpha \tau_{m,\mathrm{ca}}).
     \bigl(\nu_c \ln f_+^{\mathrm{lc}} + \nu_a \ln f_-^{\mathrm{lc}}\bigr).
 \]
 
-The summary card on that page writes both charges as `z₋`, and its
-mole-fraction line does not match page 108. Before coding (4.84) and (4.85),
-compare the formula-list latex for those two numbers with the page image.
-The structure above is what pages 108 and 122 state cleanly. The algebraic
-body of the short-range terms is those two equations, not a reconstruction.
+The summary card on that page writes both charges as `z₋`. `ChenActivity`
+uses |z₊| on the cation line and |z₋| on the anion line, with the algebraic
+body from the README formula list (pages 108/121/122).
 
 Molal activity coefficient, equation (4.89). The card on page 122 writes `Y`;
 page 108 writes `γ`. Both are the same conversion:

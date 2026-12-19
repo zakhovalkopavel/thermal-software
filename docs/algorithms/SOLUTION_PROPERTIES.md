@@ -1,37 +1,78 @@
 # Aqueous solution properties (A1–A6)
 
-Status: implemented for registered Conde models · Plan:
+Status: Conde for LiCl/CaCl₂ VLE/SLE; Zemaitis γ± / a_w; multi-model transport
+(density / η / λ / cp / σ) via compound-data → solution-data · Plan:
 [`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md)
 
 ## Chain
 
-`POST /api/v1/heat-treatment/solution-properties` takes a solute, mass fraction
-\(\xi\), temperature and pressure. Each field of the result is `in_range` or
-`refused`. There is no guessed value outside a registered range.
+`POST /api/v1/solutions/properties` takes a solute, mass fraction
+\(\xi\), temperature and pressure. Each field of the result is always an
+object with `flag` `in_range` or `refused`. A refused field sets `value` to
+`null`. There is no guessed value outside a registered range. When the client
+does not force a `model` and solution-data holds a measurement at the same
+temperature and mass fraction, that measured value is returned in place of the
+correlation. When the main value is calculated or refused, the object also
+includes `measuredNearby`, the single closest stored point as temperature +
+concentration (`null` when none exist). `measuredNearby` is omitted when
+`value` is the measured point. The solutions API is separate from
+`/api/v1/heat-treatment`
+([`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md)).
+
+`GET /api/v1/solutions/salts` lists only salts that a method covers or that
+have a measured property. `POST /api/v1/solutions/properties/mixture` takes
+two or more of those salts. Matching mixture measurements are returned first.
+Otherwise Laliberté 2009 evaluates density, viscosity, and heat capacity when
+every salt has coefficients, and thermal conductivity uses Magomedov 1998, or
+Mohamad 2022 when Magomedov does not cover every salt. Activity, boiling, and
+saturation stay single-salt.
+
+
+Dedicated endpoints evaluate **one** property and accept an optional `model`
+id (see below).
 
 1. **Activity.** Conde relative vapour pressure \(\pi(\xi, T/T_c)\) for LiCl
-   and CaCl₂. \(T_c\) and the pure-water saturation pressure come from the
-   catalogue water vapour-pressure equation
-   (`CompoundPropertyResolver.vaporPressure`).
+   and CaCl₂ when registered. Otherwise Zemaitis a_w from Pitzer/Bromley
+   (compound-data → solution-data). Mean ionic activity γ± is always from
+   Zemaitis when coefficients exist (Pitzer → Bromley → Meissner → Chen).
+   Zemaitis is a water-activity method, not a separate result field.
+   \(T_c\) and pure-water \(P_{\mathrm{sat}}\) come from
+   `CompoundPropertyResolver.vaporPressure`.
 2. **Boiling point.** `brentq` on
-   \(\pi(\xi, T)\,P_{\mathrm{sat}}(T) - P\) inside the published water
-   temperature window.
+   \(a_w(\xi, T)\,P_{\mathrm{sat}}(T) - P\) with the same a_w source as step 1,
+   inside the published water temperature window.
 3. **Saturation.** Invert the upper envelope of the Conde crystallization
    polynomials (the solid reached first on cooling), starting where that
    envelope meets the ice line. A temperature with no root is refused.
 4. **Saturation at boiling.** `brentq` on
    \(w_{\mathrm{sat}}(T_b(w, P)) - w\). No root is reported as crystallisation
    before boiling.
-5. **Transport.** Conde density and surface tension. Viscosity, thermal
-   conductivity and heat capacity stay refused: the pure-water factor is an
-   IAPWS appendix or a figure, and those coefficients are not in the correlation.
+5. **Transport.** Ranked multi-model evaluation (same as the per-property
+   endpoints). First model that covers the solute and returns an in-range
+   value wins.
 
-NaCl, KCl, MgCl₂, nitrates, nitrites, carbonates and NaOH have no Conde model,
-so the property endpoint refuses every property for those salts. Laliberté 2004
-density coefficients for 59 solutes, including those salts, are
-`solution-density-dataset` files (`make heat-treatment-laliberte-dataset`,
-`LaliberteCooper2004`). `LaliberteDensity` evaluates that fit. The endpoint
-still calls Conde.
+## Per-property API and model selection
+
+| Method | Path | Property |
+|---|---|---|
+| `POST` | `/solutions/properties/density` | ρ |
+| `POST` | `/solutions/properties/viscosity` | η |
+| `POST` | `/solutions/properties/thermal-conductivity` | λ |
+| `POST` | `/solutions/properties/heat-capacity` | \(c_p\) |
+| `POST` | `/solutions/properties/surface-tension` | σ |
+| `POST` | `/solutions/properties/water-activity` | \(a_w\) |
+| `POST` | `/solutions/properties/mean-ionic-activity-coefficient` | γ± |
+
+Body: `solute`, `massFraction`, `temperatureK`, `pressurePa`, optional `model`
+(e.g. `laliberte-2009`, `magomedov-1998`). Ranked defaults live in
+`SOLUTION_PROPERTY_MODELS`. If `model` is set and the model does not cover the
+solute or cannot evaluate the state → **HTTP 400**. If `model` is omitted, the
+service walks the ranked list for that property.
+
+NaCl, KCl and other salts without Conde still get Zemaitis γ± and, for 1–1
+salts with a stored osmotic route, a_w and boiling. Density/η/λ/cp/σ use
+Laliberté, Magomedov, Mohamad, Matubayasi, Li & Lu, Aseyev, or Wang–Anderko
+when coefficients exist in solution-data.
 
 ## Laliberté density
 
@@ -57,55 +98,39 @@ point lies in the published window.
 
 ## Laliberté 2009 workbook
 
-The figshare workbook behind Laliberté 2009 stores updated density
-coefficients, viscosity coefficients, and heat-capacity coefficients, with the
-measurements those fits used. `make heat-treatment-laliberte-figshare` writes
-`shared/processed/solution/laliberte2009/<formula>.json` (`Laliberte2009`).
-The procedure and the NaCl check are in [`LALIBERTE_2009.md`](./LALIBERTE_2009.md).
-The property endpoint does not read those files yet.
+Density, viscosity, and heat capacity use solution-data
+`laliberte-2009` coefficients. Pure-water polynomials / Cp table are stored as
+constants/data under heat-treatment (not read from `solution/laliberte2009/` at
+runtime). Procedure: [`LALIBERTE_2009.md`](./LALIBERTE_2009.md).
 
 ## Wang–Anderko thermal conductivity
 
-Wang and Anderko, *Int. J. Thermophys.* 2012, 33, 235–258, give thermal
-conductivity of aqueous Na⁺, K⁺, Mg²⁺, Ca²⁺, Cl⁻, SO₄²⁻, HCO₃⁻, CO₃²⁻, and
-Br⁻, including seawater. The procedure and the printed coefficients are in
-[`WANG_ANDERKO_THERMAL_CONDUCTIVITY.md`](./WANG_ANDERKO_THERMAL_CONDUCTIVITY.md).
-The coefficients are `shared/processed/solution/wang2012/thermal-conductivity.json`.
-The property endpoint does not call that model.
+Wang–Anderko single-salt evaluation (fully dissociated ions; speciation in the
+dataset is `closed: false`) is available as model `wang-anderko-2012`.
+λ_H₂O comes from the catalogue liquid thermal-conductivity equation.
+Procedure: [`WANG_ANDERKO_THERMAL_CONDUCTIVITY.md`](./WANG_ANDERKO_THERMAL_CONDUCTIVITY.md).
 
 ## Magomedov and Mohamad–Jawad
 
-Магомедов, *Теплофизика высоких температур* 1998, том 36, № 1, с. 48–54, gives
-thermal conductivity of binary and multicomponent aqueous salts, with measured
-columns for the chloride and sulfate mixtures. Mohamad, Jawad, and coauthors,
-*FDMP* 2022, 18, 851–866, give an ion formula, a high-pressure system formula,
-and a viscosity pressure correction. The procedures are in
-[`MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md`](./MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md)
-and
+Magomedov formula (2) and Mohamad system formula (5) are models
+`magomedov-1998` and `mohamad-2022` on the thermal-conductivity endpoint.
+Procedures:
+[`MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md`](./MAGOMEDOV_1998_THERMAL_CONDUCTIVITY.md),
 [`MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md`](./MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md).
-The files are `shared/processed/solution/magomedov1998/` and
-`shared/processed/solution/mohamad2022/conductivity-viscosity.json`.
-The property endpoint does not call either model. Formula (2) of Magomedov
-is evaluated from the stored coefficients and checked against ten printed
-Table 3 cells. The rule, and the register of every coefficient group that
-has no closed printed result, is
+Author checkpoints:
 [`AUTHOR_CHECKPOINT_TESTS.md`](../AUTHOR_CHECKPOINT_TESTS.md).
 
-## Li & Lu surface tension
+## Li & Lu / Matubayasi / Aseyev surface tension
 
-Li and Lu, *Chem. Eng. Sci.* 2001, 56, 2879–2888, give Langmuir adsorption
-surface tension with Pitzer activities for 45 single electrolytes and two
-mixture models. The procedure is in
-[`LI_LU_2001_SURFACE_TENSION.md`](./LI_LU_2001_SURFACE_TENSION.md).
-Coefficients are `shared/processed/solution/lilu2001/coefficients.json`
-(`solution-surface-tension-model`, `LiLu2001`). The property endpoint does not
-call that model. `LiLuSurfaceTension` evaluates equations (14), (25), and (29)
-when σ_w and electrolyte activities are supplied.
+Li & Lu (`lilu-2001`) uses stored Γ∞ / K with Zemaitis γ± → \(a_{\mathrm{MX}}\)
+and Aseyev water σ. Matubayasi (`matubayasi-2013`) uses dγ/dm tables.
+Aseyev Methods (`aseyev-methods`) uses eqs (5.4)–(5.5) with \(a_w\).
 
 ## Coverage table
 
-`POST /api/v1/heat-treatment/solution-properties/report` writes
-`tmp/reports/heat-treatment/solution-property-coverage.md`
+`POST /api/v1/solutions/properties/report` writes
+`tmp/reports/solutions/solution-property-coverage.md`
+
 (property × salt × concentration range × stated uncertainty × evaluator).
 Conde does not print a numeric uncertainty for these fits, so the column is
 “not stated”. Verification examples are step D11 and are not used to change
@@ -115,14 +140,17 @@ coefficients.
 
 | Piece | Path |
 |---|---|
-| Orchestration | `backend/src/modules/heat-treatment/services/solution-property.service.ts` |
-| Water Psat | `services/water-saturation-pressure.service.ts` |
-| Formulas | `utils/conde-relative-pressure.ts`, `conde-solubility.ts`, `conde-transport.ts`, `laliberte-density.ts`, `li-lu-surface-tension.ts` |
-| 2009 workbook | `python/src/heat_treatment_data/parse_laliberte_figshare.py` |
-| OCR promotion | `python/src/heat_treatment_data/parse_conde_equilibrium.py` |
-| Zemaitis page map | `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md` |
-| Zemaitis Surya | `make heat-treatment-zemaitis-ocr` → `zemaitis-1986/ocr/page-NNNN.txt` (`PAGE=204` for one page) |
-| Zemaitis parameters | `make heat-treatment-zemaitis-datasets` → `formulas.md` and `shared/processed/solution/zemaitis1986/<compound>.json` |
-| Conde compounds | `shared/processed/solution/conde2014/LiCl.json`, `CaCl2.json` |
+| Bundle orchestration | `services/solution-property.service.ts` |
+| Per-property + model select | `services/solution-single-property.service.ts`, `constants/solution-property-models.constants.ts` |
+| Model dispatch | `utils/solution-*-model-evaluate.ts`, `utils/solution-property-model-evaluate.ts` |
+| Zemaitis activity | `services/zemaitis-solution-activity.service.ts`, `utils/solution-data-store.ts`, `utils/{bromley,meissner,pitzer,chen}-activity.ts` |
+| Water Psat / λ | `services/water-saturation-pressure.service.ts`, `water-liquid-transport.service.ts` |
+| Conde formulas | `utils/conde-relative-pressure.ts`, `conde-solubility.ts`, `conde-transport.ts` |
+| Other formulas | `utils/laliberte-2009.ts`, `laliberte-density.ts`, `li-lu-surface-tension.ts`, `matubayasi-surface-tension.ts`, `magomedov-conductivity.ts`, `mohamad-conductivity.ts`, `wang-anderko-conductivity.ts`, `aseyev-*.ts` |
+| Runtime catalog | `SolutionDataStore` / `SolutionDataCoverage`: compound-data → `shared/processed/solution-data/` |
+| Salt picker | `SolutionSaltCatalog` / `GET /solutions/salts` |
+| Mixtures | `SolutionMixturePropertyService`, Laliberté 2009 mixture rules, Magomedov (2), Mohamad (5) |
+| Measurements | `utils/solution-measurements.ts`: flatten experimental tables to SI, match \(T\)+\(\xi\), attach `measuredNearby` unless the main value is measured |
+| Source OCR / promote | `solution/<source>/` remains the promote input; `make solution-data-build` merges for runtime |
 
-The Zemaitis map is pdftotext orientation: which pages hold numbered formulas and which pages hold the tables those formulas use. `make heat-treatment-zemaitis-datasets` stores the Surya parameter tables and the formula list. The single-salt steps that use those tables — Pitzer, Bromley, Meissner, Chen, water activity, and a solubility product fixed at a known saturation molality — are written up in [`zemaitis/README.md`](./zemaitis/README.md). The evaluator does not apply them yet. Density polynomials and partial molal enthalpy from the same book are not on this chain.
+The Zemaitis map is pdftotext orientation: which pages hold numbered formulas and which pages hold the tables those formulas use. `make heat-treatment-zemaitis-datasets` stores the Surya parameter tables and the formula list; `make solution-data-build` merges them into `solution-data/models/…` and links compound-data. The single-salt steps are [`zemaitis/README.md`](./zemaitis/README.md).

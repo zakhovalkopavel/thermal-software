@@ -1,41 +1,65 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import { SOLUTION_DATA_MODEL } from '../constants/solution-data-model.constants';
 import { AseyevSurfaceTensionCoefficients } from '../types/aseyev-surface-tension-coefficients.type';
 import { AseyevVaporPressureCoefficients } from '../types/aseyev-vapor-pressure-coefficients.type';
+import { SolutionDataStore } from './solution-data-store';
 
 /**
- * Reads Aseyev coefficient files when the Surya build has written them.
- * A missing file is not a correlation: the caller refuses.
+ * Reads Aseyev Methods coefficient models from solution-data.
+ * A missing model file is not a correlation: the caller refuses.
  */
 export class AseyevMethodsDataset {
-  static solutionDir(): string {
-    for (let dir = __dirname; ; dir = path.dirname(dir)) {
-      const candidate = path.join(dir, 'shared', 'processed', 'solution');
-      if (fs.existsSync(candidate)) return candidate;
-      if (path.dirname(dir) === dir) {
-        throw new Error(`solution directory not found above ${__dirname}`);
-      }
-    }
-  }
-
-  static surfaceTensionFile(): string {
-    return path.join(AseyevMethodsDataset.solutionDir(), 'aseyev-methods', 'surface-tension-coefficients.json');
-  }
-
-  static vaporPressureFile(): string {
-    return path.join(AseyevMethodsDataset.solutionDir(), 'aseyev-methods', 'vapor-pressure-coefficients.json');
-  }
-
   static readSurfaceTension(): AseyevSurfaceTensionCoefficients | undefined {
-    return AseyevMethodsDataset.read(AseyevMethodsDataset.surfaceTensionFile());
+    const model = SolutionDataStore.loadModelFile(
+      'surfaceTension',
+      SOLUTION_DATA_MODEL.ASEYEV_METHODS,
+    );
+    if (!model?.constants || !model.equations?.length || !model.basis?.ref) {
+      return undefined;
+    }
+    const { factor, B, b, mu, Tc } = model.constants;
+    if (
+      ![factor, B, b, mu, Tc].every((value) => typeof value === 'number')
+    ) {
+      return undefined;
+    }
+    return {
+      content: 'coefficients',
+      basis: { ref: model.basis.ref },
+      equations: model.equations.map((row) => ({
+        id: row.id,
+        expression: row.expression ?? '',
+      })),
+      constants: { factor, B, b, mu, Tc },
+    };
   }
 
   static readVaporPressure(): AseyevVaporPressureCoefficients | undefined {
-    return AseyevMethodsDataset.read(AseyevMethodsDataset.vaporPressureFile());
+    const model = SolutionDataStore.loadModelFile(
+      'vaporPressure',
+      SOLUTION_DATA_MODEL.ASEYEV_METHODS,
+    );
+    if (!model?.equations?.length) return undefined;
+    return {
+      content: 'coefficients',
+      equations: model.equations.map((row) => ({ id: row.id })),
+      tables: AseyevMethodsDataset.usableTables(model.tables),
+    };
   }
 
-  private static read<T>(file: string): T | undefined {
-    if (!fs.existsSync(file)) return undefined;
-    return JSON.parse(fs.readFileSync(file, 'utf8')) as T;
+  /** Drop OCR caption rows such as `TABLES` / `(Continued)`. */
+  private static usableTables(
+    tables: AseyevVaporPressureCoefficients['tables'],
+  ): AseyevVaporPressureCoefficients['tables'] {
+    if (!tables?.length) return tables;
+    return tables.map((table) => ({
+      ...table,
+      groups: (table.groups ?? []).filter((group) => {
+        const formula = group.formula;
+        return typeof formula === 'string'
+          && formula.length > 0
+          && formula !== 'TABLES'
+          && !formula.includes('Continued');
+      }),
+    }));
   }
 }

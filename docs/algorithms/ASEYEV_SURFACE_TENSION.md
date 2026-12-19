@@ -1,11 +1,12 @@
 # Aseyev surface tension and vapor pressure
 
-Status: the evaluators read stored coefficients. Those files are written by
-`make heat-treatment-solution-datasets STEP=coefficients` after Surya
-`page-NNNN.txt` exists for the coefficient pages. Until that command
-succeeds, the files are absent and the evaluators are not given book numbers.
-`POST /api/v1/heat-treatment/solution-properties` still uses Conde for CaCl₂
-and LiCl and refuses every other salt.
+Status: `AseyevMethodsDataset` loads coefficients from solution-data
+(`models/surface-tension/aseyev-methods.json`,
+`models/vapor-pressure/aseyev-methods.json`) via `SolutionDataStore`. Source
+OCR still promotes under `solution/aseyev-methods/`; `make solution-data-build`
+merges for runtime. The property endpoint does not call these Aseyev
+evaluators (Conde σ for LiCl/CaCl₂). See
+[`SOLUTION_PROPERTIES.md`](./SOLUTION_PROPERTIES.md).
 
 Source for the formulas and the coefficient tables: G. G. Aseyev,
 *Electrolytes: Methods for Calculation of the Physicochemical Parameters of

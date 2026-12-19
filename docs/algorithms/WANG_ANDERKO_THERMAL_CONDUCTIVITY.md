@@ -4,7 +4,8 @@ Status: coefficients are
 `shared/processed/solution/wang2012/thermal-conductivity.json`
 (`solution-conductivity-model`, `WangAnderko2012`). The paper has no
 measurement table. Figures 1–8 were not digitised.
-`POST /api/v1/heat-treatment/solution-properties` does not call this model.
+Model `wang-anderko-2012` evaluates a fully dissociated single-salt form on the
+thermal-conductivity endpoint (speciation in the dataset remains `closed: false`).
 
 Source: P. Wang and A. Anderko, *Int. J. Thermophys.* **33**, 235–258 (2012),
 DOI 10.1007/s10765-012-1154-8. Local file:

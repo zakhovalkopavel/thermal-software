@@ -255,7 +255,7 @@ Stack: React 19, Vite 7, MUI 7, TanStack Query, Highcharts.
 
 | Area | Routes | Contents |
 |------|--------|----------|
-| **Materials** | `/materials/...` | Gases, other materials (phases), metals, refractories, raw materials, glasses, mineral compositions |
+| **Materials** | `/materials/...` | Gases, other materials (phases), metals, refractories, raw materials, glasses, mineral compositions, aqueous solutions |
 | **Processes** | `/processes/...` | Combustion, multilayer wall, HTC, recuperator, thermal distribution |
 | **CMS (public)** | `/about`, `/overview`, `/info/...` | Section / algorithm docs (KaTeX + Mermaid) |
 | **Admin** | `/admin` | TipTap editor, SEO, site settings |

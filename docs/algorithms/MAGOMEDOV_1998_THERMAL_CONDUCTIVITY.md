@@ -4,7 +4,7 @@ Status: coefficients are
 `shared/processed/solution/magomedov1998/coefficients.json` and the measured
 columns are `shared/processed/solution/magomedov1998/measurements.json`
 (`solution-conductivity-model`, `Magomedov1998`).
-`POST /api/v1/heat-treatment/solution-properties` does not call this model.
+Model `magomedov-1998` is called from the thermal-conductivity property endpoint.
 
 Source: У. Б. Магомедов, «Теплопроводность бинарных и многокомпонентных водных
 растворов неорганических веществ», *Теплофизика высоких температур*, 1998,

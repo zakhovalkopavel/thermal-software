@@ -9,7 +9,7 @@ import { renderApp } from '../setup/render-app';
 const UNKNOWN_PATH = '/this-route-does-not-exist';
 const ROUTE_ERROR_HEADING = 'Something went wrong';
 const ROUTE_FALLBACK_LABEL = 'Loading page';
-const EXPECTED_ROUTE_COUNT = 15;
+const EXPECTED_ROUTE_COUNT = 16;
 const ROUTE_PATHS = [...collectRoutePaths(appRoutes), UNKNOWN_PATH];
 const SETTLE_TIMEOUT_MS = 20_000;
 const API_URL = process.env.CONTRACT_API_URL ?? 'http://backend:4000/api/v1';

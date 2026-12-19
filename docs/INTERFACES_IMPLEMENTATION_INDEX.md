@@ -189,7 +189,7 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
-Heat-treatment (`backend/.../heat-treatment/`): water-salt-solutions / model params (incl. B1/B2 boiling constants, B7 digitised `q_cr1_concentration`, B8 `ms_carbon`) / cooling times / Conde property correlations and the solution-property algorithm — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md).
+Heat-treatment (`backend/.../heat-treatment/`): catalog / gaps / datasets — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions API (`backend/.../solutions/`): `GET /salts` catalogue (`SolutionSaltSummaryDto`), aqueous property endpoints, mixture `POST /properties/mixture` (Laliberté ρ/η/cp, Magomedov/Mohamad λ); `PropertyPredictionDto.value` is number or `null`; `measuredNearby` is the closest measurement unless `value` is already measured; bundle a_w is `waterActivity` only — [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md), [`zemaitis/`](./algorithms/zemaitis/README.md).
 
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)
