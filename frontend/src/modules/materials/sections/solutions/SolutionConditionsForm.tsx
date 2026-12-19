@@ -33,8 +33,9 @@ export function SolutionConditionsForm({
     >
       <Typography variant="subtitle2">Salts</Typography>
       <Typography variant="caption" color="text.secondary">
-        The picker lists salts covered by a solution method or a measured property.
+        {SOLUTIONS_UI.saltPickerHint}
       </Typography>
+      <Alert severity="info">{SOLUTIONS_UI.solubilityDisclaimer}</Alert>
       {rows.map((row, index) => (
         <Stack key={index} spacing={1}>
           <Stack direction="row" spacing={1} alignItems="flex-start">
