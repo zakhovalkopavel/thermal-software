@@ -32,7 +32,7 @@ export function SolutionsSection() {
   return (
     <CalculatorPage
       title="Aqueous solutions"
-      description="One or more salts in water. The salt list is limited to solutes covered by a method or a measured property."
+      description="One or more salts in water. The salt list is limited to solutes covered by a method or a measured property. Solubility and precipitation are not verified."
       inputsWidth="wide"
       inputs={
         <SolutionConditionsForm

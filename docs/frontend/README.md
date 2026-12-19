@@ -37,7 +37,7 @@ Each section is self-contained: it selects its own kind of material, sets condit
 | **Raw materials** | Library materials by category (oxides, silicates, clays, binders, carbides, nitrides, glasses, phosphates, …) | Select material → composition, reference properties; for mix raw materials λ_eff(T), Cp(T) at a chosen porosity |
 | **Glasses** | Glass qualities *calculated from composition* | Enter oxide composition in **wt%** or **mol%** (or start from a preset) → viscosity, fixed points, T(η) |
 | **Mineral compositions** | Mechanical mix of mineral compounds in size fractions | Build mix (material × size fraction × mass %) → chemical, granulometric, packing, water, shrinkage, phase and refractoriness analyses |
-| **Aqueous solutions** | Salts covered by a solution method or a measured property | Select one or more salts + wt%, T, P → activity, boiling, transport |
+| **Aqueous solutions** | Salts covered by a solution method or a measured property | Select one or more salts + wt%, T, P → activity, boiling, transport (solubility / precipitation not checked) |
 
 ```mermaid
 flowchart LR
