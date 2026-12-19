@@ -1,11 +1,10 @@
 # Mohamad–Jawad mineralized-water conductivity and viscosity (2022)
 
-Status: coefficients are
+Status: solution-data model `mohamad-2022` evaluates system formula (5) on
+`POST /api/v1/solutions/properties/thermal-conductivity` (and the bundle λ field).
+Source promote path remains
 `shared/processed/solution/mohamad2022/conductivity-viscosity.json`
-and the formula (5) grid is
-`shared/processed/solution/mohamad2022/checkpoints.json`
 (`solution-conductivity-model`, `MohamadJawad2022`).
-`POST /api/v1/heat-treatment/solution-properties` does not call this model.
 
 Source: D. Mohamad, M. A. Jawad, and coauthors, *Fluid Dynamics & Materials
 Processing*, 2022, vol. 18, no. 3, pp. 851–866. DOI 10.32604/fdmp.2022.019485.
@@ -276,7 +275,10 @@ The coefficient file is
 `shared/processed/solution/mohamad2022/conductivity-viscosity.json`.
 Table 4 is `shared/processed/solution/mohamad2022/checkpoints.json`.
 `python/src/heat_treatment_data/write_solution_conductivity_models.py` rewrites
-both. No evaluator reads them. Every group is `input-not-printed` in
+both. `MohamadConductivity.system` evaluates one salt; `mixture` sums
+formula (5) over several salts and is the fallback on
+`POST /solutions/properties/mixture` when Magomedov does not cover every
+salt. Every group is `input-not-printed` in
 [`AUTHOR_CHECKPOINT_TESTS.md`](../AUTHOR_CHECKPOINT_TESTS.md): formula (5)
 still needs \(\lambda^{W}(P, T)\), which is not printed. The
 property endpoint still follows [`SOLUTION_PROPERTIES.md`](./SOLUTION_PROPERTIES.md).

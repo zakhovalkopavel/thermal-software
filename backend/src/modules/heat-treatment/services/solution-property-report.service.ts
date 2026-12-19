@@ -1,24 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
-import { SOLUTION_SOURCE } from '../constants/solution-source.constants';
+import { CONDE_REPORT_PROPERTIES } from '../constants/conde-report-properties.constants';
+import { SOLUTION_DATA_MODEL } from '../constants/solution-data-model.constants';
 import { SolutionSoluteId } from '../enums/solution-solute-id.enum';
 import { SolutionPropertyCorrelation } from '../types/solution-property-correlation.type';
 import { ValueBasis } from '../types/value-basis.type';
-import { SolutionCompoundStore } from '../utils/solution-compound-store';
+import { SolutionDataStore } from '../utils/solution-data-store';
 
 /** Conde covers LiCl; the solute stays outside SOLUTION_REGISTRY (gap G10). */
 const LICL_SOLUTE = 'LiCl';
-
-const PROPERTIES = [
-  'waterActivity',
-  'solubilityBoundary',
-  'density',
-  'viscosity',
-  'thermalConductivity',
-  'heatCapacity',
-  'surfaceTension',
-] as const;
 
 const REFUSED_WITHOUT_WATER_FACTOR = new Set([
   'viscosity',
@@ -46,7 +37,7 @@ export class SolutionPropertyReportService {
     ];
     const rows = this.correlations();
     for (const solute of this.solutes()) {
-      for (const property of PROPERTIES) {
+      for (const property of CONDE_REPORT_PROPERTIES) {
         const matches = rows.filter((row) => row.solute === solute && row.property === property);
         lines.push(this.line(solute, property, matches));
       }
@@ -84,13 +75,19 @@ export class SolutionPropertyReportService {
   }
 
   private correlations(): SolutionPropertyCorrelation[] {
-    return SolutionCompoundStore.correlations(SOLUTION_SOURCE.conde2014);
+    const rows: SolutionPropertyCorrelation[] = [];
+    for (const property of CONDE_REPORT_PROPERTIES) {
+      rows.push(
+        ...SolutionDataStore.correlationsInModel(property, SOLUTION_DATA_MODEL.CONDE_2014),
+      );
+    }
+    return rows;
   }
 
   private resolveReportDir(): string {
     for (let dir = __dirname; ; dir = path.dirname(dir)) {
       const marker = path.join(dir, 'shared', 'processed', 'heat-treatment', 'index.json');
-      if (fs.existsSync(marker)) return path.join(dir, 'tmp', 'reports', 'heat-treatment');
+      if (fs.existsSync(marker)) return path.join(dir, 'tmp', 'reports', 'solutions');
       if (path.dirname(dir) === dir) {
         throw new Error(`project root not found above ${__dirname}`);
       }

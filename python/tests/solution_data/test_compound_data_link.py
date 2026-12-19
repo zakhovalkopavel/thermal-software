@@ -74,6 +74,37 @@ def test_replaces_broken_link(tmp_path: Path) -> None:
     assert len(report["linked"]) == 1
 
 
+def test_links_from_file_display_formula_when_entry_formula_missing(
+    tmp_path: Path,
+) -> None:
+    compound_data = tmp_path / "compound-data"
+    path = compound_data / "inorganic" / "Ca" / "CaCl2-calcium-chloride.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "class": "inorganic",
+                "group": "Ca",
+                "displayFormula": "CaCl2",
+                "entries": {
+                    "10043-52-4": {
+                        "compoundId": "calcium_chloride",
+                        "name": "calcium chloride",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    compounds = tmp_path / "compounds"
+    compounds.mkdir()
+    (compounds / "CaCl2.json").write_text("{}\n", encoding="utf-8")
+    report = CompoundDataLink.run(compound_data, compounds, {"CaCl2"})
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert doc["entries"]["10043-52-4"]["solutionData"] == "CaCl2"
+    assert len(report["linked"]) == 1
+
+
 def test_clears_broken_link_without_compound_file(tmp_path: Path) -> None:
     compound_data = tmp_path / "compound-data"
     path = _write_compound_file(compound_data, formula="AgClO4")

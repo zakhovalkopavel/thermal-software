@@ -1,0 +1,38 @@
+/**
+ * Laliberté 2009 workbook Cp of liquid water [kJ/(kg·K)].
+ * Copied from the figshare workbook water sheet (not read from solution/ at runtime).
+ */
+export const LALIBERTE_2009_WATER_HEAT_CAPACITY = [
+  { temperatureC: -15.0, heatCapacityKjKgK: 4.294027456829579 },
+  { temperatureC: -10.0, heatCapacityKjKgK: 4.256878595310196 },
+  { temperatureC: -5.0, heatCapacityKjKgK: 4.233579005755254 },
+  { temperatureC: 0.0, heatCapacityKjKgK: 4.21944 },
+  { temperatureC: 5.0, heatCapacityKjKgK: 4.20495 },
+  { temperatureC: 10.0, heatCapacityKjKgK: 4.19545 },
+  { temperatureC: 15.0, heatCapacityKjKgK: 4.1891 },
+  { temperatureC: 20.0, heatCapacityKjKgK: 4.1848 },
+  { temperatureC: 25.0, heatCapacityKjKgK: 4.1819 },
+  { temperatureC: 30.0, heatCapacityKjKgK: 4.18002 },
+  { temperatureC: 35.0, heatCapacityKjKgK: 4.17895 },
+  { temperatureC: 40.0, heatCapacityKjKgK: 4.178856 },
+  { temperatureC: 45.0, heatCapacityKjKgK: 4.17877 },
+  { temperatureC: 50.0, heatCapacityKjKgK: 4.17956 },
+  { temperatureC: 55.0, heatCapacityKjKgK: 4.18089 },
+  { temperatureC: 60.0, heatCapacityKjKgK: 4.18277 },
+  { temperatureC: 65.0, heatCapacityKjKgK: 4.18517 },
+  { temperatureC: 70.0, heatCapacityKjKgK: 4.1881 },
+  { temperatureC: 75.0, heatCapacityKjKgK: 4.19155 },
+  { temperatureC: 80.0, heatCapacityKjKgK: 4.19552 },
+  { temperatureC: 85.0, heatCapacityKjKgK: 4.20001 },
+  { temperatureC: 90.0, heatCapacityKjKgK: 4.20502 },
+  { temperatureC: 95.0, heatCapacityKjKgK: 4.21057 },
+  { temperatureC: 100.0, heatCapacityKjKgK: 4.21664 },
+  { temperatureC: 105.0, heatCapacityKjKgK: 4.22323 },
+  { temperatureC: 110.0, heatCapacityKjKgK: 4.23036 },
+  { temperatureC: 115.0, heatCapacityKjKgK: 4.23807 },
+  { temperatureC: 120.0, heatCapacityKjKgK: 4.24637 },
+  { temperatureC: 125.0, heatCapacityKjKgK: 4.25528 },
+  { temperatureC: 130.0, heatCapacityKjKgK: 4.26484 },
+  { temperatureC: 135.0, heatCapacityKjKgK: 4.27508 },
+  { temperatureC: 140.0, heatCapacityKjKgK: 4.28604 },
+] as const;

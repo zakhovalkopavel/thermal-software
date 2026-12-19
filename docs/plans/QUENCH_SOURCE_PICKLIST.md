@@ -29,7 +29,7 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 | A7 | Water tables in the pool: textbook appendix of thermodynamic tables (saturated water, SI) and an appendix of liquid and gas properties (both books to identify) | saturated water temperature and pressure tables; water `ρ, μ, k, cp, σ` | water-layer verification | table adapter | M | ⚪ |
 | A8 | Yaws (1999), chemical properties handbook | pure-compound data of salts (melting points, crystal data) only where needed | pure-compound properties | table adapter | L | ⚪ |
 | A9 | Table of "saturated solutions" (CSV, provenance unknown) | **nothing** | — | — | — | 🔴 rejected (§4) |
-| A10 | Zemaitis, Clark, Rafal, Scrivner (1986), Handbook of Aqueous Electrolyte Thermodynamics (AIChE/DIPPR) | numbered activity, equilibrium and density formulas paired with the parameter tables they use (Pitzer, Bromley, Meissner, Chen, derivatives, Appendix B) | `shared/processed/solution/zemaitis1986/<compound>.json` | page map is pdftotext; coefficients from Surya only | H | 🟡 one file per compound (`make heat-treatment-zemaitis-datasets`, `Zemaitis1986`); steps in `docs/algorithms/zemaitis/`; evaluator still uses Conde only |
+| A10 | Zemaitis, Clark, Rafal, Scrivner (1986), Handbook of Aqueous Electrolyte Thermodynamics (AIChE/DIPPR) | numbered activity, equilibrium and density formulas paired with the parameter tables they use (Pitzer, Bromley, Meissner, Chen, derivatives, Appendix B) | `solution/zemaitis1986/` → `solution-data/models/…` via compound-data | page map is pdftotext; coefficients from Surya only | H | 🟢 OCR + datasets + runtime γ± / a_w via `SolutionDataStore` ([`zemaitis/`](../algorithms/zemaitis/README.md)); Conde stays primary a_w for LiCl/CaCl₂ |
 
 ## 3. Pool, group B — quenching theory and experiments
 
@@ -73,7 +73,7 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 | # | Needed source | For | Why |
 |---|---|---|---|
 | U1 | Original Pitzer parameter papers: a high-temperature set for Na–Ca–Cl–SO₄ (to 250 °C) and the set used for Mg; identify the publication of the latter | water activity, boiling point | coefficients must be traced to the paper (rule 1 of the algorithm) |
-| U2 | Laliberté & Cooper (2004), Laliberté (2007), Laliberté (2009) | density, viscosity, heat capacity | 2004 density SI is `solution/density` (`LaliberteCooper2004`). The 2009 workbook (updated density, viscosity, heat capacity) is `solution/laliberte2009` (`Laliberte2009`). The property endpoint still uses Conde |
+| U2 | Laliberté & Cooper (2004), Laliberté (2007), Laliberté (2009) | density, viscosity, heat capacity | 2004 density SI is `solution/density` (`LaliberteCooper2004`). The 2009 workbook is `solution/laliberte2009` (`Laliberte2009`). Endpoint density/η/cp fields still Conde when registered |
 | U3 | Conde (2004), journal paper | citation of A1 | |
 | U4 | Melinder, secondary-fluid property tables (brines of NaCl, CaCl₂, MgCl₂) | thermal conductivity, density, viscosity, heat capacity within brine range | no other conductivity source to saturation |
 | U5 | CRC-type tables: solubility of salts versus temperature to 100 °C and above; surface tension of aqueous electrolytes; vapour pressure of saturated solutions; boiling-point elevation | solubility, surface tension | gaps G3, G5 |

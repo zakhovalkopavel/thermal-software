@@ -1,7 +1,8 @@
 # Laliberté–Cooper density (2004)
 
-Status: coefficients stored and evaluated by `LaliberteDensity`. The
-`POST /solution-properties` endpoint still evaluates Conde density.
+Status: coefficients evaluated by `LaliberteDensity` from compound-data →
+solution-data (`laliberte-cooper-2004`). The property endpoint density field
+still uses Conde when registered.
 Source: Laliberté and Cooper, *J. Chem. Eng. Data* 2004, 49, 1141–1151,
 Supporting Information Part 1 (`RefKey.LaliberteCooper2004`).
 
@@ -59,7 +60,9 @@ At \(w = 0\) the expression returns \(\rho_{\mathrm{w}}\). A mass fraction of
 
 `LaliberteDensity.apparentSpecificVolume` and `LaliberteDensity.density`
 implement these two expressions.
-`LaliberteDensity.densityForSolute` loads `shared/processed/solution/density/<formula>.json`.
+`LaliberteDensity.densityForSolute` / `loadDataset` read
+`solution-data/models/density/laliberte-cooper-2004.json` via
+`SolutionDataStore` (not `solution/density/`).
 
 The arithmetic does not clip to `validRange`. `LaliberteDensity.withinFit`
 reports whether \((w, t)\) lies in the published window. Outside that window the

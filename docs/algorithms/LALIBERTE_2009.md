@@ -1,9 +1,10 @@
 # Laliberté aqueous solutions (2009)
 
-Status: measurements and coefficients stored. `LaliberteDensity` still evaluates
-the 2004 density fit. `POST /solution-properties` still uses Conde.
-Source: Laliberté, *J. Chem. Eng. Data* 2009, 54, 1725–1733
-(`RefKey.Laliberte2009`). The workbook set is the supporting dataset on
+Status: evaluated via solution-data model `laliberte-2009` on the density /
+viscosity / heat-capacity endpoints (and the bundle transport fields). Pure-water
+polynomials live in heat-treatment constants/data — runtime does not read
+`solution/laliberte2009/`. Source: Laliberté, *J. Chem. Eng. Data* 2009, 54,
+1725–1733 (`RefKey.Laliberte2009`). The workbook set is the supporting dataset on
 figshare (article 2850472, file 4548211).
 
 `make heat-treatment-laliberte-figshare` writes one file per solute or mixture
@@ -163,3 +164,6 @@ solution values. The average cell is kept as printed.
 | Command | `python/src/scripts/extract_laliberte_figshare.py` |
 | Make | `make heat-treatment-laliberte-figshare` |
 | Files | `shared/processed/solution/laliberte2009/` |
+| Single-salt evaluator | `backend/src/modules/heat-treatment/utils/laliberte-2009.ts` |
+| Mixture evaluator | `backend/src/modules/heat-treatment/utils/laliberte-2009-mixture.ts` |
+| Mixture route | `POST /api/v1/solutions/properties/mixture` |

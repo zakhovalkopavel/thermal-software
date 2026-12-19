@@ -20,6 +20,12 @@ export class SolutionPropertyResultDto {
   @ApiProperty({ type: PropertyPredictionDto })
   waterActivity!: PropertyPredictionDto;
 
+  @ApiProperty({
+    type: PropertyPredictionDto,
+    description: 'Zemaitis mean ionic activity coefficient γ± from solution-data',
+  })
+  meanIonicActivityCoefficient!: PropertyPredictionDto;
+
   @ApiProperty({ type: PropertyPredictionDto })
   boilingTemperature!: PropertyPredictionDto;
 

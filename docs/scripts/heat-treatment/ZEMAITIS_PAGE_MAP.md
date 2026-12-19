@@ -39,15 +39,19 @@ make heat-treatment-zemaitis-datasets
 Parameter rows go to `shared/processed/solution/zemaitis1986/<compound>.json`,
 one file per compound, `source` `Zemaitis1986`. Properties are `pitzerBeta`,
 `pitzerBetaDerivative`, `bromleyB`, `bromleyIon`, `meissnerQ`, and `chenTau`.
-The solution-property evaluator still reads only the Conde `waterActivity`
-files. Scaled Pitzer columns are stored as printed. A Bromley row whose OCR
-line has no column heading does not get an ionic-strength limit. Meissner
-`q` keeps the printed maximum-I letter. Guggenheim's multi-column β table,
-Criss–Cobble, and Appendix B are not in those files.
+`make solution-data-build` merges those rows into
+`shared/processed/solution-data/models/…` and links compound-data
+(`solutionData`). Runtime loads only through that path
+(`SolutionDataStore`) — not the `solution/zemaitis1986/` tree. Scaled Pitzer
+columns are stored as printed. A Bromley row whose OCR line has no column
+heading does not get an ionic-strength limit. Meissner `q` keeps the printed
+maximum-I letter. Guggenheim's multi-column β table, Criss–Cobble, and
+Appendix B are not in those files.
 
-The single-salt calculations that use the stored parameters are
+The single-salt calculations are
 [`docs/algorithms/zemaitis/README.md`](../../algorithms/zemaitis/README.md).
-The evaluator does not call them yet.
+`SolutionPropertyService` returns γ± and uses Zemaitis a_w/boiling when Conde
+is absent.
 
 ## What is paired
 

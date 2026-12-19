@@ -3,10 +3,12 @@
 **Source:** `Zemaitis1986`, PDF pages 92–93, 110, and 118 (summary). Parameters:
 `property` `meissnerQ`.
 
-The evaluator does not call this yet. The q value is the 25 °C parameter.
-Equation (4.96) is the temperature rule the book gives for that parameter.
-Bromley’s temperature step uses the companion equation (4.94), not a second
-copy of this fit.
+`MeissnerActivity` evaluates Γ° / γ± from (4.46) and q(t) from (4.96).
+Bromley’s temperature step uses (4.94) via `shiftReducedActivity`.
+`meanActivityForSolute` stays refused while `concentrationMax` is 0.
+The Gibbs–Duhem a_w integral has no closed form and is not evaluated.
+Coefficients load from compound-data → solution-data; γ± feeds the property
+endpoint when earlier models (Pitzer/Bromley) are unavailable.
 
 ## Coefficients
 

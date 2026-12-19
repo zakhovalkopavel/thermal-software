@@ -8,8 +8,11 @@
 `solution-phase-equilibrium/`).
 
 Rebuilds a compound-centric view of aqueous solution measurements and model
-coefficients. Runtime evaluators still read the source trees under `solution/`
-until they are switched over.
+coefficients. Runtime loaders (`SolutionDataStore`) resolve **all** solution
+coefficients through **compound-data** (`solutionData` →
+`solution-data/compounds/…` → `models/…`), including Conde, Zemaitis,
+Laliberté–Cooper 2004, and Aseyev Methods. They do **not** read
+`shared/processed/solution/<source>/` trees.
 
 ## Layout
 
@@ -65,14 +68,17 @@ map.
 ## Compound-data link
 
 After writing `solution-data/`, the build walks
-`shared/processed/compound-data/{inorganic,organic}/**/*.json`. For each entry
-whose `formula` matches a solution-data compound id:
+`shared/processed/compound-data/{inorganic,organic}/**/*.json`. For each entry,
+the match key is `entry.formula`, or the file `displayFormula` when the entry
+has no formula (e.g. CaCl₂):
 
 - if `solutionData` already points at an existing
   `solution-data/compounds/<id>.json` → **leave it unchanged**
-- otherwise set `solutionData` to that formula id
+- otherwise set `solutionData` to that formula id when a compound file exists
 
-Reports: `tmp/reports/python/solution-data/build-summary.json` and
+`SolutionDataStore` prefers `solutionData` and falls back to the request
+formula when `compounds/<formula>.json` exists. Reports:
+`tmp/reports/python/solution-data/build-summary.json` and
 `compound-data-link.json`.
 
 ## Scripts

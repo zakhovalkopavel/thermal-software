@@ -2,11 +2,13 @@
 
 **Source:** `Zemaitis1986`, PDF pages 267 and 270–271. The activity coefficient
 and, for a hydrate, the water activity come from the single-salt models in
-this directory.
+this directory (runtime: compound-data → solution-data).
 
 This is the handbook’s saturation step for a salt that has no Conde
-solubility polynomial. It does not read Appendix B. The Gibbs-energy route,
-equations (3.9) and (3.15), needs that table, and the table was not promoted.
+solubility polynomial. It is **not** wired into `SolutionPropertyService` yet
+(Conde SLE branches remain the saturation field). It does not read Appendix B.
+The Gibbs-energy route, equations (3.9) and (3.15), needs that table, and the
+table was not promoted.
 
 ## Fix `K_sp` at one known point
 

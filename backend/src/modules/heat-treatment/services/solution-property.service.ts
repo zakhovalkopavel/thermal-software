@@ -1,63 +1,108 @@
 import { Injectable } from '@nestjs/common';
 import { brentq } from '../../../common/utils/root-finding';
-import { SOLUTION_SOURCE } from '../constants/solution-source.constants';
+import { SOLUTION_DATA_MODEL } from '../constants/solution-data-model.constants';
 import { HeatTreatmentConfidence } from '../enums/heat-treatment-confidence.enum';
 import { PropertyRangeFlag } from '../enums/property-range-flag.enum';
 import { SOLUTION_PROPERTY } from '../constants/solution-property.constants';
 import { PropertyPrediction } from '../types/property-prediction.type';
 import { SolubilityBranch } from '../types/solubility-branch.type';
 import { SolutionPropertyCorrelation } from '../types/solution-property-correlation.type';
+import { SolutionPropertyQuery } from '../types/solution-property-query.type';
 import { SolutionPropertyResult } from '../types/solution-property-result.type';
 import { ValueBasis } from '../types/value-basis.type';
+import { SolutionSelectablePropertyId } from '../enums/solution-selectable-property.enum';
 import { CondeRelativePressure } from '../utils/conde-relative-pressure';
 import { CondeSolubility } from '../utils/conde-solubility';
-import { CondeTransport } from '../utils/conde-transport';
-import { SolutionCompoundStore } from '../utils/solution-compound-store';
+import { CondeSolubilityBranch } from '../utils/conde-solubility-branch';
+import { SolutionDataStore } from '../utils/solution-data-store';
+import { SolutionMeasurements } from '../utils/solution-measurements';
+import { SolutionSinglePropertyService } from './solution-single-property.service';
 import { WaterSaturationPressureService } from './water-saturation-pressure.service';
-
-export type SolutionPropertyQuery = {
-  solute: string;
-  massFraction: number;
-  temperatureK: number;
-  pressurePa: number;
-};
-
-const MISSING_WATER_AUXILIARY =
-  'Pure-water factor is an IAPWS appendix or a figure; those coefficients are not in the registered correlation';
+import { ZemaitisSolutionActivityService } from './zemaitis-solution-activity.service';
 
 /**
  * Activity → boiling point → saturation → transport.
- * Outside a registered range, or with no registered model, the property is refused.
+ * Conde when registered; Zemaitis γ± / a_w from compound-data → solution-data.
+ * Transport fields use ranked multi-model evaluation.
  */
 @Injectable()
 export class SolutionPropertyService {
-  constructor(private readonly water: WaterSaturationPressureService) {}
+  constructor(
+    private readonly water: WaterSaturationPressureService,
+    private readonly zemaitis: ZemaitisSolutionActivityService,
+    private readonly single: SolutionSinglePropertyService,
+  ) {}
 
   predict(query: SolutionPropertyQuery): SolutionPropertyResult {
     const { solute, massFraction, temperatureK, pressurePa } = query;
+    const condeActivity = this.condeActivity(solute, massFraction, temperatureK);
+    const zemaitisActivity = this.zemaitis.primaryWaterActivity(
+      solute,
+      massFraction,
+      temperatureK,
+    );
+    const waterActivity = condeActivity.flag === PropertyRangeFlag.InRange
+      ? condeActivity
+      : zemaitisActivity;
     return {
       solute,
       massFraction,
       temperatureK,
       pressurePa,
-      waterActivity: this.activity(solute, massFraction, temperatureK),
-      boilingTemperature: this.boiling(solute, massFraction, pressurePa),
-      saturationConcentration: this.saturation(solute, temperatureK),
-      boilingSaturation: this.boilingSaturation(solute, pressurePa),
-      density: this.transport(solute, 'density', massFraction, temperatureK),
-      viscosity: this.missingWater(solute, 'viscosity'),
-      thermalConductivity: this.missingWater(solute, 'thermalConductivity'),
-      heatCapacity: this.missingWater(solute, 'heatCapacity'),
-      surfaceTension: this.transport(solute, 'surfaceTension', massFraction, temperatureK),
+      waterActivity: SolutionMeasurements.complete(
+        'waterActivity',
+        query,
+        waterActivity,
+        true,
+      ),
+      meanIonicActivityCoefficient: SolutionMeasurements.complete(
+        'meanIonicActivityCoefficient',
+        query,
+        this.zemaitis.primaryMeanActivity(solute, massFraction, temperatureK),
+        true,
+      ),
+      boilingTemperature: SolutionMeasurements.complete(
+        'boilingTemperature',
+        query,
+        this.boiling(solute, massFraction, pressurePa),
+        false,
+      ),
+      saturationConcentration: SolutionMeasurements.complete(
+        'saturationConcentration',
+        query,
+        this.saturation(solute, temperatureK),
+        false,
+      ),
+      boilingSaturation: SolutionMeasurements.complete(
+        'boilingSaturation',
+        query,
+        this.boilingSaturation(solute, pressurePa),
+        false,
+      ),
+      density: this.singleField(SolutionSelectablePropertyId.Density, query),
+      viscosity: this.singleField(SolutionSelectablePropertyId.Viscosity, query),
+      thermalConductivity: this.singleField(
+        SolutionSelectablePropertyId.ThermalConductivity,
+        query,
+      ),
+      heatCapacity: this.singleField(SolutionSelectablePropertyId.HeatCapacity, query),
+      surfaceTension: this.singleField(SolutionSelectablePropertyId.SurfaceTension, query),
     };
   }
 
-  private activity(solute: string, xi: number, temperatureK: number): PropertyPrediction {
+  private singleField(
+    property: SolutionSelectablePropertyId,
+    query: SolutionPropertyQuery,
+  ): PropertyPrediction {
+    return this.single.evaluate(property, query).result;
+  }
+
+  private condeActivity(solute: string, xi: number, temperatureK: number): PropertyPrediction {
     const correlation = this.correlation(solute, 'waterActivity');
     const pi = correlation?.coefficients.pi;
     const tc = this.water.criticalTemperature();
     if (!correlation || !Array.isArray(pi) || tc === undefined) {
-      return this.refused('No registered water-activity model');
+      return this.refused('No registered Conde water-activity model');
     }
     if (!this.concentrationAllowed(correlation, xi) || !this.waterTemperatureAllowed(temperatureK)) {
       return this.refused('Outside the registered concentration or water-temperature range', correlation);
@@ -66,7 +111,7 @@ export class SolutionPropertyService {
     if (!Number.isFinite(value) || value <= 0 || value > 1) {
       return this.refused('Activity left the physical interval (0, 1]', correlation);
     }
-    return this.ready(value, '1', correlation);
+    return this.ready(value, '1', correlation, 'conde');
   }
 
   private boiling(solute: string, xi: number, pressurePa: number): PropertyPrediction {
@@ -88,6 +133,7 @@ export class SolutionPropertyService {
       ref: hit.ref,
       page: hit.page,
       confidence: HeatTreatmentConfidence.Fitted,
+      measuredNearby: null,
     };
   }
 
@@ -108,45 +154,21 @@ export class SolutionPropertyService {
     return this.ready(root, '1', correlation);
   }
 
-  private transport(
-    solute: string,
-    property: 'density' | 'surfaceTension',
-    xi: number,
-    temperatureK: number,
-  ): PropertyPrediction {
-    const correlation = this.correlation(solute, property);
-    const tc = this.water.criticalTemperature();
-    if (!correlation || tc === undefined) return this.refused('No registered correlation');
-    if (!this.concentrationAllowed(correlation, xi) || !this.waterTemperatureAllowed(temperatureK)) {
-      return this.refused('Outside the registered concentration or water-temperature range', correlation);
-    }
-    const theta = temperatureK / tc;
-    const value = property === 'density'
-      ? CondeTransport.density(xi, theta, correlation)
-      : CondeTransport.surfaceTension(xi, theta, correlation);
-    if (value === undefined || !Number.isFinite(value) || value <= 0) {
-      return this.refused('Correlation did not return a positive value', correlation);
-    }
-    const unit = property === 'density' ? 'kg/m3' : 'N/m';
-    return this.ready(value, unit, correlation);
-  }
-
-  private missingWater(solute: string, property: string): PropertyPrediction {
-    const correlation = this.correlation(solute, property);
-    if (!correlation) return this.refused('No registered correlation');
-    return this.refused(MISSING_WATER_AUXILIARY, correlation);
-  }
-
   private boilingTemperature(
     solute: string,
     xi: number,
     pressurePa: number,
   ): number | undefined {
-    const correlation = this.correlation(solute, 'waterActivity');
-    const pi = correlation?.coefficients.pi;
     const tc = this.water.criticalTemperature();
-    if (!correlation || !Array.isArray(pi) || tc === undefined || !(pressurePa > 0)) return undefined;
-    if (!this.concentrationAllowed(correlation, xi)) return undefined;
+    if (tc === undefined || !(pressurePa > 0)) return undefined;
+    const conde = this.correlation(solute, 'waterActivity');
+    const pi = conde?.coefficients.pi;
+    const useConde = !!conde && Array.isArray(pi) && this.concentrationAllowed(conde, xi);
+    if (!useConde) {
+      // Zemaitis a_w path: still require a finite activity at mid-window probe
+      const probe = this.zemaitis.waterActivityValue(solute, xi, tc * 0.5);
+      if (probe === undefined) return undefined;
+    }
     const psat = this.water.saturationPressure(tc * 0.5);
     const lo = psat.validity.min;
     const hi = psat.validity.max;
@@ -154,7 +176,10 @@ export class SolutionPropertyService {
     const residual = (temperatureK: number): number => {
       const pressure = this.water.saturationPressure(temperatureK);
       if (!pressure.validity.inRange || !Number.isFinite(pressure.value)) return Number.NaN;
-      const activity = CondeRelativePressure.activity(xi, temperatureK / tc, pi);
+      const activity = useConde
+        ? CondeRelativePressure.activity(xi, temperatureK / tc, pi as number[])
+        : this.zemaitis.waterActivityValue(solute, xi, temperatureK);
+      if (activity === undefined || !Number.isFinite(activity)) return Number.NaN;
       return activity * pressure.value - pressurePa;
     };
     return this.signChangeRoot(residual, lo, hi);
@@ -169,18 +194,21 @@ export class SolutionPropertyService {
   }
 
   private correlation(solute: string, property: string): SolutionPropertyCorrelation | undefined {
-    return this.correlations().find((row) => row.solute === solute && row.property === property);
+    return SolutionDataStore.correlation(
+      solute,
+      property,
+      SOLUTION_DATA_MODEL.CONDE_2014,
+    );
   }
 
   private branches(solute: string): SolubilityBranch[] {
-    return this.correlations()
-      .filter((row) => row.solute === solute && row.property === 'solubilityBoundary')
-      .map((row) => SolutionPropertyService.toBranch(row))
+    return SolutionDataStore.correlations(
+      solute,
+      'solubilityBoundary',
+      SOLUTION_DATA_MODEL.CONDE_2014,
+    )
+      .map((row) => CondeSolubilityBranch.fromCorrelation(row))
       .filter((row): row is SolubilityBranch => row !== undefined);
-  }
-
-  private correlations(): SolutionPropertyCorrelation[] {
-    return SolutionCompoundStore.correlations(SOLUTION_SOURCE.conde2014);
   }
 
   private concentrationAllowed(correlation: SolutionPropertyCorrelation, xi: number): boolean {
@@ -219,6 +247,7 @@ export class SolutionPropertyService {
     value: number,
     unit: string,
     correlation: SolutionPropertyCorrelation | undefined,
+    model?: string,
   ): PropertyPrediction {
     const basis = correlation ? SolutionPropertyService.literature(correlation.basis) : {};
     return {
@@ -228,6 +257,8 @@ export class SolutionPropertyService {
       ref: basis.ref,
       page: basis.page,
       confidence: correlation?.confidence ?? HeatTreatmentConfidence.Fitted,
+      message: model ? `model=${model}` : undefined,
+      measuredNearby: null,
     };
   }
 
@@ -238,39 +269,16 @@ export class SolutionPropertyService {
     const basis = correlation ? SolutionPropertyService.literature(correlation.basis) : {};
     return {
       flag: PropertyRangeFlag.Refused,
+      value: null,
       ref: basis.ref,
       page: basis.page,
       message,
+      measuredNearby: null,
     };
   }
 
   private static literature(basis: ValueBasis): { ref?: string; page?: number } {
     if ('ref' in basis) return { ref: basis.ref, page: basis.page };
     return {};
-  }
-
-  private static toBranch(row: SolutionPropertyCorrelation): SolubilityBranch | undefined {
-    const aux = row.auxiliaries;
-    const coefficients = row.coefficients.A;
-    if (!aux || !Array.isArray(coefficients)) return undefined;
-    const form = aux.form;
-    const solid = aux.solid;
-    const order = aux.order;
-    if (
-      (form !== 'polynomial' && form !== 'licl-ice' && form !== 'cacl2-ice')
-      || typeof solid !== 'string'
-      || typeof order !== 'number'
-    ) {
-      return undefined;
-    }
-    return {
-      solid,
-      order,
-      ice: aux.ice === true,
-      form,
-      coefficients,
-      ref: SolutionPropertyService.literature(row.basis).ref ?? '',
-      page: SolutionPropertyService.literature(row.basis).page,
-    };
   }
 }

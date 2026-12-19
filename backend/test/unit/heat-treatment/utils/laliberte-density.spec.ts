@@ -30,13 +30,13 @@ describe('LaliberteDensity', () => {
     expect(LaliberteDensity.density(0.1, 25, 0, ALCL3)).toBeUndefined();
   });
 
-  it('loads the promoted AlCl3 dataset and evaluates its first row', () => {
+  it('loads AlCl3 coefficients from solution-data and evaluates the first row', () => {
     const dataset = LaliberteDensity.loadDataset('AlCl3') as SolutionDensityDataset;
     const row = dataset.rows[0];
     expect(dataset.coefficients.c0).toBe(221.6811);
     expect(dataset.basis.ref).toBe('LaliberteCooper2004');
     expect(row.densityKgM3).toBe(999.5);
-    expect(row.apparentVolumeExpM3Kg).toBe(-6.4e-05);
+    expect(row.massFraction).toBe(0.0023);
     expect(row).not.toHaveProperty('densityCalcKgM3');
     expect(row).not.toHaveProperty('waterDensityKgM3');
     expect(LaliberteDensity.withinFit(dataset, row.massFraction, row.temperatureC)).toBe(true);

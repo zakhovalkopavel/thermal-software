@@ -51,11 +51,14 @@ class CompoundDataLink:
             if not isinstance(entries, dict):
                 continue
             changed = False
+            display_formula = doc.get("displayFormula")
             for entry_key, entry in entries.items():
                 if not isinstance(entry, dict):
                     continue
                 existing = entry.get("solutionData")
                 formula = entry.get("formula")
+                if not isinstance(formula, str) or not formula:
+                    formula = display_formula if isinstance(display_formula, str) else None
                 existing_valid = (
                     isinstance(existing, str)
                     and existing

@@ -3,7 +3,8 @@
 Status: coefficients are
 `shared/processed/solution/lilu2001/coefficients.json`
 (`solution-surface-tension-model`, `LiLu2001`).
-`POST /api/v1/heat-treatment/solution-properties` does not call this model.
+Model `lilu-2001` is available on the surface-tension property endpoint (needs
+Zemaitis γ± → \(a_{\mathrm{MX}}\) and water σ).
 
 Source: Z. Li and B. C.-Y. Lu, *Chem. Eng. Sci.* **56**, 2879–2888 (2001),
 DOI 10.1016/S0009-2509(00)00525-X. Local file:

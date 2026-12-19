@@ -1,0 +1,95 @@
+# Solutions API Specification
+
+**Base path:** `/api/v1/solutions`  
+**Controller:** `SolutionsController` (`backend/src/modules/solutions/`)  
+**Swagger UI:** `http://localhost/api/docs`  
+**Tag:** `solutions`
+
+Aqueous electrolyte properties are a separate API from heat-treatment catalog / gaps
+(`/api/v1/heat-treatment/...`). Algorithms:
+[`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md).
+
+---
+
+## Endpoints Overview
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/salts` | Salts covered by a method or a measured property |
+| POST | `/properties` | Bundle: a_w, γ±, boiling, saturation, transport |
+| POST | `/properties/mixture` | Two or more salts: measurements, else Laliberté ρ/η/cp and Magomedov/Mohamad λ |
+| POST | `/properties/density` | ρ; optional `model`; ranked default |
+| POST | `/properties/viscosity` | η; optional `model` |
+| POST | `/properties/thermal-conductivity` | λ; optional `model` |
+| POST | `/properties/heat-capacity` | \(c_p\); optional `model` |
+| POST | `/properties/surface-tension` | σ; optional `model` |
+| POST | `/properties/water-activity` | \(a_w\); optional `model` |
+| POST | `/properties/mean-ionic-activity-coefficient` | γ± |
+| POST | `/properties/report` | Coverage table under `tmp/reports/solutions/` |
+
+---
+
+## Request body
+
+Bundle and per-property calls share:
+
+| Field | Meaning |
+|---|---|
+| `solute` | Conventional formula (`NaCl`, `CaCl2`, …) |
+| `massFraction` | Salt mass fraction \(0 \le \xi < 1\) |
+| `temperatureK` | Temperature [K] |
+| `pressurePa` | Absolute pressure [Pa] |
+| `model` | Optional. Per-property calls only. Force a model id (`laliberte-2009`, `conde-2014`, …). Unavailable → **HTTP 400**. Omitted → ranked default in `SOLUTION_PROPERTY_MODELS`. |
+
+Every property field is always an object. A refused property has `flag: refused`
+and `value: null`. There is no guessed value outside a registered range.
+When `model` is omitted and a stored measurement matches the requested
+temperature and mass fraction, that measured SI value is returned instead of
+the correlation (`confidence: measured`). When the main `value` is not that
+measurement, the object also carries `measuredNearby`: the single closest
+stored measurement as `{ temperatureK, massFraction, value, unit, source }`,
+or `null` when none exist. `measuredNearby` is omitted when `value` is
+already measured.
+
+---
+
+## Bundle response
+
+`POST /properties` returns `SolutionPropertyResultDto`: `waterActivity`,
+`meanIonicActivityCoefficient`, `boilingTemperature`,
+`saturationConcentration`, `boilingSaturation`, `density`, `viscosity`,
+`thermalConductivity`, `heatCapacity`, `surfaceTension`. Transport fields use
+the same ranked multi-model evaluation as the per-property routes.
+
+---
+
+## Per-property response
+
+`SolutionSinglePropertyResultDto`: echo of the state, `property`, selected
+`model`, `availableModels`, and `result` (`PropertyPredictionDto`).
+`result.value` is a number or `null`. When `result.value` is not measured,
+`result.measuredNearby` is one closest measurement object, or `null`.
+
+---
+
+## Salt catalogue
+
+`GET /salts` returns `SolutionSaltSummaryDto[]`: `formula`, `name`,
+`hasMeasured`, `models`, `properties`. A salt is listed only when
+solution-data has a method coefficient set or a measured property for that
+formula. The full compound catalogue is not the picker source. Mixtures,
+acids, and non-salt solutes are omitted.
+
+---
+
+## Mixture request
+
+`POST /properties/mixture` body: `components` (`[{ solute, massFraction }]`,
+at least two distinct catalogue salts), `temperatureK`, `pressurePa`. Salt
+mass fractions must sum to less than 1. A stored mixture measurement is
+returned when every component mass percent and the temperature match.
+Otherwise density, viscosity, and heat capacity use the Laliberté 2009
+mixture rules when every salt has coefficients. Thermal conductivity uses
+Magomedov 1998, or Mohamad 2022 when Magomedov does not cover every salt.
+Activity, boiling, saturation, and surface tension are refused unless a
+matching measurement exists.

@@ -4,8 +4,10 @@
 temperature comparison the book actually ran), 625 (osmotic coefficient).
 Parameters: `property` `bromleyB` and `bromleyIon`.
 
-The evaluator does not call this yet. It is the second activity model beside
-Pitzer. Both results are kept.
+`BromleyActivity` evaluates γ± (4.44), φ (5.51), and a_w via (2.30).
+Temperature off 25 °C uses Meissner (4.94). Coefficients load from
+compound-data → solution-data (`SolutionDataStore`). The property endpoint
+exposes γ± and uses this a_w when Conde is absent.
 
 ## Coefficients
 

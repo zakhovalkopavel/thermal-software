@@ -4,8 +4,14 @@
 266 (osmotic coefficient). Parameters: `property` `pitzerBeta` and
 `pitzerBetaDerivative`.
 
-The evaluator does not call this yet. For LiCl and CaCl₂ the vapour-pressure
-path stays on Conde.
+`PitzerActivity` evaluates γ± from (4.67) and 1–1 φ / a_w from (5.53)/(2.30).
+A_φ is a caller input (Chen (4.100) at the request temperature in the
+property service). Appendix 4.5 slopes shift β and C^φ off 25 °C.
+Osmotic coefficient for 2–1 (and higher) stays refused until the scaled-column
+check is done. Coefficients load from compound-data → solution-data.
+LiCl/CaCl₂ keep Conde as primary a_w. Pitzer supplies γ± on
+`meanIonicActivityCoefficient`. For salts without Conde, Pitzer a_w is the
+water-activity method behind `waterActivity`.
 
 ## Coefficients
 
