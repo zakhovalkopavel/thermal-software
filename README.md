@@ -304,5 +304,16 @@ Outputs → `tmp/reports/`.
 
 ---
 
+## License
+
+| Scope | License | Text |
+|-------|---------|------|
+| Project code (`backend/`, `frontend/`, `python/`, `scripts/`, `services/`, …) | [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html) | [`licenses/AGPL-3.0.txt`](licenses/AGPL-3.0.txt) |
+| Curated / processed datasets (`shared/processed/`, …) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`licenses/CC-BY-4.0.txt`](licenses/CC-BY-4.0.txt) |
+
+Summary and exceptions (vendor, `shared/sources/`): [`LICENSE`](LICENSE), [`shared/LICENSE`](shared/LICENSE).
+
+---
+
 **Maintainer:** Pavlo Zakhovalko  
 **Last Updated:** December 2026
