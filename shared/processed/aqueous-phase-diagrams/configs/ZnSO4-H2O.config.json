@@ -1,0 +1,171 @@
+{
+  "system": "ZnSO4-H2O",
+  "components": [
+    "H2O",
+    "ZnSO4"
+  ],
+  "output": "systems/ZnSO4-H2O.json",
+  "idPrefix": "znso4",
+  "source": {
+    "ref": "handbook-crop-ZnSO4-H2O",
+    "figure": "Fig. 292",
+    "diagram": "ZnSO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 292 drawn on handbook p. 114; caption p. 114."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    962,
+    1069
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "ZnSO4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        282.7808219178082,
+        442.4727272727273,
+        601.1492537313433,
+        758.8148148148148
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        283.81005799800676,
+        440.9983435686453,
+        598.5943340161064,
+        756.1552197070788,
+        910.392975212269
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "ZnSO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "znso4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        524.0,
+        955.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "znso4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ZnSO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        505.0,
+        951.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "znso4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            187.0,
+            913.0
+          ],
+          "waypoints": [
+            [
+              227.0,
+              916.0
+            ],
+            [
+              267.0,
+              917.0
+            ],
+            [
+              324.0,
+              922.0
+            ],
+            [
+              335.0,
+              923.0
+            ],
+            [
+              364.0,
+              927.0
+            ],
+            [
+              404.0,
+              932.0
+            ],
+            [
+              450.0,
+              939.0
+            ],
+            [
+              497.0,
+              949.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "ZnSO4",
+      "from": "znso4-j1",
+      "to": "znso4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            541.0,
+            966.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

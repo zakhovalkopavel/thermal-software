@@ -1,0 +1,297 @@
+{
+  "system": "AgNO3-H2O",
+  "components": [
+    "H2O",
+    "AgNO3"
+  ],
+  "output": "systems/AgNO3-H2O.json",
+  "idPrefix": "agno3",
+  "source": {
+    "ref": "handbook-crop-AgNO3-H2O",
+    "figure": "Fig. 394",
+    "diagram": "AgNO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 394 drawn on handbook p. 150; caption p. 150.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    976,
+    1159
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "AgNO3",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        307.1290322580645,
+        467.5272727272727,
+        628.48,
+        788.0185185185185
+      ]
+    },
+    "y": {
+      "ticks": [
+        200.0,
+        1.0
+      ],
+      "tickPixels": [
+        225.02898550724638,
+        619.8650821194522
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "AgNO3",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 0.8
+    }
+  },
+  "invariants": [
+    {
+      "id": "agno3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "AgNO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        934.0,
+        1065.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "AgNO3",
+      "from": "end:ice",
+      "to": "agno3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            208.0,
+            1079.0
+          ],
+          "waypoints": [
+            [
+              253.0,
+              1078.0
+            ],
+            [
+              293.0,
+              1077.0
+            ],
+            [
+              333.0,
+              1077.0
+            ],
+            [
+              373.0,
+              1076.0
+            ],
+            [
+              413.0,
+              1075.0
+            ],
+            [
+              458.0,
+              1068.0
+            ],
+            [
+              498.0,
+              1069.0
+            ],
+            [
+              538.0,
+              1072.0
+            ],
+            [
+              556.0,
+              1072.0
+            ],
+            [
+              578.0,
+              1072.0
+            ],
+            [
+              618.0,
+              1070.0
+            ],
+            [
+              658.0,
+              1069.0
+            ],
+            [
+              698.0,
+              1069.0
+            ],
+            [
+              738.0,
+              1068.0
+            ],
+            [
+              778.0,
+              1068.0
+            ],
+            [
+              818.0,
+              1066.0
+            ],
+            [
+              858.0,
+              1066.0
+            ],
+            [
+              898.0,
+              1065.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "agno3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            197.0,
+            617.0
+          ],
+          "waypoints": [
+            [
+              237.0,
+              614.0
+            ],
+            [
+              277.0,
+              611.0
+            ],
+            [
+              317.0,
+              608.0
+            ],
+            [
+              357.0,
+              604.0
+            ],
+            [
+              397.0,
+              600.0
+            ],
+            [
+              437.0,
+              595.0
+            ],
+            [
+              477.0,
+              588.0
+            ],
+            [
+              517.0,
+              581.0
+            ],
+            [
+              557.0,
+              573.0
+            ],
+            [
+              597.0,
+              563.0
+            ],
+            [
+              637.0,
+              552.0
+            ],
+            [
+              671.0,
+              542.0
+            ],
+            [
+              677.0,
+              540.0
+            ],
+            [
+              717.0,
+              525.0
+            ],
+            [
+              757.0,
+              506.0
+            ],
+            [
+              797.0,
+              482.0
+            ],
+            [
+              834.0,
+              447.0
+            ],
+            [
+              861.0,
+              407.0
+            ],
+            [
+              880.0,
+              367.0
+            ],
+            [
+              889.0,
+              327.0
+            ],
+            [
+              896.0,
+              287.0
+            ],
+            [
+              902.0,
+              247.0
+            ],
+            [
+              909.0,
+              207.0
+            ],
+            [
+              912.0,
+              167.0
+            ],
+            [
+              914.0,
+              127.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

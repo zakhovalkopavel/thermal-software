@@ -1,0 +1,263 @@
+{
+  "system": "Na2MoO4-H2O",
+  "components": [
+    "H2O",
+    "Na2MoO4"
+  ],
+  "output": "systems/Na2MoO4-H2O.json",
+  "idPrefix": "na2moo4",
+  "source": {
+    "ref": "handbook-crop-Na2MoO4-H2O",
+    "figure": "Fig. 573",
+    "diagram": "Na2MoO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 573 drawn on handbook p. 228; caption p. 228."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    926,
+    1676
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Na2MoO4",
+      "ticks": [
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0
+      ],
+      "tickPixels": [
+        253.609756097561,
+        381.97727272727275,
+        510.9,
+        639.0,
+        766.1836734693877
+      ]
+    },
+    "y": {
+      "ticks": [
+        240.0,
+        220.0,
+        200.0,
+        180.0,
+        160.0,
+        140.0,
+        120.0,
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        46.0,
+        175.4720834628668,
+        302.4373495693094,
+        432.2080400076469,
+        559.8755394747533,
+        689.1612537604676,
+        817.0755394747533,
+        945.005974257362,
+        1072.3755394747532,
+        1199.7391758383894,
+        1327.348512447726,
+        1457.0964697073114
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Na2MoO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 30.9,
+      "labelTemperature": -0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "na2moo4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        236.0,
+        1564.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "na2moo4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        339.0,
+        1523.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "na2moo4-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "Na2MoO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        881.0,
+        1523.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "na2moo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            1574.0
+          ],
+          "waypoints": [
+            [
+              193.0,
+              1572.0
+            ],
+            [
+              229.0,
+              1563.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "na2moo4-j1",
+      "to": "na2moo4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            258.0,
+            1552.0
+          ],
+          "waypoints": [
+            [
+              280.0,
+              1544.0
+            ],
+            [
+              298.0,
+              1540.0
+            ],
+            [
+              338.0,
+              1526.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Na2MoO4",
+      "from": "na2moo4-j2",
+      "to": "na2moo4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            385.0,
+            1524.0
+          ],
+          "waypoints": [
+            [
+              425.0,
+              1524.0
+            ],
+            [
+              465.0,
+              1524.0
+            ],
+            [
+              505.0,
+              1524.0
+            ],
+            [
+              545.0,
+              1524.0
+            ],
+            [
+              585.0,
+              1524.0
+            ],
+            [
+              613.0,
+              1523.0
+            ],
+            [
+              625.0,
+              1523.0
+            ],
+            [
+              665.0,
+              1523.0
+            ],
+            [
+              705.0,
+              1522.0
+            ],
+            [
+              745.0,
+              1522.0
+            ],
+            [
+              785.0,
+              1522.0
+            ],
+            [
+              825.0,
+              1523.0
+            ],
+            [
+              865.0,
+              1523.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

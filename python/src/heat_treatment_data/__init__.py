@@ -1,11 +1,11 @@
 """Build promoted heat-treatment datasets from Surya OCR page dumps.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
-  [88] FrenchHamill1929
-  [89] Grabov2014
-  [90] KobaskoHtFundamentals
-  [91] Kobasko2022Contemporary
+  [86] ConcentrativePropertiesHandbook
+  [87] FrenchHamill1929
+  [88] Grabov2014
+  [89] KobaskoHtFundamentals
+  [90] Kobasko2022Contemporary
 """
 
 from __future__ import annotations

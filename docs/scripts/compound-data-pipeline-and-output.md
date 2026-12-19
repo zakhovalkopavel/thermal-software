@@ -174,6 +174,17 @@ Matching, per table:
 
 Ions (`Al1+`, 177 tables) and deuterium species (15 tables) are skipped. The report lists `janafIon`, `janafIsotope`, `janafCasFormulaMismatch` (CSV CAS whose record has another formula, e.g. AlBO2 vs pubchem AlBH2O2), `janafCasRowUnmatched` (CSV rows with no table, e.g. Sodium Carbonate written as CNaO3), `janafSharedFormula` (formula fallback onto several records) and `janafRecordCreated`. The CLI options are `--janaf-dir` and `--no-janaf`.
 
+### Solution-data compound link
+
+`make solution-data-build` writes `shared/processed/solution-data/` and, for each
+compound-data entry whose `formula` matches a solution-data compound file, sets
+`solutionData` to that formula id (same pattern as `nasa7` / `nasa9` / `janaf`
+keys on the entry). If `solutionData` already points at an existing
+`solution-data/compounds/<id>.json`, the entry is left unchanged. The same build
+merges Laliberté 2009 pure-water density, viscosity, and heat capacity onto the
+water entry (`7732-18-5`) as `laliberte2009`. Detail:
+[`SOLUTION_DATA.md`](./SOLUTION_DATA.md).
+
 ### NASA species keys
 
 The build parses the NASA sources in `tmp/sources/NASA/` with the `nasa_thermo` package (the same files and merge order as `make nasa-parse`: `nasa7-origin.dat`; `nasa9-origin.dat` then `nasa9-new.dat`, the later file wins) and writes only the species keys into the records (`nasa7`, `nasa9`; all phases, e.g. `["H2O", "H2O(L)", "H2O(s)"]`). The low and high temperatures of a polynomial are not used as a melting or boiling point. The species are in `shared/processed/NASA/nasa7.json` / `nasa9.json` (`species[key]`). The backend reads those files.

@@ -1,6 +1,6 @@
 """Crop a handbook page to the primary water-salt diagram.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

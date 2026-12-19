@@ -1,0 +1,161 @@
+{
+  "system": "Cu(N3)2-H2O",
+  "components": [
+    "H2O",
+    "Cu(N3)2"
+  ],
+  "output": "systems/Cu(N3)2-H2O.json",
+  "idPrefix": "cun32",
+  "source": {
+    "ref": "handbook-crop-Cu(N3)2-H2O",
+    "figure": "Fig. 427",
+    "diagram": "Cu(N3)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 427 drawn on handbook p. 169; caption p. 169."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    793,
+    1105
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Cu(N3)2",
+      "ticks": [
+        20.0,
+        40.0,
+        50.0,
+        80.0
+      ],
+      "tickPixels": [
+        280.5,
+        437.92063492063494,
+        595.0533333333333,
+        756.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        130.61764745435343,
+        287.7560939882345,
+        446.5170395776411,
+        602.3535884906846
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Cu(N3)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cun32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        395.0,
+        1014.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cun32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Cu(N3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        394.0,
+        1009.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cun32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            191.0,
+            791.0
+          ],
+          "waypoints": [
+            [
+              236.0,
+              820.0
+            ],
+            [
+              280.0,
+              852.0
+            ],
+            [
+              295.0,
+              864.0
+            ],
+            [
+              316.0,
+              884.0
+            ],
+            [
+              352.0,
+              924.0
+            ],
+            [
+              380.0,
+              974.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Cu(N3)2",
+      "from": "cun32-j1",
+      "to": "cun32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            398.0,
+            1022.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

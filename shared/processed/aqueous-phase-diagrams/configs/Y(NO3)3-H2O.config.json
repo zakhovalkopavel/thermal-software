@@ -1,0 +1,164 @@
+{
+  "system": "Y(NO3)3-H2O",
+  "components": [
+    "H2O",
+    "Y(NO3)3"
+  ],
+  "output": "systems/Y(NO3)3-H2O.json",
+  "idPrefix": "yno33",
+  "source": {
+    "ref": "handbook-crop-Y(NO3)3-H2O",
+    "figure": "Fig. 412",
+    "diagram": "Y(NO3)3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 412 drawn on handbook p. 159; caption p. 159."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    800,
+    531
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Y(NO3)3",
+      "ticks": [
+        52.0,
+        56.0,
+        60.0,
+        64.0
+      ],
+      "tickPixels": [
+        257.88,
+        386.53333333333336,
+        517.0,
+        644.5
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        122.0216171097464,
+        246.44053602866532,
+        373.95722919241734,
+        501.0
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Y(NO3)3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 48.7,
+      "labelTemperature": 1.5
+    }
+  },
+  "invariants": [
+    {
+      "id": "yno33-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Y(NO3)3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        757.0,
+        75.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "Y(NO3)3",
+      "from": "end:ice",
+      "to": "yno33-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            192.0,
+            484.0
+          ],
+          "waypoints": [
+            [
+              232.0,
+              469.0
+            ],
+            [
+              272.0,
+              451.0
+            ],
+            [
+              311.0,
+              432.0
+            ],
+            [
+              351.0,
+              409.0
+            ],
+            [
+              391.0,
+              385.0
+            ],
+            [
+              431.0,
+              358.0
+            ],
+            [
+              457.0,
+              339.0
+            ],
+            [
+              471.0,
+              330.0
+            ],
+            [
+              511.0,
+              298.0
+            ],
+            [
+              550.0,
+              267.0
+            ],
+            [
+              590.0,
+              233.0
+            ],
+            [
+              630.0,
+              198.0
+            ],
+            [
+              670.0,
+              161.0
+            ],
+            [
+              710.0,
+              123.0
+            ],
+            [
+              750.0,
+              86.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

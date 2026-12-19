@@ -1,0 +1,389 @@
+{
+  "system": "NaNO2-H2O",
+  "components": [
+    "H2O",
+    "NaNO2"
+  ],
+  "output": "systems/NaNO2-H2O.json",
+  "idPrefix": "nano2",
+  "source": {
+    "ref": "handbook-crop-NaNO2-H2O",
+    "figure": "Fig. 375",
+    "diagram": "NaNO2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 375 drawn on handbook p. 143; caption p. 142."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    718,
+    1377
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaNO2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        289.0,
+        450.0,
+        610.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        120.0,
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0,
+        -20.0
+      ],
+      "tickPixels": [
+        166.33333333333334,
+        323.58788322649787,
+        482.8055695202257,
+        640.0555695202256,
+        799.5277057431359,
+        956.0682813846324,
+        1113.5774375706333,
+        1263.5
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaNO2",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": -17.2
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 99.8
+    }
+  },
+  "invariants": [
+    {
+      "id": "nano2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        335.0,
+        1240.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nano2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        428.0,
+        1177.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nano2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        460.0,
+        1152.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nano2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        664.0,
+        125.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nano2-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaNO2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        669.0,
+        108.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nano2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            195.0,
+            1138.0
+          ],
+          "waypoints": [
+            [
+              241.0,
+              1164.0
+            ],
+            [
+              247.0,
+              1169.0
+            ],
+            [
+              283.0,
+              1195.0
+            ],
+            [
+              326.0,
+              1231.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nano2-j1",
+      "to": "nano2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            380.0,
+            1229.0
+          ],
+          "waypoints": [
+            [
+              386.0,
+              1221.0
+            ],
+            [
+              413.0,
+              1191.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nano2-j2",
+      "to": "nano2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            442.0,
+            1162.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nano2-j3",
+      "to": "nano2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            467.0,
+            1112.0
+          ],
+          "waypoints": [
+            [
+              471.0,
+              1072.0
+            ],
+            [
+              476.0,
+              1032.0
+            ],
+            [
+              481.0,
+              992.0
+            ],
+            [
+              488.0,
+              952.0
+            ],
+            [
+              495.0,
+              912.0
+            ],
+            [
+              501.0,
+              872.0
+            ],
+            [
+              509.0,
+              832.0
+            ],
+            [
+              516.0,
+              792.0
+            ],
+            [
+              525.0,
+              752.0
+            ],
+            [
+              533.0,
+              712.0
+            ],
+            [
+              541.0,
+              672.0
+            ],
+            [
+              549.0,
+              638.0
+            ],
+            [
+              550.0,
+              632.0
+            ],
+            [
+              559.0,
+              592.0
+            ],
+            [
+              568.0,
+              552.0
+            ],
+            [
+              576.0,
+              512.0
+            ],
+            [
+              585.0,
+              472.0
+            ],
+            [
+              593.0,
+              432.0
+            ],
+            [
+              602.0,
+              392.0
+            ],
+            [
+              612.0,
+              352.0
+            ],
+            [
+              620.0,
+              312.0
+            ],
+            [
+              629.0,
+              272.0
+            ],
+            [
+              638.0,
+              232.0
+            ],
+            [
+              648.0,
+              192.0
+            ],
+            [
+              658.0,
+              152.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaNO2",
+      "from": "nano2-j4",
+      "to": "nano2-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            659.0,
+            115.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "nano2-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            352.9,
+            232.6
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

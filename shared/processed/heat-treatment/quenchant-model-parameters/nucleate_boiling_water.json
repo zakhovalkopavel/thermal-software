@@ -1,0 +1,40 @@
+{
+  "format": {
+    "id": "quenchant-model-parameter",
+    "version": 1
+  },
+  "id": "nucleate_boiling_water",
+  "parameter": "nucleate_boiling_water",
+  "quenchantClass": "water",
+  "conditions": "water; α = [A p_s^b / (1 − c p_s)] q^(2/3); p_s in bar, q in W/m² (4-11)",
+  "confidence": "measured",
+  "basis": {
+    "ref": "Mikheev1977",
+    "page": 129
+  },
+  "units": {
+    "prefactor": "1",
+    "pressureExponent": "1",
+    "pressureDenomCoeff": "1/bar",
+    "fluxExponent": "1",
+    "pMin": "bar",
+    "pMax": "bar"
+  },
+  "rows": [
+    {
+      "role": "mikheev4-11",
+      "prefactor": 3.4,
+      "pressureExponent": 0.18,
+      "pressureDenomCoeff": 0.0045,
+      "fluxExponent": 0.6666666666666666,
+      "pMin": 1.0,
+      "pMax": 200.0
+    }
+  ],
+  "equations": [
+    {
+      "id": "4-11",
+      "latex": "\\alpha = \\frac{3,4p_s^{0,18}}{1 - 0,0045 p_s} q^{2/3}"
+    }
+  ]
+}

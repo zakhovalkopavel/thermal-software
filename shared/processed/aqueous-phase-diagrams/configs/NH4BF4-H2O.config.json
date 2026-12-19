@@ -1,0 +1,247 @@
+{
+  "system": "NH4BF4-H2O",
+  "components": [
+    "H2O",
+    "NH4BF4"
+  ],
+  "output": "systems/NH4BF4-H2O.json",
+  "idPrefix": "nh4bf4",
+  "source": {
+    "ref": "handbook-crop-NH4BF4-H2O",
+    "figure": "Fig. 536",
+    "diagram": "NH4BF4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 536 drawn on handbook p. 216; caption p. 216."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    602,
+    1033
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NH4BF4",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        251.02631578947367,
+        379.1034482758621,
+        507.02702702702703
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        50.0,
+        40.0,
+        20.0,
+        10.0,
+        0.0,
+        -10.0
+      ],
+      "tickPixels": [
+        55.5,
+        181.76062593187152,
+        310.0253747500692,
+        563.4161157020856,
+        691.1542064741362,
+        816.2326553725148,
+        942.7624815324114
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NH4BF4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh4bf4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        320.0,
+        956.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh4bf4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NH4BF4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        511.0,
+        67.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "nh4bf4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            191.0,
+            956.0
+          ],
+          "waypoints": [
+            [
+              231.0,
+              956.0
+            ],
+            [
+              236.0,
+              956.0
+            ],
+            [
+              271.0,
+              955.0
+            ],
+            [
+              311.0,
+              955.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NH4BF4",
+      "from": "nh4bf4-j1",
+      "to": "nh4bf4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            367.0,
+            928.0
+          ],
+          "waypoints": [
+            [
+              378.0,
+              888.0
+            ],
+            [
+              388.0,
+              848.0
+            ],
+            [
+              396.0,
+              808.0
+            ],
+            [
+              403.0,
+              768.0
+            ],
+            [
+              411.0,
+              728.0
+            ],
+            [
+              417.0,
+              688.0
+            ],
+            [
+              424.0,
+              648.0
+            ],
+            [
+              431.0,
+              608.0
+            ],
+            [
+              437.0,
+              568.0
+            ],
+            [
+              444.0,
+              528.0
+            ],
+            [
+              445.0,
+              517.0
+            ],
+            [
+              451.0,
+              488.0
+            ],
+            [
+              457.0,
+              448.0
+            ],
+            [
+              463.0,
+              408.0
+            ],
+            [
+              469.0,
+              368.0
+            ],
+            [
+              474.0,
+              328.0
+            ],
+            [
+              480.0,
+              288.0
+            ],
+            [
+              485.0,
+              248.0
+            ],
+            [
+              489.0,
+              208.0
+            ],
+            [
+              495.0,
+              168.0
+            ],
+            [
+              500.0,
+              128.0
+            ],
+            [
+              507.0,
+              88.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

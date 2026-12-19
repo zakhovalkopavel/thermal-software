@@ -124,5 +124,14 @@ export type CompoundValue = {
     def: number;
     values: EquationValue[];
   };
+
+  /**
+   * Saturation pressure Psat [Pa].
+   * Present when a vapour-pressure equation is published for the compound.
+   */
+  readonly vaporPressure?: {
+    def: number;
+    values: EquationValue[];
+  };
 }
 

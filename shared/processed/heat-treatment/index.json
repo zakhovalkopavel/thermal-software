@@ -1,0 +1,2365 @@
+{
+  "format": {
+    "id": "heat-treatment-index",
+    "version": 1
+  },
+  "kinds": {
+    "quench-cooling-curve": {
+      "entries": {}
+    },
+    "quench-htc-profile": {
+      "entries": {}
+    },
+    "cct-diagram": {
+      "entries": {}
+    },
+    "solution-phase-equilibrium": {
+      "entries": {
+        "a3-mgcl2-ice": {
+          "path": "solution-phase-equilibrium/a3-mgcl2-ice.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 MgCl2 ice"
+        },
+        "a3-mgcl2-hydrate-transitions": {
+          "path": "solution-phase-equilibrium/a3-mgcl2-hydrate-transitions.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 MgCl2 hydrateTransitions"
+        },
+        "a3-mgcl2-boiling-saturated": {
+          "path": "solution-phase-equilibrium/a3-mgcl2-boiling-saturated.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 MgCl2 boiling"
+        },
+        "a3-cacl2-ice": {
+          "path": "solution-phase-equilibrium/a3-cacl2-ice.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 CaCl2 ice"
+        },
+        "a3-cacl2-hydrate-transitions": {
+          "path": "solution-phase-equilibrium/a3-cacl2-hydrate-transitions.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 CaCl2 hydrateTransitions"
+        },
+        "a3-cacl2-boiling-saturated": {
+          "path": "solution-phase-equilibrium/a3-cacl2-boiling-saturated.json",
+          "kind": "solution-phase-equilibrium",
+          "label": "A3 CaCl2 boiling"
+        }
+      }
+    },
+    "quenchant-model-parameter": {
+      "entries": {
+        "bubble_growth_beta": {
+          "path": "quenchant-model-parameters/bubble_growth_beta.json",
+          "kind": "quenchant-model-parameter",
+          "label": "bubble_growth_beta (1 rows)"
+        },
+        "critical_heat_flux_k": {
+          "path": "quenchant-model-parameters/critical_heat_flux_k.json",
+          "kind": "quenchant-model-parameter",
+          "label": "critical_heat_flux_k (2 rows)"
+        },
+        "critical_heat_flux_water_atm": {
+          "path": "quenchant-model-parameters/critical_heat_flux_water_atm.json",
+          "kind": "quenchant-model-parameter",
+          "label": "critical_heat_flux_water_atm (1 rows)"
+        },
+        "film_boiling_beta": {
+          "path": "quenchant-model-parameters/film_boiling_beta.json",
+          "kind": "quenchant-model-parameter",
+          "label": "film_boiling_beta (7 rows)"
+        },
+        "film_boiling_bromley": {
+          "path": "quenchant-model-parameters/film_boiling_bromley.json",
+          "kind": "quenchant-model-parameter",
+          "label": "film_boiling_bromley (1 rows)"
+        },
+        "film_boiling_radiation": {
+          "path": "quenchant-model-parameters/film_boiling_radiation.json",
+          "kind": "quenchant-model-parameter",
+          "label": "film_boiling_radiation (2 rows)"
+        },
+        "htc_bath_temperature": {
+          "path": "quenchant-model-parameters/htc_bath_temperature.json",
+          "kind": "quenchant-model-parameter",
+          "label": "htc_bath_temperature (4 rows)"
+        },
+        "htc_real_to_effective_ratio": {
+          "path": "quenchant-model-parameters/htc_real_to_effective_ratio.json",
+          "kind": "quenchant-model-parameter",
+          "label": "htc_real_to_effective_ratio (8 rows)"
+        },
+        "ms_carbon": {
+          "path": "quenchant-model-parameters/ms_carbon.json",
+          "kind": "quenchant-model-parameter",
+          "label": "ms_carbon (6 rows)"
+        },
+        "nucleate_boiling_exponent": {
+          "path": "quenchant-model-parameters/nucleate_boiling_exponent.json",
+          "kind": "quenchant-model-parameter",
+          "label": "nucleate_boiling_exponent (4 rows)"
+        },
+        "nucleate_boiling_water": {
+          "path": "quenchant-model-parameters/nucleate_boiling_water.json",
+          "kind": "quenchant-model-parameter",
+          "label": "nucleate_boiling_water (1 rows)"
+        },
+        "omega_bi": {
+          "path": "quenchant-model-parameters/omega_bi.json",
+          "kind": "quenchant-model-parameter",
+          "label": "omega_bi (20 rows)"
+        },
+        "q_cr1_concentration": {
+          "path": "quenchant-model-parameters/q_cr1_concentration.json",
+          "kind": "quenchant-model-parameter",
+          "label": "q_cr1_concentration (11 rows)"
+        },
+        "shape_factor": {
+          "path": "quenchant-model-parameters/shape_factor.json",
+          "kind": "quenchant-model-parameter",
+          "label": "shape_factor (5 rows)"
+        }
+      }
+    },
+    "quench-cooling-time-table": {
+      "entries": {
+        "5-per-cent-nacl": {
+          "path": "cooling-time-tables/5-per-cent-nacl.json",
+          "kind": "quench-cooling-time-table",
+          "label": "5 per cent NaCl (13 rows)"
+        },
+        "5-per-cent-naoh": {
+          "path": "cooling-time-tables/5-per-cent-naoh.json",
+          "kind": "quench-cooling-time-table",
+          "label": "5 per cent NaOH (38 rows)"
+        },
+        "geom-brine-1": {
+          "path": "cooling-time-tables/geom-brine-1.json",
+          "kind": "quench-cooling-time-table",
+          "label": "geom-brine-1 (3 rows)"
+        },
+        "geom-brine-1-inhibitor": {
+          "path": "cooling-time-tables/geom-brine-1-inhibitor.json",
+          "kind": "quench-cooling-time-table",
+          "label": "geom-brine-1-inhibitor (3 rows)"
+        },
+        "geom-brine-2": {
+          "path": "cooling-time-tables/geom-brine-2.json",
+          "kind": "quench-cooling-time-table",
+          "label": "geom-brine-2 (3 rows)"
+        },
+        "nacl-10pct": {
+          "path": "cooling-time-tables/nacl-10pct.json",
+          "kind": "quench-cooling-time-table",
+          "label": "NaCl-10pct (3 rows)"
+        },
+        "oil-1": {
+          "path": "cooling-time-tables/oil-1.json",
+          "kind": "quench-cooling-time-table",
+          "label": "oil-1 (6 rows)"
+        },
+        "oil-2": {
+          "path": "cooling-time-tables/oil-2.json",
+          "kind": "quench-cooling-time-table",
+          "label": "oil-2 (6 rows)"
+        },
+        "water": {
+          "path": "cooling-time-tables/water.json",
+          "kind": "quench-cooling-time-table",
+          "label": "water (16 rows)"
+        }
+      }
+    },
+    "water-salt-solution": {
+      "entries": {
+        "a2-cacl2": {
+          "path": "water-salt-solutions/a2-cacl2.json",
+          "kind": "water-salt-solution",
+          "label": "A2 CaCl2 (24 rows)"
+        },
+        "a2-k2co3": {
+          "path": "water-salt-solutions/a2-k2co3.json",
+          "kind": "water-salt-solution",
+          "label": "A2 K2CO3 (22 rows)"
+        },
+        "a2-kcl": {
+          "path": "water-salt-solutions/a2-kcl.json",
+          "kind": "water-salt-solution",
+          "label": "A2 KCl (18 rows)"
+        },
+        "a2-kno3": {
+          "path": "water-salt-solutions/a2-kno3.json",
+          "kind": "water-salt-solution",
+          "label": "A2 KNO3 (16 rows)"
+        },
+        "a2-mgcl2": {
+          "path": "water-salt-solutions/a2-mgcl2.json",
+          "kind": "water-salt-solution",
+          "label": "A2 MgCl2 (21 rows)"
+        },
+        "a2-na2co3": {
+          "path": "water-salt-solutions/a2-na2co3.json",
+          "kind": "water-salt-solution",
+          "label": "A2 Na2CO3 (16 rows)"
+        },
+        "a2-nacl": {
+          "path": "water-salt-solutions/a2-nacl.json",
+          "kind": "water-salt-solution",
+          "label": "A2 NaCl (19 rows)"
+        },
+        "a2-nano3": {
+          "path": "water-salt-solutions/a2-nano3.json",
+          "kind": "water-salt-solution",
+          "label": "A2 NaNO3 (16 rows)"
+        },
+        "a2-naoh": {
+          "path": "water-salt-solutions/a2-naoh.json",
+          "kind": "water-salt-solution",
+          "label": "A2 NaOH (27 rows)"
+        }
+      }
+    },
+    "solution-compound": {
+      "entries": {
+        "conde2014/CaCl2": {
+          "path": "../solution/conde2014/CaCl2.json",
+          "kind": "solution-compound",
+          "label": "Conde2014 CaCl2 (12 correlations)"
+        },
+        "conde2014/LiCl": {
+          "path": "../solution/conde2014/LiCl.json",
+          "kind": "solution-compound",
+          "label": "Conde2014 LiCl (12 correlations)"
+        },
+        "zemaitis1986/(HOC2H4)4NBr": {
+          "path": "../solution/zemaitis1986/(HOC2H4)4NBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 (HOC2H4)4NBr (1 correlation)"
+        },
+        "zemaitis1986/(HOC2H4)4NF": {
+          "path": "../solution/zemaitis1986/(HOC2H4)4NF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 (HOC2H4)4NF (1 correlation)"
+        },
+        "zemaitis1986/(NH4)2SO4": {
+          "path": "../solution/zemaitis1986/(NH4)2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 (NH4)2SO4 (4 correlations)"
+        },
+        "zemaitis1986/2,5 Me2benzene SA": {
+          "path": "../solution/zemaitis1986/2,5 Me2benzene SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 2,5 Me2benzene SA (1 correlation)"
+        },
+        "zemaitis1986/4,4'bibenzyldi SA": {
+          "path": "../solution/zemaitis1986/4,4'bibenzyldi SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 4,4'bibenzyldi SA (1 correlation)"
+        },
+        "zemaitis1986/Acetate(C2)": {
+          "path": "../solution/zemaitis1986/Acetate(C2).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Acetate(C2) (1 correlation)"
+        },
+        "zemaitis1986/Ag+": {
+          "path": "../solution/zemaitis1986/Ag+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ag+ (1 correlation)"
+        },
+        "zemaitis1986/AgNO3": {
+          "path": "../solution/zemaitis1986/AgNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 AgNO3 (4 correlations)"
+        },
+        "zemaitis1986/Al+++": {
+          "path": "../solution/zemaitis1986/Al+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Al+++ (1 correlation)"
+        },
+        "zemaitis1986/Al2(SO4)3": {
+          "path": "../solution/zemaitis1986/Al2(SO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Al2(SO4)3 (2 correlations)"
+        },
+        "zemaitis1986/AlCl3": {
+          "path": "../solution/zemaitis1986/AlCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 AlCl3 (3 correlations)"
+        },
+        "zemaitis1986/AsO4": {
+          "path": "../solution/zemaitis1986/AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 AsO4 (1 correlation)"
+        },
+        "zemaitis1986/Ba(ClO4)2": {
+          "path": "../solution/zemaitis1986/Ba(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ba(ClO4)2 (4 correlations)"
+        },
+        "zemaitis1986/Ba(NO3)2": {
+          "path": "../solution/zemaitis1986/Ba(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ba(NO3)2 (4 correlations)"
+        },
+        "zemaitis1986/Ba(OH)2": {
+          "path": "../solution/zemaitis1986/Ba(OH)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ba(OH)2 (2 correlations)"
+        },
+        "zemaitis1986/Ba++": {
+          "path": "../solution/zemaitis1986/Ba++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ba++ (1 correlation)"
+        },
+        "zemaitis1986/BaAc2": {
+          "path": "../solution/zemaitis1986/BaAc2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BaAc2 (1 correlation)"
+        },
+        "zemaitis1986/BaBr2": {
+          "path": "../solution/zemaitis1986/BaBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BaBr2 (5 correlations)"
+        },
+        "zemaitis1986/BaCl2": {
+          "path": "../solution/zemaitis1986/BaCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BaCl2 (4 correlations)"
+        },
+        "zemaitis1986/BaI2": {
+          "path": "../solution/zemaitis1986/BaI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BaI2 (4 correlations)"
+        },
+        "zemaitis1986/Be++": {
+          "path": "../solution/zemaitis1986/Be++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Be++ (1 correlation)"
+        },
+        "zemaitis1986/BeSO4": {
+          "path": "../solution/zemaitis1986/BeSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BeSO4 (3 correlations)"
+        },
+        "zemaitis1986/Benzene SA": {
+          "path": "../solution/zemaitis1986/Benzene SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Benzene SA (1 correlation)"
+        },
+        "zemaitis1986/Br-": {
+          "path": "../solution/zemaitis1986/Br-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Br- (1 correlation)"
+        },
+        "zemaitis1986/BrO3-": {
+          "path": "../solution/zemaitis1986/BrO3-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 BrO3- (1 correlation)"
+        },
+        "zemaitis1986/Bu3SBr": {
+          "path": "../solution/zemaitis1986/Bu3SBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu3SBr (1 correlation)"
+        },
+        "zemaitis1986/Bu3SCl": {
+          "path": "../solution/zemaitis1986/Bu3SCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu3SCl (1 correlation)"
+        },
+        "zemaitis1986/Bu4N ethane S": {
+          "path": "../solution/zemaitis1986/Bu4N ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu4N ethane S (1 correlation)"
+        },
+        "zemaitis1986/Bu4N methane S": {
+          "path": "../solution/zemaitis1986/Bu4N methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu4N methane S (1 correlation)"
+        },
+        "zemaitis1986/Bu4NBr": {
+          "path": "../solution/zemaitis1986/Bu4NBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu4NBr (2 correlations)"
+        },
+        "zemaitis1986/Bu4NCl": {
+          "path": "../solution/zemaitis1986/Bu4NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu4NCl (2 correlations)"
+        },
+        "zemaitis1986/Bu4NF": {
+          "path": "../solution/zemaitis1986/Bu4NF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Bu4NF (2 correlations)"
+        },
+        "zemaitis1986/Butyrate(C4)": {
+          "path": "../solution/zemaitis1986/Butyrate(C4).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Butyrate(C4) (1 correlation)"
+        },
+        "zemaitis1986/CNS-": {
+          "path": "../solution/zemaitis1986/CNS-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CNS- (1 correlation)"
+        },
+        "zemaitis1986/CO3": {
+          "path": "../solution/zemaitis1986/CO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CO3 (1 correlation)"
+        },
+        "zemaitis1986/Ca(ClO4)2": {
+          "path": "../solution/zemaitis1986/Ca(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ca(ClO4)2 (4 correlations)"
+        },
+        "zemaitis1986/Ca(NO3)2": {
+          "path": "../solution/zemaitis1986/Ca(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ca(NO3)2 (5 correlations)"
+        },
+        "zemaitis1986/Ca++": {
+          "path": "../solution/zemaitis1986/Ca++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ca++ (1 correlation)"
+        },
+        "zemaitis1986/CaBr2": {
+          "path": "../solution/zemaitis1986/CaBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CaBr2 (4 correlations)"
+        },
+        "zemaitis1986/CaCl2": {
+          "path": "../solution/zemaitis1986/CaCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CaCl2 (5 correlations)"
+        },
+        "zemaitis1986/CaI2": {
+          "path": "../solution/zemaitis1986/CaI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CaI2 (4 correlations)"
+        },
+        "zemaitis1986/CaSO4": {
+          "path": "../solution/zemaitis1986/CaSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CaSO4 (1 correlation)"
+        },
+        "zemaitis1986/Caprate(C10)": {
+          "path": "../solution/zemaitis1986/Caprate(C10).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Caprate(C10) (1 correlation)"
+        },
+        "zemaitis1986/Caproate(C6)": {
+          "path": "../solution/zemaitis1986/Caproate(C6).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Caproate(C6) (1 correlation)"
+        },
+        "zemaitis1986/Caprylate(C8)": {
+          "path": "../solution/zemaitis1986/Caprylate(C8).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Caprylate(C8) (1 correlation)"
+        },
+        "zemaitis1986/Cd(NO3)2": {
+          "path": "../solution/zemaitis1986/Cd(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cd(NO3)2 (3 correlations)"
+        },
+        "zemaitis1986/Cd++": {
+          "path": "../solution/zemaitis1986/Cd++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cd++ (1 correlation)"
+        },
+        "zemaitis1986/CdBr2": {
+          "path": "../solution/zemaitis1986/CdBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CdBr2 (2 correlations)"
+        },
+        "zemaitis1986/CdCl2": {
+          "path": "../solution/zemaitis1986/CdCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CdCl2 (2 correlations)"
+        },
+        "zemaitis1986/CdI2": {
+          "path": "../solution/zemaitis1986/CdI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CdI2 (2 correlations)"
+        },
+        "zemaitis1986/CdSO4": {
+          "path": "../solution/zemaitis1986/CdSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CdSO4 (5 correlations)"
+        },
+        "zemaitis1986/Ce+++": {
+          "path": "../solution/zemaitis1986/Ce+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ce+++ (1 correlation)"
+        },
+        "zemaitis1986/CeCl3": {
+          "path": "../solution/zemaitis1986/CeCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CeCl3 (3 correlations)"
+        },
+        "zemaitis1986/Choline Br": {
+          "path": "../solution/zemaitis1986/Choline Br.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Choline Br (1 correlation)"
+        },
+        "zemaitis1986/Choline Cl": {
+          "path": "../solution/zemaitis1986/Choline Cl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Choline Cl (1 correlation)"
+        },
+        "zemaitis1986/Cl-": {
+          "path": "../solution/zemaitis1986/Cl-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cl- (1 correlation)"
+        },
+        "zemaitis1986/ClO3-": {
+          "path": "../solution/zemaitis1986/ClO3-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ClO3- (1 correlation)"
+        },
+        "zemaitis1986/ClO4-": {
+          "path": "../solution/zemaitis1986/ClO4-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ClO4- (1 correlation)"
+        },
+        "zemaitis1986/Co(ClO4)2": {
+          "path": "../solution/zemaitis1986/Co(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(ClO4)2 (1 correlation)"
+        },
+        "zemaitis1986/Co(EN)3Cl3": {
+          "path": "../solution/zemaitis1986/Co(EN)3Cl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(EN)3Cl3 (1 correlation)"
+        },
+        "zemaitis1986/Co(NO3)2": {
+          "path": "../solution/zemaitis1986/Co(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(NO3)2 (4 correlations)"
+        },
+        "zemaitis1986/Co(en) +++ †": {
+          "path": "../solution/zemaitis1986/Co(en) +++ †.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(en) +++ † (1 correlation)"
+        },
+        "zemaitis1986/Co(en)3(ClO4)3": {
+          "path": "../solution/zemaitis1986/Co(en)3(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(en)3(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Co(en)3(NO3)3": {
+          "path": "../solution/zemaitis1986/Co(en)3(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(en)3(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/Co(en)3Cl3": {
+          "path": "../solution/zemaitis1986/Co(en)3Cl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(en)3Cl3 (2 correlations)"
+        },
+        "zemaitis1986/Co(pn)3(ClO4)3": {
+          "path": "../solution/zemaitis1986/Co(pn)3(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co(pn)3(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Co++": {
+          "path": "../solution/zemaitis1986/Co++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Co++ (1 correlation)"
+        },
+        "zemaitis1986/CoBr2": {
+          "path": "../solution/zemaitis1986/CoBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CoBr2 (4 correlations)"
+        },
+        "zemaitis1986/CoCl2": {
+          "path": "../solution/zemaitis1986/CoCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CoCl2 (4 correlations)"
+        },
+        "zemaitis1986/CoI2": {
+          "path": "../solution/zemaitis1986/CoI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CoI2 (4 correlations)"
+        },
+        "zemaitis1986/CoSO4": {
+          "path": "../solution/zemaitis1986/CoSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CoSO4 (1 correlation)"
+        },
+        "zemaitis1986/Cr(NO3)3": {
+          "path": "../solution/zemaitis1986/Cr(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cr(NO3)3 (3 correlations)"
+        },
+        "zemaitis1986/Cr+++": {
+          "path": "../solution/zemaitis1986/Cr+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cr+++ (1 correlation)"
+        },
+        "zemaitis1986/Cr2(SO4)3": {
+          "path": "../solution/zemaitis1986/Cr2(SO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cr2(SO4)3 (2 correlations)"
+        },
+        "zemaitis1986/CrCl3": {
+          "path": "../solution/zemaitis1986/CrCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CrCl3 (3 correlations)"
+        },
+        "zemaitis1986/CrO4-": {
+          "path": "../solution/zemaitis1986/CrO4-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CrO4- (1 correlation)"
+        },
+        "zemaitis1986/Cs Acetate": {
+          "path": "../solution/zemaitis1986/Cs Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cs Acetate (2 correlations)"
+        },
+        "zemaitis1986/Cs+": {
+          "path": "../solution/zemaitis1986/Cs+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cs+ (1 correlation)"
+        },
+        "zemaitis1986/Cs2SO4": {
+          "path": "../solution/zemaitis1986/Cs2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cs2SO4 (5 correlations)"
+        },
+        "zemaitis1986/CsAc": {
+          "path": "../solution/zemaitis1986/CsAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsAc (2 correlations)"
+        },
+        "zemaitis1986/CsBr": {
+          "path": "../solution/zemaitis1986/CsBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsBr (5 correlations)"
+        },
+        "zemaitis1986/CsCl": {
+          "path": "../solution/zemaitis1986/CsCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsCl (5 correlations)"
+        },
+        "zemaitis1986/CsF": {
+          "path": "../solution/zemaitis1986/CsF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsF (3 correlations)"
+        },
+        "zemaitis1986/CsI": {
+          "path": "../solution/zemaitis1986/CsI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsI (5 correlations)"
+        },
+        "zemaitis1986/CsNO2": {
+          "path": "../solution/zemaitis1986/CsNO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsNO2 (1 correlation)"
+        },
+        "zemaitis1986/CsNO3": {
+          "path": "../solution/zemaitis1986/CsNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsNO3 (4 correlations)"
+        },
+        "zemaitis1986/CsOH": {
+          "path": "../solution/zemaitis1986/CsOH.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CsOH (2 correlations)"
+        },
+        "zemaitis1986/Cu(NO3)2": {
+          "path": "../solution/zemaitis1986/Cu(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cu(NO3)2 (4 correlations)"
+        },
+        "zemaitis1986/Cu++": {
+          "path": "../solution/zemaitis1986/Cu++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Cu++ (1 correlation)"
+        },
+        "zemaitis1986/CuCl2": {
+          "path": "../solution/zemaitis1986/CuCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CuCl2 (5 correlations)"
+        },
+        "zemaitis1986/CuSO4": {
+          "path": "../solution/zemaitis1986/CuSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 CuSO4 (5 correlations)"
+        },
+        "zemaitis1986/Dy(ClO4)3": {
+          "path": "../solution/zemaitis1986/Dy(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Dy(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/DyCl3": {
+          "path": "../solution/zemaitis1986/DyCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 DyCl3 (1 correlation)"
+        },
+        "zemaitis1986/Er(ClO4)3": {
+          "path": "../solution/zemaitis1986/Er(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Er(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Er(NO3)3": {
+          "path": "../solution/zemaitis1986/Er(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Er(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/ErCl3": {
+          "path": "../solution/zemaitis1986/ErCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ErCl3 (1 correlation)"
+        },
+        "zemaitis1986/Et4N ethane S": {
+          "path": "../solution/zemaitis1986/Et4N ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4N ethane S (1 correlation)"
+        },
+        "zemaitis1986/Et4N methane S": {
+          "path": "../solution/zemaitis1986/Et4N methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4N methane S (1 correlation)"
+        },
+        "zemaitis1986/Et4NBr": {
+          "path": "../solution/zemaitis1986/Et4NBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4NBr (2 correlations)"
+        },
+        "zemaitis1986/Et4NCl": {
+          "path": "../solution/zemaitis1986/Et4NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4NCl (2 correlations)"
+        },
+        "zemaitis1986/Et4NF": {
+          "path": "../solution/zemaitis1986/Et4NF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4NF (2 correlations)"
+        },
+        "zemaitis1986/Et4NI": {
+          "path": "../solution/zemaitis1986/Et4NI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Et4NI (2 correlations)"
+        },
+        "zemaitis1986/Ethane SA": {
+          "path": "../solution/zemaitis1986/Ethane SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ethane SA (1 correlation)"
+        },
+        "zemaitis1986/Eu +++": {
+          "path": "../solution/zemaitis1986/Eu +++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Eu +++ (1 correlation)"
+        },
+        "zemaitis1986/EuCl3": {
+          "path": "../solution/zemaitis1986/EuCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 EuCl3 (3 correlations)"
+        },
+        "zemaitis1986/F-": {
+          "path": "../solution/zemaitis1986/F-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 F- (1 correlation)"
+        },
+        "zemaitis1986/Fe(CN)6": {
+          "path": "../solution/zemaitis1986/Fe(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Fe(CN)6 (2 correlations)"
+        },
+        "zemaitis1986/Fe++": {
+          "path": "../solution/zemaitis1986/Fe++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Fe++ (1 correlation)"
+        },
+        "zemaitis1986/FeCl2": {
+          "path": "../solution/zemaitis1986/FeCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 FeCl2 (4 correlations)"
+        },
+        "zemaitis1986/Formate(C1)": {
+          "path": "../solution/zemaitis1986/Formate(C1).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Formate(C1) (1 correlation)"
+        },
+        "zemaitis1986/Fumarate (Trans C4)": {
+          "path": "../solution/zemaitis1986/Fumarate (Trans C4).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Fumarate (Trans C4) (1 correlation)"
+        },
+        "zemaitis1986/Ga +++": {
+          "path": "../solution/zemaitis1986/Ga +++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ga +++ (1 correlation)"
+        },
+        "zemaitis1986/Ga(ClO4)3": {
+          "path": "../solution/zemaitis1986/Ga(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ga(ClO4)3 (3 correlations)"
+        },
+        "zemaitis1986/Gd(ClO4)3": {
+          "path": "../solution/zemaitis1986/Gd(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Gd(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Gd(NO3)3": {
+          "path": "../solution/zemaitis1986/Gd(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Gd(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/GdCl3": {
+          "path": "../solution/zemaitis1986/GdCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 GdCl3 (1 correlation)"
+        },
+        "zemaitis1986/H Adipate(C5)": {
+          "path": "../solution/zemaitis1986/H Adipate(C5).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H Adipate(C5) (1 correlation)"
+        },
+        "zemaitis1986/H Malonate(C3)": {
+          "path": "../solution/zemaitis1986/H Malonate(C3).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H Malonate(C3) (1 correlation)"
+        },
+        "zemaitis1986/H Succinate(C4)": {
+          "path": "../solution/zemaitis1986/H Succinate(C4).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H Succinate(C4) (1 correlation)"
+        },
+        "zemaitis1986/H+": {
+          "path": "../solution/zemaitis1986/H+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H+ (1 correlation)"
+        },
+        "zemaitis1986/H2AsO4-": {
+          "path": "../solution/zemaitis1986/H2AsO4-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H2AsO4- (1 correlation)"
+        },
+        "zemaitis1986/H2PO4-": {
+          "path": "../solution/zemaitis1986/H2PO4-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H2PO4- (1 correlation)"
+        },
+        "zemaitis1986/H2SO4": {
+          "path": "../solution/zemaitis1986/H2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 H2SO4 (1 correlation)"
+        },
+        "zemaitis1986/HAsO4": {
+          "path": "../solution/zemaitis1986/HAsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HAsO4 (1 correlation)"
+        },
+        "zemaitis1986/HBr": {
+          "path": "../solution/zemaitis1986/HBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HBr (4 correlations)"
+        },
+        "zemaitis1986/HCl": {
+          "path": "../solution/zemaitis1986/HCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HCl (5 correlations)"
+        },
+        "zemaitis1986/HClO4": {
+          "path": "../solution/zemaitis1986/HClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HClO4 (4 correlations)"
+        },
+        "zemaitis1986/HI": {
+          "path": "../solution/zemaitis1986/HI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HI (4 correlations)"
+        },
+        "zemaitis1986/HNO3": {
+          "path": "../solution/zemaitis1986/HNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HNO3 (4 correlations)"
+        },
+        "zemaitis1986/HPO4": {
+          "path": "../solution/zemaitis1986/HPO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HPO4 (1 correlation)"
+        },
+        "zemaitis1986/Heptylate(C7)": {
+          "path": "../solution/zemaitis1986/Heptylate(C7).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Heptylate(C7) (1 correlation)"
+        },
+        "zemaitis1986/Ho(ClO4)3": {
+          "path": "../solution/zemaitis1986/Ho(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ho(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/HoCl3": {
+          "path": "../solution/zemaitis1986/HoCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 HoCl3 (1 correlation)"
+        },
+        "zemaitis1986/I-": {
+          "path": "../solution/zemaitis1986/I-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 I- (1 correlation)"
+        },
+        "zemaitis1986/IO3-": {
+          "path": "../solution/zemaitis1986/IO3-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 IO3- (1 correlation)"
+        },
+        "zemaitis1986/InCl3": {
+          "path": "../solution/zemaitis1986/InCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 InCl3 (1 correlation)"
+        },
+        "zemaitis1986/K Acetate": {
+          "path": "../solution/zemaitis1986/K Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K Acetate (2 correlations)"
+        },
+        "zemaitis1986/K ethane S": {
+          "path": "../solution/zemaitis1986/K ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K ethane S (1 correlation)"
+        },
+        "zemaitis1986/K methane S": {
+          "path": "../solution/zemaitis1986/K methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K methane S (1 correlation)"
+        },
+        "zemaitis1986/K p-toluene S": {
+          "path": "../solution/zemaitis1986/K p-toluene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K p-toluene S (1 correlation)"
+        },
+        "zemaitis1986/K p-toluene sulphonate": {
+          "path": "../solution/zemaitis1986/K p-toluene sulphonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K p-toluene sulphonate (1 correlation)"
+        },
+        "zemaitis1986/K+": {
+          "path": "../solution/zemaitis1986/K+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K+ (1 correlation)"
+        },
+        "zemaitis1986/K2CO3": {
+          "path": "../solution/zemaitis1986/K2CO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2CO3 (1 correlation)"
+        },
+        "zemaitis1986/K2CrO4": {
+          "path": "../solution/zemaitis1986/K2CrO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2CrO4 (4 correlations)"
+        },
+        "zemaitis1986/K2H2PO4": {
+          "path": "../solution/zemaitis1986/K2H2PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2H2PO4 (1 correlation)"
+        },
+        "zemaitis1986/K2HA5O4": {
+          "path": "../solution/zemaitis1986/K2HA5O4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2HA5O4 (1 correlation)"
+        },
+        "zemaitis1986/K2HAsO4": {
+          "path": "../solution/zemaitis1986/K2HAsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2HAsO4 (1 correlation)"
+        },
+        "zemaitis1986/K2HPO4": {
+          "path": "../solution/zemaitis1986/K2HPO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2HPO4 (2 correlations)"
+        },
+        "zemaitis1986/K2Pt(CN)4": {
+          "path": "../solution/zemaitis1986/K2Pt(CN)4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2Pt(CN)4 (1 correlation)"
+        },
+        "zemaitis1986/K2SO4": {
+          "path": "../solution/zemaitis1986/K2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K2SO4 (5 correlations)"
+        },
+        "zemaitis1986/K3AsO4": {
+          "path": "../solution/zemaitis1986/K3AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K3AsO4 (2 correlations)"
+        },
+        "zemaitis1986/K3Co(CN)6": {
+          "path": "../solution/zemaitis1986/K3Co(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K3Co(CN)6 (1 correlation)"
+        },
+        "zemaitis1986/K3Fe(CN)6": {
+          "path": "../solution/zemaitis1986/K3Fe(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K3Fe(CN)6 (4 correlations)"
+        },
+        "zemaitis1986/K3P5O9": {
+          "path": "../solution/zemaitis1986/K3P5O9.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K3P5O9 (1 correlation)"
+        },
+        "zemaitis1986/K3PO4": {
+          "path": "../solution/zemaitis1986/K3PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K3PO4 (2 correlations)"
+        },
+        "zemaitis1986/K4 Fe(CN)6": {
+          "path": "../solution/zemaitis1986/K4 Fe(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4 Fe(CN)6 (1 correlation)"
+        },
+        "zemaitis1986/K4 Mo(CN)8": {
+          "path": "../solution/zemaitis1986/K4 Mo(CN)8.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4 Mo(CN)8 (1 correlation)"
+        },
+        "zemaitis1986/K4 P2O7": {
+          "path": "../solution/zemaitis1986/K4 P2O7.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4 P2O7 (1 correlation)"
+        },
+        "zemaitis1986/K4 W(CN)8": {
+          "path": "../solution/zemaitis1986/K4 W(CN)8.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4 W(CN)8 (1 correlation)"
+        },
+        "zemaitis1986/K4Fe(CN)6": {
+          "path": "../solution/zemaitis1986/K4Fe(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4Fe(CN)6 (2 correlations)"
+        },
+        "zemaitis1986/K4Mo(CN)8": {
+          "path": "../solution/zemaitis1986/K4Mo(CN)8.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K4Mo(CN)8 (1 correlation)"
+        },
+        "zemaitis1986/K5P3O10": {
+          "path": "../solution/zemaitis1986/K5P3O10.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 K5P3O10 (1 correlation)"
+        },
+        "zemaitis1986/KAc": {
+          "path": "../solution/zemaitis1986/KAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KAc (2 correlations)"
+        },
+        "zemaitis1986/KBr": {
+          "path": "../solution/zemaitis1986/KBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KBr (5 correlations)"
+        },
+        "zemaitis1986/KBrO3": {
+          "path": "../solution/zemaitis1986/KBrO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KBrO3 (3 correlations)"
+        },
+        "zemaitis1986/KCNS": {
+          "path": "../solution/zemaitis1986/KCNS.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KCNS (5 correlations)"
+        },
+        "zemaitis1986/KCl": {
+          "path": "../solution/zemaitis1986/KCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KCl (5 correlations)"
+        },
+        "zemaitis1986/KClO3": {
+          "path": "../solution/zemaitis1986/KClO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KClO3 (4 correlations)"
+        },
+        "zemaitis1986/KClO4": {
+          "path": "../solution/zemaitis1986/KClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KClO4 (2 correlations)"
+        },
+        "zemaitis1986/KF": {
+          "path": "../solution/zemaitis1986/KF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KF (5 correlations)"
+        },
+        "zemaitis1986/KH Adipate": {
+          "path": "../solution/zemaitis1986/KH Adipate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH Adipate (3 correlations)"
+        },
+        "zemaitis1986/KH Maleate": {
+          "path": "../solution/zemaitis1986/KH Maleate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH Maleate (1 correlation)"
+        },
+        "zemaitis1986/KH Malonate": {
+          "path": "../solution/zemaitis1986/KH Malonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH Malonate (3 correlations)"
+        },
+        "zemaitis1986/KH Succinate": {
+          "path": "../solution/zemaitis1986/KH Succinate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH Succinate (4 correlations)"
+        },
+        "zemaitis1986/KH2AsO4": {
+          "path": "../solution/zemaitis1986/KH2AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH2AsO4 (3 correlations)"
+        },
+        "zemaitis1986/KH2PO4": {
+          "path": "../solution/zemaitis1986/KH2PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KH2PO4 (4 correlations)"
+        },
+        "zemaitis1986/KI": {
+          "path": "../solution/zemaitis1986/KI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KI (5 correlations)"
+        },
+        "zemaitis1986/KNO2": {
+          "path": "../solution/zemaitis1986/KNO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KNO2 (1 correlation)"
+        },
+        "zemaitis1986/KNO3": {
+          "path": "../solution/zemaitis1986/KNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KNO3 (5 correlations)"
+        },
+        "zemaitis1986/KOH": {
+          "path": "../solution/zemaitis1986/KOH.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KOH (4 correlations)"
+        },
+        "zemaitis1986/KPF6": {
+          "path": "../solution/zemaitis1986/KPF6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KPF6 (1 correlation)"
+        },
+        "zemaitis1986/KTol": {
+          "path": "../solution/zemaitis1986/KTol.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 KTol (1 correlation)"
+        },
+        "zemaitis1986/La(ClO4)3": {
+          "path": "../solution/zemaitis1986/La(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 La(ClO4)3 (2 correlations)"
+        },
+        "zemaitis1986/La(NO3)3": {
+          "path": "../solution/zemaitis1986/La(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 La(NO3)3 (2 correlations)"
+        },
+        "zemaitis1986/La+++": {
+          "path": "../solution/zemaitis1986/La+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 La+++ (1 correlation)"
+        },
+        "zemaitis1986/LaCl3": {
+          "path": "../solution/zemaitis1986/LaCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LaCl3 (4 correlations)"
+        },
+        "zemaitis1986/LaNO3": {
+          "path": "../solution/zemaitis1986/LaNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LaNO3 (1 correlation)"
+        },
+        "zemaitis1986/Li Acetate": {
+          "path": "../solution/zemaitis1986/Li Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li Acetate (2 correlations)"
+        },
+        "zemaitis1986/Li Mesitylene S": {
+          "path": "../solution/zemaitis1986/Li Mesitylene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li Mesitylene S (1 correlation)"
+        },
+        "zemaitis1986/Li benzene S": {
+          "path": "../solution/zemaitis1986/Li benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li benzene S (1 correlation)"
+        },
+        "zemaitis1986/Li ethane S": {
+          "path": "../solution/zemaitis1986/Li ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li ethane S (1 correlation)"
+        },
+        "zemaitis1986/Li methane S": {
+          "path": "../solution/zemaitis1986/Li methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li methane S (1 correlation)"
+        },
+        "zemaitis1986/Li p-Et benzene S": {
+          "path": "../solution/zemaitis1986/Li p-Et benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li p-Et benzene S (1 correlation)"
+        },
+        "zemaitis1986/Li p-toluene S": {
+          "path": "../solution/zemaitis1986/Li p-toluene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li p-toluene S (1 correlation)"
+        },
+        "zemaitis1986/Li p-toluene sulphonate": {
+          "path": "../solution/zemaitis1986/Li p-toluene sulphonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li p-toluene sulphonate (1 correlation)"
+        },
+        "zemaitis1986/Li+": {
+          "path": "../solution/zemaitis1986/Li+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li+ (1 correlation)"
+        },
+        "zemaitis1986/Li2 4,4-bibenzyldi S": {
+          "path": "../solution/zemaitis1986/Li2 4,4-bibenzyldi S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li2 4,4-bibenzyldi S (1 correlation)"
+        },
+        "zemaitis1986/Li2 m-Benzenedi S": {
+          "path": "../solution/zemaitis1986/Li2 m-Benzenedi S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li2 m-Benzenedi S (1 correlation)"
+        },
+        "zemaitis1986/Li2.5 Me2benzene S": {
+          "path": "../solution/zemaitis1986/Li2.5 Me2benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li2.5 Me2benzene S (1 correlation)"
+        },
+        "zemaitis1986/Li2SO4": {
+          "path": "../solution/zemaitis1986/Li2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Li2SO4 (5 correlations)"
+        },
+        "zemaitis1986/LiAc": {
+          "path": "../solution/zemaitis1986/LiAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiAc (2 correlations)"
+        },
+        "zemaitis1986/LiBr": {
+          "path": "../solution/zemaitis1986/LiBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiBr (5 correlations)"
+        },
+        "zemaitis1986/LiCl": {
+          "path": "../solution/zemaitis1986/LiCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiCl (5 correlations)"
+        },
+        "zemaitis1986/LiClO3": {
+          "path": "../solution/zemaitis1986/LiClO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiClO3 (1 correlation)"
+        },
+        "zemaitis1986/LiClO4": {
+          "path": "../solution/zemaitis1986/LiClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiClO4 (4 correlations)"
+        },
+        "zemaitis1986/LiI": {
+          "path": "../solution/zemaitis1986/LiI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiI (3 correlations)"
+        },
+        "zemaitis1986/LiNO2": {
+          "path": "../solution/zemaitis1986/LiNO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiNO2 (1 correlation)"
+        },
+        "zemaitis1986/LiNO3": {
+          "path": "../solution/zemaitis1986/LiNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiNO3 (4 correlations)"
+        },
+        "zemaitis1986/LiOH": {
+          "path": "../solution/zemaitis1986/LiOH.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiOH (4 correlations)"
+        },
+        "zemaitis1986/LiTol": {
+          "path": "../solution/zemaitis1986/LiTol.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LiTol (2 correlations)"
+        },
+        "zemaitis1986/Lu(ClO4)3": {
+          "path": "../solution/zemaitis1986/Lu(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Lu(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/LuCl3": {
+          "path": "../solution/zemaitis1986/LuCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 LuCl3 (1 correlation)"
+        },
+        "zemaitis1986/Maleate(Cis C4)": {
+          "path": "../solution/zemaitis1986/Maleate(Cis C4).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Maleate(Cis C4) (1 correlation)"
+        },
+        "zemaitis1986/Me2H2NCl": {
+          "path": "../solution/zemaitis1986/Me2H2NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me2H2NCl (1 correlation)"
+        },
+        "zemaitis1986/Me2OEtBzNBr": {
+          "path": "../solution/zemaitis1986/Me2OEtBzNBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me2OEtBzNBr (1 correlation)"
+        },
+        "zemaitis1986/Me2OEtBzNCl": {
+          "path": "../solution/zemaitis1986/Me2OEtBzNCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me2OEtBzNCl (1 correlation)"
+        },
+        "zemaitis1986/Me3BzNBr": {
+          "path": "../solution/zemaitis1986/Me3BzNBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3BzNBr (1 correlation)"
+        },
+        "zemaitis1986/Me3BzNCl": {
+          "path": "../solution/zemaitis1986/Me3BzNCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3BzNCl (1 correlation)"
+        },
+        "zemaitis1986/Me3HNCl": {
+          "path": "../solution/zemaitis1986/Me3HNCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3HNCl (1 correlation)"
+        },
+        "zemaitis1986/Me3SBr": {
+          "path": "../solution/zemaitis1986/Me3SBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3SBr (1 correlation)"
+        },
+        "zemaitis1986/Me3SCl": {
+          "path": "../solution/zemaitis1986/Me3SCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3SCl (1 correlation)"
+        },
+        "zemaitis1986/Me3SI": {
+          "path": "../solution/zemaitis1986/Me3SI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me3SI (1 correlation)"
+        },
+        "zemaitis1986/Me4 NMo(CN)8": {
+          "path": "../solution/zemaitis1986/Me4 NMo(CN)8.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4 NMo(CN)8 (1 correlation)"
+        },
+        "zemaitis1986/Me4N ethane S": {
+          "path": "../solution/zemaitis1986/Me4N ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4N ethane S (1 correlation)"
+        },
+        "zemaitis1986/Me4N methane S": {
+          "path": "../solution/zemaitis1986/Me4N methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4N methane S (1 correlation)"
+        },
+        "zemaitis1986/Me4NBr": {
+          "path": "../solution/zemaitis1986/Me4NBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4NBr (2 correlations)"
+        },
+        "zemaitis1986/Me4NCl": {
+          "path": "../solution/zemaitis1986/Me4NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4NCl (2 correlations)"
+        },
+        "zemaitis1986/Me4NF": {
+          "path": "../solution/zemaitis1986/Me4NF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4NF (2 correlations)"
+        },
+        "zemaitis1986/Me4NI": {
+          "path": "../solution/zemaitis1986/Me4NI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Me4NI (2 correlations)"
+        },
+        "zemaitis1986/MeH3NCl": {
+          "path": "../solution/zemaitis1986/MeH3NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MeH3NCl (1 correlation)"
+        },
+        "zemaitis1986/Mesitylene SA": {
+          "path": "../solution/zemaitis1986/Mesitylene SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mesitylene SA (1 correlation)"
+        },
+        "zemaitis1986/Methane SA": {
+          "path": "../solution/zemaitis1986/Methane SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Methane SA (1 correlation)"
+        },
+        "zemaitis1986/Mg Acetate2": {
+          "path": "../solution/zemaitis1986/Mg Acetate2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mg Acetate2 (1 correlation)"
+        },
+        "zemaitis1986/Mg(ClO4)2": {
+          "path": "../solution/zemaitis1986/Mg(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mg(ClO4)2 (5 correlations)"
+        },
+        "zemaitis1986/Mg(NO3)2": {
+          "path": "../solution/zemaitis1986/Mg(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mg(NO3)2 (5 correlations)"
+        },
+        "zemaitis1986/Mg++": {
+          "path": "../solution/zemaitis1986/Mg++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mg++ (1 correlation)"
+        },
+        "zemaitis1986/MgAc2": {
+          "path": "../solution/zemaitis1986/MgAc2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MgAc2 (2 correlations)"
+        },
+        "zemaitis1986/MgBr2": {
+          "path": "../solution/zemaitis1986/MgBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MgBr2 (5 correlations)"
+        },
+        "zemaitis1986/MgCl2": {
+          "path": "../solution/zemaitis1986/MgCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MgCl2 (5 correlations)"
+        },
+        "zemaitis1986/MgI2": {
+          "path": "../solution/zemaitis1986/MgI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MgI2 (4 correlations)"
+        },
+        "zemaitis1986/MgSO4": {
+          "path": "../solution/zemaitis1986/MgSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MgSO4 (5 correlations)"
+        },
+        "zemaitis1986/Mn(ClO4)2": {
+          "path": "../solution/zemaitis1986/Mn(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mn(ClO4)2 (1 correlation)"
+        },
+        "zemaitis1986/Mn++": {
+          "path": "../solution/zemaitis1986/Mn++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mn++ (1 correlation)"
+        },
+        "zemaitis1986/MnCl2": {
+          "path": "../solution/zemaitis1986/MnCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MnCl2 (4 correlations)"
+        },
+        "zemaitis1986/MnSO4": {
+          "path": "../solution/zemaitis1986/MnSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 MnSO4 (3 correlations)"
+        },
+        "zemaitis1986/Mo(CN)6": {
+          "path": "../solution/zemaitis1986/Mo(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Mo(CN)6 (1 correlation)"
+        },
+        "zemaitis1986/NH4 Br": {
+          "path": "../solution/zemaitis1986/NH4 Br.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 Br (1 correlation)"
+        },
+        "zemaitis1986/NH4 Cl": {
+          "path": "../solution/zemaitis1986/NH4 Cl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 Cl (1 correlation)"
+        },
+        "zemaitis1986/NH4 ClO4": {
+          "path": "../solution/zemaitis1986/NH4 ClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 ClO4 (1 correlation)"
+        },
+        "zemaitis1986/NH4 NO3": {
+          "path": "../solution/zemaitis1986/NH4 NO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 NO3 (1 correlation)"
+        },
+        "zemaitis1986/NH4 ethane S": {
+          "path": "../solution/zemaitis1986/NH4 ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 ethane S (1 correlation)"
+        },
+        "zemaitis1986/NH4 methane S": {
+          "path": "../solution/zemaitis1986/NH4 methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4 methane S (1 correlation)"
+        },
+        "zemaitis1986/NH4+": {
+          "path": "../solution/zemaitis1986/NH4+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4+ (1 correlation)"
+        },
+        "zemaitis1986/NH4Br": {
+          "path": "../solution/zemaitis1986/NH4Br.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4Br (1 correlation)"
+        },
+        "zemaitis1986/NH4Cl": {
+          "path": "../solution/zemaitis1986/NH4Cl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4Cl (4 correlations)"
+        },
+        "zemaitis1986/NH4ClO4": {
+          "path": "../solution/zemaitis1986/NH4ClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4ClO4 (1 correlation)"
+        },
+        "zemaitis1986/NH4H2PO4": {
+          "path": "../solution/zemaitis1986/NH4H2PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4H2PO4 (1 correlation)"
+        },
+        "zemaitis1986/NH4I": {
+          "path": "../solution/zemaitis1986/NH4I.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4I (1 correlation)"
+        },
+        "zemaitis1986/NH4NO3": {
+          "path": "../solution/zemaitis1986/NH4NO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NH4NO3 (3 correlations)"
+        },
+        "zemaitis1986/NO3-": {
+          "path": "../solution/zemaitis1986/NO3-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NO3- (1 correlation)"
+        },
+        "zemaitis1986/Na Acetate": {
+          "path": "../solution/zemaitis1986/Na Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Acetate (2 correlations)"
+        },
+        "zemaitis1986/Na Butyrate": {
+          "path": "../solution/zemaitis1986/Na Butyrate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Butyrate (2 correlations)"
+        },
+        "zemaitis1986/Na Caprate": {
+          "path": "../solution/zemaitis1986/Na Caprate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Caprate (2 correlations)"
+        },
+        "zemaitis1986/Na Caproate": {
+          "path": "../solution/zemaitis1986/Na Caproate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Caproate (1 correlation)"
+        },
+        "zemaitis1986/Na Caprylate": {
+          "path": "../solution/zemaitis1986/Na Caprylate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Caprylate (1 correlation)"
+        },
+        "zemaitis1986/Na Formate": {
+          "path": "../solution/zemaitis1986/Na Formate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Formate (4 correlations)"
+        },
+        "zemaitis1986/Na Heptylate": {
+          "path": "../solution/zemaitis1986/Na Heptylate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Heptylate (1 correlation)"
+        },
+        "zemaitis1986/Na Mesitylene S": {
+          "path": "../solution/zemaitis1986/Na Mesitylene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Mesitylene S (1 correlation)"
+        },
+        "zemaitis1986/Na Pelargonate": {
+          "path": "../solution/zemaitis1986/Na Pelargonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Pelargonate (2 correlations)"
+        },
+        "zemaitis1986/Na Propionate": {
+          "path": "../solution/zemaitis1986/Na Propionate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Propionate (4 correlations)"
+        },
+        "zemaitis1986/Na Valerate": {
+          "path": "../solution/zemaitis1986/Na Valerate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na Valerate (1 correlation)"
+        },
+        "zemaitis1986/Na benzene S": {
+          "path": "../solution/zemaitis1986/Na benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na benzene S (1 correlation)"
+        },
+        "zemaitis1986/Na ethane S": {
+          "path": "../solution/zemaitis1986/Na ethane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na ethane S (1 correlation)"
+        },
+        "zemaitis1986/Na methane S": {
+          "path": "../solution/zemaitis1986/Na methane S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na methane S (1 correlation)"
+        },
+        "zemaitis1986/Na p-Et benzene S": {
+          "path": "../solution/zemaitis1986/Na p-Et benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na p-Et benzene S (1 correlation)"
+        },
+        "zemaitis1986/Na p-toluene S": {
+          "path": "../solution/zemaitis1986/Na p-toluene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na p-toluene S (1 correlation)"
+        },
+        "zemaitis1986/Na p-toluene sulphonate": {
+          "path": "../solution/zemaitis1986/Na p-toluene sulphonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na p-toluene sulphonate (1 correlation)"
+        },
+        "zemaitis1986/Na+": {
+          "path": "../solution/zemaitis1986/Na+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na+ (1 correlation)"
+        },
+        "zemaitis1986/Na2 4,4'bibenzyldi S": {
+          "path": "../solution/zemaitis1986/Na2 4,4'bibenzyldi S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 4,4'bibenzyldi S (1 correlation)"
+        },
+        "zemaitis1986/Na2 Fumarate": {
+          "path": "../solution/zemaitis1986/Na2 Fumarate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 Fumarate (3 correlations)"
+        },
+        "zemaitis1986/Na2 Maleate": {
+          "path": "../solution/zemaitis1986/Na2 Maleate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 Maleate (3 correlations)"
+        },
+        "zemaitis1986/Na2 fumarate": {
+          "path": "../solution/zemaitis1986/Na2 fumarate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 fumarate (1 correlation)"
+        },
+        "zemaitis1986/Na2 m-Benzenedi S": {
+          "path": "../solution/zemaitis1986/Na2 m-Benzenedi S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 m-Benzenedi S (1 correlation)"
+        },
+        "zemaitis1986/Na2 maleate": {
+          "path": "../solution/zemaitis1986/Na2 maleate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2 maleate (1 correlation)"
+        },
+        "zemaitis1986/Na2.5 Me2 benzene S": {
+          "path": "../solution/zemaitis1986/Na2.5 Me2 benzene S.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2.5 Me2 benzene S (1 correlation)"
+        },
+        "zemaitis1986/Na2CO3": {
+          "path": "../solution/zemaitis1986/Na2CO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2CO3 (2 correlations)"
+        },
+        "zemaitis1986/Na2CrO4": {
+          "path": "../solution/zemaitis1986/Na2CrO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2CrO4 (4 correlations)"
+        },
+        "zemaitis1986/Na2HA5O4": {
+          "path": "../solution/zemaitis1986/Na2HA5O4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2HA5O4 (1 correlation)"
+        },
+        "zemaitis1986/Na2HAsO4": {
+          "path": "../solution/zemaitis1986/Na2HAsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2HAsO4 (1 correlation)"
+        },
+        "zemaitis1986/Na2HPO4": {
+          "path": "../solution/zemaitis1986/Na2HPO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2HPO4 (2 correlations)"
+        },
+        "zemaitis1986/Na2S2O3": {
+          "path": "../solution/zemaitis1986/Na2S2O3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2S2O3 (4 correlations)"
+        },
+        "zemaitis1986/Na2SO4": {
+          "path": "../solution/zemaitis1986/Na2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na2SO4 (5 correlations)"
+        },
+        "zemaitis1986/Na3AsO4": {
+          "path": "../solution/zemaitis1986/Na3AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na3AsO4 (2 correlations)"
+        },
+        "zemaitis1986/Na3Fe(CN)6": {
+          "path": "../solution/zemaitis1986/Na3Fe(CN)6.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na3Fe(CN)6 (1 correlation)"
+        },
+        "zemaitis1986/Na3PO4": {
+          "path": "../solution/zemaitis1986/Na3PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na3PO4 (2 correlations)"
+        },
+        "zemaitis1986/Na4 P2 O7": {
+          "path": "../solution/zemaitis1986/Na4 P2 O7.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na4 P2 O7 (1 correlation)"
+        },
+        "zemaitis1986/Na5P3O10": {
+          "path": "../solution/zemaitis1986/Na5P3O10.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Na5P3O10 (1 correlation)"
+        },
+        "zemaitis1986/NaAc": {
+          "path": "../solution/zemaitis1986/NaAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaAc (2 correlations)"
+        },
+        "zemaitis1986/NaBF4": {
+          "path": "../solution/zemaitis1986/NaBF4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaBF4 (1 correlation)"
+        },
+        "zemaitis1986/NaBO2": {
+          "path": "../solution/zemaitis1986/NaBO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaBO2 (1 correlation)"
+        },
+        "zemaitis1986/NaBr": {
+          "path": "../solution/zemaitis1986/NaBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaBr (5 correlations)"
+        },
+        "zemaitis1986/NaBrO3": {
+          "path": "../solution/zemaitis1986/NaBrO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaBrO3 (5 correlations)"
+        },
+        "zemaitis1986/NaCNS": {
+          "path": "../solution/zemaitis1986/NaCNS.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaCNS (5 correlations)"
+        },
+        "zemaitis1986/NaCl": {
+          "path": "../solution/zemaitis1986/NaCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaCl (5 correlations)"
+        },
+        "zemaitis1986/NaClO3": {
+          "path": "../solution/zemaitis1986/NaClO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaClO3 (5 correlations)"
+        },
+        "zemaitis1986/NaClO4": {
+          "path": "../solution/zemaitis1986/NaClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaClO4 (5 correlations)"
+        },
+        "zemaitis1986/NaF": {
+          "path": "../solution/zemaitis1986/NaF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaF (5 correlations)"
+        },
+        "zemaitis1986/NaH Adipate": {
+          "path": "../solution/zemaitis1986/NaH Adipate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH Adipate (2 correlations)"
+        },
+        "zemaitis1986/NaH Maleate": {
+          "path": "../solution/zemaitis1986/NaH Maleate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH Maleate (1 correlation)"
+        },
+        "zemaitis1986/NaH Malonate": {
+          "path": "../solution/zemaitis1986/NaH Malonate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH Malonate (3 correlations)"
+        },
+        "zemaitis1986/NaH Succinate": {
+          "path": "../solution/zemaitis1986/NaH Succinate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH Succinate (4 correlations)"
+        },
+        "zemaitis1986/NaH2 AsO4": {
+          "path": "../solution/zemaitis1986/NaH2 AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH2 AsO4 (1 correlation)"
+        },
+        "zemaitis1986/NaH2 PO4": {
+          "path": "../solution/zemaitis1986/NaH2 PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH2 PO4 (1 correlation)"
+        },
+        "zemaitis1986/NaH2AsO4": {
+          "path": "../solution/zemaitis1986/NaH2AsO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH2AsO4 (1 correlation)"
+        },
+        "zemaitis1986/NaH2PO4": {
+          "path": "../solution/zemaitis1986/NaH2PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaH2PO4 (3 correlations)"
+        },
+        "zemaitis1986/NaI": {
+          "path": "../solution/zemaitis1986/NaI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaI (5 correlations)"
+        },
+        "zemaitis1986/NaIO3": {
+          "path": "../solution/zemaitis1986/NaIO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaIO3 (1 correlation)"
+        },
+        "zemaitis1986/NaNO2": {
+          "path": "../solution/zemaitis1986/NaNO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaNO2 (1 correlation)"
+        },
+        "zemaitis1986/NaNO3": {
+          "path": "../solution/zemaitis1986/NaNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaNO3 (5 correlations)"
+        },
+        "zemaitis1986/NaOH": {
+          "path": "../solution/zemaitis1986/NaOH.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaOH (5 correlations)"
+        },
+        "zemaitis1986/NaTol": {
+          "path": "../solution/zemaitis1986/NaTol.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NaTol (1 correlation)"
+        },
+        "zemaitis1986/Nd +++": {
+          "path": "../solution/zemaitis1986/Nd +++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Nd +++ (1 correlation)"
+        },
+        "zemaitis1986/Nd(ClO4)3": {
+          "path": "../solution/zemaitis1986/Nd(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Nd(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/NdCl3": {
+          "path": "../solution/zemaitis1986/NdCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NdCl3 (3 correlations)"
+        },
+        "zemaitis1986/Ni(ClO4)2": {
+          "path": "../solution/zemaitis1986/Ni(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ni(ClO4)2 (1 correlation)"
+        },
+        "zemaitis1986/Ni++": {
+          "path": "../solution/zemaitis1986/Ni++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Ni++ (1 correlation)"
+        },
+        "zemaitis1986/NiCl2": {
+          "path": "../solution/zemaitis1986/NiCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NiCl2 (4 correlations)"
+        },
+        "zemaitis1986/NiSO4": {
+          "path": "../solution/zemaitis1986/NiSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 NiSO4 (4 correlations)"
+        },
+        "zemaitis1986/OH-": {
+          "path": "../solution/zemaitis1986/OH-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 OH- (1 correlation)"
+        },
+        "zemaitis1986/PO4": {
+          "path": "../solution/zemaitis1986/PO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 PO4 (1 correlation)"
+        },
+        "zemaitis1986/Pb(ClO4)2": {
+          "path": "../solution/zemaitis1986/Pb(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pb(ClO4)2 (4 correlations)"
+        },
+        "zemaitis1986/Pb(NO3)2": {
+          "path": "../solution/zemaitis1986/Pb(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pb(NO3)2 (4 correlations)"
+        },
+        "zemaitis1986/Pb++": {
+          "path": "../solution/zemaitis1986/Pb++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pb++ (1 correlation)"
+        },
+        "zemaitis1986/Pelargonate(C9)": {
+          "path": "../solution/zemaitis1986/Pelargonate(C9).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pelargonate(C9) (1 correlation)"
+        },
+        "zemaitis1986/Pr(ClO4)3": {
+          "path": "../solution/zemaitis1986/Pr(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Pr(NO3)3": {
+          "path": "../solution/zemaitis1986/Pr(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/Pr+++": {
+          "path": "../solution/zemaitis1986/Pr+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr+++ (1 correlation)"
+        },
+        "zemaitis1986/Pr4NBr": {
+          "path": "../solution/zemaitis1986/Pr4NBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr4NBr (2 correlations)"
+        },
+        "zemaitis1986/Pr4NCl": {
+          "path": "../solution/zemaitis1986/Pr4NCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr4NCl (2 correlations)"
+        },
+        "zemaitis1986/Pr4NF": {
+          "path": "../solution/zemaitis1986/Pr4NF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr4NF (2 correlations)"
+        },
+        "zemaitis1986/Pr4NI": {
+          "path": "../solution/zemaitis1986/Pr4NI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Pr4NI (2 correlations)"
+        },
+        "zemaitis1986/PrCl3": {
+          "path": "../solution/zemaitis1986/PrCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 PrCl3 (3 correlations)"
+        },
+        "zemaitis1986/Propionate(C3)": {
+          "path": "../solution/zemaitis1986/Propionate(C3).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Propionate(C3) (1 correlation)"
+        },
+        "zemaitis1986/Rb Acetate": {
+          "path": "../solution/zemaitis1986/Rb Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Rb Acetate (2 correlations)"
+        },
+        "zemaitis1986/Rb+": {
+          "path": "../solution/zemaitis1986/Rb+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Rb+ (1 correlation)"
+        },
+        "zemaitis1986/Rb2SO4": {
+          "path": "../solution/zemaitis1986/Rb2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Rb2SO4 (5 correlations)"
+        },
+        "zemaitis1986/RbAc": {
+          "path": "../solution/zemaitis1986/RbAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbAc (2 correlations)"
+        },
+        "zemaitis1986/RbBr": {
+          "path": "../solution/zemaitis1986/RbBr.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbBr (5 correlations)"
+        },
+        "zemaitis1986/RbCl": {
+          "path": "../solution/zemaitis1986/RbCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbCl (5 correlations)"
+        },
+        "zemaitis1986/RbF": {
+          "path": "../solution/zemaitis1986/RbF.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbF (3 correlations)"
+        },
+        "zemaitis1986/RbI": {
+          "path": "../solution/zemaitis1986/RbI.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbI (5 correlations)"
+        },
+        "zemaitis1986/RbNO2": {
+          "path": "../solution/zemaitis1986/RbNO2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbNO2 (1 correlation)"
+        },
+        "zemaitis1986/RbNO3": {
+          "path": "../solution/zemaitis1986/RbNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 RbNO3 (4 correlations)"
+        },
+        "zemaitis1986/S2O3-": {
+          "path": "../solution/zemaitis1986/S2O3-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 S2O3- (1 correlation)"
+        },
+        "zemaitis1986/SO4-": {
+          "path": "../solution/zemaitis1986/SO4-.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SO4- (1 correlation)"
+        },
+        "zemaitis1986/Sc+++": {
+          "path": "../solution/zemaitis1986/Sc+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sc+++ (1 correlation)"
+        },
+        "zemaitis1986/ScCl3": {
+          "path": "../solution/zemaitis1986/ScCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ScCl3 (2 correlations)"
+        },
+        "zemaitis1986/Sm +++": {
+          "path": "../solution/zemaitis1986/Sm +++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sm +++ (1 correlation)"
+        },
+        "zemaitis1986/Sm(ClO4)3": {
+          "path": "../solution/zemaitis1986/Sm(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sm(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Sm(NO3)3": {
+          "path": "../solution/zemaitis1986/Sm(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sm(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/SmCl3": {
+          "path": "../solution/zemaitis1986/SmCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SmCl3 (3 correlations)"
+        },
+        "zemaitis1986/Sr(ClO4)2": {
+          "path": "../solution/zemaitis1986/Sr(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sr(ClO4)2 (5 correlations)"
+        },
+        "zemaitis1986/Sr(NO3)2": {
+          "path": "../solution/zemaitis1986/Sr(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sr(NO3)2 (5 correlations)"
+        },
+        "zemaitis1986/Sr++": {
+          "path": "../solution/zemaitis1986/Sr++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Sr++ (1 correlation)"
+        },
+        "zemaitis1986/SrBr2": {
+          "path": "../solution/zemaitis1986/SrBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SrBr2 (5 correlations)"
+        },
+        "zemaitis1986/SrCl2": {
+          "path": "../solution/zemaitis1986/SrCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SrCl2 (5 correlations)"
+        },
+        "zemaitis1986/SrCl3": {
+          "path": "../solution/zemaitis1986/SrCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SrCl3 (1 correlation)"
+        },
+        "zemaitis1986/SrI2": {
+          "path": "../solution/zemaitis1986/SrI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 SrI2 (4 correlations)"
+        },
+        "zemaitis1986/T1 Acetate": {
+          "path": "../solution/zemaitis1986/T1 Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 T1 Acetate (1 correlation)"
+        },
+        "zemaitis1986/T1ClO4": {
+          "path": "../solution/zemaitis1986/T1ClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 T1ClO4 (1 correlation)"
+        },
+        "zemaitis1986/T1NO3": {
+          "path": "../solution/zemaitis1986/T1NO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 T1NO3 (1 correlation)"
+        },
+        "zemaitis1986/Tb(ClO4)3": {
+          "path": "../solution/zemaitis1986/Tb(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tb(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Tb(NO3)3": {
+          "path": "../solution/zemaitis1986/Tb(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tb(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/TbCl3": {
+          "path": "../solution/zemaitis1986/TbCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TbCl3 (1 correlation)"
+        },
+        "zemaitis1986/Th ++++": {
+          "path": "../solution/zemaitis1986/Th ++++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Th ++++ (1 correlation)"
+        },
+        "zemaitis1986/Th(NO3)4": {
+          "path": "../solution/zemaitis1986/Th(NO3)4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Th(NO3)4 (2 correlations)"
+        },
+        "zemaitis1986/ThCl4": {
+          "path": "../solution/zemaitis1986/ThCl4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ThCl4 (2 correlations)"
+        },
+        "zemaitis1986/Tl Acetate": {
+          "path": "../solution/zemaitis1986/Tl Acetate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tl Acetate (1 correlation)"
+        },
+        "zemaitis1986/Tl+": {
+          "path": "../solution/zemaitis1986/Tl+.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tl+ (1 correlation)"
+        },
+        "zemaitis1986/TlAc": {
+          "path": "../solution/zemaitis1986/TlAc.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TlAc (2 correlations)"
+        },
+        "zemaitis1986/TlCl": {
+          "path": "../solution/zemaitis1986/TlCl.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TlCl (1 correlation)"
+        },
+        "zemaitis1986/TlClO4": {
+          "path": "../solution/zemaitis1986/TlClO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TlClO4 (1 correlation)"
+        },
+        "zemaitis1986/TlNO3": {
+          "path": "../solution/zemaitis1986/TlNO3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TlNO3 (1 correlation)"
+        },
+        "zemaitis1986/Tm(ClO4)3": {
+          "path": "../solution/zemaitis1986/Tm(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tm(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Tm(NO3)3": {
+          "path": "../solution/zemaitis1986/Tm(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Tm(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/TmCl3": {
+          "path": "../solution/zemaitis1986/TmCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 TmCl3 (1 correlation)"
+        },
+        "zemaitis1986/Toluate": {
+          "path": "../solution/zemaitis1986/Toluate.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Toluate (1 correlation)"
+        },
+        "zemaitis1986/UO2(ClO4)2": {
+          "path": "../solution/zemaitis1986/UO2(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2(ClO4)2 (4 correlations)"
+        },
+        "zemaitis1986/UO2(NO3)2": {
+          "path": "../solution/zemaitis1986/UO2(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2(NO3)2 (3 correlations)"
+        },
+        "zemaitis1986/UO2(NO4)2": {
+          "path": "../solution/zemaitis1986/UO2(NO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2(NO4)2 (1 correlation)"
+        },
+        "zemaitis1986/UO2++": {
+          "path": "../solution/zemaitis1986/UO2++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2++ (1 correlation)"
+        },
+        "zemaitis1986/UO2Cl2": {
+          "path": "../solution/zemaitis1986/UO2Cl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2Cl2 (4 correlations)"
+        },
+        "zemaitis1986/UO2SO4": {
+          "path": "../solution/zemaitis1986/UO2SO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 UO2SO4 (3 correlations)"
+        },
+        "zemaitis1986/Valerate(C5)": {
+          "path": "../solution/zemaitis1986/Valerate(C5).json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Valerate(C5) (1 correlation)"
+        },
+        "zemaitis1986/Y+++": {
+          "path": "../solution/zemaitis1986/Y+++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Y+++ (1 correlation)"
+        },
+        "zemaitis1986/YCl3": {
+          "path": "../solution/zemaitis1986/YCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 YCl3 (3 correlations)"
+        },
+        "zemaitis1986/Yb(ClO4)3": {
+          "path": "../solution/zemaitis1986/Yb(ClO4)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Yb(ClO4)3 (1 correlation)"
+        },
+        "zemaitis1986/Yb(NO3)3": {
+          "path": "../solution/zemaitis1986/Yb(NO3)3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Yb(NO3)3 (1 correlation)"
+        },
+        "zemaitis1986/YbCl3": {
+          "path": "../solution/zemaitis1986/YbCl3.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 YbCl3 (1 correlation)"
+        },
+        "zemaitis1986/Zn(ClO4)2": {
+          "path": "../solution/zemaitis1986/Zn(ClO4)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Zn(ClO4)2 (5 correlations)"
+        },
+        "zemaitis1986/Zn(NO3)2": {
+          "path": "../solution/zemaitis1986/Zn(NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Zn(NO3)2 (4 correlations)"
+        },
+        "zemaitis1986/Zn++": {
+          "path": "../solution/zemaitis1986/Zn++.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 Zn++ (1 correlation)"
+        },
+        "zemaitis1986/ZnBr2": {
+          "path": "../solution/zemaitis1986/ZnBr2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ZnBr2 (2 correlations)"
+        },
+        "zemaitis1986/ZnCl2": {
+          "path": "../solution/zemaitis1986/ZnCl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ZnCl2 (3 correlations)"
+        },
+        "zemaitis1986/ZnI2": {
+          "path": "../solution/zemaitis1986/ZnI2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ZnI2 (2 correlations)"
+        },
+        "zemaitis1986/ZnSO4": {
+          "path": "../solution/zemaitis1986/ZnSO4.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 ZnSO4 (5 correlations)"
+        },
+        "zemaitis1986/cis[Co(en)2NH3NO2](NO3)2": {
+          "path": "../solution/zemaitis1986/cis[Co(en)2NH3NO2](NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 cis[Co(en)2NH3NO2](NO3)2 (1 correlation)"
+        },
+        "zemaitis1986/cis[Co(en)2NH3NO2]Br2": {
+          "path": "../solution/zemaitis1986/cis[Co(en)2NH3NO2]Br2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 cis[Co(en)2NH3NO2]Br2 (1 correlation)"
+        },
+        "zemaitis1986/cis[Co(en)2NH3NO2]Cl2": {
+          "path": "../solution/zemaitis1986/cis[Co(en)2NH3NO2]Cl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 cis[Co(en)2NH3NO2]Cl2 (1 correlation)"
+        },
+        "zemaitis1986/cis[Co(en)2NO3NO2]I2": {
+          "path": "../solution/zemaitis1986/cis[Co(en)2NO3NO2]I2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 cis[Co(en)2NO3NO2]I2 (1 correlation)"
+        },
+        "zemaitis1986/m-Benzenedi SA": {
+          "path": "../solution/zemaitis1986/m-Benzenedi SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 m-Benzenedi SA (1 correlation)"
+        },
+        "zemaitis1986/p-Et benzene SA": {
+          "path": "../solution/zemaitis1986/p-Et benzene SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 p-Et benzene SA (1 correlation)"
+        },
+        "zemaitis1986/p-toluene SA": {
+          "path": "../solution/zemaitis1986/p-toluene SA.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 p-toluene SA (1 correlation)"
+        },
+        "zemaitis1986/trans[Co(en)2NH3NO2](NO3)2": {
+          "path": "../solution/zemaitis1986/trans[Co(en)2NH3NO2](NO3)2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 trans[Co(en)2NH3NO2](NO3)2 (1 correlation)"
+        },
+        "zemaitis1986/trans[Co(en)2NH3NO2]Br2": {
+          "path": "../solution/zemaitis1986/trans[Co(en)2NH3NO2]Br2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 trans[Co(en)2NH3NO2]Br2 (1 correlation)"
+        },
+        "zemaitis1986/trans[Co(en)2NH3NO2]Cl2": {
+          "path": "../solution/zemaitis1986/trans[Co(en)2NH3NO2]Cl2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 trans[Co(en)2NH3NO2]Cl2 (1 correlation)"
+        },
+        "zemaitis1986/trans[Co(en)2NO3NO2]I2": {
+          "path": "../solution/zemaitis1986/trans[Co(en)2NO3NO2]I2.json",
+          "kind": "solution-compound",
+          "label": "Zemaitis1986 trans[Co(en)2NO3NO2]I2 (1 correlation)"
+        }
+      }
+    },
+    "solution-conductivity-model": {
+      "entries": {
+        "wang2012": {
+          "path": "../solution/wang2012/thermal-conductivity.json",
+          "kind": "solution-conductivity-model",
+          "label": "Wang Anderko 2012 thermal conductivity"
+        },
+        "magomedov1998-coefficients": {
+          "path": "../solution/magomedov1998/coefficients.json",
+          "kind": "solution-conductivity-model",
+          "label": "Magomedov 1998 salt coefficients"
+        },
+        "magomedov1998-measurements": {
+          "path": "../solution/magomedov1998/measurements.json",
+          "kind": "solution-conductivity-model",
+          "label": "Magomedov 1998 measured columns"
+        },
+        "magomedov1998-checkpoints": {
+          "path": "../solution/magomedov1998/checkpoints.json",
+          "kind": "solution-conductivity-model",
+          "label": "Magomedov 1998 formula (2) checkpoints"
+        },
+        "mohamad2022": {
+          "path": "../solution/mohamad2022/conductivity-viscosity.json",
+          "kind": "solution-conductivity-model",
+          "label": "Mohamad Jawad 2022 conductivity and viscosity"
+        },
+        "mohamad-jawad-2022-checkpoints": {
+          "path": "../solution/mohamad2022/checkpoints.json",
+          "kind": "solution-conductivity-model",
+          "label": "Mohamad Jawad 2022 formula (5) checkpoints"
+        }
+      }
+    },
+    "solution-surface-tension-model": {
+      "entries": {
+        "li-lu-2001-coefficients": {
+          "path": "../solution/lilu2001/coefficients.json",
+          "kind": "solution-surface-tension-model",
+          "label": "Li Lu 2001 surface tension coefficients"
+        }
+      }
+    }
+  }
+}

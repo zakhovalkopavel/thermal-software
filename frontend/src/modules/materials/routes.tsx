@@ -22,6 +22,10 @@ const SECTION_LOADERS: Partial<Record<(typeof MATERIALS_SECTIONS)[number]['route
     import('./sections/mineral-compositions/MineralCompositionsSection').then((module) => ({
       Component: module.MineralCompositionsSection,
     })),
+  solutions: () =>
+    import('./sections/solutions/SolutionsSection').then((module) => ({
+      Component: module.SolutionsSection,
+    })),
 };
 
 export const materialsRoutes: RouteObject[] = [

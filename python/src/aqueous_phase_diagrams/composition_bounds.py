@@ -3,7 +3,7 @@
 The temperature of that point stays as read. A value already inside
 0–100 wt% is left unchanged.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

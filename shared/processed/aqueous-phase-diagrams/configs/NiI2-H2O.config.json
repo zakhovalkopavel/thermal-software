@@ -1,0 +1,144 @@
+{
+  "system": "NiI2-H2O",
+  "components": [
+    "H2O",
+    "NiI2"
+  ],
+  "output": "systems/NiI2-H2O.json",
+  "idPrefix": "nii2",
+  "source": {
+    "ref": "handbook-crop-NiI2-H2O",
+    "figure": "Fig. 145",
+    "diagram": "NiI2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 145 drawn on handbook p. 58; caption p. 57."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    593,
+    1244
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NiI2",
+      "ticks": [
+        50.0,
+        60.0
+      ],
+      "tickPixels": [
+        169.32467532467533,
+        338.3050847457627
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        155.02468406698773,
+        367.0928574188463,
+        579.7606549899205,
+        789.980076284161,
+        1001.0838842602946
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "NiI2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 48.5,
+      "labelTemperature": 70.9
+    }
+  },
+  "invariants": [
+    {
+      "id": "nii2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        213.0,
+        263.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nii2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NiI2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        190.0,
+        249.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nii2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            177.0,
+            255.0
+          ],
+          "waypoints": [
+            [
+              206.0,
+              263.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NiI2",
+      "from": "nii2-j1",
+      "to": "nii2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            215.0,
+            274.0
+          ],
+          "waypoints": [
+            [
+              192.0,
+              246.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

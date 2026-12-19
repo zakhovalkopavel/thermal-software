@@ -189,6 +189,8 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
+Heat-treatment (`backend/.../heat-treatment/`): catalog / gaps / datasets — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions API (`backend/.../solutions/`): `GET /salts` catalogue (`SolutionSaltSummaryDto`), aqueous property endpoints, mixture `POST /properties/mixture` (Laliberté ρ/η/cp, Magomedov/Mohamad λ); `PropertyPredictionDto.value` is number or `null`; `measuredNearby` is the closest measurement unless `value` is already measured; bundle a_w is `waterActivity` only — [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md), [`zemaitis/`](./algorithms/zemaitis/README.md).
+
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)
 ├── material-group-route.enum.ts             MaterialGroupRoute (17)
@@ -477,7 +479,8 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 | `PageResponseDto` | `backend/src/modules/cms/dto/page-response.dto.ts` |
 | `CreatePageDto` / `UpdatePageDto` | `backend/src/modules/cms/dto/` |
 | `PublicSiteSettingsDto` / `UpdateSiteSettingsDto` | `backend/src/modules/cms/dto/` |
-| `LoginDto` / `ChangePasswordDto` / `LoginResponseDto` | `backend/src/modules/auth/dto/` |
+| `LoginDto` / `RefreshTokenDto` / `ChangePasswordDto` / `LoginResponseDto` | `backend/src/modules/auth/dto/` |
+| `AdminUser` | `backend/src/modules/cms/entities/admin-user.entity.ts` (`singleton` unique) |
 
 ---
 
@@ -494,6 +497,4 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 **Last Updated:** February 2, 2026, 07:00  
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
-
-🎉 **Thank you for using Thermosolver Interface Implementation!** 🎉
 

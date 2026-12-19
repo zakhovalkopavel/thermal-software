@@ -1,0 +1,232 @@
+{
+  "system": "NaHF2-H2O",
+  "components": [
+    "H2O",
+    "NaHF2"
+  ],
+  "output": "systems/NaHF2-H2O.json",
+  "idPrefix": "nahf2",
+  "source": {
+    "ref": "handbook-crop-NaHF2-H2O",
+    "figure": "Fig. 12",
+    "diagram": "NaHF2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 12 drawn on handbook p. 10; caption p. 10."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    725,
+    1208
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaHF2",
+      "ticks": [
+        4.0,
+        8.0
+      ],
+      "tickPixels": [
+        315.3541666666667,
+        505.6666666666667
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        145.72186099109877,
+        331.4285904032502,
+        521.4403228296574,
+        707.9513394356557,
+        893.8910904032501
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "NaHF2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nahf2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        211.0,
+        1092.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nahf2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaHF2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        610.0,
+        151.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nahf2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            176.0,
+            1087.0
+          ],
+          "waypoints": [
+            [
+              184.0,
+              1088.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaHF2",
+      "from": "nahf2-j1",
+      "to": "nahf2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            239.0,
+            1061.0
+          ],
+          "waypoints": [
+            [
+              250.0,
+              1021.0
+            ],
+            [
+              261.0,
+              981.0
+            ],
+            [
+              272.0,
+              941.0
+            ],
+            [
+              285.0,
+              901.0
+            ],
+            [
+              299.0,
+              861.0
+            ],
+            [
+              314.0,
+              821.0
+            ],
+            [
+              328.0,
+              781.0
+            ],
+            [
+              343.0,
+              741.0
+            ],
+            [
+              359.0,
+              701.0
+            ],
+            [
+              375.0,
+              661.0
+            ],
+            [
+              389.0,
+              623.0
+            ],
+            [
+              391.0,
+              621.0
+            ],
+            [
+              407.0,
+              581.0
+            ],
+            [
+              424.0,
+              541.0
+            ],
+            [
+              442.0,
+              501.0
+            ],
+            [
+              460.0,
+              461.0
+            ],
+            [
+              478.0,
+              421.0
+            ],
+            [
+              495.0,
+              381.0
+            ],
+            [
+              515.0,
+              344.0
+            ],
+            [
+              534.0,
+              304.0
+            ],
+            [
+              552.0,
+              265.0
+            ],
+            [
+              571.0,
+              225.0
+            ],
+            [
+              591.0,
+              185.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

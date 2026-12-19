@@ -1,4 +1,5 @@
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import axios from 'axios';
 import { useState } from 'react';
 import { adminChangePassword } from '../api/admin.api';
 
@@ -19,8 +20,19 @@ export function AdminPasswordPage() {
       setMessage('Password updated');
       setCurrentPassword('');
       setNewPassword('');
-    } catch {
-      setError('Could not change password');
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        const apiMessage = err.response?.data?.message;
+        if (typeof apiMessage === 'string' && apiMessage.trim()) {
+          setError(apiMessage);
+        } else if (Array.isArray(apiMessage) && typeof apiMessage[0] === 'string') {
+          setError(apiMessage[0]);
+        } else {
+          setError('Could not change password');
+        }
+      } else {
+        setError('Could not change password');
+      }
     } finally {
       setPending(false);
     }
@@ -36,6 +48,7 @@ export function AdminPasswordPage() {
         label="Current password"
         value={currentPassword}
         onChange={(event) => setCurrentPassword(event.target.value)}
+        autoComplete="current-password"
         fullWidth
       />
       <TextField
@@ -43,6 +56,7 @@ export function AdminPasswordPage() {
         label="New password"
         value={newPassword}
         onChange={(event) => setNewPassword(event.target.value)}
+        autoComplete="new-password"
         fullWidth
       />
       <Button

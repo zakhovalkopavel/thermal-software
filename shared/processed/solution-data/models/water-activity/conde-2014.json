@@ -1,0 +1,100 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "conde-2014-water-activity",
+  "model": "conde-2014",
+  "content": "coefficients",
+  "properties": [
+    "waterActivity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Conde2014"
+  },
+  "solutes": {
+    "CaCl2": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-water-activity",
+          "solute": "CaCl2",
+          "property": "waterActivity",
+          "equation": "pi=p_sol/p_H2O=pi_25*(A+B*theta); A=2-[1+(xi/pi0)^pi1]^pi2; B=[1+(xi/pi3)^pi4]^pi5-1; pi_25=1-[1+(xi/pi6)^pi7]^pi8-pi9*exp(-((xi-0.1)^2)/0.005); theta=T/T_c,H2O",
+          "coefficients": {
+            "pi": [
+              0.31,
+              3.698,
+              0.6,
+              0.231,
+              4.584,
+              0.49,
+              0.478,
+              -5.2,
+              -0.4,
+              0.018
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "waterActivity": "1",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 6
+          }
+        }
+      ]
+    },
+    "LiCl": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-water-activity",
+          "solute": "LiCl",
+          "property": "waterActivity",
+          "equation": "pi=p_sol/p_H2O=pi_25*(A+B*theta); A=2-[1+(xi/pi0)^pi1]^pi2; B=[1+(xi/pi3)^pi4]^pi5-1; pi_25=1-[1+(xi/pi6)^pi7]^pi8-pi9*exp(-((xi-0.1)^2)/0.005); theta=T/T_c,H2O",
+          "coefficients": {
+            "pi": [
+              0.28,
+              4.3,
+              0.6,
+              0.21,
+              5.1,
+              0.49,
+              0.362,
+              -4.75,
+              -0.4,
+              0.03
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "waterActivity": "1",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 6
+          }
+        }
+      ]
+    }
+  }
+}

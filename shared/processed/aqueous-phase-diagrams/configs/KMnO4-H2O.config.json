@@ -1,0 +1,218 @@
+{
+  "system": "KMnO4-H2O",
+  "components": [
+    "H2O",
+    "KMnO4"
+  ],
+  "output": "systems/KMnO4-H2O.json",
+  "idPrefix": "kmno4",
+  "source": {
+    "ref": "handbook-crop-KMnO4-H2O",
+    "figure": "Fig. 546",
+    "diagram": "KMnO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 546 drawn on handbook p. 219; caption p. 219."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    949,
+    757
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KMnO4",
+      "ticks": [
+        5.0,
+        10.0,
+        15.0,
+        20.0
+      ],
+      "tickPixels": [
+        290.5208333333333,
+        449.0,
+        604.811320754717,
+        762.0895522388059
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        49.0,
+        211.73696098161705,
+        364.0,
+        521.042496611369
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "KMnO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kmno4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        198.0,
+        675.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kmno4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KMnO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        900.0,
+        88.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kmno4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            175.0,
+            674.0
+          ],
+          "waypoints": [
+            [
+              191.0,
+              675.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KMnO4",
+      "from": "kmno4-j1",
+      "to": "kmno4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            231.0,
+            642.0
+          ],
+          "waypoints": [
+            [
+              254.0,
+              602.0
+            ],
+            [
+              283.0,
+              562.0
+            ],
+            [
+              313.0,
+              524.0
+            ],
+            [
+              344.0,
+              488.0
+            ],
+            [
+              381.0,
+              448.0
+            ],
+            [
+              416.0,
+              413.0
+            ],
+            [
+              454.0,
+              376.0
+            ],
+            [
+              491.0,
+              345.0
+            ],
+            [
+              519.0,
+              322.0
+            ],
+            [
+              530.0,
+              314.0
+            ],
+            [
+              567.0,
+              287.0
+            ],
+            [
+              607.0,
+              260.0
+            ],
+            [
+              647.0,
+              234.0
+            ],
+            [
+              684.0,
+              211.0
+            ],
+            [
+              724.0,
+              184.0
+            ],
+            [
+              764.0,
+              159.0
+            ],
+            [
+              804.0,
+              135.0
+            ],
+            [
+              843.0,
+              113.0
+            ],
+            [
+              883.0,
+              93.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

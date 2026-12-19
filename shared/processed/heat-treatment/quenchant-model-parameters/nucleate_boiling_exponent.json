@@ -1,0 +1,46 @@
+{
+  "format": {
+    "id": "quenchant-model-parameter",
+    "version": 1
+  },
+  "id": "nucleate_boiling_exponent",
+  "parameter": "nucleate_boiling_exponent",
+  "quenchantClass": "general",
+  "conditions": "pool nucleate boiling; α∼q^n (21.5.1 Labuntsov n=2/3); experimental n from OCR; Mikheev (4-8) agrees α=c q^(2/3)",
+  "confidence": "measured",
+  "basis": {
+    "ref": "Kutateladze1979",
+    "page": 291
+  },
+  "units": {
+    "n": "1"
+  },
+  "rows": [
+    {
+      "role": "labuntsovPreferred",
+      "n": 0.6666666666666666
+    },
+    {
+      "role": "experimentalMin",
+      "n": 0.6
+    },
+    {
+      "role": "experimentalMax",
+      "n": 0.7
+    },
+    {
+      "role": "pressurePlotBasis",
+      "n": 0.7
+    }
+  ],
+  "equations": [
+    {
+      "id": "21.5.1",
+      "latex": "\\alpha \\sim q^{2/3}"
+    },
+    {
+      "id": "21.5.2",
+      "latex": "\\alpha \\sim \\Delta T^2"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """Handbook plate-crop constants for Kirgintsev water-salt diagrams.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

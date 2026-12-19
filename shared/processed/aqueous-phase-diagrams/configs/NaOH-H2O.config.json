@@ -1,0 +1,175 @@
+{
+  "system": "NaOH-H2O",
+  "components": [
+    "H2O",
+    "NaOH"
+  ],
+  "output": "systems/NaOH-H2O.json",
+  "idPrefix": "naoh",
+  "source": {
+    "ref": "handbook-crop-NaOH-H2O",
+    "figure": "Fig. 240",
+    "diagram": "NaOH–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 240 drawn on handbook p. 93; caption p. 92."
+  },
+  "frameSearchBox": [
+    1771,
+    57,
+    3271,
+    2033
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaOH",
+      "ticks": [
+        10.0,
+        20.0,
+        40.0
+      ],
+      "tickPixels": [
+        2053.2454545454543,
+        2291.074468085106,
+        2765.4727272727273
+      ]
+    },
+    "y": {
+      "ticks": [
+        40.0,
+        10.0
+      ],
+      "tickPixels": [
+        88.0,
+        1289.9756097560976
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "NaOH"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "naoh-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        2178.0,
+        1540.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "naoh-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaOH"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        2179.0,
+        1540.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "naoh-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1874.0,
+            1097.0
+          ],
+          "waypoints": [
+            [
+              1922.0,
+              1138.0
+            ],
+            [
+              1960.0,
+              1176.0
+            ],
+            [
+              2005.0,
+              1230.0
+            ],
+            [
+              2029.0,
+              1262.0
+            ],
+            [
+              2055.0,
+              1300.0
+            ],
+            [
+              2061.0,
+              1308.0
+            ],
+            [
+              2083.0,
+              1345.0
+            ],
+            [
+              2109.0,
+              1391.0
+            ],
+            [
+              2133.0,
+              1439.0
+            ],
+            [
+              2153.0,
+              1481.0
+            ],
+            [
+              2168.0,
+              1515.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaOH",
+      "from": "naoh-j1",
+      "to": "naoh-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            2182.0,
+            1548.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

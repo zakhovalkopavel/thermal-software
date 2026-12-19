@@ -3,7 +3,7 @@
 Tick labels are diagram labels used only to calibrate the frame.
 They are not solubility points for the dataset.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

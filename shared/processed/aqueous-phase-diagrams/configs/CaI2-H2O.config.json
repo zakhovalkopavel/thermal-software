@@ -1,0 +1,283 @@
+{
+  "system": "CaI2-H2O",
+  "components": [
+    "H2O",
+    "CaI2"
+  ],
+  "output": "systems/CaI2-H2O.json",
+  "idPrefix": "cai2",
+  "source": {
+    "ref": "handbook-crop-CaI2-H2O",
+    "figure": "Fig. 132",
+    "diagram": "CaI2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 132 drawn on handbook p. 54; caption p. 54."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    881,
+    1345
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "CaI2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        282.5,
+        440.2142857142857,
+        598.328125,
+        758.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        160.0,
+        120.0,
+        80.0,
+        40.0,
+        -80.0
+      ],
+      "tickPixels": [
+        287.8049176140722,
+        445.04122847570284,
+        601.5470217020843,
+        757.7756290207667,
+        1231.4244650111764
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "CaI2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cai2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        567.0,
+        1181.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cai2-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        570.0,
+        1218.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cai2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        159.0,
+        1223.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cai2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CaI2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        144.0,
+        1223.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cai2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            202.0,
+            924.0
+          ],
+          "waypoints": [
+            [
+              254.0,
+              933.0
+            ],
+            [
+              300.0,
+              944.0
+            ],
+            [
+              356.0,
+              961.0
+            ],
+            [
+              400.0,
+              984.0
+            ],
+            [
+              405.0,
+              987.0
+            ],
+            [
+              450.0,
+              1017.0
+            ],
+            [
+              491.0,
+              1053.0
+            ],
+            [
+              525.0,
+              1096.0
+            ],
+            [
+              548.0,
+              1143.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cai2-j1",
+      "to": "cai2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            571.0,
+            1200.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cai2-j2",
+      "to": "cai2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            529.0,
+            1227.0
+          ],
+          "waypoints": [
+            [
+              489.0,
+              1227.0
+            ],
+            [
+              449.0,
+              1226.0
+            ],
+            [
+              409.0,
+              1226.0
+            ],
+            [
+              369.0,
+              1226.0
+            ],
+            [
+              364.0,
+              1226.0
+            ],
+            [
+              329.0,
+              1225.0
+            ],
+            [
+              289.0,
+              1225.0
+            ],
+            [
+              249.0,
+              1225.0
+            ],
+            [
+              209.0,
+              1225.0
+            ],
+            [
+              169.0,
+              1224.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CaI2",
+      "from": "cai2-j3",
+      "to": "cai2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            147.0,
+            1223.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

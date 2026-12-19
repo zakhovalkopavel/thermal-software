@@ -18,23 +18,24 @@
   "digitization": {
     "render": "pdfPage 67 at 400 dpi (3306 × 4673 px), full page coordinates",
     "calibration": "x: mass% SiO2 ticks 0→1474, 10→1623.5, 30→1923.5, 40→2074.5, 50→2224.5, 60→2373.5, 70→2522, 80→2670.5, 90→2820.5, 100→2971.5 (piecewise linear); y: ticks °C 2100→349.5, 2000→539, 1900→728.5, 1800→919, 1700→1107.5, 1600→1296.5, 1500→1485; scan rotation: frame bottom +8.6 px over 1497 px, left frame dx/dy = -0.0004",
+    "axes": { "x": { "values": [0.0, 10.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "pixels": [1474.24, 1623.45, 1923.54, 2074.55, 2224.5, 2373.5, 2521.96, 2670.54, 2820.54, 2971.58] }, "y": { "values": [2100.0, 2000.0, 1900.0, 1800.0, 1700.0, 1600.0, 1500.0], "pixels": [349.38, 538.93, 728.65, 919.17, 1107.38, 1296.44, 1484.98] }, "bottomSlope": 0.005760381008674286, "leftSlope": -0.00044704555622748814, "refPixel": [1474.2373494895426, 1484.977259544764], "xComponent": "SiO2", "otherComponent": "Al2O3" },
     "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.",
-    "check": "Invariant lines read 1890 / 1586.5 °C (labels not printed / not printed). Corundum liquidus meets the axis at 2054 °C (label 2053). Silica liquidus meets the axis at 1725 °C (label 1725). Digitized vs printed compositions (wt% SiO2): 23.6 / '23.6', 92.0 / '92'."
+    "check": "Invariant lines read 1890 / 1586.5 °C (labels not printed / not printed). Corundum liquidus meets the axis at 2054 °C (label 2053). Silica liquidus meets the axis at 1726 °C (label 1725). Digitized vs printed compositions (wt% SiO2): 23.7 / '23.7', 92.4 / '92.4'."
   },
   "phases": ["silica", "mullite", "corundum"],
   "invariantPoints": [
     { "id": "as-mullite-peritectic", "type": "binary", "reaction": "peritectic", "phases": ["mullite", "corundum"],
-      "temperature_C": 1890, "liquid_wt": { "Al2O3": 76.4, "SiO2": 23.6 }, "status": "extracted",
-      "sources": [ { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "temperature": "not labelled; peritectic line reads 1890", "composition": "not labelled (mass% SiO2); drawn junction at 23.6", "pixel": [1828, 750] } ],
+      "temperature_C": 1890, "liquid_wt": { "Al2O3": 76.3, "SiO2": 23.7 }, "status": "extracted",
+      "sources": [ { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "temperature": "not labelled; peritectic line reads 1890", "composition": "not labelled (mass% SiO2); drawn junction at 23.7", "pixel": [1829, 750] } ],
       "notes": "Incongruent melting of mullite (Klug et al.): mullite → corundum + liquid. Temperature and composition not printed. Liquid composition close to mullite, as the caption states. NSRDS-NBS 61 lists eutectics only, no cross-check possible." },
     { "id": "as-eutectic", "type": "binary", "reaction": "eutectic", "phases": ["silica", "mullite"],
-      "temperature_C": 1587, "liquid_wt": { "Al2O3": 8.0, "SiO2": 92.0 }, "status": "confirmed",
+      "temperature_C": 1587, "liquid_wt": { "Al2O3": 7.6, "SiO2": 92.4 }, "status": "confirmed",
       "sources": [
-        { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "temperature": "not labelled; eutectic line reads 1586.5", "composition": "not labelled (mass% SiO2); drawn junction at 92.0", "pixel": [2851, 1329] },
-        { "ref": "nsrds-nbs-61-1", "entry": 5931, "pdfPage": 114, "printedPage": 106,
+        { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "temperature": "not labelled; eutectic line reads 1586.5", "composition": "not labelled (mass% SiO2); drawn junction at 92.4", "pixel": [2857, 1330] },
+        { "ref": "nsrds-nbs-61-1", "entry": 5931,
           "reported": { "system": "Al2O3-SiO2", "composition_mol": { "Al2O3": 5.0, "SiO2": 95.0 }, "temperature_C": 1595, "uncertainty_C": null },
           "converted_wt": { "Al2O3": 8.2, "SiO2": 91.8 }, "originalReference": "867",
-          "comparison": "ΔT = +8 °C, Δ = 0.2 wt%." }
+          "comparison": "ΔT = +8 °C, Δ = 0.6 wt%." }
       ],
       "notes": "Temperature and composition not printed. NBS 5909 (1547 °C, approximate) disagrees and is not attached (`unmatchedSourcePoints`)." }
   ],
@@ -51,13 +52,13 @@
   ],
   "liquidus": [
     { "phase": "corundum", "from": "corundum melting point", "to": "as-mullite-peritectic", "status": "extracted",
-      "points": [[0, 2053], [2, 2047], [4, 2038], [6, 2032], [8, 2022], [10, 2012], [12, 2001], [14, 1989], [16, 1976], [18, 1960], [20, 1940], [22, 1913], [23, 1900], [23.6, 1890]] },
+      "points": [[0.0, 2053.0], [23.7, 1890.0]], "fits": [ { "kind": "parametric", "degree": 2, "x": [0.0, 42.46406028032519, -18.764060280325193], "y": [2053.0, -159.92266422308145, -3.0773357769185496], "from": [0.0, 2053.0], "to": [23.7, 1890.0], "maxDeviation_px": 8.056204119391907 } ], "construction": "stroke" },
     { "phase": "mullite", "from": "as-mullite-peritectic", "to": "as-eutectic", "status": "extracted",
-      "points": [[23.6, 1890], [26, 1887], [28, 1886], [30, 1883], [35, 1876], [40, 1867], [45, 1855], [50, 1841], [55, 1825], [60, 1806], [65, 1787], [70, 1765], [75, 1740], [80, 1710], [84, 1678], [86, 1661], [88, 1639], [90, 1616], [91, 1599], [92.0, 1587]] },
+      "points": [[23.7, 1890.0], [69.0, 1737.4], [73.5, 1702.5], [80.1, 1683.3], [92.4, 1587.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [1842.2971505252842, 3.8611833221448557, -0.0779917663838016], "from": [23.7, 1890.0], "to": [69.0, 1737.4], "maxDeviation_px": 21.09977346849867 }, { "kind": "explicit", "variable": "temperature", "degree": 2, "coefficients": [78.58926748714643, 0.1204312168098444, -7.249369019159664e-05], "from": [69.0, 1737.4], "to": [73.5, 1702.5], "maxDeviation_px": 0.4366498935884065 }, { "kind": "parametric", "degree": 2, "x": [73.5, -2.1349826738837603, 8.734982673883755], "y": [1702.5, -27.869705535767785, 8.669705535767738], "from": [73.5, 1702.5], "to": [80.1, 1683.3], "maxDeviation_px": 8.525558657177656 }, { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [2309.862705809375, -7.816177166742417, -7.589058516231393e-05], "from": [80.1, 1683.3], "to": [92.4, 1587.0], "maxDeviation_px": 0.6690062200860679 } ], "construction": "stroke" },
     { "phase": "silica", "from": "as-eutectic", "to": "silica melting point", "status": "extracted",
-      "points": [[92.0, 1587], [93, 1611], [94, 1633], [95, 1650], [96, 1669], [97, 1685], [98, 1699], [99, 1713], [100, 1725]] }
+      "points": [[92.4, 1587.0], [93.5, 1624.6], [95.3, 1667.0], [100.0, 1725.0]], "fits": [ { "kind": "parametric", "degree": 2, "x": [92.4, 3.11532796886942, -2.0153279688694257], "y": [1587.0, 37.48927137611387, 0.11072862388603905], "from": [92.4, 1587.0], "to": [93.5, 1624.6], "maxDeviation_px": 2.8065752248114566 }, { "kind": "explicit", "variable": "wt", "degree": 1, "coefficients": [-577.8444444444526, 23.555555555555642], "from": [93.5, 1624.6], "to": [95.3, 1667.0], "maxDeviation_px": 15.746971686188342 }, { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [4251.768758443269, -64.73055549245743, 0.3946286790802474], "from": [95.3, 1667.0], "to": [100.0, 1725.0], "maxDeviation_px": 2.843034103227699 } ], "construction": "stroke" }
   ],
-  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "read": "digitized stroke centre; end points set to the printed invariant and melting-point labels (2053, 1890 (digitized) at 23.6, 1587 (digitized) at 92, 1725)." },
+  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (2053, 1890 (digitized) at 23.7, 1587 (digitized) at 92.4, 1725)." },
   "endMemberSources": [ { "phase": "corundum", "temperature_C": 2053, "source": { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "read": "printed label '2053' at the Al2O3 axis, where the liquidus curves start" } }, { "phase": "silica", "temperature_C": 1725, "source": { "ref": "slag-atlas-1995", "figure": "Fig. 3.35", "printedPage": 47, "pdfPage": 67, "read": "printed label '1725' at the SiO2 axis, where the silica liquidus curves end" } } ],
   "alternativeVersion": { "figure": "Fig. 3.36", "diagram": "congruent mullite after Aramaki, Roy [4], revised by Davis, Pask and Staronka et al.", "printedPage": 47, "pdfPage": 67, "use": "metastable phase relations (Fig. 3.36 caption); not used", "invariantPoints": [ { "id": "as-mullite-congruent", "type": "compound-melting", "phases": ["mullite"], "temperature_C": 1848, "liquid_wt": null, "read": "digitized by hand before the extraction tool (maximum of the Aramaki & Roy liquidus near A3S2); no pixel recorded" }, { "id": "as-mullite-corundum-eutectic", "type": "binary", "reaction": "eutectic", "phases": ["mullite", "corundum"], "temperature_C": 1839, "liquid_wt": null, "read": "digitized by hand before the extraction tool (eutectic line of Aramaki & Roy); no pixel recorded" } ] }
 }

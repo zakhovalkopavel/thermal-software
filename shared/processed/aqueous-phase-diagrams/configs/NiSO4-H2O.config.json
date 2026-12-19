@@ -1,0 +1,280 @@
+{
+  "system": "NiSO4-H2O",
+  "components": [
+    "H2O",
+    "NiSO4"
+  ],
+  "output": "systems/NiSO4-H2O.json",
+  "idPrefix": "niso4",
+  "source": {
+    "ref": "handbook-crop-NiSO4-H2O",
+    "figure": "Fig. 316",
+    "diagram": "NiSO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 316 drawn on handbook p. 122; caption p. 123."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    1367,
+    1512
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NiSO4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        364.12048192771084,
+        605.8387096774194,
+        849.4528301886793,
+        1092.409090909091
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        9.0
+      ],
+      "tickPixels": [
+        404.06315789473683,
+        1396.6143704828592
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NiSO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "niso4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1050.0,
+        116.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "niso4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1311.0,
+        109.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "niso4-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "NiSO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1312.0,
+        108.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "niso4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            184.0,
+            163.0
+          ],
+          "waypoints": [
+            [
+              224.0,
+              163.0
+            ],
+            [
+              264.0,
+              162.0
+            ],
+            [
+              304.0,
+              163.0
+            ],
+            [
+              344.0,
+              163.0
+            ],
+            [
+              384.0,
+              163.0
+            ],
+            [
+              429.0,
+              163.0
+            ],
+            [
+              469.0,
+              164.0
+            ],
+            [
+              509.0,
+              164.0
+            ],
+            [
+              549.0,
+              164.0
+            ],
+            [
+              589.0,
+              164.0
+            ],
+            [
+              602.0,
+              164.0
+            ],
+            [
+              629.0,
+              163.0
+            ],
+            [
+              669.0,
+              163.0
+            ],
+            [
+              709.0,
+              161.0
+            ],
+            [
+              749.0,
+              160.0
+            ],
+            [
+              789.0,
+              157.0
+            ],
+            [
+              829.0,
+              154.0
+            ],
+            [
+              869.0,
+              150.0
+            ],
+            [
+              909.0,
+              145.0
+            ],
+            [
+              949.0,
+              140.0
+            ],
+            [
+              989.0,
+              134.0
+            ],
+            [
+              1029.0,
+              128.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "niso4-j1",
+      "to": "niso4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1094.0,
+            113.0
+          ],
+          "waypoints": [
+            [
+              1136.0,
+              108.0
+            ],
+            [
+              1176.0,
+              109.0
+            ],
+            [
+              1184.0,
+              109.0
+            ],
+            [
+              1216.0,
+              110.0
+            ],
+            [
+              1256.0,
+              108.0
+            ],
+            [
+              1296.0,
+              109.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NiSO4",
+      "from": "niso4-j2",
+      "to": "niso4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1322.0,
+            109.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

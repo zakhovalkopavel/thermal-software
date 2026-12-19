@@ -229,6 +229,24 @@ export class CompoundPropertyResolver {
     return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
   }
 
+  // ─── Vapour pressure ────────────────────────────────────────────────────────
+
+  /**
+   * Saturation pressure Psat [Pa] at temperature T [K].
+   * @param preferred  Index or RefKey to select approximation; default uses `def`.
+   */
+  vaporPressure(T: number, preferred?: PreferredApprox): number {
+    return this.vaporPressureResult(T, preferred).value;
+  }
+
+  vaporPressureResult(T: number, preferred?: PreferredApprox): EvaluationResult {
+    const bucket = this.compound.vaporPressure;
+    if (!bucket?.values.length) {
+      return CompoundPropertyResolver.unavailable(T, 'No vapor pressure data');
+    }
+    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+  }
+
   // ─── Internals ──────────────────────────────────────────────────────────────
 
   /** NASA first, then the Cp-integral path (ΔHf°298 + S°298 + Cp), else NaN. */

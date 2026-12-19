@@ -1,0 +1,251 @@
+{
+  "system": "FeSiF6-H2O",
+  "components": [
+    "H2O",
+    "FeSiF6"
+  ],
+  "output": "systems/FeSiF6-H2O.json",
+  "idPrefix": "fesif6",
+  "source": {
+    "ref": "handbook-crop-FeSiF6-H2O",
+    "figure": "Fig. 505",
+    "diagram": "FeSiF6–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 505 drawn on handbook p. 203; caption p. 203."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    880,
+    1184
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "FeSiF6",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        284.5,
+        443.57142857142856,
+        601.0277777777778,
+        761.025974025974
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        0.0
+      ],
+      "tickPixels": [
+        321.2134969208756,
+        1106.3769110000353
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "FeSiF6",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "fesif6-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        581.0,
+        1059.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "fesif6-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "FeSiF6"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        829.0,
+        1071.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "fesif6-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            202.0,
+            957.0
+          ],
+          "waypoints": [
+            [
+              244.0,
+              960.0
+            ],
+            [
+              285.0,
+              964.0
+            ],
+            [
+              328.0,
+              969.0
+            ],
+            [
+              356.0,
+              973.0
+            ],
+            [
+              370.0,
+              975.0
+            ],
+            [
+              416.0,
+              984.0
+            ],
+            [
+              458.0,
+              997.0
+            ],
+            [
+              513.0,
+              1019.0
+            ],
+            [
+              561.0,
+              1043.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "FeSiF6",
+      "from": "fesif6-j1",
+      "to": "fesif6-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            634.0,
+            1068.0
+          ],
+          "waypoints": [
+            [
+              674.0,
+              1069.0
+            ],
+            [
+              712.0,
+              1069.0
+            ],
+            [
+              714.0,
+              1069.0
+            ],
+            [
+              754.0,
+              1070.0
+            ],
+            [
+              794.0,
+              1070.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "fesif6-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            157.0
+          ],
+          "waypoints": [
+            [
+              234.0,
+              155.0
+            ],
+            [
+              274.0,
+              153.0
+            ],
+            [
+              314.0,
+              150.0
+            ],
+            [
+              354.0,
+              148.0
+            ],
+            [
+              371.0,
+              148.0
+            ],
+            [
+              394.0,
+              147.0
+            ],
+            [
+              434.0,
+              145.0
+            ],
+            [
+              474.0,
+              143.0
+            ],
+            [
+              514.0,
+              141.0
+            ],
+            [
+              554.0,
+              138.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

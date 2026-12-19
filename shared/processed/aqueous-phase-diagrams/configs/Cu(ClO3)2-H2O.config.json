@@ -1,0 +1,178 @@
+{
+  "system": "Cu(ClO3)2-H2O",
+  "components": [
+    "H2O",
+    "Cu(ClO3)2"
+  ],
+  "output": "systems/Cu(ClO3)2-H2O.json",
+  "idPrefix": "cuclo32",
+  "source": {
+    "ref": "handbook-crop-Cu(ClO3)2-H2O",
+    "figure": "Fig. 161",
+    "diagram": "Cu(ClO3)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 161 drawn on handbook p. 63; caption p. 63.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    801,
+    1035
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Cu(ClO3)2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        299.2432432432432,
+        456.6455696202532,
+        613.9756097560976
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        40.0,
+        20.0,
+        0.0,
+        -20.0
+      ],
+      "tickPixels": [
+        219.41304347826087,
+        372.6975225444341,
+        528.9099408450878,
+        686.0727100439628,
+        842.1176614333231
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Cu(ClO3)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cuclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        464.0,
+        904.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cuclo32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Cu(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        319.0,
+        736.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cuclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            204.0,
+            698.0
+          ],
+          "waypoints": [
+            [
+              254.0,
+              710.0
+            ],
+            [
+              302.0,
+              728.0
+            ],
+            [
+              332.0,
+              743.0
+            ],
+            [
+              342.0,
+              749.0
+            ],
+            [
+              387.0,
+              786.0
+            ],
+            [
+              422.0,
+              830.0
+            ],
+            [
+              449.0,
+              875.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Cu(ClO3)2",
+      "from": "cuclo32-j1",
+      "to": "cuclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            427.0,
+            836.0
+          ],
+          "waypoints": [
+            [
+              412.0,
+              816.0
+            ],
+            [
+              333.0,
+              744.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

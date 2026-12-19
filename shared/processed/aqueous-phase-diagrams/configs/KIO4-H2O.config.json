@@ -1,0 +1,237 @@
+{
+  "system": "KIO4-H2O",
+  "components": [
+    "H2O",
+    "KIO4"
+  ],
+  "output": "systems/KIO4-H2O.json",
+  "idPrefix": "kio4",
+  "source": {
+    "ref": "handbook-crop-KIO4-H2O",
+    "figure": "Fig. 226",
+    "diagram": "KIO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 226 drawn on handbook p. 88; caption p. 88."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    715,
+    864
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KIO4",
+      "ticks": [
+        0.0,
+        2.0,
+        4.0,
+        6.0
+      ],
+      "tickPixels": [
+        137.0,
+        286.015873015873,
+        443.79411764705884,
+        602.4653465346535
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        49.5,
+        209.64777101792697,
+        367.52707203300383,
+        523.2931018835676,
+        677.3749145117781
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KIO4",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 20.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kio4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        153.0,
+        688.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kio4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KIO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        141.0,
+        679.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "kio4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            147.0,
+            740.0
+          ],
+          "waypoints": [
+            [
+              147.0,
+              734.0
+            ],
+            [
+              151.0,
+              700.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KIO4",
+      "from": "kio4-j1",
+      "to": "kio4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            154.0,
+            678.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "kio4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            163.0,
+            638.0
+          ],
+          "waypoints": [
+            [
+              173.0,
+              598.0
+            ],
+            [
+              186.0,
+              558.0
+            ],
+            [
+              202.0,
+              518.0
+            ],
+            [
+              222.0,
+              478.0
+            ],
+            [
+              243.0,
+              438.0
+            ],
+            [
+              269.0,
+              398.0
+            ],
+            [
+              299.0,
+              359.0
+            ],
+            [
+              325.0,
+              329.0
+            ],
+            [
+              332.0,
+              321.0
+            ],
+            [
+              366.0,
+              286.0
+            ],
+            [
+              402.0,
+              251.0
+            ],
+            [
+              441.0,
+              216.0
+            ],
+            [
+              481.0,
+              184.0
+            ],
+            [
+              520.0,
+              156.0
+            ],
+            [
+              560.0,
+              128.0
+            ],
+            [
+              600.0,
+              103.0
+            ],
+            [
+              640.0,
+              79.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

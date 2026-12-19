@@ -1,7 +1,7 @@
 """Orchestrate the solution-data dataset build.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
   [92] Conde2014
   [97] Zemaitis1986
 """

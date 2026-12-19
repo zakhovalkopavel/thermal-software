@@ -3,7 +3,7 @@
 Tesseract locates the label boxes. The stored name uses the handbook
 Surya wording when that plate dump names the same label.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

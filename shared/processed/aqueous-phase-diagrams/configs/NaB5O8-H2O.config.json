@@ -1,0 +1,275 @@
+{
+  "system": "NaB5O8-H2O",
+  "components": [
+    "H2O",
+    "NaB5O8"
+  ],
+  "output": "systems/NaB5O8-H2O.json",
+  "idPrefix": "nab5o8",
+  "source": {
+    "ref": "handbook-crop-NaB5O8-H2O",
+    "figure": "Fig. 525",
+    "diagram": "NaB5O8–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 525 drawn on handbook p. 211; caption p. 211.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    814,
+    1458
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaB5O8",
+      "ticks": [
+        20.0,
+        40.0
+      ],
+      "tickPixels": [
+        339.03508771929825,
+        552.5348837209302
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        268.17171717171715,
+        474.2143590072555,
+        683.3422922123614,
+        895.5186291998242,
+        1107.0957583055583
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaB5O8"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nab5o8-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        740.0,
+        170.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nab5o8-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        739.0,
+        178.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nab5o8-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        612.0,
+        225.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nab5o8-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaB5O8"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        625.0,
+        223.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "nab5o8-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            201.0,
+            256.0
+          ],
+          "waypoints": [
+            [
+              241.0,
+              250.0
+            ],
+            [
+              281.0,
+              243.0
+            ],
+            [
+              321.0,
+              237.0
+            ],
+            [
+              361.0,
+              230.0
+            ],
+            [
+              401.0,
+              224.0
+            ],
+            [
+              441.0,
+              217.0
+            ],
+            [
+              448.0,
+              217.0
+            ],
+            [
+              481.0,
+              212.0
+            ],
+            [
+              521.0,
+              205.0
+            ],
+            [
+              561.0,
+              199.0
+            ],
+            [
+              601.0,
+              193.0
+            ],
+            [
+              641.0,
+              187.0
+            ],
+            [
+              681.0,
+              180.0
+            ],
+            [
+              720.0,
+              170.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nab5o8-j1",
+      "to": "nab5o8-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            758.0,
+            165.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nab5o8-j2",
+      "to": "nab5o8-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            710.0,
+            200.0
+          ],
+          "waypoints": [
+            [
+              682.0,
+              208.0
+            ],
+            [
+              664.0,
+              212.0
+            ],
+            [
+              620.0,
+              224.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaB5O8",
+      "from": "nab5o8-j3",
+      "to": "nab5o8-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            604.0,
+            227.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Parse French & Hamill Table 2 / Table 3 into cooling-time tables.
 
 Refs:
-  [88] FrenchHamill1929
+  [87] FrenchHamill1929
 """
 
 from __future__ import annotations

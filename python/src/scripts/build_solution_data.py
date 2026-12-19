@@ -7,7 +7,7 @@ Patches matching ``compound-data`` entries with ``solutionData`` when the link i
 missing or invalid.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
   [92] Conde2014
   [97] Zemaitis1986
 """

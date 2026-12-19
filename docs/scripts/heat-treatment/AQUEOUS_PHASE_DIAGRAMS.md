@@ -87,7 +87,7 @@ locally flat, so the tracer can follow the solid boiling line onto its dashes.
 | OCR jobs | `a3-mgcl2-diagram`, `a3-cacl2-diagram`, `a3-solubility-handbook` |
 | Binary dataset | `shared/processed/aqueous-phase-diagrams/` |
 
-RefKey: `SolubilityBook` —
+RefKey: `RussianPhaseEquilibriaHandbook` —
 Киргинцев А. Н., Трушникова Л. Н., Лаврентьева В. Г., *Химия*, Л., 1972.
 
 ## Salts of interest

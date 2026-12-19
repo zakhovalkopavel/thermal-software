@@ -1,0 +1,276 @@
+{
+  "system": "LiH-H2O",
+  "components": [
+    "H2O",
+    "LiH"
+  ],
+  "output": "systems/LiH-H2O.json",
+  "idPrefix": "lih",
+  "source": {
+    "ref": "handbook-crop-LiH-H2O",
+    "figure": "Fig. 120",
+    "diagram": "LiH–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 120 drawn on handbook p. 50; caption p. 50."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    947,
+    789
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "LiH",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        284.03125,
+        440.5,
+        598.8048780487804,
+        756.9
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        40.0,
+        0.0
+      ],
+      "tickPixels": [
+        285.8229270458192,
+        445.08050280339495,
+        602.2417931259756
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "LiH",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "lih-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        534.0,
+        120.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "lih-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        574.0,
+        113.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "lih-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        629.0,
+        255.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "lih-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "LiH"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        625.0,
+        247.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "lih-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            184.0,
+            207.0
+          ],
+          "waypoints": [
+            [
+              224.0,
+              205.0
+            ],
+            [
+              264.0,
+              202.0
+            ],
+            [
+              304.0,
+              199.0
+            ],
+            [
+              340.0,
+              194.0
+            ],
+            [
+              344.0,
+              193.0
+            ],
+            [
+              384.0,
+              187.0
+            ],
+            [
+              424.0,
+              178.0
+            ],
+            [
+              464.0,
+              164.0
+            ],
+            [
+              504.0,
+              144.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "lih-j1",
+      "to": "lih-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            556.0,
+            112.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "lih-j2",
+      "to": "lih-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            597.0,
+            163.0
+          ],
+          "waypoints": [
+            [
+              605.0,
+              185.0
+            ],
+            [
+              614.0,
+              213.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "LiH",
+      "from": "lih-j3",
+      "to": "lih-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            631.0,
+            264.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "lih-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            179.0,
+            131.0
+          ],
+          "waypoints": [
+            [
+              187.0,
+              129.0
+            ],
+            [
+              219.0,
+              123.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

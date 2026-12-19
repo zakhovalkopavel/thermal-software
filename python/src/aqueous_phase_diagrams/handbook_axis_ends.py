@@ -1,6 +1,6 @@
 """Reject a linear axis fit when a frame-end label disagrees.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

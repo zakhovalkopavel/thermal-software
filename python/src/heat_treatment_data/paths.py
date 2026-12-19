@@ -1,7 +1,7 @@
 """Paths for heat-treatment processed datasets and OCR dumps.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

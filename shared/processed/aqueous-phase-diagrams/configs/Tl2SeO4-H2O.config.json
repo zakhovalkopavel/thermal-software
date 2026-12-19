@@ -1,0 +1,108 @@
+{
+  "system": "Tl2SeO4-H2O",
+  "components": [
+    "H2O",
+    "Tl2SeO4"
+  ],
+  "output": "systems/Tl2SeO4-H2O.json",
+  "idPrefix": "tl2seo4",
+  "source": {
+    "ref": "handbook-crop-Tl2SeO4-H2O",
+    "figure": "Fig. 359",
+    "diagram": "Tl2SeO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 359 drawn on handbook p. 136; caption p. 137."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    786,
+    783
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Tl2SeO4",
+      "ticks": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+      ],
+      "tickPixels": [
+        135.11206896551724,
+        283.8933333333333,
+        438.75324675324674,
+        596.7460317460317
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        62.276884823726874,
+        366.11751153990747,
+        519.4612277999913,
+        676.8638021377865
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Tl2SeO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "tl2seo4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Tl2SeO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        184.0,
+        671.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "Tl2SeO4",
+      "from": "end:ice",
+      "to": "tl2seo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            162.0,
+            702.0
+          ],
+          "waypoints": [
+            [
+              168.0,
+              693.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

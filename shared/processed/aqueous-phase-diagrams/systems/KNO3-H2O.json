@@ -1,0 +1,302 @@
+{
+  "system": "KNO3-H2O",
+  "components": [
+    "H2O",
+    "KNO3"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% KNO3, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-KNO3-H2O",
+    "figure": "Fig. 390",
+    "diagram": "KNO3\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 390 drawn on handbook p. 149; caption p. 148."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (821 \u00d7 1394 px), full page coordinates",
+    "calibration": "x: mass% KNO3 ticks 20.0\u2192282, 40.0\u2192439.5, 60.0\u2192598 (piecewise linear); y: ticks \u00b0C 80.0\u2192368.1, 40.0\u2192684.3, 0.0\u2192994.1; scan rotation: frame bottom +3.0 px over 316 px, left frame dx/dy = -0.0095",
+    "axes": {
+      "x": {
+        "values": [
+          20.0,
+          40.0,
+          60.0
+        ],
+        "pixels": [
+          281.93939393939394,
+          439.3783783783784,
+          598.0153846153846
+        ]
+      },
+      "y": {
+        "values": [
+          80.0,
+          40.0,
+          0.0
+        ],
+        "pixels": [
+          368.09088322902784,
+          684.3264890979881,
+          994.0798395380089
+        ]
+      },
+      "bottomSlope": 0.009342597688641527,
+      "leftSlope": -0.009498134728000368,
+      "refPixel": [
+        124.66793075529105,
+        1075.5824771329883
+      ],
+      "xComponent": "KNO3",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% KNO3): 8.1 / '8.1', 74.0 / '74', 74.3 / '74.3'.",
+    "confirmedAt": "2026-12-15T15:09:44.836170+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KNO3",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "kno3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -3.4,
+      "liquid_wt": {
+        "KNO3": 10.42,
+        "H2O": 89.58
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KNO3-H2O",
+          "figure": "Fig. 390",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% KNO3); drawn junction at 8.1",
+          "pixel": [
+            207.1,
+            1021.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kno3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 114.7,
+      "liquid_wt": {
+        "KNO3": 75.07,
+        "H2O": 24.93
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KNO3-H2O",
+          "figure": "Fig. 390",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KNO3); drawn junction at 74.0",
+          "pixel": [
+            726.8,
+            99.2
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kno3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KNO3"
+      ],
+      "temperature_C": 114.7,
+      "liquid_wt": {
+        "KNO3": 75.07,
+        "H2O": 24.93
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KNO3-H2O",
+          "figure": "Fig. 390",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KNO3); drawn junction at 74.3",
+          "pixel": [
+            726.8,
+            99.2
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "kno3-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          10.4,
+          -3.4
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            0.0,
+            -0.3269230769230769
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            10.4,
+            -3.4
+          ],
+          "maxDeviation_px": 6.8710752375769015
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "kno3-j1",
+      "to": "kno3-j2",
+      "status": "extracted",
+      "points": [
+        [
+          10.4,
+          -3.4
+        ],
+        [
+          42.2,
+          44.9
+        ],
+        [
+          75.1,
+          114.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            12.132850429783693,
+            0.5209237816916148,
+            0.0033123207584599313
+          ],
+          "from": [
+            10.4,
+            -3.4
+          ],
+          "to": [
+            42.2,
+            44.9
+          ],
+          "maxDeviation_px": 6.2953126622499
+        },
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            2.442441140690252,
+            1.047579669139545,
+            -0.0036104822322586775
+          ],
+          "from": [
+            42.2,
+            44.9
+          ],
+          "to": [
+            75.1,
+            114.7
+          ],
+          "maxDeviation_px": 5.48783123156156
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "kno3-j3",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          75.1,
+          114.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            -4471.056164499339,
+            79.23690698725878,
+            -0.345263453422654
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            75.1,
+            114.7
+          ],
+          "maxDeviation_px": 6.936373609515555
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-KNO3-H2O",
+    "figure": "Fig. 390",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -2 (digitized) at 8.1, 111 (digitized) at 74, 114 (digitized) at 74.3, 100.0)."
+  }
+}

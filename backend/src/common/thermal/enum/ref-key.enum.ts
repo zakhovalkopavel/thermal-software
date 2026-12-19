@@ -177,18 +177,18 @@ export enum RefKey {
   Liu2019 = 'Liu2019',
   /** [85] Kalicka et al. — Iida model for Al₂O₃–Cr₂O₃–CaO–CaF₂ slag viscosity (2009) */
   Kalicka2009 = 'Kalicka2009',
-  /** [86] Киргинцев, Трушникова, Лаврентьева — Растворимость неорганических веществ в воде (1972) */
-  SolubilityBook = 'SolubilityBook',
-  /** [87] Wolf — Concentrative properties of aqueous solutions (20 °C table) (1966) */
+  /** [86] Wolf — Concentrative properties of aqueous solutions (20 °C table) (1966) */
   ConcentrativePropertiesHandbook = 'ConcentrativePropertiesHandbook',
-  /** [88] French & Hamill — Hot aqueous solutions for quenching steels (1929) */
+  /** [87] French & Hamill — Hot aqueous solutions for quenching steels (1929) */
   FrenchHamill1929 = 'FrenchHamill1929',
-  /** [89] Grabov, Moskalenko & Grabova — Cooling in geo-mineral (bischofite) solutions (2014) */
+  /** [88] Grabov, Moskalenko & Grabova — Cooling in geo-mineral (bischofite) solutions (2014) */
   Grabov2014 = 'Grabov2014',
-  /** [90] Kobasko — Heat transfer fundamentals concerning quenching in cold fluids (2023) */
+  /** [89] Kobasko — Heat transfer fundamentals concerning quenching in cold fluids (2023) */
   KobaskoHtFundamentals = 'KobaskoHtFundamentals',
-  /** [91] Kobasko — Contemporary methods of super-strong materials via intense quench (2022) */
+  /** [90] Kobasko — Contemporary methods of super-strong materials via intense quench (2022) */
   Kobasko2022Contemporary = 'Kobasko2022Contemporary',
+  /** [91] Kirgintsev, Trushnikova & Lavrentieva — Solubility of inorganic substances in water (1972) */
+  RussianPhaseEquilibriaHandbook = 'RussianPhaseEquilibriaHandbook',
   /** [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014) */
   Conde2014 = 'Conde2014',
   /** [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979) */

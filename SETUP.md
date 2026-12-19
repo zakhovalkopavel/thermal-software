@@ -60,7 +60,11 @@ Modal cloud OCR (no local llama needed for recognition):
 ```bash
 # Set PAGE_OCR_BACKEND=modal and MODAL_TOKEN_* in .env, then:
 make sync-vendor-env
-make page-ocr-deploy
+make page-ocr-deploy-surya          # Surya
+# make page-ocr-deploy-mineru   # MinerU (Russian)
+# make page-ocr-deploy-chandra  # Chandra OCR 2
+# make page-ocr-deploy-qwen     # Qwen3.5-9B Q8_0 / T4
+# make page-ocr-deploy-all
 ```
 
 Skip OCR entirely for day-to-day backend/frontend work, or use

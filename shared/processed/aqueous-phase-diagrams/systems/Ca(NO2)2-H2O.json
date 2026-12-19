@@ -1,0 +1,330 @@
+{
+  "system": "Ca(NO2)2-H2O",
+  "components": [
+    "H2O",
+    "Ca(NO2)2"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% Ca(NO2)2, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-Ca(NO2)2-H2O",
+    "figure": "Fig. 380",
+    "diagram": "Ca(NO2)2\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 380 drawn on handbook p. 145; caption p. 144.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (827 \u00d7 1704 px), full page coordinates",
+    "calibration": "x: mass% Ca(NO2)2 ticks 0.0\u2192116, 20.0\u2192280.5, 40.0\u2192435.5 (piecewise linear); y: ticks \u00b0C 120.0\u2192206.3, 100.0\u2192356.5, 60.0\u2192678.0, 40.0\u2192832.0, 20.0\u2192988.8, 0.0\u21921144.0, -20.0\u21921303.0; scan rotation: frame bottom +2.9 px over 320 px, left frame dx/dy = -0.0131",
+    "axes": {
+      "x": {
+        "values": [
+          0.0,
+          20.0,
+          40.0
+        ],
+        "pixels": [
+          123.2330802620057,
+          287.7330802620057,
+          442.7330802620057
+        ]
+      },
+      "y": {
+        "values": [
+          120.0,
+          100.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0,
+          -20.0
+        ],
+        "pixels": [
+          206.2846631169761,
+          356.51438918076747,
+          678.0350338551423,
+          832.0107153666132,
+          988.7762710874881,
+          1144.023542534393,
+          1302.991971760281
+        ]
+      },
+      "bottomSlope": 0.009149759145921789,
+      "leftSlope": -0.013065897177093362,
+      "refPixel": [
+        122.53092095442733,
+        1340.9406105979806
+      ],
+      "xComponent": "Ca(NO2)2",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Digitized vs printed compositions (wt% Ca(NO2)2): 33.3 / '33.3', 55.4 / '55.4', 69.7 / '69.7', 80.2 / '80.2'.",
+    "confirmedAt": "2026-12-16T01:35:36.894751+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Ca(NO2)2",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "cano22-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -19.9,
+      "liquid_wt": {
+        "Ca(NO2)2": 33.68,
+        "H2O": 66.32
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO2)2-H2O",
+          "figure": "Fig. 380",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% Ca(NO2)2); drawn junction at 33.3",
+          "pixel": [
+            394.2,
+            1304.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cano22-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 34.3,
+      "liquid_wt": {
+        "Ca(NO2)2": 54.88,
+        "H2O": 45.12
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO2)2-H2O",
+          "figure": "Fig. 380",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO2)2); drawn junction at 55.4",
+          "pixel": [
+            564.1,
+            880.4
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cano22-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 133.7,
+      "liquid_wt": {
+        "Ca(NO2)2": 69.97,
+        "H2O": 30.03
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-Ca(NO2)2-H2O",
+          "figure": "Fig. 380",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% Ca(NO2)2); drawn junction at 69.7",
+          "pixel": [
+            691.1,
+            108.5
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "cano22-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          33.7,
+          -19.9
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.30959841372589714,
+            -0.008335490721444464
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            33.7,
+            -19.9
+          ],
+          "maxDeviation_px": 2.0900021443799397
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano22-j1",
+      "to": "cano22-j2",
+      "status": "extracted",
+      "points": [
+        [
+          33.7,
+          -19.9
+        ],
+        [
+          54.9,
+          34.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            38.67997143824253,
+            0.3319930396584909,
+            0.004107699429209963
+          ],
+          "from": [
+            33.7,
+            -19.9
+          ],
+          "to": [
+            54.9,
+            34.3
+          ],
+          "maxDeviation_px": 2.973895159607969
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "cano22-j2",
+      "to": "cano22-j3",
+      "status": "extracted",
+      "points": [
+        [
+          54.9,
+          34.3
+        ],
+        [
+          70.0,
+          133.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            52.47699687837071,
+            0.04979212424361985,
+            0.0006078532414836754
+          ],
+          "from": [
+            54.9,
+            34.3
+          ],
+          "to": [
+            70.0,
+            133.7
+          ],
+          "maxDeviation_px": 3.888919468508206
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": null,
+      "to": null,
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          70.0,
+          133.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 1,
+          "coefficients": [
+            -207.71513353115733,
+            2.0771513353115734
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            70.0,
+            133.7
+          ],
+          "maxDeviation_px": 230.32406214380813
+        }
+      ],
+      "construction": "stroke",
+      "notes": "user-seeded boiling branch"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-Ca(NO2)2-H2O",
+    "figure": "Fig. 380",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -18 (digitized) at 33.3, 34 (digitized) at 55.4, 128 (digitized) at 69.7, 129 (digitized) at 80.2)."
+  }
+}

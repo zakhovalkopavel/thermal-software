@@ -1,6 +1,6 @@
 """Rewrite a water-salt temperature scale when the stored ticks are uneven.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

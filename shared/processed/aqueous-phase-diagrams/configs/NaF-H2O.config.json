@@ -1,0 +1,284 @@
+{
+  "system": "NaF-H2O",
+  "components": [
+    "H2O",
+    "NaF"
+  ],
+  "output": "systems/NaF-H2O.json",
+  "idPrefix": "naf",
+  "source": {
+    "ref": "handbook-crop-NaF-H2O",
+    "figure": "Fig. 8",
+    "diagram": "NaF–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 8 drawn on handbook p. 9; caption p. 9.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    948,
+    946
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaF",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        290.0806451612903,
+        445.52272727272725,
+        604.3478260869565,
+        761.5849056603773
+      ]
+    },
+    "y": {
+      "ticks": [
+        120.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        54.5,
+        372.7118644067797,
+        528.0588235294117,
+        682.8076923076923,
+        836.3691023006563
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaF"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "naf-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        386.0,
+        110.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naf-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        453.0,
+        105.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naf-j3",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        771.0,
+        647.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "naf-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaF"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        771.0,
+        646.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "naf-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            193.0,
+            198.0
+          ],
+          "waypoints": [
+            [
+              233.0,
+              187.0
+            ],
+            [
+              272.0,
+              172.0
+            ],
+            [
+              273.0,
+              171.0
+            ],
+            [
+              313.0,
+              154.0
+            ],
+            [
+              353.0,
+              135.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "naf-j1",
+      "to": "naf-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            418.0,
+            101.0
+          ],
+          "waypoints": [
+            [
+              423.0,
+              101.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "naf-j2",
+      "to": "naf-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            483.0,
+            134.0
+          ],
+          "waypoints": [
+            [
+              519.0,
+              171.0
+            ],
+            [
+              551.0,
+              217.0
+            ],
+            [
+              568.0,
+              251.0
+            ],
+            [
+              591.0,
+              299.0
+            ],
+            [
+              617.0,
+              353.0
+            ],
+            [
+              619.0,
+              358.0
+            ],
+            [
+              635.0,
+              390.0
+            ],
+            [
+              657.0,
+              436.0
+            ],
+            [
+              681.0,
+              486.0
+            ],
+            [
+              708.0,
+              536.0
+            ],
+            [
+              737.0,
+              587.0
+            ],
+            [
+              764.0,
+              635.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "NaF",
+      "from": "naf-j3",
+      "to": "naf-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            776.0,
+            655.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 A line such as −20 °C runs across the plot, so tick detection skips it.
 The printed label still marks that level.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

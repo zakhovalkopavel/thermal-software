@@ -255,7 +255,7 @@ Stack: React 19, Vite 7, MUI 7, TanStack Query, Highcharts.
 
 | Area | Routes | Contents |
 |------|--------|----------|
-| **Materials** | `/materials/...` | Gases, other materials (phases), metals, refractories, raw materials, glasses, mineral compositions |
+| **Materials** | `/materials/...` | Gases, other materials (phases), metals, refractories, raw materials, glasses, mineral compositions, aqueous solutions |
 | **Processes** | `/processes/...` | Combustion, multilayer wall, HTC, recuperator, thermal distribution |
 | **CMS (public)** | `/about`, `/overview`, `/info/...` | Section / algorithm docs (KaTeX + Mermaid) |
 | **Admin** | `/admin` | TipTap editor, SEO, site settings |
@@ -301,6 +301,17 @@ make python-shell
 ```
 
 Outputs → `tmp/reports/`.
+
+---
+
+## License
+
+| Scope | License | Text |
+|-------|---------|------|
+| Project code (`backend/`, `frontend/`, `python/`, `scripts/`, `services/`, …) | [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html) | [`licenses/AGPL-3.0.txt`](licenses/AGPL-3.0.txt) |
+| Curated / processed datasets (`shared/processed/`, …) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`licenses/CC-BY-4.0.txt`](licenses/CC-BY-4.0.txt) |
+
+Summary and exceptions (vendor, `shared/sources/`): [`LICENSE`](LICENSE), [`shared/LICENSE`](shared/LICENSE).
 
 ---
 

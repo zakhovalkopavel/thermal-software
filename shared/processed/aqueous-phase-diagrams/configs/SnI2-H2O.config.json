@@ -1,0 +1,156 @@
+{
+  "system": "SnI2-H2O",
+  "components": [
+    "H2O",
+    "SnI2"
+  ],
+  "output": "systems/SnI2-H2O.json",
+  "idPrefix": "sni2",
+  "source": {
+    "ref": "handbook-crop-SnI2-H2O",
+    "figure": "Fig. 141",
+    "diagram": "SnI2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 141 drawn on handbook p. 56; caption p. 56.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    624,
+    704
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "SnI2",
+      "ticks": [
+        2.0,
+        4.0
+      ],
+      "tickPixels": [
+        284.4736842105263,
+        441.05882352941177
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0
+      ],
+      "tickPixels": [
+        51.0,
+        209.52860882928246,
+        365.64330439877926,
+        520.5237567071201
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "SnI2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "sni2-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "SnI2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        546.0,
+        67.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "SnI2",
+      "from": "end:ice",
+      "to": "sni2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            167.0,
+            558.0
+          ],
+          "waypoints": [
+            [
+              188.0,
+              518.0
+            ],
+            [
+              212.0,
+              478.0
+            ],
+            [
+              236.0,
+              438.0
+            ],
+            [
+              262.0,
+              399.0
+            ],
+            [
+              291.0,
+              359.0
+            ],
+            [
+              314.0,
+              328.0
+            ],
+            [
+              321.0,
+              319.0
+            ],
+            [
+              352.0,
+              279.0
+            ],
+            [
+              384.0,
+              240.0
+            ],
+            [
+              417.0,
+              202.0
+            ],
+            [
+              452.0,
+              164.0
+            ],
+            [
+              489.0,
+              126.0
+            ],
+            [
+              528.0,
+              86.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

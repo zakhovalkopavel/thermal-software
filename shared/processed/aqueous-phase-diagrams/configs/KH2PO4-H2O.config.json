@@ -1,0 +1,254 @@
+{
+  "system": "KH2PO4-H2O",
+  "components": [
+    "H2O",
+    "KH2PO4"
+  ],
+  "output": "systems/KH2PO4-H2O.json",
+  "idPrefix": "kh2po4",
+  "source": {
+    "ref": "handbook-crop-KH2PO4-H2O",
+    "figure": "Fig. 443",
+    "diagram": "KH2PO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 443 drawn on handbook p. 175; caption p. 175.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    940,
+    866
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KH2PO4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        281.2413793103448,
+        438.030303030303,
+        595.5,
+        752.5116279069767
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        283.5337186396929,
+        440.78289149530644,
+        599.2714152169362
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KH2PO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kh2po4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        266.0,
+        769.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kh2po4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        302.0,
+        765.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kh2po4-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KH2PO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        833.0,
+        68.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kh2po4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            185.0,
+            757.0
+          ],
+          "waypoints": [
+            [
+              204.0,
+              758.0
+            ],
+            [
+              225.0,
+              760.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kh2po4-j1",
+      "to": "kh2po4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            284.0,
+            769.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "KH2PO4",
+      "from": "kh2po4-j2",
+      "to": "kh2po4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            328.0,
+            725.0
+          ],
+          "waypoints": [
+            [
+              353.0,
+              685.0
+            ],
+            [
+              378.0,
+              645.0
+            ],
+            [
+              405.0,
+              605.0
+            ],
+            [
+              431.0,
+              565.0
+            ],
+            [
+              458.0,
+              526.0
+            ],
+            [
+              486.0,
+              486.0
+            ],
+            [
+              514.0,
+              446.0
+            ],
+            [
+              540.0,
+              407.0
+            ],
+            [
+              540.0,
+              405.0
+            ],
+            [
+              567.0,
+              371.0
+            ],
+            [
+              596.0,
+              336.0
+            ],
+            [
+              629.0,
+              298.0
+            ],
+            [
+              666.0,
+              258.0
+            ],
+            [
+              695.0,
+              222.0
+            ],
+            [
+              727.0,
+              182.0
+            ],
+            [
+              757.0,
+              143.0
+            ],
+            [
+              791.0,
+              107.0
+            ],
+            [
+              830.0,
+              69.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

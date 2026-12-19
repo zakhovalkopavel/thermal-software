@@ -4,7 +4,7 @@ Experimental and approximation data are keyed by property; concentration
 groups hold the points or coefficients for that composition range.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

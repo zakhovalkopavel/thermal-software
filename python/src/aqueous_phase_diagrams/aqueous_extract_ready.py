@@ -3,7 +3,7 @@
 Analyze keeps the printed crop and rebuilds the binary config, axes, and
 curve seeds from that crop before extract runs.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

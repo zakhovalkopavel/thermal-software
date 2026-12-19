@@ -1,0 +1,239 @@
+{
+  "system": "AlCl3-H2O",
+  "components": [
+    "H2O",
+    "AlCl3"
+  ],
+  "output": "systems/AlCl3-H2O.json",
+  "idPrefix": "alcl3",
+  "source": {
+    "ref": "handbook-crop-AlCl3-H2O",
+    "figure": "Fig. 63",
+    "diagram": "AlCl3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 63 drawn on handbook p. 31; caption p. 31."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    547,
+    787
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "AlCl3",
+      "ticks": [
+        20.0,
+        40.0
+      ],
+      "tickPixels": [
+        280.96774193548384,
+        437.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        40.0,
+        0.0
+      ],
+      "tickPixels": [
+        131.32798188916746,
+        287.87684552553105,
+        444.43945604719335
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "AlCl3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "alcl3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        311.0,
+        606.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "alcl3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        386.0,
+        98.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "alcl3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "AlCl3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        439.0,
+        63.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "alcl3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            180.0,
+            464.0
+          ],
+          "waypoints": [
+            [
+              223.0,
+              489.0
+            ],
+            [
+              236.0,
+              499.0
+            ],
+            [
+              269.0,
+              533.0
+            ],
+            [
+              299.0,
+              579.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "alcl3-j1",
+      "to": "alcl3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            339.0,
+            590.0
+          ],
+          "waypoints": [
+            [
+              347.0,
+              550.0
+            ],
+            [
+              354.0,
+              510.0
+            ],
+            [
+              359.0,
+              470.0
+            ],
+            [
+              363.0,
+              430.0
+            ],
+            [
+              367.0,
+              390.0
+            ],
+            [
+              369.0,
+              364.0
+            ],
+            [
+              370.0,
+              350.0
+            ],
+            [
+              373.0,
+              310.0
+            ],
+            [
+              375.0,
+              270.0
+            ],
+            [
+              377.0,
+              230.0
+            ],
+            [
+              379.0,
+              190.0
+            ],
+            [
+              382.0,
+              150.0
+            ],
+            [
+              386.0,
+              110.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "AlCl3",
+      "from": "alcl3-j2",
+      "to": "alcl3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            402.0,
+            85.0
+          ],
+          "waypoints": [
+            [
+              417.0,
+              74.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

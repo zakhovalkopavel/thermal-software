@@ -3,7 +3,7 @@
 Primary atmospheric plate keeps ``Salt-H2O``. Sibling figures use
 ``Salt-H2O-fN``.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

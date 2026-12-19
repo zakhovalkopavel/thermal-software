@@ -1,0 +1,305 @@
+{
+  "system": "CrO3-H2O",
+  "components": [
+    "H2O",
+    "CrO3"
+  ],
+  "output": "systems/CrO3-H2O.json",
+  "idPrefix": "cro3",
+  "source": {
+    "ref": "handbook-crop-CrO3-H2O",
+    "figure": "Fig. 233",
+    "diagram": "CrO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 233 drawn on handbook p. 90; caption p. 90."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    950,
+    1336
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "CrO3",
+      "ticks": [
+        20.0,
+        80.0
+      ],
+      "tickPixels": [
+        289.9344262295082,
+        759.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        200.0,
+        160.0,
+        120.0,
+        80.0,
+        40.0,
+        -40.0,
+        -80.0
+      ],
+      "tickPixels": [
+        50.5,
+        210.5650254679149,
+        366.469696969697,
+        525.2074403896205,
+        679.3972602739726,
+        991.3865190281181,
+        1150.0450836692785
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "CrO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cro3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        581.0,
+        1253.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cro3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        633.0,
+        1253.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cro3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        699.0,
+        1252.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cro3-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        734.0,
+        1288.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cro3-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CrO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        720.0,
+        1269.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cro3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            197.0,
+            849.0
+          ],
+          "waypoints": [
+            [
+              242.0,
+              859.0
+            ],
+            [
+              286.0,
+              871.0
+            ],
+            [
+              325.0,
+              882.0
+            ],
+            [
+              367.0,
+              896.0
+            ],
+            [
+              403.0,
+              911.0
+            ],
+            [
+              454.0,
+              939.0
+            ],
+            [
+              457.0,
+              941.0
+            ],
+            [
+              492.0,
+              981.0
+            ],
+            [
+              519.0,
+              1026.0
+            ],
+            [
+              540.0,
+              1070.0
+            ],
+            [
+              555.0,
+              1115.0
+            ],
+            [
+              567.0,
+              1162.0
+            ],
+            [
+              574.0,
+              1205.0
+            ],
+            [
+              581.0,
+              1246.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cro3-j1",
+      "to": "cro3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            607.0,
+            1283.0
+          ],
+          "waypoints": [
+            [
+              629.0,
+              1259.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cro3-j2",
+      "to": "cro3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            667.0,
+            1263.0
+          ],
+          "waypoints": [
+            [
+              684.0,
+              1263.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cro3-j3",
+      "to": "cro3-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            732.0,
+            1272.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "CrO3",
+      "from": "cro3-j4",
+      "to": "cro3-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            720.0,
+            1268.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

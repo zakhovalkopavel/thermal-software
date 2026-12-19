@@ -21,8 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
-
+from page_ocr import dump_pages
 from stern_nsrds.page_selections import all_pdf_pages, default_page_selections
 from stern_nsrds.paths import (
     default_pdf_path,
@@ -53,25 +52,6 @@ def _pdf_page_count(pdf: Path) -> int:
         if line.lower().startswith("pages:"):
             return int(line.split(":", 1)[1].strip())
     raise RuntimeError(f"Could not read page count from pdfinfo for {pdf}")
-
-
-def _dump_pdftotext(pdf: Path, page: int, out_path: Path) -> None:
-    result = subprocess.run(
-        [
-            "pdftotext",
-            "-layout",
-            "-f",
-            str(page),
-            "-l",
-            str(page),
-            str(pdf),
-            "-",
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    out_path.write_text(result.stdout, encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -115,91 +95,19 @@ def main(argv: list[str] | None = None) -> int:
         print("no pages to OCR", file=sys.stderr)
         return 1
 
-    ocr_dir = report_dir / "ocr"
-    ocr_dir.mkdir(parents=True, exist_ok=True)
-
-    from page_ocr import load_ocr_config, ocr_page_image, prepare_local_predictor, render_page
-
-    cfg = load_ocr_config(quant_override=args.quant)
-    predictor = None
-    if cfg.backend == "local":
-        print(
-            f"preparing local predictor engine={cfg.engine} quant={cfg.quant}",
-            flush=True,
-        )
-        predictor = prepare_local_predictor(cfg)
-    else:
-        print(
-            f"using PAGE_OCR_BACKEND={cfg.backend} engine={cfg.engine} quant={cfg.quant}",
-            flush=True,
-        )
-
-    results: list[dict] = []
-    for page in pages:
-        text_path = ocr_dir / f"page-{page:04d}.txt"
-        raw_path = ocr_dir / f"page-{page:04d}.ocr.json"
-        layer_path = ocr_dir / f"page-{page:04d}.pdftotext.txt"
-
-        if text_path.is_file() and not args.force:
-            print(f"skip pdf page {page} (exists; use --force)", flush=True)
-            results.append(
-                {
-                    "pdfPage": page,
-                    "skipped": True,
-                    "text": str(text_path),
-                    "raw": str(raw_path),
-                    "pdftotext": str(layer_path),
-                }
-            )
-            continue
-
-        print(f"OCR pdf page {page}…", flush=True)
-        image = np.array(
-            render_page(pdf, page, dpi=args.dpi, cache_dir=ocr_dir / "cache")
-        )
-        lines = ocr_page_image(
-            image,
-            config=cfg,
-            predictor=predictor,
-            raw_dump_path=raw_path,
-            dpi=args.dpi,
-        )
-        text_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        _dump_pdftotext(pdf, page, layer_path)
-        results.append(
-            {
-                "pdfPage": page,
-                "skipped": False,
-                "lines": len(lines),
-                "text": str(text_path),
-                "raw": str(raw_path),
-                "pdftotext": str(layer_path),
-            }
-        )
-
-    summary = {
-        "source": f"SternNSRDS{source}",
-        "refKey": ref_key(source),
-        "backend": cfg.backend,
-        "engine": cfg.engine,
-        "quant": cfg.quant,
-        "dpi": args.dpi,
-        "pdf": str(pdf),
-        "pdfPageCount": page_count,
-        "pages": results,
-    }
-    summary_path = ocr_dir / "summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(
-        json.dumps(
-            {
-                "ocrPages": len(results),
-                "ran": sum(1 for r in results if not r.get("skipped")),
-                "skipped": sum(1 for r in results if r.get("skipped")),
-                "summary": str(summary_path),
-            },
-            indent=2,
-        )
+    dump_pages(
+        source=pdf,
+        report_dir=report_dir,
+        pages=pages,
+        dpi=args.dpi,
+        force=args.force,
+        quant=args.quant,
+        summary_extra={
+            "source": f"SternNSRDS{source}",
+            "refKey": ref_key(source),
+            "pdf": str(pdf),
+            "pdfPageCount": page_count,
+        },
     )
     return 0
 

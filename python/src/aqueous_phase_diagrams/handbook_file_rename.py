@@ -1,6 +1,6 @@
 """Rename water-salt files from ``h2o-licl`` to the system name ``LiCl-H2O``.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

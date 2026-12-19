@@ -80,11 +80,11 @@ This directory contains documentation for Python processing scripts.
 ### [YAWS1999_PARSER_SPEC.md](YAWS1999_PARSER_SPEC.md)
 **Parse Chemical Properties Handbook (Yaws 1999) DjVu → one JSON file per table**
 - Full-page OCR via **page-ocr** (`PAGE_OCR_BACKEND=local|modal`, `PAGE_OCR_MODEL`, …)
-- Modal: [YAWS1999_MODAL.md](YAWS1999_MODAL.md) — `make page-ocr-deploy` (app `page-ocr` / class `PageOcr`)
+- Modal: [PAGE_OCR_MODAL.md](PAGE_OCR_MODAL.md) (Surya / MinerU / Chandra); Yaws notes [YAWS1999_MODAL.md](YAWS1999_MODAL.md)
 - Dataset JSON: slug name e.g. `Critical_…_(table_1-1).json`; debug under `…/debug/`
 - Rebuild from dumps: `make yaws1999-rebuild` / `TABLE=1-1`
 - Package: `python/src/yaws1999/` (thin adapter; no engine choice in Yaws)
-- Make: `yaws1999-parse`, `yaws1999-rebuild`, `yaws1999-ocr-smoke`, `page-ocr-deploy`, `yaws1999-test`
+- Make: `yaws1999-parse`, `yaws1999-rebuild`, `yaws1999-ocr-smoke`, `yaws1999-test` (Modal deploy: `page-ocr-deploy-*` in `scripts/make.d/21-page-ocr.mk`)
 - Source: `shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu`
 
 ---

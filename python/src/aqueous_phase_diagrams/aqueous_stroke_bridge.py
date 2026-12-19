@@ -1,6 +1,6 @@
 """Join a freezing walk to the next long stroke across a short printed gap.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

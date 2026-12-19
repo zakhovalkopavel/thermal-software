@@ -27,8 +27,8 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 4)** | Plan only | Gaps G1–G10, new dataset kinds, steps D7–D11; no-legacy and no-tuning rules. Split into [`QUENCH_SOURCE_PICKLIST.md`](../plans/QUENCH_SOURCE_PICKLIST.md), [`SOLUTION_PROPERTY_ALGORITHM.md`](../plans/SOLUTION_PROPERTY_ALGORITHM.md), [`SOLUTION_VERIFICATION_EXAMPLES.md`](../plans/SOLUTION_VERIFICATION_EXAMPLES.md); main plan [`HEAT_TREATMENT_DATA.md`](../plans/HEAT_TREATMENT_DATA.md) |
-| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm → `confirmed/`). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
+| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: digitised curves, D11 verification |
+| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm writes `systems/<system>.json` with curve fits). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
 
 ---
 
@@ -193,7 +193,7 @@ Stack: React 19, Vite 7, MUI 7, React Query 5, React Router 7
 Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../frontend/architecture_refactor/ARCHITECTURE.md)
 
 - [x] App shell, router, materials + processes hubs
-- [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions
+- [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions, aqueous solutions
 - [x] Thermal-distribution material helper — any solid with λ (steels/alloys → pure metals → other solids → refractories); λ̄ over T₀–T_c; fills a when ρ/Cp exist
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
@@ -329,7 +329,8 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 - [x] TypeORM wired (`DatabaseModule`)
 - [x] CMS migrations (`admin_user`, `page`, `site_setting`)
 - [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (in-page + overflow info shells; retires `/info/materials/gases`)
-- [x] Single-admin JWT auth + password change
+- [x] Single-admin JWT auth + password change (`admin_user.singleton` unique; boot deletes duplicate rows; tests `auth.service.spec.ts` + `admin-bootstrap.service.spec.ts`)
+- [x] Admin access + refresh token pair (`POST /admin/auth/login` + `POST /admin/auth/refresh`; SPA + SE UI refresh on a 60s tick near expiry and on `401`; `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN`)
 - [x] Public/admin page + site-settings APIs
 - [x] Nest SSR HTML shell + nginx document routing
 - [x] SSR `#ssr-content` wrapped in `<noscript>` so info pages do not flash raw TeX/HTML before SPA boot
@@ -406,7 +407,6 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
 - [x] **Condensation Nu (hybrid film)** — Nusselt / Kutateladze / Labuntsov (Incropera §10.7–10.8); `chen_condensation` retired; water auto + overrides; HTC UI. Docs: `HTC_04_FILM_CONDENSATION.md`.
 
-
 ### Medium priority
 
 4. ~~**Transport / aerodynamics services**~~ — aerodynamics + transport covered by unit tests; Ergun ΔP implemented
@@ -444,7 +444,9 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/reports/python/minerals-thermodynamic/`)
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
 - [x] Koroleva 2017 Modal Surya OCR (10 pp) + `koroleva_parse.py` → silicate/borate Tables 1–2 + regression eqs (6)(7)(10)(11) in `koroleva-2017/phases.json`
-- [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); Surya/`page-ocr` = final dataset OCR (linked from CONVENTIONS / AGENTS / staging specs)
+- [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); `page-ocr` AI engines = final dataset OCR (Surya default; **Chandra preferred for Russian**; MinerU / Qwen optional) — linked from CONVENTIONS / AGENTS / staging specs
+- [x] page-ocr Modal engines as **separate** apps: Surya `PageOcr`, MinerU `MinerUOcr` (`pipeline` + `lang=ru`→`east_slavic`), Chandra `ChandraOcr` (HF **BF16** / **A10G**; best on Mikheev RU bake-off), Qwen3.5-9B `QwenOcr` (llama.cpp **Q8_0** / **T4** default) — [`PAGE_OCR_MODAL.md`](../scripts/PAGE_OCR_MODAL.md); `make page-ocr-deploy-{surya,mineru,chandra,qwen,all}` in `scripts/make.d/21-page-ocr.mk`
+- [x] Shared batch dump `page_ocr.dump_pages` (`page_dump.py`); domain OCR CLIs are thin path/selection wrappers (HT, staging, NSRDS21, Stern, USGS2131)
 - [x] Malan Table 3 from page-ocr → staging (quasichemical Δg Fe³⁺–Ti⁴⁺ + hematite/rutile/FPB SS); Yazhenskikh 07/08/09 OCR inventories → `partial` staging; RefKeys `Yazhenskikh2007`…`2009`
 - [x] Abdul CCR Modal OCR complete (16 pp) + `abdul_ccr_parse.py` → tmp cross-check only (`phases.cross-check.json` under tmp); processed keeps sole `abdul-2023/` thesis TDB
 - [ ] Drop remaining Mao Papers I–V into `mao-papers/` if needed
@@ -472,26 +474,27 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Review REST: sessions, geometry edits, Analyze→JobRunner, confirm, guidance heuristics
 - [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary)
 - [x] Unit tests: barycentric/retrace, draft resolve prefers rich candidate, binary axes, move/undo
-- [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm → `confirmed/` (no promote)
+- [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm writes the reviewed system and its liquidus fits to `systems/<system>.json`
 - [ ] §12 cutover gate remaining: Analyze+reload in GUI end-to-end, NBS-backed extract, OCR zone re-query, LLM proposal apply, history diff
 - [ ] Delete host `phase_diagrams/cli` handlers and local diagram-review after cutover
 
-Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md).
+Plan: binary liquidus uses stroke anchors and fitted spans by default, one fit per configured segment; ternary polylines stay until [`OPEN_ITEMS.md`](../../shared/processed/phase-diagrams/OPEN_ITEMS.md) §5. [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md).
 
+### Heat-treatment data (December 2026)
+
+Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
+- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR + `make heat-treatment-build` (RefKeys 86–90)
+- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
+- ❌ Digitised solubility/boiling curves (binary configs started); CCT; inverse HTC; original high-T Pitzer papers (U1)
+- ✅ A1 Conde ρ/σ plus SLE/VLE for LiCl/CaCl₂; Zemaitis γ± + 1–1 a_w/boiling via compound-data → solution-data (D10)
+- ✅ Solutions API `/api/v1/solutions/properties…` + `GET /salts` (method or measured coverage) + mixture Laliberté ρ/η/cp and Magomedov/Mohamad λ; optional `model` (400 if unavailable) + ranked defaults; property objects always present (`value: null` if refused); matching measurements override default calculation; `measuredNearby` is the single closest T+ξ point and is omitted when `value` is measured; bundle `waterActivity` only (Zemaitis is a method, not a second a_w field) — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md)
+- ✅ B1/B2 boiling-window constants → `quenchant-model-parameter` (nucleate exponent + water (4-11), CHF `k` + water `q_cr1`, film β/Bromley/radiation-cessation, Labuntsov `β_*`); G6/D7 closed; U9 originals still open
+- ✅ B7 Fig.1 → `q_cr1_concentration` (digitised NaCl/LiCl vs density, `KobaskoIq2Salt`); B8 Table V → `ms_carbon` (`Kobasko2022Powder`); G7/D8 closed
+- ✅ Zemaitis OCR/datasets + runtime via compound-data → `solution-data/`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md), [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md))
+- ✅ A3 MgCl₂/CaCl₂ special points + saturated boiling ends → `solution-phase-equilibrium`; compound-centric `solution-data/` via `make solution-data-build` (experimental + model links; `solutionData` on compound-data, skip valid links) — [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)
+- ✅ A3 handbook figure index and analysis of the approved water–salt systems and the remaining handbook systems; CaCl₂ plates are Figs. 49–51, Fig. 48 is the MgCl₂ closed-volume diagram, and the MgCl₂ 6H₂O–4H₂O point is 116.7 °C; `make apd-crop` writes plate crops, configs, and Water–salt review drafts named as the system, such as `NaCl-H2O`; a saved crop is cut again when its caption is another figure, its printed salt is another formula, or a top or bottom frame line is missing; overlapping split ink pieces of one plate (e.g. KNO₂ Fig. 376) are merged into one crop box and again in `detect_frame` so extract can fit all four edges; a caption-matched atmospheric plate is kept even when a same-salt closed-volume sibling scores higher on OCR (e.g. KNO₃ Fig. 390 vs Fig. 391); a band OCR misread of CaCl₂ Fig. 51 as "54" is replaced by the BaCl₂-named frame on p. 27; a rewritten crop refreshes the Analyze render cache and replaces a size-mismatched overlay; opening a crop draft shows the diagram crop before axes exist; Analyze keeps the crop and rebuilds axes, frame, and curve seeds from it before extract, clearing prior draft curves; a flat ice liquidus still seeds when horizontal travel is long enough (Na₂CO₃); freezing and boiling seeds end where those strokes meet; a pointer contact is a seed junction only when the stroke turns there
+- ✅ A3 aqueous binaries: `make apd-extract` keeps curve pixels, stores critical anchors and lowest-degree spans (`curveFit`, average-line peaks filtered, degree 2 preferred within one printed-line thickness, degree 3 or 4 after several turns, split when the curve stays more than two line thicknesses outside the printed edge); a trace mark within 16 px of the stroke is snapped onto it; MgCl₂ boiling stays on the dashed stroke and continues to the drawn 4H₂O–2H₂O junction; mgcl2-6-4 sits on the drawn curve at 110 °C; the upper freezing anchors stay on the solid stroke; curve ends stay on the drawn stroke and a freezing start is the axis crossing; when that edge is 100% H2O the freezing start is 0 °C on the axis and the boiling start is 100 °C on the axis, and a composition offset keeps the digitized end; temporary files stay in project `./tmp`, never `/tmp`; `make apd-se-review`; MgCl₂ candidate; SE Seed stores clicked anchors with quadratic/cubic spans; the review canvas fits the scan, a handle click selects that anchor, the side panel shows that id with temperature and composition, and the diagram pointer and the selected point show scale temperature and composition, and on a ternary the temperature is estimated from isotherms; Delete saves remaining anchors; moving an invariant or liquidus handle uses the binary axes and refits each changed span on the printed stroke; Analyze, Seed, move, add, and delete verify segments and save the new working version; open reads the active session or the last saved edit and draws those stored fits; Add point inserts between the two nearest anchors or continues the curve past the nearer end and refits each new span on the printed stroke; deleting a liquidus anchor refits the joined span on the printed stroke; a freezing-curve click selects the connected sections and near section ends share one point; a named junction and its invariant are one point, deleting a junction end refits that section, and a move onto another point merges them and a section left with one anchor is removed before Confirm; plot temperatures stay at 0.1 °C; Confirm writes the stable verified system and its liquidus anchors and fits to `systems/<system>.json`; the working session stays editable; calculations use only the confirmed file; View confirmed, Rollback to confirmed, and Clear history keep the primary config and confirmed version; Analyze starts a fresh interpreter, rebuilds config and seeds from the crop, streams each traced and fitted branch, and reloads the draft; the water–salt scale merges both side ticks, drops a short false tick, and keeps a signed −20 label; axis OCR strips a glued curly quote on a tick (e.g. ‘100) and drops a duplicate misread of a full-width isotherm (e.g. −20 → 0 on KBr) so the temperature labels still form a scale; when the bottom x-edge has no tick ink, composition uses bottom labels or the top edge; off-grid OCR (e.g. 65 on a 20-step scale) is dropped so Ca(NO₂)₂ still builds a linear x-scale, a mass-% reading outside 0–100 is dropped, a clipped digit keeps the longer value, and a point past that axis is stored on 0% or 100% at the same temperature; figure-index `boilingMentioned`/`kind` gate boiling seeds (no false boiling on solubility-only plates such as (NH4)2CO3); `apd-crop` also writes closed-volume siblings as `Salt-H2O-fN` and drops a sibling whose crop is the same raster as the atmospheric plate (KNO₃ Fig. 391); SE lists one salt with plate switch buttons; review draws a ruler on the printed temperature interval inside the plot frame and Correct tick shifts both scales so the click is the typed °C and axis wt% (0% salt is 100% H2O; another wt% for a partial plot) along the frame lean; 0 °C also moves L0.0 there and 100 °C pins the boiling end on that axis
 ### Ops / Nginx SSL (November 2026)
-
-- [x] SSL + nginx HTTPS (`install-ssl-certs` / `ssl-self-signed`, entrypoint cert detect, `app-locations.inc`); docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] Docker-first ops: Compose V2 plugin; bash `sync-vendor-env.sh`; `.env.production.example` + `setup-production`; `compose.production.yml` matches SE/UI/OCR
-- [x] Frontend/SE host wiring: `VITE_ALLOWED_HOSTS`, `VITE_MAIN_APP_*` brand/back-link; Materials/Processes home cards; ternary review atlas crop; phase-equilibrium services unblocked from local exclude
-- [x] Agent/convention rule: backend build + `tsc` only via Docker (`npm run build` / `tsc --noEmit`); no bare host `tsc` (avoids sibling `.js` emit) — [`AGENTS.md`](../../AGENTS.md) §7, [`CONVENTIONS.md`](../CONVENTIONS.md)
-- [x] SSL install/renew: relax `letsencrypt/` dir traverse after certbot so repo-root `docker compose build` is not blocked by `accounts/` `0700` — [`install-ssl-certs.sh`](../../scripts/install-ssl-certs.sh), [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] SSL auto-renew: `--cron` flag + [`renew-ssl-certs-cron.sh`](../../scripts/renew-ssl-certs-cron.sh); `make install-ssl-renew-cron` / `renew-ssl-certs-cron` (logs `tmp/reports/ssl/`)
-- [x] `SSR_ASSET_MODE=static`: Vite `build.manifest`, frontend entrypoint build→preview on up/restart, nginx serves `/assets` from `frontend_dist` (fallback proxy for vite-dev)
-- [x] Nginx scanner blocks + log split: `conf.d/block-scanners.inc` (before app locations); status `444` → `/var/log/nginx/blocked.log`, other → `access.log`; docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
-- [x] `make nginx-access-report`: export allowlisted nginx logs; analyze in `python` container with `PYTHONPATH=` cleared (never SE) → `tmp/reports/nginx/`
-- [x] NASA-7 / NASA-9 origin files moved to `tmp/sources/NASA/`; `make nasa-parse` and compound-data `--nasa-dir` read that path; python service mounts `./tmp/sources`
-- [x] RefKey `SolubilityBook` (index 86): Киргинцев, Трушникова, Лаврентьева, *Растворимость неорганических веществ в воде*, Химия, 1972; A3 OCR jobs, parsers, aqueous configs, and diagram captions cite that key
-
+- [x] SSL + nginx HTTPS; Docker-first ops; frontend/SE host wiring — [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md); agent rule: backend build/`tsc` only via Docker — [`AGENTS.md`](../../AGENTS.md) §7; SSL install/renew + cron; `SSR_ASSET_MODE=static`; scanner blocks + `make nginx-access-report`
 ---
-
 *Update this file as progress is made.*

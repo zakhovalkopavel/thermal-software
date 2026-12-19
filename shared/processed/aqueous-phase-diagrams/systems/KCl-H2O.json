@@ -1,0 +1,307 @@
+{
+  "system": "KCl-H2O",
+  "components": [
+    "H2O",
+    "KCl"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% KCl, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-KCl-H2O",
+    "figure": "Fig. 39",
+    "diagram": "KCl\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 39 drawn on handbook p. 22; caption p. 20."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (823 \u00d7 1485 px), full page coordinates",
+    "calibration": "x: mass% KCl ticks 10.0\u2192292, 20.0\u2192453.5, 30.0\u2192611 (piecewise linear); y: ticks \u00b0C 100.0\u2192215, 80.0\u2192371, 60.0\u2192529.5, 40.0\u2192686, 20.0\u2192842.5, 0.0\u21921000.5; scan rotation: frame bottom -2.2 px over 319 px, left frame dx/dy = +0.0095",
+    "axes": {
+      "x": {
+        "values": [
+          10.0,
+          20.0,
+          30.0
+        ],
+        "pixels": [
+          291.95652173913044,
+          453.46153846153845,
+          610.9545454545455
+        ]
+      },
+      "y": {
+        "values": [
+          100.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0
+        ],
+        "pixels": [
+          214.83465159950921,
+          370.830779773004,
+          529.6221993650344,
+          686.1641899112528,
+          842.7183887529517,
+          1000.3603496654771
+        ]
+      },
+      "bottomSlope": -0.006886046303007981,
+      "leftSlope": 0.009506975676322199,
+      "refPixel": [
+        136.32089730806737,
+        1158.4916049342514
+      ],
+      "xComponent": "KCl",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% KCl): 19.1 / '19.1', 20.3 / '20.3', 37.3 / '37.3'.",
+    "confirmedAt": "2026-12-15T08:19:48.673459+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KCl",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "kcl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -10.8,
+      "liquid_wt": {
+        "KCl": 19.6,
+        "H2O": 80.4
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KCl-H2O",
+          "figure": "Fig. 39",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% KCl); drawn junction at 19.1",
+          "pixel": [
+            446.3,
+            1083.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kcl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": -10.8,
+      "liquid_wt": {
+        "KCl": 19.6,
+        "H2O": 80.4
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KCl-H2O",
+          "figure": "Fig. 39",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KCl); drawn junction at 20.3",
+          "pixel": [
+            446.3,
+            1083.3
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kcl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [],
+      "temperature_C": 109.5,
+      "liquid_wt": {
+        "KCl": 37.52,
+        "H2O": 62.48
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KCl-H2O",
+          "figure": "Fig. 39",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KCl); drawn junction at 37.3",
+          "pixel": [
+            719.7,
+            136.8
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke",
+      "pointRole": "invariant"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "kcl-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          19.6,
+          -10.8
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.38332442574385367,
+            -0.008555917470378144
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            19.6,
+            -10.8
+          ],
+          "maxDeviation_px": 2.437088765093146
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "KCl",
+      "from": "kcl-j2",
+      "to": "kcl-j3",
+      "status": "extracted",
+      "points": [
+        [
+          19.6,
+          -10.8
+        ],
+        [
+          21.2,
+          -5.7
+        ],
+        [
+          37.5,
+          109.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -73.27500000000009,
+            3.1875000000000044
+          ],
+          "from": [
+            19.6,
+            -10.8
+          ],
+          "to": [
+            21.2,
+            -5.7
+          ],
+          "maxDeviation_px": 3.8248971194693944
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -72.48411950079407,
+            0.9356195068530129,
+            0.10446107590670654
+          ],
+          "from": [
+            21.2,
+            -5.7
+          ],
+          "to": [
+            37.5,
+            109.5
+          ],
+          "maxDeviation_px": 4.266218930609888
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "kcl-j3",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          37.5,
+          109.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            -3990.9962465752005,
+            72.75251410474687,
+            -0.32842551638994866
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            37.5,
+            109.5
+          ],
+          "maxDeviation_px": 4.370377332970451
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-KCl-H2O",
+    "figure": "Fig. 39",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -11 (digitized) at 19.1, -7 (digitized) at 20.3, 109 (digitized) at 37.3, 100.0)."
+  }
+}

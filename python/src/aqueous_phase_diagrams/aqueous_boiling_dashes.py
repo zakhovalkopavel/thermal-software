@@ -1,6 +1,6 @@
 """Build a boiling path from the printed dashes when the stroke is dashed.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

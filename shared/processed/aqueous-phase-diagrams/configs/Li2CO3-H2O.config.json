@@ -1,0 +1,213 @@
+{
+  "system": "Li2CO3-H2O",
+  "components": [
+    "H2O",
+    "Li2CO3"
+  ],
+  "output": "systems/Li2CO3-H2O.json",
+  "idPrefix": "li2co3",
+  "source": {
+    "ref": "handbook-crop-Li2CO3-H2O",
+    "figure": "Fig. 465",
+    "diagram": "Li2CO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 465 drawn on handbook p. 186; caption p. 186."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    688,
+    1041
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Li2CO3",
+      "ticks": [
+        0.5,
+        1.0
+      ],
+      "tickPixels": [
+        288.10714285714283,
+        449.4791666666667
+      ]
+    },
+    "y": {
+      "ticks": [
+        350.0,
+        300.0,
+        200.0,
+        100.0
+      ],
+      "tickPixels": [
+        114.91021421830375,
+        244.6137603175945,
+        499.8298246232762,
+        751.7217737758185
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Li2CO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "li2co3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        582.0,
+        992.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "li2co3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Li2CO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        605.0,
+        991.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "li2co3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            163.0,
+            172.0
+          ],
+          "waypoints": [
+            [
+              169.0,
+              212.0
+            ],
+            [
+              173.0,
+              252.0
+            ],
+            [
+              179.0,
+              294.0
+            ],
+            [
+              186.0,
+              335.0
+            ],
+            [
+              194.0,
+              379.0
+            ],
+            [
+              204.0,
+              425.0
+            ],
+            [
+              218.0,
+              473.0
+            ],
+            [
+              231.0,
+              519.0
+            ],
+            [
+              247.0,
+              559.0
+            ],
+            [
+              249.0,
+              561.0
+            ],
+            [
+              272.0,
+              613.0
+            ],
+            [
+              290.0,
+              649.0
+            ],
+            [
+              316.0,
+              696.0
+            ],
+            [
+              347.0,
+              741.0
+            ],
+            [
+              375.0,
+              783.0
+            ],
+            [
+              407.0,
+              823.0
+            ],
+            [
+              447.0,
+              869.0
+            ],
+            [
+              483.0,
+              906.0
+            ],
+            [
+              528.0,
+              948.0
+            ],
+            [
+              577.0,
+              988.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Li2CO3",
+      "from": "li2co3-j1",
+      "to": "li2co3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            599.0,
+            998.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,11 @@ python/
   src/
     phase_diagrams/
       __init__.py                    ← public API re-exports
-      adapter.py                     ← SourceAdapter for source-extract (SE CLI/API)
+      adapter.py                     ← SourceAdapter for source-extract (SE CLI/API); streams extract lines into the job log
+      cli/
+        job_log_writer.py            ← JobLogWriter: one CLI line at a time into the Analyze job log
+        extract_progress.py          ← flushed tracing and fitting line for the Analyze job log
+        cli_process.py               ← run_cli_process: Analyze starts a fresh interpreter and streams its lines; extract-batch writes a missing water-salt config, then extracts pending drafts
       constants/
         atomic_mass.py               ← ATOMIC_MASS (standard atomic weights; molar masses via formula_molar_mass)
         oxide_formulas.py            ← OXIDE_FORMULAS (caption display)
@@ -92,7 +96,13 @@ python/
         text_detector.py             ← detect_text_boxes(mask): printed labels (glyph groups, loop blobs)
       tracing/
         curve_tracer.py              ← trace_path(mask, start, end, waypoints) (heapq Dijkstra)
+        snap_trace_mark.py           ← snap_trace_mark: a mark within 16 px of ink moves onto that ink
+        curve_point_extract.py       ← curve pixels: detours replaced, centre smoothed
         curve_sampler.py             ← sample a TracedCurve on a wt% grid with endpoint rules
+        critical_point_finder.py     ← inflections and corners on a traced stroke
+        curve_segment_fitter.py      ← lowest-degree explicit or parametric fit of one span; a miss is reweighted to shrink the largest stroke gap
+        curve_constructor.py         ← stroke → anchors → fits
+        trim_axis_run.py             ← drop an axis-only run; the start is the axis–curve crossing
         polyline_simplifier.py       ← Douglas–Peucker in wt% space (ternary polylines)
         quadratic_segment_fitter.py  ← fit_quadratic_segment: one quadratic arc between two track points
         convex_curve_fitter.py       ← fit_convex_curve: inflection-free Bézier (degree ≤ 4) of an isotherm piece
@@ -177,6 +187,10 @@ python/
       test_detectors.py
       test_curve_tracer.py
       test_curve_sampler.py
+      test_curve_construction.py     ← anchors, degree, parametric spans, detours, drawn ends, axis crossing
+      test_delete_points_batch.py    ← rectangle delete of invariants and liquidus vertices
+      test_review_session_store.py   ← water–salt session load/save stays on the aqueous work root
+      test_analyze_job_log.py        ← Analyze job log streams tracing and fitting lines; a restart fails a leftover running job
       test_composition_converter.py
       test_nbs.py
       test_figure_index.py           ← caption parser and index merge on real OCR text

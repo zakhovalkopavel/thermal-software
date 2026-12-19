@@ -4,7 +4,7 @@ A glued or clipped OCR token (405066, or 0 where the tick reads 20) must not
 set the mass-% axis. Reads of the same tick are merged, and a point that
 still falls outside the axis is the caller's to place on 0% or 100%.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

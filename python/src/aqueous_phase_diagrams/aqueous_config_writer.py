@@ -3,7 +3,7 @@
 The config names the frame of the primary figure and the printed axis
 labels. Curve seeds stay empty until a later Seed or Analyze with seeds.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

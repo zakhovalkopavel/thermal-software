@@ -1,0 +1,224 @@
+{
+  "system": "KBH4-H2O",
+  "components": [
+    "H2O",
+    "KBH4"
+  ],
+  "output": "systems/KBH4-H2O.json",
+  "idPrefix": "kbh4",
+  "source": {
+    "ref": "handbook-crop-KBH4-H2O",
+    "figure": "Fig. 543",
+    "diagram": "KBH4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 543 drawn on handbook p. 218; caption p. 218.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    717,
+    947
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KBH4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0
+      ],
+      "tickPixels": [
+        283.97014925373134,
+        442.54545454545456,
+        603.5416666666666
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        128.3830211133362,
+        284.41918963479884,
+        441.0183087095277,
+        598.4574696427479
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "KBH4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kbh4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        292.0,
+        820.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kbh4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KBH4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        620.0,
+        101.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kbh4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            772.0
+          ],
+          "waypoints": [
+            [
+              217.0,
+              782.0
+            ],
+            [
+              231.0,
+              787.0
+            ],
+            [
+              278.0,
+              811.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KBH4",
+      "from": "kbh4-j1",
+      "to": "kbh4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            319.0,
+            793.0
+          ],
+          "waypoints": [
+            [
+              339.0,
+              753.0
+            ],
+            [
+              363.0,
+              713.0
+            ],
+            [
+              384.0,
+              674.0
+            ],
+            [
+              404.0,
+              634.0
+            ],
+            [
+              423.0,
+              594.0
+            ],
+            [
+              441.0,
+              556.0
+            ],
+            [
+              460.0,
+              516.0
+            ],
+            [
+              480.0,
+              476.0
+            ],
+            [
+              483.0,
+              468.0
+            ],
+            [
+              498.0,
+              436.0
+            ],
+            [
+              515.0,
+              396.0
+            ],
+            [
+              532.0,
+              356.0
+            ],
+            [
+              549.0,
+              316.0
+            ],
+            [
+              565.0,
+              276.0
+            ],
+            [
+              580.0,
+              237.0
+            ],
+            [
+              594.0,
+              197.0
+            ],
+            [
+              606.0,
+              157.0
+            ],
+            [
+              616.0,
+              117.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

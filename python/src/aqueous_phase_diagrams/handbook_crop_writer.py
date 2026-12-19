@@ -1,6 +1,6 @@
 """Crop handbook plate pages and publish Water–salt review drafts.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations
@@ -342,7 +342,7 @@ class HandbookCropWriter:
         source: dict[str, Any] = {
             "ref": f"{CROP_REF_PREFIX}{draft_id}",
             "figure": f"Fig. {plate['figure']}",
-            "diagram": f"{formula}–H2O ({RefKey.SolubilityBook.value})",
+            "diagram": f"{formula}–H2O ({RefKey.RussianPhaseEquilibriaHandbook.value})",
             "printedPage": 1,
             "pdfPage": 1,
             "caption": (

@@ -1,7 +1,7 @@
 """Parse A2 concentrative-properties OCR into water-salt-solution records.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

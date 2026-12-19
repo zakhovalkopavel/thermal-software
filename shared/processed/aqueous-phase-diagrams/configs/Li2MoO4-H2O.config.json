@@ -1,0 +1,195 @@
+{
+  "system": "Li2MoO4-H2O",
+  "components": [
+    "H2O",
+    "Li2MoO4"
+  ],
+  "output": "systems/Li2MoO4-H2O.json",
+  "idPrefix": "li2moo4",
+  "source": {
+    "ref": "handbook-crop-Li2MoO4-H2O",
+    "figure": "Fig. 572",
+    "diagram": "Li2MoO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 572 drawn on handbook p. 228; caption p. 228."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    642,
+    872
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Li2MoO4",
+      "ticks": [
+        7.0,
+        45.0
+      ],
+      "tickPixels": [
+        214.50943396226415,
+        533.4897959183673
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        57.0,
+        216.4071255115481,
+        372.5686274509804,
+        530.9835148365089,
+        687.9849571442012
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Li2MoO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "li2moo4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        551.0,
+        810.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "li2moo4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Li2MoO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        544.0,
+        800.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "li2moo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            174.0,
+            171.0
+          ],
+          "waypoints": [
+            [
+              200.0,
+              216.0
+            ],
+            [
+              219.0,
+              246.0
+            ],
+            [
+              251.0,
+              300.0
+            ],
+            [
+              277.0,
+              345.0
+            ],
+            [
+              304.0,
+              392.0
+            ],
+            [
+              323.0,
+              424.0
+            ],
+            [
+              344.0,
+              461.0
+            ],
+            [
+              350.0,
+              471.0
+            ],
+            [
+              379.0,
+              520.0
+            ],
+            [
+              406.0,
+              567.0
+            ],
+            [
+              434.0,
+              613.0
+            ],
+            [
+              463.0,
+              661.0
+            ],
+            [
+              488.0,
+              706.0
+            ],
+            [
+              518.0,
+              755.0
+            ],
+            [
+              536.0,
+              786.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Li2MoO4",
+      "from": "li2moo4-j1",
+      "to": "li2moo4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            541.0,
+            794.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

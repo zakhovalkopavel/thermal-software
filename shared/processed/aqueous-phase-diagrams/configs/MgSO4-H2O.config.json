@@ -1,0 +1,444 @@
+{
+  "system": "MgSO4-H2O",
+  "components": [
+    "H2O",
+    "MgSO4"
+  ],
+  "output": "systems/MgSO4-H2O.json",
+  "idPrefix": "mgso4",
+  "source": {
+    "ref": "handbook-crop-MgSO4-H2O",
+    "figure": "Fig. 285",
+    "diagram": "MgSO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 285 drawn on handbook p. 112; caption p. 111."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    1363,
+    1581
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "MgSO4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        363.1913043478261,
+        598.7428571428571,
+        833.3173076923077,
+        1069.076923076923
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        40.0,
+        20.0,
+        1.0
+      ],
+      "tickPixels": [
+        411.18008770871364,
+        889.0406126004884,
+        1127.7971445553758,
+        1349.62586805812
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "MgSO4",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "mgso4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        556.0,
+        1408.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "mgso4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        592.0,
+        1392.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "mgso4-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        630.0,
+        1350.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "mgso4-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1020.0,
+        549.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "mgso4-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "MgSO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        1020.0,
+        528.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "mgso4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            192.0,
+            1369.0
+          ],
+          "waypoints": [
+            [
+              232.0,
+              1370.0
+            ],
+            [
+              273.0,
+              1372.0
+            ],
+            [
+              313.0,
+              1374.0
+            ],
+            [
+              348.0,
+              1377.0
+            ],
+            [
+              353.0,
+              1377.0
+            ],
+            [
+              393.0,
+              1380.0
+            ],
+            [
+              433.0,
+              1384.0
+            ],
+            [
+              476.0,
+              1389.0
+            ],
+            [
+              522.0,
+              1397.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "mgso4-j1",
+      "to": "mgso4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            577.0,
+            1409.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "mgso4-j2",
+      "to": "mgso4-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            608.0,
+            1373.0
+          ],
+          "waypoints": [
+            [
+              623.0,
+              1357.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "mgso4-j3",
+      "to": "mgso4-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            647.0,
+            1312.0
+          ],
+          "waypoints": [
+            [
+              667.0,
+              1272.0
+            ],
+            [
+              685.0,
+              1232.0
+            ],
+            [
+              704.0,
+              1192.0
+            ],
+            [
+              723.0,
+              1155.0
+            ],
+            [
+              743.0,
+              1117.0
+            ],
+            [
+              764.0,
+              1077.0
+            ],
+            [
+              786.0,
+              1038.0
+            ],
+            [
+              808.0,
+              998.0
+            ],
+            [
+              830.0,
+              959.0
+            ],
+            [
+              834.0,
+              952.0
+            ],
+            [
+              852.0,
+              919.0
+            ],
+            [
+              876.0,
+              879.0
+            ],
+            [
+              899.0,
+              839.0
+            ],
+            [
+              921.0,
+              800.0
+            ],
+            [
+              936.0,
+              761.0
+            ],
+            [
+              952.0,
+              721.0
+            ],
+            [
+              967.0,
+              681.0
+            ],
+            [
+              983.0,
+              642.0
+            ],
+            [
+              999.0,
+              602.0
+            ],
+            [
+              1014.0,
+              562.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "MgSO4",
+      "from": "mgso4-j4",
+      "to": "mgso4-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1021.0,
+            541.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "mgso4-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            207.0,
+            169.0
+          ],
+          "waypoints": [
+            [
+              247.0,
+              167.0
+            ],
+            [
+              287.0,
+              166.0
+            ],
+            [
+              327.0,
+              164.0
+            ],
+            [
+              367.0,
+              163.0
+            ],
+            [
+              407.0,
+              162.0
+            ],
+            [
+              447.0,
+              160.0
+            ],
+            [
+              487.0,
+              159.0
+            ],
+            [
+              488.0,
+              159.0
+            ],
+            [
+              527.0,
+              157.0
+            ],
+            [
+              567.0,
+              156.0
+            ],
+            [
+              607.0,
+              155.0
+            ],
+            [
+              647.0,
+              154.0
+            ],
+            [
+              687.0,
+              152.0
+            ],
+            [
+              727.0,
+              150.0
+            ],
+            [
+              766.0,
+              145.0
+            ],
+            [
+              806.0,
+              144.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

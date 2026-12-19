@@ -1,0 +1,188 @@
+{
+  "system": "CsClO3-H2O",
+  "components": [
+    "H2O",
+    "CsClO3"
+  ],
+  "output": "systems/CsClO3-H2O.json",
+  "idPrefix": "csclo3",
+  "source": {
+    "ref": "handbook-crop-CsClO3-H2O",
+    "figure": "Fig. 159",
+    "diagram": "CsClO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 159 drawn on handbook p. 63; caption p. 63."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    889,
+    996
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "CsClO3",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        305.5,
+        464.5272727272727,
+        621.9701492537314,
+        780.9558823529412
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        111.07500440073431,
+        268.2845639750235,
+        579.710075787559,
+        735.0167490253368
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "CsClO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "csclo3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CsClO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        826.0,
+        90.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "CsClO3",
+      "from": "end:ice",
+      "to": "csclo3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            855.0
+          ],
+          "waypoints": [
+            [
+              206.0,
+              815.0
+            ],
+            [
+              219.0,
+              775.0
+            ],
+            [
+              235.0,
+              735.0
+            ],
+            [
+              254.0,
+              695.0
+            ],
+            [
+              274.0,
+              655.0
+            ],
+            [
+              298.0,
+              615.0
+            ],
+            [
+              324.0,
+              575.0
+            ],
+            [
+              352.0,
+              536.0
+            ],
+            [
+              384.0,
+              496.0
+            ],
+            [
+              411.0,
+              462.0
+            ],
+            [
+              416.0,
+              456.0
+            ],
+            [
+              449.0,
+              419.0
+            ],
+            [
+              482.0,
+              384.0
+            ],
+            [
+              515.0,
+              350.0
+            ],
+            [
+              554.0,
+              312.0
+            ],
+            [
+              594.0,
+              274.0
+            ],
+            [
+              632.0,
+              238.0
+            ],
+            [
+              671.0,
+              204.0
+            ],
+            [
+              711.0,
+              172.0
+            ],
+            [
+              749.0,
+              143.0
+            ],
+            [
+              788.0,
+              115.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

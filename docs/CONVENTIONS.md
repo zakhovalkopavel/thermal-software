@@ -12,6 +12,8 @@ or configuration in this project. All linked documents must be consulted for the
 |--------|------|-----------|
 | **Naming** | [`docs/NAMING_CONVENTIONS.md`](./NAMING_CONVENTIONS.md) | `kebab-case` files, `PascalCase` classes, `camelCase` vars/methods, `UPPER_SNAKE_CASE` constants, chemical formula exception |
 | **Code Quality** | [`docs/CODE_QUALITY_STANDARDS.md`](./CODE_QUALITY_STANDARDS.md) | No hardcoded values, DTOs at API boundary, SRP, constants in config files |
+| **Dataset organization** | [`docs/DATASET_ORGANIZATION.md`](./DATASET_ORGANIZATION.md) | Lift a repeated citation, page, or composition off the point; table, group, then point |
+| **Author checkpoints** | [`docs/AUTHOR_CHECKPOINT_TESTS.md`](./AUTHOR_CHECKPOINT_TESTS.md) | Printed author results in `checkpoints.json`; one register row per coefficient group |
 | **Thermodynamics API** | [`docs/api/THERMODYNAMICS_API_SPEC.md`](./api/THERMODYNAMICS_API_SPEC.md) | Flat fluid interface, `dimensions` field, Prandtl geometry-free, HTC = Nusselt input, `FLUID_REGISTRY` as named-fluid source of truth |
 | **Solid properties API** | [`docs/api/SOLID_PROPERTIES_API_SPEC.md`](./api/SOLID_PROPERTIES_API_SPEC.md) | Solids are not fluids; `/thermodynamics/solid/*`; `compoundId` + `T_K` only; no Pr / viscosity |
 | **Thermodynamics Services** | [`docs/services/THERMODYNAMICS_SERVICES.md`](./services/THERMODYNAMICS_SERVICES.md) | Implemented service methods, formulas, correlations (incl. `SolidPropertyService`) |
@@ -24,11 +26,11 @@ or configuration in this project. All linked documents must be consulted for the
 | **Interfaces & Index** | [`docs/INTERFACES_IMPLEMENTATION_INDEX.md`](./INTERFACES_IMPLEMENTATION_INDEX.md) | Master index of all interfaces and their implementations |
 | **Test Specification** | [`docs/TEST_SPECIFICATION.md`](./TEST_SPECIFICATION.md) | Unit / integration / e2e test requirements |
 | **Service Test Spec** | [`docs/SERVICE_TEST_SPEC.md`](./SERVICE_TEST_SPEC.md) | Per-service test checklist and coverage targets |
-| **Reports Management** | [`docs/REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md) | All generated reports go to `tmp/reports/`; only `.gitkeep`/`.gitignore` under `tmp/` are tracked |
+| **Reports Management** | [`docs/REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md) | Temporary files stay in project `./tmp`, never `/tmp`; reports go to `./tmp/reports/`; only `.gitkeep`/`.gitignore` under `./tmp/` are tracked |
 | **Docker / Nginx** | [`docs/NGINX_ARCHITECTURE.md`](./NGINX_ARCHITECTURE.md) | Reverse-proxy layout, SSL termination, upstream routing |
 | **Python Container** | [`docs/PYTHON_CONTAINER.md`](./PYTHON_CONTAINER.md) | Python service conventions, package management |
 | **Docker Registry** | [`docs/DOCKER_REGISTRY.md`](./DOCKER_REGISTRY.md) | Image naming, tagging, push/pull workflow |
-| **OCR** | [`docs/scripts/OCR_POLICY.md`](./scripts/OCR_POLICY.md) | pdftotext/Tesseract = fast understanding (Tesseract also for deep page segmentation); **Surya (`page-ocr`) = final OCR** for datasets |
+| **OCR** | [`docs/scripts/OCR_POLICY.md`](./scripts/OCR_POLICY.md) | pdftotext/Tesseract = fast understanding (Tesseract also for deep page segmentation); **`page-ocr` AI engines** (Surya default; **Chandra for Russian**; MinerU / Qwen optional) = final OCR for datasets |
 
 ---
 
@@ -397,9 +399,10 @@ Before committing any file, verify:
 - [ ] File name is `kebab-case`, class name is `PascalCase`
 - [ ] File length within limits: code ≤ 300 lines, tests ≤ 500, docs ≤ 500 (data files exempt); baseline files did not grow — see § File Length Limits
 - [ ] No hardcoded magic numbers without a named constant or reference
+- [ ] Temporary files are written under project `./tmp`, never under `/tmp` (see [`REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md))
 - [ ] Imports are relative — the `@/` alias is **not configured** (examples in this doc that show `@/…` are illustrative only)
 - [ ] Tests are run **inside Docker**, not on the host machine (see § Tests section below)
-- [ ] **OCR:** dataset text from Surya/`page-ocr`; pdftotext/Tesseract only for fast understanding (Tesseract OK for deep segmentation on complicated layouts / diagrams) — see [`OCR_POLICY.md`](./scripts/OCR_POLICY.md)
+- [ ] **OCR:** dataset text from `page-ocr` (Surya default; **Chandra for Russian**; MinerU / Qwen optional for comparison); pdftotext/Tesseract only for fast understanding (Tesseract OK for deep segmentation on complicated layouts / diagrams) — see [`OCR_POLICY.md`](./scripts/OCR_POLICY.md)
 - [ ] **Definition of Done:** implementation + tests + docs all updated in the same PR
 - [ ] **`docs/migration/IMPLEMENTATION_STATUS.md`** updated in this commit if any service, test, or doc changed
 

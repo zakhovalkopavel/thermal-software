@@ -1,7 +1,7 @@
 """Parse Grabov Table 2 cooling interval times into cooling-time tables.
 
 Refs:
-  [89] Grabov2014
+  [88] Grabov2014
 """
 
 from __future__ import annotations

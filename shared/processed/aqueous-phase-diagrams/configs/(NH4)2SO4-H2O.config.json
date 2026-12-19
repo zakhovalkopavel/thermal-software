@@ -1,0 +1,258 @@
+{
+  "system": "(NH4)2SO4-H2O",
+  "components": [
+    "H2O",
+    "(NH4)2SO4"
+  ],
+  "output": "systems/(NH4)2SO4-H2O.json",
+  "idPrefix": "nh42so4",
+  "source": {
+    "ref": "handbook-crop-(NH4)2SO4-H2O",
+    "figure": "Fig. 279",
+    "diagram": "(NH4)2SO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 279 drawn on handbook p. 109; caption p. 109."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    871,
+    1292
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "(NH4)2SO4",
+      "ticks": [
+        50.0,
+        60.0,
+        70.0
+      ],
+      "tickPixels": [
+        136.2,
+        367.5348837209302,
+        607.6428571428571
+      ]
+    },
+    "y": {
+      "ticks": [
+        400.0,
+        350.0,
+        300.0,
+        250.0,
+        200.0,
+        150.0,
+        100.0
+      ],
+      "tickPixels": [
+        93.72131147540983,
+        285.6217821087964,
+        483.2862091988974,
+        679.1485136034178,
+        872.8171081163217,
+        1066.8524945897516,
+        1264.0
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "(NH4)2SO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 50.6,
+      "labelTemperature": 109.4
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh42so4-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        808.0,
+        88.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42so4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "(NH4)2SO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        826.0,
+        64.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "nh42so4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            159.0,
+            1212.0
+          ],
+          "waypoints": [
+            [
+              180.0,
+              1172.0
+            ],
+            [
+              203.0,
+              1132.0
+            ],
+            [
+              227.0,
+              1092.0
+            ],
+            [
+              251.0,
+              1052.0
+            ],
+            [
+              274.0,
+              1012.0
+            ],
+            [
+              297.0,
+              972.0
+            ],
+            [
+              321.0,
+              932.0
+            ],
+            [
+              344.0,
+              892.0
+            ],
+            [
+              367.0,
+              852.0
+            ],
+            [
+              391.0,
+              812.0
+            ],
+            [
+              415.0,
+              772.0
+            ],
+            [
+              437.0,
+              732.0
+            ],
+            [
+              461.0,
+              692.0
+            ],
+            [
+              475.0,
+              667.0
+            ],
+            [
+              483.0,
+              652.0
+            ],
+            [
+              504.0,
+              616.0
+            ],
+            [
+              527.0,
+              576.0
+            ],
+            [
+              550.0,
+              536.0
+            ],
+            [
+              574.0,
+              496.0
+            ],
+            [
+              596.0,
+              456.0
+            ],
+            [
+              618.0,
+              417.0
+            ],
+            [
+              641.0,
+              377.0
+            ],
+            [
+              663.0,
+              337.0
+            ],
+            [
+              687.0,
+              297.0
+            ],
+            [
+              710.0,
+              257.0
+            ],
+            [
+              732.0,
+              217.0
+            ],
+            [
+              756.0,
+              177.0
+            ],
+            [
+              779.0,
+              137.0
+            ],
+            [
+              803.0,
+              97.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "(NH4)2SO4",
+      "from": "nh42so4-j1",
+      "to": "nh42so4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            814.0,
+            83.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

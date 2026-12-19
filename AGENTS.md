@@ -161,7 +161,8 @@ data shapes, type hints, SRP.
 ## 8. Secrets, reports, and generated files
 
 - Secrets only via `.env` (`docs/ENV_ONLY_POLICY.md`). **Never** commit or hardcode credentials.
-- All generated reports go to `tmp/reports/`. Only `.gitkeep` / `.gitignore` under `tmp/` are tracked
+- Temporary files stay in the project folder `./tmp`, never in `/tmp`. Generated reports go to
+  `./tmp/reports/`. Only `.gitkeep` / `.gitignore` under `./tmp/` are tracked
   (`docs/REPORTS_MANAGEMENT.md`).
 
 ## 9. Definition of Done (implementation + tests + docs, same commit)
@@ -185,7 +186,7 @@ A service, module, or utility is **not complete** until all three hold:
 test file, or doc entry is added or changed. If it was not updated, the work is incomplete.
 
 Convention docs by domain (read the ones that apply):
-`docs/NAMING_CONVENTIONS.md`, `docs/CODE_QUALITY_STANDARDS.md`, `docs/api/THERMODYNAMICS_API_SPEC.md`,
+`docs/NAMING_CONVENTIONS.md`, `docs/CODE_QUALITY_STANDARDS.md`, `docs/DATASET_ORGANIZATION.md`, `docs/AUTHOR_CHECKPOINT_TESTS.md`, `docs/api/THERMODYNAMICS_API_SPEC.md`,
 `docs/services/THERMODYNAMICS_SERVICES.md`, `docs/services/COMMON_THERMAL_LIBRARY.md`,
 `docs/NUMERICAL_METHODS_CONVENTION.md`, `docs/REFERENCES.md`, `docs/PYTHON_CODE_STANDARDS.md`,
 `docs/INTERFACES_IMPLEMENTATION_INDEX.md`, `docs/TEST_SPECIFICATION.md`, `docs/SERVICE_TEST_SPEC.md`,
@@ -212,7 +213,7 @@ Convention docs by domain (read the ones that apply):
 - [ ] Naming follows `docs/NAMING_CONVENTIONS.md` (`kebab-case` files, `PascalCase` classes)
 - [ ] File length within limits (code ≤ 300, tests ≤ 500, docs ≤ 500; data exempt); no baseline file grew; `conventions` tests pass in Docker
 - [ ] No magic numbers — named constants or references
-- [ ] No secrets in code; reports written to `tmp/reports/`
-- [ ] **OCR:** final dataset text from Surya/`page-ocr`; pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
+- [ ] No secrets in code; temporary files and reports stay under project `./tmp`, never `/tmp`
+- [ ] **OCR:** final dataset text from `page-ocr` (Surya default; **Chandra for Russian**; MinerU / Qwen optional for comparison); pdftotext/Tesseract for fast understanding only (Tesseract OK for deep segmentation on complicated layouts / diagrams) — `docs/scripts/OCR_POLICY.md`
 - [ ] Tests, build, and typecheck run **inside Docker** (no host `tsc` / `npm run build`)
 - [ ] Docs updated per §9 and `docs/migration/IMPLEMENTATION_STATUS.md` updated in the same change

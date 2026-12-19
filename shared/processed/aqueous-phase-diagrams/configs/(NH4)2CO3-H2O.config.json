@@ -1,0 +1,425 @@
+{
+  "system": "(NH4)2CO3-H2O",
+  "components": [
+    "H2O",
+    "(NH4)2CO3"
+  ],
+  "output": "systems/(NH4)2CO3-H2O.json",
+  "idPrefix": "nh42co3",
+  "source": {
+    "ref": "handbook-crop-(NH4)2CO3-H2O",
+    "figure": "Fig. 478",
+    "diagram": "(NH4)2CO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 478 drawn on handbook p. 191; caption p. 191.",
+    "hasBoiling": false,
+    "closedVolume": false,
+    "kind": "solubility",
+    "plateRole": "atmospheric"
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    918,
+    932
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "(NH4)2CO3",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        357.2631578947368,
+        569.6153846153846,
+        784.0140845070423
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        66.0,
+        273.05302029863816,
+        481.88163837867137
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "(NH4)2CO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "nh42co3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        436.0,
+        820.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nh42co3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        582.0,
+        344.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42co3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        685.0,
+        252.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42co3-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        720.0,
+        800.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nh42co3-j5",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "(NH4)2CO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        155.0,
+        845.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nh42co3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            203.0,
+            705.0
+          ],
+          "waypoints": [
+            [
+              252.0,
+              718.0
+            ],
+            [
+              299.0,
+              737.0
+            ],
+            [
+              301.0,
+              738.0
+            ],
+            [
+              347.0,
+              760.0
+            ],
+            [
+              398.0,
+              791.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42co3-j1",
+      "to": "nh42co3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            465.0,
+            790.0
+          ],
+          "waypoints": [
+            [
+              471.0,
+              750.0
+            ],
+            [
+              478.0,
+              710.0
+            ],
+            [
+              485.0,
+              670.0
+            ],
+            [
+              493.0,
+              630.0
+            ],
+            [
+              502.0,
+              590.0
+            ],
+            [
+              503.0,
+              587.0
+            ],
+            [
+              513.0,
+              550.0
+            ],
+            [
+              523.0,
+              510.0
+            ],
+            [
+              535.0,
+              470.0
+            ],
+            [
+              547.0,
+              430.0
+            ],
+            [
+              562.0,
+              390.0
+            ],
+            [
+              581.0,
+              350.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42co3-j2",
+      "to": "nh42co3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            613.0,
+            308.0
+          ],
+          "waypoints": [
+            [
+              629.0,
+              292.0
+            ],
+            [
+              648.0,
+              276.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nh42co3-j3",
+      "to": "nh42co3-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            707.0,
+            270.0
+          ],
+          "waypoints": [
+            [
+              708.0,
+              310.0
+            ],
+            [
+              709.0,
+              350.0
+            ],
+            [
+              710.0,
+              390.0
+            ],
+            [
+              712.0,
+              430.0
+            ],
+            [
+              712.0,
+              470.0
+            ],
+            [
+              713.0,
+              510.0
+            ],
+            [
+              713.0,
+              513.0
+            ],
+            [
+              715.0,
+              550.0
+            ],
+            [
+              715.0,
+              590.0
+            ],
+            [
+              717.0,
+              635.0
+            ],
+            [
+              717.0,
+              675.0
+            ],
+            [
+              719.0,
+              715.0
+            ],
+            [
+              719.0,
+              755.0
+            ],
+            [
+              720.0,
+              795.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "(NH4)2CO3",
+      "from": "nh42co3-j4",
+      "to": "nh42co3-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            684.0,
+            834.0
+          ],
+          "waypoints": [
+            [
+              644.0,
+              836.0
+            ],
+            [
+              604.0,
+              837.0
+            ],
+            [
+              564.0,
+              838.0
+            ],
+            [
+              524.0,
+              838.0
+            ],
+            [
+              484.0,
+              839.0
+            ],
+            [
+              428.0,
+              841.0
+            ],
+            [
+              421.0,
+              841.0
+            ],
+            [
+              381.0,
+              841.0
+            ],
+            [
+              341.0,
+              842.0
+            ],
+            [
+              301.0,
+              843.0
+            ],
+            [
+              261.0,
+              843.0
+            ],
+            [
+              221.0,
+              844.0
+            ],
+            [
+              181.0,
+              845.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

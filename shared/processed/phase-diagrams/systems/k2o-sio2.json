@@ -13,8 +13,9 @@
   "digitization": {
     "render": "pdfPage 105 at 400 dpi (3306 × 4673 px), full page coordinates",
     "calibration": "x: mass% SiO2 ticks 40→1519, 50→1766.5, 60→2011.5, 70→2256.5, 80→2500, 90→2743.5, 100→2988.5 (piecewise linear); y: ticks °C 1800→347.5, 1600→510.5, 1400→672.5, 1200→835, 1000→997.5, 800→1159, 600→1320.5, 400→1482; scan rotation: frame bottom -1.6 px over 1470 px, left frame dx/dy = +0.0060",
+    "axes": { "x": { "values": [40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "pixels": [1519.07, 1766.34, 2011.5, 2256.45, 2500.04, 2743.66, 2988.57] }, "y": { "values": [1800.0, 1600.0, 1400.0, 1200.0, 1000.0, 800.0, 600.0, 400.0], "pixels": [347.31, 510.27, 672.72, 835.08, 997.63, 1158.79, 1320.5, 1482.04] }, "bottomSlope": -0.0011148113369704752, "leftSlope": 0.005992748917277218, "refPixel": [1493.9828012953894, 1482.0381405173987], "xComponent": "SiO2", "otherComponent": "K2O" },
     "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.",
-    "check": "Compound lines (wt% SiO2): K2O·2SiO2 line at 56.0 (stoichiometric 56.1); K2O·4SiO2 line at 71.8 (stoichiometric 71.8). Invariant lines read 741.5 / 769.5 °C (labels 742 / 769). Potassium-disilicate maximum 1046 °C at 56.1 wt% (label 1045). Potassium-tetrasilicate maximum 771 °C at 71.8 wt% (label 770). Potassium-metasilicate liquidus meets the axis at 993 °C (label 976). Silica liquidus meets the axis at 1727 °C (label 1725). Digitized vs printed compositions (wt% SiO2): 45.5 / '45.5', 67.4 / '67.6', 72.5 / '72.5'."
+    "check": "Compound lines (wt% SiO2): K2O·2SiO2 line at 56.0 (stoichiometric 56.1); K2O·4SiO2 line at 71.8 (stoichiometric 71.8). Invariant lines read 741.5 / 769.5 °C (labels 742 / 769). Potassium-disilicate maximum 1046 °C at 56.1 wt% (label 1045). Potassium-tetrasilicate maximum 771 °C at 71.8 wt% (label 770). Potassium-metasilicate liquidus meets the axis at 996 °C (label 976). Silica liquidus meets the axis at 1724 °C (label 1725). Digitized vs printed compositions (wt% SiO2): 45.5 / '45.5', 67.6 / '67.6', 72.5 / '72.5'."
   },
   "phases": ["potassium-metasilicate", "potassium-disilicate", "potassium-tetrasilicate", "silica"],
   "invariantPoints": [
@@ -22,7 +23,7 @@
       "temperature_C": 780, "liquid_wt": { "K2O": 54.5, "SiO2": 45.5 }, "status": "confirmed",
       "sources": [
         { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "temperature": "printed label '780' on the eutectic line", "composition": "printed label '45.5' (mass% SiO2); drawn junction at 45.5", "pixel": [1654, 1174] },
-        { "ref": "nsrds-nbs-61-1", "entry": 5062, "pdfPage": 99, "printedPage": 91,
+        { "ref": "nsrds-nbs-61-1", "entry": 5062,
           "reported": { "system": "K2O-SiO2", "composition_mol": { "K2O": 42.5, "SiO2": 57.5 }, "approximate": true, "temperature_C": 780, "uncertainty_C": null },
           "converted_wt": { "K2O": 53.7, "SiO2": 46.3 }, "originalReference": "1330",
           "comparison": "ΔT = 0 °C, Δ = 0.8 wt% (approximate value)." }
@@ -35,8 +36,8 @@
     { "id": "ks-742", "type": "binary", "reaction": "eutectic", "phases": ["potassium-disilicate", "potassium-tetrasilicate"],
       "temperature_C": 742, "liquid_wt": { "K2O": 32.4, "SiO2": 67.6 }, "status": "confirmed",
       "sources": [
-        { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "temperature": "printed label '742' on the eutectic line; line reads 741.5", "composition": "printed label '67.6' (mass% SiO2); drawn junction at 67.4", "pixel": [2192, 1205] },
-        { "ref": "nsrds-nbs-61-1", "entry": 4866, "pdfPage": 95, "printedPage": 87,
+        { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "temperature": "printed label '742' on the eutectic line; line reads 741.5", "composition": "printed label '67.6' (mass% SiO2); drawn junction at 67.6", "pixel": [2196, 1205] },
+        { "ref": "nsrds-nbs-61-1", "entry": 4866,
           "reported": { "system": "K2O-SiO2", "composition_mol": { "K2O": 23.5, "SiO2": 76.5 }, "approximate": true, "temperature_C": 739, "uncertainty_C": null },
           "converted_wt": { "K2O": 32.5, "SiO2": 67.5 }, "originalReference": "1330",
           "comparison": "ΔT = −3 °C, Δ = 0.1 wt% (approximate value)." }
@@ -50,7 +51,7 @@
       "temperature_C": 769, "liquid_wt": { "K2O": 27.5, "SiO2": 72.5 }, "status": "confirmed",
       "sources": [
         { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "temperature": "printed label '769' on the eutectic line; line reads 769.5", "composition": "printed label '72.5' (mass% SiO2); drawn junction at 72.5", "pixel": [2315, 1183] },
-        { "ref": "nsrds-nbs-61-1", "entry": 4992, "pdfPage": 97, "printedPage": 89,
+        { "ref": "nsrds-nbs-61-1", "entry": 4992,
           "reported": { "system": "K2O-SiO2", "composition_mol": { "K2O": 20.0, "SiO2": 80.0 }, "approximate": true, "temperature_C": 762, "uncertainty_C": null },
           "converted_wt": { "K2O": 28.2, "SiO2": 71.8 }, "originalReference": "1330",
           "comparison": "ΔT = −7 °C, Δ = 0.7 wt% (approximate value)." }
@@ -64,19 +65,19 @@
   ],
   "liquidus": [
     { "phase": "potassium-metasilicate", "from": "potassium-metasilicate melting point", "to": "ks-780", "status": "extracted",
-      "points": [[38.9, 976], [40, 961], [41, 945], [42, 922], [43, 894], [44, 857], [45, 812], [45.5, 780]] },
+      "points": [[38.9, 976.0], [45.5, 780.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-4568.55553693073, 289.7812021989916, -3.7852863968715793], "from": [38.9, 976.0], "to": [45.5, 780.0], "maxDeviation_px": 17.924965356753678 } ], "construction": "stroke" },
     { "phase": "potassium-disilicate", "from": "ks-780", "to": "ks-disilicate-melting", "status": "extracted",
-      "points": [[45.5, 780], [46, 806], [47, 850], [48, 891], [49, 928], [50, 959], [51, 985], [52, 1006], [53, 1024], [54, 1035], [55, 1043], [56.1, 1045]] },
+      "points": [[45.5, 780.0], [56.1, 1045.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-6490.725328161554, 269.12281574943245, -2.402783619581028], "from": [45.5, 780.0], "to": [56.1, 1045.0], "maxDeviation_px": 0.8073833118880513 } ], "construction": "stroke" },
     { "phase": "potassium-disilicate", "from": "ks-disilicate-melting", "to": "ks-742", "status": "extracted",
-      "points": [[56.1, 1045], [57, 1041], [58, 1035], [59, 1022], [60, 1008], [61, 989], [62, 967], [63, 939], [64, 910], [65, 873], [66, 832], [67, 781], [67.6, 742]] },
+      "points": [[56.1, 1045.0], [67.6, 742.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-6573.324331019804, 270.3616907377676, -2.3986218013316423], "from": [56.1, 1045.0], "to": [67.6, 742.0], "maxDeviation_px": 4.247581491295881 } ], "construction": "stroke" },
     { "phase": "potassium-tetrasilicate", "from": "ks-742", "to": "ks-tetrasilicate-melting", "status": "extracted",
-      "points": [[67.6, 742], [68, 745], [69, 757], [70, 765], [71, 770], [71.8, 770]] },
+      "points": [[67.6, 742.0], [71.8, 770.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-6898.377052851636, 213.15857133161876, -1.4812905643109908], "from": [67.6, 742.0], "to": [71.8, 770.0], "maxDeviation_px": 1.0730238700069301 } ], "construction": "stroke" },
     { "phase": "potassium-tetrasilicate", "from": "ks-tetrasilicate-melting", "to": "ks-769", "status": "extracted",
-      "points": [[71.8, 770], [72.5, 769]] },
+      "points": [[71.8, 770.0], [72.5, 769.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-37577.489549651524, 1064.4332668497057, -7.386429925698386], "from": [71.8, 770.0], "to": [72.5, 769.0], "maxDeviation_px": 0.32799093068789364 } ], "construction": "stroke" },
     { "phase": "silica", "from": "ks-769", "to": "silica melting point", "status": "extracted",
-      "points": [[72.5, 769], [73, 792], [74, 833], [75, 879], [76, 942], [78, 1055], [80, 1156], [82, 1245], [84, 1321], [86, 1381], [88, 1429], [90, 1471], [92, 1508], [94, 1545], [96, 1590], [98, 1649], [100, 1725]] }
+      "points": [[72.5, 769.0], [82.1, 1073.2], [82.7, 1208.5], [100.0, 1725.0]], "fits": [ { "kind": "explicit", "variable": "temperature", "degree": 2, "coefficients": [37.07486647289244, 0.05646240198575109, -1.3518736609169397e-05], "from": [72.5, 769.0], "to": [82.1, 1073.2], "maxDeviation_px": 7.5122013736548645 }, { "kind": "explicit", "variable": "temperature", "degree": 2, "coefficients": [159.18370493545012, -0.13954875854893642, 6.310354049584956e-05], "from": [82.1, 1073.2], "to": [82.7, 1208.5], "maxDeviation_px": 5.91084836821 }, { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-1044.9430370696066, 25.092343358865705, 0.0260708701183036], "from": [82.7, 1208.5], "to": [100.0, 1725.0], "maxDeviation_px": 1.0165856394275734 } ], "construction": "stroke" }
   ],
-  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "read": "digitized stroke centre; end points set to the printed invariant and melting-point labels (976, 780 at 45.5, 1045, 742 at 67.6, 770, 769 at 72.5, 1725). The potassium-tetrasilicate branch is a straight segment between ks-tetrasilicate-melting and ks-769." },
+  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (976, 780 at 45.5, 1045, 742 at 67.6, 770, 769 at 72.5, 1725). The potassium-tetrasilicate branch is a straight segment between ks-tetrasilicate-melting and ks-769." },
   "endMemberSources": [ { "phase": "potassium-metasilicate", "temperature_C": 976, "source": { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "read": "printed label '976' at the left frame edge (K2O·SiO2, 38.9 wt% SiO2 stoichiometric; the calibrated frame edge reads 38.7), where the dashed liquidus starts" }, "notes": "The figure covers the sub-system K2O·SiO2-SiO2 only; the K2O-rich side is not drawn." }, { "phase": "silica", "temperature_C": 1725, "source": { "ref": "slag-atlas-1995", "figure": "Fig. 3.117", "printedPage": 85, "pdfPage": 105, "read": "printed label '1725' at the SiO2 axis, where the silica liquidus ends" } } ],
   "alternativeCompound": { "phase": "K2O·3SiO2 (not in the phase catalog)", "reported": "Eipeltauer, More [3] (caption: melting incongruently, indicated by a dashed line)", "read": "dashed vertical at 65.6 wt% SiO2 (x 2149 px; stoichiometric 65.7) from the bottom of the frame to a dashed horizontal line at ≈801 °C (y 1158 px, not printed) running from the K2O·2SiO2 line (56.1 wt%) to the K2O·2SiO2 liquidus at ≈66.5 wt% (x 2170 px)", "notes": "Read as incongruent melting K2O·3SiO2 → K2O·2SiO2 + liquid at ≈801 °C. Not modelled: the full lines (Kracek et al.) give the K2O·2SiO2 + K2O·4SiO2 eutectic at 742 °C without K2O·3SiO2." },
   "silicaSolution": { "notes": "Caption: for the SiO2-rich region with tridymite as a solution phase (not the polymorph of pure silica), see Wollast [4] and Holmquist [5]; not drawn, silica modelled as pure SiO2." }

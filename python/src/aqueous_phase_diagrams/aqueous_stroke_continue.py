@@ -1,6 +1,6 @@
 """Continue a freezing walk onto a stroke the guide clearer removed.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

@@ -1,0 +1,191 @@
+{
+  "system": "CdSeO4-H2O",
+  "components": [
+    "H2O",
+    "CdSeO4"
+  ],
+  "output": "systems/CdSeO4-H2O.json",
+  "idPrefix": "cdseo4",
+  "source": {
+    "ref": "handbook-crop-CdSeO4-H2O",
+    "figure": "Fig. 358",
+    "diagram": "CdSeO4–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 358 drawn on handbook p. 136; caption p. 137."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    947,
+    1021
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "CdSeO4",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        283.5208333333333,
+        440.5660377358491,
+        599.5,
+        756.4745762711865
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        60.0,
+        40.0
+      ],
+      "tickPixels": [
+        51.0,
+        364.8102691858405,
+        519.2198682950964
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "CdSeO4"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cdseo4-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        775.0,
+        901.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cdseo4-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CdSeO4"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        803.0,
+        874.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cdseo4-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            187.0,
+            834.0
+          ],
+          "waypoints": [
+            [
+              227.0,
+              835.0
+            ],
+            [
+              267.0,
+              836.0
+            ],
+            [
+              307.0,
+              837.0
+            ],
+            [
+              347.0,
+              838.0
+            ],
+            [
+              387.0,
+              840.0
+            ],
+            [
+              427.0,
+              841.0
+            ],
+            [
+              440.0,
+              843.0
+            ],
+            [
+              467.0,
+              844.0
+            ],
+            [
+              507.0,
+              846.0
+            ],
+            [
+              556.0,
+              851.0
+            ],
+            [
+              598.0,
+              856.0
+            ],
+            [
+              640.0,
+              861.0
+            ],
+            [
+              691.0,
+              872.0
+            ],
+            [
+              740.0,
+              887.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "CdSeO4",
+      "from": "cdseo4-j1",
+      "to": "cdseo4-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            804.0,
+            898.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

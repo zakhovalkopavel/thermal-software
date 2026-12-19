@@ -1,9 +1,9 @@
 """Parse Kobasko B6 / B8 printed tables into model-parameter (+ cooling-time) records.
 
 Refs:
-  [90] KobaskoHtFundamentals
-  [91] Kobasko2022Contemporary
-  [88] FrenchHamill1929  (B6 Table 2 cites French sphere times)
+  [89] KobaskoHtFundamentals
+  [90] Kobasko2022Contemporary
+  [87] FrenchHamill1929  (B6 Table 2 cites French sphere times)
 """
 
 from __future__ import annotations

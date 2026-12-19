@@ -12,21 +12,22 @@
   },
   "digitization": {
     "render": "pdfPage 64 at 400 dpi (3306 × 4673 px), full page coordinates",
-    "calibration": "x: mass% MgO ticks every 10 % at 1466, 1614.5, 1764, 1914.5, 2064.5, 2215.5, 2365.5, 2514.5, 2662.5, 2811.5, 2958.5 (piecewise linear); y: ticks 2800 … 1600 °C at 2003, 2127.5, 2251.5, 2376.5, 2502, 2625.5, 2749.5, bottom frame 1200 °C at 2999; scan rotation: frame bottom slopes +13 px over 1400 px, left frame dx/dy = −0.006",
-    "method": "Liquidus traced along the stroke centre, column by column; invariant lines from the horizontal strokes.",
-    "check": "Spinel liquidus maximum at 28.3 wt% MgO (stoichiometric MgAl2O4 28.3) and 2103 °C (label 2105). Digitized vs printed composition labels: 4.1 / '4', 6.6 / '6.5', 38.6 / '39', 44.9 / '45', 82.7 / '82' wt% MgO. Eutectic lines read 1980 / 1996 °C (labels 1975 / 1995)."
+    "calibration": "x: mass% MgO ticks 0→1466, 10→1614.5, 20→1763.5, 30→1914.5, 40→2064.5, 50→2215.5, 60→2365.5, 70→2514.5, 80→2662.5, 90→2811.5, 100→2961 (piecewise linear); y: ticks °C 2800→2003, 2600→2128, 2400→2252, 2200→2377, 2000→2501.5, 1800→2625.5, 1600→2750.5, 1400→2874.5, 1200→2999; scan rotation: frame bottom +14.0 px over 1495 px, left frame dx/dy = -0.0055",
+    "axes": { "x": { "values": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "pixels": [1465.87, 1614.38, 1763.65, 1914.45, 2064.57, 2215.55, 2365.5, 2514.5, 2662.5, 2811.5, 2961.16] }, "y": { "values": [2800.0, 2600.0, 2400.0, 2200.0, 2000.0, 1800.0, 1600.0, 1400.0, 1200.0], "pixels": [2003.15, 2127.97, 2252.0, 2377.18, 2501.6, 2625.4, 2750.41, 2874.29, 2999.18] }, "bottomSlope": 0.009350329748488092, "leftSlope": -0.005450463836814042, "refPixel": [1465.8702003974215, 2999.180007022539], "xComponent": "MgO", "otherComponent": "Al2O3" },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.",
+    "check": "Compound lines (wt% MgO): MgO·Al2O3 line at 28.4 (stoichiometric 28.3). Invariant lines read 1977.5 / 1996.5 °C (labels 1975 / 1995). Spinel maximum 2104 °C at 27.4 wt% (label 2105). Corundum liquidus meets the axis at 2059 °C (label 2053). Periclase liquidus meets the axis at 2822 °C (label 2822). Digitized vs printed compositions (wt% MgO): 4.1 / '4', 45.0 / '45'."
   },
   "phases": ["corundum", "spinel", "periclase"],
   "invariantPoints": [
     { "id": "am-1975", "type": "binary", "reaction": "eutectic", "phases": ["corundum", "spinel"],
       "temperature_C": 1975, "liquid_wt": { "Al2O3": 96.0, "MgO": 4.0 }, "status": "conflict",
       "sources": [
-        { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '1975' with arrow to the eutectic line", "composition": "printed label '4' (mass% MgO) at the liquidus end; digitized 4.1", "pixel": [1530, 2515] },
-        { "ref": "nsrds-nbs-61-1", "entry": 6077, "pdfPage": 116, "printedPage": 108,
+        { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '1975' on the eutectic line; line reads 1977.5", "composition": "printed label '4' (mass% MgO); drawn junction at 4.1", "pixel": [1530, 2516] },
+        { "ref": "nsrds-nbs-61-1", "entry": 6077,
           "reported": { "system": "Al2O3-MgO", "composition_mol": { "Al2O3": 88.3, "MgO": 11.7 }, "approximate": true, "temperature_C": 1925, "uncertainty_C": null },
           "converted_wt": { "Al2O3": 95.0, "MgO": 5.0 }, "originalReference": "2309",
           "comparison": "ΔT = −50 °C, Δ = 1.0 wt% (approximate value)." },
-        { "ref": "nsrds-nbs-61-1", "entry": 6097, "pdfPage": 116, "printedPage": 108,
+        { "ref": "nsrds-nbs-61-1", "entry": 6097,
           "reported": { "system": "Al2O3-MgO", "composition_mol": { "Al2O3": 85.0, "MgO": 15.0 }, "approximate": true, "temperature_C": 2000, "uncertainty_C": null },
           "converted_wt": { "Al2O3": 93.5, "MgO": 6.5 }, "originalReference": "1483",
           "comparison": "ΔT = +25 °C, Δ = 2.5 wt% (approximate value)." }
@@ -34,17 +35,17 @@
       "notes": "Both NBS entries are approximate and differ from each other by 75 °C; the atlas value lies between them. Spinel at the eutectic is the Al2O3-rich solid solution (printed '6.5' mass% MgO). The atlas text reports that Hallstedt's assessment proposes a liquidus minimum instead of a eutectic here. Fig. 3.187 edge: 97.6 wt% Al2O3, no temperature (mas-edge-spinel-corundum)." },
     { "id": "am-spinel-melting", "type": "compound-melting", "reaction": null, "phases": ["spinel"],
       "temperature_C": 2105, "liquid_wt": { "Al2O3": 71.7, "MgO": 28.3 }, "status": "extracted",
-      "sources": [ { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '2105' at the liquidus maximum", "composition": "digitized maximum at 28.3 wt% MgO = MgAl2O4", "pixel": [1893, 2437] } ],
+      "sources": [ { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '2105' at the liquidus maximum; digitized 2104", "composition": "MgO·Al2O3 at 28.3 wt% MgO (stoichiometry); digitized maximum at 27.4", "pixel": [1872, 2440] } ],
       "notes": "Congruent. Fig. 3.187 prints '~2135'." },
     { "id": "am-1995", "type": "binary", "reaction": "eutectic", "phases": ["spinel", "periclase"],
       "temperature_C": 1995, "liquid_wt": { "Al2O3": 55.0, "MgO": 45.0 }, "status": "confirmed",
       "sources": [
-        { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '1995' on the eutectic line", "composition": "printed label '45' (mass% MgO) under the liquidus junction; digitized 44.9", "pixel": [2141, 2509] },
-        { "ref": "nsrds-nbs-61-1", "entry": 6095, "pdfPage": 116, "printedPage": 108,
+        { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "temperature": "printed label '1995' on the eutectic line; line reads 1996.5", "composition": "printed label '45' (mass% MgO); drawn junction at 45.0", "pixel": [2143, 2510] },
+        { "ref": "nsrds-nbs-61-1", "entry": 6095,
           "reported": { "system": "Al2O3-MgO", "composition_mol": { "Al2O3": 32.6, "MgO": 67.4 }, "temperature_C": 1995, "uncertainty_C": null },
           "converted_wt": { "Al2O3": 55.0, "MgO": 45.0 }, "originalReference": "1442",
           "comparison": "ΔT = 0 °C, Δ = 0.0 wt%." },
-        { "ref": "nsrds-nbs-61-1", "entry": 6096, "pdfPage": 116, "printedPage": 108,
+        { "ref": "nsrds-nbs-61-1", "entry": 6096,
           "reported": { "system": "Al2O3-MgO", "composition_mol": { "Al2O3": 35.0, "MgO": 65.0 }, "approximate": true, "temperature_C": 2000, "uncertainty_C": null },
           "converted_wt": { "Al2O3": 57.7, "MgO": 42.3 }, "originalReference": "1483",
           "comparison": "ΔT = +5 °C, Δ = 2.7 wt% (approximate value)." }
@@ -63,13 +64,13 @@
   ],
   "liquidus": [
     { "phase": "corundum", "from": "corundum melting point", "to": "am-1975", "status": "extracted",
-      "points": [[0, 2053], [1, 2046], [2, 2032], [3, 2013], [4.0, 1975]] },
+      "points": [[0.0, 2053.0], [4.0, 1975.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [2053.0, -0.2864362464586101, -4.8033909383853475], "from": [0.0, 2053.0], "to": [4.0, 1975.0], "maxDeviation_px": 1.929783629303851 } ], "construction": "stroke" },
     { "phase": "spinel", "from": "am-1975", "to": "am-spinel-melting", "status": "extracted",
-      "points": [[4.0, 1975], [5, 1993], [6, 2007], [8, 2029], [10, 2048], [12, 2061], [14, 2071], [16, 2080], [18, 2087], [20, 2092], [22, 2096], [24, 2100], [26, 2103], [28.3, 2105]] },
+      "points": [[4.0, 1975.0], [28.3, 2105.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [1921.0292583637374, 14.643624090391791, -0.2877346703315376], "from": [4.0, 1975.0], "to": [28.3, 2105.0], "maxDeviation_px": 5.866343360127858 } ], "construction": "stroke" },
     { "phase": "spinel", "from": "am-spinel-melting", "to": "am-1995", "status": "extracted",
-      "points": [[28.3, 2105], [30, 2102], [32, 2097], [34, 2087], [36, 2075], [38, 2061], [40, 2045], [42, 2027], [44, 2008], [45.0, 1995]] },
+      "points": [[28.3, 2105.0], [45.0, 1995.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [1903.6314863996456, 15.732732940871132, -0.30449603394510943], "from": [28.3, 2105.0], "to": [45.0, 1995.0], "maxDeviation_px": 1.654755678530406 } ], "construction": "stroke" },
     { "phase": "periclase", "from": "am-1995", "to": "periclase melting point", "status": "extracted",
-      "points": [[45.0, 1995], [46, 2016], [48, 2061], [50, 2104], [55, 2201], [60, 2292], [65, 2378], [70, 2465], [75, 2549], [80, 2630], [85, 2702], [90, 2761], [95, 2800], [98, 2814], [100, 2822]] }
+      "points": [[45.0, 1995.0], [89.5, 2756.8], [100.0, 2822.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [842.6519616483433, 29.87576198212711, -0.09484506214521635], "from": [45.0, 1995.0], "to": [89.5, 2756.8], "maxDeviation_px": 3.29017306005297 }, { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [-890.4205563499063, 71.66574942268932, -0.34541543859190255], "from": [89.5, 2756.8], "to": [100.0, 2822.0], "maxDeviation_px": 0.49233739901112095 } ], "construction": "stroke" }
   ],
-  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "read": "digitized stroke centre; end points set to the printed invariant and melting-point labels (2053, 1975, 2105, 1995, 2822)" }
+  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.30", "printedPage": 44, "pdfPage": 64, "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (2053, 1975 at 4, 2105, 1995 at 45, 2822)." }
 }

@@ -1,0 +1,343 @@
+{
+  "system": "NaNO3-H2O",
+  "components": [
+    "H2O",
+    "NaNO3"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% NaNO3, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-NaNO3-H2O",
+    "figure": "Fig. 388",
+    "diagram": "NaNO3\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 388 drawn on handbook p. 148; caption p. 148."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (781 \u00d7 1549 px), full page coordinates",
+    "calibration": "x: mass% NaNO3 ticks 20.0\u2192291, 40.0\u2192449.5, 60.0\u2192609 (piecewise linear); y: ticks \u00b0C 100.0\u2192246, 80.0\u2192403, 60.0\u2192562, 40.0\u2192719.5, 20.0\u2192876.5; scan rotation: frame bottom +1.6 px over 318 px, left frame dx/dy = +0.0044",
+    "axes": {
+      "x": {
+        "values": [
+          20.0,
+          40.0,
+          60.0
+        ],
+        "pixels": [
+          290.9791666666667,
+          449.5853658536585,
+          608.9701492537314
+        ]
+      },
+      "y": {
+        "values": [
+          100.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0
+        ],
+        "pixels": [
+          246.2297097480329,
+          403.02918160807576,
+          562.001834122897,
+          719.5580798095774,
+          876.6410837621466
+        ]
+      },
+      "bottomSlope": 0.004916180721332776,
+      "leftSlope": 0.004404380101357986,
+      "refPixel": [
+        130.904632381541,
+        1231.4632906175507
+      ],
+      "xComponent": "NaNO3",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% NaNO3): 35.3 / '35.3', 52.9 / '52.9', 68.3 / '68.3'.",
+    "confirmedAt": "2026-12-15T01:15:31.155950+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaNO3",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "nano3-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -17.5,
+      "liquid_wt": {
+        "NaNO3": 37.92,
+        "H2O": 62.08
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaNO3-H2O",
+          "figure": "Fig. 388",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% NaNO3); drawn junction at 35.3",
+          "pixel": [
+            432.8,
+            1172.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nano3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 51,
+      "liquid_wt": {
+        "H2O": 47.1,
+        "NaNO3": 52.9
+      },
+      "status": "extracted",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaNO3-H2O",
+          "figure": "Fig. 388",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% NaNO3); drawn junction at 52.9",
+          "pixel": [
+            550,
+            633
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nano3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaNO3"
+      ],
+      "temperature_C": 120.6,
+      "liquid_wt": {
+        "NaNO3": 68.83,
+        "H2O": 31.17
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaNO3-H2O",
+          "figure": "Fig. 388",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% NaNO3); drawn junction at 68.3",
+          "pixel": [
+            674.3,
+            87.4
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "nano3-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          37.9,
+          -17.5
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.29955510107855077,
+            -0.004279322525687601
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            37.9,
+            -17.5
+          ],
+          "maxDeviation_px": 2.8225797061803335
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "nano3-j1",
+      "to": "nano3-j2",
+      "status": "extracted",
+      "points": [
+        [
+          37.9,
+          -17.5
+        ],
+        [
+          52.9,
+          51.2
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -191.082,
+            4.58
+          ],
+          "from": [
+            37.9,
+            -17.5
+          ],
+          "to": [
+            52.9,
+            51.2
+          ],
+          "maxDeviation_px": 3.4083965449460103
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "NaNO3",
+      "from": "nano3-j2",
+      "to": "nano3-j3",
+      "status": "extracted",
+      "points": [
+        [
+          52.9,
+          51.2
+        ],
+        [
+          68.8,
+          120.6
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            -179.6968553459119,
+            4.364779874213836
+          ],
+          "from": [
+            52.9,
+            51.2
+          ],
+          "to": [
+            68.8,
+            120.6
+          ],
+          "maxDeviation_px": 8.41767799727239
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "nano3-j3",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          46.0,
+          108.5
+        ],
+        [
+          68.8,
+          120.6
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            100.0,
+            0.04660607072754358,
+            0.003003837781915404
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            46.0,
+            108.5
+          ],
+          "maxDeviation_px": 1.7433806600482962
+        },
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            121.0578570742303,
+            -0.8103535466387577,
+            0.011681666385232775
+          ],
+          "from": [
+            46.0,
+            108.5
+          ],
+          "to": [
+            68.8,
+            120.6
+          ],
+          "maxDeviation_px": 2.8426548592301577
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-NaNO3-H2O",
+    "figure": "Fig. 388",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -16 (digitized) at 35.3, 51 (digitized) at 52.9, 121 (digitized) at 68.3, 100.0)."
+  }
+}

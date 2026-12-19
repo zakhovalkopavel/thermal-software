@@ -1,0 +1,184 @@
+{
+  "system": "KHSeO3-H2O",
+  "components": [
+    "H2O",
+    "KHSeO3"
+  ],
+  "output": "systems/KHSeO3-H2O.json",
+  "idPrefix": "khseo3",
+  "source": {
+    "ref": "handbook-crop-KHSeO3-H2O",
+    "figure": "Fig. 343",
+    "diagram": "KHSeO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 343 drawn on handbook p. 131; caption p. 132."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    883,
+    872
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KHSeO3",
+      "ticks": [
+        20.0,
+        40.0,
+        50.0,
+        80.0
+      ],
+      "tickPixels": [
+        282.5357142857143,
+        441.8412698412698,
+        599.1,
+        758.9076923076923
+      ]
+    },
+    "y": {
+      "ticks": [
+        20.0,
+        0.0,
+        -20.0,
+        -40.0
+      ],
+      "tickPixels": [
+        169.56,
+        323.2432432432432,
+        480.0,
+        637.208500490704
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KHSeO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "khseo3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        241.0,
+        337.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "khseo3-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        338.0,
+        376.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "khseo3-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KHSeO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        341.0,
+        377.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "khseo3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            337.0
+          ],
+          "waypoints": [
+            [
+              193.0,
+              337.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "khseo3-j1",
+      "to": "khseo3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            278.0,
+            357.0
+          ],
+          "waypoints": [
+            [
+              284.0,
+              359.0
+            ],
+            [
+              325.0,
+              372.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KHSeO3",
+      "from": "khseo3-j2",
+      "to": "khseo3-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            348.0,
+            380.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """SOLUTION_REGISTRY formulas accepted from A2 OCR (no LiCl).
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

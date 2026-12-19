@@ -3,7 +3,7 @@
 The figure index stores the caption page. The drawn plate is often a
 neighbouring page whose Surya dump is only the short label ``Рис. N.``.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

@@ -1,0 +1,166 @@
+{
+  "system": "MgSO3-H2O",
+  "components": [
+    "H2O",
+    "MgSO3"
+  ],
+  "output": "systems/MgSO3-H2O.json",
+  "idPrefix": "mgso3",
+  "source": {
+    "ref": "handbook-crop-MgSO3-H2O",
+    "figure": "Fig. 263",
+    "diagram": "MgSO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 263 drawn on handbook p. 104; caption p. 104."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    832,
+    951
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "MgSO3",
+      "ticks": [
+        0.4,
+        16.0
+      ],
+      "tickPixels": [
+        160.6931818181818,
+        640.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        48.5,
+        208.5317166171365,
+        364.04285714285714,
+        523.6428571428571,
+        679.4122179310184,
+        835.1790933466326
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "MgSO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "mgso3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        378.0,
+        534.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "mgso3-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "MgSO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        384.0,
+        513.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "mgso3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            167.0,
+            782.0
+          ],
+          "waypoints": [
+            [
+              191.0,
+              743.0
+            ],
+            [
+              219.0,
+              703.0
+            ],
+            [
+              244.0,
+              671.0
+            ],
+            [
+              252.0,
+              663.0
+            ],
+            [
+              288.0,
+              627.0
+            ],
+            [
+              317.0,
+              590.0
+            ],
+            [
+              355.0,
+              554.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "MgSO3",
+      "from": "mgso3-j1",
+      "to": "mgso3-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            385.0,
+            526.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

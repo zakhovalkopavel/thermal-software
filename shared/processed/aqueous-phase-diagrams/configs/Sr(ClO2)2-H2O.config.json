@@ -1,0 +1,249 @@
+{
+  "system": "Sr(ClO2)2-H2O",
+  "components": [
+    "H2O",
+    "Sr(ClO2)2"
+  ],
+  "output": "systems/Sr(ClO2)2-H2O.json",
+  "idPrefix": "srclo22",
+  "source": {
+    "ref": "handbook-crop-Sr(ClO2)2-H2O",
+    "figure": "Fig. 150",
+    "diagram": "Sr(ClO2)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 150 drawn on handbook p. 60; caption p. 59."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    709,
+    720
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Sr(ClO2)2",
+      "ticks": [
+        14.0,
+        16.0
+      ],
+      "tickPixels": [
+        280.0779220779221,
+        596.3132530120482
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        48.0,
+        208.74819115745774,
+        365.5099558633401,
+        526.3377274359661
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Sr(ClO2)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 13.2,
+      "labelTemperature": 2.4
+    }
+  },
+  "invariants": [
+    {
+      "id": "srclo22-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        302.0,
+        497.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "srclo22-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        319.0,
+        487.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "srclo22-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        353.0,
+        479.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "srclo22-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        305.0,
+        497.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "srclo22-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Sr(ClO2)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        340.0,
+        494.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "end:ice",
+      "to": "srclo22-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            180.0,
+            627.0
+          ],
+          "waypoints": [
+            [
+              211.0,
+              589.0
+            ],
+            [
+              222.0,
+              576.0
+            ],
+            [
+              245.0,
+              549.0
+            ],
+            [
+              279.0,
+              509.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "srclo22-j1",
+      "to": "srclo22-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            304.0,
+            479.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "srclo22-j2",
+      "to": "srclo22-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            340.0,
+            485.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "srclo22-j3",
+      "to": "srclo22-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            342.0,
+            515.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Sr(ClO2)2",
+      "from": "srclo22-j4",
+      "to": "srclo22-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            332.0,
+            514.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

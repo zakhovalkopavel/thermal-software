@@ -1,7 +1,7 @@
 """JSON read/write helpers for solution-data.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

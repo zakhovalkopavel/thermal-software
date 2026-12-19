@@ -1,0 +1,266 @@
+{
+  "system": "ZnSiF6-H2O",
+  "components": [
+    "H2O",
+    "ZnSiF6"
+  ],
+  "output": "systems/ZnSiF6-H2O.json",
+  "idPrefix": "znsif6",
+  "source": {
+    "ref": "handbook-crop-ZnSiF6-H2O",
+    "figure": "Fig. 503",
+    "diagram": "ZnSiF6–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 503 drawn on handbook p. 202; caption p. 201."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    872,
+    1076
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "ZnSiF6",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "tickPixels": [
+        281.46666666666664,
+        439.6585365853659,
+        597.0,
+        756.4117647058823
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0,
+        -20.0
+      ],
+      "tickPixels": [
+        208.01798824445595,
+        365.723544981013,
+        523.093279826606,
+        679.5606677243882,
+        834.56173212961,
+        994.0553281459338
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "ZnSiF6"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "znsif6-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        613.0,
+        945.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "znsif6-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ZnSiF6"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        795.0,
+        83.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "znsif6-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            188.0,
+            841.0
+          ],
+          "waypoints": [
+            [
+              231.0,
+              844.0
+            ],
+            [
+              271.0,
+              849.0
+            ],
+            [
+              312.0,
+              854.0
+            ],
+            [
+              353.0,
+              860.0
+            ],
+            [
+              370.0,
+              864.0
+            ],
+            [
+              396.0,
+              868.0
+            ],
+            [
+              439.0,
+              877.0
+            ],
+            [
+              483.0,
+              888.0
+            ],
+            [
+              531.0,
+              904.0
+            ],
+            [
+              572.0,
+              922.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "ZnSiF6",
+      "from": "znsif6-j1",
+      "to": "znsif6-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            634.0,
+            920.0
+          ],
+          "waypoints": [
+            [
+              643.0,
+              880.0
+            ],
+            [
+              653.0,
+              840.0
+            ],
+            [
+              663.0,
+              800.0
+            ],
+            [
+              675.0,
+              760.0
+            ],
+            [
+              687.0,
+              720.0
+            ],
+            [
+              700.0,
+              680.0
+            ],
+            [
+              711.0,
+              640.0
+            ],
+            [
+              721.0,
+              600.0
+            ],
+            [
+              731.0,
+              560.0
+            ],
+            [
+              739.0,
+              521.0
+            ],
+            [
+              739.0,
+              520.0
+            ],
+            [
+              747.0,
+              480.0
+            ],
+            [
+              753.0,
+              440.0
+            ],
+            [
+              760.0,
+              400.0
+            ],
+            [
+              765.0,
+              360.0
+            ],
+            [
+              771.0,
+              320.0
+            ],
+            [
+              776.0,
+              280.0
+            ],
+            [
+              781.0,
+              240.0
+            ],
+            [
+              785.0,
+              200.0
+            ],
+            [
+              788.0,
+              160.0
+            ],
+            [
+              792.0,
+              120.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

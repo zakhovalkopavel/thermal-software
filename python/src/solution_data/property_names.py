@@ -1,7 +1,7 @@
 """Map solution property identifiers to kebab-case folder names.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

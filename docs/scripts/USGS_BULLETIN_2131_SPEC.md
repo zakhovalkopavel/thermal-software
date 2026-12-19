@@ -30,7 +30,7 @@ authoritative text layer.
 Existing `page-NNNN.txt` dumps are **skipped** unless `FORCE=1`.
 
 ```bash
-make sync-vendor-env && make page-ocr-deploy   # once
+make sync-vendor-env && make page-ocr-deploy-surya   # once
 
 # list PDF pages not yet OCR'd (also refreshes page-selections.json)
 make usgs2131-list-missing

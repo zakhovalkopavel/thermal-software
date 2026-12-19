@@ -1,0 +1,469 @@
+{
+  "system": "CaCl2-H2O",
+  "components": [
+    "H2O",
+    "CaCl2"
+  ],
+  "output": "systems/CaCl2-H2O.json",
+  "idPrefix": "cacl2",
+  "source": {
+    "ref": "handbook-crop-CaCl2-H2O",
+    "figure": "Fig. 49",
+    "diagram": "CaCl2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 49 drawn on handbook p. 26; caption p. 26."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    801,
+    1178
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "CaCl2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        297.04285714285714,
+        457.09090909090907,
+        612.3283582089553,
+        741.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        200.0,
+        100.0
+      ],
+      "tickPixels": [
+        55.5,
+        444.0
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "CaCl2",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "cacl2-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        361.0,
+        991.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "cacl2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        450.0,
+        782.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        474.0,
+        747.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        519.0,
+        719.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j5",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        604.0,
+        718.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        623.0,
+        680.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j7",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        567.0,
+        667.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "cacl2-j8",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "CaCl2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        544.0,
+        686.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "cacl2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            202.0,
+            854.0
+          ],
+          "waypoints": [
+            [
+              252.0,
+              877.0
+            ],
+            [
+              269.0,
+              889.0
+            ],
+            [
+              292.0,
+              906.0
+            ],
+            [
+              332.0,
+              946.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j1",
+      "to": "cacl2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            392.0,
+            974.0
+          ],
+          "waypoints": [
+            [
+              403.0,
+              934.0
+            ],
+            [
+              412.0,
+              898.0
+            ],
+            [
+              413.0,
+              894.0
+            ],
+            [
+              425.0,
+              854.0
+            ],
+            [
+              440.0,
+              814.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j2",
+      "to": "cacl2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            461.0,
+            765.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j3",
+      "to": "cacl2-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            493.0,
+            731.0
+          ],
+          "waypoints": [
+            [
+              515.0,
+              720.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j4",
+      "to": "cacl2-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            561.0,
+            719.0
+          ],
+          "waypoints": [
+            [
+              563.0,
+              719.0
+            ],
+            [
+              601.0,
+              719.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j5",
+      "to": "cacl2-j6",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            623.0,
+            700.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "cacl2-j6",
+      "to": "cacl2-j7",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            606.0,
+            658.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "CaCl2",
+      "from": "cacl2-j7",
+      "to": "cacl2-j8",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            539.0,
+            691.0
+          ],
+          "waypoints": [
+            [
+              512.0,
+              720.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "cacl2-j8",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            191.0,
+            449.0
+          ],
+          "waypoints": [
+            [
+              231.0,
+              445.0
+            ],
+            [
+              271.0,
+              438.0
+            ],
+            [
+              311.0,
+              429.0
+            ],
+            [
+              351.0,
+              416.0
+            ],
+            [
+              391.0,
+              400.0
+            ],
+            [
+              431.0,
+              381.0
+            ],
+            [
+              462.0,
+              365.0
+            ],
+            [
+              471.0,
+              361.0
+            ],
+            [
+              511.0,
+              340.0
+            ],
+            [
+              550.0,
+              314.0
+            ],
+            [
+              589.0,
+              284.0
+            ],
+            [
+              628.0,
+              248.0
+            ],
+            [
+              665.0,
+              209.0
+            ],
+            [
+              699.0,
+              180.0
+            ],
+            [
+              722.0,
+              144.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

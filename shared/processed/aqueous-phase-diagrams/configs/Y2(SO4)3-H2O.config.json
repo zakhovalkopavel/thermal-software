@@ -1,0 +1,177 @@
+{
+  "system": "Y2(SO4)3-H2O",
+  "components": [
+    "H2O",
+    "Y2(SO4)3"
+  ],
+  "output": "systems/Y2(SO4)3-H2O.json",
+  "idPrefix": "y2so43",
+  "source": {
+    "ref": "handbook-crop-Y2(SO4)3-H2O",
+    "figure": "Fig. 299",
+    "diagram": "Y2(SO4)3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 299 drawn on handbook p. 116; caption p. 116."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    644,
+    872
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Y2(SO4)3",
+      "ticks": [
+        4.0,
+        6.0
+      ],
+      "tickPixels": [
+        283.6203703703704,
+        443.96153846153845
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0
+      ],
+      "tickPixels": [
+        50.0,
+        209.97102602641812,
+        366.7083115581363,
+        525.2856057293473,
+        682.4831460674158
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Y2(SO4)3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "y2so43-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        225.0,
+        209.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "y2so43-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        242.0,
+        241.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "y2so43-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Y2(SO4)3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        240.0,
+        233.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "y2so43-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            186.0,
+            159.0
+          ],
+          "waypoints": [
+            [
+              189.0,
+              163.0
+            ],
+            [
+              218.0,
+              201.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "y2so43-j1",
+      "to": "y2so43-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            223.0,
+            206.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Y2(SO4)3",
+      "from": "y2so43-j2",
+      "to": "y2so43-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            226.0,
+            244.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

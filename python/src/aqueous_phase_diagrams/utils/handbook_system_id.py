@@ -2,7 +2,7 @@
 
 The stem is the salt-first system name, ``LiCl-H2O``.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

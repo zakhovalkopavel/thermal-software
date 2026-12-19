@@ -5,14 +5,14 @@ Values are the printed special-point tables on the CaCl₂ / MgCl₂ diagram pag
 are corrected against the page image / pick-list.
 
 Refs:
-  [86] SolubilityBook
+  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations
 
 from references import RefKey
 
-_REF = RefKey.SolubilityBook.value
+_REF = RefKey.RussianPhaseEquilibriaHandbook.value
 _P_ATM = 101325.0
 
 

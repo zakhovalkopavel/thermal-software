@@ -1,0 +1,193 @@
+{
+  "system": "HF-H2O",
+  "components": [
+    "H2O",
+    "HF"
+  ],
+  "output": "systems/HF-H2O.json",
+  "idPrefix": "hf",
+  "source": {
+    "ref": "handbook-crop-HF-H2O",
+    "figure": "Fig. 7",
+    "diagram": "HF–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 7 drawn on handbook p. 8; caption p. 8."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    1362,
+    1509
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "HF",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        359.28409090909093,
+        597.4727272727273,
+        840.9350649350649,
+        1081.942528735632
+      ]
+    },
+    "y": {
+      "ticks": [
+        0.0,
+        -20.0,
+        -40.0,
+        -60.0,
+        -80.0
+      ],
+      "tickPixels": [
+        52.0,
+        288.8906922832132,
+        526.0972284758413,
+        763.1837560991264,
+        997.963460368534
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "HF"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "hf-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        189.0,
+        126.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "hf-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        319.0,
+        336.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hf-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "HF"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        320.0,
+        338.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "hf-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            168.0,
+            99.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "hf-j1",
+      "to": "hf-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            206.0,
+            147.0
+          ],
+          "waypoints": [
+            [
+              230.0,
+              181.0
+            ],
+            [
+              245.0,
+              206.0
+            ],
+            [
+              251.0,
+              214.0
+            ],
+            [
+              279.0,
+              260.0
+            ],
+            [
+              304.0,
+              308.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "HF",
+      "from": "hf-j2",
+      "to": "hf-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            324.0,
+            348.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

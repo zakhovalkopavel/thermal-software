@@ -13,6 +13,7 @@
   "digitization": {
     "render": "pdfPage 81 at 400 dpi (3306 × 4673 px), full page coordinates",
     "calibration": "x: mass% MgO ticks 0→1485, 10→1634.5, 20→1784.5, 30→1935, 40→2084.5, 50→2235.5, 60→2385, 70→2534.5, 80→2682.5, 90→2832.5, 100→2982.5 (piecewise linear); y: ticks °C 3000→347.5, 2600→674.5, 2400→836, 2200→998, 2000→1159.5, 1800→1321, 1600→1483.5; scan rotation: frame bottom +1.1 px over 1498 px, left frame dx/dy = +0.0034",
+    "axes": { "x": { "values": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "pixels": [1485.04, 1634.54, 1784.5, 1935.0, 2084.55, 2235.5, 2385.12, 2534.59, 2682.64, 2832.29, 2982.58] }, "y": { "values": [3000.0, 2600.0, 2400.0, 2200.0, 2000.0, 1800.0, 1600.0], "pixels": [347.48, 674.36, 836.14, 998.18, 1159.31, 1321.0, 1483.44] }, "bottomSlope": 0.0007583113024909425, "leftSlope": 0.0033502605294611154, "refPixel": [1485.0356363029425, 1483.4388468019267], "xComponent": "MgO", "otherComponent": "CaO" },
     "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.",
     "check": "Invariant lines read 2370 °C (labels 2370). Lime liquidus meets the axis at 2613 °C (label 2612). Periclase liquidus meets the axis at 2824 °C (label 2822). Digitized vs printed compositions (wt% MgO): 32.9 / '33'."
   },
@@ -21,8 +22,8 @@
     { "id": "cm-2370", "type": "binary", "reaction": "eutectic", "phases": ["lime", "periclase"],
       "temperature_C": 2370, "liquid_wt": { "CaO": 67.0, "MgO": 33.0 }, "status": "confirmed",
       "sources": [
-        { "ref": "slag-atlas-1995", "figure": "Fig. 3.66", "printedPage": 61, "pdfPage": 81, "temperature": "printed label '2370' on the eutectic line; line reads 2370", "composition": "printed label '33' (mass% MgO); drawn junction at 32.9", "pixel": [1976, 861] },
-        { "ref": "nsrds-nbs-61-1", "entry": 6180, "pdfPage": 118, "printedPage": 110,
+        { "ref": "slag-atlas-1995", "figure": "Fig. 3.66", "printedPage": 61, "pdfPage": 81, "temperature": "printed label '2370' on the eutectic line; line reads 2370", "composition": "printed label '33' (mass% MgO); drawn junction at 32.9", "pixel": [1977, 861] },
+        { "ref": "nsrds-nbs-61-1", "entry": 6180,
           "reported": { "system": "CaO-MgO", "composition_mol": { "CaO": 59.3, "MgO": 40.7 }, "temperature_C": 2370, "uncertainty_C": null },
           "converted_wt": { "CaO": 67.0, "MgO": 33.0 }, "originalReference": "1446",
           "comparison": "ΔT = 0 °C, Δ = 0.0 wt%." }
@@ -41,9 +42,9 @@
   ],
   "liquidus": [
     { "phase": "lime", "from": "lime melting point", "to": "cm-2370", "status": "extracted",
-      "points": [[0, 2612], [2, 2606], [4, 2595], [6, 2582], [8, 2573], [10, 2561], [12, 2549], [14, 2535], [16, 2521], [18, 2506], [20, 2491], [22, 2474], [24, 2457], [26, 2439], [28, 2420], [30, 2401], [32, 2381], [33.0, 2370]] },
+      "points": [[0.0, 2612.0], [33.0, 2370.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [2612.0, -4.116353670236687, -0.09748423221504991], "from": [0.0, 2612.0], "to": [33.0, 2370.0], "maxDeviation_px": 1.9137926255311586 } ], "construction": "stroke" },
     { "phase": "periclase", "from": "cm-2370", "to": "periclase melting point", "status": "extracted",
-      "points": [[33.0, 2370], [34, 2381], [36, 2401], [38, 2423], [40, 2442], [45, 2490], [50, 2533], [55, 2576], [60, 2614], [65, 2650], [70, 2685], [75, 2711], [80, 2740], [85, 2764], [90, 2786], [95, 2806], [98, 2817], [100, 2822]] }
+      "points": [[33.0, 2370.0], [100.0, 2822.0]], "fits": [ { "kind": "explicit", "variable": "wt", "degree": 2, "coefficients": [1959.2244815513131, 14.329229511063993, -0.057014743265771224], "from": [33.0, 2370.0], "to": [100.0, 2822.0], "maxDeviation_px": 3.2727838350493097 } ], "construction": "stroke" }
   ],
-  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.66", "printedPage": 61, "pdfPage": 81, "read": "digitized stroke centre; end points set to the printed invariant and melting-point labels (2612, 2370 at 33, 2822)." }
+  "liquidusSource": { "ref": "slag-atlas-1995", "figure": "Fig. 3.66", "printedPage": 61, "pdfPage": 81, "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (2612, 2370 at 33, 2822)." }
 }

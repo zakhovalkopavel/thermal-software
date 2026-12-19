@@ -1,0 +1,359 @@
+{
+  "system": "KCl-H2O",
+  "components": [
+    "H2O",
+    "KCl"
+  ],
+  "output": "systems/KCl-H2O.json",
+  "idPrefix": "kcl",
+  "source": {
+    "ref": "handbook-crop-KCl-H2O",
+    "figure": "Fig. 39",
+    "diagram": "KCl–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 39 drawn on handbook p. 22; caption p. 20."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    799,
+    1186
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KCl",
+      "ticks": [
+        10.0,
+        20.0,
+        30.0
+      ],
+      "tickPixels": [
+        291.95652173913044,
+        453.46153846153845,
+        610.9545454545455
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        214.83465159950921,
+        370.830779773004,
+        529.6221993650344,
+        686.1641899112528,
+        842.7183887529517,
+        1000.3603496654771
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KCl",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    },
+    "boiling": {
+      "x": 0.0,
+      "labelTemperature": 100.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kcl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        427.0,
+        1079.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kcl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        458.0,
+        1057.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kcl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KCl"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        717.0,
+        139.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kcl-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            205.0,
+            1017.0
+          ],
+          "waypoints": [
+            [
+              248.0,
+              1025.0
+            ],
+            [
+              288.0,
+              1035.0
+            ],
+            [
+              294.0,
+              1036.0
+            ],
+            [
+              340.0,
+              1048.0
+            ],
+            [
+              388.0,
+              1063.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kcl-j1",
+      "to": "kcl-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            450.0,
+            1074.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "KCl",
+      "from": "kcl-j2",
+      "to": "kcl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            477.0,
+            1019.0
+          ],
+          "waypoints": [
+            [
+              490.0,
+              979.0
+            ],
+            [
+              504.0,
+              939.0
+            ],
+            [
+              517.0,
+              899.0
+            ],
+            [
+              532.0,
+              859.0
+            ],
+            [
+              545.0,
+              819.0
+            ],
+            [
+              557.0,
+              779.0
+            ],
+            [
+              572.0,
+              739.0
+            ],
+            [
+              584.0,
+              699.0
+            ],
+            [
+              596.0,
+              659.0
+            ],
+            [
+              605.0,
+              619.0
+            ],
+            [
+              611.0,
+              599.0
+            ],
+            [
+              615.0,
+              579.0
+            ],
+            [
+              624.0,
+              539.0
+            ],
+            [
+              633.0,
+              499.0
+            ],
+            [
+              642.0,
+              458.0
+            ],
+            [
+              652.0,
+              418.0
+            ],
+            [
+              661.0,
+              378.0
+            ],
+            [
+              671.0,
+              338.0
+            ],
+            [
+              680.0,
+              298.0
+            ],
+            [
+              689.0,
+              258.0
+            ],
+            [
+              699.0,
+              218.0
+            ],
+            [
+              709.0,
+              178.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "kcl-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            211.0
+          ],
+          "waypoints": [
+            [
+              229.0,
+              207.0
+            ],
+            [
+              269.0,
+              203.0
+            ],
+            [
+              309.0,
+              200.0
+            ],
+            [
+              349.0,
+              197.0
+            ],
+            [
+              389.0,
+              193.0
+            ],
+            [
+              429.0,
+              188.0
+            ],
+            [
+              431.0,
+              188.0
+            ],
+            [
+              469.0,
+              183.0
+            ],
+            [
+              509.0,
+              179.0
+            ],
+            [
+              549.0,
+              173.0
+            ],
+            [
+              589.0,
+              167.0
+            ],
+            [
+              629.0,
+              159.0
+            ],
+            [
+              669.0,
+              150.0
+            ],
+            [
+              709.0,
+              138.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

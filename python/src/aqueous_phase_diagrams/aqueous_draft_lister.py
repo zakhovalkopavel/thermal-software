@@ -1,6 +1,6 @@
 """Group primary and sibling plate drafts into one salt system row.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

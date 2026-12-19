@@ -1,0 +1,253 @@
+{
+  "system": "Ba(ClO3)2-H2O",
+  "components": [
+    "H2O",
+    "Ba(ClO3)2"
+  ],
+  "output": "systems/Ba(ClO3)2-H2O.json",
+  "idPrefix": "baclo32",
+  "source": {
+    "ref": "handbook-crop-Ba(ClO3)2-H2O",
+    "figure": "Fig. 166",
+    "diagram": "Ba(ClO3)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 166 drawn on handbook p. 66; caption p. 66."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    879,
+    956
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Ba(ClO3)2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0,
+        80.0
+      ],
+      "tickPixels": [
+        282.20338983050846,
+        441.3090909090909,
+        600.5245901639345,
+        760.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        200.0,
+        160.0,
+        120.0,
+        40.0
+      ],
+      "tickPixels": [
+        49.5,
+        211.8090280282284,
+        368.31555507628724,
+        682.1249196247823
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Ba(ClO3)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "baclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        240.0,
+        851.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "baclo32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        555.0,
+        439.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "baclo32-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Ba(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        797.0,
+        149.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "baclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            190.0,
+            848.0
+          ],
+          "waypoints": [
+            [
+              195.0,
+              848.0
+            ],
+            [
+              231.0,
+              851.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "baclo32-j1",
+      "to": "baclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            279.0,
+            823.0
+          ],
+          "waypoints": [
+            [
+              314.0,
+              783.0
+            ],
+            [
+              345.0,
+              745.0
+            ],
+            [
+              375.0,
+              709.0
+            ],
+            [
+              406.0,
+              670.0
+            ],
+            [
+              419.0,
+              653.0
+            ],
+            [
+              436.0,
+              631.0
+            ],
+            [
+              466.0,
+              591.0
+            ],
+            [
+              491.0,
+              553.0
+            ],
+            [
+              515.0,
+              513.0
+            ],
+            [
+              537.0,
+              473.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Ba(ClO3)2",
+      "from": "baclo32-j2",
+      "to": "baclo32-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            590.0,
+            420.0
+          ],
+          "waypoints": [
+            [
+              630.0,
+              399.0
+            ],
+            [
+              669.0,
+              371.0
+            ],
+            [
+              706.0,
+              339.0
+            ],
+            [
+              720.0,
+              322.0
+            ],
+            [
+              736.0,
+              299.0
+            ],
+            [
+              753.0,
+              259.0
+            ],
+            [
+              773.0,
+              222.0
+            ],
+            [
+              787.0,
+              182.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

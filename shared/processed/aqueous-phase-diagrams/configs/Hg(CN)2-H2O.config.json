@@ -1,0 +1,203 @@
+{
+  "system": "Hg(CN)2-H2O",
+  "components": [
+    "H2O",
+    "Hg(CN)2"
+  ],
+  "output": "systems/Hg(CN)2-H2O.json",
+  "idPrefix": "hgcn2",
+  "source": {
+    "ref": "handbook-crop-Hg(CN)2-H2O",
+    "figure": "Fig. 484",
+    "diagram": "Hg(CN)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 484 drawn on handbook p. 193; caption p. 193."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    794,
+    1028
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Hg(CN)2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        285.037037037037,
+        445.03636363636366,
+        604.5625
+      ]
+    },
+    "y": {
+      "ticks": [
+        200.0,
+        160.0,
+        120.0,
+        80.0,
+        40.0
+      ],
+      "tickPixels": [
+        129.91441230817276,
+        287.92851615136874,
+        444.4036226076772,
+        602.8627178546476,
+        760.8453646891251
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "Hg(CN)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "hgcn2-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        215.0,
+        925.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "hgcn2-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        194.0,
+        877.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "hgcn2-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Hg(CN)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        382.0,
+        541.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "hgcn2-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            185.0,
+            926.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "hgcn2-j1",
+      "to": "hgcn2-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            189.0,
+            895.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "Hg(CN)2",
+      "from": "hgcn2-j2",
+      "to": "hgcn2-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            207.0,
+            839.0
+          ],
+          "waypoints": [
+            [
+              222.0,
+              802.0
+            ],
+            [
+              242.0,
+              762.0
+            ],
+            [
+              265.0,
+              722.0
+            ],
+            [
+              268.0,
+              716.0
+            ],
+            [
+              295.0,
+              670.0
+            ],
+            [
+              320.0,
+              630.0
+            ],
+            [
+              347.0,
+              590.0
+            ],
+            [
+              374.0,
+              552.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

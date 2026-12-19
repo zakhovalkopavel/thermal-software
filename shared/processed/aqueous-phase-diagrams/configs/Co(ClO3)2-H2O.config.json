@@ -1,0 +1,157 @@
+{
+  "system": "Co(ClO3)2-H2O",
+  "components": [
+    "H2O",
+    "Co(ClO3)2"
+  ],
+  "output": "systems/Co(ClO3)2-H2O.json",
+  "idPrefix": "coclo32",
+  "source": {
+    "ref": "handbook-crop-Co(ClO3)2-H2O",
+    "figure": "Fig. 171",
+    "diagram": "Co(ClO3)2–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 171 drawn on handbook p. 68; caption p. 68."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    789,
+    829
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "Co(ClO3)2",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        284.44444444444446,
+        443.2758620689655,
+        602.566265060241
+      ]
+    },
+    "y": {
+      "ticks": [
+        60.0,
+        40.0,
+        20.0,
+        0.0,
+        -20.0
+      ],
+      "tickPixels": [
+        89.56410256410257,
+        248.75250991548063,
+        404.7932692626978,
+        560.906225166709,
+        717.7402991091192
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "Co(ClO3)2"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "coclo32-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        402.0,
+        709.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "coclo32-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "Co(ClO3)2"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        415.0,
+        736.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "coclo32-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            194.0,
+            579.0
+          ],
+          "waypoints": [
+            [
+              239.0,
+              593.0
+            ],
+            [
+              271.0,
+              607.0
+            ],
+            [
+              274.0,
+              608.0
+            ],
+            [
+              323.0,
+              632.0
+            ],
+            [
+              365.0,
+              665.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Co(ClO3)2",
+      "from": "coclo32-j1",
+      "to": "coclo32-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            410.0,
+            725.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

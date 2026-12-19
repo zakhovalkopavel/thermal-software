@@ -1,0 +1,102 @@
+{
+  "system": "LiHCO3-H2O",
+  "components": [
+    "H2O",
+    "LiHCO3"
+  ],
+  "output": "systems/LiHCO3-H2O.json",
+  "idPrefix": "lihco3",
+  "source": {
+    "ref": "handbook-crop-LiHCO3-H2O",
+    "figure": "Fig. 466",
+    "diagram": "LiHCO3–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 466 drawn on handbook p. 186; caption p. 186."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    642,
+    802
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "LiHCO3",
+      "ticks": [
+        60.0,
+        100.0
+      ],
+      "tickPixels": [
+        289.42,
+        451.109375
+      ]
+    },
+    "y": {
+      "ticks": [
+        80.0,
+        60.0,
+        20.0
+      ],
+      "tickPixels": [
+        137.5165721218262,
+        296.6702746268313,
+        616.5698538130139
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "LiHCO3"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 24.9,
+      "labelTemperature": 88.5
+    }
+  },
+  "invariants": [
+    {
+      "id": "lihco3-j1",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "LiHCO3"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        140.0,
+        69.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "LiHCO3",
+      "from": "end:ice",
+      "to": "lihco3-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            155.0,
+            96.0
+          ],
+          "waypoints": [
+            [
+              148.0,
+              72.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

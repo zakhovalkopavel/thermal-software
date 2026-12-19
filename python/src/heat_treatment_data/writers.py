@@ -1,7 +1,7 @@
 """Write heat-treatment JSON records and rebuild index.json.
 
 Refs:
-  [87] ConcentrativePropertiesHandbook
+  [86] ConcentrativePropertiesHandbook
 """
 
 from __future__ import annotations

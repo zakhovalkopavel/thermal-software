@@ -35,6 +35,9 @@ restricted to the frame; ternaries use the filtered mask.
 - A binary config with `strokeWidth_px` traces the liquidus (and snaps end-member and
 compound-melting pixels) on the filtered mask; calibration, invariant lines and junctions
 keep the plain mask. Used when a figure overlays thinner alternative versions (Fig. 3.35).
+- A binary config with `axisPointers` clears straight horizontal and vertical guides from
+the trace mask. A stroke whose slope differs from the frame stays, so a boiling curve that
+is solid and then dashed remains one trace. Crossings stay with the curve.
 
 
 
@@ -182,6 +185,8 @@ small gaps are bridged but labels are not followed. Optional waypoints split the
 - Restricted to the bounding box of the endpoints and waypoints plus a 40 px margin.
 - For a binary `trace` segment the endpoints are the snapped junctions or the end-member
 axis crossing; the seed pixel chooses the correct stroke when several are near.
+A seed or waypoint within 16 px of ink is moved onto that ink before the path is traced.
+A mark already on the stroke stays there.
 - A path that crosses more than 15 px of non-ink in total is reported as a trace gap.
 - Ternary entries with `dashed: true` are traced on `dash_mask(mask)`: only components with a
 largest box side of 8–59 px, axis ratio ≥ 1.5 and mean width ≤ 12 px (bold dashes) are ink, so the path
@@ -223,6 +228,13 @@ the dash test. The copy decision below still uses a trace on the mask without th
   - Curves are sampled every 3 px before conversion to wt% and simplification.
 
 
+
+### Curve construction
+
+A traced binary branch is reduced to anchors and fitted spans.
+Each configured segment is fitted on its own, so a flat or straight segment keeps both ends.
+See [CURVE_CONSTRUCTION.md](../../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md).
+`curveFit: false` keeps the composition grid below. Ternary polylines are unchanged.
 
 ### Curve sampling
 

@@ -1,0 +1,585 @@
+{
+  "system": "MgCl2-H2O",
+  "components": [
+    "H2O",
+    "MgCl2"
+  ],
+  "output": "systems/MgCl2-H2O.json",
+  "idPrefix": "mgcl2",
+  "source": {
+    "ref": "russian-solubility-mgcl2-png",
+    "figure": "Fig. 47",
+    "diagram": "MgCl2–H2O solubility + boiling (Kirgintsev et al. 1972, printed p. 25)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Рис. 47. Solubility and boiling curves of aqueous MgCl2; special-point table below."
+  },
+  "frameSearchBox": [
+    100,
+    50,
+    2200,
+    2000
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "MgCl2",
+      "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "tickPixels": [
+        488.0,
+        728.8,
+        969.6,
+        1210.3,
+        1451.1,
+        1689.9
+      ]
+    },
+    "y": {
+      "ticks": [
+        180,
+        160,
+        140,
+        120,
+        100,
+        80,
+        60,
+        40,
+        20,
+        0,
+        -20,
+        -40
+      ],
+      "tickPixels": [
+        376.5,
+        515.9,
+        655.3,
+        794.7,
+        934.2,
+        1073.6,
+        1213.0,
+        1352.4,
+        1491.8,
+        1631.3,
+        1770.7,
+        1910.1
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "MgCl2·12H2O",
+    "α-MgCl2·8H2O",
+    "MgCl2·6H2O",
+    "MgCl2·4H2O",
+    "MgCl2·2H2O",
+    "boiling"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0,
+      "labelTemperature": 0
+    },
+    "boiling": {
+      "x": 0,
+      "labelTemperature": 96
+    }
+  },
+  "invariants": [
+    {
+      "id": "mgcl2-eutectic",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice",
+        "MgCl2·12H2O"
+      ],
+      "label": {
+        "temperature": -33.6,
+        "composition": 20.6
+      },
+      "seedPixel": [
+        994,
+        1757
+      ],
+      "nbs": [],
+      "notes": "Ice + MgCl2·12H2O (printed; parentheses = extrapolated)."
+    },
+    {
+      "id": "mgcl2-12-melting",
+      "type": "compound-melting",
+      "reaction": null,
+      "phases": [
+        "MgCl2·12H2O"
+      ],
+      "label": {
+        "temperature": -16.3,
+        "composition": 30.6
+      },
+      "seedPixel": [
+        1224,
+        1661
+      ],
+      "nbs": [],
+      "notes": "Congruent melting of MgCl2·12H2O."
+    },
+    {
+      "id": "mgcl2-12-a8",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "MgCl2·12H2O",
+        "α-MgCl2·8H2O"
+      ],
+      "label": {
+        "temperature": -16.7,
+        "composition": 32.2
+      },
+      "seedPixel": [
+        1264,
+        1675
+      ],
+      "nbs": [],
+      "notes": "MgCl2·12H2O + α-MgCl2·8H2O."
+    },
+    {
+      "id": "mgcl2-a8-6",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "α-MgCl2·8H2O",
+        "MgCl2·6H2O"
+      ],
+      "label": {
+        "temperature": -3.4,
+        "composition": 34.5
+      },
+      "seedPixel": [
+        1336,
+        1587
+      ],
+      "nbs": [],
+      "notes": "α-MgCl2·8H2O + MgCl2·6H2O."
+    },
+    {
+      "id": "mgcl2-6-4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "MgCl2·6H2O",
+        "MgCl2·4H2O"
+      ],
+      "label": {
+        "temperature": 116.7,
+        "composition": 46.2
+      },
+      "seedPixel": [
+        1620,
+        880
+      ],
+      "nbs": [],
+      "notes": "MgCl2·6H2O + MgCl2·4H2O. Drawn junction at 110 °C and 46.9 wt% MgCl2; the printed table remains 116.7 °C and 46.2 %."
+    },
+    {
+      "id": "mgcl2-4-2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "MgCl2·4H2O",
+        "MgCl2·2H2O"
+      ],
+      "label": {
+        "temperature": 181.5,
+        "composition": 55.8
+      },
+      "seedPixel": [
+        1850,
+        456
+      ],
+      "nbs": [],
+      "notes": "MgCl2·4H2O + MgCl2·2H2O (printed 181–182 °C); seed on the drawn freezing end."
+    },
+    {
+      "id": "mgcl2-boil-end",
+      "type": "binary",
+      "reaction": null,
+      "phases": [
+        "boiling"
+      ],
+      "label": {
+        "temperature": 160,
+        "composition": 54
+      },
+      "seedPixel": [
+        1736,
+        560
+      ],
+      "nbs": [],
+      "notes": "Drawn boiling dash at 54 wt% is 160 °C; the 180 °C tick is the top of the frame. Printed saturated boil 193 °C / 55.6 % is above the axis."
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "mgcl2-eutectic",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            616,
+            1577
+          ],
+          "waypoints": [
+            [
+              744,
+              1611
+            ],
+            [
+              840,
+              1652
+            ],
+            [
+              936,
+              1710
+            ]
+          ]
+        }
+      ],
+      "grid": [
+        0,
+        5,
+        10,
+        15,
+        18,
+        20.6
+      ]
+    },
+    {
+      "phase": "MgCl2·12H2O",
+      "from": "mgcl2-eutectic",
+      "to": "mgcl2-12-melting",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1051,
+            1730
+          ],
+          "waypoints": [
+            [
+              1109,
+              1700
+            ],
+            [
+              1166,
+              1674
+            ]
+          ]
+        }
+      ],
+      "grid": [
+        20.6,
+        23,
+        25,
+        28,
+        30.6
+      ]
+    },
+    {
+      "phase": "MgCl2·12H2O",
+      "from": "mgcl2-12-melting",
+      "to": "mgcl2-12-a8",
+      "segments": [
+        {
+          "kind": "straight"
+        }
+      ],
+      "grid": [
+        30.6,
+        31.5,
+        32.2
+      ]
+    },
+    {
+      "phase": "α-MgCl2·8H2O",
+      "from": "mgcl2-12-a8",
+      "to": "mgcl2-a8-6",
+      "segments": [
+        {
+          "kind": "straight"
+        }
+      ],
+      "grid": [
+        32.2,
+        33,
+        34,
+        34.5
+      ]
+    },
+    {
+      "phase": "MgCl2·6H2O",
+      "from": "mgcl2-a8-6",
+      "to": "mgcl2-6-4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1359,
+            1397
+          ],
+          "waypoints": [
+            [
+              1416,
+              1206
+            ],
+            [
+              1500,
+              1015
+            ],
+            [
+              1578,
+              910
+            ]
+          ]
+        }
+      ],
+      "grid": [
+        34.5,
+        36,
+        38,
+        40,
+        42,
+        44,
+        45,
+        46.2
+      ]
+    },
+    {
+      "phase": "MgCl2·4H2O",
+      "from": "mgcl2-6-4",
+      "to": "mgcl2-4-2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            1650,
+            764
+          ],
+          "waypoints": [
+            [
+              1704,
+              624
+            ],
+            [
+              1778,
+              544
+            ],
+            [
+              1822,
+              520
+            ]
+          ]
+        }
+      ],
+      "grid": [
+        46.2,
+        48,
+        50,
+        52,
+        54,
+        55.8
+      ]
+    },
+    {
+      "phase": "boiling",
+      "from": "end:boiling",
+      "to": "mgcl2-4-2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            650,
+            960
+          ],
+          "waypoints": [
+            [
+              720,
+              959
+            ],
+            [
+              790,
+              955
+            ],
+            [
+              860,
+              948
+            ],
+            [
+              930,
+              942
+            ],
+            [
+              1000,
+              932
+            ],
+            [
+              1070,
+              922
+            ],
+            [
+              1140,
+              906
+            ],
+            [
+              1210,
+              888
+            ],
+            [
+              1280,
+              865
+            ],
+            [
+              1350,
+              840
+            ],
+            [
+              1420,
+              810
+            ],
+            [
+              1490,
+              776
+            ],
+            [
+              1560,
+              730
+            ],
+            [
+              1630,
+              667
+            ],
+            [
+              1700,
+              604
+            ],
+            [
+              1728,
+              572
+            ],
+            [
+              1740,
+              560
+            ],
+            [
+              1741,
+              556
+            ],
+            [
+              1755,
+              546
+            ],
+            [
+              1765,
+              534
+            ],
+            [
+              1776,
+              522
+            ],
+            [
+              1792,
+              510
+            ],
+            [
+              1803,
+              496
+            ],
+            [
+              1815,
+              484
+            ],
+            [
+              1832,
+              470
+            ],
+            [
+              1844,
+              460
+            ]
+          ]
+        }
+      ],
+      "grid": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        54
+      ]
+    }
+  ],
+  "junctionTolerance_wt": 1.5,
+  "verbatim": {
+    "curveModel": "H2O-salt: seed freezing (SLE) + boiling (VLE). Freezing liquidus[] segments = solid-phase existence ranges along the saturation line.",
+    "solidRanges": [
+      {
+        "solid": "ice",
+        "from_wt_MgCl2": 0,
+        "to_wt_MgCl2": 20.6,
+        "via": "end:ice → mgcl2-eutectic"
+      },
+      {
+        "solid": "MgCl2·12H2O",
+        "from_wt_MgCl2": 20.6,
+        "to_wt_MgCl2": 32.2,
+        "via": "mgcl2-eutectic → mgcl2-12-melting → mgcl2-12-a8"
+      },
+      {
+        "solid": "α-MgCl2·8H2O",
+        "from_wt_MgCl2": 32.2,
+        "to_wt_MgCl2": 34.5,
+        "via": "mgcl2-12-a8 → mgcl2-a8-6"
+      },
+      {
+        "solid": "MgCl2·6H2O",
+        "from_wt_MgCl2": 34.5,
+        "to_wt_MgCl2": 46.2,
+        "via": "mgcl2-a8-6 → mgcl2-6-4"
+      },
+      {
+        "solid": "MgCl2·4H2O",
+        "from_wt_MgCl2": 46.2,
+        "to_wt_MgCl2": 55.8,
+        "via": "mgcl2-6-4 → mgcl2-4-2"
+      },
+      {
+        "solid": "MgCl2·2H2O",
+        "from_wt_MgCl2": 55.8,
+        "to_wt_MgCl2": null,
+        "via": "field right of mgcl2-4-2 (short on Fig. 47)"
+      }
+    ],
+    "boilingRange": {
+      "from_wt_MgCl2": 0,
+      "to_wt_MgCl2": 55.8,
+      "via": "end:boiling → mgcl2-4-2",
+      "notes": "Drawn boiling stroke meets the left axis near 96 °C, reads 160 °C at the 54 wt% dash, and continues to the drawn MgCl2·4H2O–MgCl2·2H2O junction. Printed sat. boil 193 °C / 55.6 % is above the plotted frame."
+    },
+    "notes": "Metastable special points omitted. Review freezing + boiling slices in SE (make apd-se-review)."
+  }
+}

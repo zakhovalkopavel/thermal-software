@@ -4,7 +4,7 @@ When that axis is the plot edge, pure water freezes at 0 °C and boils at
 100 °C. Both points sit on the temperature axis. A composition offset that
 leaves the edge away from 100% H2O keeps the digitized end.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

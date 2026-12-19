@@ -3,7 +3,7 @@
 The seeds lie on the printed strokes. A config that already lists
 liquidus branches is left unchanged.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

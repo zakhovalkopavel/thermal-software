@@ -1,0 +1,316 @@
+{
+  "system": "KF-H2O",
+  "components": [
+    "H2O",
+    "KF"
+  ],
+  "output": "systems/KF-H2O.json",
+  "idPrefix": "kf",
+  "source": {
+    "ref": "handbook-crop-KF-H2O",
+    "figure": "Fig. 13",
+    "diagram": "KF–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 13 drawn on handbook p. 10; caption p. 10."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    789,
+    1254
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "KF",
+      "ticks": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "tickPixels": [
+        284.0,
+        442.0,
+        601.7567567567568
+      ]
+    },
+    "y": {
+      "ticks": [
+        120.0,
+        100.0,
+        80.0,
+        60.0,
+        40.0,
+        20.0,
+        0.0
+      ],
+      "tickPixels": [
+        52.0,
+        210.28058384316506,
+        364.0608342903922,
+        521.4934576211505,
+        675.5062839653999,
+        835.5856228011143,
+        991.3524378115537
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KF"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 0.0,
+      "labelTemperature": 0.0
+    }
+  },
+  "invariants": [
+    {
+      "id": "kf-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        283.0,
+        1126.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "kf-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        453.0,
+        851.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kf-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        488.0,
+        845.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kf-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        578.0,
+        683.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kf-j5",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KF"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        746.0,
+        674.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "kf-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            195.0,
+            1034.0
+          ],
+          "waypoints": [
+            [
+              222.0,
+              1059.0
+            ],
+            [
+              236.0,
+              1073.0
+            ],
+            [
+              273.0,
+              1114.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kf-j1",
+      "to": "kf-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            319.0,
+            1106.0
+          ],
+          "waypoints": [
+            [
+              332.0,
+              1066.0
+            ],
+            [
+              349.0,
+              1026.0
+            ],
+            [
+              361.0,
+              997.0
+            ],
+            [
+              364.0,
+              986.0
+            ],
+            [
+              387.0,
+              947.0
+            ],
+            [
+              409.0,
+              907.0
+            ],
+            [
+              436.0,
+              867.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kf-j2",
+      "to": "kf-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            471.0,
+            843.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "kf-j3",
+      "to": "kf-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            517.0,
+            808.0
+          ],
+          "waypoints": [
+            [
+              529.0,
+              768.0
+            ],
+            [
+              531.0,
+              765.0
+            ],
+            [
+              548.0,
+              728.0
+            ],
+            [
+              574.0,
+              688.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "KF",
+      "from": "kf-j4",
+      "to": "kf-j5",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            622.0,
+            674.0
+          ],
+          "waypoints": [
+            [
+              662.0,
+              674.0
+            ],
+            [
+              664.0,
+              674.0
+            ],
+            [
+              702.0,
+              674.0
+            ],
+            [
+              742.0,
+              675.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

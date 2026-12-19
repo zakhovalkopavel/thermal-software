@@ -1,6 +1,6 @@
 """Pick the one plate frame whose figure caption was not read.
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

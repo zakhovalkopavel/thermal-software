@@ -1,0 +1,204 @@
+{
+  "system": "NaSCN-H2O",
+  "components": [
+    "H2O",
+    "NaSCN"
+  ],
+  "output": "systems/NaSCN-H2O.json",
+  "idPrefix": "nascn",
+  "source": {
+    "ref": "handbook-crop-NaSCN-H2O",
+    "figure": "Fig. 488",
+    "diagram": "NaSCN–H2O (RussianPhaseEquilibriaHandbook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 488 drawn on handbook p. 194; caption p. 194."
+  },
+  "frameSearchBox": [
+    96,
+    24,
+    717,
+    953
+  ],
+  "axisPointers": true,
+  "curveFit": true,
+  "axes": {
+    "x": {
+      "component": "NaSCN",
+      "ticks": [
+        60.0,
+        70.0
+      ],
+      "tickPixels": [
+        449.5652173913044,
+        664.0
+      ]
+    },
+    "y": {
+      "ticks": [
+        100.0,
+        80.0,
+        60.0,
+        40.0
+      ],
+      "tickPixels": [
+        133.41095890410958,
+        291.1237356145724,
+        450.42124977615185,
+        609.461501814699
+      ]
+    }
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaSCN"
+  ],
+  "endMembers": {
+    "ice": {
+      "x": 45.9,
+      "labelTemperature": 33.2
+    }
+  },
+  "invariants": [
+    {
+      "id": "nascn-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        192.0,
+        673.0
+      ],
+      "nbs": [],
+      "notes": null
+    },
+    {
+      "id": "nascn-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        238.0,
+        657.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nascn-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        291.0,
+        659.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "nascn-j4",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "NaSCN"
+      ],
+      "label": {
+        "temperature": null,
+        "composition": null
+      },
+      "seedPixel": [
+        291.0,
+        679.0
+      ],
+      "nbs": [],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "end:ice",
+      "to": "nascn-j1",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            172.0,
+            671.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nascn-j1",
+      "to": "nascn-j2",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            218.0,
+            667.0
+          ],
+          "waypoints": [
+            [
+              237.0,
+              658.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "solid",
+      "from": "nascn-j2",
+      "to": "nascn-j3",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            259.0,
+            656.0
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "phase": "NaSCN",
+      "from": "nascn-j3",
+      "to": "nascn-j4",
+      "segments": [
+        {
+          "kind": "trace",
+          "seedPixel": [
+            290.0,
+            672.0
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

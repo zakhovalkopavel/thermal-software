@@ -1,0 +1,199 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "magomedov-1998-coefficients",
+  "content": "coefficients",
+  "properties": [
+    "thermalConductivity"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Magomedov1998",
+    "pages": "48-54"
+  },
+  "equations": [
+    {
+      "id": "1",
+      "text": "lambda(P,T,c) = lambda_H2O(P,T) * (1 - sum_i A_i (c_i + 2.00e-4 c_i^3)) - 2.00e-8 P T sum_i c_i"
+    },
+    {
+      "id": "2",
+      "text": "lambda_H2O in (1) is replaced by 7.00e-9 T^3 - 1.51e-5 T^2 + 8.80e-3 T - 8.62e-1 + 1.60e-6 P T"
+    },
+    {
+      "id": "3",
+      "text": "Near saturation, (1) uses lambda_H2O on the saturation line at the same T."
+    },
+    {
+      "id": "4",
+      "text": "lambda(P,T,c) = lambda(s,T,c) * (1.90 rho(P,T,c) / rho(s,T,c) - 0.90)"
+    }
+  ],
+  "constants": {
+    "cubicFactor": 0.0002,
+    "pressureTerm": 2e-08,
+    "waterT3": 7e-09,
+    "waterT2": -1.51e-05,
+    "waterT": 0.0088,
+    "waterConstant": -0.862,
+    "waterPressureTemperature": 1.6e-06,
+    "densitySlope": 1.9,
+    "densityIntercept": 0.9
+  },
+  "ranges": [
+    {
+      "formula": "1-2",
+      "temperatureMinK": 273.15,
+      "temperatureMaxK": 473.15,
+      "pressureMinMPa": 0.1,
+      "pressureMaxMPa": 100,
+      "massPercentMin": 0.1,
+      "massPercentMax": 25
+    },
+    {
+      "formula": "3",
+      "temperatureMinK": 273.15,
+      "temperatureMaxK": 613.15,
+      "massPercentMin": 0.1,
+      "massPercentMax": 25
+    }
+  ],
+  "units": {
+    "thermalConductivity": "W/(m·K)",
+    "temperature": "K",
+    "pressure": "MPa",
+    "massPercent": "wt%",
+    "a": "1/wt%"
+  },
+  "salts": [
+    {
+      "formula": "NaF",
+      "a": -0.0009,
+      "solubilityBelow20WtPercent": true
+    },
+    {
+      "formula": "KCl",
+      "a": 0.00305
+    },
+    {
+      "formula": "LiCl",
+      "a": 0.00365
+    },
+    {
+      "formula": "NaCl",
+      "a": 0.00165
+    },
+    {
+      "formula": "BaCl2",
+      "a": 0.00165
+    },
+    {
+      "formula": "CaCl2",
+      "a": 0.0018
+    },
+    {
+      "formula": "CdCl2",
+      "a": 0.0016
+    },
+    {
+      "formula": "MgCl2",
+      "a": 0.0039
+    },
+    {
+      "formula": "ZnCl2",
+      "a": 0.00365
+    },
+    {
+      "formula": "KBr",
+      "a": 0.0037
+    },
+    {
+      "formula": "LiBr",
+      "a": 0.0043
+    },
+    {
+      "formula": "NaBr",
+      "a": 0.00305
+    },
+    {
+      "formula": "BaBr2",
+      "a": 0.00275
+    },
+    {
+      "formula": "CaBr2",
+      "a": 0.0033
+    },
+    {
+      "formula": "MgBr2",
+      "a": 0.00435
+    },
+    {
+      "formula": "KI",
+      "a": 0.00381
+    },
+    {
+      "formula": "NaI",
+      "a": 0.00335
+    },
+    {
+      "formula": "BaI2",
+      "a": 0.00295
+    },
+    {
+      "formula": "KNO3",
+      "a": 0.0026
+    },
+    {
+      "formula": "NaNO3",
+      "a": 0.00145
+    },
+    {
+      "formula": "Ba(NO3)2",
+      "a": 0.00153,
+      "solubilityBelow20WtPercent": true
+    },
+    {
+      "formula": "Ca(NO3)2",
+      "a": 0.0016
+    },
+    {
+      "formula": "Cu(NO3)2",
+      "a": 0.00297
+    },
+    {
+      "formula": "Sr(NO3)2",
+      "a": 0.00163
+    },
+    {
+      "formula": "Na2SO4",
+      "a": -0.00012,
+      "solubilityBelow20WtPercent": true
+    },
+    {
+      "formula": "MgSO4",
+      "a": 0.00125,
+      "solubilityBelow20WtPercent": true
+    },
+    {
+      "formula": "ZnSO4",
+      "a": 0.0018
+    },
+    {
+      "formula": "K2CO3",
+      "a": 0.0029
+    },
+    {
+      "formula": "Na2CO3",
+      "a": 0.0013,
+      "solubilityBelow20WtPercent": true
+    }
+  ],
+  "notes": [
+    "a is the A of formulas (1)–(3). The printed Table 1 number 16500 is stored as 1.65e-3.",
+    "The cubic term is c_i^3 inside A_i (c_i + 2.00e-4 c_i^3). The pressure term is outside the product with lambda_water.",
+    "Water conductivities for formulas (1) and (3), and the solution densities for formula (4), are not printed and are not stored."
+  ],
+  "model": "magomedov-1998"
+}

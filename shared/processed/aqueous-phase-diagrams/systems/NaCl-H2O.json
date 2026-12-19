@@ -1,0 +1,328 @@
+{
+  "system": "NaCl-H2O",
+  "components": [
+    "H2O",
+    "NaCl"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% NaCl, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-NaCl-H2O",
+    "figure": "Fig. 37",
+    "diagram": "NaCl\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 37 drawn on handbook p. 21; caption p. 20."
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (830 \u00d7 1533 px), full page coordinates",
+    "calibration": "x: mass% NaCl ticks 10.0\u2192280.5, 20.0\u2192439, 30.0\u2192599 (piecewise linear); y: ticks \u00b0C 100.0\u2192211, 60.0\u2192526, 40.0\u2192683.5, 20.0\u2192843.5, 0.0\u2192999.5; scan rotation: frame bottom +4.9 px over 318 px, left frame dx/dy = -0.0123",
+    "axes": {
+      "x": {
+        "values": [
+          10.0,
+          20.0,
+          30.0
+        ],
+        "pixels": [
+          280.5,
+          438.96875,
+          599.0
+        ]
+      },
+      "y": {
+        "values": [
+          100.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0
+        ],
+        "pixels": [
+          211.0,
+          526.0416666666666,
+          683.4285714285714,
+          843.3571428571429,
+          999.6666666666666
+        ]
+      },
+      "bottomSlope": 0.015428731224878605,
+      "leftSlope": -0.012255295576887267,
+      "refPixel": [
+        122.33926639953967,
+        1237.3912286596744
+      ],
+      "xComponent": "NaCl",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% NaCl): 22.7 / '22.7', 26.6 / '26.6', 28.3 / '28.3'.",
+    "confirmedAt": "2026-12-15T22:11:24.033581+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "NaCl",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "nacl-j1",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "ice"
+      ],
+      "temperature_C": -22.1,
+      "liquid_wt": {
+        "NaCl": 23.44,
+        "H2O": 76.56
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaCl-H2O",
+          "figure": "Fig. 37",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% NaCl); drawn junction at 22.7",
+          "pixel": [
+            494.8,
+            1177.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nacl-j2",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [],
+      "temperature_C": 0.2,
+      "liquid_wt": {
+        "NaCl": 26.67,
+        "H2O": 73.33
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaCl-H2O",
+          "figure": "Fig. 37",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% NaCl); drawn junction at 26.6",
+          "pixel": [
+            548.5,
+            1004.4
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke",
+      "pointRole": "invariant"
+    },
+    {
+      "id": "nacl-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "NaCl"
+      ],
+      "temperature_C": 109,
+      "liquid_wt": {
+        "H2O": 71.7,
+        "NaCl": 28.3
+      },
+      "status": "extracted",
+      "sources": [
+        {
+          "ref": "handbook-crop-NaCl-H2O",
+          "figure": "Fig. 37",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% NaCl); drawn junction at 28.3",
+          "pixel": [
+            585,
+            150
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "ice",
+      "from": "ice melting point",
+      "to": "nacl-j1",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          23.4,
+          -22.1
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -0.4767332540244463,
+            -0.01998765771025634
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            23.4,
+            -22.1
+          ],
+          "maxDeviation_px": 2.4627429700964014
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "nacl-j1",
+      "to": "nacl-j2",
+      "status": "extracted",
+      "points": [
+        [
+          23.4,
+          -22.1
+        ],
+        [
+          26.7,
+          0.2
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            -314.2601455473,
+            17.5054340889618,
+            -0.21452811040690703
+          ],
+          "from": [
+            23.4,
+            -22.1
+          ],
+          "to": [
+            26.7,
+            0.2
+          ],
+          "maxDeviation_px": 1.8146623424043873
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "NaCl",
+      "from": "nacl-j2",
+      "to": "nacl-j3",
+      "status": "extracted",
+      "points": [
+        [
+          26.7,
+          0.2
+        ],
+        [
+          28.3,
+          108.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "parametric",
+          "degree": 2,
+          "x": [
+            26.7,
+            -0.3630708345082867,
+            1.9630708345082881
+          ],
+          "y": [
+            0.2,
+            108.96024419192837,
+            -0.4602441919283735
+          ],
+          "from": [
+            26.7,
+            0.2
+          ],
+          "to": [
+            28.3,
+            108.7
+          ],
+          "maxDeviation_px": 5.603791483037931
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "nacl-j3",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          100
+        ],
+        [
+          28.3,
+          108.7
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 5,
+          "coefficients": [
+            86061901.63236776,
+            -4106585.622270342,
+            78361.06736639384,
+            -747.4497122792035,
+            3.563922326588629,
+            -0.006795653344893143
+          ],
+          "from": [
+            0.0,
+            100.0
+          ],
+          "to": [
+            28.3,
+            108.7
+          ],
+          "maxDeviation_px": 2.341580858862831
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-NaCl-H2O",
+    "figure": "Fig. 37",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -20 (digitized) at 22.7, -1 (digitized) at 26.6, 109 (digitized) at 28.3, 100.0)."
+  }
+}

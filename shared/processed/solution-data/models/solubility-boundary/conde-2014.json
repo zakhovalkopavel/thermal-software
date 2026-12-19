@@ -1,0 +1,459 @@
+{
+  "format": {
+    "id": "solution-data-model",
+    "version": 1
+  },
+  "id": "conde-2014-solubility-boundary",
+  "model": "conde-2014",
+  "content": "coefficients",
+  "properties": [
+    "solubilityBoundary"
+  ],
+  "confidence": "fitted",
+  "basis": {
+    "ref": "Conde2014"
+  },
+  "solutes": {
+    "CaCl2": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-cacl2-2h2o",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -2.385836,
+              8.084829,
+              -5.303476
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "CaCl2-2H2O",
+            "form": "polynomial",
+            "order": 4,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-cacl2-4h2o-alpha",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -0.51997,
+              3.40097,
+              -2.85129
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "CaCl2-4H2O \\alpha",
+            "form": "polynomial",
+            "order": 2,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-cacl2-4h2o-beta",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -1.149044,
+              5.509111,
+              -4.642544
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "CaCl2-4H2O \\beta",
+            "form": "polynomial",
+            "order": 3,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-cacl2-6h2o",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -0.37895,
+              3.4569,
+              -3.53131
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "CaCl2-6H2O",
+            "form": "polynomial",
+            "order": 1,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-cacl2-h2o",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -2.80756,
+              4.67825,
+              0.0
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "CaCl2-H2O",
+            "form": "polynomial",
+            "order": 5,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-cacl2-sle-ice-line",
+          "solute": "CaCl2",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              0.422088,
+              -0.066933,
+              -0.282395,
+              -355.514247
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "Ice Line",
+            "form": "cacl2-ice",
+            "order": 0,
+            "ice": true
+          }
+        }
+      ]
+    },
+    "LiCl": {
+      "correlations": [
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-ice-line",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              0.422088,
+              -0.09041,
+              -2.93635
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "Ice Line",
+            "form": "licl-ice",
+            "order": 0,
+            "ice": true
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-licl",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -1.3568,
+              3.44854,
+              0.0
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "LiCl",
+            "form": "polynomial",
+            "order": 5,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-licl-2h2o",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -0.31522,
+              2.88248,
+              -2.62433
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "LiCl-2H2O",
+            "form": "polynomial",
+            "order": 3,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-licl-3h2o",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -0.56036,
+              4.72308,
+              -5.81105
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "LiCl-3H2O",
+            "form": "polynomial",
+            "order": 2,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-licl-5h2o",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -0.00534,
+              2.01589,
+              -3.11459
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "LiCl-5H2O",
+            "form": "polynomial",
+            "order": 1,
+            "ice": false
+          }
+        },
+        {
+          "format": {
+            "id": "solution-property-correlation",
+            "version": 1
+          },
+          "id": "conde-licl-sle-licl-h2o",
+          "solute": "LiCl",
+          "property": "solubilityBoundary",
+          "equation": "theta=A0+A1*xi+A2*xi^2.5 (LiCl ice); theta=A0+A1*xi+A2*xi^2+A3*xi^7.5 (CaCl2 ice); theta=sum_{i=0..2} A_i*xi^i (crystallization); theta=T/T_c,H2O",
+          "coefficients": {
+            "A": [
+              -1.31231,
+              6.17767,
+              -5.03479
+            ]
+          },
+          "validRange": {
+            "concentrationMin": 0.0,
+            "concentrationMax": 1.0
+          },
+          "units": {
+            "temperature": "K",
+            "concentration": "1"
+          },
+          "confidence": "fitted",
+          "basis": {
+            "ref": "Conde2014",
+            "page": 4
+          },
+          "auxiliaries": {
+            "solid": "LiCl-H2O",
+            "form": "polynomial",
+            "order": 4,
+            "ice": false
+          }
+        }
+      ]
+    }
+  }
+}

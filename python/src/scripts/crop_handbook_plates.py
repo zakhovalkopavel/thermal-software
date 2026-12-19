@@ -10,7 +10,7 @@ Usage
   make apd-crop SYSTEM=LiCl-H2O
   make apd-crop FORCE=1
 
-Refs: docs/REFERENCES.md  [86] SolubilityBook
+Refs: docs/REFERENCES.md  [91] RussianPhaseEquilibriaHandbook
 """
 
 from __future__ import annotations

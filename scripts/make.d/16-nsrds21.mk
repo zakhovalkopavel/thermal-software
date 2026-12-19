@@ -37,7 +37,7 @@ nsrds21-ocr: ## OCR NSRDS-21 pages via Surya [BACKEND=local|modal] [PAGE=] [QUAN
 	if [ "$$BACKEND_EFF" = "modal" ]; then \
 		if ! grep -qE '^MODAL_TOKEN_ID=.+' .env 2>/dev/null \
 			|| ! grep -qE '^MODAL_TOKEN_SECRET=.+' .env 2>/dev/null; then \
-			echo "❌ BACKEND=modal needs MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in .env (https://modal.com/settings). Deploy once with: make page-ocr-deploy" >&2; \
+			echo "❌ BACKEND=modal needs MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in .env (https://modal.com/settings). Deploy once with: make page-ocr-deploy-surya" >&2; \
 			exit 1; \
 		fi; \
 	fi
