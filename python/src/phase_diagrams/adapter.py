@@ -39,7 +39,7 @@ class PhaseDiagramsAdapter:
 
     @property
     def display_name(self) -> str:
-        return "Phase diagrams (Slag Atlas + NSRDS-NBS 61)"
+        return "Mineral melting diagrams (Slag Atlas + NSRDS-NBS 61)"
 
     @property
     def capabilities(self) -> AdapterCapabilities:
@@ -119,16 +119,24 @@ class PhaseDiagramsAdapter:
         *,
         log: Any | None = None,
     ) -> int:
-        from phase_diagrams.cli.main import main as pd_main
+        from phase_diagrams.cli.cli_process import run_cli_process
 
-        argv = self._to_argv(command_id, params)
+        # Adapter roots always win. ParamValidator fills ParamSpec defaults
+        # (mineral relative paths); setdefault would leave aqueous Analyze
+        # pointed at phase-diagrams and fail to find configs.
+        bridged = dict(params)
+        bridged["dataset"] = str(self._dataset)
+        bridged["work_dir"] = str(self._work)
+        argv = self._to_argv(command_id, bridged)
         log_fn = params.get("_log_append") or log
         if callable(log_fn):
             log_fn(f"phase-diagrams argv: {' '.join(argv)}")
         previous_version: str | None = None
         if command_id == "promote":
             previous_version = self._archive_current_before_promote(params)
-        code = pd_main(argv)
+        # A fresh interpreter loads the mounted modules, then each printed line
+        # is forwarded while extract is still running.
+        code = run_cli_process(argv, log_fn if callable(log_fn) else None)
         if code == 0 and command_id == "promote":
             self._write_promote_manifest(params, previous_version=previous_version)
         return code
@@ -175,7 +183,33 @@ class PhaseDiagramsAdapter:
 
     @staticmethod
     def _to_argv(command_id: str, params: dict[str, Any]) -> list[str]:
-        argv: list[str] = [command_id]
+        """Build CLI argv. Parent flags (``--dataset``, ``--work-dir``, …) must
+        precede the subcommand; subcommand flags follow ``system`` when present.
+        """
+        # Parent parser flags — see phase_diagrams.cli.parser._build_parser.
+        global_keys = ("dataset", "work_dir", "compound_data", "verbose")
+        skip = {"system", "adapter_id", "_log_append", *global_keys}
+
+        def append_flag(argv: list[str], key: str, value: Any) -> None:
+            flag = f"--{key.replace('_', '-')}"
+            if isinstance(value, bool):
+                if value:
+                    argv.append(flag)
+                return
+            if isinstance(value, (list, tuple)):
+                argv.append(flag)
+                argv.extend(str(v) for v in value)
+                return
+            argv.extend([flag, str(value)])
+
+        argv: list[str] = []
+        for key in global_keys:
+            value = params.get(key)
+            if value is None:
+                continue
+            append_flag(argv, key, value)
+
+        argv.append(command_id)
         system = params.get("system")
         if system and command_id not in {
             "index-figures",
@@ -187,20 +221,10 @@ class PhaseDiagramsAdapter:
             "tile",
         }:
             argv.append(str(system))
-        skip = {"system", "adapter_id", "_log_append"}
         for key, value in params.items():
             if key in skip or value is None:
                 continue
-            flag = f"--{key.replace('_', '-')}"
-            if isinstance(value, bool):
-                if value:
-                    argv.append(flag)
-                continue
-            if isinstance(value, (list, tuple)):
-                argv.append(flag)
-                argv.extend(str(v) for v in value)
-                continue
-            argv.extend([flag, str(value)])
+            append_flag(argv, key, value)
         return argv
 
 

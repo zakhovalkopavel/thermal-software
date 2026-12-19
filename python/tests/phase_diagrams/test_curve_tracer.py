@@ -8,6 +8,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 from source_extract.diagrams.tracing.curve_tracer import trace_path
+from source_extract.diagrams.tracing.snap_trace_mark import snap_trace_mark
 from source_extract.diagrams.detection.ink_mask import ink_mask
 
 
@@ -60,3 +61,20 @@ def test_endpoint_outside_the_image_is_an_error():
     mask = _mask(lambda d: d.rectangle([10, 48, 200, 52], fill=0))
     with pytest.raises(ValueError):
         trace_path(mask, (12, 50), (500, 50), margin=0)
+
+
+def test_a_mark_beside_the_stroke_snaps_onto_it():
+    mask = _mask(lambda d: d.rectangle([10, 48, 200, 52], fill=0))
+    assert snap_trace_mark(mask, (80, 50)) == (80.0, 50.0)
+    snapped = snap_trace_mark(mask, (80, 38))
+    assert abs(snapped[1] - 50) <= 3
+    assert snap_trace_mark(mask, (80, 10)) == (80.0, 10.0)
+
+
+def test_a_snapped_mark_keeps_the_path_on_its_own_stroke():
+    mask = _mask(lambda d: d.rectangle([10, 78, 200, 82], fill=0))
+    loose = trace_path(mask, (12, 80), (198, 80), [(100, 66)])
+    mark = snap_trace_mark(mask, (100, 66))
+    curve = trace_path(mask, (12, 80), (198, 80), [mark])
+    assert min(y for _, y in loose.pixels) <= 68
+    assert min(y for x, y in curve.pixels if 20 < x < 190) >= 76

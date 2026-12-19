@@ -52,8 +52,19 @@ def test_simplify_polyline_keeps_corners_only():
     assert simplify_polyline(points, 0.1) == [[0, 0], [2, 0], [4, 2]]
 
 
-def test_build_binary_system_on_the_synthetic_diagram(binary_image):
-    config = DiagramConfig.from_dict(pd_helpers.binary_config_dict(), name="test")
+def _fit_temperature(branch: dict, wt: float) -> float:
+    for fit in branch["fits"]:
+        start, end = fit["from"][0], fit["to"][0]
+        if min(start, end) - 1e-6 <= wt <= max(start, end) + 1e-6 and fit["kind"] == "explicit" and fit["variable"] == "wt":
+            return sum(coefficient * wt ** power for power, coefficient in enumerate(fit["coefficients"]))
+    raise AssertionError(f"no explicit span covers {wt}")
+
+
+def test_binary_liquidus_defaults_to_stroke_anchors(binary_image):
+    data = pd_helpers.binary_config_dict()
+    assert "curveFit" not in data
+    config = DiagramConfig.from_dict(data, name="test")
+    assert config.curve_fit
     mask = ink_mask(binary_image)
     result = calibrate_binary(mask, config)
     extraction = build_binary_system(config, binary_image, mask, result, None, {"compounds": []}, (1200, 1000))
@@ -65,11 +76,32 @@ def test_build_binary_system_on_the_synthetic_diagram(binary_image):
     assert left["points"][0] == [0, 1800]
     assert left["points"][-1] == [40.0, 1500]
     assert right["points"][-1] == [100, 1700]
+    assert left["construction"] == "stroke"
+    assert len(left["fits"]) == len(left["points"]) - 1
+    assert len(left["points"]) < len(data["liquidus"][0]["grid"])
+    for wt in (10, 20, 30):
+        assert _fit_temperature(left, wt) == pytest.approx(pd_helpers.periclase_liquidus(wt), abs=3)
+    for wt in (50, 70, 90):
+        assert _fit_temperature(right, wt) == pytest.approx(pd_helpers.silica_liquidus(wt), abs=3)
+    assert abs(extraction.junctions["ts-1500"][0] - 500.0) <= 5.0
+
+
+def test_curve_fit_false_keeps_the_composition_grid(binary_image):
+    data = pd_helpers.binary_config_dict()
+    data["curveFit"] = False
+    config = DiagramConfig.from_dict(data, name="test")
+    mask = ink_mask(binary_image)
+    result = calibrate_binary(mask, config)
+    extraction = build_binary_system(config, binary_image, mask, result, None, {"compounds": []}, (1200, 1000))
+    left, right = extraction.system["liquidus"]
+    assert "fits" not in left
+    assert left["points"][0] == [0, 1800]
+    assert left["points"][-1] == [40.0, 1500]
+    assert right["points"][-1] == [100, 1700]
     for wt, temperature in left["points"][1:-1]:
         assert temperature == pytest.approx(pd_helpers.periclase_liquidus(wt), abs=3)
     for wt, temperature in right["points"][1:-1]:
         assert temperature == pytest.approx(pd_helpers.silica_liquidus(wt), abs=3)
-    assert abs(extraction.junctions["ts-1500"][0] - 500.0) <= 5.0
 
 
 def _build_with_thin_chord(stroke_width):
@@ -79,6 +111,7 @@ def _build_with_thin_chord(stroke_width):
     ImageDraw.Draw(pil).line([start, (pd_helpers.wt_to_px(40), pd_helpers.t_to_py(1500))], fill=0, width=1)
     image = np.array(pil)
     data = pd_helpers.binary_config_dict()
+    data["curveFit"] = False
     if stroke_width:
         data["strokeWidth_px"] = stroke_width
     config = DiagramConfig.from_dict(data, name="test")

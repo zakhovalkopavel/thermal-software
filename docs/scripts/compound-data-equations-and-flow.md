@@ -171,7 +171,7 @@ flowchart LR
   janafCas["janaf_tables_index.csv"] --> janafCasReader["read_janaf_cas_index"]
   janafParser --> janafLinks["attach_janaf (CAS, then Hill formula)"]
   janafCasReader --> janafLinks
-  nasaSources["shared/sources/NASA (NASA-7, NASA-9)"] --> nasaParser["nasa_thermo.parse_nasa7 / parse_nasa9"]
+  nasaSources["tmp/sources/NASA (NASA-7, NASA-9)"] --> nasaParser["nasa_thermo.parse_nasa7 / parse_nasa9"]
   nasaParser --> nasaLinks["attach_nasa (Hill formula, name, ΔfH° 298.15)"]
   propParser --> merger["merge_compounds (by CAS)"]
   coeffParser --> merger

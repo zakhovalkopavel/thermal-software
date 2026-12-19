@@ -19,14 +19,14 @@ make nasa-parse
 
 # Or directly in container
 python /app/src/scripts/parse_nasa_thermo.py \
-  --nasa7  /app/shared/sources/NASA/nasa7-origin.dat \
-  --nasa9  /app/shared/sources/NASA/nasa9-origin.dat \
-           /app/shared/sources/NASA/nasa9-new.dat \
+  --nasa7  /app/tmp/sources/NASA/nasa7-origin.dat \
+  --nasa9  /app/tmp/sources/NASA/nasa9-origin.dat \
+           /app/tmp/sources/NASA/nasa9-new.dat \
   --out-dir /app/shared/processed
 
 # Extract specific species only
 python /app/src/scripts/parse_nasa_thermo.py \
-  --nasa9  /app/shared/sources/NASA/nasa9-origin.dat \
+  --nasa9  /app/tmp/sources/NASA/nasa9-origin.dat \
   --species N2,O2,H2O,CO2,CO
 
 # Run tests

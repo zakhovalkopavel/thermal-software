@@ -13,7 +13,7 @@ This directory contains documentation for Python processing scripts.
 - Package: `python/src/nasa_thermo/` — parsers, models, writers
 - CLI: `python/src/scripts/parse_nasa_thermo.py`
 - Make commands: `make nasa-parse`, `make nasa-test`
-- Source files: `shared/sources/NASA/`
+- Source files: `tmp/sources/NASA/`
 - Output: `shared/processed/nasa7.json`, `shared/processed/nasa9.json`
 
 ---
@@ -45,7 +45,7 @@ This directory contains documentation for Python processing scripts.
 - Packages: `python/src/chemical_formula/`, `chemicals_tables/` (table parsers), `pubchem/` (PubChem client and per-class files), `dataset_layout/` (file names, output clearing), `compound_data/` (merge and output)
 - CLI: `python/src/scripts/build_compound_data.py`, `python/src/scripts/fetch_pubchem_identifiers.py`
 - Make commands: `make compound-data-build` (step 1, offline, also writes `missing-cas.txt`), `make compound-data-pubchem` (step 2: PubChem identifiers of the missing CAS numbers and CAS of the records without one, slow and resumable), `make compound-data-test`
-- Source files: `shared/sources/compound-data/chemicals/` (https://github.com/CalebBell/chemicals, pinned commit), `shared/sources/compound-data/nist-janaf/`, `shared/sources/NASA/` (NASA-7 / NASA-9 keys, checked by ΔfH°), the PubChem files `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` and `shared/sources/transport-parameters.json` (White, NASA TN D-481, Mamedov 2014, Svehla 1995)
+- Source files: `shared/sources/compound-data/chemicals/` (https://github.com/CalebBell/chemicals, pinned commit), `shared/sources/compound-data/nist-janaf/`, `tmp/sources/NASA/` (NASA-7 / NASA-9 keys, checked by ΔfH°), the PubChem files `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` and `shared/sources/transport-parameters.json` (White, NASA TN D-481, Mamedov 2014, Svehla 1995)
 - Output: `shared/processed/compound-data/inorganic/<Element>/<IUPAC formula>-<name>.json`, `organic/<family>/<Hill>-<name>.json`, `unresolved.json`, `index.json`, `units.json`, `sources.json` + `interactions.json` (cleared before writing)
 - Report: `tmp/reports/python/compound-data/report.json`
 
@@ -108,6 +108,25 @@ This directory contains documentation for Python processing scripts.
 - Sources: `tmp/sources/nbsnsrds7.pdf` (sulfates), `tmp/sources/nbsnsrds30.pdf` (carbonates)
 - Equilibrium subset at \(P^*=10^{-3}\) atm: `shared/processed/stern-nsrds{7,30}/stern-equilibrium.json`
 - Make: `stern-nsrds-ocr-smoke`, `stern-nsrds-ocr`, `stern-nsrds-build`, `stern-nsrds-test` (`SOURCE=7|30|all`)
+
+---
+
+## Quench / salt-solution sources
+
+### [SOLUTION_DATA.md](SOLUTION_DATA.md)
+**Compound-centric solution-data catalog**
+- Inputs: `shared/processed/solution/` + heat-treatment A2/A3
+- Output: `shared/processed/solution-data/{compounds,models}/`
+- Make: `solution-data-build`, `solution-data-test`; links `solutionData` on compound-data
+
+### [heat-treatment/ZEMAITIS_PAGE_MAP.md](heat-treatment/ZEMAITIS_PAGE_MAP.md)
+**Zemaitis 1986: which pages hold formulas, which hold the tables**
+- parameter tables are stored; the single-salt steps are `docs/algorithms/zemaitis/`
+- `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`
+- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `zemaitis-1986/ocr/page-NNNN.txt`
+- `make heat-treatment-zemaitis-datasets` → `formulas.md` and `shared/processed/solution/zemaitis1986/<compound>.json`
+- runtime: `make solution-data-build` → compound-data `solutionData` → `solution-data/models/…` (not the source tree)
+- Aqueous phase diagrams: [heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md](heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md)
 
 ---
 

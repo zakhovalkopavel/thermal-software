@@ -36,6 +36,21 @@ def test_detect_frame(mask):
     assert corners["bottomRight"] == pytest.approx((1100, 900), abs=1.0)
 
 
+def test_detect_frame_merges_overlapping_split_pieces():
+    image = Image.new("L", (800, 1000), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((100, 60, 160, 720), fill=0)
+    draw.rectangle((100, 60, 660, 120), fill=0)
+    draw.rectangle((600, 220, 660, 920), fill=0)
+    draw.rectangle((140, 860, 660, 920), fill=0)
+    frame = detect_frame(ink_mask(np.array(image)), (40, 20, 760, 980))
+    corners = frame.corners()
+    assert corners["topLeft"][0] == pytest.approx(130, abs=20)
+    assert corners["topLeft"][1] == pytest.approx(90, abs=20)
+    assert corners["bottomRight"][0] == pytest.approx(630, abs=20)
+    assert corners["bottomRight"][1] == pytest.approx(890, abs=20)
+
+
 def test_detect_ticks(mask):
     frame = detect_frame(mask, (50, 50, 1150, 950))
     ticks = detect_ticks(mask, frame)

@@ -2,7 +2,7 @@
 """
 parse_nasa_thermo.py — CLI entry point: convert NASA thermodynamic databases to JSON.
 
-Sources (shared/sources/NASA/)
+Sources (tmp/sources/NASA/)
 -------------------------------
   nasa7-origin.dat  — NASA SP-273 (1971) 7-coefficient format
     origin: https://shepherd.caltech.edu/EDL/PublicResources/sdt/SDToolbox/cti/NASA7/nasa7.dat
@@ -38,8 +38,8 @@ Refs
 Usage
 -----
   docker compose run --rm python python src/scripts/parse_nasa_thermo.py \\
-    --nasa7  shared/sources/NASA/nasa7-origin.dat \\
-    --nasa9  shared/sources/NASA/nasa9-origin.dat shared/sources/NASA/nasa9-new.dat \\
+    --nasa7  tmp/sources/NASA/nasa7-origin.dat \\
+    --nasa9  tmp/sources/NASA/nasa9-origin.dat tmp/sources/NASA/nasa9-new.dat \\
     --out-dir shared/processed
 """
 
@@ -63,7 +63,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--nasa7", metavar="FILE", type=Path,
-        help="Path to NASA-7 source file (e.g. shared/sources/NASA/nasa7-origin.dat)",
+        help="Path to NASA-7 source file (e.g. tmp/sources/NASA/nasa7-origin.dat)",
     )
     p.add_argument(
         "--nasa9", metavar="FILE", nargs="+", type=Path,

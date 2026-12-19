@@ -3,11 +3,11 @@ nasa_thermo.parsers.nasa7 — Parser for NASA-7 (SP-273 / 1971) thermodynamic fi
 
 Format reference
 ----------------
-  shared/sources/NASA/nasa-1971-format.txt  (see SOURCE header inside the file)
+  tmp/sources/NASA/nasa-1971-format.txt  (see SOURCE header inside the file)
 
 Input file
 ----------
-  shared/sources/NASA/nasa7-origin.dat  (see SOURCE header inside the file)
+  tmp/sources/NASA/nasa7-origin.dat  (see SOURCE header inside the file)
 
 Refs
 ----

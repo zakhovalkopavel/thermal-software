@@ -56,8 +56,8 @@ make nasa-parse-gaseous
 ```bash
 # From project root
 docker compose run --rm python python src/scripts/parse_nasa_thermo.py \
-  --nasa7 shared/sources/NASA/nasa7-origin.dat \
-  --nasa9 shared/sources/NASA/nasa9-origin.dat shared/sources/NASA/nasa9-new.dat \
+  --nasa7 tmp/sources/NASA/nasa7-origin.dat \
+  --nasa9 tmp/sources/NASA/nasa9-origin.dat tmp/sources/NASA/nasa9-new.dat \
   --out-dir shared/processed
 ```
 

@@ -10,10 +10,15 @@ import numpy as np
 from source_extract.diagrams.models.binary_extraction import BinaryExtraction
 from source_extract.diagrams.models.calibration_result import CalibrationResult
 from phase_diagrams.nbs.composition_converter import convert_composition
+from phase_diagrams.builders.binary_liquidus_builder import fit_liquidus_segments
 from source_extract.diagrams.tracing.curve_sampler import sample_curve
+from source_extract.diagrams.tracing.curve_point_extract import extract_curve_points
 from source_extract.diagrams.tracing.curve_tracer import trace_path
+from source_extract.diagrams.tracing.snap_trace_mark import snap_trace_mark
 from source_extract.diagrams.config.diagram_config import DiagramConfig
+from source_extract.diagrams.detection.axis_pointer_mask import clear_axis_pointers
 from source_extract.diagrams.detection.horizontal_line_detector import detect_horizontal_lines
+from source_extract.diagrams.detection.vertical_line_detector import detect_vertical_lines
 from source_extract.diagrams.config.invariant_spec import InvariantSpec
 from source_extract.diagrams.detection.junction_locator import locate_junction
 from source_extract.diagrams.figures.label_reader import read_label
@@ -24,6 +29,9 @@ from phase_diagrams.nbs.status_resolver import resolve_status
 from source_extract.diagrams.detection.stroke_width_filter import stroke_width_filter
 from source_extract.diagrams.models.traced_curve import TracedCurve
 from source_extract.diagrams.detection.vertical_line_detector import detect_vertical_lines
+from phase_diagrams.cli.extract_progress import extract_progress
+from aqueous_phase_diagrams.aqueous_water_axis import AqueousWaterAxis
+from aqueous_phase_diagrams.composition_bounds import CompositionBounds
 
 _KEY_ORDER = (
     "system", "components", "units", "source", "variantChoice", "nbsCrossCheck", "digitization",
@@ -76,8 +84,22 @@ def build_binary_system(
     other = config.other_component
     review: list[ReviewItem] = list(calibration_result.review)
     log: list[str] = []
-    lines = detect_horizontal_lines(mask, frame, cal)
-    trace_mask = stroke_width_filter(mask, config.stroke_width_px) if config.stroke_width_px else mask
+    horizontals = detect_horizontal_lines(mask, frame, cal)
+    if config.axis_pointers:
+        # H/V strokes mark axes only — erase them for tracing; do not snap junctions to them.
+        verticals = detect_vertical_lines(mask, frame, cal)
+        guide_mask = clear_axis_pointers(
+            mask, frame, horizontals, verticals, cal.bottom_slope, cal.left_slope
+        )
+        lines = []
+        log.append(
+            f"axisPointers: ignored {len(horizontals)} H + {len(verticals)} V guides; "
+            "junctions use seed+label"
+        )
+    else:
+        guide_mask = mask
+        lines = horizontals
+    trace_mask = stroke_width_filter(guide_mask, config.stroke_width_px) if config.stroke_width_px else guide_mask
     if config.stroke_width_px:
         log.append(f"liquidus traced on strokes {config.stroke_width_px[0]:g}–{config.stroke_width_px[1]:g} px wide")
 
@@ -108,11 +130,15 @@ def build_binary_system(
                 continue
             line = nearest_line(seed)
             if line is None:
-                fallback = (
-                    "lowest point of the traced curves used" if spec.label_temperature is None and spec.reaction == "eutectic"
-                    else "seed pixel used"
-                )
-                review.append(ReviewItem("label-drawing", key, f"no invariant line found near the seed; {fallback}"))
+                if not config.axis_pointers:
+                    fallback = (
+                        "lowest point of the traced curves used"
+                        if spec.label_temperature is None and spec.reaction == "eutectic"
+                        else "seed pixel used"
+                    )
+                    review.append(
+                        ReviewItem("label-drawing", key, f"no invariant line found near the seed; {fallback}")
+                    )
                 junctions[key] = seed
                 drawn[key] = cal.to_data(*seed)[0]
                 continue
@@ -125,7 +151,18 @@ def build_binary_system(
     # end-member references
     end_refs: dict[str, _Reference] = {}
     corners = frame.corners()
+    water = AqueousWaterAxis()
+    water_wt = water.composition(config.components, config.x_component) if config.axis_pointers else None
+    on_water_axis = water_wt is not None and water.on_axis(cal, frame, water_wt)
     for phase, (x_value, temperature) in config.end_members.items():
+        pinned = water.pinned_end(phase, float(temperature), water_wt, on_water_axis)
+        if pinned is not None:
+            x_value, temperature = pinned
+        x_value = CompositionBounds().project(x_value)
+        if pinned is not None:
+            pixel = cal.to_pixel(float(x_value), float(temperature))
+            end_refs[f"end:{phase}"] = _Reference(x_value, temperature, pixel, None, f"{phase} melting point")
+            continue
         px, py = cal.to_pixel(float(x_value), float(temperature))
         left_side = abs(px - corners["bottomLeft"][0]) < abs(px - corners["bottomRight"][0])
         px = px + _END_INSET_PX if left_side else px - _END_INSET_PX
@@ -142,8 +179,12 @@ def build_binary_system(
             if segment.kind != "trace":
                 continue
             label = f"{branch.phase} {segment.from_ref}→{segment.to_ref}"
-            waypoints = ([segment.seed_pixel] if segment.seed_pixel else []) + list(segment.waypoints)
+            waypoints = [snap_trace_mark(trace_mask, point) for point in (([segment.seed_pixel] if segment.seed_pixel else []) + list(segment.waypoints))]
+            extract_progress(f"tracing {label}")
             curve = trace_path(trace_mask, pixel_of(segment.from_ref), pixel_of(segment.to_ref), waypoints, label=label)
+            if config.curve_fit:
+                marks = [curve.pixels[0], *waypoints, curve.pixels[-1]]
+                curve.pixels = extract_curve_points(trace_mask, curve.pixels, marks)
             segment_curves[(branch_index, segment_index)] = curve
             branch_ends.setdefault(segment.from_ref, []).append(list(curve.pixels))
             branch_ends.setdefault(segment.to_ref, []).append(list(reversed(curve.pixels)))
@@ -152,7 +193,8 @@ def build_binary_system(
         block = config.liquid_immiscibility
         monotectic = block["monotectic"]
         seed = block.get("seedPixel")
-        waypoints = ([tuple(seed)] if seed else []) + [tuple(p) for p in block.get("waypoints", [])]
+        waypoints = [snap_trace_mark(trace_mask, point) for point in (([tuple(seed)] if seed else []) + [tuple(p) for p in block.get("waypoints", [])])]
+        extract_progress(f"tracing liquid immiscibility {monotectic}")
         dome_curve = trace_path(
             trace_mask, junctions[monotectic], junctions[f"{monotectic}:second"], waypoints,
             label=f"liquid immiscibility {monotectic}",
@@ -198,6 +240,7 @@ def build_binary_system(
     compositions: dict[str, float] = {}
     for spec in config.invariants:
         composition, composition_text = _composition(spec, config, drawn, stoichiometric, review)
+        composition = CompositionBounds().project(composition)
         compositions[spec.id] = composition
         refs[spec.id] = _Reference(float(composition), temperatures[spec.id], junctions[spec.id], drawn.get(spec.id), spec.id)
         if spec.type == "monotectic":
@@ -206,6 +249,7 @@ def build_binary_system(
             if second is None:
                 second = round(second_drawn, 1)
                 review.append(ReviewItem("unlabelled", f"{spec.id}:second", f"second liquid not labelled; digitized {second} wt% {x_name}"))
+            second = CompositionBounds().project(second)
             compositions[f"{spec.id}:second"] = second
             refs[f"{spec.id}:second"] = _Reference(float(second), temperatures[spec.id], junctions[f"{spec.id}:second"], second_drawn, f"{spec.id}:second")
 
@@ -218,6 +262,7 @@ def build_binary_system(
     segment_notes: list[str] = []
     for branch_index, branch in enumerate(config.liquidus):
         points: list[list[float]] = []
+        spans: list[tuple] = []
         for segment_index, segment in enumerate(branch.resolved_segments()):
             start, end = refs[segment.from_ref], refs[segment.to_ref]
             label = f"{branch.phase} {segment.from_ref}→{segment.to_ref}"
@@ -227,24 +272,46 @@ def build_binary_system(
                 curves.append(curve)
                 traced = [cal.to_data(px, py) for px, py in curve.pixels]
                 curve.points = traced
+                span_pixels = list(curve.pixels)
                 for ref_id in (segment.from_ref, segment.to_ref):
                     traced_data.setdefault(ref_id, []).extend(traced)
                 if curve.gap_px > _TRACE_GAP_PX:
                     review.append(ReviewItem("trace-gap", label, f"path crosses {curve.gap_px:.0f} px of non-ink"))
                 grid = branch.grid
             elif segment.kind == "straight":
-                traced = [(start.label_wt, start.temperature), (end.label_wt, end.temperature)]
+                start_px = start.pixel if config.curve_fit else cal.to_pixel(start.label_wt, start.temperature)
+                end_px = end.pixel if config.curve_fit else cal.to_pixel(end.label_wt, end.temperature)
+                traced = [cal.to_data(*start_px), cal.to_data(*end_px)] if config.curve_fit else [
+                    (start.label_wt, start.temperature), (end.label_wt, end.temperature)
+                ]
+                span_pixels = [start_px, end_px]
                 grid = branch.grid
                 segment_notes.append(
                     f"The {branch.phase} branch is a straight segment between {_ref_text(segment.from_ref)} and {_ref_text(segment.to_ref)}"
                 )
             else:
                 traced = [(start.label_wt, start.temperature), (end.label_wt, start.temperature)]
+                span_pixels = [
+                    cal.to_pixel(start.label_wt, start.temperature),
+                    cal.to_pixel(end.label_wt, start.temperature),
+                ]
                 grid = branch.grid
                 segment_notes.append(
                     f"the {branch.phase} branch is flat at the {_ref_text(segment.from_ref)} temperature between "
                     f"{_fmt(start.label_wt)} and {_fmt(end.label_wt)} wt% {x_name}"
                 )
+            if config.curve_fit:
+                spans.append((
+                    span_pixels,
+                    (start.label_wt, start.temperature),
+                    (end.label_wt, end.temperature),
+                    label,
+                    water.curve_pin(segment.from_ref, water_wt, on_water_axis, start.temperature)
+                    or (start.label_wt, start.temperature),
+                    water.curve_pin(segment.to_ref, water_wt, on_water_axis, end.temperature)
+                    or (end.label_wt, end.temperature),
+                ))
+                continue
             sample = sample_curve(
                 traced, grid, (start.label_wt, start.temperature), (end.label_wt, end.temperature),
                 start.drawn_wt, end.drawn_wt, config.junction_tolerance_wt,
@@ -259,15 +326,30 @@ def build_binary_system(
                     continue
                 points.append(point)
             sampled.extend(cal.to_pixel(float(p[0]), float(p[1])) for p in sample.points)
-        liquidus.append(
-            {
-                "phase": branch.phase,
-                "from": refs[branch.from_ref].text if branch.from_ref.startswith("end:") else branch.from_ref,
-                "to": refs[branch.to_ref].text if branch.to_ref.startswith("end:") else branch.to_ref,
-                "status": "extracted",
-                "points": [[_round_wt(p[0]), p[1]] for p in points],
-            }
-        )
+        entry = {
+            "phase": branch.phase,
+            "from": refs[branch.from_ref].text if branch.from_ref.startswith("end:") else branch.from_ref,
+            "to": refs[branch.to_ref].text if branch.to_ref.startswith("end:") else branch.to_ref,
+            "status": "extracted",
+        }
+        if config.curve_fit:
+            extract_progress(f"fitting {branch.phase} {branch.from_ref}→{branch.to_ref}")
+            fitted, fit_review = fit_liquidus_segments(spans, cal, trace_mask)
+            review.extend(fit_review)
+            entry["points"] = fitted.points
+            entry["fits"] = fitted.fits
+            entry["construction"] = "stroke"
+            sampled.extend(fitted.anchor_pixels)
+            summary = (
+                f"{branch.phase} {branch.from_ref}→{branch.to_ref}: "
+                f"{len(fitted.points)} anchors, {len(fitted.fits)} fits, "
+                f"max deviation {fitted.max_deviation_px:.1f} px"
+            )
+            log.append(summary)
+            extract_progress(summary)
+        else:
+            entry["points"] = [[_round_wt(CompositionBounds().project(p[0])), p[1]] for p in points]
+        liquidus.append(entry)
 
     # invariant points
     check_parts: list[str] = []
@@ -399,7 +481,7 @@ def _composition(spec: InvariantSpec, config: DiagramConfig, drawn, stoichiometr
 
 
 def _liquid(config: DiagramConfig, composition: float) -> dict[str, float]:
-    x = round(float(composition), 1)
+    x = round(CompositionBounds().project(composition), 1)
     values = {config.x_component: x, config.other_component: round(100.0 - x, 1)}
     return {c: values[c] for c in config.components}
 
@@ -499,7 +581,8 @@ def _check_text(config, cal, frame, mask, lines, measured_t, drawn, compositions
         near = sorted(points, key=lambda p: abs(p[0] - x_value))[:30]
         if len(near) >= 5:
             fit = np.polyfit([p[0] for p in near], [p[1] for p in near], 1)
-            parts.append(f"{phase.capitalize()} liquidus meets the axis at {int(round(np.polyval(fit, x_value)))} °C (label {temperature}).")
+            shown = refs[f"end:{phase}"].temperature if f"end:{phase}" in refs else temperature
+            parts.append(f"{phase.capitalize()} liquidus meets the axis at {int(round(np.polyval(fit, x_value)))} °C (label {shown}).")
     comparisons = []
     for key, value in drawn.items():
         label = compositions.get(key)
@@ -533,7 +616,14 @@ def _liquidus_read(config, refs, compositions, dropped_notes, segment_notes) -> 
                     labels.append(f"{ref.temperature} (digitized) at {_fmt(ref.label_wt)}")
                 else:
                     labels.append(f"{ref.temperature} at {_fmt(ref.label_wt)}")
-    text = "digitized stroke centre; end points set to the printed invariant and melting-point labels (" + ", ".join(labels) + ")."
+    if config.curve_fit:
+        text = (
+            "stroke anchors at the printed ends and at inflections and corners; "
+            "each span is the lowest-degree fit within the stroke ("
+            + ", ".join(labels) + ")."
+        )
+    else:
+        text = "digitized stroke centre; end points set to the printed invariant and melting-point labels (" + ", ".join(labels) + ")."
     if dropped_notes:
         text += f" Digitized grid points {', '.join(sorted(set(dropped_notes), key=float))} wt% {config.x_component} within {_fmt(config.junction_tolerance_wt)} wt% of junctions drawn away from their labels are omitted."
     if segment_notes:

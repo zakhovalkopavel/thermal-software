@@ -44,6 +44,7 @@ Run Python scripts and OCR extraction inside Docker → No Python installation o
 ./vendor/page-ocr            → /app/vendor/page-ocr
 ./vendor/source-extract      → /app/vendor/source-extract
 ./shared                     → /app/shared
+./tmp/sources                → /app/tmp/sources
 ./tmp/reports/python         → /app/reports
 python_packages              → /usr/local/lib/...   (Poetry packages; python service only)
 ```
@@ -53,7 +54,7 @@ python_packages              → /usr/local/lib/...   (Poetry packages; python s
 `source-extractor` uses the same Python image, exposes FastAPI on `:8100`, and is
 proxied at `/source-extractor/api/` (GUI at `/source-extractor/` via
 `source-extractor-ui`). Adapters load from `SE_ADAPTER_MODULES` /
-`phase_diagrams.adapter` + `yaws1999.adapter`. Prefer:
+`phase_diagrams.adapter` + `aqueous_phase_diagrams.adapter` + `yaws1999.adapter`. Prefer:
 
 ```bash
 docker compose run --rm --no-deps source-extractor python -m source_extract.cli --help

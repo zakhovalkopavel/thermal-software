@@ -19,7 +19,7 @@ Done, except the `PROVENANCE.txt` edition fix and `SHA256SUMS` update below.
   - `dev/data/janaf/janaf_tables_index.csv` (JANAF table → CAS, used to attach the JANAF table ids)
   - `Viscosity/PolingLJ.tsv` and `Viscosity/MagalhaesLJ.tsv` (Lennard-Jones σ and ε/k)
 - The NIST-JANAF copy in `shared/sources/compound-data/nist-janaf/` (see [JANAF_PARSER_SPEC.md](JANAF_PARSER_SPEC.md)). Without it the build runs without JANAF ids and logs a warning.
-- The NASA sources in `shared/sources/NASA/` (`nasa7-origin.dat`, `nasa9-origin.dat`, `nasa9-new.dat`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Without them the build runs without NASA keys and logs a warning.
+- The NASA sources in `tmp/sources/NASA/` (`nasa7-origin.dat`, `nasa9-origin.dat`, `nasa9-new.dat`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Without them the build runs without NASA keys and logs a warning.
 - `make compound-data-pubchem` (network, hours the first time) fills `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`. Without them the build runs without PubChem identifiers and logs a warning.
 - Update `SHA256SUMS`.
 - Change "Perry ... 7th ed." in `PROVENANCE.txt` to the 8th edition (chemicals `heat_capacity.py` lines 822 and 850-854).
@@ -132,9 +132,9 @@ Built by `compound_data.compound_units`: scalar property units come from the `Pr
     "nistUrl": "https://janaf.nist.gov/tables/{id}.html"
   },
   "nasa": {
-    "nasa7": {"ref": "NASA7", "dataset": "shared/processed/NASA/nasa7.json", "sources": ["shared/sources/NASA/nasa7-origin.dat"]},
+    "nasa7": {"ref": "NASA7", "dataset": "shared/processed/NASA/nasa7.json", "sources": ["tmp/sources/NASA/nasa7-origin.dat"]},
     "nasa9": {"ref": "NASA9", "dataset": "shared/processed/NASA/nasa9.json",
-              "sources": ["shared/sources/NASA/nasa9-origin.dat", "shared/sources/NASA/nasa9-new.dat"]}
+              "sources": ["tmp/sources/NASA/nasa9-origin.dat", "tmp/sources/NASA/nasa9-new.dat"]}
   },
   "pubchem": {
     "api": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
@@ -176,7 +176,7 @@ Ions (`Al1+`, 177 tables) and deuterium species (15 tables) are skipped. The rep
 
 ### NASA species keys
 
-The build parses the NASA sources in `shared/sources/NASA/` with the `nasa_thermo` package (the same files and merge order as `make nasa-parse`: `nasa7-origin.dat`; `nasa9-origin.dat` then `nasa9-new.dat`, the later file wins) and writes only the species keys into the records (`nasa7`, `nasa9`; all phases, e.g. `["H2O", "H2O(L)", "H2O(s)"]`). The low and high temperatures of a polynomial are not used as a melting or boiling point. The species are in `shared/processed/NASA/nasa7.json` / `nasa9.json` (`species[key]`). The backend reads those files.
+The build parses the NASA sources in `tmp/sources/NASA/` with the `nasa_thermo` package (the same files and merge order as `make nasa-parse`: `nasa7-origin.dat`; `nasa9-origin.dat` then `nasa9-new.dat`, the later file wins) and writes only the species keys into the records (`nasa7`, `nasa9`; all phases, e.g. `["H2O", "H2O(L)", "H2O(s)"]`). The low and high temperatures of a polynomial are not used as a melting or boiling point. The species are in `shared/processed/NASA/nasa7.json` / `nasa9.json` (`species[key]`). The backend reads those files.
 
 Matching, per species (`compound_data/nasa_links.py`):
 1. **Formula:** the Hill formula of the element slots the parser now reads (`elements`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Records whose name marks them deuterated (`methanol-d3`, `furan-d4`) are not candidates: the chemicals formulas of some of them have H for D. Ions, the electron, D/T species, fractional formulas (`Air`, `Jet-A` stays as C12H23 without a record) and unparsed keys are skipped.

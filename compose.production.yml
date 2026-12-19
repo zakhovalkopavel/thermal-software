@@ -136,6 +136,7 @@ services:
     volumes:
       - shared_data:/app/shared
       - reports_data:/app/reports
+      - ./tmp/sources:/app/tmp/sources:ro
       - python_packages:/usr/local/lib/python${PYTHON_VERSION_NUMBER}/site-packages
       - surya_model_cache:/root/.cache/datalab
       - huggingface_cache:/root/.cache/huggingface
@@ -167,10 +168,14 @@ services:
     environment:
       PYTHONUNBUFFERED: 1
       PYTHONPATH: /app/src:/app/vendor/page-ocr/src:/app/vendor/source-extract/src
-      SE_ADAPTER_MODULES: phase_diagrams.adapter:get_adapter,yaws1999.adapter:get_adapter
+      # Mineral melts + water–salt solutions are separate adapters (Diagrams UI toggle).
+      SE_ADAPTER_MODULES: phase_diagrams.adapter:get_adapter,aqueous_phase_diagrams.adapter:get_adapter,yaws1999.adapter:get_adapter
       SE_WORK_ROOT: /app/reports/phase-diagrams
       SE_DATASET_ROOT: /app/shared/processed/phase-diagrams
       SE_HISTORY_ROOT: /app/reports/phase-diagrams/history
+      SE_AQUEOUS_DATASET_ROOT: ${SE_AQUEOUS_DATASET_ROOT:-/app/shared/processed/aqueous-phase-diagrams}
+      SE_AQUEOUS_WORK_ROOT: ${SE_AQUEOUS_WORK_ROOT:-/app/reports/heat-treatment/aqueous-diagrams}
+      SE_AQUEOUS_HISTORY_ROOT: ${SE_AQUEOUS_HISTORY_ROOT:-/app/reports/heat-treatment/aqueous-diagrams/history}
       SE_API_HOST: 0.0.0.0
       SE_API_PORT: 8100
       SE_ROOT_PATH: /source-extractor

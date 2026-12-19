@@ -31,7 +31,22 @@ def _say(command: str, message: str) -> None:
 
 
 def _page_image(registry: SourceRegistry, work: Path, ref: str, page: int):
-    return render_page(registry.pdf_path(ref), page, dpi=400, cache_dir=work / "renders", cache_stem=ref)
+    """Load a page raster; prefer an existing render cache (SE Analyze has no tmp/sources)."""
+    from PIL import Image
+
+    cache = work / "renders" / f"{ref}-p{int(page)}-400dpi.png"
+    source = registry.pdf_path(ref)
+    if cache.is_file() and cache.stat().st_mtime_ns >= source.stat().st_mtime_ns:
+        return np.array(Image.open(cache).convert("L"))
+    if cache.is_file():
+        cache.unlink()
+    return render_page(
+        source,
+        page,
+        dpi=400,
+        cache_dir=work / "renders",
+        cache_stem=ref,
+    )
 
 
 def _host(path: Path) -> str:

@@ -117,7 +117,7 @@ def build_compound_data(
     ``pubchem_dir`` holds the PubChem files (``pubchem-<class>.jsonl``), used for CAS numbers the
     chemicals identifier files do not have, for the CAS of records without one (formula searches),
     and for experimental melting points, boiling points and densities (cited ``pubchem`` + refNumber).
-    ``nasa_dir`` holds the NASA-7 / NASA-9 sources (``shared/sources/NASA``);
+    ``nasa_dir`` holds the NASA-7 / NASA-9 sources (``tmp/sources/NASA``);
     their species keys are attached by Hill formula, checked by ΔfH°(298.15). The polynomial
     temperature bounds are not used as melting or boiling points.
     ``transport_file`` is ``shared/sources/transport-parameters.json`` (White, TN D-481, Mamedov 2014, Svehla 1995).

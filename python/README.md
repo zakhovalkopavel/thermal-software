@@ -146,7 +146,7 @@ Modular parser for NASA-7 (SP-273/1971) and NASA-9 (RP-1311/1996 + Burcat ANL-05
 
 **Spec**: [docs/scripts/NASA_THERMO_PARSER_SPEC.md](../docs/scripts/NASA_THERMO_PARSER_SPEC.md)
 
-**Source files**: `shared/sources/NASA/`
+**Source files**: `tmp/sources/NASA/`
 
 **Output**: `shared/processed/nasa7.json`, `shared/processed/nasa9.json`
 

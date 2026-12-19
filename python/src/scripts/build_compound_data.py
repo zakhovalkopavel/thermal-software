@@ -14,7 +14,7 @@ Sources (shared/sources/compound-data/nist-janaf/)
   py-janaf/data/<ID>.txt, py-janaf/janaf.json, PROVENANCE.txt — NIST-JANAF tables, parsed with the
                            janaf package; their ids are attached to the records by Hill formula
 
-Sources (shared/sources/NASA/)
+Sources (tmp/sources/NASA/)
 ------------------------------
   nasa7-origin.dat, nasa9-origin.dat, nasa9-new.dat — NASA-7 / NASA-9 polynomials, parsed with the
                            nasa_thermo package; their species keys are attached to the records by Hill
@@ -104,7 +104,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--no-janaf", action="store_true", help="Do not attach JANAF table ids")
     p.add_argument(
-        "--nasa-dir", metavar="DIR", type=Path, default=Path("shared/sources/NASA"),
+        "--nasa-dir", metavar="DIR", type=Path, default=Path("tmp/sources/NASA"),
         help="NASA-7 / NASA-9 sources (nasa7-origin.dat, nasa9-origin.dat, nasa9-new.dat) (default: %(default)s)",
     )
     p.add_argument("--no-nasa", action="store_true", help="Do not attach NASA-7 / NASA-9 keys")

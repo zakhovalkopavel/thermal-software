@@ -489,6 +489,8 @@ Plan: [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIG
 - [x] `SSR_ASSET_MODE=static`: Vite `build.manifest`, frontend entrypoint build→preview on up/restart, nginx serves `/assets` from `frontend_dist` (fallback proxy for vite-dev)
 - [x] Nginx scanner blocks + log split: `conf.d/block-scanners.inc` (before app locations); status `444` → `/var/log/nginx/blocked.log`, other → `access.log`; docs [`nginx-ssl-workflow-and-ops.md`](../nginx-ssl-workflow-and-ops.md)
 - [x] `make nginx-access-report`: export allowlisted nginx logs; analyze in `python` container with `PYTHONPATH=` cleared (never SE) → `tmp/reports/nginx/`
+- [x] NASA-7 / NASA-9 origin files moved to `tmp/sources/NASA/`; `make nasa-parse` and compound-data `--nasa-dir` read that path; python service mounts `./tmp/sources`
+- [x] RefKey `SolubilityBook` (index 86): Киргинцев, Трушникова, Лаврентьева, *Растворимость неорганических веществ в воде*, Химия, 1972; A3 OCR jobs, parsers, aqueous configs, and diagram captions cite that key
 
 ---
 

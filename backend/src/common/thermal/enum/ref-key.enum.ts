@@ -177,4 +177,46 @@ export enum RefKey {
   Liu2019 = 'Liu2019',
   /** [85] Kalicka et al. — Iida model for Al₂O₃–Cr₂O₃–CaO–CaF₂ slag viscosity (2009) */
   Kalicka2009 = 'Kalicka2009',
+  /** [86] Киргинцев, Трушникова, Лаврентьева — Растворимость неорганических веществ в воде (1972) */
+  SolubilityBook = 'SolubilityBook',
+  /** [87] Wolf — Concentrative properties of aqueous solutions (20 °C table) (1966) */
+  ConcentrativePropertiesHandbook = 'ConcentrativePropertiesHandbook',
+  /** [88] French & Hamill — Hot aqueous solutions for quenching steels (1929) */
+  FrenchHamill1929 = 'FrenchHamill1929',
+  /** [89] Grabov, Moskalenko & Grabova — Cooling in geo-mineral (bischofite) solutions (2014) */
+  Grabov2014 = 'Grabov2014',
+  /** [90] Kobasko — Heat transfer fundamentals concerning quenching in cold fluids (2023) */
+  KobaskoHtFundamentals = 'KobaskoHtFundamentals',
+  /** [91] Kobasko — Contemporary methods of super-strong materials via intense quench (2022) */
+  Kobasko2022Contemporary = 'Kobasko2022Contemporary',
+  /** [92] Conde Engineering — Aqueous LiCl and CaCl₂ property formulations (2014) */
+  Conde2014 = 'Conde2014',
+  /** [93] Кутателадзе С. С. — Основы теории теплообмена, 1979 (1979) */
+  Kutateladze1979 = 'Kutateladze1979',
+  /** [94] Kobasko et al. — Intensive quenching of tools in water salt solutions (IQ-2) (2011) */
+  KobaskoIq2Salt = 'KobaskoIq2Salt',
+  /** [95] Kobasko — Basics of quench hardening of powder materials and irons (2022) */
+  Kobasko2022Powder = 'Kobasko2022Powder',
+  /** [96] Laliberté & Cooper — density of aqueous electrolyte solutions (2004) */
+  LaliberteCooper2004 = 'LaliberteCooper2004',
+  /** [97] Zemaitis, Clark, Rafal & Scrivner — Handbook of Aqueous Electrolyte Thermodynamics (1986) */
+  Zemaitis1986 = 'Zemaitis1986',
+  /** [98] Laliberté — heat capacity of aqueous solutions, with updated density and viscosity (2009) */
+  Laliberte2009 = 'Laliberte2009',
+  /** [99] Wang & Anderko — thermal conductivity of electrolyte mixtures (2012) */
+  WangAnderko2012 = 'WangAnderko2012',
+  /** [100] Магомедов — теплопроводность водных растворов неорганических веществ (1998) */
+  Magomedov1998 = 'Magomedov1998',
+  /** [101] Mohamad, Jawad et al. — thermal conductivity and viscosity of highly mineralized water (2022) */
+  MohamadJawad2022 = 'MohamadJawad2022',
+  /** [102] Aseyev — Electrolytes: Properties of Solutions (1999) */
+  AseyevProperties1999 = 'AseyevProperties1999',
+  /** [103] Aseyev — Electrolytes: Equilibria in Solutions and Phase Equilibria (1999) */
+  AseyevEquilibria1999 = 'AseyevEquilibria1999',
+  /** [104] Aseyev — Electrolytes: Methods for Calculation of the Physicochemical Parameters of Multicomponent Systems (2001) */
+  AseyevMethods2001 = 'AseyevMethods2001',
+  /** [105] Matubayasi — Surface Tension and Related Thermodynamic Quantities of Aqueous Electrolyte Solutions (2014) */
+  Matubayasi2014 = 'Matubayasi2014',
+  /** [106] Li & Lu — surface tension of aqueous electrolyte solutions at high concentrations (2001) */
+  LiLu2001 = 'LiLu2001',
 }

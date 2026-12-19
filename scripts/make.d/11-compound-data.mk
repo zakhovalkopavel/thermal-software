@@ -7,7 +7,7 @@
 #         → PubChem → printed and kept in the class files
 # Source files: shared/sources/compound-data/chemicals/ (chemicals repo copy + PROVENANCE.txt),
 #               shared/sources/compound-data/nist-janaf/ (JANAF table ids),
-#               shared/sources/NASA/ (NASA-7 / NASA-9 species keys, checked by ΔfH°(298.15)),
+#               tmp/sources/NASA/ (NASA-7 / NASA-9 species keys, checked by ΔfH°(298.15)),
 #               shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl (step 2: one line
 #               per CAS or formula search with the full property answer and the PUG View experimental properties of its CIDs;
 #               also Td scan: processed-compounds.json, decomposition-temperatures.json|.csv, failed.log),

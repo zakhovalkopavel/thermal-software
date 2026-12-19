@@ -6,8 +6,8 @@ Produce two standalone JSON files from the raw NASA thermodynamic text databases
 
 | Output file | Source file(s)                                           | Format |
 |---|----------------------------------------------------------|---|
-| `shared/processed/nasa7.json` | `shared/sources/NASA/nasa7-origin.dat`                   | NASA SP-273 (1971) — 7-coefficient |
-| `shared/processed/nasa9.json` | `shared/sources/NASA/nasa9-origin.dat` + `nasa9-new.dat` | NASA RP-1311 (1996) — 9-coefficient |
+| `shared/processed/nasa7.json` | `tmp/sources/NASA/nasa7-origin.dat`                   | NASA SP-273 (1971) — 7-coefficient |
+| `shared/processed/nasa9.json` | `tmp/sources/NASA/nasa9-origin.dat` + `nasa9-new.dat` | NASA RP-1311 (1996) — 9-coefficient |
 
 The JSON files are:
 - Directly usable for thermodynamic calculations

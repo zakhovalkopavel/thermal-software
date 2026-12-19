@@ -31,6 +31,11 @@ def _build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("extract", help="Binary config → candidates/<system>.json, overlay, review list, comparison")
     s.add_argument("system")
 
+    sub.add_parser(
+        "extract-batch",
+        help="Write missing water-salt configs, then extract every draft that still has no curves",
+    )
+
     s = sub.add_parser("new", help="New ternary: find its figure, calibrate the triangle → starting file + curves config")
     s.add_argument("system", help="system id, e.g. cao-feox-sio2")
     s.add_argument("--figure", help="figure number when the index has several, e.g. 3.226")
