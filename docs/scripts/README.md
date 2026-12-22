@@ -97,7 +97,7 @@ This directory contains documentation for Python processing scripts.
 - Dataset: Contents `chapters/` + `reactions/` sheets (species thermo, experimental rows, citations, preferred A/E, notes, raw text); no `dataset/pages/`
 - Arrhenius subset for Td: `shared/processed/nsrds21/nsrds21-arrhenius.json`
 - Make: `nsrds21-ocr-smoke`, `nsrds21-ocr`, `nsrds21-ocr-missing`, `nsrds21-build`, `nsrds21-test`
-- Source: `tmp/sources/nbsnsrds21.pdf`
+- Source: `tmp/sources/nsrds/kinetic-monographs/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf`
 
 ---
 
@@ -105,7 +105,7 @@ This directory contains documentation for Python processing scripts.
 
 ### [STERN_NSRDS_SPEC.md](STERN_NSRDS_SPEC.md)
 **Surya OCR → full salt sections + equilibrium Td subset (Algorithm 3)**
-- Sources: `tmp/sources/nbsnsrds7.pdf` (sulfates), `tmp/sources/nbsnsrds30.pdf` (carbonates)
+- Sources: `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf`, `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf`
 - Equilibrium subset at \(P^*=10^{-3}\) atm: `shared/processed/stern-nsrds{7,30}/stern-equilibrium.json`
 - Make: `stern-nsrds-ocr-smoke`, `stern-nsrds-ocr`, `stern-nsrds-build`, `stern-nsrds-test` (`SOURCE=7|30|all`)
 
@@ -123,7 +123,7 @@ This directory contains documentation for Python processing scripts.
 **Zemaitis 1986: which pages hold formulas, which hold the tables**
 - parameter tables are stored; the single-salt steps are `docs/algorithms/zemaitis/`
 - `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`
-- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `zemaitis-1986/ocr/page-NNNN.txt`
+- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`
 - `make heat-treatment-zemaitis-datasets` → `formulas.md` and `shared/processed/solution/zemaitis1986/<compound>.json`
 - runtime: `make solution-data-build` → compound-data `solutionData` → `solution-data/models/…` (not the source tree)
 - Aqueous phase diagrams: [heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md](heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md)

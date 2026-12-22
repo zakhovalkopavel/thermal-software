@@ -14,9 +14,9 @@ preferred Arrhenius rows used for decomposition-temperature estimates.
 
 | Role | Path |
 |------|------|
-| Source PDF | `tmp/sources/nbsnsrds21.pdf` (or `shared/sources/nsrds21/nbsnsrds21.pdf`) |
+| Source PDF | `tmp/sources/nsrds/kinetic-monographs/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf` (or `shared/sources/nsrds21/nbsnsrds21.pdf`) |
 | Page selections | `tmp/reports/python/nsrds21/page-selections.json` |
-| OCR dumps | `tmp/reports/python/nsrds21/ocr/page-NNNN.{txt,ocr.json,pdftotext.txt}` |
+| OCR dumps | `tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/page-NNNN.{txt,ocr.json,pdftotext.txt}` |
 | Full dataset | `shared/processed/nsrds21/dataset/` (`manifest.json`, `chapters/`, `reactions/`) |
 | Arrhenius subset (Td job) | `shared/processed/nsrds21/nsrds21-arrhenius.json` |
 | Scripts | `nsrds21_ocr.py`, `nsrds21_list_missing_ocr.py`, `nsrds21_build.py` |
@@ -31,7 +31,7 @@ Printed Arabic page → PDF page: **+20** (PDF 21 = printed 1). Front matter PDF
 | **Chapters I–VI + App A–D + References** (printed 1–62) | Mostly single-column narrative with numbered eqs (`I-3.0-1`); App A–D and several theory sections carry `TABLE …` HTML | Contents-driven `chapter_toc` → `chapters/`; equations keep `latex` + `expression`; tables from `.ocr.json` HTML (caption from preceding `TABLE` block) |
 | **Data sheets** (printed ≥63; first `Reaction:` at 65) | One or more `Reaction:` sheets per page; linear Surya text | Split on `Reaction:`; enrich Preferred / Experimental / citations from `.txt` |
 
-Authoritative text for sheets: Surya `page-NNNN.txt`. OCR JSON remains available under `tmp/reports/.../ocr/` for future table work — **not** mirrored into `dataset/pages/`.
+Authoritative text for sheets: Surya `page-NNNN.txt`. OCR JSON remains available under `tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/` for future table work — **not** mirrored into `dataset/pages/`.
 
 ## What is saved
 
@@ -52,7 +52,7 @@ Authoritative text for sheets: Surya `page-NNNN.txt`. OCR JSON remains available
 | `dataset/manifest.json` | OCR page count, chapter count, sheet counts, printed→PDF offset |
 | `nsrds21-arrhenius.json` | Preferred log₁₀ A + E only (for `compound-data-decomposition-estimate`); `page` is printed |
 
-OCR page dumps remain under `tmp/reports/python/nsrds21/ocr/` — **not** copied into `shared/processed/.../dataset/pages/`.
+OCR page dumps remain under `tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/` — **not** copied into `shared/processed/.../dataset/pages/`.
 
 **Chapter list (Contents):**
 

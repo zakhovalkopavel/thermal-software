@@ -6,7 +6,7 @@ module and [`DATABASE_AND_VERSIONING.md`](DATABASE_AND_VERSIONING.md) ·
 Feeds [`GEOMETRY_FIELDS_PROPERTIES.md`](GEOMETRY_FIELDS_PROPERTIES.md)
 
 Theory and tables for boiling, convection and Kondratiev sizing also come from the local pool
-`tmp/sources/thermal_exchange/` (register by author/title/year only; no original file names in
+`tmp/sources/thermal-exchange/` (register by author/title/year only; no original file names in
 plans or `RefKey`s). Experiment-facing quench sources stay under `tmp/sources/quenching/` — see
 [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md).
 

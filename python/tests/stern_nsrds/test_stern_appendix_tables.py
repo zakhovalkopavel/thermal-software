@@ -85,9 +85,8 @@ def test_extract_from_ocr_dir_when_present() -> None:
         (
             p
             for p in (
-                Path("tmp/reports/python/stern-nsrds7/ocr"),
-                Path("/app/tmp/reports/python/stern-nsrds7/ocr"),
-                Path("/app/reports/stern-nsrds7/ocr"),
+                Path("tmp/sources/nsrds/salt-decomposition/OCR/nsrds-7"),
+                Path("/app/tmp/sources/nsrds/salt-decomposition/OCR/nsrds-7"),
             )
             if (p / "page-0045.ocr.json").is_file()
         ),

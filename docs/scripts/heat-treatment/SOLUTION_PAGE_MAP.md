@@ -3,7 +3,7 @@
 Orientation step for the Aseyev handbooks and Matubayasi,
 *Surface Tension and Related Thermodynamic Quantities of Aqueous Electrolyte
 Solutions*. The map says which PDF pages Surya reads. Tesseract drafts under
-`tmp/reports/python/heat-treatment/tesseract-draft/` are not dataset text.
+`tmp/sources/solution/<group>/OCR-tesseract/<source-id>/` are not dataset text.
 
 Methods (Begell House, 2001, `AseyevMethods2001`) is the coefficient copy.
 Properties Section I and Equilibria Part I repeat those tables and are not
@@ -31,10 +31,10 @@ make heat-treatment-solution-ocr STEP=equilibria BACKEND=modal
 re-scans. Each book keeps one dump directory, so a later step does not
 repeat a page that is already there:
 
-`tmp/reports/python/heat-treatment/aseyev-methods/ocr/page-NNNN.txt`
-`tmp/reports/python/heat-treatment/aseyev-properties/ocr/`
-`tmp/reports/python/heat-treatment/aseyev-equilibria/ocr/`
-`tmp/reports/python/heat-treatment/matubayasi-2013/ocr/`
+`tmp/sources/solution/aseyev/OCR/aseyev-methods/page-NNNN.txt`
+`tmp/sources/solution/aseyev/OCR/aseyev-properties/`
+`tmp/sources/solution/aseyev/OCR/aseyev-equilibria/`
+`tmp/sources/solution/transport-models/OCR/matubayasi-2013/`
 
 Datasets, after that step's Surya pages exist. A missing page stops the
 build. Calculated columns are not written as measurements. A printed formula

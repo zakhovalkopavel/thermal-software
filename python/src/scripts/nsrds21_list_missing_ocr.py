@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from nsrds21.page_selections import all_pdf_pages, default_page_selections
-from nsrds21.paths import default_report_dir
+from nsrds21.paths import default_ocr_dir, default_report_dir
 
 
 def _repo_root() -> Path:
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         data = json.loads(sel_path.read_text(encoding="utf-8"))
 
-    ocr_dir = args.report_dir / "ocr"
+    ocr_dir = default_ocr_dir(root)
     missing: list[int] = []
     for page in all_pdf_pages(data):
         if not (ocr_dir / f"page-{page:04d}.txt").is_file():

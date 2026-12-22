@@ -81,9 +81,9 @@ locally flat, so the tracer can follow the solid boiling line onto its dashes.
 
 | Asset | Path |
 |---|---|
-| Handbook DjVu (248 pp) | `tmp/sources/quenching/Растворимость_неорг_веществ.djvu` |
-| MgCl₂ Fig. 47 crop | `tmp/sources/quenching/MgCl2.png` |
-| CaCl₂ Figs. 48–50 crop | `tmp/sources/quenching/CaCl2.png` |
+| Handbook DjVu (248 pp) | `tmp/sources/solution/phase-diagrams/Растворимость неорганических веществ (Киргинцев, Трушникова, Лаврентьева 1972).djvu` |
+| MgCl₂ Fig. 47 crop | `tmp/sources/solution/phase-diagrams/MgCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png` |
+| CaCl₂ Figs. 48–50 crop | `tmp/sources/solution/phase-diagrams/CaCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png` |
 | OCR jobs | `a3-mgcl2-diagram`, `a3-cacl2-diagram`, `a3-solubility-handbook` |
 | Binary dataset | `shared/processed/aqueous-phase-diagrams/` |
 
@@ -100,7 +100,7 @@ Ca(NO₂)₂, Mg(NO₂)₂, Na₂CO₃, K₂CO₃, LiCl, NaOH.
 
 Pool crops first: **MgCl₂**, **CaCl₂**. Formula index (OCR pp. 236–238) → printed
 pages for the rest. `make apd-crop` writes each drawn plate to
-`tmp/sources/quenching/handbook-crops/<system>.png`, a review overlay, and a
+`tmp/sources/solution/phase-diagrams/handbook-crops/<system>.png`, a review overlay, and a
 Water–salt draft so the system appears in the review list. The review name is
 the salt first, for example `NaCl-H2O`. The caption is often
 on the page before the drawn plate. A short `Рис. N.` label marks the drawn page.
@@ -148,7 +148,7 @@ Same flow as melts ([phase-diagrams WORKFLOW](../phase-diagrams/WORKFLOW.md)):
 ```bash
 make apd-crop
 # optional: make apd-crop SYSTEM=LiCl-H2O
-# → tmp/sources/quenching/handbook-crops/<system>.png
+# → tmp/sources/solution/phase-diagrams/handbook-crops/<system>.png
 #    work overlays/<system>.png and candidates/<system>.json
 # Each PNG is the primary figure, with its axis labels, not the full book page.
 # A saved crop is cut again when its caption is another figure, its printed salt

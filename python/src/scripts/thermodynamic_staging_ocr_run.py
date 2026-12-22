@@ -33,7 +33,7 @@ from thermodynamic_staging.ocr_jobs import (
     OcrJob,
     mao_paper_pdfs,
 )
-from thermodynamic_staging.paths import report_dir, repo_root
+from thermodynamic_staging.paths import job_pdf_path, ocr_write_target, repo_root, source_job_dir
 
 
 def _pdf_page_count(pdf: Path) -> int:
@@ -69,6 +69,7 @@ def _run_staging_ocr(
     dpi: int | None,
     force: bool,
     quant: str | None,
+    ocr_dirname: str,
 ) -> int:
     ocr_script = Path(__file__).resolve().parent / "thermodynamic_staging_ocr.py"
     cmd: list[str] = [
@@ -78,6 +79,8 @@ def _run_staging_ocr(
         str(pdf),
         "--report-dir",
         str(job_report),
+        "--ocr-dirname",
+        ocr_dirname,
         "--source-id",
         source_id,
         "--ref",
@@ -103,14 +106,14 @@ def _run_job(
     quant: str | None,
     page_override: list[int],
 ) -> int:
-    pdf = root / job.pdf_rel
+    pdf = job_pdf_path(job.job_id, job.pdf_rel, root)
     if not pdf.is_file():
         print(f"PDF missing for job {job.job_id}: {pdf}", file=sys.stderr)
         return 1
-    job_report = report_dir(root) / job.job_id
+    job_report, ocr_dirname = ocr_write_target(job.job_id, root)
     pages = tuple(sorted(set(page_override))) if page_override else job.pages
     print(
-        f"=== OCR job {job.job_id} ref={job.ref} pages={len(pages)} → {job_report}",
+        f"=== OCR job {job.job_id} ref={job.ref} pages={len(pages)} → {job_report / ocr_dirname}",
         flush=True,
     )
     if job.note:
@@ -124,6 +127,7 @@ def _run_job(
         dpi=dpi,
         force=force,
         quant=quant,
+        ocr_dirname=ocr_dirname,
     )
 
 
@@ -147,10 +151,11 @@ def _run_mao_papers(
     rc = 0
     for pdf in pdfs:
         n_pages = _pdf_page_count(pdf)
-        source_id = f"mao-papers/{pdf.stem}"
-        job_report = report_dir(root) / "mao-papers" / pdf.stem
+        source_id = f"mao-papers-{pdf.stem}"
+        job_report = source_job_dir("mao-papers", root)
+        ocr_dirname = f"OCR/{source_id}"
         print(
-            f"=== OCR Mao paper {pdf.name} ({n_pages} pages) → {job_report}",
+            f"=== OCR Mao paper {pdf.name} ({n_pages} pages) → {job_report / ocr_dirname}",
             flush=True,
         )
         code = _run_staging_ocr(
@@ -162,6 +167,7 @@ def _run_mao_papers(
             dpi=dpi,
             force=force,
             quant=quant,
+            ocr_dirname=ocr_dirname,
         )
         if code != 0:
             rc = code
@@ -171,7 +177,7 @@ def _run_mao_papers(
 def _list_jobs(root: Path) -> int:
     print("Catalogued OCR jobs:")
     for job_id, job in OCR_JOBS.items():
-        pdf = root / job.pdf_rel
+        pdf = job_pdf_path(job.job_id, job.pdf_rel, root)
         mark = "ok" if pdf.is_file() else "MISSING PDF"
         print(
             f"  {job_id:22} pages={len(job.pages):3} ref={job.ref:16} [{mark}]  {job.note}"

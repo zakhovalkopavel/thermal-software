@@ -29,7 +29,7 @@ class HandbookCropManifest:
         path = self._dataset / "sources.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         sources = data.setdefault("sources", {})
-        host_crop = "tmp/sources/quenching/handbook-crops"
+        host_crop = "tmp/sources/solution/phase-diagrams/handbook-crops"
         for row in rows:
             plates = row.get("plates") or []
             base = f"{CROP_REF_PREFIX}{row['id']}"

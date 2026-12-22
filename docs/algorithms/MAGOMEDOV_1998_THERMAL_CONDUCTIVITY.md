@@ -9,7 +9,7 @@ Model `magomedov-1998` is called from the thermal-conductivity property endpoint
 Source: У. Б. Магомедов, «Теплопроводность бинарных и многокомпонентных водных
 растворов неорганических веществ», *Теплофизика высоких температур*, 1998,
 том 36, № 1, с. 48–54. Received 21 August 1996. Local file:
-`tmp/sources/quenching/solutions/Теплопроводность бинарных и многокомпонентных водных раствов неорганических веществ (Магомедов 1998).pdf`.
+`tmp/sources/solution/transport-models/Теплопроводность водных растворов неорганических веществ (Магомедов 1998).pdf`.
 `Magomedov1998` is the reference key. The equation pages are a scan. The
 numbers below, and the JSON, were read from the page image. The text layer
 was used only to locate the tables. This is not a Surya transcription.

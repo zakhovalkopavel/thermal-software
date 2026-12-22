@@ -21,7 +21,7 @@ from stern_nsrds.equilibrium_interpolate import EquilibriumInterpolate
 from stern_nsrds.parse_chapters import SternChapterParser
 from stern_nsrds.parse_ocr_blocks import OcrBlockParser
 from stern_nsrds.parse_salt_sections import SaltSectionParser
-from stern_nsrds.paths import printed_to_pdf_offset, ref_key
+from stern_nsrds.paths import pdf_name, printed_to_pdf_offset, ref_key
 from stern_nsrds.stern_equations import SternEquations
 from references import RefKey
 
@@ -256,7 +256,7 @@ class SternDatasetBuilder:
             ),
             "ref": ref_enum,
             "P_star_atm": STERN_NOTICEABLE_P_ATM,
-            "sourcePdf": f"tmp/sources/nbsnsrds{self.source}.pdf",
+            "sourcePdf": f"tmp/sources/nsrds/salt-decomposition/{pdf_name(self.source)}",
             "entries": equilibrium,
         }
         eq_path.write_text(

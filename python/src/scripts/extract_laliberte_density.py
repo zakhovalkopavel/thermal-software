@@ -18,10 +18,7 @@ from pathlib import Path
 from heat_treatment_data.parse_laliberte_density import parse_laliberte_density
 from heat_treatment_data.paths import ocr_report_dir, repo_root
 
-DEFAULT_NAME = (
-    "A model for calculating the density of aqueous electrolyte solutions "
-    "(Laliberté, Cooper).pdf"
-)
+DEFAULT_NAME = "Density of aqueous electrolyte solutions (Laliberté, Cooper 2004).pdf"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,7 +28,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     source = args.source or (
-        repo_root() / "tmp" / "sources" / "quenching" / "solutions" / DEFAULT_NAME
+        repo_root()
+        / "tmp"
+        / "sources"
+        / "solution"
+        / "transport-models"
+        / DEFAULT_NAME
     )
     out = args.out or (
         ocr_report_dir() / "u2-laliberte-density" / "laliberte-cooper-2004-density.json"

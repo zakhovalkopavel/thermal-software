@@ -3,7 +3,7 @@
 Refs:
   [68] Koroleva2017
 
-Reads ``tmp/reports/python/minerals-thermodynamic/koroleva-2017/ocr/page-NNNN.txt``.
+Reads ``tmp/sources/thermodynamic/oxide-melt-assessments/OCR/koroleva-2017/page-NNNN.txt``.
 Table 1 (silicates) → page 4; Table 2 (borates) → pages 5–6; eqs (6)(7) → page 3;
 eqs (10)(11) → pages 5–6. Prefer OCR over pdftotext (equations are image-like).
 """

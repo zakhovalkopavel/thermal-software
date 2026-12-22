@@ -6,12 +6,12 @@ Refs:
   [64] Pankratz1982
   [65] Jung2009AlTiO
 
-Writes under ``--report-dir``:
+Writes under ``--report-dir`` / ``--ocr-dirname``:
   page-selections.json
-  ocr/page-NNNN.txt
-  ocr/page-NNNN.ocr.json
-  ocr/page-NNNN.pdftotext.txt
-  ocr/summary.json
+  page-NNNN.txt
+  page-NNNN.ocr.json
+  page-NNNN.pdftotext.txt
+  OCR/summary.json
 """
 
 from __future__ import annotations
@@ -28,6 +28,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", type=Path, required=True)
     parser.add_argument("--report-dir", type=Path, required=True)
+    parser.add_argument(
+        "--ocr-dirname",
+        default=None,
+        help="Dump folder under --report-dir (default: OCR/<source-id>)",
+    )
     parser.add_argument("--source-id", required=True, help="Coverage / summary id")
     parser.add_argument("--ref", required=True, help="RefKey name string")
     parser.add_argument(
@@ -52,8 +57,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"PDF not found: {args.pdf}", file=sys.stderr)
         return 1
 
+    ocr_dirname = args.ocr_dirname or f"OCR/{args.source_id}"
     pages = sorted(set(args.page))
-    sel_path = args.selections or (args.report_dir / "page-selections.json")
+    dump_dir = args.report_dir / ocr_dirname
+    sel_path = args.selections or (dump_dir / "page-selections.json")
     if not pages and sel_path.is_file():
         sel = json.loads(sel_path.read_text(encoding="utf-8"))
         pages = sorted({int(p) for p in sel.get("pdfPages") or []})
@@ -61,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         print("no pages to OCR (pass --page or selections)", file=sys.stderr)
         return 1
 
-    args.report_dir.mkdir(parents=True, exist_ok=True)
+    dump_dir.mkdir(parents=True, exist_ok=True)
     if not sel_path.is_file():
         sel_path.write_text(
             json.dumps(
@@ -90,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
             "ref": args.ref,
             "pdf": str(args.pdf),
         },
+        ocr_dirname=ocr_dirname,
     )
     return 0
 

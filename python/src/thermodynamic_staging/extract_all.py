@@ -1,6 +1,7 @@
 """Orchestrate extraction of compact thermochemical datasets.
 
-Texts / OCR / raw dumps stay under ``tmp/reports/python/minerals-thermodynamic/``.
+Texts / raw dumps stay under ``tmp/reports/python/minerals-thermodynamic/``.
+OCR dumps stay under ``tmp/sources/thermodynamic/<group>/OCR/<source>/``.
 ``shared/processed/minerals-thermodynamic/`` holds compact JSON datasets only.
 
 Refs:
@@ -40,7 +41,7 @@ from thermodynamic_staging.paper_tables import (
     extract_malan_fe2tio5,
     extract_watanabe_cuspidine,
 )
-from thermodynamic_staging.paths import out_dir, report_dir, repo_root, sources_dir
+from thermodynamic_staging.paths import out_dir, report_dir, repo_root, source_file, sources_dir
 from thermodynamic_staging.yazhenskikh_ocr_parse import parse_yazhenskikh_ocr
 from usgs_bulletin_2131.parse_tables import build_robie_dataset
 from usgs_bulletin_2131.write_compound_files import (
@@ -50,11 +51,13 @@ from usgs_bulletin_2131.write_compound_files import (
 
 
 def _staging_ocr_dir(base: Path, job_id: str) -> Path:
-    primary = base / "tmp" / "reports" / "python" / "minerals-thermodynamic" / job_id / "ocr"
+    from thermodynamic_staging.paths import ocr_job_dir
+
+    primary = ocr_job_dir(job_id, base)
     if primary.is_dir():
         return primary
-    alt = base / "reports" / "minerals-thermodynamic" / job_id / "ocr"
-    return alt if alt.is_dir() else primary
+    mounted = ocr_job_dir(job_id, Path("/app"))
+    return mounted if mounted.is_dir() else primary
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -91,7 +94,7 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
     }
 
     # 1) Holland & Powell — compact phases.json only (source .dat stays in shared/sources)
-    hp = src / "hp633ver.dat"
+    hp = source_file("hp633ver.dat", base)
     if hp.is_file():
         hp_data = parse_hp633(hp)
         hp_dir = out / "holland-powell-ds633"
@@ -111,7 +114,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
         coverage["items"].append({"id": "holland-powell-ds633", "status": "missing_source"})
 
     # 2) Abdul Appendix B — TDB text in tmp; compact phases.json (G coeffs + liquid L) in processed
-    abdul_pdf = src / "wahab_abdul_thesis.pdf"
+    abdul_pdf = source_file(
+        "Thermodynamic modelling of Portland cement clinker (Abdul 2023).pdf",
+        base,
+    )
     if abdul_pdf.is_file():
         tdb_text = extract_abdul_tdb(abdul_pdf)
         tdb_path = texts / "abdul-2023" / "appendix-b.tdb.txt"
@@ -167,7 +173,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
         )
 
     # 4) Malan Fe2TiO5 (+ Table 3 from page-ocr when present)
-    malan = src / "Phase equilibria and thermodynamic evaluation of the Fe-Ti-V-O system in air.pdf"
+    malan = source_file(
+        "Fe-Ti-V-O system in air (Malan, Akdogan, Taskinen 2019).pdf",
+        base,
+    )
     malan_ocr = _staging_ocr_dir(base, "malan-2019")
     if malan.is_file() or (malan_ocr.is_dir() and any(malan_ocr.glob("page-*.txt"))):
         phases: dict[str, Any] = {}
@@ -206,7 +215,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
             )
 
     # 5) Watanabe cuspidine
-    wat = src / "Measurement of Heat Content of Cuspidine (3CaO・2Si02・CaF2).pdf"
+    wat = source_file(
+        "Measurement of heat content of cuspidine (Maruo, Iyama, Suehiro 2000).pdf",
+        base,
+    )
     if wat.is_file():
         w = extract_watanabe_cuspidine(wat)
         c = w["compound"]
@@ -260,7 +272,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
         )
 
     # 7) Nagai ThermoML — raw in tmp; calculable series in processed
-    nagai = src / "j.jct.2009.06.002.json"
+    nagai = source_file(
+        "Thermodynamic study of Al2O3-B2O3 (Nagai, Ogasawara, Maeda 2009).json",
+        base,
+    )
     if nagai.is_file():
         raw_dir = texts / "nagai-2009"
         raw_dir.mkdir(parents=True, exist_ok=True)
@@ -284,11 +299,7 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
         )
 
     # 8) Robie & Hemingway — per-phase JSON at staging root (no compact phases.json)
-    ocr_dir = base / "tmp" / "reports" / "python" / "usgs-bulletin-2131" / "ocr"
-    if not ocr_dir.is_dir():
-        cand = base / "reports" / "usgs-bulletin-2131" / "ocr"
-        if cand.is_dir():
-            ocr_dir = cand
+    ocr_dir = _staging_ocr_dir(base, "usgs-bulletin-2131")
     if ocr_dir.is_dir() and any(ocr_dir.glob("page-*.txt")):
         rh = build_robie_dataset(ocr_dir)
         rh_dir = out / "robie-hemingway-1995"
@@ -332,7 +343,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
     )
 
     # 9b) Mao 2006 CAS paper (Tables I + III liquid ionic model) → processed/mao-2006/
-    mao_cas = src / "mao-papers" / "Mao_2606.pdf"
+    mao_cas = source_file(
+        "Thermodynamic assessment of the CaO-Al2O3-SiO2 system (Mao, Hillert, Selleby 2006).pdf",
+        base,
+    )
     mao_cas_ocr = _staging_ocr_dir(base, "mao-2006-cas")
     legacy_cas_dir = out / "mao-2006-cas"
     if legacy_cas_dir.exists():
@@ -422,7 +436,10 @@ def extract_all(root: Path | None = None) -> dict[str, Any]:
 
     # 12) Abdul CCR journal companion — tmp cross-check only (thesis TDB is the
     # processed source under abdul-2023/). Do not write abdul-2023-ccr/ to processed.
-    abdul_ccr_pdf = src / "1-s2.0-S0008884623002235-main.pdf"
+    abdul_ccr_pdf = source_file(
+        "CaO-SiO2 assessment using 3rd generation CALPHAD (Abdul, Mawalala, Pisch 2023).pdf",
+        base,
+    )
     abdul_ccr_ocr = _staging_ocr_dir(base, "abdul-2023-ccr")
     ccr_processed = out / "abdul-2023-ccr"
     if ccr_processed.exists():

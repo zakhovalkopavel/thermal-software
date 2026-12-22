@@ -27,7 +27,7 @@ make heat-treatment-zemaitis-ocr PAGE=204
 ```
 
 `page-map.json` and `page-map.md` are the orientation report.
-Surya dumps are `ocr/page-NNNN.txt` in the same directory.
+Surya dumps are `OCR/zemaitis-1986/page-NNNN.txt` in `tmp/sources/solution/electrolyte-thermodynamics/`.
 
 Formula list and parameter datasets, after that OCR exists:
 

@@ -17,6 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from heat_treatment_ocr.paths import ocr_write_target
 from heat_treatment_ocr.zemaitis_page_ocr import ZemaitisPageOcr
 from heat_treatment_ocr.zemaitis_page_survey import ZemaitisPageSurvey
 
@@ -45,7 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     if not source.is_file():
         print(f"missing pdf: {source}", file=sys.stderr)
         return 1
-    report_dir = args.report_dir or ZemaitisPageSurvey.default_dest()
+    group, ocr_dirname = ocr_write_target("zemaitis-1986")
+    report_dir = args.report_dir or group
     return ZemaitisPageOcr.run(
         source=source,
         report_dir=report_dir,
@@ -54,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         dpi=args.dpi,
         force=args.force,
         quant=args.quant,
+        ocr_dirname=ocr_dirname,
     )
 
 

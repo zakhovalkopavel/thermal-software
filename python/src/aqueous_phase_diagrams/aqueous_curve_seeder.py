@@ -240,7 +240,9 @@ class AqueousCurveSeeder:
         page = self._plate_page(system_id, caption)
         if page is None:
             return ""
-        path = self._work.parent / "a3-solubility-handbook" / "ocr" / f"page-{page:04d}.txt"
+        from heat_treatment_ocr.paths import ocr_job_dir
+
+        path = ocr_job_dir("a3-solubility-handbook") / f"page-{page:04d}.txt"
         if not path.is_file():
             return ""
         return path.read_text(encoding="utf-8")

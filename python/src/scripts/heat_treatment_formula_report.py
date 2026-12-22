@@ -2,7 +2,7 @@
 """Build an index of source formulas from heat-treatment draft OCR.
 
 Draft OCR path (host):
-  tmp/reports/python/heat-treatment/<job-id>/ocr/page-NNNN.{txt,ocr.json}
+  tmp/sources/<topic>/<group>/OCR/<source-id>/page-NNNN.{txt,ocr.json}
 
 Examples::
 

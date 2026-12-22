@@ -9,14 +9,14 @@ from thermodynamic_staging.koroleva_parse import parse_koroleva_ocr
 
 def _ocr_dir() -> Path:
     p = Path(
-        "/opt/thermal-software/tmp/reports/python/minerals-thermodynamic/koroleva-2017/ocr"
+        "/opt/thermal-software/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/koroleva-2017"
     )
     if p.is_dir() and (p / "page-0004.txt").is_file():
         return p
     for parent in Path(__file__).resolve().parents:
         for cand in (
-            parent / "tmp/reports/python/minerals-thermodynamic/koroleva-2017/ocr",
-            parent / "reports/minerals-thermodynamic/koroleva-2017/ocr",
+            parent / "tmp/sources/thermodynamic/oxide-melt-assessments/OCR/koroleva-2017",
+            Path("/app/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/koroleva-2017"),
         ):
             if cand.is_dir() and (cand / "page-0004.txt").is_file():
                 return cand

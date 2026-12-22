@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """OCR one heat-treatment source via page-ocr (Modal/local Surya).
 
-Writes under ``--report-dir``:
+Writes under ``--report-dir`` / ``--ocr-dirname``:
   page-selections.json
-  ocr/page-NNNN.txt
-  ocr/page-NNNN.ocr.json
-  ocr/page-NNNN.pdftotext.txt  (PDF only, best-effort)
-  ocr/summary.json
+  page-NNNN.txt
+  page-NNNN.ocr.json
+  page-NNNN.pdftotext.txt  (PDF only, best-effort)
+  summary.json
 
 Refs:
   docs/plans/QUENCH_SOURCE_PICKLIST.md
@@ -27,6 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--report-dir", type=Path, required=True)
+    parser.add_argument(
+        "--ocr-dirname",
+        default="OCR",
+        help="Dump folder under --report-dir (use OCR/<source-id> for grouped sources)",
+    )
     parser.add_argument("--source-id", required=True)
     parser.add_argument("--ref", required=True)
     parser.add_argument("--page", type=int, action="append", default=[])
@@ -58,8 +63,9 @@ def main(argv: list[str] | None = None) -> int:
             print("no pages to OCR (pass --page)", file=sys.stderr)
             return 1
 
-    args.report_dir.mkdir(parents=True, exist_ok=True)
-    sel_path = args.report_dir / "page-selections.json"
+    dump_dir = args.report_dir / args.ocr_dirname
+    dump_dir.mkdir(parents=True, exist_ok=True)
+    sel_path = dump_dir / "page-selections.json"
     if not sel_path.is_file():
         sel_path.write_text(
             json.dumps(
@@ -87,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         summary_extra={"sourceId": args.source_id, "ref": args.ref},
         write_pdftotext=True,
         pdftotext_best_effort=True,
+        ocr_dirname=args.ocr_dirname,
     )
     return 0
 

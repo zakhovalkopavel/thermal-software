@@ -3,7 +3,7 @@
 Refs:
   [66] Malan2019
 
-Source OCR: ``tmp/reports/python/minerals-thermodynamic/malan-2019/ocr/``.
+Source OCR: ``tmp/sources/thermodynamic/oxide-melt-assessments/OCR/malan-2019/``.
 """
 
 from __future__ import annotations

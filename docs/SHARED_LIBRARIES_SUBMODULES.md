@@ -37,7 +37,7 @@ flowchart TB
 ## 1 — `page-ocr`
 
 - `ocr_page(image_bytes) → {blocks, …}`
-- `dump_pages(...)` — shared batch dump to `report_dir/ocr/page-NNNN.*` (host CLIs stay thin)
+- `dump_pages(...)` — shared batch dump to `report_dir/<ocr_dirname>/page-NNNN.*` (default `ocr`; domain CLIs write `OCR/` beside the source; host CLIs stay thin)
 - `PAGE_OCR_BACKEND=local|modal`, `PAGE_OCR_ENGINE=surya|mineru|chandra|qwen`, …
 - Modal apps are **separate**: Surya `PageOcr(quant=…)`, MinerU `MinerUOcr(lang=…)`, Chandra `ChandraOcr`, Qwen `QwenOcr`
 - No handbook/diagram product logic

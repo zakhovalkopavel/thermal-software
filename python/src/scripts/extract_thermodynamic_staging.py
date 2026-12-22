@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract thermochemical staging JSON/TDB from shared/sources/minerals-thermodynamic.
+"""Extract thermochemical staging JSON/TDB from shared or tmp minerals sources.
 
 Refs:
   [60] RobieHemingway1995

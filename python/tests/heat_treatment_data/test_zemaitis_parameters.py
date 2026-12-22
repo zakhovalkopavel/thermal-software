@@ -149,9 +149,9 @@ def test_formula_list_keeps_equation_number_and_page_map_link(tmp_path: Path) ->
 
 
 def test_mounted_ocr_matches_printed_registry_rows() -> None:
-    from heat_treatment_data.paths import ocr_report_dir
+    from heat_treatment_data.paths import ocr_job_dir
 
-    ocr = ocr_report_dir() / "zemaitis-1986" / "ocr"
+    ocr = ocr_job_dir("zemaitis-1986")
     if not (ocr / "page-0205.txt").is_file():
         pytest.skip("Zemaitis OCR is not mounted")
     docs = {

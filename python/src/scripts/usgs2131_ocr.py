@@ -6,10 +6,10 @@ Refs:
 
 Writes under the report dir:
   page-selections.json (seeded if missing)
-  ocr/page-NNNN.txt
-  ocr/page-NNNN.ocr.json
-  ocr/page-NNNN.pdftotext.txt
-  ocr/summary.json
+  OCR/page-NNNN.txt
+  OCR/page-NNNN.ocr.json
+  OCR/page-NNNN.pdftotext.txt
+  OCR/summary.json
 """
 
 from __future__ import annotations
@@ -24,7 +24,11 @@ from usgs_bulletin_2131.page_selections import (
     all_pdf_pages,
     default_page_selections,
 )
-from usgs_bulletin_2131.paths import default_pdf_path, default_report_dir
+from usgs_bulletin_2131.paths import (
+    default_pdf_path,
+    default_report_dir,
+    default_source_dir,
+)
 
 
 def _repo_root() -> Path:
@@ -50,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     root = _repo_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", type=Path, default=default_pdf_path(root))
-    parser.add_argument("--report-dir", type=Path, default=default_report_dir(root))
+    parser.add_argument("--report-dir", type=Path, default=default_source_dir(root))
     parser.add_argument(
         "--selections",
         type=Path,
@@ -81,7 +85,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"PDF not found: {args.pdf}", file=sys.stderr)
         return 1
 
-    sel_path = args.selections or (args.report_dir / "page-selections.json")
+    sel_path = args.selections or (
+        args.report_dir / "page-selections.json"
+        if (args.report_dir / "page-selections.json").is_file()
+        else default_report_dir(root) / "page-selections.json"
+    )
     selections = _ensure_selections(sel_path)
     pages = sorted(set(args.page)) if args.page else all_pdf_pages(selections)
     if not pages:
@@ -99,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
             "source": "RobieHemingway1995",
             "pdf": str(args.pdf),
         },
+        ocr_dirname="OCR/usgs-bulletin-2131",
     )
     return 0
 

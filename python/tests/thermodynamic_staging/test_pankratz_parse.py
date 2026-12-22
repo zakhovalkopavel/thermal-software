@@ -8,14 +8,14 @@ from thermodynamic_staging.pankratz_parse import parse_pankratz_ocr
 
 
 def _ocr_dir() -> Path:
-    p = Path("/opt/thermal-software/tmp/reports/python/minerals-thermodynamic/pankratz-1982/ocr")
+    p = Path("/opt/thermal-software/tmp/sources/thermodynamic/mineral-tables/OCR/pankratz-1982")
     if p.is_dir():
         return p
     for parent in Path(__file__).resolve().parents:
-        cand = parent / "tmp/reports/python/minerals-thermodynamic/pankratz-1982/ocr"
+        cand = parent / "tmp/sources/thermodynamic/mineral-tables/OCR/pankratz-1982"
         if cand.is_dir():
             return cand
-        cand = parent / "reports/minerals-thermodynamic/pankratz-1982/ocr"
+        cand = Path("/app/tmp/sources/thermodynamic/mineral-tables/OCR/pankratz-1982")
         if cand.is_dir():
             return cand
     return p

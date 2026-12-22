@@ -12,7 +12,7 @@ Outputs:
   shared/processed/nsrds21/nsrds21-arrhenius.json       — preferred A/E subset for Td
   tmp/reports/python/nsrds21/build/report.json
 
-OCR page dumps remain under tmp/reports/python/nsrds21/ocr/ (no dataset/pages/).
+OCR page dumps remain under tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/ (no dataset/pages/).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 from nsrds21.build_dataset import Nsrds21DatasetBuilder
-from nsrds21.paths import default_processed_dir, default_report_dir
+from nsrds21.paths import default_ocr_dir, default_processed_dir, default_report_dir
 
 
 def _repo_root() -> Path:
@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--processed-dir", type=Path, default=default_processed_dir(root))
     args = parser.parse_args(argv)
 
-    ocr_dir = args.report_dir / "ocr"
+    ocr_dir = default_ocr_dir(root)
     if not ocr_dir.is_dir():
         print(f"OCR dir missing: {ocr_dir} (run make nsrds21-ocr first)", file=sys.stderr)
         return 1

@@ -9,7 +9,7 @@ Source promote path remains
 Source: D. Mohamad, M. A. Jawad, and coauthors, *Fluid Dynamics & Materials
 Processing*, 2022, vol. 18, no. 3, pp. 851–866. DOI 10.32604/fdmp.2022.019485.
 Local file:
-`tmp/sources/quenching/solutions/Thermal Conductivity and Dynamic Viscosity of Highly Mineralized Water (Dadang Mohamad1, Mohammed Abed Jawad).pdf`.
+`tmp/sources/solution/transport-models/Thermal conductivity of highly mineralized water (Mohamad, Jawad, Grimaldo Guerrero 2022).pdf`.
 `MohamadJawad2022` is the reference key.
 
 The PDF has a text layer. The formulas and Table 1 were checked against the

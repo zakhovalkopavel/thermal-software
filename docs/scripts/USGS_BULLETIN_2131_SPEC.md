@@ -10,9 +10,9 @@ datasets, then overlay confident rows into compound-data.
 
 | Role | Path |
 |------|------|
-| Source PDF | `shared/sources/compound-data/USGS Bulletin 2131 Thermodynamic properties of minerals (Robie Hemingway 1995).pdf` |
+| Source PDF | `shared/sources/compound-data/USGS Bulletin 2131 Thermodynamic properties of minerals (Robie Hemingway 1995).pdf` (tmp copy under `tmp/sources/thermodynamic/mineral-tables/`) |
 | Page selections | `tmp/reports/python/usgs-bulletin-2131/page-selections.json` |
-| OCR dumps | `tmp/reports/python/usgs-bulletin-2131/ocr/page-NNNN.{txt,ocr.json,pdftotext.txt}` — **dataset parse uses `.txt` only** (`.pdftotext.txt` = Poppler text layer, kept for debug) |
+| OCR dumps | `tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131/page-NNNN.{txt,ocr.json,pdftotext.txt}` — **dataset parse uses `.txt` only** (`.pdftotext.txt` = Poppler text layer, kept for debug) |
 | Staging (per-phase) | `shared/processed/minerals-thermodynamic/robie-hemingway-1995/<phaseId>.json` |
 | Overlay summary | `tmp/reports/python/usgs-bulletin-2131/build/compound-data-overlay.json` |
 | Scripts | `usgs2131_ocr.py`, `usgs2131_list_missing_ocr.py`, `usgs2131_build.py`, `usgs2131_to_compound_data.py` |

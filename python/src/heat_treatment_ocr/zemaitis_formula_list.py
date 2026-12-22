@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from heat_treatment_ocr.source_formula_index import SourceFormulaIndex
+from heat_treatment_ocr.zemaitis_page_survey import ZemaitisPageSurvey
 from references import RefKey
 
 _MATH = re.compile(r"<math(?P<attrs>[^>]*)>(?P<body>.*?)</math>", re.I | re.S)
@@ -35,7 +36,9 @@ class ZemaitisFormulaList:
     @staticmethod
     def scan(ocr_dir: Path, page_map: Path | None = None) -> dict[str, Any]:
         """One formula dict per kept math block, in page order."""
-        links = ZemaitisFormulaList._links(page_map or (ocr_dir.parent / "page-map.json"))
+        links = ZemaitisFormulaList._links(
+            page_map or (ZemaitisPageSurvey.default_dest() / "page-map.json")
+        )
         formulas: list[dict[str, Any]] = []
         if not ocr_dir.is_dir():
             raise FileNotFoundError(f"missing Zemaitis OCR: {ocr_dir}")
@@ -64,7 +67,7 @@ class ZemaitisFormulaList:
     @staticmethod
     def write(ocr_dir: Path, dest_dir: Path | None = None) -> dict[str, Path]:
         """Write ``formulas.json`` and ``formulas.md`` next to the page map."""
-        dest = dest_dir or ocr_dir.parent
+        dest = dest_dir or ZemaitisPageSurvey.default_dest()
         dest.mkdir(parents=True, exist_ok=True)
         report = ZemaitisFormulaList.scan(ocr_dir)
         json_path = dest / "formulas.json"

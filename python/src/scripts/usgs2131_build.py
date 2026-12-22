@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from usgs_bulletin_2131.parse_tables import build_robie_dataset
-from usgs_bulletin_2131.paths import default_report_dir
+from usgs_bulletin_2131.paths import default_ocr_dir, default_report_dir
 from usgs_bulletin_2131.write_compound_files import clear_robie_staging_dir, write_compound_files
 
 
@@ -40,8 +40,7 @@ def _staging_dir(root: Path) -> Path:
 
 def main() -> int:
     root = _repo_root()
-    report = default_report_dir(root)
-    ocr_dir = report / "ocr"
+    ocr_dir = default_ocr_dir(root)
     if not ocr_dir.is_dir():
         print(f"OCR dir missing: {ocr_dir}", file=sys.stderr)
         return 1
@@ -50,7 +49,7 @@ def main() -> int:
     clear_robie_staging_dir(staging)
     compound_summary = write_compound_files(data["phases"], staging)
 
-    reject_dir = report / "build"
+    reject_dir = default_report_dir(root) / "build"
     reject_dir.mkdir(parents=True, exist_ok=True)
     (reject_dir / "summary.json").write_text(
         json.dumps(

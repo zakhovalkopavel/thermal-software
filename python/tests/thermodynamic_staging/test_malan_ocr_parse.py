@@ -8,13 +8,13 @@ from thermodynamic_staging.malan_ocr_parse import parse_malan_ocr
 
 
 def _ocr_dir() -> Path:
-    p = Path("/opt/thermal-software/tmp/reports/python/minerals-thermodynamic/malan-2019/ocr")
+    p = Path("/opt/thermal-software/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/malan-2019")
     if p.is_dir() and (p / "page-0015.txt").is_file():
         return p
     for parent in Path(__file__).resolve().parents:
         for cand in (
-            parent / "tmp/reports/python/minerals-thermodynamic/malan-2019/ocr",
-            parent / "reports/minerals-thermodynamic/malan-2019/ocr",
+            parent / "tmp/sources/thermodynamic/oxide-melt-assessments/OCR/malan-2019",
+            Path("/app/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/malan-2019"),
         ):
             if cand.is_dir() and (cand / "page-0015.txt").is_file():
                 return cand

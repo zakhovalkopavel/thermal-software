@@ -13,14 +13,14 @@ from usgs_bulletin_2131.parse_tables import (
 
 
 def _ocr_dir() -> Path:
-    p = Path("/opt/thermal-software/tmp/reports/python/usgs-bulletin-2131/ocr")
+    p = Path("/opt/thermal-software/tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131")
     if p.is_dir():
         return p
     for parent in Path(__file__).resolve().parents:
-        cand = parent / "tmp/reports/python/usgs-bulletin-2131/ocr"
+        cand = parent / "tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131"
         if cand.is_dir():
             return cand
-        cand = parent / "reports/usgs-bulletin-2131/ocr"
+        cand = Path("/app/tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131")
         if cand.is_dir():
             return cand
     return p

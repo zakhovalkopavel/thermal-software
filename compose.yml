@@ -173,6 +173,7 @@ services:
       - ./vendor/page-ocr:/app/vendor/page-ocr:ro
       - ./vendor/source-extract:/app/vendor/source-extract:ro
       - ./tmp/reports/python:/app/reports
+      - ./tmp/sources:/app/tmp/sources
       - ./shared:/app/shared
       - ./legacy:/app/legacy:ro  # compound_names.csv for name_to_formula exact dict
       - ./backend/src/common/thermal/dto:/app/backend-dto:ro  # equation type sync test (compound_data)
@@ -243,7 +244,7 @@ services:
       - ./tmp/reports/python:/app/reports
       - ./shared:/app/shared
       # Handbook crops / DjVu for Analyze when render cache is cold.
-      - ./tmp/sources:/app/tmp/sources:ro
+      - ./tmp/sources:/app/tmp/sources
       # Do not mount python_packages here — that host volume can shadow/break image pip.
       - surya_model_cache:/root/.cache/datalab
       - huggingface_cache:/root/.cache/huggingface

@@ -35,8 +35,9 @@ file names from these folders into plans or `RefKey`s.
 
 | Folder | Use for |
 |---|---|
-| `tmp/sources/quenching/` | aqueous salt solution properties, cooling-curve plots, intensive quench and oils (experiments and papers) |
-| `tmp/sources/thermal_exchange/` | heat-transfer handbooks: boiling and convection theory, Kondratiev regular thermal regime, thermotechnical tables (supports HTC models and inverse sizing, not only quench data) |
+| `tmp/sources/quenching/<group>/` | intensive quench papers, cooling-curve plots, and oils; OCR under `OCR/<source-id>/` |
+| `tmp/sources/solution/<group>/` | aqueous salt solution properties, solubility handbook, and solution OCR dumps |
+| `tmp/sources/thermal-exchange/<group>/` | heat-transfer handbooks: boiling and convection theory, Kondratiev regular thermal regime, thermotechnical tables (supports HTC models and inverse sizing, not only quench data) |
 
 ### 2.1 Sources
 

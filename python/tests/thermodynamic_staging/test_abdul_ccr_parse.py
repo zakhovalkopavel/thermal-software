@@ -33,14 +33,14 @@ Liquid → SiO2 + CaSiO3              1700      (1709) [52]         0.63        
 
 def _ocr_dir() -> Path:
     p = Path(
-        "/opt/thermal-software/tmp/reports/python/minerals-thermodynamic/abdul-2023-ccr/ocr"
+        "/opt/thermal-software/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/abdul-2023-ccr"
     )
     if p.is_dir() and (p / "page-0010.pdftotext.txt").is_file():
         return p
     for parent in Path(__file__).resolve().parents:
         for cand in (
-            parent / "tmp/reports/python/minerals-thermodynamic/abdul-2023-ccr/ocr",
-            parent / "reports/minerals-thermodynamic/abdul-2023-ccr/ocr",
+            parent / "tmp/sources/thermodynamic/oxide-melt-assessments/OCR/abdul-2023-ccr",
+            Path("/app/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/abdul-2023-ccr"),
         ):
             if cand.is_dir() and (cand / "page-0010.pdftotext.txt").is_file():
                 return cand

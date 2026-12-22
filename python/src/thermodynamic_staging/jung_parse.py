@@ -3,7 +3,7 @@
 Refs:
   [65] Jung2009AlTiO
 
-Reads ``tmp/reports/python/minerals-thermodynamic/jung-2009/ocr/page-NNNN.txt``
+Reads ``tmp/sources/thermodynamic/oxide-melt-assessments/OCR/jung-2009/page-NNNN.txt``
 (Modal/local page-ocr). Table 1 lives on PDF page 2; all pages are scanned for
 robustness. Parses MQM ``Δg°`` / ``q^{0i}`` per binary, Henrian SS shifts, and
 stoichiometric Al2TiO5 / Al4TiO8.

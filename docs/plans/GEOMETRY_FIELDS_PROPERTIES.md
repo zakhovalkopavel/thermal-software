@@ -61,7 +61,7 @@ dimensions), plus DTOs, enums, interfaces. Long jobs run as asynchronous jobs wi
 - For canonical shapes the Kondratiev shape number comes from characteristic dimensions (already
   specified in [`HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md);
   complex geometries: [`HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md)).
-  Primary literature for the regular-regime method is in the local pool `tmp/sources/thermal_exchange/`
+  Primary literature for the regular-regime method is in the local pool `tmp/sources/thermal-exchange/regular-regime/`
   (cite by author/title/year only when adding `RefKey`s).
 - For complex parts a shape number is estimated from geometry metrics of the mesh (volume, area,
   characteristic lengths) and **calibrated against FEM** on a library of reference shapes; the estimate

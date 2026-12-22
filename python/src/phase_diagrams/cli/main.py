@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         from aqueous_phase_diagrams.handbook_system_stem import HandbookSystemStem
 
         HandbookFileRename(
-            crop_dir=Path("/app/tmp/sources/quenching/handbook-crops"),
+            crop_dir=Path("/app/tmp/sources/solution/phase-diagrams/handbook-crops"),
             work_dir=work,
             dataset_dir=dataset,
         ).run()
@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
 
             try:
                 AqueousExtractReady(
-                    crop_dir=Path("/app/tmp/sources/quenching/handbook-crops"),
+                    crop_dir=Path("/app/tmp/sources/solution/phase-diagrams/handbook-crops"),
                     work_dir=work,
                     dataset_dir=dataset,
                 ).ensure(str(args.system))
@@ -98,7 +98,7 @@ def _cmd_extract_batch(args: Any, dataset: Path, work: Path) -> int:
         return _cmd_extract(args, dataset, SourceRegistry(dataset), work)
 
     result = AqueousExtractReady(
-        crop_dir=Path("/app/tmp/sources/quenching/handbook-crops"),
+        crop_dir=Path("/app/tmp/sources/solution/phase-diagrams/handbook-crops"),
         work_dir=work,
         dataset_dir=dataset,
     ).run_pending(extract)

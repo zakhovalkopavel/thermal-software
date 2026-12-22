@@ -102,20 +102,17 @@ def test_interparticle_is_not_opened() -> None:
 
 
 def test_survey_records_the_interparticle_skip(tmp_path: Path) -> None:
-    draft = tmp_path / "aseev-methods"
-    draft.mkdir()
-    (draft / "page-0001.txt").write_text("FOREWORD only\n", encoding="utf-8")
-    inter = tmp_path / "aseev-interparticle"
-    inter.mkdir()
-    (inter / "page-0001.txt").write_text("coefficient table\n", encoding="utf-8")
-    for source, name in (
-        ("aseev-properties", "x"),
-        ("aseev-equilibria", "x"),
-        ("matubayasi", "x"),
-    ):
-        folder = tmp_path / source
-        folder.mkdir()
-        (folder / "page-0001.txt").write_text("introduction without a table caption\n", encoding="utf-8")
+    drafts = {
+        "solution/aseyev/OCR-tesseract/aseyev-methods": "FOREWORD only\n",
+        "solution/aseyev/OCR-tesseract/aseyev-interparticle": "coefficient table\n",
+        "solution/aseyev/OCR-tesseract/aseyev-properties": "introduction without a table caption\n",
+        "solution/aseyev/OCR-tesseract/aseyev-equilibria": "introduction without a table caption\n",
+        "solution/transport-models/OCR-tesseract/matubayasi-2013": "introduction without a table caption\n",
+    }
+    for rel, text in drafts.items():
+        folder = tmp_path / rel
+        folder.mkdir(parents=True)
+        (folder / "page-0001.txt").write_text(text, encoding="utf-8")
     report = SolutionPageSurvey.survey(tmp_path)
     skipped = {row["sourceId"] for row in report["skipped"]}
     assert "aseyev-interparticle" in skipped

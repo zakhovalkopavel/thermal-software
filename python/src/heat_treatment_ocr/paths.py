@@ -1,4 +1,4 @@
-"""Paths for heat-treatment source OCR (tmp pool → report dumps)."""
+"""Paths for heat-treatment source OCR (tmp pool → OCR dumps beside sources)."""
 
 from __future__ import annotations
 
@@ -18,11 +18,81 @@ def repo_root() -> Path:
 def sources_root(root: Path | None = None) -> Path:
     """Host/container path to untracked source pool."""
     root = root or repo_root()
-    return root / "tmp" / "sources"
+    host = root / "tmp" / "sources"
+    if host.is_dir():
+        return host
+    mounted = Path("/app/tmp/sources")
+    if mounted.is_dir():
+        return mounted
+    return host
+
+
+# OCR dumps live under the similarity group: tmp/sources/<topic>/<group>/OCR/<source-id>
+OCR_JOB_REL: dict[str, str] = {
+    "a1-conde": "solution/transport-models/OCR/conde-2014",
+    "a2-concentrative-properties": "solution/transport-models/OCR/concentrative-properties",
+    "a3-cacl2-diagram": "solution/phase-diagrams/OCR/cacl2-diagram",
+    "a3-mgcl2-diagram": "solution/phase-diagrams/OCR/mgcl2-diagram",
+    "a3-solubility-handbook": "solution/phase-diagrams/OCR/solubility-handbook",
+    "a4-radebe-mgcl2": "solution/phase-diagrams/OCR/radebe-mgcl2",
+    "a5-petrash-p46": "quenching/salt-cooling-curves/OCR/petrash-1959",
+    "b12-petrash-cooling-rates": "quenching/salt-cooling-curves/OCR-cooling-rates/petrash-1959",
+    "b1-kutateladze-1979": "thermal-exchange/boiling/OCR/kutateladze-1979",
+    "b2-mikheev": "thermal-exchange/boiling/OCR/mikheev-1977",
+    "b3-kutateladze-borishanskiy": "thermal-exchange/heat-transfer-handbooks/OCR/kutateladze-borishanskiy-1958",
+    "b4-kondratiev": "thermal-exchange/regular-regime/OCR/kondratiev-1954",
+    "b5-bubble-dynamics": "quenching/kobasko-heat-transfer/OCR/bubble-dynamics",
+    "b6-kobasko-ht-fundamentals": "quenching/kobasko-heat-transfer/OCR/kobasko-ht-fundamentals",
+    "b7-iq2-salt-solutions": "quenching/intensive-quenching/OCR/iq2-salt-solutions",
+    "b8-basics-powder": "quenching/kobasko-heat-transfer/OCR/basics-powder",
+    "b8-contemporary-methods": "quenching/kobasko-heat-transfer/OCR/contemporary-methods",
+    "b9-polymeric-layer": "quenching/kobasko-heat-transfer/OCR/polymeric-layer",
+    "b10-french-hamill": "quenching/salt-cooling-curves/OCR/french-hamill-1929",
+    "b11-grabov-brines": "quenching/salt-cooling-curves/OCR/grabov-brines",
+    "b13-kobasko-cacl2-scans": "quenching/salt-cooling-curves/OCR/kobasko-cacl2-scans",
+    "b14-guseynov": "quenching/intensive-quenching/OCR/guseynov-2006",
+    "b15-intensive-quenching-processes": "quenching/intensive-quenching/OCR/intensive-quenching-processes",
+    "b16-liscic": "quenching/intensive-quenching/OCR/liscic-iq-technology",
+    "b16-aronov-application": "quenching/intensive-quenching/OCR/aronov-application",
+    "b16-worldwide-iq": "quenching/intensive-quenching/OCR/worldwide-iq",
+    "b17-nanofluids": "quenching/oils-and-process/OCR/nanofluids",
+    "b17-korad-low-carbon": "quenching/oils-and-process/OCR/korad-low-carbon",
+    "b18-zakharchenko": "quenching/oils-and-process/OCR/zakharchenko-2014",
+    "b18-oil-contamination": "quenching/oils-and-process/OCR/oil-contamination",
+    "b18-segerberg": "quenching/oils-and-process/OCR/segerberg-2001",
+    "a6-ua20154": "quenching/patents/OCR/ua20154",
+    "a6-ua20904": "quenching/patents/OCR/ua20904",
+    "a6-ua432": "quenching/patents/OCR/ua432",
+    "a6-ua3591": "quenching/patents/OCR/ua3591",
+    "u8-nan02-wrong-content": "quenching/rejected/OCR/nan02-wrong-content",
+    "wang-anderko-2012": "solution/transport-models/OCR/wang-anderko-2012",
+    "magomedov-1998": "solution/transport-models/OCR/magomedov-1998",
+    "mohamad-jawad-2022": "solution/transport-models/OCR/mohamad-jawad-2022",
+    "matubayasi-2013": "solution/transport-models/OCR/matubayasi-2013",
+    "u2-laliberte-density": "solution/transport-models/OCR/laliberte-cooper-2004",
+    "zemaitis-1986": "solution/electrolyte-thermodynamics/OCR/zemaitis-1986",
+    "aseyev-equilibria": "solution/aseyev/OCR/aseyev-equilibria",
+    "aseyev-methods": "solution/aseyev/OCR/aseyev-methods",
+    "aseyev-properties": "solution/aseyev/OCR/aseyev-properties",
+}
+
+
+def ocr_job_dir(job_id: str, root: Path | None = None) -> Path:
+    """Authoritative OCR dump for one catalogued source."""
+    rel = OCR_JOB_REL.get(job_id)
+    if rel is None:
+        raise KeyError(f"no OCR layout for job {job_id}")
+    return sources_root(root) / rel
+
+
+def ocr_write_target(job_id: str, root: Path | None = None) -> tuple[Path, str]:
+    """Group folder and dump dirname so page-ocr writes ``group/OCR/<source-id>/``."""
+    dump = ocr_job_dir(job_id, root)
+    return dump.parent.parent, f"{dump.parent.name}/{dump.name}"
 
 
 def report_dir(root: Path | None = None) -> Path:
-    """OCR dumps under tmp/reports/python/heat-treatment/ (container: /app/reports/…)."""
+    """Non-OCR heat-treatment reports (page maps, formula indexes)."""
     root = root or repo_root()
     if (root / "reports").is_dir() and not (root / "tmp" / "reports" / "python").is_dir():
         return root / "reports" / "heat-treatment"

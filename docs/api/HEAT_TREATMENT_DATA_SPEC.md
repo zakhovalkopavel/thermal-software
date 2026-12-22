@@ -78,11 +78,11 @@ The compound-centric rebuild is documented in
 [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md).
 
 Rebuild from Surya dumps: `make heat-treatment-build`
-(`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
+(`python/src/heat_treatment_data/`, OCR under `tmp/sources/<topic>/<group>/OCR/<source-id>/`).
 
-**Draft OCR location (host):** `tmp/reports/python/heat-treatment/<job-id>/ocr/`
+**Draft OCR location (host):** `tmp/sources/<topic>/<group>/OCR/<source-id>/`
 (`page-NNNN.txt`, `page-NNNN.ocr.json`, optional `page-NNNN.pdftotext.txt`).
-Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
+Container mount: `/app/tmp/sources/<topic>/<group>/OCR/<source-id>/`.
 
 **Source formula index** (all `<math>` blocks in current draft OCR):
 `make heat-treatment-formula-report` →
@@ -92,7 +92,7 @@ Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
 `make heat-treatment-zemaitis-pages` →
 `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`.
 `make heat-treatment-zemaitis-ocr` runs Surya on that `ocrPages` list
-(`PAGE=204` checks one page). Dumps: `zemaitis-1986/ocr/page-NNNN.txt`.
+(`PAGE=204` checks one page). Dumps: `tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`.
 `make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
 and one file per compound at `shared/processed/solution/zemaitis1986/<compound>.json`.
 `make solution-data-build` merges coefficients into `solution-data/models/…`

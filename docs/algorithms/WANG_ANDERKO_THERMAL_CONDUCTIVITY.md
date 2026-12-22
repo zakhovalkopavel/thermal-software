@@ -9,7 +9,7 @@ thermal-conductivity endpoint (speciation in the dataset remains `closed: false`
 
 Source: P. Wang and A. Anderko, *Int. J. Thermophys.* **33**, 235–258 (2012),
 DOI 10.1007/s10765-012-1154-8. Local file:
-`tmp/sources/quenching/solutions/Modeling Thermal Conductivity of Electrolyte Mixtures (Wang, Anderko).pdf`.
+`tmp/sources/solution/transport-models/Modeling thermal conductivity of electrolyte mixtures (Wang, Anderko 2012).pdf`.
 `WangAnderko2012` is the reference key. Numbers were read from the
 born-digital text layer and checked against the page image, including the
 rotated Tables 3–5. The JSON uses that reading. The PDF is born-digital, so

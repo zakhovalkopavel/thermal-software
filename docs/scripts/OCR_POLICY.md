@@ -4,11 +4,12 @@
 **Related:** [`page-ocr`](../SHARED_LIBRARIES_SUBMODULES.md), staging specs under `docs/scripts/`.
 
 Batch dumps for host domain scripts go through **`page_ocr.dump_pages`**
-(`vendor/page-ocr/src/page_ocr/page_dump.py`): write `ocr/page-NNNN.txt` +
-`.ocr.json` (+ optional `.pdftotext.txt`) under a report dir, skip existing unless
-`--force`. Thin CLIs (`heat_treatment_page_ocr`, `thermodynamic_staging_ocr`,
-`nsrds21_ocr`, `stern_nsrds_ocr`, `usgs2131_ocr`) only resolve paths, selections,
-and `summary_extra`.
+(`vendor/page-ocr/src/page_ocr/page_dump.py`): write `OCR/<source-id>/page-NNNN.txt` +
+`.ocr.json` (+ optional `.pdftotext.txt`) beside the original sources under
+`tmp/sources/<topic>/<group>/`, skip existing unless `--force`. Thin CLIs
+(`heat_treatment_page_ocr`, `thermodynamic_staging_ocr`, `nsrds21_ocr`,
+`stern_nsrds_ocr`, `usgs2131_ocr`) only resolve paths, selections, and
+`summary_extra`.
 
 ## Roles
 
@@ -37,7 +38,7 @@ Bake-off note (Mikheev 1977 sample pages): for **Russian** scientific OCR, prefe
 
 1. **Final extract text comes from AI OCR** (through `vendor/page-ocr`). Prefer Modal for batch pages; local when appropriate. Do not ship `pdftotext` / raw Tesseract text as the authoritative dump for calculable JSON.
 2. **Russian sources → Chandra** (`PAGE_OCR_ENGINE=chandra`, Modal A10G BF16). Do not rely on Surya alone for dense Cyrillic equations/tables. MinerU / Qwen are optional comparisons, not the RU default.
-3. **pdftotext and Tesseract are for understanding the document quickly** — page maps, “where is Table 2?”, rough formulas. Keep their dumps under `tmp/reports/` (e.g. `*.pdftotext.txt`) for analysis/debug only.
+3. **pdftotext and Tesseract are for understanding the document quickly** — page maps, “where is Table 2?”, rough formulas. Keep Tesseract orientation drafts beside the sources as `OCR-tesseract/<source-id>/`; pdftotext sidecars stay with the OCR dump (`*.pdftotext.txt`) for analysis/debug only.
 4. **Complicated layout → Tesseract for segmentation.** When the page needs deep region/line/cell structure (dense multipanel figures, diagram axes/labels, heavily nested tables), use Tesseract (or CV+Tesseract pipelines as for phase diagrams) to **segment**; still prefer page-ocr AI OCR for the **final recognition string** when feeding staging/processed parsers, unless the segmentation pipeline’s Tesseract output is the established product path for that domain (diagrams).
 5. **Parsers that build datasets must read `page-NNNN.txt`** (or the documented page-ocr product), not `*.pdftotext.txt`, unless the source has a trustworthy born-digital text layer **and** the domain spec explicitly allows it (rare). Documented exception: the Laliberté–Cooper 2004 density supporting information (`make heat-treatment-laliberte-density`). Surya drops the short residual-statistic rows; the JSON stays under `tmp/reports/` and is not promoted. See [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
 6. When AI OCR is missing for a required job, extract should report `missing_ocr` (or equivalent) and point at the matching Modal make target — do not silently fall back to pdftotext for production datasets.

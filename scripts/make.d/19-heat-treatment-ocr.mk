@@ -1,6 +1,6 @@
 # Heat-treatment / quench source pool OCR (Modal Surya via page-ocr)
-# Sources: tmp/sources/quenching + tmp/sources/thermal_exchange (untracked)
-# Output:  tmp/reports/python/heat-treatment/<job-id>/ocr/
+# Sources: tmp/sources/<topic>/<group>/ (untracked)
+# Output:  tmp/sources/<topic>/<group>/OCR/<source-id>/
 # Spec:    docs/plans/HEAT_TREATMENT_DATA.md, docs/scripts/OCR_POLICY.md
 
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
@@ -22,7 +22,7 @@ PAGE_OCR_MODAL_CLASS_DEFAULT := PageOcr
 PAGE_OCR_MODAL_GPU_DEFAULT := T4
 
 # Mount untracked pool into the python container (not in compose.yml by default).
-HT_OCR_VOLUMES := -v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+HT_OCR_VOLUMES := -v $(CURDIR)/tmp/sources:/app/tmp/sources \
 	-v $(CURDIR)/tmp/reports/python:/app/reports
 
 define HT_OCR_ENV
@@ -63,7 +63,7 @@ heat-treatment-ocr-job: ## OCR one catalog job [JOB=a1-conde] [BACKEND=modal] [P
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/$(JOB)/ocr/"
+	@echo "✅ → tmp/sources/<topic>/<group>/OCR/<source-id>/"
 
 heat-treatment-ocr-next: ## OCR the next incomplete PRIORITY_ORDER job [BACKEND=modal]
 	@$(HT_OCR_MODAL_GUARD)
@@ -137,7 +137,7 @@ heat-treatment-zemaitis-ocr: ## Surya OCR of Zemaitis ocrPages [BACKEND=modal] [
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/zemaitis-1986/ocr/"
+	@echo "✅ → tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/"
 
 heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets from Surya dumps
 	@echo "🧪 Zemaitis formulas and parameter datasets…"
@@ -163,7 +163,7 @@ heat-treatment-solution-ocr: ## Surya one solution step [STEP=coefficients] [BAC
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/<source>/ocr/"
+	@echo "✅ → tmp/sources/solution/<group>/OCR/<source-id>/"
 
 heat-treatment-solution-datasets: ## Datasets from Surya dumps for one step [STEP=coefficients]
 	@test -n "$(STEP)" || (echo "Usage: make heat-treatment-solution-datasets STEP=coefficients"; exit 1)

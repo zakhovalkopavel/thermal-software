@@ -20,7 +20,7 @@ def repo_root() -> Path:
 
 
 def ocr_report_dir(root: Path | None = None) -> Path:
-    """OCR dumps under tmp/reports/python/heat-treatment/ (container: /app/reports/…)."""
+    """Non-OCR heat-treatment reports (page maps, formula indexes, density extracts)."""
     root = root or repo_root()
     if (root / "reports").is_dir() and not (root / "tmp" / "reports" / "python").is_dir():
         return root / "reports" / "heat-treatment"
@@ -45,4 +45,6 @@ def solution_source_dir(source: str, root: Path | None = None) -> Path:
 
 
 def ocr_job_dir(job_id: str, root: Path | None = None) -> Path:
-    return ocr_report_dir(root) / job_id / "ocr"
+    from heat_treatment_ocr.paths import ocr_job_dir as source_ocr_job_dir
+
+    return source_ocr_job_dir(job_id, root)

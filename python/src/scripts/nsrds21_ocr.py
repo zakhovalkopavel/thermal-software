@@ -4,12 +4,12 @@
 Refs:
   [74] NSRDS21
 
-Writes under the report dir:
+Writes under the group folder / OCR/nsrds-21:
   page-selections.json
-  ocr/page-NNNN.txt          — Surya lines (dataset authority)
-  ocr/page-NNNN.ocr.json     — raw engine dump
-  ocr/page-NNNN.pdftotext.txt — Poppler layer (debug only)
-  ocr/summary.json
+  page-NNNN.txt          — Surya lines (dataset authority)
+  page-NNNN.ocr.json     — raw engine dump
+  page-NNNN.pdftotext.txt — Poppler layer (debug only)
+  summary.json
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 from nsrds21.page_selections import all_pdf_pages, default_page_selections
-from nsrds21.paths import default_pdf_path, default_report_dir
+from nsrds21.paths import default_pdf_path, default_report_dir, default_source_dir
 from page_ocr import dump_pages
 
 
@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     root = _repo_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", type=Path, default=default_pdf_path(root))
-    parser.add_argument("--report-dir", type=Path, default=default_report_dir(root))
+    parser.add_argument("--report-dir", type=Path, default=default_source_dir(root))
     parser.add_argument(
         "--selections",
         type=Path,
@@ -90,13 +90,17 @@ def main(argv: list[str] | None = None) -> int:
     if not args.pdf.is_file():
         print(f"PDF not found: {args.pdf}", file=sys.stderr)
         print(
-            "Place nbsnsrds21.pdf under shared/sources/nsrds21/ or tmp/sources/",
+            "Place the NSRDS-21 PDF under shared/sources/nsrds21/ or tmp/sources/nsrds/kinetic-monographs/",
             file=sys.stderr,
         )
         return 1
 
     page_count = _pdf_page_count(args.pdf)
-    sel_path = args.selections or (args.report_dir / "page-selections.json")
+    sel_path = args.selections or (
+        args.report_dir / "page-selections.json"
+        if (args.report_dir / "page-selections.json").is_file()
+        else default_report_dir(root) / "page-selections.json"
+    )
     selections = _ensure_selections(sel_path, page_count)
     pages = sorted(set(args.page)) if args.page else all_pdf_pages(selections)
     if not pages:
@@ -116,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
             "pdf": str(args.pdf),
             "pdfPageCount": page_count,
         },
+        ocr_dirname="OCR/nsrds-21",
     )
     return 0
 

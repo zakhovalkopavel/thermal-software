@@ -18,11 +18,11 @@ import sys
 from pathlib import Path
 
 from heat_treatment_ocr.ocr_jobs import OCR_JOBS, PRIORITY_ORDER, OcrJob
-from heat_treatment_ocr.paths import report_dir, repo_root, sources_root
+from heat_treatment_ocr.paths import ocr_job_dir, ocr_write_target, repo_root, sources_root
 
 
 def _job_complete(job: OcrJob, job_report: Path) -> bool:
-    ocr_dir = job_report / "ocr"
+    ocr_dir = job_report
     if not ocr_dir.is_dir():
         return False
     expected = len(job.image_rels) if job.image_rels else len(job.pages)
@@ -45,7 +45,7 @@ def _run_job(
 
     src_root = sources_root(root)
     source = src_root / job.source_rel
-    job_report = report_dir(root) / job.job_id
+    job_report, ocr_dirname = ocr_write_target(job.job_id, root)
 
     if job.image_rels:
         images = [src_root / rel for rel in job.image_rels]
@@ -59,7 +59,7 @@ def _run_job(
             print(f"source missing for {job.job_id}: {source}", file=sys.stderr)
             return 1
 
-    if _job_complete(job, job_report) and not force and not page_override:
+    if _job_complete(job, ocr_job_dir(job.job_id, root)) and not force and not page_override:
         print(f"=== DONE {job.job_id} (all pages present) → {job_report}", flush=True)
         return 0
 
@@ -80,6 +80,8 @@ def _run_job(
         str(source),
         "--report-dir",
         str(job_report),
+        "--ocr-dirname",
+        ocr_dirname,
         "--source-id",
         job.job_id,
         "--ref",
@@ -103,7 +105,6 @@ def _run_job(
 
 def _list_jobs(root: Path) -> int:
     src_root = sources_root(root)
-    reports = report_dir(root)
     print("Heat-treatment OCR jobs:")
     for job_id, job in OCR_JOBS.items():
         source = src_root / job.source_rel
@@ -114,7 +115,7 @@ def _list_jobs(root: Path) -> int:
                 if all((src_root / rel).is_file() for rel in job.image_rels)
                 else "MISSING"
             )
-        done = "done" if _job_complete(job, reports / job.job_id) else "pending"
+        done = "done" if _job_complete(job, ocr_job_dir(job.job_id, root)) else "pending"
         skip = f" SKIP:{job.skip_reason}" if job.skip_reason else ""
         print(
             f"  {job_id:36} {job.pick_list:4} pages={len(job.pages):4} "
@@ -126,12 +127,11 @@ def _list_jobs(root: Path) -> int:
 
 
 def _next_pending(root: Path) -> str | None:
-    reports = report_dir(root)
     for job_id in PRIORITY_ORDER:
         job = OCR_JOBS[job_id]
         if job.skip_reason:
             continue
-        if not _job_complete(job, reports / job_id):
+        if not _job_complete(job, ocr_job_dir(job_id, root)):
             return job_id
     return None
 

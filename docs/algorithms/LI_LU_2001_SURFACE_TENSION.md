@@ -8,7 +8,7 @@ Zemaitis γ± → \(a_{\mathrm{MX}}\) and water σ).
 
 Source: Z. Li and B. C.-Y. Lu, *Chem. Eng. Sci.* **56**, 2879–2888 (2001),
 DOI 10.1016/S0009-2509(00)00525-X. Local file:
-`tmp/sources/quenching/solutions/Surface tension of aqueous electrolyte solutions  (Li, Lu 2000).pdf`.
+`tmp/sources/solution/transport-models/Surface tension of aqueous electrolyte solutions (Li, Lu 2001).pdf`.
 Received 27 April 2000; published 2001. `LiLu2001` is the reference key.
 Numbers were read from the born-digital text layer and checked against the
 page image for Table 1. The PDF is born-digital, so this file is not a Surya

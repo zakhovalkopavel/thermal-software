@@ -12,8 +12,8 @@ subset used for Algorithm 3 decomposition-temperature estimates.
 
 | Role | Path |
 |------|------|
-| Source PDFs | `tmp/sources/nbsnsrds7.pdf` (52 pp), `tmp/sources/nbsnsrds30.pdf` (44 pp) |
-| OCR dumps | `tmp/reports/python/stern-nsrds{7,30}/ocr/page-NNNN.{txt,ocr.json,pdftotext.txt}` |
+| Source PDFs | `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf` (52 pp), `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf` (44 pp) |
+| OCR dumps | `tmp/sources/nsrds/salt-decomposition/OCR/nsrds-{7,30}/page-NNNN.{txt,ocr.json,pdftotext.txt}` |
 | Full dataset | `shared/processed/stern-nsrds{7,30}/dataset/` (`manifest.json`, `chapters/`, `compounds/`) |
 | Equilibrium subset (Td) | `shared/processed/stern-nsrds{7,30}/stern-equilibrium.json` |
 | Scripts | `stern_nsrds_ocr.py`, `stern_nsrds_list_missing_ocr.py`, `stern_nsrds_build.py` |
@@ -47,7 +47,7 @@ Authoritative digits for Td: HTML tables in ``.ocr.json`` (`table_source: ocr-js
 | `dataset/equations.json` | All density-side equations in **PDF page order** with `kind` / `sense` / intervals / branches. |
 | `stern-equilibrium.json` | Td at \(P^*=10^{-3}\) atm (Stern “noticeable” scale) + optional \(T\) at 1 atm |
 
-OCR page dumps remain under `tmp/reports/python/stern-nsrds{7,30}/ocr/` — **not** copied into `shared/processed/.../dataset/pages/`.
+OCR page dumps remain under `tmp/sources/nsrds/salt-decomposition/OCR/nsrds-{7,30}/` — **not** copied into `shared/processed/.../dataset/pages/`.
 
 **Chapter lists (Contents):**
 

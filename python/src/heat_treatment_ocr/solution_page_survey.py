@@ -17,15 +17,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from heat_treatment_ocr.paths import report_dir
+from heat_treatment_ocr.paths import report_dir, sources_root
 from heat_treatment_ocr.solution_page_classifier import SolutionPageClassifier
 from heat_treatment_ocr.solution_page_record import SolutionPageRecord
 from heat_treatment_ocr.solution_source import SolutionSources
 
 _INTERPARTICLE_PDF = (
-    "quenching/solutions/aseev/Electrolytes interparticle interactions - theory (Aseev).pdf"
+    "solution/aseyev/Electrolytes interparticle interactions (Aseyev 1998).pdf"
 )
 _STEPS = ("coefficients", "surface-tension", "thermal-conductivity", "equilibria")
+_DRAFT_REL = {
+    "aseev-methods": "solution/aseyev/OCR-tesseract/aseyev-methods",
+    "aseev-properties": "solution/aseyev/OCR-tesseract/aseyev-properties",
+    "aseev-equilibria": "solution/aseyev/OCR-tesseract/aseyev-equilibria",
+    "aseev-interparticle": "solution/aseyev/OCR-tesseract/aseyev-interparticle",
+    "matubayasi": "solution/transport-models/OCR-tesseract/matubayasi-2013",
+}
 
 
 class SolutionPageSurvey:
@@ -37,7 +44,7 @@ class SolutionPageSurvey:
 
     @staticmethod
     def draft_root(root: Path | None = None) -> Path:
-        return report_dir(root) / "tesseract-draft"
+        return sources_root(root)
 
     @staticmethod
     def load_draft(draft_dir: Path) -> list[tuple[int, str]]:
@@ -60,7 +67,7 @@ class SolutionPageSurvey:
     def survey(draft_root: Path) -> dict[str, Any]:
         records: list[SolutionPageRecord] = []
         for source in SolutionSources.scanned():
-            pages = SolutionPageSurvey.load_draft(draft_root / source.draft_id)
+            pages = SolutionPageSurvey.load_draft(draft_root / _DRAFT_REL[source.draft_id])
             records.extend(SolutionPageClassifier.classify(source.source_id, pages))
         return SolutionPageSurvey._report(records, draft_root)
 
@@ -117,7 +124,7 @@ class SolutionPageSurvey:
             {"sourceId": source_id, "pages": _ranges(pages), "reason": reason}
             for (source_id, reason), pages in grouped.items()
         ]
-        interparticle = draft_root / "aseev-interparticle"
+        interparticle = draft_root / _DRAFT_REL["aseev-interparticle"]
         count = len(list(interparticle.glob("page-*.txt"))) if interparticle.is_dir() else 0
         span = f"1-{count}" if count else "all"
         rows.append({

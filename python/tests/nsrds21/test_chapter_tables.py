@@ -81,9 +81,8 @@ def test_extract_from_ocr_dir_when_present(tmp_path: Path) -> None:
         (
             p
             for p in (
-                Path("tmp/reports/python/nsrds21/ocr"),
-                Path("/app/tmp/reports/python/nsrds21/ocr"),
-                Path("/app/reports/nsrds21/ocr"),
+                Path("tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21"),
+                Path("/app/tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21"),
             )
             if (p / "page-0060.ocr.json").is_file()
         ),

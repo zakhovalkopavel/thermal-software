@@ -244,8 +244,8 @@ An earlier draft in this repo documented a **different** formula
 table, citing a **non-existent** ISIJ Int. **47(11):1583–1590** paper. That form does
 **not** appear in the real Nakamoto / Tanaka ISIJ papers and must not be used.
 
-The verified sources (PDFs under `tmp/sources/`; Surya OCR under
-`tmp/reports/python/nakamoto-2007/ocr/` and `…/nakamoto-2009/ocr/`) are:
+The verified sources (PDFs and Surya OCR under
+`tmp/sources/slag-viscosity/nakamoto/` with OCR under `OCR/nakamoto-2007/` and `OCR/nakamoto-2009/`) are:
 
 ### Source
 

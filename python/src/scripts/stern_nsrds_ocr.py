@@ -7,10 +7,10 @@ Refs:
 
 Writes under the report dir:
   page-selections.json
-  ocr/page-NNNN.txt
-  ocr/page-NNNN.ocr.json
-  ocr/page-NNNN.pdftotext.txt
-  ocr/summary.json
+  OCR/page-NNNN.txt
+  OCR/page-NNNN.ocr.json
+  OCR/page-NNNN.pdftotext.txt
+  OCR/summary.json
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from stern_nsrds.page_selections import all_pdf_pages, default_page_selections
 from stern_nsrds.paths import (
     default_pdf_path,
     default_report_dir,
+    default_source_dir,
     normalize_source,
     ref_key,
 )
@@ -73,18 +74,18 @@ def main(argv: list[str] | None = None) -> int:
 
     source = normalize_source(args.source)
     pdf = args.pdf or default_pdf_path(root, source)
-    report_dir = args.report_dir or default_report_dir(root, source)
+    report_dir = args.report_dir or default_source_dir(root, source)
 
     if not pdf.is_file():
         print(f"PDF not found: {pdf}", file=sys.stderr)
         print(
-            f"Place nbsnsrds{source}.pdf under shared/sources/stern-nsrds{source}/ or tmp/sources/",
+            f"Place the Stern NSRDS-{source} PDF under shared/sources/stern-nsrds{source}/ or tmp/sources/nsrds/salt-decomposition/",
             file=sys.stderr,
         )
         return 1
 
     page_count = _pdf_page_count(pdf)
-    sel_path = report_dir / "page-selections.json"
+    sel_path = report_dir / "OCR" / f"nsrds-{source}" / "page-selections.json"
     selections = default_page_selections(source, pdf_page_count=page_count)
     sel_path.parent.mkdir(parents=True, exist_ok=True)
     sel_path.write_text(json.dumps(selections, indent=2) + "\n", encoding="utf-8")
@@ -108,6 +109,7 @@ def main(argv: list[str] | None = None) -> int:
             "pdf": str(pdf),
             "pdfPageCount": page_count,
         },
+        ocr_dirname=f"OCR/nsrds-{source}",
     )
     return 0
 

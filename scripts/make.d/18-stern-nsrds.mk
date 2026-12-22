@@ -1,13 +1,13 @@
 # Stern NSRDS-NBS 7 (sulfates) / 30 (carbonates) — page-ocr + equilibrium dataset
-# PDFs: tmp/sources/nbsnsrds7.pdf, tmp/sources/nbsnsrds30.pdf
-# OCR: tmp/reports/python/stern-nsrds{7,30}/ocr/
+# PDFs: tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts {sulfates,carbonates}
+# OCR: tmp/sources/nsrds/salt-decomposition/OCR/nsrds-{7,30}/
 # Processed: shared/processed/stern-nsrds{7,30}/
 # Spec: docs/scripts/STERN_NSRDS_SPEC.md
 # Refs: SternNSRDS7, SternNSRDS30
 
 STERN_SOURCE ?= 30
-STERN_PDF_TMP_7 := tmp/sources/nbsnsrds7.pdf
-STERN_PDF_TMP_30 := tmp/sources/nbsnsrds30.pdf
+STERN_PDF_TMP_7 := tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf
+STERN_PDF_TMP_30 := tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf
 STERN_PDF_SHARED_7 := shared/sources/stern-nsrds7/nbsnsrds7.pdf
 STERN_PDF_SHARED_30 := shared/sources/stern-nsrds30/nbsnsrds30.pdf
 
@@ -26,9 +26,9 @@ PAGE_OCR_MODAL_GPU_DEFAULT := T4
 define STERN_PDF_VARS
 STERN_PDF_HOST := $$(if $$(wildcard $$(STERN_PDF_SHARED_$(1))),$$(STERN_PDF_SHARED_$(1)),$$(STERN_PDF_TMP_$(1)))
 STERN_PDF_MOUNT := $$(if $$(wildcard $$(STERN_PDF_SHARED_$(1))),,\
-	-v "$$(CURDIR)/$$(STERN_PDF_TMP_$(1)):/app/tmp/sources/nbsnsrds$(1).pdf:ro")
+	-v "$$(CURDIR)/tmp/sources:/app/tmp/sources")
 STERN_PDF_IN_CONTAINER := $$(if $$(wildcard $$(STERN_PDF_SHARED_$(1))),\
-	/app/$$(STERN_PDF_SHARED_$(1)),/app/tmp/sources/nbsnsrds$(1).pdf)
+	/app/$$(STERN_PDF_SHARED_$(1)),"/app/$$(STERN_PDF_TMP_$(1))")
 endef
 
 # BACKEND=local|modal. SOURCE=7|30 (default 30). PAGE= / FORCE=1 / QUANT=
@@ -36,10 +36,10 @@ stern-nsrds-ocr: ## OCR Stern NSRDS pages [SOURCE=30] [BACKEND=local|modal] [PAG
 	@SRC="$(or $(SOURCE),$(STERN_SOURCE))"; \
 	case "$$SRC" in 7|30) ;; *) echo "SOURCE must be 7 or 30"; exit 1;; esac; \
 	PDF_SHARED="shared/sources/stern-nsrds$$SRC/nbsnsrds$$SRC.pdf"; \
-	PDF_TMP="tmp/sources/nbsnsrds$$SRC.pdf"; \
+	if [ "$$SRC" = "7" ]; then PDF_TMP="$(STERN_PDF_TMP_7)"; else PDF_TMP="$(STERN_PDF_TMP_30)"; fi; \
 	if [ -f "$$PDF_SHARED" ]; then PDF_HOST="$$PDF_SHARED"; PDF_CTR="/app/$$PDF_SHARED"; MOUNT=""; \
-	else PDF_HOST="$$PDF_TMP"; PDF_CTR="/app/tmp/sources/nbsnsrds$$SRC.pdf"; \
-		MOUNT="-v $(CURDIR)/$$PDF_TMP:$$PDF_CTR:ro"; fi; \
+	else PDF_HOST="$$PDF_TMP"; PDF_CTR="/app/$$PDF_TMP"; \
+		MOUNT="-v $(CURDIR)/tmp/sources:/app/tmp/sources"; fi; \
 	test -f "$$PDF_HOST" || { echo "❌ PDF missing: $$PDF_HOST"; exit 1; }; \
 	BACKEND_EFF="$(or $(BACKEND),$(PAGE_OCR_BACKEND),$(PAGE_OCR_BACKEND_DEFAULT))"; \
 	if [ "$$BACKEND_EFF" = "modal" ]; then \
@@ -62,12 +62,12 @@ stern-nsrds-ocr: ## OCR Stern NSRDS pages [SOURCE=30] [BACKEND=local|modal] [PAG
 		python python src/scripts/stern_nsrds_ocr.py \
 		--source $$SRC \
 		--pdf "$$PDF_CTR" \
-		--report-dir /app/reports/stern-nsrds$$SRC \
+		--report-dir /app/tmp/sources/nsrds/salt-decomposition \
 		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force); \
-	echo "✅ → tmp/reports/python/stern-nsrds$$SRC/ocr/"
+	echo "✅ → tmp/sources/nsrds/salt-decomposition/OCR/nsrds-$$SRC/"
 
 stern-nsrds-ocr-smoke: ## Smoke one Stern page (default SOURCE=30 PAGE=23 CaCO3 table)
 	@$(MAKE) stern-nsrds-ocr SOURCE=$(or $(SOURCE),30) BACKEND=$(or $(BACKEND),local) \

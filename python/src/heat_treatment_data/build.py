@@ -41,7 +41,6 @@ from heat_treatment_data.parse_kobasko_params import (
 )
 from heat_treatment_data.paths import (
     ocr_job_dir,
-    ocr_report_dir,
     processed_dir,
     repo_root,
     solution_source_dir,
@@ -172,7 +171,7 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
         summary["warnings"].append("a1-conde OCR not present; Conde compounds left unchanged")
 
     # --- A10 Zemaitis: one file per compound ---
-    zemaitis_ocr = ocr_report_dir(base) / "zemaitis-1986" / "ocr"
+    zemaitis_ocr = ocr_job_dir("zemaitis-1986", base)
     if zemaitis_ocr.is_dir():
         summary["counts"]["zemaitis1986"] = SolutionCompoundFiles.write(
             solution_source_dir("zemaitis1986", base),

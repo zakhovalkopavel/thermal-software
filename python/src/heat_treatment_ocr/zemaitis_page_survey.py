@@ -228,7 +228,7 @@ class ZemaitisPageSurvey:
     @staticmethod
     def default_pdf(root: Path | None = None) -> Path:
         """The Zemaitis handbook in the local quenching source pool."""
-        folder = sources_root(root) / "quenching" / "solutions"
+        folder = sources_root(root) / "solution" / "electrolyte-thermodynamics"
         matches = sorted(folder.glob("*lectrolyte*hermodynamic*.pdf"))
         if len(matches) == 1:
             return matches[0]

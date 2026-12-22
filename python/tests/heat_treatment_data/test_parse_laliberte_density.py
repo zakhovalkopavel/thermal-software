@@ -10,10 +10,7 @@ from heat_treatment_data.parse_laliberte_density import (
 )
 from heat_treatment_data.paths import repo_root
 
-PDF_NAME = (
-    "A model for calculating the density of aqueous electrolyte solutions "
-    "(Laliberté, Cooper).pdf"
-)
+PDF_NAME = "Density of aqueous electrolyte solutions (Laliberté, Cooper 2004).pdf"
 
 
 def _line(*words: tuple[float, str] | tuple[float, float, str]) -> list[tuple[float, float, str]]:
@@ -156,7 +153,14 @@ def test_column_assignment_keeps_a_split_layout_row() -> None:
 
 
 def test_pdf_extract_splits_every_printed_solute() -> None:
-    pdf = repo_root() / "tmp" / "sources" / "quenching" / "solutions" / PDF_NAME
+    pdf = (
+        repo_root()
+        / "tmp"
+        / "sources"
+        / "solution"
+        / "transport-models"
+        / PDF_NAME
+    )
     if not pdf.is_file():
         pytest.skip("Laliberté density PDF is not mounted")
     document = parse_laliberte_density(pdf)

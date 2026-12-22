@@ -9,13 +9,13 @@ from thermodynamic_staging.yazhenskikh_ocr_parse import parse_yazhenskikh_ocr
 
 def _ocr_dir(year: int) -> Path:
     job = f"yazhenskikh-{year}"
-    p = Path(f"/opt/thermal-software/tmp/reports/python/minerals-thermodynamic/{job}/ocr")
+    p = Path(f"/opt/thermal-software/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/{job}")
     if p.is_dir() and any(p.glob("page-*.txt")):
         return p
     for parent in Path(__file__).resolve().parents:
         for cand in (
-            parent / f"tmp/reports/python/minerals-thermodynamic/{job}/ocr",
-            parent / f"reports/minerals-thermodynamic/{job}/ocr",
+            parent / f"tmp/sources/thermodynamic/oxide-melt-assessments/OCR/{job}",
+            Path(f"/app/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/{job}"),
         ):
             if cand.is_dir() and any(cand.glob("page-*.txt")):
                 return cand

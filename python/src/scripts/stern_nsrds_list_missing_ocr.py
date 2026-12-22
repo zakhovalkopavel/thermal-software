@@ -14,7 +14,12 @@ import sys
 from pathlib import Path
 
 from stern_nsrds.page_selections import all_pdf_pages, default_page_selections
-from stern_nsrds.paths import default_pdf_page_count, default_report_dir, normalize_source
+from stern_nsrds.paths import (
+    default_ocr_dir,
+    default_pdf_page_count,
+    default_report_dir,
+    normalize_source,
+)
 
 
 def _repo_root() -> Path:
@@ -47,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         data = json.loads(sel_path.read_text(encoding="utf-8"))
 
-    ocr_dir = report_dir / "ocr"
+    ocr_dir = default_ocr_dir(root, source)
     missing: list[int] = []
     for page in all_pdf_pages(data):
         if not (ocr_dir / f"page-{page:04d}.txt").is_file():

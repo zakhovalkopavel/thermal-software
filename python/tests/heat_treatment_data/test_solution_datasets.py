@@ -9,7 +9,7 @@ from heat_treatment_data.solution_dataset_build import SolutionDatasetBuild
 
 
 def _root(tmp_path: Path) -> Path:
-    ocr = tmp_path / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-methods" / "ocr"
+    ocr = tmp_path / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-methods"
     ocr.mkdir(parents=True)
     return tmp_path
 
@@ -51,7 +51,7 @@ def test_missing_surya_page_writes_nothing(tmp_path: Path) -> None:
 def test_inline_ranges_ignore_signed_coefficients(tmp_path: Path) -> None:
     """``BaBr2 -0.278 … 5-45 25-90`` must not treat the signed A0 as a range."""
     root = _root(tmp_path)
-    ocr = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-methods" / "ocr"
+    ocr = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-methods"
     (ocr / "page-0247.txt").write_text(
         "\n".join([
             "Table 6.2 Coefficients in (1.1)",
@@ -88,7 +88,7 @@ def test_inline_ranges_ignore_signed_coefficients(tmp_path: Path) -> None:
 
 def test_coefficient_rows_checkpoints_and_scaled_surface_tension(tmp_path: Path) -> None:
     root = _root(tmp_path)
-    ocr = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-methods" / "ocr"
+    ocr = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-methods"
     (ocr / "page-0067.txt").write_text(
         "\n".join([
             "Table 1.1 Coefficients in Eq. (1.1)",
@@ -170,7 +170,7 @@ def test_coefficient_rows_checkpoints_and_scaled_surface_tension(tmp_path: Path)
 
 def test_isotherm_surface_tension_and_equilibria_rows(tmp_path: Path) -> None:
     root = _root(tmp_path)
-    props = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-properties" / "ocr"
+    props = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-properties"
     props.mkdir(parents=True)
     (props / "page-0594.txt").write_text(
         "\n".join([
@@ -181,7 +181,7 @@ def test_isotherm_surface_tension_and_equilibria_rows(tmp_path: Path) -> None:
         ]),
         encoding="utf-8",
     )
-    eq = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-equilibria" / "ocr"
+    eq = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-equilibria"
     eq.mkdir(parents=True)
     (eq / "page-0070.txt").write_text(
         "\n".join([
@@ -263,7 +263,7 @@ def test_isotherm_surface_tension_and_equilibria_rows(tmp_path: Path) -> None:
 
 def test_measurement_grid_applies_the_printed_scale(tmp_path: Path) -> None:
     root = _root(tmp_path)
-    ocr = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-properties" / "ocr"
+    ocr = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-properties"
     ocr.mkdir(parents=True)
     (ocr / "page-0410.txt").write_text(
         "\n".join([
@@ -343,7 +343,7 @@ def test_measurement_grid_applies_the_printed_scale(tmp_path: Path) -> None:
 def test_dual_caption_page_keeps_properties_apart(tmp_path: Path) -> None:
     """A page with both σ and λ captions must not store σ numbers as λ."""
     root = _root(tmp_path)
-    ocr = root / "tmp" / "reports" / "python" / "heat-treatment" / "aseyev-properties" / "ocr"
+    ocr = root / "tmp" / "sources" / "solution" / "aseyev" / "OCR" / "aseyev-properties"
     ocr.mkdir(parents=True)
     (ocr / "page-0407.txt").write_text(
         "\n".join([

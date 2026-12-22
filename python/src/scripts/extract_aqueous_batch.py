@@ -24,7 +24,7 @@ from phase_diagrams.cli.main import main as extract_main
 
 _DATASET = Path("/app/shared/processed/aqueous-phase-diagrams")
 _WORK = Path("/app/reports/heat-treatment/aqueous-diagrams")
-_CROPS = Path("/app/tmp/sources/quenching/handbook-crops")
+_CROPS = Path("/app/tmp/sources/solution/phase-diagrams/handbook-crops")
 _INDEX = Path("/app/reports/heat-treatment/a3-solubility-handbook/figure-index.json")
 
 

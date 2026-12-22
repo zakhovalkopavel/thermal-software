@@ -18,7 +18,7 @@ from pathlib import Path
 from heat_treatment_data.parse_laliberte_figshare import LaliberteFigshareDataset
 from heat_treatment_data.paths import ocr_report_dir, repo_root, solution_source_dir
 
-DEFAULT_SOURCE = Path("tmp/sources/quenching/solutions/laliberte dataset")
+DEFAULT_SOURCE = Path("tmp/sources/solution/laliberte-2009/laliberte dataset")
 
 
 def main(argv: list[str] | None = None) -> int:

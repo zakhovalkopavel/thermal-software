@@ -1,9 +1,9 @@
 # USGS Bulletin 2131 (Robie & Hemingway 1995) — Modal/local page-ocr staging
 # Source: shared/sources/compound-data/USGS Bulletin 2131 … (Robie Hemingway 1995).pdf
-# OCR dumps: tmp/reports/python/usgs-bulletin-2131/ocr/
+# OCR dumps: tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131/
 # Spec: docs/scripts/USGS_BULLETIN_2131_SPEC.md
 
-USGS2131_PDF := shared/sources/compound-data/USGS Bulletin 2131 Thermodynamic properties of minerals (Robie Hemingway 1995).pdf
+USGS2131_PDF := tmp/sources/thermodynamic/mineral-tables/Thermodynamic properties of minerals (Robie, Hemingway 1995).pdf
 USGS2131_REPORT := tmp/reports/python/usgs-bulletin-2131
 USGS2131_PROCESSED := shared/processed/minerals-thermodynamic/robie-hemingway-1995
 
@@ -19,12 +19,12 @@ usgs2131-ocr: ## OCR USGS 2131 selected pages [BACKEND=local|modal] [PAGE=] [QUA
 		$(if $(BACKEND),-e PAGE_OCR_BACKEND=$(BACKEND)) \
 		python python src/scripts/usgs2131_ocr.py \
 		--pdf "/app/$(USGS2131_PDF)" \
-		--report-dir /app/reports/usgs-bulletin-2131 \
+		--report-dir /app/tmp/sources/thermodynamic/mineral-tables \
 		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → $(USGS2131_REPORT)/ocr/"
+	@echo "✅ → tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131/"
 
 usgs2131-ocr-smoke: ## Smoke one USGS 2131 page via page-ocr [BACKEND=local|modal] [PAGE=459] [QUANT=]
 	@echo "🧪 USGS 2131 OCR smoke…"
@@ -32,11 +32,11 @@ usgs2131-ocr-smoke: ## Smoke one USGS 2131 page via page-ocr [BACKEND=local|moda
 		-e PAGE_OCR_BACKEND=$(or $(BACKEND),local) \
 		python python src/scripts/usgs2131_ocr.py \
 		--pdf "/app/$(USGS2131_PDF)" \
-		--report-dir /app/reports/usgs-bulletin-2131 \
+		--report-dir /app/tmp/sources/thermodynamic/mineral-tables \
 		--page $(or $(PAGE),459) \
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → $(USGS2131_REPORT)/ocr/page-$(or $(PAGE),459).txt"
+	@echo "✅ → tmp/sources/thermodynamic/mineral-tables/OCR/usgs-bulletin-2131/page-$(or $(PAGE),459).txt"
 
 # Refresh full-bulletin selections, then OCR only pages that lack page-NNNN.txt.
 usgs2131-ocr-missing: ## Modal/local OCR of pages not yet dumped [BACKEND=modal]

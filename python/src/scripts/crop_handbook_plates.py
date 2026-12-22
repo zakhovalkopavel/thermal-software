@@ -24,9 +24,12 @@ from aqueous_phase_diagrams.handbook_crop_writer import HandbookCropWriter
 from aqueous_phase_diagrams.handbook_file_rename import HandbookFileRename
 
 _INDEX = Path("/app/reports/heat-treatment/a3-solubility-handbook/figure-index.json")
-_OCR = Path("/app/reports/heat-treatment/a3-solubility-handbook/ocr")
-_DJVU = Path("/app/tmp/sources/quenching/Растворимость_неорг_веществ.djvu")
-_CROPS = Path("/app/tmp/sources/quenching/handbook-crops")
+_OCR = Path("/app/tmp/sources/solution/phase-diagrams/OCR/solubility-handbook")
+_DJVU = Path(
+    "/app/tmp/sources/solution/phase-diagrams/"
+    "Растворимость неорганических веществ (Киргинцев, Трушникова, Лаврентьева 1972).djvu"
+)
+_CROPS = Path("/app/tmp/sources/solution/phase-diagrams/handbook-crops")
 _WORK = Path("/app/reports/heat-treatment/aqueous-diagrams")
 _DATASET = Path("/app/shared/processed/aqueous-phase-diagrams")
 
