@@ -29,6 +29,12 @@ export class SolutionPropertyResultDto {
   @ApiProperty({ type: PropertyPredictionDto })
   boilingTemperature!: PropertyPredictionDto;
 
+  @ApiProperty({
+    type: PropertyPredictionDto,
+    description: 'Ice-limb freeze-out mass fraction. Distinct from salt saturation.',
+  })
+  freezeOutConcentration!: PropertyPredictionDto;
+
   @ApiProperty({ type: PropertyPredictionDto })
   saturationConcentration!: PropertyPredictionDto;
 

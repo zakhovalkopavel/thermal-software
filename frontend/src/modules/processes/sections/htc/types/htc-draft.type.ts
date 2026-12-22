@@ -10,6 +10,17 @@ export type HtcDraft = {
   fluid: string;
   /** Catalogue compound for `fluidMode === 'liquid'`. */
   liquidCompound: Extract<CompoundSelection, { source: 'compound' }> | null;
+  solutionSolute: string;
+  solutionMassPercent: number | null;
+  comparisonEnabled: boolean;
+  comparisonSolute: string;
+  comparisonMassPercent: number | null;
+  comparisonTemperature_K: number | null;
+  partEnabled: boolean;
+  partShape: string;
+  partThicknessM: number | null;
+  partDiffusivityM2s: number | null;
+  partConductivityWmK: number | null;
   composition: Record<string, number>;
   values: Record<HtcFieldKey, number | null>;
   /** Optional condensation film overrides (hybrid water auto fills the rest). */

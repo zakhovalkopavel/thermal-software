@@ -15,7 +15,7 @@ Aqueous electrolyte properties are a separate API from heat-treatment catalog / 
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/salts` | Salts covered by a method or a measured property |
+| GET | `/salts` | Salts covered by a method, a measured property, or a confirmed diagram |
 | POST | `/properties` | Bundle: a_w, γ±, boiling, saturation, transport |
 | POST | `/properties/mixture` | Two or more salts: measurements, else Laliberté ρ/η/cp and Magomedov/Mohamad λ |
 | POST | `/properties/density` | ρ; optional `model`; ranked default |
@@ -26,6 +26,9 @@ Aqueous electrolyte properties are a separate API from heat-treatment catalog / 
 | POST | `/properties/water-activity` | \(a_w\); optional `model` |
 | POST | `/properties/mean-ionic-activity-coefficient` | γ± |
 | POST | `/properties/report` | Coverage table under `tmp/reports/solutions/` |
+| POST | `/properties/sweep` | Single-salt property grid versus temperature or mass fraction |
+| POST | `/htc` | Natural-convection HTC for one solution; optional comparison |
+| POST | `/htc/sweep` | Solution HTC grid versus temperature or mass fraction |
 
 ---
 
@@ -57,9 +60,12 @@ already measured.
 
 `POST /properties` returns `SolutionPropertyResultDto`: `waterActivity`,
 `meanIonicActivityCoefficient`, `boilingTemperature`,
-`saturationConcentration`, `boilingSaturation`, `density`, `viscosity`,
-`thermalConductivity`, `heatCapacity`, `surfaceTension`. Transport fields use
-the same ranked multi-model evaluation as the per-property routes.
+`freezeOutConcentration`, `saturationConcentration`, `boilingSaturation`,
+`density`, `viscosity`, `thermalConductivity`, `heatCapacity`,
+`surfaceTension`. Transport fields use the same ranked multi-model evaluation
+as the per-property routes. Activity and transport are evaluated only inside
+the homogeneous liquid window. `freezeOutConcentration` is the ice-limb limit;
+`saturationConcentration` is salt solubility.
 
 ---
 
@@ -77,8 +83,9 @@ the same ranked multi-model evaluation as the per-property routes.
 `GET /salts` returns `SolutionSaltSummaryDto[]`: `formula`, `name`,
 `hasMeasured`, `models`, `properties`. A salt is listed only when
 solution-data has a method coefficient set or a measured property for that
-formula. The full compound catalogue is not the picker source. Mixtures,
-acids, and non-salt solutes are omitted.
+formula, or a confirmed calculation-ready aqueous-phase diagram. The full
+compound catalogue is not the picker source. Mixtures, acids, and non-salt
+solutes are omitted.
 
 ---
 
@@ -93,3 +100,25 @@ mixture rules when every salt has coefficients. Thermal conductivity uses
 Magomedov 1998, or Mohamad 2022 when Magomedov does not cover every salt.
 Activity, boiling, saturation, and surface tension are refused unless a
 matching measurement exists.
+
+## Sweep
+
+`POST /properties/sweep` body: `solute`, `pressurePa`, `axis` (`temperature` or
+`massFraction`), the fixed coordinate, `from`, `to`, `pointCount` (2–100).
+Each `points[]` entry uses the single-state correlation path, even when a
+stored measurement matches that state. Points outside the homogeneous window
+are refused. `measured` carries the stored measurements that match the fixed
+coordinate and lie on the requested axis range, grouped by property. The
+response also carries boiling, freeze-out, saturation, and boiling-saturation
+limits.
+
+## Solution HTC
+
+`POST /htc` takes one salt, mass fraction, bath temperature, pressure, surface
+temperature, geometry, and dimensions. Velocity is 0. Gravity defaults to
+`PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2`. β comes from a central difference of
+density. Optional `comparison` overlays a second solution.
+When the wall is above saturation and a printed Tolubinsky bubble row exists,
+the response also carries nucleate α from \(Nu = 75 K^{0.7} Pr^{-0.2}\).
+`POST /htc/sweep` uses the same axis contract as the property sweep. A refused
+comparison point does not drop the primary series.

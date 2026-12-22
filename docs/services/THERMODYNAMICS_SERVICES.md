@@ -207,6 +207,7 @@ No fluid resolution — accepts pre-resolved transport properties.
 | `reynoldsKinematic(w, L, ν)` | Re = w·L / ν |
 | `prandtl(μ, Cp, λ)` | Pr = μ·Cp / λ |
 | `grashof(T_hot, T_cold, L, ν, g?)` | Gr = g·β·ΔT·L³ / ν²; β = 2/(T_hot+T_cold) |
+| `grashofFromBeta(T_s, T, L, ν, β, g?)` | Same Grashof with a caller-supplied β. Solution HTC uses β from density; gas and catalogue-liquid paths keep the ideal-gas β. |
 | `rayleigh(T_hot, T_cold, L, ν, Pr, g?)` | Ra = Gr · Pr |
 | `htc(Nu, λ, L)` | h = Nu·λ / L  [W/(m²·K)] |
 

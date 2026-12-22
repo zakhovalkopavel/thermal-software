@@ -1,0 +1,48 @@
+import { withoutNulls } from '@/shared/utils/without-nulls';
+import { GEOMETRY_DIMENSIONS } from '../constants/geometry-dimensions.constants';
+import { HTC_UI } from '../constants/htc-ui.constants';
+import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
+import type { HtcDraft } from '../types/htc-draft.type';
+import type { SolutionHtcRequest } from '../types/solution-htc-request.type';
+
+export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo): SolutionHtcRequest {
+  if (!draft.solutionSolute) throw new Error('Select a salt.');
+  if (draft.solutionMassPercent === null) throw new Error('Enter the salt mass percent.');
+  if (draft.values.T_fluid_K === null) throw new Error('Enter the bath temperature.');
+  if (draft.values.T_surface_K === null) throw new Error('Enter the surface temperature.');
+  const missing = geometry.requiredDims.find((key) => draft.dims[key] === null || draft.dims[key] === undefined);
+  if (missing) throw new Error(`Enter dimension ${GEOMETRY_DIMENSIONS[missing]?.label ?? missing}.`);
+  const dimensionKeys = [...geometry.requiredDims, ...(geometry.optionalDims ?? [])];
+  const dimensions = withoutNulls(
+    Object.fromEntries(dimensionKeys.map((key) => [key, draft.dims[key] ?? null])),
+  ) as Record<string, number>;
+  const comparison = draft.comparisonEnabled
+    ? {
+        solute: draft.comparisonSolute,
+        massFraction: (draft.comparisonMassPercent ?? draft.solutionMassPercent) / HTC_UI.massPercentPerFraction,
+        temperatureK: draft.comparisonTemperature_K ?? draft.values.T_fluid_K,
+      }
+    : undefined;
+  const part = draft.partEnabled
+    && draft.partThicknessM !== null
+    && draft.partDiffusivityM2s !== null
+    ? {
+        shape: draft.partShape,
+        thicknessM: draft.partThicknessM,
+        diffusivityM2s: draft.partDiffusivityM2s,
+        ...(draft.partConductivityWmK !== null ? { conductivityWmK: draft.partConductivityWmK } : {}),
+      }
+    : undefined;
+  return {
+    solute: draft.solutionSolute,
+    massFraction: draft.solutionMassPercent / HTC_UI.massPercentPerFraction,
+    temperatureK: draft.values.T_fluid_K,
+    pressurePa: draft.values.P_Pa ?? HTC_UI.defaultPressurePa,
+    T_surface_K: draft.values.T_surface_K,
+    geometry: geometry.key,
+    dimensions,
+    ...(draft.values.g_m_s2 !== null ? { g_m_s2: draft.values.g_m_s2 } : {}),
+    ...(comparison ? { comparison } : {}),
+    ...(part ? { part } : {}),
+  };
+}

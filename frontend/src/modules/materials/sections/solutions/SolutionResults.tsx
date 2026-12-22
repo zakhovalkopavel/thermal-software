@@ -14,15 +14,16 @@ type ResultRow = {
 };
 
 export function SolutionResults({ request, result, salts }: SolutionResultsProps) {
-  const rows: ResultRow[] = SOLUTION_RESULT_PROPERTIES.map(({ key, label }) => {
-    const prediction = result[key] as PropertyPrediction;
-    return {
+  const rows: ResultRow[] = SOLUTION_RESULT_PROPERTIES.flatMap(({ key, label }) => {
+    const prediction = result[key] as PropertyPrediction | undefined;
+    if (!prediction) return [];
+    return [{
       property: label,
       value: prediction.value,
       unit: prediction.unit ?? '',
       flag: prediction.flag,
       detail: prediction.message ?? prediction.confidence ?? '',
-    };
+    }];
   });
   const columns: ResultTableColumn<ResultRow>[] = [
     { key: 'property', label: 'Property' },

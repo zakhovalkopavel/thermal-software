@@ -5,7 +5,15 @@ export const SOLUTIONS_UI = {
   maxSalts: 6,
   massPercentUnit: 'wt%',
   saltPickerHint:
-    'The picker lists salts covered by a solution method or a measured property.',
-  solubilityDisclaimer:
-    'Solubility range and precipitation are not checked. Results assume a homogeneous aqueous solution at the entered composition.',
+    'The picker lists salts covered by a solution method, a measured property, or a confirmed phase diagram.',
+  sweepPointCount: 21,
+  defaultPlotProperty: 'density',
+  calculatedSeriesName: 'Calculated',
+  measuredSeriesName: 'Measured',
+  calculatedSeriesColorIndex: 0,
+  measuredSeriesColorIndex: 1,
+  sweepTemperaturePad_K: 20,
+  sweepMinTemperatureSpan_K: 1,
+  sweepFallbackMassFraction: 0.3,
+  sweepMinMassFractionSpan: 0.01,
 } as const;

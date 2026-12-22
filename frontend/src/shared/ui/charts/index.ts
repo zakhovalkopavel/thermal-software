@@ -8,6 +8,7 @@ export { ScatterChart } from './components/ScatterChart';
 export { CHART_THEME } from './config/chart.theme';
 export { chartFormat } from './mappers/chart.format';
 export type { XYSeries } from './types/xy-series.type';
+export type { XYMarkerPoint } from './types/xy-marker-point.type';
 export type { XYLineChartProps } from './types/xy-line-chart-props.type';
 export type { ChartAxis } from './types/chart-axis.type';
 export type { PlotLine } from './types/plot-line.type';

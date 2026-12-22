@@ -35,7 +35,6 @@ export function SolutionConditionsForm({
       <Typography variant="caption" color="text.secondary">
         {SOLUTIONS_UI.saltPickerHint}
       </Typography>
-      <Alert severity="info">{SOLUTIONS_UI.solubilityDisclaimer}</Alert>
       {rows.map((row, index) => (
         <Stack key={index} spacing={1}>
           <Stack direction="row" spacing={1} alignItems="flex-start">

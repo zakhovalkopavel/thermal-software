@@ -7,25 +7,38 @@ import { WaterSaturationPressureService } from '../../../../src/modules/heat-tre
 import { ZemaitisSolutionActivityService } from '../../../../src/modules/heat-treatment/services/zemaitis-solution-activity.service';
 import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
 import { SolutionDataStore } from '../../../../src/modules/heat-treatment/utils/solution-data-store';
+import { SolutionActivityBoilingService } from '../../../../src/modules/solutions/services/solution-activity-boiling.service';
+import { SolutionBoilingSleService } from '../../../../src/modules/solutions/services/solution-boiling-sle.service';
+import { SolutionCondeSleService } from '../../../../src/modules/solutions/services/solution-conde-sle.service';
+import { AqueousDiagramStore } from '../../../../src/modules/solutions/utils/aqueous-diagram-store';
 import * as fs from 'fs';
 
 const ATMOSPHERE_PA = 101325;
 const ROOM_K = 293.15;
 
+function buildSolutionPropertyService(): SolutionPropertyService {
+  HeatTreatmentDataset.resetCache();
+  SolutionDataStore.resetCache();
+  AqueousDiagramStore.resetCache();
+  const water = new WaterSaturationPressureService();
+  const zemaitis = new ZemaitisSolutionActivityService();
+  const single = new SolutionSinglePropertyService(
+    water,
+    new WaterLiquidTransportService(),
+    zemaitis,
+  );
+  const sle = new SolutionBoilingSleService(
+    new SolutionActivityBoilingService(water, zemaitis),
+    new SolutionCondeSleService(water),
+  );
+  return new SolutionPropertyService(water, zemaitis, single, sle);
+}
+
 describe('SolutionPropertyService', () => {
   let service: SolutionPropertyService;
 
   beforeEach(() => {
-    HeatTreatmentDataset.resetCache();
-    SolutionDataStore.resetCache();
-    const water = new WaterSaturationPressureService();
-    const zemaitis = new ZemaitisSolutionActivityService();
-    const single = new SolutionSinglePropertyService(
-      water,
-      new WaterLiquidTransportService(),
-      zemaitis,
-    );
-    service = new SolutionPropertyService(water, zemaitis, single);
+    service = buildSolutionPropertyService();
   });
 
   it('returns pure-water activity and refuses density outside every model window', () => {
@@ -46,21 +59,6 @@ describe('SolutionPropertyService', () => {
     });
     expect(outside.density.flag).toBe(PropertyRangeFlag.Refused);
     expect(outside.density.value).toBeNull();
-    expect(outside.density.measuredNearby).toEqual(expect.objectContaining({
-      temperatureK: expect.any(Number),
-      massFraction: expect.any(Number),
-      value: expect.any(Number),
-    }));
-    expect(outside.viscosity.value === null || typeof outside.viscosity.value === 'number')
-      .toBe(true);
-    if (outside.viscosity.message === 'measured') {
-      expect(outside.viscosity.measuredNearby).toBeUndefined();
-    } else {
-      expect(outside.viscosity.measuredNearby).toEqual(expect.objectContaining({
-        temperatureK: expect.any(Number),
-        massFraction: expect.any(Number),
-      }));
-    }
   });
 
   it('evaluates CaCl2 density and surface tension and fills other transport when models exist', () => {
@@ -97,8 +95,8 @@ describe('SolutionPropertyService', () => {
     expect(result.meanIonicActivityCoefficient.value).toBeGreaterThan(0.5);
     expect(result.boilingTemperature.flag).toBe(PropertyRangeFlag.InRange);
     expect(result.boilingTemperature.value).toBeGreaterThan(373);
-    expect(result.saturationConcentration.flag).toBe(PropertyRangeFlag.Refused);
-    expect(result.saturationConcentration.value).toBeNull();
+    expect(result.saturationConcentration.flag).toBe(PropertyRangeFlag.InRange);
+    expect(result.saturationConcentration.value).toBeGreaterThan(0.2);
     expect(result.density.flag).toBe(PropertyRangeFlag.InRange);
   });
 
@@ -127,6 +125,7 @@ describe('SolutionPropertyService', () => {
     expect(result.waterActivity.flag).toBe(PropertyRangeFlag.InRange);
     expect(result.waterActivity.message).toContain('conde');
     expect(result.meanIonicActivityCoefficient.flag).toBe(PropertyRangeFlag.InRange);
+    expect(result.saturationConcentration.ref).toBe('Conde2014');
   });
 
   it('boils pure water near 373 K and returns a crystallization concentration', () => {

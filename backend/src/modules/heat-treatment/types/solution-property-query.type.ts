@@ -6,4 +6,6 @@ export type SolutionPropertyQuery = {
   massFraction: number;
   temperatureK: number;
   pressurePa: number;
+  /** When false, keep the correlation even if a stored measurement matches. */
+  preferMeasured?: boolean;
 };

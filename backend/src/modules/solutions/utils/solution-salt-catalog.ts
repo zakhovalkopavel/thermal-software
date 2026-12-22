@@ -9,6 +9,7 @@ import { SolutionDataStore } from '../../heat-treatment/utils/solution-data-stor
 import { SOLUTION_SALT_CATALOG } from '../constants/solution-salt-catalog.constants';
 import { SolutionDataIndex } from '../types/solution-data-index.type';
 import { SolutionSaltSummary } from '../types/solution-salt-summary.type';
+import { AqueousDiagramStore } from './aqueous-diagram-store';
 
 type Coverage = {
   measured: Set<string>;
@@ -17,7 +18,8 @@ type Coverage = {
 };
 
 /**
- * Aqueous salts covered by a solution-data method or a measured property.
+ * Aqueous salts covered by a solution-data method, a measured property,
+ * or a confirmed calculation-ready diagram.
  * The compound-data catalogue is used only to name and classify those salts.
  */
 export class SolutionSaltCatalog {
@@ -38,6 +40,7 @@ export class SolutionSaltCatalog {
     SolutionSaltCatalog.cache = undefined;
     SolutionSaltCatalog.inorganicNames = undefined;
     SolutionSaltCatalog.organicFormulas = undefined;
+    AqueousDiagramStore.resetCache();
   }
 
   private static build(): SolutionSaltSummary[] {
@@ -79,6 +82,13 @@ export class SolutionSaltCatalog {
       const row = SolutionSaltCatalog.ensure(map, formula);
       row.models.add('wang-anderko-2012');
       row.properties.add('thermalConductivity');
+    }
+    for (const formula of AqueousDiagramStore.listReadyFormulas()) {
+      const row = SolutionSaltCatalog.ensure(map, formula);
+      row.models.add('aqueous-phase-diagram');
+      row.properties.add('boilingTemperature');
+      row.properties.add('saturationConcentration');
+      row.properties.add('freezeOutConcentration');
     }
     return map;
   }

@@ -29,11 +29,13 @@ describe('SolutionSaltCatalog', () => {
     expect(SolutionSaltCatalog.has('Sucrose')).toBe(false);
   });
 
-  it('requires method or measured coverage on every row', () => {
+  it('requires method, measured, or confirmed-diagram coverage on every row', () => {
     for (const row of SolutionSaltCatalog.list()) {
       expect(row.hasMeasured || row.models.length > 0).toBe(true);
       expect(row.properties.length).toBeGreaterThan(0);
     }
+    expect(SolutionSaltCatalog.list().some((row) => row.models.includes('aqueous-phase-diagram')))
+      .toBe(true);
     const nacl = SolutionSaltCatalog.list().find((row) => row.formula === 'NaCl');
     expect(nacl?.hasMeasured).toBe(true);
     expect(nacl?.models.length).toBeGreaterThan(0);

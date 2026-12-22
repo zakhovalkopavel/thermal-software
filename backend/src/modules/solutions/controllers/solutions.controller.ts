@@ -11,7 +11,15 @@ import { SolutionSinglePropertyService } from '../../heat-treatment/services/sol
 import { SolutionMixtureQueryDto } from '../dto/solution-mixture-query.dto';
 import { SolutionMixtureResultDto } from '../dto/solution-mixture-result.dto';
 import { SolutionSaltSummaryDto } from '../dto/solution-salt-summary.dto';
+import { SolutionHtcQueryDto } from '../dto/solution-htc-query.dto';
+import { SolutionHtcResultDto } from '../dto/solution-htc-result.dto';
+import { SolutionHtcSweepQueryDto } from '../dto/solution-htc-sweep-query.dto';
+import { SolutionHtcSweepResultDto } from '../dto/solution-htc-sweep-result.dto';
+import { SolutionPropertySweepQueryDto } from '../dto/solution-property-sweep-query.dto';
+import { SolutionPropertySweepResultDto } from '../dto/solution-property-sweep-result.dto';
+import { SolutionHtcService } from '../services/solution-htc.service';
 import { SolutionMixturePropertyService } from '../services/solution-mixture-property.service';
+import { SolutionPropertySweepService } from '../services/solution-property-sweep.service';
 import { SolutionSaltCatalogService } from '../services/solution-salt-catalog.service';
 
 @ApiTags('solutions')
@@ -23,6 +31,8 @@ export class SolutionsController {
     private readonly propertyReport: SolutionPropertyReportService,
     private readonly salts: SolutionSaltCatalogService,
     private readonly mixtures: SolutionMixturePropertyService,
+    private readonly sweep: SolutionPropertySweepService,
+    private readonly htc: SolutionHtcService,
   ) {}
 
   @Get('salts')
@@ -40,6 +50,27 @@ export class SolutionsController {
   @ApiOkResponse({ type: SolutionPropertyResultDto })
   predict(@Body() query: SolutionPropertyQueryDto): SolutionPropertyResultDto {
     return this.properties.predict(query);
+  }
+
+  @Post('properties/sweep')
+  @ApiOperation({ summary: 'Single-salt property sweep versus temperature or mass fraction' })
+  @ApiOkResponse({ type: SolutionPropertySweepResultDto })
+  propertySweep(@Body() query: SolutionPropertySweepQueryDto): SolutionPropertySweepResultDto {
+    return this.sweep.sweep(query);
+  }
+
+  @Post('htc')
+  @ApiOperation({ summary: 'Natural-convection HTC for one solution, with optional comparison' })
+  @ApiOkResponse({ type: SolutionHtcResultDto })
+  solutionHtc(@Body() query: SolutionHtcQueryDto): SolutionHtcResultDto {
+    return this.htc.evaluate(query);
+  }
+
+  @Post('htc/sweep')
+  @ApiOperation({ summary: 'Solution HTC sweep versus temperature or mass fraction' })
+  @ApiOkResponse({ type: SolutionHtcSweepResultDto })
+  solutionHtcSweep(@Body() query: SolutionHtcSweepQueryDto): SolutionHtcSweepResultDto {
+    return this.htc.sweep(query);
   }
 
   @Post('properties/mixture')

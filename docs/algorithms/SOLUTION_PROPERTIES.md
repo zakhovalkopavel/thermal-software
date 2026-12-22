@@ -19,8 +19,9 @@ concentration (`null` when none exist). `measuredNearby` is omitted when
 `/api/v1/heat-treatment`
 ([`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md)).
 
-`GET /api/v1/solutions/salts` lists only salts that a method covers or that
-have a measured property. `POST /api/v1/solutions/properties/mixture` takes
+`GET /api/v1/solutions/salts` lists salts that a method covers, that have a
+measured property, or that have a confirmed calculation-ready diagram.
+`POST /api/v1/solutions/properties/mixture` takes
 two or more of those salts. Matching mixture measurements are returned first.
 Otherwise Laliberté 2009 evaluates density, viscosity, and heat capacity when
 every salt has coefficients, and thermal conductivity uses Magomedov 1998, or
@@ -38,15 +39,21 @@ id (see below).
    Zemaitis is a water-activity method, not a separate result field.
    \(T_c\) and pure-water \(P_{\mathrm{sat}}\) come from
    `CompoundPropertyResolver.vaporPressure`.
-2. **Boiling point.** `brentq` on
-   \(a_w(\xi, T)\,P_{\mathrm{sat}}(T) - P\) with the same a_w source as step 1,
-   inside the published water temperature window.
-3. **Saturation.** Invert the upper envelope of the Conde crystallization
-   polynomials (the solid reached first on cooling), starting where that
-   envelope meets the ice line. A temperature with no root is refused.
+2. **Boiling point.** LiCl and CaCl₂ keep the Conde / activity root
+   \(a_w(\xi, T)\,P_{\mathrm{sat}}(T) - P\). Every other confirmed salt uses
+   the stored boiling fit at atmospheric pressure. Other pressures keep the
+   activity root when that path is in range. KN₃ and unconfirmed salts refuse.
+3. **Saturation and freeze-out.** LiCl and CaCl₂ invert Conde. Other confirmed
+   salts invert the stored freezing path: ice-limb freeze-out below the
+   eutectic, salt/hydrate \(w_\mathrm{sat}(T)\) at or above it. MgCl₂ ice-limb
+   evaluation refuses until the confirmed file is repaired.
 4. **Saturation at boiling.** `brentq` on
    \(w_{\mathrm{sat}}(T_b(w, P)) - w\). No root is reported as crystallisation
    before boiling.
+   Transport, activity, sweeps, and solution HTC run only inside that
+   homogeneous window and at or below boiling. A property sweep plots the
+   correlation on the grid and the stored measurements of that slice as
+   unconnected points. A measured-point tooltip shows the literature `ref`.
 5. **Transport.** Ranked multi-model evaluation (same as the per-property
    endpoints). First model that covers the solute and returns an in-range
    value wins.
@@ -140,7 +147,11 @@ coefficients.
 
 | Piece | Path |
 |---|---|
-| Bundle orchestration | `services/solution-property.service.ts` |
+| Bundle orchestration | `heat-treatment/services/solution-property.service.ts` |
+| Boiling / SLE / freeze-out | `solutions/services/solution-boiling-sle.service.ts` |
+| Diagram store and curve fits | `solutions/utils/aqueous-diagram-store.ts`, `aqueous-curve.ts` |
+| Property and HTC sweeps | `solutions/services/solution-property-sweep.service.ts`, `solution-sweep-measurements.ts`, `solution-htc.service.ts` |
+| β from density | `solutions/utils/density-expansion.util.ts` |
 | Per-property + model select | `services/solution-single-property.service.ts`, `constants/solution-property-models.constants.ts` |
 | Model dispatch | `utils/solution-*-model-evaluate.ts`, `utils/solution-property-model-evaluate.ts` |
 | Zemaitis activity | `services/zemaitis-solution-activity.service.ts`, `utils/solution-data-store.ts`, `utils/{bromley,meissner,pitzer,chen}-activity.ts` |

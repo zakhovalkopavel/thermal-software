@@ -13,6 +13,7 @@ export type SolutionPropertyResult = {
   waterActivity: PropertyPrediction;
   meanIonicActivityCoefficient: PropertyPrediction;
   boilingTemperature: PropertyPrediction;
+  freezeOutConcentration: PropertyPrediction;
   saturationConcentration: PropertyPrediction;
   boilingSaturation: PropertyPrediction;
   density: PropertyPrediction;

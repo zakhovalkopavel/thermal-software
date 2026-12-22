@@ -1,0 +1,63 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsEnum, IsNumber, IsOptional, IsString, Min, ValidateNested,
+} from 'class-validator';
+import { FlowGeometry } from '../../thermodynamics/enums/flow-geometry.enum';
+import { GeometryDimsDto } from '../../thermodynamics/dto/geometry/geometry-dims.dto';
+import { SolutionHtcComparisonDto } from './solution-htc-comparison.dto';
+import { SolutionHtcPartDto } from './solution-htc-part.dto';
+
+/** Natural-convection HTC for one aqueous solution. Velocity is 0. */
+export class SolutionHtcQueryDto {
+  @ApiProperty({ example: 'NaCl' })
+  @IsString()
+  solute!: string;
+
+  @ApiProperty({ example: 0.1 })
+  @IsNumber()
+  @Min(0)
+  massFraction!: number;
+
+  @ApiProperty({ example: 293.15 })
+  @IsNumber()
+  @Min(0)
+  temperatureK!: number;
+
+  @ApiProperty({ example: 101325 })
+  @IsNumber()
+  @Min(0)
+  pressurePa!: number;
+
+  @ApiProperty({ example: 313.15 })
+  @IsNumber()
+  @Min(0)
+  T_surface_K!: number;
+
+  @ApiProperty({ enum: FlowGeometry, example: FlowGeometry.VERTICAL_PLATE })
+  @IsEnum(FlowGeometry)
+  geometry!: FlowGeometry;
+
+  @ApiProperty({ type: GeometryDimsDto })
+  @ValidateNested()
+  @Type(() => GeometryDimsDto)
+  dimensions!: GeometryDimsDto;
+
+  @ApiPropertyOptional({ example: 9.80665 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  g_m_s2?: number;
+
+  @ApiPropertyOptional({ type: SolutionHtcComparisonDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SolutionHtcComparisonDto)
+  comparison?: SolutionHtcComparisonDto;
+
+  @ApiPropertyOptional({ type: SolutionHtcPartDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SolutionHtcPartDto)
+  part?: SolutionHtcPartDto;
+}

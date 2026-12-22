@@ -9,6 +9,11 @@ export const HTC_FIELDS = {
     { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, helperText: 'Needed for Gr and Ra' },
     { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: '0 = natural convection' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  /** Solution mode: bath / wall temperatures only. Velocity stays 0. */
+  solutionMain: [
+    { key: 'T_fluid_K', label: 'Bath temperature', unit: 'K', min: 1, required: true },
+    { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, required: true, helperText: 'Needed for Gr, Ra, and nucleate boiling' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
   /** Main fields when geometry is condensation_* — T_fluid is T_sat by default. */
   condensationMain: [
     {

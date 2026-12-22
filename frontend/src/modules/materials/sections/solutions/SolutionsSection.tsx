@@ -5,6 +5,7 @@ import { useSolutionProperties } from './hooks/useSolutionProperties';
 import { useSolutionSalts } from './hooks/useSolutionSalts';
 import { solutionRequestFromForm } from './mappers/solution-request.mapper';
 import { SolutionConditionsForm } from './SolutionConditionsForm';
+import { SolutionPropertyPlots } from './SolutionPropertyPlots';
 import { SolutionResults } from './SolutionResults';
 import type { SolutionCalculateRequest } from './types/solution-calculate-request.type';
 import type { SolutionSaltRow } from './types/solution-salt-row.type';
@@ -32,7 +33,7 @@ export function SolutionsSection() {
   return (
     <CalculatorPage
       title="Aqueous solutions"
-      description="One or more salts in water. The salt list is limited to solutes covered by a method or a measured property. Solubility and precipitation are not verified."
+      description="One or more salts in water. Single-salt results stay inside the homogeneous liquid window set by freeze-out, salt saturation, and boiling."
       inputsWidth="wide"
       inputs={
         <SolutionConditionsForm
@@ -55,7 +56,12 @@ export function SolutionsSection() {
           hasResult={Boolean(request && result.data)}
         >
           {request && result.data && (
-            <SolutionResults request={request} result={result.data} salts={salts.data ?? []} />
+            <>
+              <SolutionResults request={request} result={result.data} salts={salts.data ?? []} />
+              {request.kind === 'single' && (
+                <SolutionPropertyPlots request={request} result={result.data} />
+              )}
+            </>
           )}
         </ResultPanel>
       }

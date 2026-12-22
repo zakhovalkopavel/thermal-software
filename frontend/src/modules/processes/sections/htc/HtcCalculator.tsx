@@ -6,16 +6,21 @@ import type { CompoundSelection } from '../../../materials';
 import { AdvancedFields } from '../../components/AdvancedFields';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { HtcResults } from './HtcResults';
+import { SolutionHtcResults } from './SolutionHtcResults';
 import { CONDENSATION_GEOMETRIES } from './constants/condensation-geometries.constants';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
+import { HTC_UI } from './constants/htc-ui.constants';
 import { useCorrelations } from './hooks/useCorrelations';
 import { useDimensionless } from './hooks/useDimensionless';
+import { useSolutionHtc, useSolutionSalts } from './hooks/useSolutionHtc';
 import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
 import { toValidityText } from './mappers/correlation-validity-text.mapper';
 import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import { toSolutionHtcRequest } from './mappers/solution-htc-request.mapper';
+import type { SolutionHtcRequest } from './types/solution-htc-request.type';
 import type { CondensationFilmKey } from './types/condensation-film-key.type';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
 import type { FluidMode } from './types/fluid-mode.type';
@@ -28,10 +33,14 @@ export function HtcCalculator() {
   const correlations = useCorrelations();
   const flowModes = useFlowModes();
   const gasList = useGasList();
+  const salts = useSolutionSalts();
   const [draft, setDraft] = useState<HtcDraft>(HTC_DEFAULTS.draft);
   const [input, setInput] = useState<DimensionlessInput | null>(null);
+  const [solutionInput, setSolutionInput] = useState<SolutionHtcRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const htc = useDimensionless(input);
+  const solutionHtc = useSolutionHtc(solutionInput);
+  const solutionMode = draft.fluidMode === 'solution';
 
   const geometry = geometries.data?.find((item) => item.key === draft.geometry);
   const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
@@ -40,7 +49,11 @@ export function HtcCalculator() {
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
   const applicable = useMemo(() => correlationList.filter((item) => item.geometry.includes(draft.geometry)), [correlationList, draft.geometry]);
   const preferred = applicable.find((item) => item.name === draft.preferredCorrelation);
-  const mainFields = condensationGeometry ? HTC_FIELDS.condensationMain : HTC_FIELDS.main;
+  const mainFields = condensationGeometry
+    ? HTC_FIELDS.condensationMain
+    : solutionMode
+      ? HTC_FIELDS.solutionMain
+      : HTC_FIELDS.main;
 
   const patch = (next: Partial<HtcDraft>) => setDraft((previous) => ({ ...previous, ...next }));
   const setValue = (key: HtcFieldKey, value: number | null) => setDraft((previous) => ({ ...previous, values: { ...previous.values, [key]: value } }));
@@ -59,7 +72,13 @@ export function HtcCalculator() {
   const calculate = () => {
     if (!geometry) return;
     try {
-      setInput(toDimensionlessInput(draft, geometry));
+      if (draft.fluidMode === 'solution') {
+        setSolutionInput(toSolutionHtcRequest(draft, geometry));
+        setInput(null);
+      } else {
+        setInput(toDimensionlessInput(draft, geometry));
+        setSolutionInput(null);
+      }
       setFormError(null);
     } catch (error) {
       setFormError((error as Error).message);
@@ -106,13 +125,157 @@ export function HtcCalculator() {
               exclusive
               size="small"
               value={draft.fluidMode}
-              onChange={(_, mode: FluidMode | null) => mode && patch({ fluidMode: mode })}
+              onChange={(_, mode: FluidMode | null) => {
+                if (!mode) return;
+                if (mode === 'solution') {
+                  setDraft((previous) => ({
+                    ...previous,
+                    fluidMode: mode,
+                    geometry: 'vertical_plate',
+                    dims: { ...previous.dims, b: previous.dims.b ?? HTC_UI.solutionPlateHeight_m },
+                    values: {
+                      ...previous.values,
+                      T_fluid_K: HTC_UI.solutionBath_K,
+                      T_surface_K: HTC_UI.solutionSurface_K,
+                      w_m_s: 0,
+                    },
+                  }));
+                  return;
+                }
+                patch({ fluidMode: mode });
+              }}
             >
               <ToggleButton value="named">Single gas</ToggleButton>
               <ToggleButton value="mixture">Mixture</ToggleButton>
               <ToggleButton value="liquid">Liquid</ToggleButton>
+              <ToggleButton value="solution">Solution</ToggleButton>
             </ToggleButtonGroup>
-            {draft.fluidMode === 'named' ? (
+            {draft.fluidMode === 'solution' ? (
+              <Stack spacing={1}>
+                <TextField
+                  select
+                  size="small"
+                  fullWidth
+                  label="Salt"
+                  value={draft.solutionSolute}
+                  onChange={(event) => patch({ solutionSolute: event.target.value })}
+                >
+                  {(salts.data ?? []).map((salt) => (
+                    <MenuItem key={salt.formula} value={salt.formula}>
+                      {salt.formula} — {salt.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
+                <TextField
+                  size="small"
+                  type="number"
+                  label="Mass percent"
+                  value={draft.solutionMassPercent ?? ''}
+                  onChange={(event) =>
+                    patch({ solutionMassPercent: event.target.value === '' ? null : Number(event.target.value) })
+                  }
+                />
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={draft.comparisonEnabled}
+                      onChange={(event) => patch({ comparisonEnabled: event.target.checked })}
+                    />
+                  }
+                  label="Compare a second solution"
+                />
+                {draft.comparisonEnabled && (
+                  <>
+                    <TextField
+                      select
+                      size="small"
+                      fullWidth
+                      label="Comparison salt"
+                      value={draft.comparisonSolute}
+                      onChange={(event) => patch({ comparisonSolute: event.target.value })}
+                    >
+                      {(salts.data ?? []).map((salt) => (
+                        <MenuItem key={salt.formula} value={salt.formula}>
+                          {salt.formula} — {salt.name}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                    <TextField
+                      size="small"
+                      type="number"
+                      label="Comparison mass percent"
+                      value={draft.comparisonMassPercent ?? ''}
+                      onChange={(event) =>
+                        patch({
+                          comparisonMassPercent: event.target.value === '' ? null : Number(event.target.value),
+                        })
+                      }
+                    />
+                  </>
+                )}
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={draft.partEnabled}
+                      onChange={(event) => patch({ partEnabled: event.target.checked })}
+                    />
+                  }
+                  label="Kobasko nucleate-boiling duration"
+                />
+                {draft.partEnabled && (
+                  <>
+                    <TextField
+                      select
+                      size="small"
+                      fullWidth
+                      label="Part shape"
+                      value={draft.partShape}
+                      onChange={(event) => patch({ partShape: event.target.value })}
+                    >
+                      {HTC_UI.solutionPartShapes.map((shape) => (
+                        <MenuItem key={shape.value} value={shape.value}>
+                          {shape.label}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                    <TextField
+                      size="small"
+                      type="number"
+                      label="Part thickness D"
+                      value={draft.partThicknessM ?? ''}
+                      onChange={(event) =>
+                        patch({ partThicknessM: event.target.value === '' ? null : Number(event.target.value) })
+                      }
+                      helperText="m; cylinder diameter"
+                    />
+                    <TextField
+                      size="small"
+                      type="number"
+                      label="Part diffusivity a"
+                      value={draft.partDiffusivityM2s ?? ''}
+                      onChange={(event) =>
+                        patch({
+                          partDiffusivityM2s: event.target.value === '' ? null : Number(event.target.value),
+                        })
+                      }
+                      helperText="m²/s"
+                    />
+                    <TextField
+                      size="small"
+                      type="number"
+                      label="Part conductivity λ"
+                      value={draft.partConductivityWmK ?? ''}
+                      onChange={(event) =>
+                        patch({
+                          partConductivityWmK: event.target.value === '' ? null : Number(event.target.value),
+                        })
+                      }
+                      helperText="W/(m·K), needed for Bi"
+                    />
+                  </>
+                )}
+              </Stack>
+            ) : draft.fluidMode === 'named' ? (
               <TextField select size="small" fullWidth label="Gas" value={gasSpecies.includes(draft.fluid) ? draft.fluid : ''} onChange={(event) => patch({ fluid: event.target.value })}>
                 {gasSpecies.map((key) => (
                   <MenuItem key={key} value={key}>
@@ -203,13 +366,22 @@ export function HtcCalculator() {
           </AdvancedFields>
           {formError && <Alert severity="warning">{formError}</Alert>}
           <Box>
-            <CalculateButton loading={htc.isFetching} disabled={!geometry} />
+            <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometry} />
           </Box>
         </Stack>
       }
       results={
-        <ResultPanel loading={htc.isLoading} error={htc.error} hasResult={Boolean(htc.data && input)}>
-          {htc.data && input && <HtcResults input={input} result={htc.data} correlations={correlationList} />}
+        <ResultPanel
+          loading={solutionMode ? solutionHtc.isLoading : htc.isLoading}
+          error={solutionMode ? solutionHtc.error : htc.error}
+          hasResult={solutionMode ? Boolean(solutionHtc.data && solutionInput) : Boolean(htc.data && input)}
+        >
+          {solutionMode && solutionHtc.data && solutionInput && (
+            <SolutionHtcResults request={solutionInput} result={solutionHtc.data} />
+          )}
+          {!solutionMode && htc.data && input && (
+            <HtcResults input={input} result={htc.data} correlations={correlationList} />
+          )}
         </ResultPanel>
       }
     />

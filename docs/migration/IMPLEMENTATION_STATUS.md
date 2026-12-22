@@ -431,7 +431,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 
 ### Thermochemical staging from free Tier-1/2 sources (November 2026)
 
-- [x] Sources under `shared/sources/minerals-thermodynamic/` (renamed from `thermodynamic/`; Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh workshops, Nagai ThermoML; USGS symlink)
+- [x] Sources under `shared/sources/minerals-thermodynamic/` with working copies in `tmp/sources/thermodynamic/<group>/` (Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh, Nagai; USGS PDF + OCR)
 - [x] Processed root `shared/processed/minerals-thermodynamic/` (renamed from `thermodynamic-staging/`) holds **`index.json` only** at root + per-source subfolders
 - [x] **Universal contract:** every extracted source → `phases.json` only (calculable numbers + `ref` + `convention` + per-phase `status`); texts/OCR/raw in tmp — [`THERMOCHEMICAL_STAGING_SPEC.md`](../scripts/THERMOCHEMICAL_STAGING_SPEC.md)
 - [x] Extractor `make thermodynamic-staging-extract` → HP633, Abdul, Robie, Koroleva, Malan, Watanabe, Jung Table 1, Nagai, Pankratz oxides, Mao scope
@@ -439,9 +439,9 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Modal Surya OCR helpers: `thermodynamic-staging-ocr-jung` / `-pankratz` / `-mao` ([`16-thermodynamic-staging.mk`](../../scripts/make.d/16-thermodynamic-staging.mk))
 - [x] Melt OCR catalog + runner: `ocr_jobs.py` + `thermodynamic_staging_ocr_run.py`; `make thermodynamic-staging-ocr-melt` / `-ocr-job` / `-ocr-yazhenskikh` / `-ocr-malan` / `-ocr-mao-papers` (skip existing dumps; Mao Papers I–V from `shared/sources/minerals-thermodynamic/mao-papers/`)
 - [x] RefKeys `HollandPowell2011` … `Nagai2009`
-- [x] Mao 2006 CAS paper (`mao-papers/Mao_2606.pdf`) + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR dumps remain tmp `mao-2006-cas/`)
+- [x] Mao 2006 CAS paper (`mao-papers/Mao_2606.pdf`) + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR dumps under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`)
 - [x] `mao-2005/` removed from processed (kappa thesis has no usable coeffs); only `mao-2006/` staged
-- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/reports/python/minerals-thermodynamic/`)
+- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/<source>/`)
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
 - [x] Koroleva 2017 Modal Surya OCR (10 pp) + `koroleva_parse.py` → silicate/borate Tables 1–2 + regression eqs (6)(7)(10)(11) in `koroleva-2017/phases.json`
 - [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); `page-ocr` AI engines = final dataset OCR (Surya default; **Chandra preferred for Russian**; MinerU / Qwen optional) — linked from CONVENTIONS / AGENTS / staging specs
@@ -483,13 +483,13 @@ Plan: binary liquidus uses stroke anchors and fitted spans by default, one fit p
 ### Heat-treatment data (December 2026)
 
 Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
-- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR + `make heat-treatment-build` (RefKeys 86–90)
+- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR under `tmp/sources/<topic>/<group>/OCR/<source-id>/` + `make heat-treatment-build` (RefKeys 86–90)
 - ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
-- ❌ Digitised solubility/boiling curves (binary configs started); CCT; inverse HTC; original high-T Pitzer papers (U1)
+- ❌ CCT; inverse HTC; original high-T Pitzer papers (U1)
 - ✅ A1 Conde ρ/σ plus SLE/VLE for LiCl/CaCl₂; Zemaitis γ± + 1–1 a_w/boiling via compound-data → solution-data (D10)
-- ✅ Solutions API `/api/v1/solutions/properties…` + `GET /salts` (method or measured coverage) + mixture Laliberté ρ/η/cp and Magomedov/Mohamad λ; optional `model` (400 if unavailable) + ranked defaults; property objects always present (`value: null` if refused); matching measurements override default calculation; `measuredNearby` is the single closest T+ξ point and is omitted when `value` is measured; bundle `waterActivity` only (Zemaitis is a method, not a second a_w field) — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md)
+- ✅ Solutions API: Conde SLE for LiCl/CaCl₂, diagram boiling/freeze-out/saturation, window refusals, property sweeps (calculated grid + measured points with ref tooltip), solution HTC (β from density, `STANDARD_GRAVITY_M_S2`), Tolubinsky α and Kobasko duration — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md)
 - ✅ B1/B2 boiling-window constants → `quenchant-model-parameter` (nucleate exponent + water (4-11), CHF `k` + water `q_cr1`, film β/Bromley/radiation-cessation, Labuntsov `β_*`); G6/D7 closed; U9 originals still open
-- ✅ B7 Fig.1 → `q_cr1_concentration` (digitised NaCl/LiCl vs density, `KobaskoIq2Salt`); B8 Table V → `ms_carbon` (`Kobasko2022Powder`); G7/D8 closed
+- ✅ B7 Fig.1 → `q_cr1_concentration`; B8 Table V → `ms_carbon`; G7/D8 closed. HTC algorithm docs recover Tolubinsky–Kobasko α from Nu and use display equations plus subscript symbols
 - ✅ Zemaitis OCR/datasets + runtime via compound-data → `solution-data/`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md), [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md))
 - ✅ A3 MgCl₂/CaCl₂ special points + saturated boiling ends → `solution-phase-equilibrium`; compound-centric `solution-data/` via `make solution-data-build` (experimental + model links; `solutionData` on compound-data, skip valid links) — [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)
 - ✅ A3 handbook figure index and analysis of the approved water–salt systems and the remaining handbook systems; CaCl₂ plates are Figs. 49–51, Fig. 48 is the MgCl₂ closed-volume diagram, and the MgCl₂ 6H₂O–4H₂O point is 116.7 °C; `make apd-crop` writes plate crops, configs, and Water–salt review drafts named as the system, such as `NaCl-H2O`; a saved crop is cut again when its caption is another figure, its printed salt is another formula, or a top or bottom frame line is missing; overlapping split ink pieces of one plate (e.g. KNO₂ Fig. 376) are merged into one crop box and again in `detect_frame` so extract can fit all four edges; a caption-matched atmospheric plate is kept even when a same-salt closed-volume sibling scores higher on OCR (e.g. KNO₃ Fig. 390 vs Fig. 391); a band OCR misread of CaCl₂ Fig. 51 as "54" is replaced by the BaCl₂-named frame on p. 27; a rewritten crop refreshes the Analyze render cache and replaces a size-mismatched overlay; opening a crop draft shows the diagram crop before axes exist; Analyze keeps the crop and rebuilds axes, frame, and curve seeds from it before extract, clearing prior draft curves; a flat ice liquidus still seeds when horizontal travel is long enough (Na₂CO₃); freezing and boiling seeds end where those strokes meet; a pointer contact is a seed junction only when the stroke turns there

@@ -26,6 +26,10 @@ mixtures are not supported for liquid.
 Solid Cp / λ live under [`SOLID_PROPERTIES_API_SPEC.md`](./SOLID_PROPERTIES_API_SPEC.md)
 (`/thermodynamics/solid/*`).
 
+**Aqueous solutions are not a thermodynamics fluid identity.** Do not add a salt
+or mass fraction to `DimensionlessInputDto`. Solution natural-convection HTC is
+`POST /api/v1/solutions/htc` ([`SOLUTIONS_API_SPEC.md`](./SOLUTIONS_API_SPEC.md)).
+
 
 ### Single source of truth for named fluids
 

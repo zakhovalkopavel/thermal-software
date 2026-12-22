@@ -1,1 +1,1 @@
-export type FluidMode = 'named' | 'mixture' | 'liquid';
+export type FluidMode = 'named' | 'mixture' | 'liquid' | 'solution';

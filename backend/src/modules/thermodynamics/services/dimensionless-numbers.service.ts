@@ -48,6 +48,21 @@ export class DimensionlessNumbersService {
     return g * beta * Math.abs(T_hot_K - T_cold_K) * Math.pow(L, 3) / (nu * nu);
   }
 
+  /**
+   * Gr = g·β·|T_s − T|·L³ / ν² with a caller-supplied volumetric expansion β [1/K].
+   * Used by the solution HTC path; gas and catalogue-liquid Grashof stay on `grashof`.
+   */
+  grashofFromBeta(
+    T_surface_K: number,
+    T_fluid_K: number,
+    L: number,
+    nu: number,
+    beta: number,
+    g = PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2,
+  ): number {
+    return g * beta * Math.abs(T_surface_K - T_fluid_K) * Math.pow(L, 3) / (nu * nu);
+  }
+
   /** Ra = Gr · Pr */
   rayleigh(T_hot_K: number, T_cold_K: number, L: number, nu: number, Pr: number, g = PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2): number {
     return this.grashof(T_hot_K, T_cold_K, L, nu, g) * Pr;
