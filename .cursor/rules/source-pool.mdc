@@ -1,0 +1,19 @@
+---
+description: Normalized tmp/sources layout and literature filenames for new sources and scripts
+globs: python/**/*.py,python/tests/**/*.py,scripts/make.d/**,docs/scripts/**,docs/plans/**,docs/SOURCE_POOL_ORGANIZATION.md,shared/references/**,Makefile,compose.yml
+alwaysApply: false
+---
+
+# Source pool
+
+Follow [`docs/SOURCE_POOL_ORGANIZATION.md`](../../docs/SOURCE_POOL_ORGANIZATION.md).
+
+- Put each literature original in `tmp/sources/<topic>/<group>/`.
+- Name papers, books, and scans `Title (Author1, Author2, Author3 Year).ext` with at most the first three family names, one space before `(`, and a space before the year.
+- Name patents `patent_number_short_name.ext`.
+- Keep OCR dumps beside the originals as `OCR/<source-id>/`.
+- Resolve paths in one domain `paths.py`; quote Make paths that contain spaces or parentheses.
+- Cite authors, title, and year in plans and `RefKey`s. Record local filenames only in untracked `tmp/source_pool_register.md`.
+- Leave NASA, PubChem, metal-data, bainite, OCR dump files, and shared legacy NSRDS names unchanged.
+
+Example: `Slag Atlas (Allibert, Gaye 1995).pdf` under `tmp/sources/compound-data/slag-atlas/`.

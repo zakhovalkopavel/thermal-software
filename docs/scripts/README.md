@@ -2,6 +2,9 @@
 
 This directory contains documentation for Python processing scripts.
 
+Literature working copies, OCR dumps, and filename rules:
+[`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md).
+
 ---
 
 ## 🔬 NASA Thermodynamic Parser

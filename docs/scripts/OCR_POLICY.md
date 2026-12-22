@@ -1,7 +1,7 @@
 # OCR policy (mandatory)
 
 **Status:** Mandatory for all PDF / scanned-source extraction.  
-**Related:** [`page-ocr`](../SHARED_LIBRARIES_SUBMODULES.md), staging specs under `docs/scripts/`.
+**Related:** [`page-ocr`](../SHARED_LIBRARIES_SUBMODULES.md), [`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md), staging specs under `docs/scripts/`.
 
 Batch dumps for host domain scripts go through **`page_ocr.dump_pages`**
 (`vendor/page-ocr/src/page_ocr/page_dump.py`): write `OCR/<source-id>/page-NNNN.txt` +

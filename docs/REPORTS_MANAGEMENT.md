@@ -32,8 +32,13 @@ a test or a doc depends on it, it belongs somewhere else. Do not put that scratc
 | One-off scratch scripts, experiments, personal notes          | `tmp/` (any folder outside `tmp/reports/`)   |
 | Code used by the application, make targets or tests           | `backend/src/`, `python/src/`, `scripts/`    |
 | Specs, decisions, documentation                               | `docs/`                                      |
-| Source documents (PDFs, books, papers)                        | `shared/sources/`                            |
+| Source documents the repository ships                         | `shared/sources/`                            |
+| Local literature working copies, OCR dumps, and derived JSON  | `tmp/sources/<topic>/<group>/` ([`SOURCE_POOL_ORGANIZATION.md`](./SOURCE_POOL_ORGANIZATION.md)) |
 | Curated data extracted from sources                           | `shared/processed/`                          |
+
+`tmp/sources/` is local working storage for literature originals and OCR dumps. Scripts may resolve
+those paths; tracked copies that the repository ships belong in `shared/sources/`. Layout and
+filenames: [`SOURCE_POOL_ORGANIZATION.md`](./SOURCE_POOL_ORGANIZATION.md).
 
 Docs may name a `tmp/` folder as an output location, but must not link to a specific file in `tmp/`: on a fresh
 clone that file does not exist.
@@ -95,4 +100,4 @@ Upload reports as build artifacts instead of committing them:
 ---
 
 **Created:** Feb 1, 2026
-**Last Updated:** Oct 6, 2026
+**Last Updated:** Dec 23, 2026

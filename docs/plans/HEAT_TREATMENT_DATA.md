@@ -29,7 +29,8 @@ value stated. New data kinds are added as **adapters of the extractor**, not as 
 Solution registry: chlorides / nitrates / nitrites of Na, K, Ca, Mg; carbonates of Na, K;
 hydroxide NaOH (`SOLUTION_REGISTRY`). LiCl is an open question (§10), not in the registry.
 
-Local source pools (first extraction / theory backlog). When registering literature in
+Local source pools (first extraction / theory backlog). Layout and filenames:
+[`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md). When registering literature in
 `shared/references/references.json`, cite authors, titles and years only — **do not** put original
 file names from these folders into plans or `RefKey`s.
 

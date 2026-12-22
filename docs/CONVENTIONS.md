@@ -27,6 +27,7 @@ or configuration in this project. All linked documents must be consulted for the
 | **Test Specification** | [`docs/TEST_SPECIFICATION.md`](./TEST_SPECIFICATION.md) | Unit / integration / e2e test requirements |
 | **Service Test Spec** | [`docs/SERVICE_TEST_SPEC.md`](./SERVICE_TEST_SPEC.md) | Per-service test checklist and coverage targets |
 | **Reports Management** | [`docs/REPORTS_MANAGEMENT.md`](./REPORTS_MANAGEMENT.md) | Temporary files stay in project `./tmp`, never `/tmp`; reports go to `./tmp/reports/`; only `.gitkeep`/`.gitignore` under `./tmp/` are tracked |
+| **Source pool** | [`docs/SOURCE_POOL_ORGANIZATION.md`](./SOURCE_POOL_ORGANIZATION.md) | Working literature in `tmp/sources/<topic>/<group>/`; names `Title (authors year).ext`; patents `patent_number_short_name.ext`; OCR beside sources |
 | **Docker / Nginx** | [`docs/NGINX_ARCHITECTURE.md`](./NGINX_ARCHITECTURE.md) | Reverse-proxy layout, SSL termination, upstream routing |
 | **Python Container** | [`docs/PYTHON_CONTAINER.md`](./PYTHON_CONTAINER.md) | Python service conventions, package management |
 | **Docker Registry** | [`docs/DOCKER_REGISTRY.md`](./DOCKER_REGISTRY.md) | Image naming, tagging, push/pull workflow |
@@ -403,6 +404,7 @@ Before committing any file, verify:
 - [ ] Imports are relative — the `@/` alias is **not configured** (examples in this doc that show `@/…` are illustrative only)
 - [ ] Tests are run **inside Docker**, not on the host machine (see § Tests section below)
 - [ ] **OCR:** dataset text from `page-ocr` (Surya default; **Chandra for Russian**; MinerU / Qwen optional for comparison); pdftotext/Tesseract only for fast understanding (Tesseract OK for deep segmentation on complicated layouts / diagrams) — see [`OCR_POLICY.md`](./scripts/OCR_POLICY.md)
+- [ ] **Sources:** new literature originals and scripts follow [`SOURCE_POOL_ORGANIZATION.md`](./SOURCE_POOL_ORGANIZATION.md) (`tmp/sources/<topic>/<group>/`, `Title (authors year).ext`, patents `patent_number_short_name.ext`)
 - [ ] **Definition of Done:** implementation + tests + docs all updated in the same PR
 - [ ] **`docs/migration/IMPLEMENTATION_STATUS.md`** updated in this commit if any service, test, or doc changed
 

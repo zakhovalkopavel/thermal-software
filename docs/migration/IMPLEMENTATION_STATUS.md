@@ -439,7 +439,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Modal Surya OCR helpers: `thermodynamic-staging-ocr-jung` / `-pankratz` / `-mao` ([`16-thermodynamic-staging.mk`](../../scripts/make.d/16-thermodynamic-staging.mk))
 - [x] Melt OCR catalog + runner: `ocr_jobs.py` + `thermodynamic_staging_ocr_run.py`; `make thermodynamic-staging-ocr-melt` / `-ocr-job` / `-ocr-yazhenskikh` / `-ocr-malan` / `-ocr-mao-papers` (skip existing dumps; Mao Papers I–V from `shared/sources/minerals-thermodynamic/mao-papers/`)
 - [x] RefKeys `HollandPowell2011` … `Nagai2009`
-- [x] Mao 2006 CAS paper + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`). Literature originals in `tmp/sources` use `Title (authors year).ext`; patents use `patent_number_short_name.ext`
+- [x] Mao 2006 CAS paper + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`). Pool layout and names: [`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md)
 - [x] `mao-2005/` removed from processed (kappa thesis has no usable coeffs); only `mao-2006/` staged
 - [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/<source>/`)
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
