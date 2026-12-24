@@ -2,6 +2,7 @@ import { RefKey } from '../../../common/thermal/enum/ref-key.enum';
 import { HeatTreatmentConfidence } from '../../heat-treatment/enums/heat-treatment-confidence.enum';
 import { PropertyPrediction } from '../../heat-treatment/types/property-prediction.type';
 import { AQUEOUS_DIAGRAM } from '../constants/aqueous-diagram.constants';
+import { AqueousPhaseSystem } from '../types/aqueous-phase-system.type';
 import { SolutionWindowState } from '../types/solution-window-state.type';
 import { AqueousCurve } from './aqueous-curve';
 import { AqueousDiagramStore } from './aqueous-diagram-store';
@@ -74,17 +75,13 @@ export class AqueousSle {
       if (temperatureK + AQUEOUS_DIAGRAM.WINDOW_T_SLACK_K < freezingK) {
         return { inside: false, reason: 'Temperature is below the freezing curve of this composition' };
       }
-    } else if (!AqueousFreezingPath.iceReady(system)) {
-      const saltStart = AqueousFreezingPath.usableSaltBranches(system)[0];
-      const startWt = saltStart ? AqueousCurve.startPoint(saltStart)?.[0] : undefined;
-      if (startWt !== undefined && wt + AQUEOUS_DIAGRAM.JOIN_WT_TOL < startWt) {
-        return {
-          inside: false,
-          reason: solute === 'MgCl2'
-            ? 'MgCl2 ice-limb evaluation is refused until the confirmed file is repaired'
-            : 'Ice-limb evaluation is refused for this confirmed diagram',
-        };
-      }
+    } else if (AqueousSle.unreadyIceBlocksWindow(system, wt, temperatureK)) {
+      return {
+        inside: false,
+        reason: solute === 'MgCl2'
+          ? 'MgCl2 ice-limb evaluation is refused until the confirmed file is repaired'
+          : 'Ice-limb evaluation is refused for this confirmed diagram',
+      };
     }
     const sat = AqueousSle.saturation(solute, temperatureK);
     if (sat !== undefined && massFraction > sat + AQUEOUS_DIAGRAM.WINDOW_W_SLACK) {
@@ -120,5 +117,24 @@ export class AqueousSle {
       maxWt = maxWt === undefined ? span.max : Math.max(maxWt, span.max);
     }
     return maxWt === undefined ? undefined : AqueousCurve.massFraction(maxWt);
+  }
+
+  /**
+   * An unready ice limb leaves freeze-out unknown. That blocks the window
+   * only at or below the ice-melting axis, on compositions left of the
+   * usable salt span. Above that axis the salt-saturation check still applies.
+   */
+  private static unreadyIceBlocksWindow(
+    system: AqueousPhaseSystem,
+    wtPercent: number,
+    temperatureK: number,
+  ): boolean {
+    if (AqueousFreezingPath.iceReady(system)) return false;
+    if (AqueousCurve.celsius(temperatureK) > AQUEOUS_DIAGRAM.ICE_AXIS_T_TOL_C) {
+      return false;
+    }
+    const saltStart = AqueousFreezingPath.usableSaltBranches(system)[0];
+    const startWt = saltStart ? AqueousCurve.startPoint(saltStart)?.[0] : undefined;
+    return startWt !== undefined && wtPercent + AQUEOUS_DIAGRAM.JOIN_WT_TOL < startWt;
   }
 }

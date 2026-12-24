@@ -1,5 +1,6 @@
 export const SOLUTIONS_UI = {
   defaultTemperature_C: 25,
+  defaultTemperatureUnit: 'C' as const,
   defaultPressure_atm: 1,
   defaultMassPercent: 10,
   maxSalts: 6,

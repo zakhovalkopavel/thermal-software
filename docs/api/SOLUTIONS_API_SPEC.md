@@ -40,7 +40,7 @@ Bundle and per-property calls share:
 |---|---|
 | `solute` | Conventional formula (`NaCl`, `CaCl2`, …) |
 | `massFraction` | Salt mass fraction \(0 \le \xi < 1\) |
-| `temperatureK` | Temperature [K] |
+| `temperatureK` | Temperature [K]. The Solutions page accepts °C or K and converts to kelvin before the call. |
 | `pressurePa` | Absolute pressure [Pa] |
 | `model` | Optional. Per-property calls only. Force a model id (`laliberte-2009`, `conde-2014`, …). Unavailable → **HTTP 400**. Omitted → ranked default in `SOLUTION_PROPERTY_MODELS`. |
 
@@ -65,7 +65,11 @@ already measured.
 `surfaceTension`. Transport fields use the same ranked multi-model evaluation
 as the per-property routes. Activity and transport are evaluated only inside
 the homogeneous liquid window. `freezeOutConcentration` is the ice-limb limit;
-`saturationConcentration` is salt solubility.
+`saturationConcentration` is salt solubility. MgCl₂ freeze-out stays refused
+until the confirmed ice limb is repaired. Above the ice axis, γ± and transport
+still use the salt-saturation window. The page shows the state temperature,
+boiling temperature, and temperature-axis plot in the unit selected on the
+form.
 
 ---
 

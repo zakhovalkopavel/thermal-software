@@ -55,4 +55,13 @@ describe('toSolutionSweepSeries', () => {
     expect(series[0].data).toEqual([[0.1, 0.075]]);
     expect(series[0].color).toBe(CHART_THEME.colors[SOLUTIONS_UI.calculatedSeriesColorIndex]);
   });
+
+  it('plots a temperature-axis curve in Celsius when that unit is selected', () => {
+    const temperatureSweep = { ...sweep(), axis: 'temperature' as const, points: [{
+      ...sweep().points[0],
+      axisValue: 298.15,
+    }] };
+    const series = toSolutionSweepSeries(temperatureSweep, 'surfaceTension', 'C');
+    expect(series[0].data).toEqual([[25, 0.075]]);
+  });
 });

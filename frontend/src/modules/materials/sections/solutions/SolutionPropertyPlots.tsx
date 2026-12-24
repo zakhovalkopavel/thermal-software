@@ -7,13 +7,16 @@ import { solutionSweepRange } from './mappers/solution-sweep-range.mapper';
 import type { SolutionCalculateRequest } from './types/solution-calculate-request.type';
 import type { SolutionPlotProperty } from './types/solution-plot-property.type';
 import type { SolutionPropertyResult } from './types/solution-property-result.type';
+import type { SolutionTemperatureUnit } from './types/solution-temperature-unit.type';
 
 export function SolutionPropertyPlots({
   request,
   result,
+  temperatureUnit,
 }: {
   request: Extract<SolutionCalculateRequest, { kind: 'single' }>;
   result: SolutionPropertyResult;
+  temperatureUnit: SolutionTemperatureUnit;
 }) {
   const [property, setProperty] = useState<SolutionPlotProperty>(
     SOLUTIONS_UI.defaultPlotProperty as SolutionPlotProperty,
@@ -57,6 +60,7 @@ export function SolutionPropertyPlots({
               ? { value: result.boilingTemperature.value, label: 'Boiling' }
               : undefined
           }
+          temperatureUnit={temperatureUnit}
         />
       )}
       {concentrationSweep.data && (
@@ -70,6 +74,7 @@ export function SolutionPropertyPlots({
               ? { value: result.saturationConcentration.value, label: 'Salt saturation' }
               : undefined
           }
+          temperatureUnit={temperatureUnit}
         />
       )}
     </Stack>

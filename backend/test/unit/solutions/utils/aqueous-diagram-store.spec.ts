@@ -52,6 +52,18 @@ describe('Aqueous diagram evaluation', () => {
     expect(AqueousSle.freezeOut('MgCl2', 263.15)).toBeUndefined();
   });
 
+  it('keeps MgCl2 inside the window at 10 wt% and 25 °C', () => {
+    expect(AqueousSle.window('MgCl2', 0.1, 298.15)).toEqual({ inside: true });
+  });
+
+  it('refuses the MgCl2 window on the ice side when the ice limb is unreadied', () => {
+    const window = AqueousSle.window('MgCl2', 0.1, 263.15);
+    expect(window.inside).toBe(false);
+    expect(window.reason).toBe(
+      'MgCl2 ice-limb evaluation is refused until the confirmed file is repaired',
+    );
+  });
+
   it('treats a KBr solid limb that starts on the water axis as ice-equivalent', () => {
     const system = AqueousDiagramStore.load('KBr');
     expect(system).toBeDefined();

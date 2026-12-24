@@ -46,7 +46,9 @@ id (see below).
 3. **Saturation and freeze-out.** LiCl and CaCl₂ invert Conde. Other confirmed
    salts invert the stored freezing path: ice-limb freeze-out below the
    eutectic, salt/hydrate \(w_\mathrm{sat}(T)\) at or above it. MgCl₂ ice-limb
-   evaluation refuses until the confirmed file is repaired.
+   freeze-out refuses until the confirmed file is repaired. Above the ice
+   axis, activity and transport still run when salt saturation places the
+   state inside the liquid window.
 4. **Saturation at boiling.** `brentq` on
    \(w_{\mathrm{sat}}(T_b(w, P)) - w\). No root is reported as crystallisation
    before boiling.

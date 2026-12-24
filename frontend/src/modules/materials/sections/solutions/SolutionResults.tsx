@@ -2,6 +2,8 @@ import { Stack, Typography } from '@mui/material';
 import { ResultTable } from '@/shared/ui/calc';
 import type { ResultTableColumn } from '@/shared/ui/calc';
 import { SOLUTION_RESULT_PROPERTIES } from './constants/solution-result-properties.constants';
+import { kelvinToSolutionTemperature } from './mappers/kelvin-to-solution-temperature.mapper';
+import { solutionTemperatureUnitLabel } from './mappers/solution-temperature-unit-label.mapper';
 import type { PropertyPrediction } from './types/property-prediction.type';
 import type { SolutionResultsProps } from './types/solution-results-props.type';
 
@@ -13,14 +15,18 @@ type ResultRow = {
   detail: string;
 };
 
-export function SolutionResults({ request, result, salts }: SolutionResultsProps) {
+export function SolutionResults({ request, result, salts, temperatureUnit }: SolutionResultsProps) {
+  const temperatureLabel = solutionTemperatureUnitLabel(temperatureUnit);
   const rows: ResultRow[] = SOLUTION_RESULT_PROPERTIES.flatMap(({ key, label }) => {
     const prediction = result[key] as PropertyPrediction | undefined;
     if (!prediction) return [];
+    const boilingValue = key === 'boilingTemperature' ? prediction.value : null;
     return [{
       property: label,
-      value: prediction.value,
-      unit: prediction.unit ?? '',
+      value: boilingValue !== null
+        ? kelvinToSolutionTemperature(boilingValue, temperatureUnit)
+        : prediction.value,
+      unit: boilingValue !== null ? temperatureLabel : (prediction.unit ?? ''),
       flag: prediction.flag,
       detail: prediction.message ?? prediction.confidence ?? '',
     }];
@@ -46,7 +52,7 @@ export function SolutionResults({ request, result, salts }: SolutionResultsProps
     <Stack spacing={2}>
       <Typography variant="subtitle1">{composition}</Typography>
       <Typography variant="body2" color="text.secondary">
-        {names} · {result.temperatureK.toFixed(2)} K · {result.pressurePa.toFixed(0)} Pa
+        {names} · {kelvinToSolutionTemperature(result.temperatureK, temperatureUnit).toFixed(2)} {temperatureLabel} · {result.pressurePa.toFixed(0)} Pa
       </Typography>
       <ResultTable columns={columns} rows={rows} />
     </Stack>

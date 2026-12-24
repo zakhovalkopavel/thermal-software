@@ -3,27 +3,37 @@ import { CalculatorPage, ResultPanel } from '@/shared/ui/calc';
 import { SOLUTIONS_UI } from './constants/solutions-ui.constants';
 import { useSolutionProperties } from './hooks/useSolutionProperties';
 import { useSolutionSalts } from './hooks/useSolutionSalts';
+import { convertSolutionTemperatureUnit } from './mappers/convert-solution-temperature-unit.mapper';
 import { solutionRequestFromForm } from './mappers/solution-request.mapper';
 import { SolutionConditionsForm } from './SolutionConditionsForm';
 import { SolutionPropertyPlots } from './SolutionPropertyPlots';
 import { SolutionResults } from './SolutionResults';
 import type { SolutionCalculateRequest } from './types/solution-calculate-request.type';
 import type { SolutionSaltRow } from './types/solution-salt-row.type';
+import type { SolutionTemperatureUnit } from './types/solution-temperature-unit.type';
 
 export function SolutionsSection() {
   const salts = useSolutionSalts();
   const [rows, setRows] = useState<SolutionSaltRow[]>([
     { formula: 'NaCl', massPercent: SOLUTIONS_UI.defaultMassPercent },
   ]);
-  const [temperature_C, setTemperatureC] = useState<number | null>(SOLUTIONS_UI.defaultTemperature_C);
+  const [temperature, setTemperature] = useState<number | null>(SOLUTIONS_UI.defaultTemperature_C);
+  const [temperatureUnit, setTemperatureUnit] = useState<SolutionTemperatureUnit>(
+    SOLUTIONS_UI.defaultTemperatureUnit,
+  );
   const [pressure_atm, setPressureAtm] = useState<number | null>(SOLUTIONS_UI.defaultPressure_atm);
   const [request, setRequest] = useState<SolutionCalculateRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const result = useSolutionProperties(request);
 
+  const changeTemperatureUnit = (unit: SolutionTemperatureUnit) => {
+    setTemperature((current) => convertSolutionTemperatureUnit(current, temperatureUnit, unit));
+    setTemperatureUnit(unit);
+  };
+
   const calculate = () => {
     try {
-      setRequest(solutionRequestFromForm(rows, temperature_C, pressure_atm));
+      setRequest(solutionRequestFromForm(rows, temperature, pressure_atm, temperatureUnit));
       setFormError(null);
     } catch (error) {
       setFormError((error as Error).message);
@@ -40,8 +50,10 @@ export function SolutionsSection() {
           salts={salts.data ?? []}
           rows={rows}
           onRowsChange={setRows}
-          temperature_C={temperature_C}
-          onTemperatureChange={setTemperatureC}
+          temperature={temperature}
+          onTemperatureChange={setTemperature}
+          temperatureUnit={temperatureUnit}
+          onTemperatureUnitChange={changeTemperatureUnit}
           pressure_atm={pressure_atm}
           onPressureChange={setPressureAtm}
           onCalculate={calculate}
@@ -57,9 +69,18 @@ export function SolutionsSection() {
         >
           {request && result.data && (
             <>
-              <SolutionResults request={request} result={result.data} salts={salts.data ?? []} />
+              <SolutionResults
+                request={request}
+                result={result.data}
+                salts={salts.data ?? []}
+                temperatureUnit={temperatureUnit}
+              />
               {request.kind === 'single' && (
-                <SolutionPropertyPlots request={request} result={result.data} />
+                <SolutionPropertyPlots
+                  request={request}
+                  result={result.data}
+                  temperatureUnit={temperatureUnit}
+                />
               )}
             </>
           )}

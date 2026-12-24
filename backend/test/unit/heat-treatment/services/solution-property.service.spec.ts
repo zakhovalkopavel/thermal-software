@@ -115,6 +115,19 @@ describe('SolutionPropertyService', () => {
     expect(result.viscosity.measuredNearby).toBeUndefined();
   });
 
+  it('returns MgCl2 γ± at 10 wt% and 25 °C while freeze-out stays refused', () => {
+    const result = service.predict({
+      solute: 'MgCl2',
+      massFraction: 0.1,
+      temperatureK: 298.15,
+      pressurePa: ATMOSPHERE_PA,
+    });
+    expect(result.meanIonicActivityCoefficient.flag).toBe(PropertyRangeFlag.InRange);
+    expect(result.meanIonicActivityCoefficient.value).toBeGreaterThan(0.5);
+    expect(result.freezeOutConcentration.flag).toBe(PropertyRangeFlag.Refused);
+    expect(result.density.flag).toBe(PropertyRangeFlag.InRange);
+  });
+
   it('keeps Conde a_w for CaCl2 and still returns Zemaitis γ±', () => {
     const result = service.predict({
       solute: 'CaCl2',
