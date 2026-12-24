@@ -253,8 +253,19 @@ Solids are not resolved here — see **SolidPropertyService** below.
 
 **Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube`):
 injects `CondensationFilmService` for hybrid film props (water auto from \(T_\mathrm{sat}/P\) plus
-optional nested `condensation` overrides). Vertical plate auto-picks Nusselt / Kutateladze /
-Labuntsov by \(\mathrm{Re}_\delta\) (Incropera §10.7–10.8). Algorithm:
+optional nested `condensation` overrides). Vertical plate auto-picks Nusselt (10.32) /
+Kutateladze wavy (10.39) / Labuntsov turbulent (10.40) by \(\mathrm{Re}_\delta\). Horizontal tube uses
+Nusselt (10.46) with \(C = 0.729\).
+**Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`.
+Plate
+*[Incropera2011, p. 678, eq. 10.32]*
+Wavy film
+*[Incropera2011, p. 680, eq. 10.39]*
+Turbulent film
+*[Incropera2011, p. 680, eq. 10.40]*
+Horizontal tube, \(C = 0.729\)
+*[Incropera2011, p. 684, eq. 10.46]*
+Algorithm:
 [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
 
 ### Public methods

@@ -1,5 +1,7 @@
 import { FlowRegime } from '../../types/flow-regime.type';
 import { GeometryDimsDto } from '../../dto/geometry/geometry-dims.dto';
+import { MIKHEEV_PIPE } from '../../constants/mikheev-pipe.constants';
+import { mikheevEpsilonL } from '../mikheev-epsilon-l.util';
 
 /**
  * Nu correlations for internal pipe and duct flow.
@@ -93,33 +95,21 @@ export const pipeDuctNu = {
 
   /**
    * Calculates the epsilon_l approximation for given Re and L/D.
-   * Valid for Re: 10,000 - 1,000,000 and L/D: 1 - 50.
+   * Fit of Mikheev1977 Table 3-1. Valid for Re: 10,000 - 1,000,000 and L/D: 1 - 50.
+   * For L/D ≥ 50, ε_l = 1.
    */
   calculateEpsilon(Re: number, L_d: number): number {
-    const a = 4.45630644;
-    const b = -0.66010006;
-    const c = -0.28544799;
-    const d = 0.01096169;
-    const e = -0.12998219;
-    const f = 0.01390912;
-
-    const x = Math.log(Re);
-    const y = Math.log(L_d);
-
-    const exponent = a + (b * x) + (c * y) + (d * x * y) + (e * y * y) + (f * x * x);
-
-    return 1 + Math.exp(exponent);
+    return mikheevEpsilonL(Re, L_d);
   },
 
   /**
-   * Mikheev (1956) — turbulent (Russian standard)
+   * Mikheev (1977) — turbulent pipe, eq. (3-38)
    * Nu = 0.021·Re^0.8·Pr^0.43·(Pr/Pr_w)^0.25·ε_l
    *
-   * ε_l = f(Re, L/d) — entry-length correction factor from Mikheev Table 7-1.
-   *        Interpolated via bilinear interpolation in log(Re) × L/d space.
+   * ε_l = f(Re, L/d) — closed fit of Mikheev1977 Table 3-1.
    *        = 1.0 for fully-developed flow (L/d ≥ 50).
    *
-   * Source: [Leg 918]; Mikheev M.A. (1956) Osnovy Teploperedachi
+   * Source: Mikheev1977 p. 89 (3-38); reprint IsachenkoHeatTransfer p. 186 (8.11)
    * Range: Re > 10⁴, L/d > 1
    *
    * @param Re    Reynolds number
@@ -129,8 +119,13 @@ export const pipeDuctNu = {
    */
   mikheev(Re: number, Pr: number, L_d = 50, pr_w = Pr): number {
     const epsilon_l = this.calculateEpsilon(Re, L_d);
-    const k = Pr<=2 ? 0.021: 0.023;
-    return k * Math.pow(Re, 0.8) * Math.pow(Pr, 0.43) * Math.pow(Pr / pr_w, 0.25) * epsilon_l;
+    return (
+      MIKHEEV_PIPE.PREFACTOR *
+      Math.pow(Re, MIKHEEV_PIPE.REYNOLDS_EXPONENT) *
+      Math.pow(Pr, MIKHEEV_PIPE.PRANDTL_EXPONENT) *
+      Math.pow(Pr / pr_w, MIKHEEV_PIPE.PRANDTL_RATIO_EXPONENT) *
+      epsilon_l
+    );
   },
 
   /**

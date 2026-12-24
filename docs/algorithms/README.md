@@ -83,4 +83,5 @@ Common library reference:
 | [MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md](./MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md) | Mohamad–Jawad 2022 mineralized-water conductivity and viscosity |
 | [LI_LU_2001_SURFACE_TENSION.md](./LI_LU_2001_SURFACE_TENSION.md) | Li & Lu 2001 aqueous electrolyte surface tension |
 | [zemaitis/README.md](./zemaitis/README.md) | Zemaitis 1986 single-salt activity, water activity, solubility product |
+| [heat-transfer-coefficient/MIKHEEV_EPSILON_L.md](./heat-transfer-coefficient/MIKHEEV_EPSILON_L.md) | Closed fit of Mikheev Table 3-1 thermal-entry factor \(\varepsilon_l\) |
 

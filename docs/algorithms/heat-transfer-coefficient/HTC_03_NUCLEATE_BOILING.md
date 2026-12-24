@@ -1,239 +1,400 @@
 # Heat Transfer Coefficient: Nucleate Boiling Regime
 
-> **Activation condition:** $T_s \le T_{\text{Leidenfrost}}$ AND $q > q_{\text{CHF2}}$ (see [HTC_00_REGIMES_OVERVIEW.md §2.3](HTC_00_REGIMES_OVERVIEW.md))
+> **Activation condition:** see the display inequalities below and [HTC_00_REGIMES_OVERVIEW.md §2.3](HTC_00_REGIMES_OVERVIEW.md).
+
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Tolubinsky1980`, `KobaskoHtFundamentals`, `Kobasko2020Accuracy`, `Kutateladze1979`, `Cooper1984`, `StephanAbdelsalam1980`, `HamiltonKedzierskiKaul2005`, `AgmaYildiz2024`, `VDI2010`, `IsachenkoHeatTransfer`
+
+Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
+
+$$T_s \le T_{\text{Leidenfrost}}$$
+
+$$q > q_{\text{CHF2}}$$
 
 ---
 
 ## 1. Purpose & Scope
 
-This module defines seven engineering models for calculating the pool boiling heat transfer coefficient $\alpha_{\text{nb}}$ [W/(m²·K)] during the nucleate boiling regime.
+This module defines the sourced pool-boiling models for the nucleate boiling heat transfer coefficient α<sub>nb</sub> [W/(m²·K)]. Duration of transient nucleate boiling is in [HTC_05_TRANSIENT_NUCLEATE_DURATION.md](HTC_05_TRANSIENT_NUCLEATE_DURATION.md).
 
 | # | Model | Best Use Case |
 |---|---|---|
-| 1 | **Labuntsov** | General hydrodynamic boundary layer; no surface parameters needed |
-| 2 | **Rohsenow** | Surface-fluid interaction; requires $C_{\text{sf}}$ factor |
-| 3 | **Kutateladze** | Pressure-scaled similarity; no surface roughness needed |
-| 4 | **Stephan-Abdelsalam** | High-accuracy multi-class regression (water, hydrocarbons, refrigerants, cryogens) |
-| 5 | **Cooper** | Specialized for heavy oils and natural plant oils (reduced pressure) |
-| 6 | **Yang-Maas** | Non-Newtonian polymer solutions (shear-thinning modification) |
-| 7 | **Kovalev (Marangoni)** | Polymer solutions with surface tension concentration gradients |
+| 1 | **Rohsenow** | Surface-fluid interaction; requires C<sub>sf</sub> factor |
+| 2 | **Tolubinsky–Kobasko** | Water and printed salt-solution rows; α recovered from Nu |
+| 3 | **Cooper** | General reduced-pressure pool boiling |
+| 4 | **Stephan–Abdelsalam** | Class eqs. (6)–(9); general eq. (10) |
+| 5 | **Hamilton micro-fin** | Refrigerant / mixture flow boiling in a micro-fin tube |
+| 6 | **VDI H2 Gorenflo** | Optional second method, printed pp. 757–792; Incropera / Cooper stay the named defaults |
+
+Kutateladze 1979 prints the mass-calculation slope \(\alpha \sim q^{2/3}\) for developed nucleate boiling. Isachenko reprints the Labuntsov Nusselt form (13.14). Both are recorded below. Default pool boiling stays Rohsenow.
 
 ---
 
 ## 2. Core Input Parameters
 
 ### 2.1. Operating & Geometrical Parameters
+
 | Symbol | Description | Units |
 |---|---|---|
-| $q$ | Heat flux density | W/m² |
-| $R_{\text{p}}$ | Mean roughness height of heating surface | μm |
-| $C_{\text{sf}}$ | Surface-fluid empirical correction factor (Rohsenow only) | — |
-| $g = 9.81$ | Acceleration due to gravity | m/s² |
+| q | Heat flux density | W/m² |
+| C<sub>sf</sub> | Surface-fluid empirical correction factor (Rohsenow only) | — |
+| g | Acceleration due to gravity | m/s² |
 
-### 2.2. Fluid Thermophysical Properties at Saturation ($T_s$)
+$$g = 9.81$$
+
+### 2.2. Fluid Thermophysical Properties at Saturation
+
 | Symbol | Description | Units |
 |---|---|---|
-| $\rho_{\text{l}},\, \rho_{\text{v}}$ | Liquid and vapor densities | kg/m³ |
-| $\lambda_{\text{l}}$ | Thermal conductivity of the liquid | W/(m·K) |
-| $\mu_{\text{l}},\, \nu_{\text{l}}$ | Dynamic and kinematic viscosity of the liquid | Pa·s, m²/s |
-| $c_{p\text{l}}$ | Specific isobaric heat capacity of the liquid | J/(kg·K) |
-| $a_{\text{l}}$ | Thermal diffusivity of the liquid: $a_{\text{l}} = \lambda_{\text{l}} / (\rho_{\text{l}} c_{p\text{l}})$ | m²/s |
-| $r$ | Specific latent heat of vaporization | J/kg |
-| $\sigma$ | Surface tension coefficient | N/m |
-| $P_s$ | Saturation pressure | Pa |
-| $P_{\text{crit}}$ | Critical pressure of the fluid | Pa |
+| ρ<sub>l</sub>, ρ<sub>v</sub> | Liquid and vapor densities | kg/m³ |
+| λ<sub>l</sub> | Thermal conductivity of the liquid | W/(m·K) |
+| μ<sub>l</sub>, ν<sub>l</sub> | Dynamic and kinematic viscosity of the liquid | Pa·s, m²/s |
+| c<sub>pl</sub> | Specific isobaric heat capacity of the liquid | J/(kg·K) |
+| a<sub>l</sub> | Thermal diffusivity of the liquid | m²/s |
+| r | Specific latent heat of vaporization | J/kg |
+| σ | Surface tension coefficient | N/m |
+| T<sub>s</sub> | Saturation temperature | K |
+
+### Liquid thermal diffusivity
+*[Incropera2011]*
+
+$$a_{\text{l}} = \frac{\lambda_{\text{l}}}{\rho_{\text{l}} \cdot c_{p\text{l}}}$$
 
 ---
 
-## 3. Model 1: Labuntsov Method
+## 3. Developed Nucleate Boiling Slope — Labuntsov; Kutateladze
 
-Evaluates the internal scales of the boiling boundary layer. No surface correction factors required.
+### Heat-transfer slope
+*[Kutateladze1979, p. 292, eq. 21.5.1]*
 
-### 3.1. Similarity Scales
+For mass calculations of developed nucleate boiling, Kutateladze adopts the Labuntsov slope
 
-$$L_* = \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}, \qquad Re_* = \frac{q \cdot L_*}{r \cdot \rho_{\text{v}} \cdot \nu_{\text{l}}}, \qquad Pr = \frac{\mu_{\text{l}} \cdot c_{p\text{l}}}{\lambda_{\text{l}}}$$
+$$\alpha \sim q^{2/3}$$
 
-### 3.2. Governing Equations
+The heat-transfer coefficient is defined on the difference between the heating-surface temperature and the saturation temperature.
 
-**Sub-developed regime ($Re_* \le 0.01$):**
-$$Nu_* = 0.0625 \cdot Re_*^{0.5} \cdot Pr^{1/3} \implies \alpha_{\text{nb}} = \frac{Nu_* \cdot \lambda_{\text{l}}}{L_*}$$
+### Labuntsov similarity groups
+*[IsachenkoHeatTransfer, p. 265, eq. 13.13]*
 
-**Fully developed regime ($Re_* > 0.01$):**
-$$Nu_* = 0.125 \cdot Re_*^{0.65} \cdot Pr^{1/3} \implies \alpha_{\text{nb}} = \frac{Nu_* \cdot \lambda_{\text{l}}}{L_*}$$
+$$\mathrm{Nu}_*=\frac{\alpha l_*}{\lambda_{\mathrm{ж}}},\qquad\mathrm{Re}_*=\frac{w_* l_*}{\nu},\qquad\mathrm{Pr}_{\mathrm{ж}}=\frac{\nu_{\mathrm{ж}}}{a_{\mathrm{ж}}}$$
 
----
+The groups stay as printed in (13.13). The \(l_*\) printed higher on p. 265 belongs to the Kruzhilin model: \(l_*=\tfrac12 R_k\,\mathrm{Ja}\). Kutateladze (21.5.5) prints a capillary \(\mathrm{Nu}_*\) with \(\sqrt{\sigma/[g(\rho'-\rho'')]}\).
 
-## 4. Model 2: Rohsenow Correlation (1952)
+### Labuntsov nucleate Nusselt number — Labuntsov
+*[IsachenkoHeatTransfer, p. 266, eq. 13.14]*
 
-Solves for the wall superheat $\Delta T_{\text{sat}} = T_{\text{wall}} - T_s$ by matching the bubble release force balance with fluid-surface physical affinity.
+$$\mathrm{Nu}_*=c\,\mathrm{Re}_*^n\,\mathrm{Pr}_{\mathrm{ж}}^{1/3}$$
 
-### 4.1. Mathematical Formulation
+| \(\mathrm{Re}_*\) | \(c\) | \(n\) |
+|---|---|---|
+| \(\le 0.01\) | \(0.0625\) | \(0.5\) |
+| \(\ge 0.01\) | \(0.125\) | \(0.65\) |
 
-$$\frac{c_{p\text{l}} \cdot \Delta T_{\text{sat}}}{r} = C_{\text{sf}} \cdot \left[\frac{q}{\mu_{\text{l}} \cdot r} \cdot \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}\right]^{n} \cdot Pr^{m}$$
-
-Where: $n = 0.33$; $m = 1.0$ for Water, $m = 1.7$ for all other fluids.
-
-### 4.2. Algorithmic Steps
-
-1. **Isolate wall superheat:**
-   $$\Delta T_{\text{sat}} = \frac{r \cdot C_{\text{sf}}}{c_{p\text{l}}} \cdot \left[\frac{q}{\mu_{\text{l}} \cdot r} \cdot \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}\right]^{0.33} \cdot Pr^{m}$$
-2. **Compute heat transfer coefficient:**
-   $$\alpha_{\text{nb, Rohsenow}} = \frac{q}{\Delta T_{\text{sat}}}$$
-
-### 4.3. Standard $C_{\text{sf}}$ Reference Values
-
-| Fluid–Surface Combination | $C_{\text{sf}}$ |
-|---|---|
-| Water – Copper (Polished) | 0.0130 |
-| Water – Scored Copper | 0.0068 |
-| Water – Stainless Steel (Mechanically Polished) | 0.0130 |
-| n-Pentane – Chromium | 0.0150 |
-| Benzene – Chromium | 0.0100 |
+Page image confirms both coefficients and both exponents. Properties at saturation. Range on the same page: \(\mathrm{Re}_*=10^{-5}\div 10^{4}\), \(\mathrm{Pr}_{\mathrm{ж}}=0.86\div 7.6\), \(w_{\mathrm{ц}}\le 7\) m/s, \(\beta\le 70\%\).
 
 ---
 
-## 5. Model 3: Kutateladze Correlation (1952)
+## 4. Model 1: Rohsenow Correlation — Rohsenow
 
-Based on hydrodynamic criteria of pool boiling stability. Introduces a structural dimensionless pressure ratio group.
+### Wall superheat
+*[Incropera2011, p. 661]*
 
-### 5.1. Similarity Groups
+$$\Delta T_{\text{sat}} = T_{\text{wall}} - T_s$$
 
-$$L_K = \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}, \qquad Re_K = \frac{q}{r \cdot \rho_{\text{v}} \cdot \nu_{\text{l}}} \cdot \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}, \qquad K_p = \frac{P_s}{\sqrt{\sigma \cdot g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}$$
+### Rohsenow heat flux — Rohsenow
+*[Incropera2011, p. 661, eq. 10.5]*
 
-$$Nu_K = \frac{\alpha_{\text{nb}} \cdot L_K}{\lambda_{\text{l}}}$$
+$$q_s'' = \mu_l h_{fg} \left[ \frac{g(\rho_l - \rho_v)}{\sigma} \right]^{1/2} \left( \frac{c_{p,l} \Delta T_e}{C_{s,f} h_{fg} Pr_l^n} \right)^3$$
 
-### 5.2. Governing Equation
+### Isolated wall superheat — Rohsenow
+*[Incropera2011, p. 661, eq. rearranged 10.5]*
 
-$$Nu_K = 7.0 \times 10^{-4} \cdot Re_K^{0.7} \cdot Pr^{0.35} \cdot K_p^{0.7}$$
+$$\Delta T_{\text{sat}} = \frac{r \cdot C_{\text{sf}}}{c_{p\text{l}}} \cdot \left[\frac{q}{\mu_{\text{l}} \cdot r} \cdot \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}\right]^{0.33} \cdot Pr^{m}$$
 
-### 5.3. Extraction
+### Nucleate heat-transfer coefficient
+*[Incropera2011, p. 661]*
 
-$$\alpha_{\text{nb, Kutateladze}} = \frac{Nu_K \cdot \lambda_{\text{l}}}{L_K}$$
+$$\alpha_{\text{nb, Rohsenow}} = \frac{q}{\Delta T_{\text{sat}}}$$
 
----
+### Surface-fluid constants — Rohsenow
+*[Incropera2011, p. 662, eq. Table 10.1]*
 
-## 6. Model 4: Stephan-Abdelsalam Correlation (1980)
-
-A comprehensive regression model built on a 5000+ experimental data point matrix. Uses the Fritz bubble departure diameter $d_{\text{db}}$ based on a static contact angle $\theta = 35°$ ($0.0146 \times 35 = 0.511$).
-
-### 6.1. Preliminary Calculations
-
-**Fritz Bubble Departure Diameter:**
-$$d_{\text{db}} = 0.511 \cdot \sqrt{\frac{2 \cdot \sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}$$
-
-**Base Nusselt Definition:**
-$$Nu_{\text{SA}} = \frac{\alpha_{\text{nb}} \cdot d_{\text{db}}}{\lambda_{\text{l}}} \implies \alpha_{\text{nb, Stephan}} = \frac{Nu_{\text{SA}} \cdot \lambda_{\text{l}}}{d_{\text{db}}}$$
-
-### 6.2. Fluid-Class Formulations
-
-#### Class A — Water
-$$Nu_{\text{SA}} = 0.063 \cdot \left[\frac{q \cdot d_{\text{db}}}{\lambda_{\text{l}} \cdot T_s}\right]^{0.74} \cdot \left[\frac{\rho_{\text{v}}}{\rho_{\text{l}}}\right]^{0.156} \cdot \left[\frac{r \cdot d_{\text{db}}^2}{a_{\text{l}}^2}\right]^{0.326} \cdot Pr_{\text{l}}^{-0.5}$$
-
-#### Class B — Hydrocarbons (Organic Liquids)
-$$Nu_{\text{SA}} = 0.0546 \cdot \left[\left(\frac{\rho_{\text{v}}}{\rho_{\text{l}}}\right)^{0.5} \cdot \frac{q \cdot d_{\text{db}}}{\lambda_{\text{l}} \cdot T_s}\right]^{0.67} \cdot \left[\frac{\rho_{\text{l}} - \rho_{\text{v}}}{\rho_{\text{l}}}\right]^{-4.33} \cdot \left[\frac{r \cdot d_{\text{db}}^2}{a_{\text{l}}^2}\right]^{0.248} \cdot \left[\frac{R_{\text{p}}}{d_{\text{db}}}\right]^{0.133}$$
-
-#### Class C — Refrigerants / Halocarbon Compounds
-$$Nu_{\text{SA}} = 207 \cdot \left[\frac{q \cdot d_{\text{db}}}{\lambda_{\text{l}} \cdot T_s}\right]^{0.745} \cdot \left[\frac{\rho_{\text{v}}}{\rho_{\text{l}}}\right]^{0.581} \cdot Pr_{\text{l}}^{0.533} \cdot \left[\frac{P_s}{P_{\text{crit}}}\right]^{1.134} \cdot \left[\frac{R_{\text{p}}}{d_{\text{db}}}\right]^{0.133}$$
-
-#### Class D — Cryogenic Fluids
-$$Nu_{\text{SA}} = 0.23 \cdot \left[\frac{q \cdot d_{\text{db}}}{\lambda_{\text{l}} \cdot T_s}\right]^{0.674} \cdot \left[\frac{\rho_{\text{v}}}{\rho_{\text{l}}}\right]^{0.297} \cdot \left[\frac{r \cdot d_{\text{db}}^2}{a_{\text{l}}^2}\right]^{0.371} \cdot \left[\frac{\rho_{\text{l}} - \rho_{\text{v}}}{\rho_{\text{l}}}\right]^{-1.73}$$
+| Surface–fluid combination | C<sub>s,f</sub> | n |
+|---|---|---|
+| Water–copper, scored | 0.0068 | 1.0 |
+| Water–copper, polished | 0.0128 | 1.0 |
+| Water–stainless steel, chemically etched | 0.0133 | 1.0 |
+| Water–stainless steel, mechanically polished | 0.0132 | 1.0 |
+| Water–stainless steel, ground and polished | 0.0080 | 1.0 |
+| Water–brass | 0.0060 | 1.0 |
+| Water–nickel | 0.006 | 1.0 |
+| Water–platinum | 0.0130 | 1.0 |
+| n-Pentane–copper, polished | 0.0154 | 1.7 |
+| n-Pentane–copper, lapped | 0.0049 | 1.7 |
+| Benzene–chromium | 0.0101 | 1.7 |
+| Ethyl alcohol–chromium | 0.0027 | 1.7 |
 
 ---
 
-## 7. Model 5: Cooper Correlation (1984) — Specialized for Oils
+## 5. Model 2: Tolubinsky–Kobasko
 
-A reduced pressure correlation substituting complex transport properties with molecular weight ($M$) and reduced pressure $P_{\text{red}} = P_s / P_{\text{crit}}$. Ideal for heavy mineral oils and natural plant oils.
+Tolubinsky gives the calculation equation. Kobasko uses the same equation for the real nucleate-boiling HTC.
 
-### 7.1. Heat Transfer Coefficient (given $q$)
+### Real nucleate-boiling coefficient
+*[KobaskoHtFundamentals]*
 
-$$\alpha_{\text{nb, Cooper}} = 900 \cdot q^{0.67} \cdot M^{-0.5} \cdot P_{\text{red}}^{0.12} \cdot (-\log_{10} P_{\text{red}})^{-0.55}$$
+$$\alpha = \frac{q}{T_{\text{sf}} - T_{\text{s}}}$$
 
-### 7.2. Molecular Weight Reference Values
+$$\Delta T_{\text{s}} = T_{\text{sf}} - T_{\text{s}}$$
 
-| Fluid Type | $M$ [g/mol] |
-|---|---|
-| Mineral / Transformer Oils | 250 – 350 |
-| Natural Oils (Sunflower, Rapeseed) | 850 – 890 (triglycerides) |
+### Bubble growth rate
+*[KobaskoHtFundamentals]*
 
-### 7.3. Direct Computation of Heat Flux from Surface Temperature
+All fluid properties are taken on the saturation line.
 
-When $T_{\text{wall}}$ and $T_s$ are explicitly specified instead of $q$, the implicit coupling $q = \alpha \cdot \Delta T_{\text{sat}}$ can be resolved analytically. The explicit form is:
+$$W'' = d_0 \cdot f$$
 
-$$\boxed{q = \left[900 \cdot \Delta T_{\text{sat}} \cdot M^{-0.5} \cdot P_{\text{red}}^{0.12} \cdot (-\log_{10} P_{\text{red}})^{-0.55}\right]^{3.03}}$$
+### Inner characteristics of transient nucleate boiling
+*[Kobasko2020Accuracy, p. 29, eq. Table IV]*
 
-Where $\Delta T_{\text{sat}} = T_{\text{wall}} - T_s$.
+| Substance | d<sub>0</sub> [mm] | f [Hz] | W'' [m/s] |
+|---|---|---|---|
+| Water | 2.5 | 62 | 0.155 |
+| 25% NaCl | 2.4 | 64.5 | 0.155 |
+| 29% Na₂CO₃ | 2.4 | 65 | 0.156 |
 
-**Algorithmic execution steps:**
-1. Calculate wall superheat: $\Delta T_{\text{sat}} = T_{\text{wall}} - T_s$.
-2. Compute the baseline product inside the brackets (with matching pressure units for $P_{\text{red}}$).
-3. Apply the power transformation: raise the full bracket to $3.03$ (derived from $1/(1-0.67)$).
-4. Validate: if the computed $q > q_{\text{crit}}$, the system has transitioned to film boiling — nucleate-regime correlations are invalid.
+A composition without a printed row, or a missing σ, r, ρ<sub>v</sub>, or liquid transport property, refuses this model.
+
+### Capillary length
+*[Tolubinsky1980, p. 148]*
+
+$$l_* = \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}}$$
+
+### Capillary Nusselt number
+*[Tolubinsky1980, p. 148]*
+
+$$Nu = \frac{\alpha \cdot l_*}{\lambda_{\text{l}}}$$
+
+### Boiling similarity number K
+*[Tolubinsky1980, p. 148, eq. V.23]*
+
+$$K = \frac{q}{r \cdot \rho_{\text{v}} \cdot W''}$$
+
+### Liquid Prandtl number
+*[Tolubinsky1980, p. 148]*
+
+$$Pr_{\text{l}} = \frac{\nu_{\text{l}}}{a_{\text{l}}}$$
+
+### Nusselt number
+*[Tolubinsky1980, p. 148, eq. V.24]*
+
+$$Nu = 75 \cdot K^{0.7} \cdot Pr_{\text{l}}^{-0.2}$$
+
+### Heat-transfer coefficient from Nu
+*[Tolubinsky1980, p. 148]*
+
+$$\boxed{\alpha_{\text{nb}} = \frac{Nu \cdot \lambda_{\text{l}}}{l_*}}$$
+
+### Expanded calculation equation
+*[Tolubinsky1980, p. 148, eq. V.25]*
+
+$$\frac{\alpha}{\lambda_{\text{l}}} \sqrt{\frac{\sigma}{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}} = 75 \cdot \left(\frac{q}{r \cdot \rho_{\text{v}} \cdot W''}\right)^{0.7} \cdot \left(\frac{a_{\text{l}}}{\nu_{\text{l}}}\right)^{0.2}$$
+
+**Given heat-flux density q:** evaluate saturation properties and W'', compute l<sub>*</sub>, K, and Pr<sub>l</sub>, compute the Nusselt number, then α<sub>nb</sub>.
+
+**Given wall superheat ΔT<sub>s</sub>:** K contains q, and q = α<sub>nb</sub> · ΔT<sub>s</sub>. The Nusselt equation is then implicit in α<sub>nb</sub>.
+
+### Closed-form coefficient, given superheat
+*[KobaskoHtFundamentals]*
+
+$$\alpha_{\text{nb}} = c^{10/3} \cdot \Delta T_{\text{s}}^{7/3}$$
+
+### Closed-form heat flux, given superheat
+*[KobaskoHtFundamentals]*
+
+$$q = c^{10/3} \cdot \Delta T_{\text{s}}^{10/3}$$
+
+### Property prefactor c
+*[KobaskoHtFundamentals]*
+
+$$c = 75 \cdot \lambda_{\text{l}} \cdot \left[\frac{g \cdot (\rho_{\text{l}} - \rho_{\text{v}})}{\sigma}\right]^{1/2} \cdot \left(\frac{a_{\text{l}}}{\nu_{\text{l}}}\right)^{0.2} \cdot \left(\frac{1}{r \cdot \rho_{\text{v}} \cdot W''}\right)^{0.7}$$
+
+### Given-q coefficient
+*[KobaskoHtFundamentals]*
+
+Saturation water with W'' = 0.155 m/s gives c ≈ 3.41.
+
+$$\alpha = c \cdot q^{0.7}$$
+
+### Effective coefficient referred to bath temperature
+*[KobaskoHtFundamentals]*
+
+$$\alpha_{\text{eff}} = \frac{q}{T_{\text{sf}} - T_{\text{bath}}}$$
 
 ---
 
-## 8. Model 6: Yang-Maas Modification for Polymer Solutions
+## 6. Model 3: Cooper — Cooper
 
-Modifies boundary layer dynamics for non-Newtonian shear-thinning media obeying the Ostwald-de Waele power-law model ($\tau = K \cdot \dot{\gamma}^n$).
+### Reduced-pressure nucleate coefficient — Cooper
+*[Cooper1984, p. 790, eq. 8]*
 
-### 8.1. Microscale Shear Rate
+$$\frac{h}{(q/A)^{0.67}}=55\,p_r^{0.12-0.2\log_{10}R_p}\,(-\log_{10}p_r)^{-0.55}\,M^{-0.5}$$
 
-$$\dot{\gamma}_{\text{bubble}} = \frac{q}{\rho_{\text{v}} \cdot r \cdot d_{\text{db}}}$$
-
-($d_{\text{db}}$ from Section 6.1 Fritz definition.)
-
-### 8.2. Effective Boundary Layer Viscosity
-
-$$\mu_{\text{eff}} = K \cdot (\dot{\gamma}_{\text{bubble}})^{n-1}$$
-
-### 8.3. Integration into Primary Models
-
-Substitute $\mu_{\text{eff}}$ for $\mu_{\text{l}}$ (and $\nu_{\text{eff}} = \mu_{\text{eff}}/\rho_{\text{l}}$) in Labuntsov, Rohsenow, or Kutateladze:
-
-$$Pr_{\text{eff}} = \frac{\mu_{\text{eff}} \cdot c_{p\text{l}}}{\lambda_{\text{l}}} \implies Nu_* = f(Re_{\text{eff}}, Pr_{\text{eff}}) \implies \alpha_{\text{nb, Yang-Maas}}$$
+Units: \(h\) W/m²K, \(q/A\) W/m², \(R_p\) µm. Replace 55 by 95 for horizontal copper cylinders. General over the paper’s multi-fluid set. Default pool boiling stays Rohsenow.
 
 ---
 
-## 9. Model 7: Kovalev Marangoni Model for Polymer Solutions
+## 7. Model 4: Stephan–Abdelsalam
 
-Accounts for structural suppression of boiling caused by macro-polymer networks and concentration gradients at the expanding bubble interface (Marangoni effect).
+Printed class numbers on p. 82 are (6)–(9). The page text says prefer “(5)–(8)”; use the printed class numbers.
 
-### 9.1. Mathematical Formulation
+### Water Nusselt number — Stephan, Abdelsalam
+*[StephanAbdelsalam1980, p. 82, eq. 6]*
 
-$$\alpha_{\text{nb, Kovalev}} = \alpha_{\text{nb, water}} \cdot \left[1 - \xi \cdot \left(\frac{\partial \sigma}{\partial x} \cdot C_{\text{poly}}\right)^{0.5} \cdot Pr_{\text{l}}^{-0.2} \cdot \left(\frac{\mu_{\text{l}}}{\mu_{\text{water}}}\right)^{0.15}\right]$$
+$$\mathrm{Nu}=0.246\cdot 10^7\,X_1^{0.673}X_4^{-1.58}X_3^{1.26}X_{13}^{5.22}$$
 
-### 9.2. Parameter Definitions
+\(10^{-4}\le p/p_c\le 0.886\), contact angle \(45^\circ\).
 
-| Symbol | Description |
-|---|---|
-| $\alpha_{\text{nb, water}}$ | Baseline boiling coefficient for pure water at identical $q$ |
-| $\partial \sigma / \partial x$ | Concentration gradient of surface tension [N/(m·wt.%)] |
-| $C_{\text{poly}}$ | Polymer concentration |
-| $\xi$ | Structural dampening factor: $\approx 0.045$ for low-viscosity polymers; $\approx 0.12$ for long-chain polyacrylamides |
+### Hydrocarbon Nusselt number — Stephan, Abdelsalam
+*[StephanAbdelsalam1980, p. 82, eq. 7]*
+
+$$\mathrm{Nu}=0.0546\,(X_5^{0.5}X_1)^{0.67}X_{13}^{-4.33}X_4^{0.248}$$
+
+\(5.7\cdot 10^{-3}\le p/p_c\le 0.9\), contact angle \(35^\circ\).
+
+### Cryogen Nusselt number — Stephan, Abdelsalam
+*[StephanAbdelsalam1980, p. 82, eq. 8]*
+
+$$\mathrm{Nu}=4.82\,X_1^{0.624}X_9^{0.117}X_5^{0.257}X_3^{0.374}X_4^{-0.329}$$
+
+\(4\cdot 10^{-4}\le p/p_c\le 0.97\).
+
+### Refrigerant Nusselt number — Stephan, Abdelsalam
+*[StephanAbdelsalam1980, p. 82, eq. 9]*
+
+$$\mathrm{Nu}=207\,X_1^{0.745}X_5^{0.581}X_6^{0.533}$$
+
+\(3\cdot 10^{-3}\le p/p_c\le 0.78\), contact angle \(35^\circ\).
+
+### All-substance Nusselt number — Stephan, Abdelsalam
+*[StephanAbdelsalam1980, p. 82, eq. 10]*
+
+$$\mathrm{Nu}=0.23\,X_1^{0.674}X_5^{0.297}X_4^{0.371}X_{13}^{-1.73}X_2^{0.35}$$
+
+Mean absolute error 22.3 %. Prefer the class equation when the fluid class is known.
+
+### Stephan–Abdelsalam groups
+*[StephanAbdelsalam1980, p. 82]*
+
+$$X_1=\frac{\dot{q}d}{\lambda'T_s},\; X_2=\frac{a'^2\rho'}{\sigma d},\; X_3=\frac{c_p'T_s d^2}{a'^2},\; X_4=\frac{r d^2}{a'^2},\; X_5=\frac{\rho''}{\rho'},\; X_6=\frac{\nu'}{d'},\; X_9=\frac{(\rho c_p\lambda)_c}{\rho'c_p'\lambda'},\; X_{13}=\frac{\rho'-\rho''}{\rho'}$$
+
+P. 83: \(\alpha\propto R_p^{0.133}\), \(R_p=1\,\mu\mathrm{m}\) assumed, \(0.1\le R_p\le 10\,\mu\mathrm{m}\). Simplified \(\alpha=c\dot{q}^n\) eqs. (11)–(14) use plotted \(c_i(p)\) and are not adopted.
 
 ---
 
-## 10. Comparative Validation Summary
+## 8. Model 5: Hamilton micro-fin refrigerant — Hamilton, Kedzierski, Kaul
+
+Use for refrigerant and refrigerant-mixture flow boiling in a micro-fin tube.
+
+### Micro-fin refrigerant Nusselt number — Hamilton, Kedzierski, Kaul
+*[HamiltonKedzierskiKaul2005, p. 10, eq. 6]*
+
+$$\mathrm{Nu}=482.18\,\mathrm{Re}^{0.3}\,\mathrm{Pr}^{C_1}(P_r/P_c)^{C_2}\,\mathrm{Bo}^{C_3}(-\log_{10}(P_r/P_c))^{C_4}M_w^{C_5}1.1^{C_6}$$
+
+$$C_1=0.51 x_q,\quad C_2=5.57 x_q-5.21 x_q^2,\quad C_3=0.54-1.56 x_q+1.42 x_q^2$$
+
+$$C_4=-0.81+12.56 x_q-11.00 x_q^2,\quad C_5=0.25-0.035 x_q^2$$
+
+$$C_6=\frac{(T_{LV}-T_{MV})\{279.8(x_v-x_l)-4298(T_d-T_b)/T_s\}}{T_s}$$
+
+\(70\le G_r\le 370\,\mathrm{kg\,m^{-2}s^{-1}}\), \(0\le x_q\le 0.7\). \(C_6=0\) for pure refrigerants. Nu and all-liquid Re use hydraulic diameter and the actual inner surface area.
+
+---
+
+## 9. Optional second method: VDI H2 Gorenflo, printed pp. 757–792
+
+Reference state: \(q_0=20\,\mathrm{kW/m}^2\), \(p_0^*=0.1\), copper, \(R_{a0}=0.4\,\mu\mathrm{m}\). Prefer \(\alpha_{0,\mathrm{exp}}\) from H2 Table 1 when the row is reliable.
+
+### Reduced nucleate coefficient — Gorenflo
+*[VDI2010, p. 761, eq. 5]*
+
+$$\frac{\alpha}{\alpha_0}=F_q\,F_{p^*}\,F_W$$
+
+### Heat-flux factor — Gorenflo
+*[VDI2010, p. 761, eq. 6]*
+
+$$F_q=\left(\frac{q}{q_0}\right)^n$$
+
+### Heat-flux exponent, other fluids — Gorenflo
+*[VDI2010, p. 762, eq. 6a]*
+
+$$n(p^*)=0.95-0.3\,p^{*0.3}$$
+
+### Heat-flux exponent, water — Gorenflo
+*[VDI2010, p. 762, eq. 6b]*
+
+$$n(p^*)=0.9-0.3\,p^{*0.15}$$
+
+### Reduced-pressure factor, other fluids — Gorenflo
+*[VDI2010, p. 762, eq. 7a]*
+
+$$F(p^*)=0.7\,p^{*0.2}+4p^*+\frac{1.4p^*}{1-p^*}$$
+
+### Reduced-pressure factor, water — Gorenflo
+*[VDI2010, p. 762, eq. 7b]*
+
+$$F(p^*)=1.73\,p^{*0.27}+6.1\,p^{*2}+\frac{0.68\,p^{*2}}{1-p^{*2}}$$
+
+### Reference coefficient from \(P_f\) — Gorenflo
+*[VDI2010, p. 765, eq. 8]*
+
+$$\alpha_{0,\mathrm{calc}}=3.58\,P_f^{0.6},\qquad P_f=\frac{(dp/dT)_{\mathrm{sat}}}{\sigma}$$
+
+\(\alpha_0\) in kW/m²K. \(P_f\) in \(\mu\mathrm{m\,K}^{-1}\). \((dp/dT)_{\mathrm{sat}}\) and \(\sigma\) at \(p_0^*=0.1\).
+
+### Wall factor — Gorenflo
+*[VDI2010, p. 770, eq. 9c]*
+
+$$F_W=\left(\frac{R_a}{R_{a0}}\right)^{2/15}\left[\frac{(\lambda\rho c)}{(\lambda\rho c)_{\mathrm{Cu}}}\right]^{0.25}$$
+
+---
+
+## 10. Water, 1 atm — Agma, Yildiz
+
+`AgmaYildiz2024` reports polished-copper water boiling at atmospheric pressure. Table 2 p. 1810 reprints Rohsenow, Forster–Zuber, Pioro, Kutateladze, Kruzhilin, and Cooper with \(C=95\). Those reprints are not a substitute for the Incropera / Cooper originals.
+
+---
+
+## 11. Duration of Transient Nucleate Boiling
+
+Duration τ<sub>nb</sub>, superheats ϑ<sub>I</sub> and ϑ<sub>II</sub>, factor Ω, and form coefficient k<sub>F</sub> are in [HTC_05_TRANSIENT_NUCLEATE_DURATION.md](HTC_05_TRANSIENT_NUCLEATE_DURATION.md).
+
+---
+
+## 12. Comparative Validation Summary
 
 | Model | Key Sensitivity |
 |---|---|
-| **Labuntsov** | Sensitive to $q^{0.65}$ shifts. No surface variability parameters. |
-| **Rohsenow** | Highly sensitive to the selected $C_{\text{sf}}$ value. |
-| **Kutateladze** | Strong pressure scaling via $K_p^{0.7}$ group. |
-| **Stephan-Abdelsalam** | Strictly differentiates water-loops from organic loops. |
-| **Cooper** | High dampening as molecular weight $M$ increases (heavy oils). |
-| **Yang-Maas** | Captures non-Newtonian shear-thinning; $\alpha$ jumps sharply at high $q$. |
-| **Kovalev** | Predicts 20–50% degradation of $\alpha$ as polymer network density rises. |
+| **Rohsenow** | Highly sensitive to the selected C<sub>sf</sub> value. |
+| **Tolubinsky–Kobasko** | α follows q<sup>0.7</sup> once W'' and saturation properties are fixed. Duration τ<sub>nb</sub> is in [HTC_05](HTC_05_TRANSIENT_NUCLEATE_DURATION.md). |
+| **Cooper** | Reduced pressure, molecular weight, and \(R_p\). |
+| **Stephan–Abdelsalam** | Fluid class; general eq. (10) has larger error. |
+| **Hamilton** | Refrigerant, quality, and micro-fin geometry. |
+| **VDI H2 Gorenflo** | Reduced pressure, heat flux, \(\alpha_0\), and wall roughness / material. Printed pp. 757–792. |
 
 ---
 
-## 11. Bibliography
+## 13. References
 
-1. **Labuntsov, D. A.** (1960). Generalized relationships for heat transfer during nucleate boiling of liquids. *Teploenergetika*, No. 5, pp. 79–81.
-2. **Rohsenow, W. M.** (1952). A Method of Correlating Heat-Transfer Data for Surface Boiling of Liquids. *Transactions of the ASME*, 74, 969–975.
-3. **Kutateladze, S. S.** (1952). *Heat Transfer in Condensation and Boiling.* US Atomic Energy Commission Technical Report, AEC-tr-3770.
-4. **Stephan, K., & Abdelsalam, M.** (1980). Heat transfer correlations for natural convection boiling. *International Journal of Heat and Mass Transfer*, 23(1), 73–87.
-5. **Cooper, M. G.** (1984). Saturation Pool Boiling — A Simple Correlation. *International Chemical Engineering Symposium Series*, 86, 785–793.
-6. **Yang, Y. M., & Maas, B.** (1994). Pool boiling heat transfer to non-Newtonian polymer solutions. *Journal of Enhanced Heat Transfer*, 1(3), 241–255.
-7. **Kovalev, S. A., & Derevyanko, D. G.** (2001). Boiling heat transfer of polymer and surfactant solutions with concentration gradients. *International Journal of Heat and Mass Transfer*, 44(8), 1563–1572.
-8. **VDI-Gesellschaft.** (2010). *VDI Heat Atlas* (2nd ed.). Springer. Sections H1–H3. ISBN 978-3-540-77877-6.
+**Refs** ([REFERENCES](../../REFERENCES.md)):
 
+- [107] `Incropera2011`
+- [125] `Tolubinsky1980`
+- [89] `KobaskoHtFundamentals`
+- [152] `Kobasko2020Accuracy`
+- [93] `Kutateladze1979`
+- [122] `Cooper1984`
+- [121] `StephanAbdelsalam1980`
+- [160] `HamiltonKedzierskiKaul2005`
+- [161] `AgmaYildiz2024`
+- [41] `VDI2010`
+- [156] `IsachenkoHeatTransfer`

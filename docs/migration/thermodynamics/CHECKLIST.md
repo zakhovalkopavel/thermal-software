@@ -122,52 +122,56 @@ See [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md) for full corr
 
 ### Nusselt dispatcher — `nusselt(params): NusseltResult`
 
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`, `VDI2010`, `Kutateladze1979`, `Petukhov1970`, `Churchill1977Friction`, `Cooper1984`, `StephanAbdelsalam1980`, `Mikheev1977`, `IsachenkoHeatTransfer`
+
+Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
+
 **Internal forced (all D_h-based variants delegate to PIPE_CIRCULAR):**
-- [ ] `PIPE_CIRCULAR` — Mills (laminar), Sieder-Tate (laminar μ-correction), Gnielinski (transitional/turbulent), Dittus-Boelter, Petukhov, Russian textbook `0.021` — from `recuperator.js` + [I7] §8
-- [ ] `PIPE_ANNULUS` — D_h = D_o − D_i → PIPE_CIRCULAR
+- [ ] `PIPE_CIRCULAR` — Hausen `Incropera2011` (8.57); Sieder–Tate laminar `Whitaker1972` (20); Gnielinski (8.62); Dittus–Boelter (8.60); Petukhov `Petukhov1970` (48)–(50); Churchill friction `Churchill1977Friction` (18); Sandall `SandallHanna1979` (6); Mikheev `Mikheev1977` (3-38); Gomelauri rough pipe `IsachenkoHeatTransfer` (8.20); optional VDI G1 p. 696 (26)–(27) and (29)–(37)
+- [ ] `PIPE_ANNULUS` — D_h = D_o − D_i → PIPE_CIRCULAR; printed inner-wall Nu `IsachenkoHeatTransfer` (8.16)
 - [ ] `DUCT_SQUARE`, `DUCT_RECTANGULAR`, `DUCT_TRIANGULAR`, `DUCT_TRIANGULAR_SCALENE`, `DUCT_ELLIPTICAL`, `DUCT_TRAPEZOIDAL`, `PARALLEL_PLATES` — D_h = 4A/P → PIPE_CIRCULAR
-- [ ] `HELICAL_COIL` — Seban & McLaughlin (turbulent), critical Re shift by Schmidt (1967); [VDI] L1.3
-- [ ] `CORRUGATED_PIPE` / `RIBBED_CHANNEL` — Webb-Eckert-Goldstein roughness function; [I7] §8.7, [VDI] G8
+- [ ] `HELICAL_COIL` — `VDI2010` G3 pp. 709–711 (4), (12)–(16); `Schmidt1967`; printed Isachenko zones `IsachenkoHeatTransfer` (8.11), (8.17)–(8.19)
+- [ ] `CORRUGATED_PIPE` / `RIBBED_CHANNEL` — no VDI 2010 ribbed-tube Nu chapter; G8 p. 731 is baffled shell-and-tube
 
 **External forced:**
-- [ ] `FLAT_PLATE` — Churchill–Ozoe (all Re/Pr), laminar avg (0.664), turbulent avg (0.037), mixed; [I7] §7.2
-- [ ] `FLAT_PLATE_ROUGH` — VDI F2 roughness correlation
-- [ ] `CYLINDER_CROSSFLOW` — Churchill–Bernstein (primary); Hilpert with C/m table (5 Re ranges); [I7] §7.4
-- [ ] `ELLIPTICAL_CYLINDER` — Owen (1952) C/m table; [VDI] F5
-- [ ] `SPHERE_FORCED` — Whitaker with μ/μ_s correction; [I7] §7.4
-- [ ] `CONE_CROSSFLOW` — Yuge (1960) / VDI F6 approximation
-- [ ] `TUBE_BANK_INLINE` / `TUBE_BANK_STAGGERED` — Zukauskas with C₁/C₂/m table (4 Re ranges) + row correction C₂; [I7] §7.5
+- [ ] `FLAT_PLATE` — Churchill–Ozoe `Incropera2011` (7.33); laminar (7.30); turbulent (7.38); Whitaker `Whitaker1972` (23)–(29)
+- [ ] `FLAT_PLATE_ROUGH` — VDI 2010 F2 pp. 667–672 is free convection; G4 pp. 713–715 has no roughness Nu
+- [ ] `CYLINDER_CROSSFLOW` — Churchill–Bernstein `Incropera2011` (7.54); Hilpert (7.52), Table 7.2; Whitaker `Whitaker1972` (34)
+- [ ] `ELLIPTICAL_CYLINDER` — `Incropera2011` (7.52), Table 7.3
+- [ ] `SPHERE_FORCED` — Whitaker `Incropera2011` (7.56) / `Whitaker1972` (33); Ranz–Marshall `Incropera2011` (7.57)
+- [ ] `CONE_CROSSFLOW` — VDI 2010 F5 pp. 685–690; profiled cylinders G6 pp. 723–724; cone Nu still unsourced
+- [ ] `TUBE_BANK_INLINE` / `TUBE_BANK_STAGGERED` — Zukauskas `Incropera2011` (7.58), Tables 7.5 and 7.6
 
 **Natural convection:**
-- [ ] `VERTICAL_PLATE` / `VERTICAL_CYLINDER` — Churchill–Chu all-Ra + laminar-only form; cylinder validity check D/L ≥ 35/Gr^0.25; [I7] §9.6
-- [ ] `INCLINED_PLATE` — Churchill–Chu with g_eff = g·cos(θ); horizontal correlations for θ > 60°; [I7] §9.8
-- [ ] `HORIZONTAL_CYLINDER` — Morgan table (7 Ra ranges) + Churchill–Chu alternative; [I7] §9.6
-- [ ] `HORIZONTAL_PLATE_HOT_UP` / `HOT_DOWN` — 0.54·Ra^(1/4), 0.15·Ra^(1/3), 0.27·Ra^(1/4); L_c = A/P; [I7] §9.7
-- [ ] `SPHERE_NATURAL` — Churchill; [I7] §9.9
-- [ ] `CONCENTRIC_CYLINDERS` — Raithby–Hollands k_eff; [I7] §9.7
-- [ ] `CONCENTRIC_SPHERES` — Raithby–Hollands spheres; [I7] §9.7
-- [ ] `HORIZONTAL_CAVITY` — Hollands et al. + Globe–Dropkin; [I7] §9.9
-- [ ] `VERTICAL_CAVITY` — MacGregor–Emery (4 aspect-ratio ranges); [I7] §9.9
+- [ ] `VERTICAL_PLATE` / `VERTICAL_CYLINDER` — Churchill–Chu `Incropera2011` (9.26)–(9.27); cylinder D/L ≥ 35/Gr^0.25
+- [ ] `INCLINED_PLATE` — Churchill–Chu with g_eff = g·cos(θ); Table 9.2, 0 ≤ θ ≤ 60°
+- [ ] `HORIZONTAL_CYLINDER` — Morgan `Incropera2011` (9.33), Table 9.1; Churchill–Chu (9.34)
+- [ ] `HORIZONTAL_PLATE_HOT_UP` / `HOT_DOWN` — `Incropera2011` (9.30)–(9.32); L_c = A/P (9.29)
+- [ ] `SPHERE_NATURAL` — Churchill `Incropera2011` (9.35)
+- [ ] `CONCENTRIC_CYLINDERS` — Raithby–Hollands `Incropera2011` (9.58)–(9.60)
+- [ ] `CONCENTRIC_SPHERES` — Raithby–Hollands `Incropera2011` (9.61)–(9.63)
+- [ ] `HORIZONTAL_CAVITY` — Globe–Dropkin `Incropera2011` (9.49); Hollands (9.54) at τ = 0
+- [ ] `VERTICAL_CAVITY` — MacGregor–Emery `Incropera2011` (9.50)–(9.53)
 
 **Mixed convection:**
-- [ ] `MIXED_PIPE_VERTICAL` — `(Nu_forced^n ± Nu_natural^n)^(1/n)`, n=3; Gr/Re² threshold; [I7] §9.10
-- [ ] `MIXED_PLATE_VERTICAL` — combined form aiding/opposing; [C5] §15-2
+- [ ] `MIXED_PIPE_VERTICAL` — power-sum n=3; Gr/Re² threshold; `Incropera2011` (9.64)
+- [ ] `MIXED_PLATE_VERTICAL` — combined form aiding/opposing; `Incropera2011` (9.64)
 
 **Packed / porous:**
-- [ ] `PACKED_BED` — Gunn (primary, from `HeatTransfer.js`); Wakao–Funazkri (secondary)
-- [ ] `PACKED_BED_CYLINDER` — D_eq = 6V_p/S_p → Gunn
-- [ ] `FLUIDIZED_BED` — Wen & Yu (Re_mf); Molerus & Wirth (heat transfer); [VDI] L3.4
+- [ ] `PACKED_BED` — `VDI2010` G9 pp. 743–744 (1)–(14); Gunn `Gunn1978` (4.2); Whitaker `Whitaker1972` (54); wall Nu `GunnAhmadSabri1987` (15)
+- [ ] `PACKED_BED_CYLINDER` — Whitaker `Whitaker1972` \(D_p = 6V_p/A_p\)
+- [ ] `FLUIDIZED_BED` — `MolerusWirth1997`; VDI 2010 heat transfer is M5 pp. 1301–1310, not L3.4
 
 **Phase change:**
-- [x] `CONDENSATION_VERTICAL_PLATE` — Nusselt / Kutateladze / Labuntsov by Re_δ; h_fg' correction; [I7] §10.7–10.8
-- [x] `CONDENSATION_HORIZONTAL_TUBE` — Nusselt horizontal tube; [I7] §10.9
-- [ ] `POOL_BOILING` — Rohsenow nucleate; [I7] §10.3 (stub initially)
+- [x] `CONDENSATION_VERTICAL_PLATE` — Nusselt `Incropera2011` (10.32); Kutateladze wavy (10.39); Labuntsov turbulent (10.40) by Re_δ; h_fg' (10.27); optional VDI J1 p. 907 (16)–(19)
+- [x] `CONDENSATION_HORIZONTAL_TUBE` — Nusselt horizontal tube, `Incropera2011` (10.46) `C = 0.729`
+- [ ] `POOL_BOILING` — Rohsenow `Incropera2011` (10.5); Cooper `Cooper1984` (8); Stephan–Abdelsalam (6)–(10); Hamilton micro-fin refrigerant (6); optional VDI H2 p. 757 Gorenflo (5)–(9c)
 
 **Rotating / special:**
-- [ ] `ROTATING_DISK` — Dorfman laminar + turbulent; [VDI] H4
-- [ ] `ROTATING_CYLINDER` — Bjorklund & Kays (Taylor–Couette); [VDI] H5
-- [ ] `IMPINGING_JET_SINGLE` — Martin (1977); [VDI] G8
-- [ ] `IMPINGING_JET_ARRAY` — Martin (1977) array; [VDI] G8
+- [ ] `ROTATING_DISK` — Incropera Problem 6.16 states laminar \(h=C\) independent of radius; Problem 6.17 prints rotor–stator \(\mathrm{Nu}_r\); Dorfman \(0.36\) / \(0.0195\) stay omitted
+- [ ] `ROTATING_CYLINDER` — Incropera Problem 9.62 prints shaft \(\overline{\mathrm{Nu}}_D=0.133\,\mathrm{Re}_D^{2/3}\,\mathrm{Pr}^{1/3}\); API geometry is concentric; Bjorklund–Kays stays omitted
+- [ ] `IMPINGING_JET_SINGLE` — `VDI2010` G10 p. 746 (6)
+- [ ] `IMPINGING_JET_ARRAY` — `VDI2010` G10 p. 746 (8)
 
 ### Body geometry methods
 - [ ] `bodyArea(geometry, dims, insulationH)` — all `BodyGeometry` variants with insulation offset

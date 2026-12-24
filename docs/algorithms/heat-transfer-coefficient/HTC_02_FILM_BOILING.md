@@ -1,126 +1,133 @@
 # Heat Transfer Coefficient: Film Boiling Regime
 
-> **Activation condition:** $T_s > T_{\text{Leidenfrost}}$ (see [HTC_01_CRITICAL_FLUX.md §6](HTC_01_CRITICAL_FLUX.md))
->
+> **Activation condition:** see the display inequality below and [HTC_01_CRITICAL_FLUX.md §4](HTC_01_CRITICAL_FLUX.md).
+
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `IsachenkoHeatTransfer`
+
+Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
+
+$$T_s > T_{\text{Leidenfrost}}$$
+
 > Heat transitions across the stable continuous vapor curtain via a parallel additive circuit combining the Bromley conductive film derivation and surface thermal radiation.
 
 ---
 
 ## 1. Leidenfrost Temperature — Phase Selection Marker
 
-Before invoking local film boiling solvers, compute the stable film collapse lower boundary $T_{\text{Leidenfrost}}$ using Berenson's minimum heat flux derivation (1961):
+Before invoking local film boiling solvers, take the Leidenfrost boundary from [HTC_01_CRITICAL_FLUX.md §4](HTC_01_CRITICAL_FLUX.md). Incropera places film boiling at excess temperatures beyond the Leidenfrost point. For water at 1 atm the printed boiling-curve value is \(\Delta T_{e,D} \approx 120^\circ\text{C}\).
 
-### 1.1. Modified Latent Enthalpy
+### 1.1. Modified Latent Enthalpy — Bromley
+*[Incropera2011, p. 664, eq. text after 10.8]*
 
-$$r_{\text{evap}}' = r_{\text{evap}} + 0.4 \cdot c_{p,v}(T_{\text{film}}) \cdot (T_s - T_{\text{sat}})$$
+Incropera prints the approximation below.
 
-Where $T_{\text{film}} = (T_s + T_{\text{sat}}) / 2$ is the vapor film reference temperature.
+$$r_{\text{evap}}' = r_{\text{evap}} + 0.80 \cdot c_{p,v}(T_{\text{film}}) \cdot (T_s - T_{\text{sat}})$$
 
-### 1.2. Minimum Superheat
+### Film temperature
+*[Incropera2011, p. 664, eq. text after 10.8]*
 
-$$\Delta T_{\text{Min}} = 0.127 \cdot \frac{\rho_v \cdot r_{\text{evap}}'}{\lambda_v} \cdot \left[\frac{g \cdot (\rho_{\text{oil}} - \rho_v)}{\rho_{\text{oil}} + \rho_v}\right]^{2/3} \cdot \left[\frac{\sigma_{\text{st}}}{g \cdot (\rho_{\text{oil}} - \rho_v)}\right]^{1/2} \cdot \left[\frac{\mu_v}{g \cdot (\rho_{\text{oil}} - \rho_v)}\right]^{1/3}$$
-
-### 1.3. Absolute Leidenfrost Boundary
-
-$$T_{\text{Leidenfrost}} = T_{\text{sat}} + \Delta T_{\text{Min}}$$
+$$T_{\text{film}} = \frac{T_s + T_{\text{sat}}}{2}$$
 
 ---
 
-## 2. Base Effective Heat Transfer Coefficient ($T_s > T_{\text{Leidenfrost}}$)
+## 2. Base Effective Heat Transfer Coefficient
 
-The total effective film boiling coefficient is a parallel additive combination:
+$$T_s > T_{\text{Leidenfrost}}$$
+
+Source for this block: `Incropera2011`, p. 663–664. Author named there: Bromley.
+
+### 2.0. Effective Film Coefficient
+*[Incropera2011, p. 664, eq. 10.10]*
+
+Used when \(\bar{h}_{\mathrm{rad}} < \bar{h}_{\mathrm{conv}}\). The transcendental form is (10.9).
 
 $$\alpha_{\text{eff,film}}(T_s) = \alpha_{\text{cond}}(T_s) + \frac{3}{4}\,\alpha_{\text{rad,surf}}(T_s)$$
 
-### 2.1. Conduction Component — Bromley Derivation (1950)
+### Transcendental film coefficient — Bromley
+*[Incropera2011, p. 664, eq. 10.9]*
+
+$$\bar{h}^{4/3} = \bar{h}_{\text{conv}}^{4/3} + \bar{h}_{\text{rad}} \bar{h}^{1/3}$$
+
+### 2.1. Conduction Component — Bromley
+*[Incropera2011, p. 663, eq. 10.8]*
+
+\(C = 0.62\) for a horizontal cylinder and \(C = 0.67\) for a sphere ([Incropera2011, p. 664]). The documented form below is the heat-transfer coefficient recovered from the Nusselt correlation for a horizontal cylinder.
 
 $$\alpha_{\text{cond}}(T_s) = 0.62 \cdot \left[\frac{\lambda_v^3 \cdot \rho_v \cdot (\rho_{\text{oil}} - \rho_v) \cdot g \cdot r_{\text{evap}}'}{\mu_v \cdot R \cdot (T_s - T_{\text{sat}})}\right]^{0.25}$$
 
-Where:
-- $R$ — characteristic physical dimension of the solid part
-- $\mu_v$ — absolute dynamic viscosity of the vapor phase (**not** kinematic; see note in Section 6)
+### Film-boiling Nusselt number — Bromley
+*[Incropera2011, p. 663, eq. 10.8]*
 
-### 2.2. Radiation Component — Surface-to-Saturated-Vapor
+$$\overline{Nu}_D = \frac{\bar{h}_{\text{conv}}D}{k_v} = C \left[ \frac{g(\rho_l - \rho_v)h'_{fg}D^3}{\nu_v k_v (T_s - T_{\text{sat}})} \right]^{1/4}$$
+
+Where:
+
+- R — characteristic physical dimension of the solid part
+- μ<sub>v</sub> — absolute dynamic viscosity of the vapor phase (kinematic viscosity is not used here; see Section 4)
+
+Incropera notes that the condensation analogy is questionable for a vertical surface [p. 664].
+
+### Laminar vertical-wall film boiling — Isachenko
+*[IsachenkoHeatTransfer, p. 274, eq. 13.26]*
+
+$$\bar{\alpha}=c\sqrt[4]{\frac{\lambda_{\mathrm{п}}^3\rho_{\mathrm{п}} g(\rho_{\mathrm{ж}}-\rho_{\mathrm{п}})}{\mu_{\mathrm{п}}\Delta t\, b}}$$
+
+For the free-interface condition (13.24), \(c=0.943\). Height is \(b\). Vapour properties. The printed radical uses \(\lambda_{\mathrm{п}}\), \(\rho_{\mathrm{п}}\), \(\mu_{\mathrm{п}}\), and \(b\). Horizontal-cylinder film boiling remains Bromley `Incropera2011` (10.8).
+
+### 2.2. Radiation Component
+*[Incropera2011, p. 664, eq. 10.11]*
 
 $$\alpha_{\text{rad,surf}}(T_s) = \varepsilon_{\text{eff}} \cdot \sigma \cdot (T_{s,\text{K}} + T_{\text{sat,K}}) \cdot (T_{s,\text{K}}^2 + T_{\text{sat,K}}^2)$$
 
-Where:
-- $\sigma = 5.67 \times 10^{-8}$ W/(m²·K⁴)
-- $T_{s,\text{K}} = T_s + 273.15$, $T_{\text{sat,K}} = T_{\text{sat}} + 273.15$
+### Stefan–Boltzmann constant
+*[Incropera2011]*
+
+$$\sigma = 5.67 \times 10^{-8}\,\text{W/(m}^2\cdot\text{K}^4\text{)}$$
+
+### Surface temperature in kelvin
+*[Incropera2011, p. 664]*
+
+$$T_{s,\text{K}} = T_s + 273.15$$
+
+### Saturation temperature in kelvin
+*[Incropera2011, p. 664]*
+
+$$T_{\text{sat,K}} = T_{\text{sat}} + 273.15$$
 
 ---
 
-## 3. Spatial Orientation-Based Routing
+## 3. Downstream Execution Branching
 
-For multi-dimensional or finite body geometries, the module segments boundary surfaces by orientation and applies distinct local formulations.
+Once T<sub>s</sub> drops below T<sub>Leidenfrost</sub>, terminate this solver block and pass execution context downstream:
 
-### 3.1. Horizontal Faces (Top/Bottom / Horizontal Plates)
+$$q > q_{\text{CHF2}}$$
 
-Apply the scale-independent Rayleigh-Taylor (Berenson, 1961) model driven by vapor bubble detachment wave field spacing:
+See [HTC_03_NUCLEATE_BOILING.md](HTC_03_NUCLEATE_BOILING.md) for the active bubble generation domain.
 
-$$\alpha_{\text{cond, horizontal}} = 0.425 \cdot \left[\frac{\lambda_v^3 \cdot \rho_v \cdot (\rho_{\text{oil}} - \rho_v) \cdot g \cdot r_{\text{evap}}'}{\mu_v \cdot (T_s - T_{\text{sat}}) \cdot \sqrt{\dfrac{\sigma_{\text{st}}}{g \cdot (\rho_{\text{oil}} - \rho_v)}}}\right]^{0.25}$$
+$$q \le q_{\text{CHF2}}$$
 
-### 3.2. Vertical Faces (Lateral Cylinder Surfaces / Vertical Walls)
-
-Apply the Bromley-vertical formulation via direct mathematical analogy with Nusselt's laminar boundary layer film condensation (Hsu & Westwater, 1958). Boundary layer thickness is driven by buoyancy forces along the vertical axis of height $L$:
-
-$$\alpha_{\text{cond, vertical}} = 0.943 \cdot \left[\frac{\lambda_v^3 \cdot \rho_v \cdot (\rho_{\text{oil}} - \rho_v) \cdot g \cdot r_{\text{evap}}'}{\mu_v \cdot L \cdot (T_s - T_{\text{sat}})}\right]^{0.25}$$
+Route to standard single-phase convection modules.
 
 ---
 
-## 4. Klimenko's Universal Correlation (1981)
+## 4. Implementation Notes
 
-For modeling transition regions covering both laminar and turbulent vapor flows, and to prevent unphysical geometric overscaling on large parts, evaluate via Klimenko's unified capillary length scale criteria.
+1. **Property Interpolation Precision:** All vapor thermophysical properties ν<sub>v</sub>, μ<sub>v</sub>, ρ<sub>v</sub>, λ<sub>v</sub>, c<sub>p,v</sub> must be dynamically interpolated from backend lookup tables using the current film reference temperature.
 
-### 4.1. Characteristic Capillary Dimension
+### Film temperature
+*[Incropera2011, p. 664, eq. text after 10.8]*
 
-$$L_c = \sqrt{\frac{\sigma_{\text{st}}}{g \cdot (\rho_{\text{oil}} - \rho_v)}}$$
+$$T_{\text{film}} = \frac{T_s + T_{\text{sat}}}{2}$$
 
-### 4.2. Dimensionless Parameters (Vapor Properties)
+2. **Viscosity Mapping:** Use absolute dynamic viscosity μ<sub>v</sub>, not kinematic viscosity ν<sub>v</sub>, in the denominator of Section 2.1 to maintain correct physical unit dimensional consistency (W/(m²·K)).
 
-$$Ga = \frac{g \cdot L_c^3}{\nu_v^2}, \qquad Pr = \frac{\nu_v \cdot \rho_v \cdot c_{p,v}}{\lambda_v}, \qquad Ja = \frac{c_{p,v} \cdot (T_s - T_{\text{sat}})}{r_{\text{evap}}'}$$
-
-### 4.3. Nusselt Number Selection
-
-**Laminar Film Regime ($Ga \le 10^8$):**
-- If $Ja \ge 0.5$: $\quad Nu = 0.19 \cdot (Ga \cdot Pr)^{0.25}$
-- If $Ja < 0.5$: $\quad Nu = 0.15 \cdot (Ga \cdot Pr)^{0.25} \cdot Ja^{-0.33}$
-
-**Turbulent Film Regime ($Ga > 10^8$):**
-- If $Ja \ge 0.5$: $\quad Nu = 0.0086 \cdot (Ga \cdot Pr)^{0.33}$
-- If $Ja < 0.5$: $\quad Nu = 0.0056 \cdot (Ga \cdot Pr)^{0.33} \cdot Ja^{-0.33}$
-
-### 4.4. Orientation Factors & Final $\alpha_{\text{cond}}$
-
-**Horizontal boundary components:**
-$$\alpha_{\text{cond}} = 1.00 \cdot \frac{Nu \cdot \lambda_v}{L_c}$$
-
-**Vertical boundary components (height $L$):**
-$$\alpha_{\text{cond}} = 0.88 \cdot \frac{Nu \cdot \lambda_v}{L_c}$$
+3. **Modified Latent Heat:** r<sub>evap</sub>' must be recomputed at every time step as T<sub>s</sub> evolves.
 
 ---
 
-## 5. Downstream Execution Branching
+## 5. References
 
-Once $T_s$ drops below $T_{\text{Leidenfrost}}$, terminate this solver block and pass execution context downstream:
+**Refs** ([REFERENCES](../../REFERENCES.md)):
 
-- **$q > q_{\text{CHF2}}$:** See [HTC_03_NUCLEATE_BOILING.md](HTC_03_NUCLEATE_BOILING.md) for the active bubble generation domain.
-- **$q \le q_{\text{CHF2}}$:** Route to standard single-phase convection modules.
-
----
-
-## 6. Implementation Notes
-
-1. **Property Interpolation Precision:** All vapor thermophysical properties ($\nu_v, \mu_v, \rho_v, \lambda_v, c_{p,v}$) must be dynamically interpolated from backend lookup tables using the current film reference temperature: $T_{\text{film}} = (T_s + T_{\text{sat}}) / 2$.
-2. **Viscosity Mapping:** Use absolute dynamic viscosity $\mu_v$ (not kinematic $\nu_v$) in the denominators of Sections 2.1, 3.1, and 3.2 to maintain correct physical unit dimensional consistency (W/(m²·K)).
-3. **Modified Latent Heat:** $r_{\text{evap}}'$ must be recomputed at every time step as $T_s$ evolves.
-
----
-
-## 7. Bibliography
-
-- **Berenson, P. J.** (1961). Film boiling heat transfer from a horizontal surface. *Journal of Heat Transfer*, 83(3), 351–356.
-- **Bromley, L. A.** (1950). Heat transfer in stable film boiling. *Chemical Engineering Progress*, 46, 221–227.
-- **Hsu, Y. Y., & Westwater, J. W.** (1958). Film boiling from vertical tubes. *AIChE Journal*, 4(1), 58–62.
-- **Klimenko, V. V.** (1981). Film boiling on a horizontal plate — a generalized correlation. *International Journal of Heat and Mass Transfer*, 24(1), 69–79.
-
+- [107] `Incropera2011`
+- [156] `IsachenkoHeatTransfer`

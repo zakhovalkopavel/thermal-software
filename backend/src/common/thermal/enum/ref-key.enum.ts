@@ -219,4 +219,130 @@ export enum RefKey {
   Matubayasi2014 = 'Matubayasi2014',
   /** [106] Li & Lu — surface tension of aqueous electrolyte solutions at high concentrations (2001) */
   LiLu2001 = 'LiLu2001',
+  /** [107] Incropera et al. — Fundamentals of Heat and Mass Transfer 7th ed. (2011) */
+  Incropera2011 = 'Incropera2011',
+  /** [108] Nusselt — film condensation (1916) */
+  Nusselt1916 = 'Nusselt1916',
+  /** [109] Labuntsov — film condensation (1957) */
+  Labuntsov1957 = 'Labuntsov1957',
+  /** [110] Labuntsov — nucleate boiling (1960) */
+  Labuntsov1960 = 'Labuntsov1960',
+  /** [111] Rohsenow — surface boiling (1952) */
+  Rohsenow1952 = 'Rohsenow1952',
+  /** [112] Zuber — boiling crisis stability (1958) */
+  Zuber1958 = 'Zuber1958',
+  /** [113] Borishanskii — viscous CHF (1959) */
+  Borishanskii1959 = 'Borishanskii1959',
+  /** [114] Kandlikar — pool boiling CHF (2001) */
+  Kandlikar2001 = 'Kandlikar2001',
+  /** [115] Berenson — film boiling (1961) */
+  Berenson1961 = 'Berenson1961',
+  /** [116] Henry — minimum film boiling temperature (1973) */
+  Henry1973 = 'Henry1973',
+  /** [117] Bromley — stable film boiling (1950) */
+  Bromley1950 = 'Bromley1950',
+  /** [118] Hsu & Westwater — vertical film boiling (1958) */
+  HsuWestwater1958 = 'HsuWestwater1958',
+  /** [119] Klimenko — film boiling on a plate (1981) */
+  Klimenko1981 = 'Klimenko1981',
+  /** [120] Luikov — analytical heat diffusion (1968) */
+  Luikov1968 = 'Luikov1968',
+  /** [121] Stephan & Abdelsalam — natural convection boiling (1980) */
+  StephanAbdelsalam1980 = 'StephanAbdelsalam1980',
+  /** [122] Cooper — saturation pool boiling (1984) */
+  Cooper1984 = 'Cooper1984',
+  /** [123] Yang & Maas — polymer-solution boiling (1994) */
+  YangMaas1994 = 'YangMaas1994',
+  /** [124] Kovalev & Derevyanko — polymer boiling (2001) */
+  KovalevDerevyanko2001 = 'KovalevDerevyanko2001',
+  /** [125] Tolubinsky — heat transfer during boiling (1980) */
+  Tolubinsky1980 = 'Tolubinsky1980',
+  /** [126] Churchill & Ozoe — flat-plate forced convection (1973) */
+  ChurchillOzoe1973 = 'ChurchillOzoe1973',
+  /** [127] Churchill & Chu — vertical free convection (1975) */
+  ChurchillChu1975a = 'ChurchillChu1975a',
+  /** [128] Churchill & Chu — horizontal cylinder free convection (1975) */
+  ChurchillChu1975b = 'ChurchillChu1975b',
+  /** [129] Churchill — all-regime friction factor (1977) */
+  Churchill1977Friction = 'Churchill1977Friction',
+  /** [130] Churchill — mixed convection blending (1977) */
+  Churchill1977Mixed = 'Churchill1977Mixed',
+  /** [131] Churchill & Bernstein — cylinder crossflow (1977) */
+  ChurchillBernstein1977 = 'ChurchillBernstein1977',
+  /** [132] Churchill — free convection around immersed bodies (1983) */
+  Churchill1983 = 'Churchill1983',
+  /** [133] Gnielinski — turbulent tube Nu (1976) */
+  Gnielinski1976 = 'Gnielinski1976',
+  /** [134] Dittus & Boelter — turbulent tube Nu (1930) */
+  DittusBoelter1930 = 'DittusBoelter1930',
+  /** [135] Sieder & Tate — viscosity-corrected tube Nu (1936) */
+  SiederTate1936 = 'SiederTate1936',
+  /** [136] Petukhov — turbulent tube heat transfer (1970) */
+  Petukhov1970 = 'Petukhov1970',
+  /** [137] Hausen — laminar thermal entry Nu (1943) */
+  Hausen1943 = 'Hausen1943',
+  /** [138] Seban & McLaughlin — coiled-tube Nu (1963) */
+  SebanMcLaughlin1963 = 'SebanMcLaughlin1963',
+  /** [139] Schmidt — critical Re in coils (1967) */
+  Schmidt1967 = 'Schmidt1967',
+  /** [140] Hilpert — cylinder crossflow (1933) */
+  Hilpert1933 = 'Hilpert1933',
+  /** [141] Morgan — cylinder free convection (1975) */
+  Morgan1975 = 'Morgan1975',
+  /** [142] Ranz & Marshall — sphere evaporation (1952) */
+  RanzMarshall1952 = 'RanzMarshall1952',
+  /** [143] Globe & Dropkin — horizontal cavity (1959) */
+  GlobeDropkin1959 = 'GlobeDropkin1959',
+  /** [144] Hollands et al. — inclined air layers (1976) */
+  Hollands1976 = 'Hollands1976',
+  /** [145] MacGregor & Emery — vertical cavity (1969) */
+  MacGregorEmery1969 = 'MacGregorEmery1969',
+  /** [146] Zukauskas — tube-bank convection (1972) */
+  Zukauskas1972 = 'Zukauskas1972',
+  /** [147] Gunn — packed and fluidised beds (1978) */
+  Gunn1978 = 'Gunn1978',
+  /** [148] Wakao & Funazkri — packed-bed Nu (1978) */
+  WakaoFunazkri1978 = 'WakaoFunazkri1978',
+  /** [149] Wen & Yu — minimum fluidization (1966) */
+  WenYu1966 = 'WenYu1966',
+  /** [150] Martin — impinging jets (1977) */
+  Martin1977 = 'Martin1977',
+  /** [151] Kutateladze — heat transfer in condensation and boiling (1952) */
+  Kutateladze1952 = 'Kutateladze1952',
+  /** [152] Kobasko — intensive quenching technology accuracy and transient nucleate boiling (2020) */
+  Kobasko2020Accuracy = 'Kobasko2020Accuracy',
+  /** [153] Dorfman — heat loss of rotating solids (1963) */
+  Dorfman1963 = 'Dorfman1963',
+  /** [154] Bjorklund & Kays — concentric rotating cylinders (1959) */
+  BjorklundKays1959 = 'BjorklundKays1959',
+  /** [155] Molerus & Wirth — heat transfer in fluidized beds (1997) */
+  MolerusWirth1997 = 'MolerusWirth1997',
+  /** [156] Isachenko, Osipova & Sukomel — Heat Transfer (multi) */
+  IsachenkoHeatTransfer = 'IsachenkoHeatTransfer',
+  /** [157] Sandall & Hanna — large-Sc Stanton (1979) */
+  SandallHanna1979 = 'SandallHanna1979',
+  /** [158] Musschenga, Hamersma & Fortuin — ERSR pipe transfer (1992) */
+  MusschengaHamersmaFortuin1992 = 'MusschengaHamersmaFortuin1992',
+  /** [159] Gunn, Ahmad & Sabri — packed-bed wall Nu (1987) */
+  GunnAhmadSabri1987 = 'GunnAhmadSabri1987',
+  /** [160] Hamilton, Kedzierski & Kaul — micro-fin refrigerant boiling (2005) */
+  HamiltonKedzierskiKaul2005 = 'HamiltonKedzierskiKaul2005',
+  /** [161] Agma & Yildiz — water pool boiling at 1 atm (2024) */
+  AgmaYildiz2024 = 'AgmaYildiz2024',
+  /** [162] Wasan, Jones & Von Behren — entry-region Stanton (1971) */
+  WasanJonesVonBehren1971 = 'WasanJonesVonBehren1971',
+  /** [163] Harriott & Hamilton — solid-liquid pipe Sherwood (1965) */
+  HarriottHamilton1965 = 'HarriottHamilton1965',
+  /** [164] Hughmark — wide Pr/Sc pipe model (1971) */
+  Hughmark1971 = 'Hughmark1971',
+  /** [165] Ibrahim & Walker — variable-property pipe (1980) */
+  IbrahimWalker1980 = 'IbrahimWalker1980',
+  /** [166] Yakhot, Orszag & Yakhot — RNG pipe Nu (1987) */
+  YakhotOrszagYakhot1987 = 'YakhotOrszagYakhot1987',
+  /** [167] Hunziker — turbulent pipe Nu (1958) */
+  Hunziker1958 = 'Hunziker1958',
+  /** [168] Kang & Yang — ribbed-pipe LES (2017) */
+  KangYang2017 = 'KangYang2017',
+  /** [169] Na & Chiou — turbulent pipe with heat generation (1979) */
+  NaChiou1979 = 'NaChiou1979',
 }

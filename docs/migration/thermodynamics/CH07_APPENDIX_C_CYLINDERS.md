@@ -2,6 +2,10 @@
 
 **Back:** [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md)
 
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`
+
+Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
+
 Covers `FlowGeometry` values: `CYLINDER_CROSSFLOW`, `ELLIPTICAL_CYLINDER`,
 `HORIZONTAL_CYLINDER`, `CONCENTRIC_CYLINDERS`.
 
@@ -9,19 +13,30 @@ Covers `FlowGeometry` values: `CYLINDER_CROSSFLOW`, `ELLIPTICAL_CYLINDER`,
 
 ## CYLINDER_CROSSFLOW — forced convection
 
-`D` = outer diameter. Properties at film temperature T_f = (T_∞ + T_s)/2.
+\(D\) = outer diameter. Properties at film temperature.
 
-| Correlation | Formula | Validity | Source |
-|---|---|---|---|
-| `churchill_bernstein` *(default)* | blended form — see §A4 below | all Re, Re·Pr^0.5 > 0.2 | Churchill & Bernstein (1977) |
-| `hilpert` | `Nu = C·Re_D^m·Pr^(1/3)` — C, m from table below | 0.4 ≤ Re ≤ 4×10⁵, Pr ≥ 0.7 | Incropera §7.4; Cengel §7-3 |
-| `whitaker_cylinder` | `Nu = (0.4·Re^0.5 + 0.06·Re^(2/3))·Pr^0.4·(μ/μ_s)^0.25` | 10 ≤ Re ≤ 1.5×10⁵, 0.65 ≤ Pr ≤ 300 | Whitaker (1972) — see §W3 |
+### Film temperature
+*[Incropera2011, p. 436, eq. 7.2]*
 
-**Default:** `churchill_bernstein` — widest validity, single smooth equation, no piecewise table.
+$$T_f = \frac{T_\infty + T_s}{2}$$
+
+| Correlation | Validity | Source |
+|---|---|---|
+| `churchill_bernstein` *(default)* | all Re, Re·Pr ≥ 0.2 | Churchill–Bernstein, `Incropera2011` (7.54) |
+| `hilpert` | 0.4 ≤ Re ≤ 4×10⁵, Pr ≥ 0.7 | Hilpert, `Incropera2011` (7.52), Table 7.2 |
+| `whitaker_cylinder` | 1 ≤ Re ≤ 1×10⁵ | `Whitaker1972` (34) |
+
+**Default:** `churchill_bernstein`.
+
+### Hilpert Nusselt number — Hilpert
+*[Incropera2011, p. 458, eq. 7.52]*
+
+$$\mathrm{Nu} = C\,\mathrm{Re}_D^{m}\,\mathrm{Pr}^{1/3}$$
 
 ### Hilpert constants
+*[Incropera2011, p. 458, eq. Table 7.2]*
 
-| Re | C | m |
+| Re_D | C | m |
 |---|---|---|
 | 0.4–4 | 0.989 | 0.330 |
 | 4–40 | 0.911 | 0.385 |
@@ -29,25 +44,53 @@ Covers `FlowGeometry` values: `CYLINDER_CROSSFLOW`, `ELLIPTICAL_CYLINDER`,
 | 4000–40000 | 0.193 | 0.618 |
 | 40000–400000 | 0.027 | 0.805 |
 
+### Churchill–Bernstein Nusselt number — Churchill, Bernstein
+*[Incropera2011, p. 458, eq. 7.54]*
+
+$$\mathrm{Nu}_D = 0.3 + \frac{0.62\,\mathrm{Re}_D^{1/2}\,\mathrm{Pr}^{1/3}}{\left[1+(0.4/\mathrm{Pr})^{2/3}\right]^{1/4}}\left[1+\left(\frac{\mathrm{Re}_D}{282000}\right)^{5/8}\right]^{4/5}$$
+
 ---
 
 ## ELLIPTICAL_CYLINDER — forced convection
 
-`Nu = C·Re_a^m·Pr^(1/3)`, C and m from Owen (1952); tabulated in VDI F5.
-Use major axis `a` for characteristic length.
+Same form as (7.52), with \(C\) and \(m\) from Table 7.3. Characteristic length is the dimension named in that table.
+
+### Noncircular-cylinder Nusselt number — Hilpert form
+*[Incropera2011, p. 458, eq. 7.52]*
+
+$$\mathrm{Nu} = C\,\mathrm{Re}_a^{m}\,\mathrm{Pr}^{1/3}$$
+
+### Noncircular-cylinder constants
+*[Incropera2011, p. 459, eq. Table 7.3]*
+
+| Geometry | Re_D | C | m |
+|---|---|---|---|
+| Square, face-on | 6000–60000 | 0.304 | 0.59 |
+| Square, diamond | 5000–60000 | 0.158 | 0.66 |
+| Hexagon | 5200–20400 | 0.164 | 0.638 |
+| Hexagon | 20400–105000 | 0.039 | 0.78 |
+| Hexagon, alternate orientation | 4500–90700 | 0.150 | 0.638 |
+| Thin plate, front | 10000–50000 | 0.667 | — |
+| Thin plate, back | 7000–80000 | 0.191 | — |
 
 ---
 
 ## HORIZONTAL_CYLINDER — natural convection
 
-`D` = diameter.
+\(D\) = diameter.
 
-| Correlation | Formula | Validity | Source |
-|---|---|---|---|
-| `morgan` *(default)* | `Nu = C·Ra_D^n` — C, n from table below | 10⁻¹⁰ ≤ Ra ≤ 10¹² | Incropera §9.6; Morgan (1975) |
-| `churchill_chu_horizontal` | full blended form — see §A6 below | 10⁻⁵ ≤ Ra ≤ 10¹², all Pr | Churchill & Chu (1975b) |
+| Correlation | Validity | Source |
+|---|---|---|
+| `morgan` *(default)* | 10⁻¹⁰ ≤ Ra ≤ 10¹² | Morgan, `Incropera2011` (9.33), Table 9.1 |
+| `churchill_chu_horizontal` | 10⁻⁵ ≤ Ra ≤ 10¹², all Pr | Churchill–Chu, `Incropera2011` (9.34) |
+
+### Morgan Nusselt number — Morgan
+*[Incropera2011, p. 613, eq. 9.33]*
+
+$$\mathrm{Nu} = C\,\mathrm{Ra}_D^{n}$$
 
 ### Morgan range table
+*[Incropera2011, p. 613, eq. Table 9.1]*
 
 | Ra_D | C | n |
 |---|---|---|
@@ -57,95 +100,60 @@ Use major axis `a` for characteristic length.
 | 10⁴–10⁷ | 0.480 | 0.250 |
 | 10⁷–10¹² | 0.125 | 0.333 |
 
-**Default:** `morgan`. Use `churchill_chu_horizontal` when a smooth, differentiable function
-is required (avoids discontinuities at range boundaries).
+### Churchill–Chu horizontal-cylinder Nusselt number — Churchill, Chu
+*[Incropera2011, p. 613, eq. 9.34]*
+
+$$\mathrm{Nu}_D = \left[0.60 + \frac{0.387\,\mathrm{Ra}_D^{1/6}}{\left[1+(0.559/\mathrm{Pr})^{9/16}\right]^{8/27}}\right]^{2}$$
+
+| Coefficient | Vertical plate (9.26) | Horizontal cylinder (9.34) |
+|---|---|---|
+| Outer bracket constant | 0.825 | 0.60 |
+| Pr-group constant | 0.492 | 0.559 |
 
 ---
 
 ## CONCENTRIC_CYLINDERS — natural convection
 
-**Raithby–Hollands** — Incropera §9.7:
+Source for this block: Raithby–Hollands, `Incropera2011`, p. 625.
 
-```
-k_eff/k = 0.386·(Pr/(0.861+Pr))^(1/4)·Ra_c^(1/4)
+### Heat rate — Raithby, Hollands
+*[Incropera2011, p. 625, eq. 9.58]*
 
-Ra_c = (ln(D_o/D_i))^4 / (r_i^(−3/5) + r_o^(−3/5))^5 · Ra_δ
+$$q = \frac{2\pi L k_{\mathrm{eff}}(T_i-T_o)}{\ln(r_o/r_i)}$$
 
-q' = 2π·k_eff·ΔT / ln(D_o/D_i)   [W/m]
-```
+### Effective conductivity — Raithby, Hollands
+*[Incropera2011, p. 625, eq. 9.59]*
 
-`δ = (D_o − D_i)/2`, `Ra_δ = g·β·ΔT·δ³/(ν·α)`.
+$$\frac{k_{\mathrm{eff}}}{k} = 0.386\left(\frac{\mathrm{Pr}}{0.861+\mathrm{Pr}}\right)^{1/4}\mathrm{Ra}_c^{1/4}$$
+
+### Characteristic length — Raithby, Hollands
+*[Incropera2011, p. 625, eq. 9.60]*
+
+$$L_c = \frac{2[\ln(r_o/r_i)]^{4/3}}{(r_i^{-3/5}+r_o^{-3/5})^{5/3}}$$
+
+### Rayleigh number
+*[Incropera2011, p. 605, eq. 9.25 with \(L=L_c\)]*
+
+$$\mathrm{Ra}_c = \frac{g\beta\Delta T\,L_c^{3}}{\nu\alpha}$$
+
+Properties at \(T_m = (T_i + T_o)/2\). Validity: \(0.7 \le \mathrm{Pr} \le 6000\), \(\mathrm{Ra}_c \le 10^7\).
+If (9.59) predicts \(k_{\mathrm{eff}}/k < 1\), use \(k_{\mathrm{eff}} = k\).
 
 **`CorrelationName`:** `'raithby_hollands_cylinders'`
 
 ---
 
-## §A4 — Churchill & Bernstein (1977): Cylinder in crossflow
+## §W3 — Whitaker cylinder in crossflow
 
-**Paper:** S.W. Churchill & M. Bernstein, "A correlating equation for forced convection from
-gases and liquids to a circular cylinder in cross flow,"
-*Journal of Heat Transfer*, 99(2):300–306, 1977 — Eq.(1), page 300.
+### Whitaker cylinder Nusselt number — Whitaker
+*[Whitaker1972, p. 365, eq. 34]*
 
-```
-Nu_D = 0.3 +  0.62·Re_D^(1/2)·Pr^(1/3)                     ·  [1 + (Re_D/282000)^(5/8)]^(4/5)
-              ─────────────────────────────────
-              [1 + (0.4/Pr)^(2/3)]^(1/4)
-```
-
-**Validity:** Re·Pr^0.5 ≥ 0.2, all Re (tested Re = 1 to 5×10⁵), all Pr.
-Properties at film temperature T_f = (T_∞ + T_s)/2.
-
-**Exponent precision:** `(5/8)` and `(4/5)` — not 0.625 or 0.8.
-
-**High-Re note:** The `[1+(Re/282000)^(5/8)]^(4/5)` term adds 20–30% for Re > 2×10⁵ due to
-boundary-layer transition. Authors state this term is "essential for Re > 10⁵."
-
-> ⚠️ Coefficient `0.4` in `(0.4/Pr)^(2/3)` is correct. Some editions of Cengel use 0.53 —
-> that is the older Morgan form, not Churchill.
-
-**`CorrelationName`:** `'churchill_bernstein'`  **`FlowGeometry`:** `CYLINDER_CROSSFLOW`
-
----
-
-## §A6 — Churchill & Chu (1975b): Horizontal cylinder, natural convection
-
-**Paper:** S.W. Churchill & H.H.S. Chu, "Correlating equations for laminar and turbulent free
-convection from a horizontal cylinder,"
-*Int. J. Heat Mass Transfer*, 18(9):1049–1053, 1975 — Eq.(1), page 1049.
-
-```
-Nu_D = [ 0.60 + 0.387·Ra_D^(1/6) / (1+(0.559/Pr)^(9/16))^(8/27) ]²
-```
-
-**Validity:** 10⁻⁵ ≤ Ra_D ≤ 10¹², All Pr.
-
-**Key distinctions from vertical plate (Appendix B §A5):**
-
-| Coefficient | Vertical plate (§A5 Eq.2) | Horizontal cylinder (§A6) |
-|---|---|---|
-| Outer bracket constant | **0.825** | **0.60** |
-| Pr-group constant | **0.492** | **0.559** |
-
-These are **not** interchangeable — different geometry, different empirical fit.
-
-**`CorrelationName`:** `'churchill_chu_horizontal'`  **`FlowGeometry`:** `HORIZONTAL_CYLINDER`
-
----
-
-## §W3 — Whitaker (1972): Cylinder in crossflow
-
-**Paper:** Whitaker (1972) AIChE — Eq.(7), page 365.
-
-```
-Nu_D = (0.4·Re_D^(1/2) + 0.06·Re_D^(2/3))·Pr^0.4·(μ/μ_s)^(1/4)
-```
-
-**Validity:** 10 ≤ Re_D ≤ 1.5×10⁵, 0.65 ≤ Pr ≤ 300, 1.0 ≤ (μ/μ_s) ≤ 5.2.
-
-Properties at free-stream temperature. μ_s at surface temperature.
-
-Identical functional form to `whitaker_flat_plate` (§W2) — Whitaker notes both geometries
-transition from laminar to turbulent separation in the same Re range.
+$$N_{\mathrm{Nu}} = (0.4\,N_{\mathrm{Re}}^{1/2} + 0.06\,N_{\mathrm{Re}}^{2/3})\,N_{\mathrm{Pr}}^{0.4}\,(\mu_b/\mu_0)^{1/4}$$
 
 **`CorrelationName`:** `'whitaker_cylinder'`  **`FlowGeometry`:** `CYLINDER_CROSSFLOW`
 
+---
+
+## CONE_CROSSFLOW
+
+VDI 2010 F ends at F5, printed pp. 685–690, heating appliances. Profiled cylinders are G6, printed pp. 723–724. Cone Nu stays unsourced. Code still implements `cone_yuge`.

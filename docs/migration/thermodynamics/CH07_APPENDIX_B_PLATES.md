@@ -2,6 +2,10 @@
 
 **Back:** [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md)
 
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`, `IsachenkoHeatTransfer`
+
+Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
+
 Covers `FlowGeometry` values: `FLAT_PLATE`, `FLAT_PLATE_ROUGH`, `VERTICAL_PLATE`,
 `VERTICAL_CYLINDER`, `HORIZONTAL_PLATE_HOT_UP`, `HORIZONTAL_PLATE_HOT_DOWN`, `INCLINED_PLATE`.
 
@@ -9,160 +13,203 @@ Covers `FlowGeometry` values: `FLAT_PLATE`, `FLAT_PLATE_ROUGH`, `VERTICAL_PLATE`
 
 ## FLAT_PLATE — forced convection
 
-`L` = plate length in flow direction. Properties at film temperature T_f = (T_∞ + T_s)/2.
+\(L\) = plate length in flow direction. Properties at film temperature.
 
-| Correlation | Formula | Validity | Source |
-|---|---|---|---|
-| `flat_plate_laminar` | `Nu_L = 0.664·Re_L^0.5·Pr^(1/3)` | Re_L ≤ 5×10⁵, Pr ≥ 0.6 (avg over L) | Incropera §7.2 (Blasius) |
-| `flat_plate_turbulent` | `Nu_L = 0.037·Re_L^0.8·Pr^(1/3)` | Re_L > 5×10⁵, Pr ≥ 0.6 (avg over L) | Incropera §7.2 |
-| `flat_plate_mixed` | `Nu_L = (0.037·Re_L^0.8 − 871)·Pr^(1/3)` | Re_L > 5×10⁵, mixed BL, Pr ≥ 0.6 | Incropera §7.2 |
-| `churchill_ozoe` | blended form — see §A3 below | any Re_L, any Pr | Churchill & Ozoe (1973) |
-| `whitaker_flat_plate` | `Nu = (0.4·Re^0.5 + 0.06·Re^(2/3))·Pr^0.4·(μ/μ_s)^0.25` | 4×10⁴ ≤ Re ≤ 3×10⁵, 0.7 ≤ Pr ≤ 400 | Whitaker (1972) — see §W2 |
+### Film temperature
+*[Incropera2011, p. 436, eq. 7.2]*
+
+$$T_f = \frac{T_\infty + T_s}{2}$$
+
+| Correlation | Validity | Source |
+|---|---|---|
+| `flat_plate_laminar` | Re_L ≤ 5×10⁵, Pr ≥ 0.6 (avg over L) | `Incropera2011` (7.30) |
+| `flat_plate_turbulent` | Re_L > 5×10⁵, Pr ≥ 0.6 (avg over L) | `Incropera2011` (7.38) with A = 0 |
+| `flat_plate_mixed` | Re_L > 5×10⁵, mixed BL, Pr ≥ 0.6 | `Incropera2011` (7.38)–(7.39) at Re<sub>x,c</sub> = 5×10⁵ |
+| `churchill_ozoe` | any Re_L, any Pr | Churchill–Ozoe, `Incropera2011` (7.33) |
+| `whitaker_flat_plate` | plate boundary layer | `Whitaker1972` (23)–(29) |
+
+### Laminar flat-plate Nusselt number
+*[Incropera2011, p. 442, eq. 7.30]*
+
+$$\mathrm{Nu}_L = 0.664\,\mathrm{Re}_L^{0.5}\,\mathrm{Pr}^{1/3}$$
+
+### Fully turbulent flat-plate Nusselt number
+*[Incropera2011, p. 444, eq. 7.38, A = 0]*
+
+$$\mathrm{Nu}_L = 0.037\,\mathrm{Re}_L^{0.8}\,\mathrm{Pr}^{1/3}$$
+
+### Mixed-boundary-layer flat-plate Nusselt number
+*[Incropera2011, p. 444, eq. 7.38]*
+
+$$\mathrm{Nu}_L = (0.037\,\mathrm{Re}_L^{0.8}-871)\,\mathrm{Pr}^{1/3}$$
+
+### Mixed-boundary-layer constant A
+*[Incropera2011, p. 444, eq. 7.39]*
+
+$$A = 0.037\,\mathrm{Re}_{x,c}^{4/5} - 0.664\,\mathrm{Re}_{x,c}^{1/2}$$
 
 **Default selection:**
 - Re_L ≤ 5×10⁵ → `flat_plate_laminar`
 - Re_L > 5×10⁵ → `flat_plate_mixed`
-- Pr < 0.05 or Pr > 50 → prefer `churchill_ozoe` (handles all Pr)
+- Pr < 0.05 or Pr > 50 → prefer `churchill_ozoe`
+
+---
+
+## FLAT_PLATE_ROUGH
+
+VDI 2010 F2, printed pp. 667–672, is free convection. Forced-plate chapter G4, printed pp. 713–715, prints smooth-plate Nu only. No plate-roughness Nusselt formula is printed in those dumps. Documented rough-pipe Nu is Gomelauri `IsachenkoHeatTransfer` (8.20) in [Appendix A](CH07_APPENDIX_A_INTERNAL_FLOW.md), with printed inputs \(s\), \(\delta\), and \(s/\delta\). Code still implements `isachenko_roughness` until the code pass.
 
 ---
 
 ## VERTICAL_PLATE / VERTICAL_CYLINDER — natural convection
 
-> ⚠️ Both formulas taken verbatim from
-> [`recuperator.js:819`](../../../legacy/scripts/recuperator.js#L819)–[`:820`](../../../legacy/scripts/recuperator.js#L820).
-> The boundary **Ra = 10⁹** must not change.
+| Correlation | Validity | Source |
+|---|---|---|
+| `churchill_chu_laminar` | Ra ≤ 10⁹, all Pr | Churchill–Chu, `Incropera2011` (9.27) |
+| `churchill_chu_all_ra` | 10⁻¹ ≤ Ra ≤ 10¹², all Pr | Churchill–Chu, `Incropera2011` (9.26) |
+| `churchill_chu` *(auto)* | all Ra | Ra < 10⁹ → `_laminar`; Ra ≥ 10⁹ → `_all_ra` |
 
-| Correlation | Formula | Validity | Source |
-|---|---|---|---|
-| `churchill_chu_laminar` | `Nu = 0.68 + 0.670·Ra_L^(1/4) / (1+(0.492/Pr)^(9/16))^(4/9)` | Ra ≤ 10⁹, all Pr | [recuperator.js:819](../../../legacy/scripts/recuperator.js#L819); Churchill & Chu (1975a) Eq.(1) — see §A5 |
-| `churchill_chu_all_ra` | `Nu = (0.825 + 0.387·Ra_L^(1/6) / (1+(0.492/Pr)^(9/16))^(8/27))²` | 10⁻¹ ≤ Ra ≤ 10¹², all Pr | [recuperator.js:820](../../../legacy/scripts/recuperator.js#L820); Churchill & Chu (1975a) Eq.(2) — see §A5 |
-| `churchill_chu` *(auto)* | Ra < 10⁹ → `_laminar`; Ra ≥ 10⁹ → `_all_ra` | all Ra | legacy default |
+### Churchill–Chu laminar vertical-plate Nusselt number — Churchill, Chu
+*[Incropera2011, p. 605, eq. 9.27]*
 
-**Vertical cylinder criterion** (from legacy):
-Use vertical plate correlations when `D/L ≥ 35/Gr_L^(1/4)` — boundary layer thin relative to D.
+$$\mathrm{Nu} = 0.68 + \frac{0.670\,\mathrm{Ra}_L^{1/4}}{\left[1+(0.492/\mathrm{Pr})^{9/16}\right]^{4/9}}$$
+
+### Churchill–Chu all-Ra vertical-plate Nusselt number — Churchill, Chu
+*[Incropera2011, p. 605, eq. 9.26]*
+
+$$\mathrm{Nu} = \left(0.825 + \frac{0.387\,\mathrm{Ra}_L^{1/6}}{\left[1+(0.492/\mathrm{Pr})^{9/16}\right]^{8/27}}\right)^{2}$$
+
+### Vertical-cylinder criterion
+*[Incropera2011, p. 606, eq. text after 9.28]*
+
+$$\frac{D}{L} \ge \frac{35}{\mathrm{Gr}_L^{1/4}}$$
 
 ---
 
 ## HORIZONTAL_PLATE_HOT_UP / HOT_DOWN — natural convection
 
-`L_c = A_s / P` (surface area / perimeter).
+### Characteristic length
+*[Incropera2011, p. 609, eq. 9.29]*
 
-| Correlation | Formula | Validity | Source |
-|---|---|---|---|
-| `mcadams_hot_up` | `Nu = 0.54·Ra^(1/4)` | 10⁴ ≤ Ra ≤ 10⁷ | Incropera §9.7 |
-| `mcadams_hot_up` | `Nu = 0.15·Ra^(1/3)` | 10⁷ ≤ Ra ≤ 10¹¹ | Incropera §9.7 |
-| `mcadams_hot_down` | `Nu = 0.27·Ra^(1/4)` | 10⁵ ≤ Ra ≤ 10¹¹ | Incropera §9.7 |
+$$L_c = \frac{A_s}{P}$$
 
-Auto-selects between the two McAdams-hot-up ranges by Ra value.
+| Correlation | Validity | Source |
+|---|---|---|
+| `mcadams_hot_up` | 10⁴ ≤ Ra ≤ 10⁷, Pr ≥ 0.7 | `Incropera2011` (9.30) |
+| `mcadams_hot_up` | 10⁷ ≤ Ra ≤ 10¹¹, all Pr | `Incropera2011` (9.31) |
+| `mcadams_hot_down` | 10⁴ ≤ Ra ≤ 10⁹, Pr ≥ 0.7 | `Incropera2011` (9.32) |
+
+### Hot-up Nusselt number, laminar
+*[Incropera2011, p. 610, eq. 9.30]*
+
+$$\mathrm{Nu} = 0.54\,\mathrm{Ra}^{1/4}$$
+
+### Hot-up Nusselt number, turbulent
+*[Incropera2011, p. 610, eq. 9.31]*
+
+$$\mathrm{Nu} = 0.15\,\mathrm{Ra}^{1/3}$$
+
+### Hot-down Nusselt number
+*[Incropera2011, p. 610, eq. 9.32]*
+
+$$\mathrm{Nu} = 0.52\,\mathrm{Ra}^{1/5}$$
+
+Hot-up is the upper surface of a hot plate or the lower surface of a cold plate.
+Hot-down is the lower surface of a hot plate or the upper surface of a cold plate.
 
 ---
 
 ## INCLINED_PLATE — natural convection
 
-**Churchill (1977) g_eff method:**
+Apply (9.26) or (9.27) with \(g \to g\cos\theta\) for \(0 \le \theta \le 60^\circ\). \(\theta\) is the angle from vertical.
 
-```
-g_eff = g·cos(θ)       (θ = angle from vertical; 0° = vertical, 90° = horizontal)
-```
+### Effective gravity — Churchill
+*[Incropera2011, p. 617, eq. Table 9.2]*
 
-Apply vertical plate correlations (`churchill_chu`) with `g_eff` in place of `g`.
+$$g_{\mathrm{eff}} = g\cos\theta$$
 
-**Applicability:**
-- θ ≤ 60°, lower surface heated → `g_eff = g·cos(θ)` accurate
-- θ ≤ 45°, upper surface heated → `g_eff = g·cos(θ)` acceptable
-- θ > 45°, upper surface heated → use horizontal plate correlations (longitudinal rolls develop)
-- θ > 60° → treat as horizontal regardless
+### Recommended immersed-geometry correlations
+*[Incropera2011, p. 617–618, eq. Table 9.2]*
+
+| Geometry | Recommended correlation | Restrictions |
+|---|---|---|
+| Vertical plate | (9.26) | none |
+| Inclined plate, cold surface up or hot surface down | (9.26) with \(g \to g\cos\theta\) | \(0 \le \theta \le 60^\circ\) |
+| Horizontal plate, hot surface up or cold surface down | (9.30), (9.31) | Ra and Pr ranges of those equations |
+| Horizontal plate, cold surface up or hot surface down | (9.32) | \(10^4 \lesssim \mathrm{Ra}_L \lesssim 10^9\), \(\mathrm{Pr} \gtrsim 0.7\) |
+| Horizontal cylinder | (9.34) | \(\mathrm{Ra}_D \lesssim 10^{12}\) |
+| Sphere | (9.35) | \(\mathrm{Ra}_D \lesssim 10^{11}\), \(\mathrm{Pr} \gtrsim 0.7\) |
 
 **`CorrelationName`:** `'churchill_inclined'`
 
-See §A7 for paper citation.
-
 ---
 
-## §A3 — Churchill & Ozoe (1973): Flat plate, all Re and Pr
+## §A3 — Churchill & Ozoe flat plate, all Re and Pr
 
-**Paper:** S.W. Churchill & H. Ozoe, "Correlations for laminar forced convection with uniform
-heating in flow over a plate …" *Journal of Heat Transfer*, 95(1):78–84, 1973.
+### Uniform wall temperature, local — Churchill, Ozoe
+*[Incropera2011, p. 443, eq. 7.33]*
 
-### Uniform wall temperature (UWT) — Eq.(2), page 79
+$$\mathrm{Nu}_x = \frac{0.3387\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}}{\left[1+(0.0468/\mathrm{Pr})^{2/3}\right]^{1/4}}$$
 
-```
-Nu_x = 0.3387·Re_x^(1/2)·Pr^(1/3) / [ 1 + (0.0468/Pr)^(2/3) ]^(1/4)
+Average over length \(L\): \(\overline{\mathrm{Nu}}_x = 2\,\mathrm{Nu}_x\).
 
-Nu_L = 0.6774·Re_L^(1/2)·Pr^(1/3) / [ 1 + (0.0468/Pr)^(2/3) ]^(1/4)   (average)
-```
+### Uniform wall temperature, average — Churchill, Ozoe
+*[Incropera2011, p. 443, eq. text after 7.33]*
 
-### Uniform heat flux (UHF) — Eq.(4), page 80
-
-```
-Nu_x = 0.4637·Re_x^(1/2)·Pr^(1/3) / [ 1 + (0.0207/Pr)^(2/3) ]^(1/4)
-```
-
-> ⚠️ UHF coefficient **0.4637** and denominator constant **0.0207** differ substantially
-> from UWT. Most textbooks omit the UHF form entirely.
-
-**Validity:** All Re_x (laminar boundary layer, Re_x < 5×10⁵), All Pr > 0.  
-For Pr → 0: `Nu → 0.565·(Re·Pr)^0.5`. For Pr → ∞: `Nu → 0.3387·Re^0.5·Pr^(1/3)`.
+$$\mathrm{Nu}_L = \frac{0.6774\,\mathrm{Re}_L^{1/2}\,\mathrm{Pr}^{1/3}}{\left[1+(0.0468/\mathrm{Pr})^{2/3}\right]^{1/4}}$$
 
 **`CorrelationName`:** `'churchill_ozoe'`  **`FlowGeometry`:** `FLAT_PLATE`
 
 ---
 
-## §A5 — Churchill & Chu (1975a): Vertical plate / cylinder, natural convection
+## §A5 — Churchill & Chu vertical plate / cylinder, natural convection
 
-**Paper:** S.W. Churchill & H.H.S. Chu, "Correlating equations for laminar and turbulent free
-convection from a vertical plate," *Int. J. Heat Mass Transfer*, 18(11):1323–1329, 1975.
+Same equations as (9.27) and (9.26) above. For uniform heat flux, Incropera keeps those isothermal correlations and evaluates \(\bar{Nu}_L\) and \(Ra_L\) at the plate midpoint ([Incropera2011, p. 605]).
 
-### Equation (1) — preferred for Ra ≤ 10⁹ (laminar)
+### Midpoint temperature difference
+*[Incropera2011, p. 605]*
 
-```
-Nu_L = 0.68 +  0.670·Ra_L^(1/4) / [ 1 + (0.492/Pr)^(9/16) ]^(4/9)
-```
-
-Coefficient **0.670** — not 0.67 (Churchill writes 0.670 in paper).
-
-### Equation (2) — valid for all Ra
-
-```
-Nu_L = [ 0.825 + 0.387·Ra_L^(1/6) / (1+(0.492/Pr)^(9/16))^(8/27) ]²
-```
-
-**Validity:** 10⁻¹ ≤ Ra ≤ 10¹², All Pr. Authors recommend Eq.(1) for Ra < 10⁹; Eq.(2) required for Ra > 10⁹.
-
-### UHF boundary condition variant
-
-Replace `0.492` with `0.437` in both equations (Churchill & Chu (1975a) Table 1, page 1326).
-Most textbooks only show the UWT form.
+$$\Delta T_{L/2} = T_s(L/2) - T_\infty$$
 
 ---
 
-## §A7 — Churchill (1977): Inclined plate, natural convection
+## §W2 — Whitaker flat plate, external forced flow
 
-**Method:** Replace `g` with `g·cos(θ)` in Ra and Gr, then apply §A5 vertical plate correlations.
+Source for this block: `Whitaker1972`, p. 364.
 
-**Paper:** S.W. Churchill, "A comprehensive correlating equation for buoyancy-induced flow in
-channels," *AIChE Journal*, 22(3):543–545, 1977.
+### Laminar local Nusselt number — Whitaker
+*[Whitaker1972, p. 364, eq. 23]*
 
-The `cos(θ)` substitution is exact only for the lower (stable, heated) surface.
-For the upper (unstable) surface above 45°, it underpredicts Nu — use horizontal plate instead.
+$$N_{\mathrm{Nu},x} = 0.332\,N_{\mathrm{Re},x}^{1/2}\,N_{\mathrm{Pr}}^{1/3}$$
 
----
+### Turbulent local Nusselt number — Whitaker
+*[Whitaker1972, p. 364, eq. 24]*
 
-## §W2 — Whitaker (1972): Flat plate, external forced flow
+$$N_{\mathrm{Nu},x} = 0.029\,N_{\mathrm{Re},x}^{0.8}\,N_{\mathrm{Pr}}^{0.43}$$
 
-**Paper:** Whitaker (1972) AIChE — Eq.(5), page 364.
+### Average Nusselt number with transition at \(2\times 10^5\) — Whitaker
+*[Whitaker1972, p. 364, eq. 25]*
 
-```
-Nu_L = (0.4·Re_L^(1/2) + 0.06·Re_L^(2/3))·Pr^0.4·(μ/μ_s)^(1/4)
-```
+$$N_{\mathrm{Nu}} = 0.036\,(N_{\mathrm{Re},L}^{0.8}\,N_{\mathrm{Pr}}^{0.43}-17{,}400)+297\,N_{\mathrm{Pr}}^{1/3}$$
 
-**Validity:** 4×10⁴ ≤ Re_L ≤ 3×10⁵, 0.7 ≤ Pr ≤ 400, 1.0 ≤ (μ/μ_s) ≤ 3.4.
+### Prandtl approximation near unity — Whitaker
+*[Whitaker1972, p. 364, eq. 26]*
 
-Average correlation over plate length. The two-term Re blend `0.4·Re^0.5 + 0.06·Re^(2/3)`
-represents transition from laminar-dominated → turbulent-dominated boundary layer.
-Pr^0.4 (not Pr^(1/3)) is Whitaker's fit for liquids with varying Pr.
+$$297\,N_{\mathrm{Pr}}^{1/3} \approx 297\,N_{\mathrm{Pr}}^{0.43}$$
 
-Properties at free-stream temperature. μ_s at surface temperature.
+### Simplified average Nusselt number — Whitaker
+*[Whitaker1972, p. 364, eq. 27]*
+
+$$N_{\mathrm{Nu}} = 0.036\,N_{\mathrm{Pr}}^{0.43}\,(N_{\mathrm{Re},L}^{0.8}-9{,}200)$$
+
+### Viscosity-corrected average Nusselt number — Whitaker
+*[Whitaker1972, p. 364, eq. 28]*
+
+$$N_{\mathrm{Nu}} = 0.036\,N_{\mathrm{Pr}}^{0.43}\,(N_{\mathrm{Re},L}^{0.8}-9{,}200)\,(\mu_x/\mu_0)^{1/4}$$
+
+### High-Reynolds simplified form — Whitaker
+*[Whitaker1972, p. 364, eq. 29]*
+
+$$N_{\mathrm{Nu}} = 0.036\,N_{\mathrm{Pr}}^{0.43}\,N_{\mathrm{Re},L}^{0.8}\,(\mu_x/\mu_0)^{1/4}$$
 
 **`CorrelationName`:** `'whitaker_flat_plate'`  **`FlowGeometry`:** `FLAT_PLATE`
-

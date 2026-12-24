@@ -89,8 +89,13 @@ pre-calculated `Nu` or `lambda`.
 For `condensation_vertical_plate` / `condensation_horizontal_tube`, optional nested
 `condensation: CondensationFilmInputDto` may supply film props (`rho_l`, `rho_v`, `mu_l`,
 `lambda_l`, `Cp_l`, `h_fg`, `T_sat_K`). Water auto-fills missing fields from \(T_\mathrm{sat}/P\);
-incomplete non-water props return 400. See
-[`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
+incomplete non-water props return 400.
+**Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`.
+Plate Nu is Nusselt
+*[Incropera2011, p. 678, eq. 10.32]*
+Tube Nu is Nusselt with \(C = 0.729\)
+*[Incropera2011, p. 684, eq. 10.46]*
+See [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
 
 ---
 
