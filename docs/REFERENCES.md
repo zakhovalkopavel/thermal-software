@@ -231,6 +231,12 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 167 | `Hunziker1958`   | Hunziker, R.R. — Heat transfer in turbulent pipe flow. Journal of the Franklin Institute, March 1958. Liquid-metal comparison Nu = 5 + 0.025 Pe^0.8, p. 220. |
 | 168 | `KangYang2017`   | Kang, C.; Yang, K.-S. — Heat-transfer enhancement in turbulent ribbed-pipe flow. Journal of Heat Transfer (2017). Ribbed-pipe LES evidence; no closed Nu adopted. |
 | 169 | `NaChiou1979`    | Na, T.Y.; Chiou, J.P. — Turbulent heat transfer for pipe flow with uniform heat generation. Wärme- und Stoffübertragung 12, 55–58 (1979). Uniform-generation pipe study; no closed Nu adopted. |
+| 170 | `JamialahmadiHelalizadehMullerSteinhagen2004` | Jamialahmadi, M.; Helalizadeh, A.; Müller-Steinhagen, H. — Pool boiling heat transfer to electrolyte solutions. International Journal of Heat and Mass Transfer 47, 729–742 (2004). Closed electrolyte pool-boiling α, Eq. (41), p. 741; boiling-point coefficients Table 2, p. 733. |
+| 171 | `GuLyuLiuWangWu2020` | Gu, J.; Lyu, J.; Liu, Q.; Wang, Q.; Wu, Y. — Wall heat flux partitioning during subcooled flow boiling of NaCl solutions and pure water. International Journal of Heat and Mass Transfer 155, 119692 (2020). RPI partition with measured bubble parameters; no closed α. |
+| 172 | `HoangSongChuEuh2017` | Hoang, N.H.; Song, C.-H.; Chu, I.-C.; Euh, D.-J. — A bubble dynamics-based model for wall heat flux partitioning during nucleate flow boiling. International Journal of Heat and Mass Transfer 112, 454–464 (2017). Mechanistic partition; no closed α. |
+| 173 | `RiniChenChow2001` | Rini, D.P.; Chen, R.-H.; Chow, L.C. — Bubble behavior and heat transfer mechanism in FC-72 pool boiling. Experimental Heat Transfer 14, 27–44 (2001). FC-72 visualization; no closed nucleate α. |
+| 174 | `FengLiGuoLeiZhao2019` | Feng, Y.; Li, H.; Guo, K.; Lei, X.; Zhao, J. — Numerical study on saturated pool boiling heat transfer in presence of a uniform electric field using lattice Boltzmann method. International Journal of Heat and Mass Transfer 135, 885–896 (2019). Lattice EHD study; CHF-ratio reprint Eq. (28), p. 894. |
+| 175 | `PeyghambarzadehHatamiEbrahimi2014` | Peyghambarzadeh, S.M.; Hatami, A.; Ebrahimi, A.; Alavi Fazel, S.A. — Photographic study of bubble departure diameter in saturated pool boiling to electrolyte solutions. Chemical Industry & Chemical Engineering Quarterly 20(1), 143–153 (2014). Departure-diameter photos; no new HTC. |
 
 <!-- references:end -->
 

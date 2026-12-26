@@ -345,4 +345,16 @@ export enum RefKey {
   KangYang2017 = 'KangYang2017',
   /** [169] Na & Chiou — turbulent pipe with heat generation (1979) */
   NaChiou1979 = 'NaChiou1979',
+  /** [170] Jamialahmadi, Helalizadeh & Müller-Steinhagen — electrolyte pool boiling (2004) */
+  JamialahmadiHelalizadehMullerSteinhagen2004 = 'JamialahmadiHelalizadehMullerSteinhagen2004',
+  /** [171] Gu et al. — NaCl flow-boiling heat-flux partition (2020) */
+  GuLyuLiuWangWu2020 = 'GuLyuLiuWangWu2020',
+  /** [172] Hoang, Song, Chu & Euh — nucleate flow-boiling partition (2017) */
+  HoangSongChuEuh2017 = 'HoangSongChuEuh2017',
+  /** [173] Rini, Chen & Chow — FC-72 pool boiling (2001) */
+  RiniChenChow2001 = 'RiniChenChow2001',
+  /** [174] Feng et al. — EHD pool boiling by LBM (2019) */
+  FengLiGuoLeiZhao2019 = 'FengLiGuoLeiZhao2019',
+  /** [175] Peyghambarzadeh, Hatami & Ebrahimi — electrolyte departure diameter (2014) */
+  PeyghambarzadehHatamiEbrahimi2014 = 'PeyghambarzadehHatamiEbrahimi2014',
 }
