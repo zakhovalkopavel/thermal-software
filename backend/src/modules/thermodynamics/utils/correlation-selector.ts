@@ -96,7 +96,7 @@ export class CorrelationSelectorHelper {
       : 0;
 
     if (corr === CorrelationName.VdiG1Transitional || corr === CorrelationName.Transitional) {
-      const length = dims.L ?? dims.c;
+      const length = ChannelGeometryHelper.streamLength(params.geometry, dims);
       if (length === undefined) throw new Error('VDI G1 requires pipe length L.');
       const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
       return VdiG1Transitional.nusselt(Re, Pr, diameter, length);
@@ -112,7 +112,9 @@ export class CorrelationSelectorHelper {
 
     switch (family) {
       case CorrelationFamily.PipeDuct:
-        return pipeDuctNu.compute(corr, dims, mu_f, mu_s, isHeating, Re, Pr, regime, pr_s ?? Pr);
+        return pipeDuctNu.compute(
+          corr, params.geometry, dims, mu_f, mu_s, isHeating, Re, Pr, regime, pr_s ?? Pr,
+        );
       case CorrelationFamily.FlatPlate:
         return flatPlateNu.compute(corr, Re, Pr, mu_f, resolved.mu_s);
       case CorrelationFamily.Cylinder:
@@ -178,11 +180,11 @@ export class CorrelationSelectorHelper {
     const dims = (params.dimensions ?? {}) as GeometryDimsDto;
     if (Re < 2300) {
       const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
-      const length = dims.L ?? dims.c ?? diameter;
+      const length = ChannelGeometryHelper.streamLength(params.geometry, dims) ?? diameter;
       return pipeDuctNu.mills(Re, Pr, diameter, length);
     }
     if (Re < 3000) {
-      const length = dims.L ?? dims.c;
+      const length = ChannelGeometryHelper.streamLength(params.geometry, dims);
       if (length === undefined) throw new Error('Mixed pipe G1 needs length L.');
       const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
       return VdiG1Transitional.nusselt(Re, Pr, diameter, length);

@@ -6,8 +6,10 @@ import { GNIELINSKI_PIPE } from '../../constants/gnielinski-pipe.constants';
 import { PETUKHOV } from '../../constants/petukhov.constants';
 import { GOMELAURI } from '../../constants/gomelauri.constants';
 import { WHITAKER } from '../../constants/whitaker.constants';
+import { FlowGeometry } from '../../enums/flow-geometry.enum';
 import { mikheevEpsilonL } from '../mikheev-epsilon-l.util';
 import { ChurchillPipeFriction } from '../churchill-pipe-friction';
+import { ChannelGeometryHelper } from '../channel-geometry';
 
 /**
  * Nu correlations for internal pipe and duct flow.
@@ -179,13 +181,14 @@ export const pipeDuctNu = {
 
   /**
    * Webb, Eckert & Goldstein (1971) — corrugated/ribbed channel
-   * St·Pr^(2/3) = (f/2) using rough-pipe Blasius modifier
+   * St·Pr^(2/3) = c_f/2 with the Fanning c_f = f_Darcy/4, so Nu = (f_Darcy/8)·Re·Pr^(1/3).
+   * The roughness factor (1 + 1.77·e/D) is not confirmed by any local original.
    * Source: Webb R.L., Eckert E.R.G., Goldstein R.J. (1971) Int.J.Heat Mass Transfer 14:601; [VDI G8]
    */
   webbEckertGoldstein(Re: number, Pr: number, e: number, D: number): number {
     const e_D = e / D;
-    const f_rough = 0.316 * Math.pow(Re, -0.25) * (1 + 1.77 * e_D);
-    return (f_rough / 2) * Re * Math.pow(Pr, 1/3);
+    const fDarcy = 0.316 * Math.pow(Re, -0.25) * (1 + 1.77 * e_D);
+    return (fDarcy / 8) * Re * Math.pow(Pr, 1/3);
   },
 
   /**
@@ -208,9 +211,10 @@ export const pipeDuctNu = {
   },
 
   // ── Dispatcher ─────────────────────────────────────────────────────────
-  compute(corr: string, dims: GeometryDimsDto, mu: number, mu_s: number, isHeating: boolean, Re: number, Pr: number, regime: FlowRegime, pr_w = Pr): number {
-    const D   = (dims.a ?? 0.05) * 2;
-    const L   = dims.L ?? dims.c ?? 1;
+  compute(corr: string, geometry: FlowGeometry, dims: GeometryDimsDto, mu: number, mu_s: number, isHeating: boolean, Re: number, Pr: number, regime: FlowRegime, pr_w = Pr): number {
+    // Same length as Re and h: D_h for ducts and annuli, tube diameter inside a coil.
+    const D   = ChannelGeometryHelper.characteristicLength(geometry, dims);
+    const L   = ChannelGeometryHelper.streamLength(geometry, dims) ?? 1;
     const L_d = D > 0 ? L / D : 50;
     switch (corr) {
       case 'mills':                     return pipeDuctNu.mills(Re, Pr, D, L);

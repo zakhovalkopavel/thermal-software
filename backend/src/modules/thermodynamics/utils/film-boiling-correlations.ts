@@ -56,10 +56,12 @@ export class FilmBoilingCorrelations {
     return hConv + FILM_BOILING.bromleyRadiationWeight * hRad;
   }
 
+  /** Isachenko (13.26): α = c·[λ³ρ_v·r·(ρ_l − ρ_v)·g / (μ_v·Δt·b)]^¼, r = latent heat. */
   static isachenko(props: FilmBoilingProps, height_m: number): number | undefined {
-    const { lambda_v, rho_v, rho_l, mu_v, g_m_s2, deltaT_K } = props;
+    const { lambda_v, rho_v, rho_l, mu_v, g_m_s2, deltaT_K, h_fg } = props;
     if (!(height_m > 0) || !(deltaT_K > 0) || !(mu_v > 0) || !(lambda_v > 0)) return undefined;
-    const bracket = (lambda_v ** 3 * rho_v * g_m_s2 * (rho_l - rho_v)) / (mu_v * deltaT_K * height_m);
+    const bracket = (lambda_v ** 3 * rho_v * h_fg * g_m_s2 * (rho_l - rho_v))
+      / (mu_v * deltaT_K * height_m);
     if (!(bracket > 0)) return undefined;
     return FILM_BOILING.isachenkoFreeInterfaceC * (bracket ** 0.25);
   }

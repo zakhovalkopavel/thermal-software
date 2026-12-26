@@ -121,20 +121,20 @@ export const naturalConvectionNu = {
 
   /**
    * Raithby & Hollands (1975) — concentric cylinders
-   * k_eff/k = 0.386·(Pr/(0.861+Pr))^(1/4)·Ra_c^(1/4)
+   * k_eff/k = 0.386·(Pr/(0.861+Pr))^(1/4)·Ra_c^(1/4), not below 1 (pure conduction).
    * Source: Raithby G.D., Hollands K.G.T. (1975) J.Heat Transfer 97:96; [I7 §9.7]
    */
   raithbyHollandsCylinders(ra: number, pr: number): number {
-    return 0.386 * Math.pow(pr / (0.861 + pr), 0.25) * Math.pow(ra, 0.25);
+    return Math.max(1, 0.386 * Math.pow(pr / (0.861 + pr), 0.25) * Math.pow(ra, 0.25));
   },
 
   /**
    * Raithby & Hollands (1975) — concentric spheres
-   * k_eff/k = 0.74·(Pr/(0.861+Pr))^(1/4)·Ra_δ^(1/4)
+   * k_eff/k = 0.74·(Pr/(0.861+Pr))^(1/4)·Ra_δ^(1/4), not below 1 (pure conduction).
    * Source: Raithby G.D., Hollands K.G.T. (1975) J.Heat Transfer 97:96; [I7 §9.7]
    */
   raithbyHollandsSpheres(ra: number, pr: number): number {
-    return 0.74 * Math.pow(pr / (0.861 + pr), 0.25) * Math.pow(ra, 0.25);
+    return Math.max(1, 0.74 * Math.pow(pr / (0.861 + pr), 0.25) * Math.pow(ra, 0.25));
   },
 
   // ── Cavities ───────────────────────────────────────────────────────────
@@ -167,7 +167,8 @@ export const naturalConvectionNu = {
    * Range: H/L ≤ 40, Ra [10³–10¹⁰]
    */
   macGregorEmery(ra: number, pr: number, dims: GeometryDimsDto): number {
-    return NuCoefficients.macGregorEmery(ra, (dims.b ?? 1) / (dims.a ?? 1), pr);
+    // A cavity cannot transfer less than pure conduction (Nu = 1).
+    return Math.max(1, NuCoefficients.macGregorEmery(ra, (dims.b ?? 1) / (dims.a ?? 1), pr));
   },
 
   // ── Mixed convection ───────────────────────────────────────────────────

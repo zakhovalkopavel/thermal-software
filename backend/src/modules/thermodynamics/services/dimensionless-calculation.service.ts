@@ -10,7 +10,6 @@ import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dim
 import { ScalarDimensionlessResultDto } from '../dto/dimensionless/scalar-dimensionless-result.dto';
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { Species } from '../enums/species.enum';
-import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { GrashofInputDto } from '../dto/dimensionless/grashof-input.dto';
 import { RayleighInputDto } from '../dto/dimensionless/rayleigh-input.dto';
@@ -93,7 +92,10 @@ export class DimensionlessCalculationService {
       throw new Error('Could not resolve fluid properties — supply fluid name, compoundId, or composition + T_fluid_K');
     const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions);
     return {
-      value: this.numbers.grashof(dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2),
+      value: this.props.grashof(
+        { ...dto, T_fluid_K: T }, dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, dto.g_m_s2, true,
+        (input) => this.resolveFluid(input),
+      ),
       symbol: 'Gr', L_m: L,
       resolvedFluid: fluid,
     };
@@ -113,8 +115,12 @@ export class DimensionlessCalculationService {
       throw new Error('Could not resolve fluid properties — supply fluid name, compoundId, or composition + T_fluid_K');
     const Pr = this.numbers.prandtl(fluid.mu_Pa_s, fluid.Cp_J_kgK, fluid.lambda);
     const L  = this.numbers.characteristicLength(dto.geometry, dto.dimensions);
+    const Gr = this.props.grashof(
+      { ...dto, T_fluid_K: T }, dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, dto.g_m_s2, true,
+      (input) => this.resolveFluid(input),
+    );
     return {
-      value: this.numbers.rayleigh(dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, Pr, dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2),
+      value: Gr * Pr,
       symbol: 'Ra', L_m: L,
       resolvedFluid: fluid,
     };

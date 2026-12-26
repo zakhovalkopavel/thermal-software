@@ -1,4 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { FluidPhase } from '../enums/fluid-phase.enum';
+import { FlowRegime } from '../types/flow-regime.type';
+import { CorrelationValidity } from '../utils/correlation-validity';
+import { LIQUID_EXPANSION } from '../constants/liquid-expansion.constants';
+import { densityExpansion } from '../../solutions/utils/density-expansion.util';
 import { DimensionlessNumbersService } from './dimensionless-numbers.service';
 import { CondensationFilmService } from './condensation-film.service';
 import { PoolBoilingFilmService } from './pool-boiling-film.service';
@@ -82,7 +87,12 @@ export class DimensionlessPropsService {
     let Ra = 0;
     if (Ts !== undefined && dto.dimensions && !isCondensation && !isPool && !isFilmBoil) {
       const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
-      Gr = this.numbers.grashof(Ts, T, L, nu_f, dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2);
+      const regime = CorrelationValidity.resolveRegime(dto.geometry, Re, 0);
+      const buoyancyDriven = regime === FlowRegime.NATURAL || regime === FlowRegime.MIXED;
+      Gr = this.grashof(
+        { ...dto, T_fluid_K: T, P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA },
+        Ts, T, L, nu_f, dto.g_m_s2, buoyancyDriven, resolveFluid,
+      );
       Ra = Gr * Pr;
     }
 
@@ -109,5 +119,51 @@ export class DimensionlessPropsService {
       ...(poolBoiling ? { poolBoiling } : {}),
       ...(filmBoiling ? { filmBoiling } : {}),
     };
+  }
+
+  /**
+   * Gr for a single-phase fluid. Gas: ideal-gas β = 2/(T_hot + T_cold).
+   * Liquid: β from the density model at the film temperature.
+   * A liquid without a usable β is rejected when buoyancy drives the flow, otherwise Gr = 0.
+   */
+  grashof(
+    input: FlatFluidInput,
+    T_hot_K: number,
+    T_cold_K: number,
+    L: number,
+    nu: number,
+    g = PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2,
+    buoyancyDriven: boolean,
+    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+  ): number {
+    if (input.phase !== FluidPhase.Liquid) {
+      return this.numbers.grashof(T_hot_K, T_cold_K, L, nu, g);
+    }
+    const beta = this.liquidBeta(input, (T_hot_K + T_cold_K) / 2, resolveFluid);
+    if (beta !== undefined) {
+      return this.numbers.grashofFromBeta(T_hot_K, T_cold_K, L, nu, beta, g);
+    }
+    if (buoyancyDriven) {
+      throw new BadRequestException(
+        'Liquid density does not give a volumetric expansion coefficient at the film temperature.',
+      );
+    }
+    return 0;
+  }
+
+  private liquidBeta(
+    input: FlatFluidInput,
+    T_film_K: number,
+    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+  ): number | undefined {
+    const rhoAt = (T_K: number) => resolveFluid({ ...input, T_fluid_K: T_K })?.rho_kg_m3;
+    const step = LIQUID_EXPANSION.DELTA_T_K;
+    const rho = rhoAt(T_film_K);
+    const plus = rhoAt(T_film_K + step);
+    const minus = rhoAt(T_film_K - step);
+    if (rho === undefined || plus === undefined || minus === undefined) return undefined;
+    const beta = densityExpansion(rho, plus, minus, step);
+    // Water below 4 °C has β < 0; buoyancy strength is |β|.
+    return beta ? Math.abs(beta) : undefined;
   }
 }

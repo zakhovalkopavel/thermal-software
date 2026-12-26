@@ -19,6 +19,8 @@ import { BoilingGeometry } from '../utils/boiling-geometry';
 import { PoolBoilingCorrelations } from '../utils/pool-boiling-correlations';
 import { FilmBoilingCorrelations } from '../utils/film-boiling-correlations';
 import { FILM_BOILING } from '../constants/film-boiling.constants';
+import { FLAT_PLATE_ROUGH } from '../constants/flat-plate-rough.constants';
+import { RaithbyCharacteristicLength } from '../utils/raithby-characteristic-length';
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 
 @Injectable()
@@ -189,10 +191,14 @@ export class DimensionlessNumbersService {
       : filmBoiling
         ? FilmBoilingCorrelations.alpha(selectedCorr, filmBoiling, L)
         : undefined;
-    const h_W_m2K   = boilingAlpha ?? (lambda && L > 0 ? this.htc(Nu, lambda, L) : undefined);
+    const hLength   = this.htcLength(geometry, dimensions as GeometryDimsDto, L);
+    const h_W_m2K   = boilingAlpha ?? (lambda && hLength > 0 ? this.htc(Nu, lambda, hLength) : undefined);
     const filmWarning = filmBoiling && filmBoiling.deltaT_K < FILM_BOILING.waterLeidenfrostExcess_K
       ? `ΔT=${filmBoiling.deltaT_K.toFixed(1)} K is below the water Leidenfrost excess ${FILM_BOILING.waterLeidenfrostExcess_K} K`
       : undefined;
+    const geometryWarning = geometry === FlowGeometry.FLAT_PLATE_ROUGH
+      ? FLAT_PLATE_ROUGH.SMOOTH_PLATE_WARNING
+      : filmWarning;
 
     return {
       Nu, h_W_m2K,
@@ -201,9 +207,21 @@ export class DimensionlessNumbersService {
       preferredRequested: preferredCorrelation,
       preferredUsed,
       preferredRejectedReason,
-      warning: mainResult.warning ?? filmWarning,
-      rangeValid: filmWarning ? false : mainResult.rangeValid,
+      warning: [mainResult.warning, geometryWarning].filter(Boolean).join('; ') || undefined,
+      rangeValid: geometryWarning ? false : mainResult.rangeValid,
       allCorrelations: compareAll ? allResults : undefined,
     };
+  }
+
+  /** Length that turns Nu into h. Concentric Nu is k_eff/k, so h refers to the inner surface. */
+  private htcLength(geometry: FlowGeometry, dims: GeometryDimsDto, characteristic: number): number {
+    const { a = 0, b = 0 } = dims;
+    if (geometry === FlowGeometry.CONCENTRIC_CYLINDERS) {
+      return RaithbyCharacteristicLength.cylinderInnerSurfaceLength(a, b);
+    }
+    if (geometry === FlowGeometry.CONCENTRIC_SPHERES) {
+      return RaithbyCharacteristicLength.sphereInnerSurfaceLength(a, b);
+    }
+    return characteristic;
   }
 }
