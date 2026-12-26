@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Autocomplete, Box, CircularProgress, TextField, Typography, createFilterOptions } from '@mui/material';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { COMPOUND_AUTOCOMPLETE } from '../constants/compound-autocomplete.constants';
@@ -31,7 +31,10 @@ export function CompoundAutocomplete({
   liquidsOnly = false,
   excludeIds = [],
 }: CompoundAutocompleteProps) {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(value?.label ?? '');
+  useEffect(() => {
+    setInputValue(value?.label ?? '');
+  }, [value?.label]);
   const debouncedQ = useDebouncedValue(inputValue, COMPOUND_AUTOCOMPLETE.debounce_ms);
   const gasList = useGasList(includeRegistry && !liquidsOnly);
   const search = useCompoundSearch(
