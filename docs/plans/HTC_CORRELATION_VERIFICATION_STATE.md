@@ -1,6 +1,7 @@
 # HTC correlation verification state
 
-Date: 2026-12-26. Inventory for a later build plan that closes code gaps.
+Date: 2026-12-26. Inventory used by
+[`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md).
 Companion: [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md).
 Figure work stays on [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](HTC_HEAT_FLUX_FIGURE_CHECKLIST.md).
 
@@ -21,7 +22,7 @@ geometry rows stay unchecked while the API already implements them.
 |---|---|---|
 | Formula proof | Page image or page-ocr of a local original prints the equation and coefficients | Session docs `HTC_00`–`HTC_05`, CH07 Appendices A–E |
 | Printed checkpoint | Number the source prints as its own calculated result, at printed inputs | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` |
-| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` |
+| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` (Figs. 56, 58, 59) |
 | Dataset number | Stored coefficient or \(k\), \(n\), \(\beta\) taken from a printed source | `shared/processed/heat-treatment/quenchant-model-parameters/` |
 | Code match | Implemented form equals the current documented form | `CorrelationName` and the Nu / boiling files |
 
@@ -51,12 +52,11 @@ Chandra graph tables and unverified automatic mark lists are not dataset numbers
 
 ## 3. Printed nucleate HTC checkpoints
 
-Shared file and the backend copy both hold the printed cells. Specs still read
-the backend copy:
+Specs read the shared JSON. Calculator registers stay in the backend:
 
-- `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts`
+- `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json`
+- `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json`
 - `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts`
-- `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-reads.data.ts`
 - `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-read-register.data.ts`
 
 | Source | Printed result | Register |
@@ -217,20 +217,8 @@ named `CorrelationName` keys is listed in §5.2 or §5.1.
 | `tmp/reports/htc/tolubinsky-stephan-implementation-verification.md` | Pre-fix vapour density |
 | `docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 | Unchecked implemented geometries; tube condensation checked at a code value that is still \(0.725\) |
 
-## 8. Inputs for the later code-gap build plan
+## 8. Code-gap build plan
 
-Write the plan from this file plus the source inventory. Suggested order:
-
-1. Point nucleate-boiling specs at the shared JSON. Keep figure reads out of the checkpoint register.
-2. Patch Auto-path coefficient mismatches: Ranz–Marshall \(0.6\), Hausen, McAdams-down (9.32), Zukauskas tables / \(C_2\) / \(\mathrm{Pr}_s\), tube condensation \(0.729\).
-3. Decide each Auto default that still uses an omitted or older form: transitional, sphere diffusion, Webb, Owen, Yuge, Seban, Gunn-versus-G9, Dorfman, Bjorklund, Martin-versus-G10.
-4. Patch remaining optional keys: Whitaker family, `gnielinski_v2` roughness, Petukhov (48), Gomelauri, `0.79` versus `0.790`.
-5. Decide documented-but-absent calculators: CHF, Labuntsov nucleate, Hamilton, Stephan classes, Gorenflo non-water, fluidized bed.
-6. Record Gorenflo Example 1 and Mikheev Example 4-1 deviations as calculator comparisons, after the formula patches.
-7. Add missing `RefKey`s before new citations: Borishansky 1958, Nakoryakov 1984, Gogonin 2023, Gelperin 1981.
-8. Keep figure digitization on the figure checklist. Do not store Chandra graph tables.
-
-Tests, build, and typecheck stay inside Docker. Do not grow
-`IMPLEMENTATION_STATUS.md` or `INTERFACES_IMPLEMENTATION_INDEX.md`; both are
-already 500 lines. The HTC changelog line belongs in
-`docs/migration/IMPLEMENTATION_STATUS_THERMO_LOG.md`.
+The build plan is [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md).
+Nucleate-boiling specs already read the shared JSON. Figure reads stay out of
+the checkpoint register. Figure digitization stays on the figure checklist.

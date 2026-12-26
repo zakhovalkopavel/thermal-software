@@ -2,7 +2,7 @@
 
 Date: 2026-12-26. Companion to
 [`HTC_CORRELATION_VERIFICATION_STATE.md`](HTC_CORRELATION_VERIFICATION_STATE.md).
-Use both files when writing the later code-gap build plan.
+The code-gap build plan is [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md).
 
 Working originals live under `tmp/sources/`. Literature `RefKey`s live in
 `shared/references/references.json`. OCR `summary.json` `skipped: true` means
@@ -37,6 +37,7 @@ present. Chandra invented graph tables are not dataset numbers.
 | `docs/migration/thermodynamics/CHECKLIST.md` | PHASE 6 tracker; boxes stale, see the verification file |
 | `docs/plans/HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md` | Figure-read plan |
 | `docs/plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md` | Figure working list |
+| `docs/plans/HTC_CODE_GAP_BUILD_PLAN.md` | Code-gap build plan |
 | `docs/plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md` | Later universal digitizer; source-extractor still deferred |
 | `docs/AUTHOR_CHECKPOINT_TESTS.md` | Checkpoint rule |
 | `docs/DATASET_ORGANIZATION.md` | Dataset layout |
@@ -50,10 +51,8 @@ After editing `references.json`, run `make references-generate` and
 | File | Kind |
 |---|---|
 | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | Printed calculated nucleate HTC |
-| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 58–59 figure reads |
-| `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts` | Temporary backend copy; specs still read this |
+| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 58, and 59 figure reads |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts` | Calculator comparison register |
-| `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-reads.data.ts` | Temporary figure-read copy |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-read-register.data.ts` | Figure-read comparison register |
 | `shared/processed/heat-treatment/quenchant-model-parameters/*.json` | Boiling / quench coefficients |
 
@@ -239,8 +238,8 @@ and the printed nucleate checkpoints. Still open: Tolubinsky 50, 51, 56, 57,
 Borishansky 12-1–12-10; Nakoryakov 14.x; later Mikheev, Isachenko, VDI H2,
 Incropera Fig. 10.4, Jamialahmadi and the other papers.
 
-Specs still read the backend copies. Switching them to the shared JSON is the
-first figure-checklist box.
+The nucleate-boiling specs already read the shared JSON. Figure reads stay
+out of the checkpoint register.
 
 ### 6.4 Originals that would unblock omitted formulas
 
@@ -251,9 +250,8 @@ page that prints Labuntsov \(l_*\) / \(w_*\).
 
 ### 6.5 Code and dataset rests that belong in the build plan
 
-- Specs read shared JSON
-- Coefficient and Auto-default gaps in the verification inventory
-- Hamilton, CHF calculator, Labuntsov nucleate, Stephan classes, Gorenflo non-water
+- Coefficient and Auto-default gaps in the verification inventory. Specs already read the shared JSON
+- Stephan classes and Gorenflo non-water. Hamilton, CHF calculator, and Labuntsov nucleate stay deferred in the build plan
 - CHECKLIST PHASE 6 boxes brought back in line with code, without treating a checked box as formula proof
 - `heat-treatment/index.json` still has empty `quench-htc-profile` entries
 

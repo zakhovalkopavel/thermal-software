@@ -391,7 +391,7 @@ Duration τ<sub>nb</sub>, superheats ϑ<sub>I</sub> and ϑ<sub>II</sub>, factor 
 
 ## 13. Printed calculated HTC checkpoints
 
-The test dataset `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts` stores only numbers the source prints as a calculated nucleate-boiling result. The spec reads those cells, evaluates the pool-boiling calculator, and compares. Signed calculator-minus-printed differences live in `nucleate-boiling-htc-checkpoint-register.data.ts`.
+The test dataset `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` stores only numbers the source prints as a calculated nucleate-boiling result. The spec reads those cells, evaluates the pool-boiling calculator, and compares. Signed calculator-minus-printed differences live in `nucleate-boiling-htc-checkpoint-register.data.ts`.
 
 | Source | Printed calculated HTC | Calculator comparison |
 |---|---|---|
@@ -403,7 +403,7 @@ The test dataset `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-che
 
 Incropera Example 10.1 prints Rohsenow \(q''_s=836\,\mathrm{kW/m^2}\), not \(h\). Jamialahmadi 2004 prints figures, not a calculated \(\alpha\) table.
 
-Figure reads of heat flux and HTC are a separate test dataset under `shared/processed/heat-transfer/`. Tolubinsky 1980 Figs. 58–59 are `tolubinsky1980/figure-reads.json`. The continuation list is [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md). Those reads are not printed checkpoints.
+Figure reads of heat flux and HTC are a separate test dataset under `shared/processed/heat-transfer/`. Tolubinsky 1980 Figs. 56, 58, and 59 are `tolubinsky1980/figure-reads.json`. The continuation list is [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md). Those reads are not printed checkpoints.
 
 ---
 

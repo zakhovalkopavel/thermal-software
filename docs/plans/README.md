@@ -18,6 +18,7 @@ Technical plans behind [`../PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md). Each pl
 | 5b | Heat-flux and HTC figure digitization | [`HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md`](HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md) | 🟡 in progress |
 | 5c | HTC correlation verification state | [`HTC_CORRELATION_VERIFICATION_STATE.md`](HTC_CORRELATION_VERIFICATION_STATE.md) | 🟡 inventory |
 | 5d | HTC sources and meta files | [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md) | 🟡 inventory |
+| 5e | HTC code-gap build | [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md) | 🔵 planned |
 | 6–8 | Plan to 3D, geometry, fields, properties, furnaces | [`GEOMETRY_FIELDS_PROPERTIES.md`](GEOMETRY_FIELDS_PROPERTIES.md) | 🔵 planned |
 
 Dependencies: 1 → 3 → 4 → 5 → 6 → 7 → 8; phase 2 (slag viscosity) can run beside 1;

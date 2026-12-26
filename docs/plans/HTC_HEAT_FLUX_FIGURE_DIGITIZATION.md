@@ -36,11 +36,8 @@ on the group, and the changing coordinates on the point. Store SI after the
 printed scale is applied. A figure-read point also keeps the page pixel and
 the axis uncertainty.
 
-`backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts`
-and `nucleate-boiling-htc-figure-reads.data.ts` are temporary copies. The
-shared files are the datasets. The next code step makes the specs read
-`shared/processed/heat-transfer/`. Do not add a new accepted read to the
-backend copy.
+The nucleate-boiling specs read the shared JSON. Calculator-minus-source
+differences stay in the backend register files.
 
 Working files stay under project `tmp/`, never `/tmp`. The Python container
 sees reports at `/app/reports`, which is host `tmp/reports/python`.
@@ -88,8 +85,8 @@ Incropera cache rasters are 400 dpi. Other boiling caches named here are
 
 1. Read this plan and the checklist. Tick only a row whose overlay has been
    accepted.
-2. Point the nucleate-boiling specs at the shared JSON, then run
-   `docker compose exec backend npm run test -- nucleate-boiling-htc`.
+2. Run `docker compose exec backend npm run test -- nucleate-boiling-htc`.
+   The specs already read the shared JSON.
 3. Finish the current pass in checklist order: Tolubinsky 1980, Kutateladze
    1979, Borishansky 1958, Nakoryakov 1984.
 4. For each figure: open the cache page, crop with axis labels, calibrate
@@ -123,7 +120,8 @@ Rejected automatic lists, do not store:
 
 | Dataset | Shared file | State |
 |---|---|---|
-| Tolubinsky 1980 Figs. 58–59 marker reads | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | accepted markers and the station rows used by the current test |
+| Tolubinsky 1980 Fig. 56 marker reads | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | water, \(p=0.4\,\mathrm{MPa}\), \(\Delta T_{\mathrm{нед}}=20\,\mathrm{K}\); three tube finishes |
+| Tolubinsky 1980 Figs. 58–59 marker reads | same file | accepted markers and the station rows used by the current test |
 | Printed nucleate HTC checkpoints | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | printed cells only; figure reads omitted |
 
 The Tolubinsky experiment is subcooled circulating boiling of distilled
