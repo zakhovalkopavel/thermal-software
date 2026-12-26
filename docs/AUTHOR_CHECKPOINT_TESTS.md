@@ -82,6 +82,9 @@ method, and a spec that imports that file.
 | Mohamad formula (5) Table 4 | `shared/processed/solution/mohamad2022/checkpoints.json` |
 | Group register | `backend/test/unit/heat-treatment/data/author-checkpoint-register.data.ts` |
 | Conductivity test | `backend/test/unit/heat-treatment/utils/author-checkpoint.spec.ts` |
+| Nucleate-boiling HTC cells | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts` |
+| Nucleate-boiling HTC register | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts` |
+| Nucleate-boiling HTC test | `backend/test/unit/thermodynamics/utils/nucleate-boiling-htc-checkpoint.spec.ts` |
 
 The Magomedov file holds the ten Table 3 cells and their deviations. The
 Mohamad file holds Table 4. The `checked`, `input-not-printed`, and

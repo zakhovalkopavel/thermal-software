@@ -1,0 +1,102 @@
+{
+  "format": { "id": "htc-checkpoint", "version": 1 },
+  "id": "nucleate-boiling-htc-checkpoints",
+  "content": "checkpoints",
+  "confidence": "printed-calculated",
+  "units": {
+    "pressurePa": "Pa",
+    "heatFlux_W_m2": "W/m2",
+    "alpha_W_m2K": "W/(m2·K)",
+    "deltaT_K": "K",
+    "temperature_C": "C"
+  },
+  "tables": [
+    {
+      "id": "mikheev1977Example41",
+      "ref": "Mikheev1977",
+      "pages": "137",
+      "equation": "4-11",
+      "fluid": "water",
+      "heatFlux_W_m2": 1500000,
+      "points": [
+        { "pressurePa": 1000000, "alpha_W_m2K": 70500, "deltaT_K": 21.2, "alphaHalfLastUnit_W_m2K": 50 },
+        { "pressurePa": 10000000, "alpha_W_m2K": 186000, "deltaT_K": 8, "alphaHalfLastUnit_W_m2K": 500 }
+      ]
+    },
+    {
+      "id": "vdi2010Table1Water",
+      "ref": "VDI2010",
+      "pages": "768",
+      "fluid": "water",
+      "formula": "H2O",
+      "pStar0": 0.1,
+      "heatFlux0_W_m2": 20000,
+      "roughness0_um": 0.4,
+      "criticalPressurePa": 22064000,
+      "saturationTemperature_C": 217.4,
+      "surfaceTension_N_m": 0.03367,
+      "dpdt_Pa_K": 42694,
+      "pf_um_K": 1.268,
+      "alpha0Calc1993_W_m2K": 5990,
+      "alpha0Exp_W_m2K": 5600,
+      "alpha0Calc2009_W_m2K": 4130,
+      "alpha0Calc2009HalfLastUnit_W_m2K": 5
+    },
+    {
+      "id": "vdi2010Example1",
+      "ref": "VDI2010",
+      "pages": "776",
+      "fluid": "water",
+      "pressurePa": 10000000,
+      "deltaT_K": 3,
+      "diameter_mm": 10,
+      "power_kW": 1,
+      "alpha0Exp_W_m2K": 5600,
+      "alpha0Calc_W_m2K": 4130,
+      "criticalPressurePa": 22064000,
+      "pStar": 0.453,
+      "pressureFactor": 2.186,
+      "heatFlux1_W_m2": 20000,
+      "alpha1_W_m2K": 15770,
+      "exponentN": 0.634,
+      "deltaTExponent": 1.73,
+      "deltaT1_K": 1.267,
+      "alphaRatio": 4.442,
+      "alpha2_W_m2K": 70000,
+      "heatFlux2_W_m2": 210000,
+      "length_cm": 15.1,
+      "alpha1HalfLastUnit_W_m2K": 5,
+      "alpha2HalfLastUnit_W_m2K": 50
+    },
+    {
+      "id": "vdi2010Example2",
+      "ref": "VDI2010",
+      "pages": "777",
+      "fluid": "R22",
+      "saturationTemperature_C": -30,
+      "pressurePa": 164000,
+      "criticalPressurePa": 4990000,
+      "pStar": 0.0329,
+      "alpha0Exp_W_m2K": 3900,
+      "alpha0Calc_W_m2K": 4370,
+      "heatFlux1_W_m2": 100000,
+      "alpha1_W_m2K": 14130,
+      "alpha0Finned_W_m2K": 5030,
+      "alpha2Finned_W_m2K": 2980
+    },
+    {
+      "id": "kobaskoHtFundamentalsTable7",
+      "ref": "KobaskoHtFundamentals",
+      "pages": "12",
+      "fluid": "water salt solution",
+      "tableFluidLabel": "water solution",
+      "heatFlux_W_m2": 15000000,
+      "points": [
+        { "bathTemperature_C": 10, "tolubinsky_W_m2K": 152248, "shekriladze_W_m2K": 176546, "average_W_m2K": 164397 },
+        { "bathTemperature_C": 20, "tolubinsky_W_m2K": 193929, "shekriladze_W_m2K": 243641, "average_W_m2K": 218785 },
+        { "bathTemperature_C": 40, "tolubinsky_W_m2K": 224989, "shekriladze_W_m2K": 241615, "average_W_m2K": 233302 },
+        { "bathTemperature_C": 60, "tolubinsky_W_m2K": 271273, "shekriladze_W_m2K": 271323, "average_W_m2K": 271298 }
+      ]
+    }
+  ]
+}
