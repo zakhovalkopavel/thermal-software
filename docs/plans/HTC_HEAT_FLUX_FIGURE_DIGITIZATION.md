@@ -90,8 +90,8 @@ Incropera cache rasters are 400 dpi. Other boiling caches named here are
 3. Finish the current pass in checklist order: Tolubinsky 1980, Kutateladze
    1979, Borishansky 1958, Nakoryakov 1984.
 4. For each figure: open the cache page, crop with axis labels, calibrate
-   ticks, take marks, draw the overlay, accept or reject, write
-   `figure-reads.json`. Marker plots may start from the generic reader in
+   ticks, take marks, draw the overlay, accept or reject, then Confirm on
+   `/source-extractor/figures` to write `figure-reads.json`. Marker plots may start from the generic reader in
    `source_extract.diagrams.markers`, called through the HTC adapter in
    [`../scripts/HTC_FIGURE_READS.md`](../scripts/HTC_FIGURE_READS.md). The
    detector list stays under `tmp/reports/` until every stored mark has been

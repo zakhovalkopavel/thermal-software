@@ -469,10 +469,10 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] CommandSpec/ParamSpec; job runner; make `pd-*` → SE CLI; `extract_phase_diagram.py` shim
 - [x] LLM client factory (Google/OpenAI/Anthropic/compatible) + call recorder; OCR region + assist tools
 - [x] Dataset current/history + file `RunRecorder` + history commands; promote archives previous
-- [x] Review spine + React GUI screens; nginx `/source-extractor/`; main-frontend nav link
+- [x] Review spine + React GUI screens; nginx `/source-extractor/`; main-frontend nav link; marker reader drops an open centre whose rays miss the outline
 - [x] Full port of diagram-review domain into `source_extract/review/` (split ≤300-line modules; adapter roots via `review_paths` / `SE_WORK_ROOT`)
 - [x] Review REST: sessions, geometry edits, Analyze→JobRunner, confirm, guidance heuristics
-- [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary)
+- [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary); Figures screen edits marks, seeds curves, pans with Alt-drag, draws series signs in non-black colours, highlights one series, Confirm writes figure-reads.json, and Dataset shows that file
 - [x] Unit tests: barycentric/retrace, draft resolve prefers rich candidate, binary axes, move/undo
 - [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm writes the reviewed system and its liquidus fits to `systems/<system>.json`
 - [ ] §12 cutover gate remaining: Analyze+reload in GUI end-to-end, NBS-backed extract, OCR zone re-query, LLM proposal apply, history diff
