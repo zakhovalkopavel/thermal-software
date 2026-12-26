@@ -1,0 +1,89 @@
+import { DimensionlessCalculationService } from '../../../../src/modules/thermodynamics/services/dimensionless-calculation.service';
+import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
+import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
+import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
+import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
+import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
+import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
+import { CorrelationName } from '../../../../src/modules/thermodynamics/enums/correlation-name.enum';
+import { STANDARD_CONDITIONS } from '../../../../src/common/thermal/constants/standard-conditions.constants';
+
+describe('DimensionlessCalculationService boiling HTC', () => {
+  let service: DimensionlessCalculationService;
+
+  beforeEach(() => {
+    const gasProps = new GasPropertiesService();
+    const transport = new TransportService();
+    const numbers = new DimensionlessNumbersService();
+    const compoundFluidProps = new CompoundFluidPropsService(gasProps, transport);
+    service = new DimensionlessCalculationService(
+      gasProps,
+      transport,
+      numbers,
+      compoundFluidProps,
+      new DimensionlessPropsService(
+        numbers,
+        new CondensationFilmService(compoundFluidProps),
+        new PoolBoilingFilmService(compoundFluidProps),
+        new FilmBoilingFilmService(compoundFluidProps),
+      ),
+    );
+  });
+
+  const water = {
+    compoundId: 'water',
+    phase: FluidPhase.Liquid,
+    T_fluid_K: 373.15,
+    P_Pa: STANDARD_CONDITIONS.PRESSURE_PA,
+    w_m_s: 0,
+  };
+
+  it('auto-selects Rohsenow for water pool boiling and returns h', () => {
+    const res = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.POOL_BOILING,
+      T_surface_K: 385,
+    });
+    expect(res.correlation).toBe(CorrelationName.Rohsenow);
+    expect(res.h_W_m2K).toBeGreaterThan(0);
+    expect(res.Nu).toBeGreaterThan(0);
+  });
+
+  it('uses the preferred pool-boiling correlation when it is valid', () => {
+    const res = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.POOL_BOILING,
+      T_surface_K: 385,
+      preferredCorrelation: CorrelationName.Cooper,
+    });
+    expect(res.correlation).toBe(CorrelationName.Cooper);
+    expect(res.preferredUsed).toBe(true);
+    expect(res.h_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('auto-selects Bromley on a film-boiling horizontal cylinder', () => {
+    const res = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER,
+      dimensions: { a: 0.01 },
+      T_surface_K: 500,
+    });
+    expect(res.correlation).toBe(CorrelationName.BromleyFilmCylinder);
+    expect(res.h_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('auto-selects Isachenko on a film-boiling vertical plate', () => {
+    const res = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.FILM_BOILING_VERTICAL_PLATE,
+      dimensions: { b: 0.1 },
+      T_surface_K: 500,
+    });
+    expect(res.correlation).toBe(CorrelationName.IsachenkoFilmVertical);
+    expect(res.h_W_m2K).toBeGreaterThan(0);
+  });
+});

@@ -80,6 +80,18 @@ export enum CorrelationName {
   KutateladzeCondensation  = 'kutateladze_condensation',
   LabuntsovCondensation    = 'labuntsov_condensation',
 
+  // ── Pool / nucleate boiling ──────────────────────────────────────────
+  Rohsenow                 = 'rohsenow',
+  TolubinskyKobasko        = 'tolubinsky_kobasko',
+  Cooper                   = 'cooper',
+  StephanAbdelsalam        = 'stephan_abdelsalam',
+  GorenfloPool             = 'gorenflo_pool',
+
+  // ── Film boiling ─────────────────────────────────────────────────────
+  BromleyFilmCylinder      = 'bromley_film_cylinder',
+  BromleyFilmSphere        = 'bromley_film_sphere',
+  IsachenkoFilmVertical    = 'isachenko_film_vertical',
+
   // ── Rotating surfaces ─────────────────────────────────────────────────
   DorfmanDisk              = 'dorfman_disk',
   BjorklundKays            = 'bjorklund_kays',

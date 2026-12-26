@@ -11,6 +11,8 @@ import { KnownFluid } from '../../types/known-fluid.type';
 import { KnownFluids } from '../../utils/known-fluids';
 import { GeometryDimsDto } from '../geometry/geometry-dims.dto';
 import { CondensationFilmInputDto } from './condensation-film-input.dto';
+import { PoolBoilingInputDto } from './pool-boiling-input.dto';
+import { FilmBoilingInputDto } from './film-boiling-input.dto';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
 /** Standard temperature [K] — used as default bulk temperature when none supplied. */
@@ -142,6 +144,26 @@ export class DimensionlessInputDto {
   })
   @IsOptional() @ValidateNested() @Type(() => CondensationFilmInputDto)
   condensation?: CondensationFilmInputDto;
+
+  @ApiPropertyOptional({
+    type: PoolBoilingInputDto,
+    description:
+      'Optional nucleate pool-boiling properties. For pool_boiling: '
+      + 'water auto-fills missing fields from T_sat / P; other fluids need full overrides. '
+      + 'T_sat defaults to T_fluid_K; wall temperature is T_surface_K.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => PoolBoilingInputDto)
+  poolBoiling?: PoolBoilingInputDto;
+
+  @ApiPropertyOptional({
+    type: FilmBoilingInputDto,
+    description:
+      'Optional film-boiling properties. For film_boiling_* geometries: '
+      + 'water auto-fills missing fields from T_sat / P; other fluids need full overrides. '
+      + 'T_sat defaults to T_fluid_K; wall temperature is T_surface_K.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FilmBoilingInputDto)
+  filmBoiling?: FilmBoilingInputDto;
 
   // ── Gravity ───────────────────────────────────────────────────────────
   @ApiPropertyOptional({

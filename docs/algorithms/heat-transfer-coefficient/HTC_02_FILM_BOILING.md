@@ -10,6 +10,8 @@ $$T_s > T_{\text{Leidenfrost}}$$
 
 > Heat transitions across the stable continuous vapor curtain via a parallel additive circuit combining the Bromley conductive film derivation and surface thermal radiation.
 
+**API:** `POST /thermodynamics/dimensionless` with `film_boiling_horizontal_cylinder` (`bromley_film_cylinder`, \(C=0.62\)), `film_boiling_sphere` (`bromley_film_sphere`, \(C=0.67\)), or `film_boiling_vertical_plate` (`isachenko_film_vertical`, \(c=0.943\)). Water auto-fills vapour props at \(T_\mathrm{film}\). A \(\Delta T\) below the water Leidenfrost excess \(120\,\mathrm{K}\) still computes and warns.
+
 ---
 
 ## 1. Leidenfrost Temperature — Phase Selection Marker

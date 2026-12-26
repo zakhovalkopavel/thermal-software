@@ -17,6 +17,9 @@ import { sphereNu } from './nu-formulas/sphere.nu';
 import { tubeBankNu } from './nu-formulas/tube-bank.nu';
 import { naturalConvectionNu } from './nu-formulas/natural-convection.nu';
 import { specialNu } from './nu-formulas/special.nu';
+import { PoolBoilingCorrelations } from './pool-boiling-correlations';
+import { FilmBoilingCorrelations } from './film-boiling-correlations';
+import { BoilingGeometry } from './boiling-geometry';
 
 /**
  * Routes a CorrelationName to its Nu-formula implementation.
@@ -75,7 +78,7 @@ export class CorrelationSelectorHelper {
     params: DimensionlessInputDto,
     regime: FlowRegime,
   ): number {
-    const { Re, Pr, Ra, mu_f, nu_f, condensationFilm } = resolved;
+    const { Re, Pr, Ra, mu_f, nu_f, condensationFilm, poolBoiling, filmBoiling } = resolved;
     // mu_f = dynamic viscosity at bulk temperature — resolved from fluid state (Mode B).
     // For wall-correction correlations (Sieder-Tate, Whitaker) the wall-temperature
     // viscosity mu_s is not available from Mode B; use mu_f as a conservative fallback
@@ -107,6 +110,23 @@ export class CorrelationSelectorHelper {
         return tubeBankNu.compute(corr, Re, Pr, mu_f, mu_s, dims, params.geometry);
       case CorrelationFamily.NaturalConvection:
         return naturalConvectionNu.compute(corr, Re, Pr, Ra, dims);
+      case CorrelationFamily.PoolBoiling: {
+        if (!poolBoiling) throw new Error(`${corr} requires resolved pool-boiling props`);
+        const alpha = PoolBoilingCorrelations.alpha(corr, poolBoiling);
+        const Nu = alpha === undefined ? undefined : PoolBoilingCorrelations.nusselt(alpha, poolBoiling);
+        if (Nu === undefined) throw new Error(`${corr} pool-boiling coefficient could not be formed`);
+        return Nu;
+      }
+      case CorrelationFamily.FilmBoiling: {
+        if (!filmBoiling) throw new Error(`${corr} requires resolved film-boiling props`);
+        const L = BoilingGeometry.characteristicLength(params.geometry, dims);
+        const alpha = FilmBoilingCorrelations.alpha(corr, filmBoiling, L);
+        const Nu = alpha === undefined
+          ? undefined
+          : FilmBoilingCorrelations.nusselt(alpha, filmBoiling.lambda_v, L);
+        if (Nu === undefined) throw new Error(`${corr} film-boiling coefficient could not be formed`);
+        return Nu;
+      }
       case CorrelationFamily.Special:
         return specialNu.compute(
           corr, Re, Pr, mu_f, mu_s, dims, D, nu_f,
@@ -192,6 +212,14 @@ export class CorrelationSelectorHelper {
         return CorrelationName.NusseltCondensation;
       case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
         return CorrelationName.NusseltCondensation;
+      case FlowGeometry.POOL_BOILING:
+        return CorrelationName.Rohsenow;
+      case FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER:
+        return CorrelationName.BromleyFilmCylinder;
+      case FlowGeometry.FILM_BOILING_SPHERE:
+        return CorrelationName.BromleyFilmSphere;
+      case FlowGeometry.FILM_BOILING_VERTICAL_PLATE:
+        return CorrelationName.IsachenkoFilmVertical;
       case FlowGeometry.ROTATING_DISK:
         return CorrelationName.DorfmanDisk;
       case FlowGeometry.ROTATING_CYLINDER:

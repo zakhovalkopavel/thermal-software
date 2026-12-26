@@ -2,8 +2,12 @@ import type { CompoundSelection } from '../../../../materials';
 import type { CondensationFilmKey } from './condensation-film-key.type';
 import type { FluidMode } from './fluid-mode.type';
 import type { HtcFieldKey } from './htc-field-key.type';
+import type { HtcRegime } from './htc-regime.type';
+import type { FilmBoilingKey } from './film-boiling-key.type';
+import type { PoolBoilingKey } from './pool-boiling-key.type';
 
 export type HtcDraft = {
+  regime: HtcRegime;
   geometry: string;
   dims: Record<string, number | null>;
   fluidMode: FluidMode;
@@ -25,6 +29,9 @@ export type HtcDraft = {
   values: Record<HtcFieldKey, number | null>;
   /** Optional condensation film overrides (hybrid water auto fills the rest). */
   condensation: Record<CondensationFilmKey, number | null>;
+  poolBoiling: Record<PoolBoilingKey, number | null>;
+  copperCylinder: boolean;
+  filmBoiling: Record<FilmBoilingKey, number | null>;
   /** Empty string = let the backend choose. */
   forceRegime: string;
   /** Empty string = let the backend choose. */

@@ -44,6 +44,9 @@ export enum FlowGeometry {
   CONDENSATION_VERTICAL_PLATE  = 'condensation_vertical_plate',
   CONDENSATION_HORIZONTAL_TUBE = 'condensation_horizontal_tube',
   POOL_BOILING              = 'pool_boiling',
+  FILM_BOILING_HORIZONTAL_CYLINDER = 'film_boiling_horizontal_cylinder',
+  FILM_BOILING_SPHERE       = 'film_boiling_sphere',
+  FILM_BOILING_VERTICAL_PLATE = 'film_boiling_vertical_plate',
   // ── Rotating / special ─────────────────────────────────────────────────
   ROTATING_DISK             = 'rotating_disk',
   ROTATING_CYLINDER         = 'rotating_cylinder',

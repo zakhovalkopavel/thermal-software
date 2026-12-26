@@ -1,0 +1,91 @@
+import { Injectable } from '@nestjs/common';
+import { DimensionlessNumbersService } from './dimensionless-numbers.service';
+import { CondensationFilmService } from './condensation-film.service';
+import { PoolBoilingFilmService } from './pool-boiling-film.service';
+import { FilmBoilingFilmService } from './film-boiling-film.service';
+import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
+import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
+import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
+import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
+import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
+import { CondensationGeometry } from '../utils/condensation-geometry';
+import { BoilingGeometry } from '../utils/boiling-geometry';
+import { FlatFluidInput } from '../types/flat-fluid-input.type';
+import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
+
+/**
+ * Resolves Re, Pr, Gr, Ra and phase-change film props for Nusselt / HTC.
+ */
+@Injectable()
+export class DimensionlessPropsService {
+  constructor(
+    private readonly numbers: DimensionlessNumbersService,
+    private readonly condensationFilm: CondensationFilmService,
+    private readonly poolBoilingFilm: PoolBoilingFilmService,
+    private readonly filmBoilingFilm: FilmBoilingFilmService,
+  ) {}
+
+  resolve(
+    dto: DimensionlessInputDto,
+    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+  ): ResolvedDimensionlessPropsDto {
+    const T  = dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
+    const Ts = dto.T_surface_K;
+    const w  = dto.w_m_s ?? 0;
+    const isCondensation = CondensationGeometry.isCondensation(dto.geometry);
+    const isPool = BoilingGeometry.isPoolBoiling(dto.geometry);
+    const isFilmBoil = BoilingGeometry.isFilmBoiling(dto.geometry);
+    const film = isCondensation ? this.condensationFilm.resolve(dto) : undefined;
+    const poolBoiling = isPool ? this.poolBoilingFilm.resolve(dto) : undefined;
+    const filmBoiling = isFilmBoil ? this.filmBoilingFilm.resolve(dto) : undefined;
+    const fluid = (film || poolBoiling || filmBoiling) ? null : resolveFluid({
+      fluid: dto.fluid,
+      compoundId: dto.compoundId,
+      composition: dto.composition,
+      T_fluid_K: T,
+      P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
+      phase: dto.phase,
+    });
+
+    if (!fluid && !film && !poolBoiling && !filmBoiling) {
+      throw new Error(
+        'Cannot resolve fluid properties: supply compoundId, a known fluid name, or a composition map.',
+      );
+    }
+
+    const fromPhase = film ? CondensationGeometry.transportFromFilm(film)
+      : poolBoiling ? BoilingGeometry.transportFromPool(poolBoiling)
+        : filmBoiling ? BoilingGeometry.transportFromFilm(filmBoiling)
+          : null;
+    const mu = fromPhase?.mu ?? fluid?.mu_Pa_s;
+    const Cp = fromPhase?.Cp ?? fluid?.Cp_J_kgK;
+    const lambda = fromPhase?.lambda ?? fluid?.lambda;
+    const rho = fromPhase?.rho ?? fluid?.rho_kg_m3;
+    const nu_f = fromPhase?.nu ?? fluid?.nu_m2s;
+    if (!mu || !Cp || !lambda || !rho || !nu_f) {
+      throw new Error('Fluid property resolution returned zero/null values — check species data.');
+    }
+
+    const Pr = this.numbers.prandtl(mu, Cp, lambda);
+    let Re = 0;
+    if (w > 0 && dto.dimensions) {
+      const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
+      Re = this.numbers.reynolds(rho, w, L, mu);
+    }
+
+    let Gr = 0;
+    let Ra = 0;
+    if (Ts !== undefined && dto.dimensions && !isCondensation && !isPool && !isFilmBoil) {
+      const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
+      Gr = this.numbers.grashof(Ts, T, L, nu_f, dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2);
+      Ra = Gr * Pr;
+    }
+
+    return {
+      Re, Pr, Gr, Ra, lambda, mu_f: mu, nu_f,
+      ...(film ? { condensationFilm: film } : {}),
+      ...(poolBoiling ? { poolBoiling } : {}),
+      ...(filmBoiling ? { filmBoiling } : {}),
+    };
+  }
+}

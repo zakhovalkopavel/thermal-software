@@ -1,11 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsObject } from 'class-validator';
 import { CondensationFilmProps } from '../../types/condensation-film-props.type';
+import { PoolBoilingProps } from '../../types/pool-boiling-props.type';
+import { FilmBoilingProps } from '../../types/film-boiling-props.type';
 
 /**
  * Resolved dimensionless properties — output of DimensionlessCalculationService.resolveDimensionlessProperties().
  *
  * Core Mode-B fields are mandatory. `condensationFilm` is set only for condensation geometries.
+ * `poolBoiling` / `filmBoiling` are set only for the matching boiling geometries.
  *
  * Units:
  *   Re     — dimensionless
@@ -43,4 +46,16 @@ export class ResolvedDimensionlessPropsDto {
   })
   @IsOptional() @IsObject()
   condensationFilm?: CondensationFilmProps;
+
+  @ApiPropertyOptional({
+    description: 'Resolved nucleate pool-boiling props (pool_boiling only)',
+  })
+  @IsOptional() @IsObject()
+  poolBoiling?: PoolBoilingProps;
+
+  @ApiPropertyOptional({
+    description: 'Resolved film-boiling props (film_boiling_* only)',
+  })
+  @IsOptional() @IsObject()
+  filmBoiling?: FilmBoilingProps;
 }

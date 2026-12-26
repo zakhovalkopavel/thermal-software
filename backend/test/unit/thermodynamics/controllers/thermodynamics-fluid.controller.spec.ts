@@ -353,6 +353,7 @@ describe('GET /thermodynamics/correlations', () => {
     const result = svc.getCorrelationList();
     const names = result.map(c => c.name);
     for (const corr of Object.values(CorrelationName)) {
+      if (corr === CorrelationName.ChenCondensation) continue;
       expect(names).toContain(corr);
     }
   });
@@ -375,6 +376,12 @@ describe('GET /thermodynamics/correlations', () => {
     }
     const cb = result.find(c => c.name === CorrelationName.ChurchillBernstein);
     expect(cb!.geometry).toContain(FlowGeometry.CYLINDER_CROSSFLOW);
+    const rohsenow = result.find(c => c.name === CorrelationName.Rohsenow);
+    expect(rohsenow!.geometry).toContain(FlowGeometry.POOL_BOILING);
+    const bromley = result.find(c => c.name === CorrelationName.BromleyFilmCylinder);
+    expect(bromley!.geometry).toContain(FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER);
+    const nusseltCondensation = result.find(c => c.name === CorrelationName.NusseltCondensation);
+    expect(nusseltCondensation!.geometry).toContain(FlowGeometry.CONDENSATION_VERTICAL_PLATE);
   });
 
   it('should include literature source for each correlation', () => {

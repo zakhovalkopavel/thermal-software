@@ -4,6 +4,9 @@ import { GasPropertiesService } from '../../../../src/modules/thermodynamics/ser
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
 import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
 import { Species } from '../../../../src/modules/thermodynamics/enums/species.enum';
@@ -27,7 +30,12 @@ describe('DimensionlessCalculationService', () => {
       transport,
       numbers,
       compoundFluidProps,
-      new CondensationFilmService(compoundFluidProps),
+      new DimensionlessPropsService(
+        numbers,
+        new CondensationFilmService(compoundFluidProps),
+        new PoolBoilingFilmService(compoundFluidProps),
+        new FilmBoilingFilmService(compoundFluidProps),
+      ),
     );
   });
 

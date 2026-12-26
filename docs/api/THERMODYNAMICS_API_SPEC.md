@@ -97,6 +97,32 @@ Tube Nu is Nusselt with \(C = 0.729\)
 *[Incropera2011, p. 684, eq. 10.46]*
 See [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
 
+### Nucleate pool-boiling overrides
+
+For `pool_boiling`, optional nested `poolBoiling: PoolBoilingInputDto` may supply
+saturation props and correlation constants (`Csf`, `n`, `Rp_um`, `copperCylinder`,
+`alpha0_W_m2K`, `Ra_um`). Water auto-fills missing fields from the saturation
+line at \(T_\mathrm{sat}/P\): saturated liquid, and vapour density at that
+\(T_\mathrm{sat}\) and \(P\). Incomplete non-water props return 400. Auto
+correlation is `rohsenow`.
+Preferred names: `rohsenow`, `tolubinsky_kobasko`, `cooper`, `stephan_abdelsalam`,
+`gorenflo_pool`. Gorenflo needs \(\alpha_0\); water uses VDI Table 1 \(5.6\,\mathrm{kW/m^2K}\).
+Printed calculated nucleate HTC used by the checkpoint tests is listed in
+[`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
+Wall \(T_\mathrm{surface}\) must be above \(T_\mathrm{sat}\).
+See [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
+
+### Film-boiling overrides
+
+For `film_boiling_horizontal_cylinder` / `film_boiling_sphere` / `film_boiling_vertical_plate`,
+optional nested `filmBoiling: FilmBoilingInputDto` may supply film props. Water
+auto-fills missing fields. Auto: Bromley cylinder / Bromley sphere / Isachenko vertical.
+A water \(\Delta T\) below \(120\,\mathrm{K}\) still computes and attaches a Leidenfrost warning.
+See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
+
+The HTC calculator selects convection, nucleate boiling, film boiling, or condensation
+as an explicit regime. Solution `/htc` offers convection and nucleate only.
+
 ---
 
 ## 5. Gravity Override in Natural-Convection Endpoints

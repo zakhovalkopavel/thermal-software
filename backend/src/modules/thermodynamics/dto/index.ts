@@ -18,6 +18,8 @@ export { BodyGeometryResultDto } from './geometry/body-geometry-result.dto';
 // ── Dimensionless numbers (full set) ──────────────────────────────────────────
 export { DimensionlessInputDto } from './dimensionless/dimensionless-input.dto';
 export { CondensationFilmInputDto } from './dimensionless/condensation-film-input.dto';
+export { PoolBoilingInputDto } from './dimensionless/pool-boiling-input.dto';
+export { FilmBoilingInputDto } from './dimensionless/film-boiling-input.dto';
 export { DimensionlessResultDto } from './dimensionless/dimensionless-result.dto';
 export { ResolvedDimensionlessPropsDto } from './dimensionless/resolved-dimensionless-props.dto';
 

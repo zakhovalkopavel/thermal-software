@@ -16,6 +16,9 @@ import { DiffusionService } from './services/diffusion.service';
 import { RadiationService } from './services/radiation.service';
 import { CompoundFluidPropsService } from './services/compound-fluid-props.service';
 import { CondensationFilmService } from './services/condensation-film.service';
+import { PoolBoilingFilmService } from './services/pool-boiling-film.service';
+import { FilmBoilingFilmService } from './services/film-boiling-film.service';
+import { DimensionlessPropsService } from './services/dimensionless-props.service';
 
 @Module({
   controllers: [
@@ -31,6 +34,9 @@ import { CondensationFilmService } from './services/condensation-film.service';
     TransportService,
     CompoundFluidPropsService,
     CondensationFilmService,
+    PoolBoilingFilmService,
+    FilmBoilingFilmService,
+    DimensionlessPropsService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,
@@ -44,6 +50,8 @@ import { CondensationFilmService } from './services/condensation-film.service';
     TransportService,
     CompoundFluidPropsService,
     CondensationFilmService,
+    PoolBoilingFilmService,
+    FilmBoilingFilmService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,

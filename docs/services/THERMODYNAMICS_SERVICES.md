@@ -22,6 +22,9 @@ ThermodynamicsModule
 ├── DimensionlessCalculationService ← orchestration: re/pr/gr/ra/Nu/HTC from flat fluid input
 ├── DimensionlessNumbersService   ← pure formulas: Re, Pr, Gr, Ra, Nu (correlations), HTC
 ├── CondensationFilmService       ← hybrid film props for condensation Nu (water auto + overrides)
+├── PoolBoilingFilmService        ← hybrid nucleate pool-boiling props (water auto + overrides)
+├── FilmBoilingFilmService        ← hybrid film-boiling props (water auto + overrides)
+├── DimensionlessPropsService     ← Re/Pr/Gr/Ra plus condensation / boiling film props
 ├── RadiationService              ← gas emissivity (Hottel–Mikheev), radiation HTC
 ├── AerodynamicsService           ← drag coefficient, terminal velocity
 ├── DiffusionService              ← binary D₁₂ (Chapman–Enskog / Poling form)
@@ -267,6 +270,18 @@ Horizontal tube, \(C = 0.729\)
 *[Incropera2011, p. 684, eq. 10.46]*
 Algorithm:
 [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
+
+**Nucleate `pool_boiling`:** `PoolBoilingFilmService` resolves water auto / overrides
+on the saturation line: saturated liquid at \(T_\mathrm{sat}\), vapour density at
+\(T_\mathrm{sat}\) and \(P\). Auto Nu is Rohsenow (`Incropera2011` 10.5). Optional:
+Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam water eq. (6) with the 1980
+kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2.
+Printed calculated HTC checkpoints: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
+Algorithm: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
+
+**Film boiling:** `FilmBoilingFilmService` evaluates vapour at \(T_\mathrm{film}\).
+Auto: Bromley cylinder \(C=0.62\), Bromley sphere \(C=0.67\), Isachenko vertical \(c=0.943\).
+Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
 
 ### Public methods
 

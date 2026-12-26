@@ -113,4 +113,70 @@ describe('htc › dimensionless-request', () => {
       condensation: { rho_l: 958, h_fg: 2.26e6 },
     });
   });
+
+  it('maps pool-boiling overrides for water nucleate boiling', () => {
+    const pool = geometry('pool_boiling');
+    const input = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'nucleate',
+        geometry: pool.key,
+        dims: {},
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 385, w_m_s: 0 },
+        poolBoiling: { ...DRAFT.poolBoiling, Csf: 0.013, Rp_um: 1 },
+        copperCylinder: true,
+        preferredCorrelation: 'rohsenow',
+      },
+      pool,
+    );
+    expect(input).toMatchObject({
+      geometry: 'pool_boiling',
+      compoundId: 'water',
+      phase: 'liquid',
+      T_fluid_K: 373.15,
+      T_surface_K: 385,
+      preferredCorrelation: 'rohsenow',
+      poolBoiling: { Csf: 0.013, Rp_um: 1, copperCylinder: true },
+    });
+  });
+
+  it('maps film-boiling geometry dimensions and wall temperature', () => {
+    const cylinder = geometry('film_boiling_horizontal_cylinder');
+    expect(() =>
+      toDimensionlessInput(
+        {
+          ...DRAFT,
+          regime: 'film',
+          geometry: cylinder.key,
+          dims: { a: 0.01 },
+          fluidMode: 'liquid',
+          liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+          values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: null, w_m_s: 0 },
+        },
+        cylinder,
+      ),
+    ).toThrow('Enter Wall temperature.');
+
+    const input = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'film',
+        geometry: cylinder.key,
+        dims: { a: 0.01 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 500, w_m_s: 0 },
+        filmBoiling: { ...DRAFT.filmBoiling, emissivity: 0.8 },
+      },
+      cylinder,
+    );
+    expect(input).toMatchObject({
+      geometry: 'film_boiling_horizontal_cylinder',
+      compoundId: 'water',
+      dimensions: { a: 0.01 },
+      filmBoiling: { emissivity: 0.8 },
+    });
+  });
 });

@@ -63,6 +63,18 @@ const CORRELATION_FAMILY_MAP: Readonly<Record<CorrelationFamily, ReadonlySet<Cor
     CorrelationName.MacGregorEmery,
     CorrelationName.MixedPowerSum,
   ]),
+  [CorrelationFamily.PoolBoiling]: new Set([
+    CorrelationName.Rohsenow,
+    CorrelationName.TolubinskyKobasko,
+    CorrelationName.Cooper,
+    CorrelationName.StephanAbdelsalam,
+    CorrelationName.GorenfloPool,
+  ]),
+  [CorrelationFamily.FilmBoiling]: new Set([
+    CorrelationName.BromleyFilmCylinder,
+    CorrelationName.BromleyFilmSphere,
+    CorrelationName.IsachenkoFilmVertical,
+  ]),
   [CorrelationFamily.Special]: new Set([
     CorrelationName.Gunn,
     CorrelationName.WakaoFunazkri,

@@ -15,6 +15,10 @@ import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
 import { CondensationFilmReynolds } from '../utils/condensation-film-reynolds';
 import { specialNu } from '../utils/nu-formulas/special.nu';
+import { BoilingGeometry } from '../utils/boiling-geometry';
+import { PoolBoilingCorrelations } from '../utils/pool-boiling-correlations';
+import { FilmBoilingCorrelations } from '../utils/film-boiling-correlations';
+import { FILM_BOILING } from '../constants/film-boiling.constants';
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 
 @Injectable()
@@ -121,8 +125,10 @@ export class DimensionlessNumbersService {
     const { geometry, dimensions = {}, preferredCorrelation, compareAll } = params;
 
     const { Re, Pr, Ra } = resolved;
-    const { lambda, condensationFilm } = resolved;
-    const L = ChannelGeometryHelper.characteristicLength(geometry, dimensions as GeometryDimsDto);
+    const { lambda, condensationFilm, poolBoiling, filmBoiling } = resolved;
+    const L = BoilingGeometry.characteristicLength(
+      geometry, dimensions as GeometryDimsDto, poolBoiling,
+    );
     const Re_delta = condensationFilm
       ? CondensationFilmReynolds.fromNusselt(
         specialNu.nusseltCondensation(condensationFilm, L, geometry),
@@ -161,7 +167,15 @@ export class DimensionlessNumbersService {
     const mainResult = allResults[selectedCorr]
       ?? CorrelationSelectorHelper.run(selectedCorr, resolved, params, regime);
     const Nu        = mainResult.Nu;
-    const h_W_m2K   = lambda && L > 0 ? this.htc(Nu, lambda, L) : undefined;
+    const boilingAlpha = poolBoiling
+      ? PoolBoilingCorrelations.alpha(selectedCorr, poolBoiling)
+      : filmBoiling
+        ? FilmBoilingCorrelations.alpha(selectedCorr, filmBoiling, L)
+        : undefined;
+    const h_W_m2K   = boilingAlpha ?? (lambda && L > 0 ? this.htc(Nu, lambda, L) : undefined);
+    const filmWarning = filmBoiling && filmBoiling.deltaT_K < FILM_BOILING.waterLeidenfrostExcess_K
+      ? `ΔT=${filmBoiling.deltaT_K.toFixed(1)} K is below the water Leidenfrost excess ${FILM_BOILING.waterLeidenfrostExcess_K} K`
+      : undefined;
 
     return {
       Nu, h_W_m2K,
@@ -170,8 +184,8 @@ export class DimensionlessNumbersService {
       preferredRequested: preferredCorrelation,
       preferredUsed,
       preferredRejectedReason,
-      warning: mainResult.warning,
-      rangeValid: mainResult.rangeValid,
+      warning: mainResult.warning ?? filmWarning,
+      rangeValid: filmWarning ? false : mainResult.rangeValid,
       allCorrelations: compareAll ? allResults : undefined,
     };
   }

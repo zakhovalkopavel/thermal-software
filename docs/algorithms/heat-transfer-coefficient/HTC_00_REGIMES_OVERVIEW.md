@@ -45,6 +45,8 @@ flowchart TD
 
 The switching boundaries are computed dynamically by [HTC_01_CRITICAL_FLUX.md](HTC_01_CRITICAL_FLUX.md). They must be evaluated **before** entering the regime coefficient calculation loop.
 
+The HTC calculator uses an explicit regime switch: convection, nucleate boiling (`pool_boiling`), film boiling (`film_boiling_*`), or condensation (`condensation_*`). Solution `/htc` offers convection and nucleate only.
+
 ### 2.1. Critical Threshold Definitions
 
 | Boundary | Symbol | Source | Description |
@@ -102,6 +104,7 @@ $$T(\vec{x}, \tau)$$
 | [HTC_01_CRITICAL_FLUX.md](HTC_01_CRITICAL_FLUX.md) | Critical Heat Flux (CHF) and Minimum Heat Flux (MHF): Zuber / Kutateladze saturated CHF, Kutateladze subcooling, Berenson q<sub>min</sub>, water Leidenfrost marker |
 | [HTC_02_FILM_BOILING.md](HTC_02_FILM_BOILING.md) | Film boiling regime: Bromley conductive film, radiation, Isachenko vertical \(c=0.943\) |
 | [HTC_03_NUCLEATE_BOILING.md](HTC_03_NUCLEATE_BOILING.md) | Nucleate boiling regime: Rohsenow and Tolubinsky–Kobasko; Labuntsov–Kutateladze slope \(\alpha \sim q^{2/3}\); Labuntsov \(\mathrm{Nu}_*\) (13.14) |
+| [HTC_03_ELECTROLYTE_POOL_BOILING.md](HTC_03_ELECTROLYTE_POOL_BOILING.md) | Optional Jamialahmadi 2004 electrolyte pool-boiling α; existence notes for the other boiling papers |
 | [HTC_04_FILM_CONDENSATION.md](HTC_04_FILM_CONDENSATION.md) | Film condensation Nusselt number: vertical plate, horizontal tube, wavy and turbulent film |
 | [HTC_05_TRANSIENT_NUCLEATE_DURATION.md](HTC_05_TRANSIENT_NUCLEATE_DURATION.md) | Kobasko duration τ<sub>nb</sub> of transient nucleate boiling |
 

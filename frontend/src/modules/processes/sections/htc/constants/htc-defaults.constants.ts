@@ -4,6 +4,7 @@ import type { VelocitySweepDraft } from '../types/velocity-sweep-draft.type';
 import { HTC_UI } from './htc-ui.constants';
 
 const DRAFT: HtcDraft = {
+  regime: 'convection',
   geometry: 'pipe_circular',
   dims: { a: 0.05 },
   fluidMode: 'mixture',
@@ -30,6 +31,18 @@ const DRAFT: HtcDraft = {
     lambda_l: null,
     Cp_l: null,
     h_fg: null,
+  },
+  poolBoiling: {
+    T_sat_K: null,
+    Csf: null,
+    Rp_um: null,
+    Ra_um: null,
+    alpha0_W_m2K: null,
+  },
+  copperCylinder: false,
+  filmBoiling: {
+    T_sat_K: null,
+    emissivity: null,
   },
   forceRegime: '',
   preferredCorrelation: '',

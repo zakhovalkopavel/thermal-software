@@ -2,6 +2,8 @@
 
 **Status:** Implemented (hybrid water auto + overrides)
 
+The HTC calculator Condensation regime uses `condensation_vertical_plate` and `condensation_horizontal_tube`. These correlations are not offered on solution `/htc`.
+
 **Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `VDI2010`
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
