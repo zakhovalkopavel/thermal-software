@@ -7,7 +7,8 @@ Related: [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](PAGE_SEGMENTATION_AND
 [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md),
 [`../DATASET_ORGANIZATION.md`](../DATASET_ORGANIZATION.md),
 [`../AUTHOR_CHECKPOINT_TESTS.md`](../AUTHOR_CHECKPOINT_TESTS.md),
-[`../scripts/OCR_POLICY.md`](../scripts/OCR_POLICY.md).
+[`../scripts/OCR_POLICY.md`](../scripts/OCR_POLICY.md),
+[`../scripts/HTC_FIGURE_READS.md`](../scripts/HTC_FIGURE_READS.md).
 
 ## 1. Goal
 
@@ -67,10 +68,9 @@ the stated series, on the page image.
   1979 Figs. 21.11, 22.1, and 21.19. Fig. 14.13 markers look filled.
 - Circulating boiling, tube boiling, barbotage, and a schematic boiling
   curve stay labelled as such. They are not free-pool nucleate tests.
-- `Borishanskii1959` is a different work. Borishansky 1958 and Nakoryakov
-  1984 have no `RefKey` yet. Add them to `shared/references/references.json`,
-  run `make references-generate` and `make references-check`, then cite the
-  key. Last index at the time of this plan is 175.
+- `Borishanskii1959` is a different work. Borishansky 1958 is
+  `KutateladzeBorishanskiy1958`. Nakoryakov 1984 is
+  `KutateladzeNakoryakov1984`.
 
 OCR: page map from pdftotext or Tesseract; final caption text from
 page-ocr, Chandra for Russian. Dataset numbers come from the page image.
@@ -91,7 +91,11 @@ Incropera cache rasters are 400 dpi. Other boiling caches named here are
    1979, Borishansky 1958, Nakoryakov 1984.
 4. For each figure: open the cache page, crop with axis labels, calibrate
    ticks, take marks, draw the overlay, accept or reject, write
-   `figure-reads.json`.
+   `figure-reads.json`. Marker plots may start from the generic reader in
+   `source_extract.diagrams.markers`, called through the HTC adapter in
+   [`../scripts/HTC_FIGURE_READS.md`](../scripts/HTC_FIGURE_READS.md). The
+   detector list stays under `tmp/reports/` until every stored mark has been
+   checked on the overlay.
 5. After the current pass, continue with the later sources on the checklist:
    Mikheev 1977, Isachenko and Osipova 1981, VDI 2010 H2, Incropera 2011,
    Jamialahmadi 2004, and the other boiling papers that plot \(q\) or \(h\).
@@ -123,6 +127,8 @@ Rejected automatic lists, do not store:
 | Tolubinsky 1980 Fig. 56 marker reads | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | water, \(p=0.4\,\mathrm{MPa}\), \(\Delta T_{\mathrm{нед}}=20\,\mathrm{K}\); three tube finishes |
 | Tolubinsky 1980 Fig. 57 marker reads | same file | helium, \(p=0.1\,\mathrm{MPa}\), \(q\) vs \(\Delta T_c\); \(R_z=1,5,10\,\mu\mathrm{m}\); 49 markers |
 | Tolubinsky 1980 Figs. 58–59 marker reads | same file | accepted markers and the station rows used by the current test |
+| Tolubinsky 1980 Fig. 63 marker reads | same file | alcohol \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); eight experimental series, 146 markers |
+| Tolubinsky 1980 Fig. 64 marker reads | same file | freon \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); six experimental series, 112 markers |
 | Printed nucleate HTC checkpoints | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | printed cells only; figure reads omitted |
 
 Fig. 57 is helium boiling at \(p = 0.1\,\mathrm{MPa}\) on the horizontally
@@ -135,6 +141,20 @@ saturation temperature. Fig. 58 varies bulk subcooling at
 \(0.1\,\mathrm{MPa}\). Fig. 59 holds \(\Delta T_{\mathrm{нед}} = 20\,\mathrm{K}\)
 and varies pressure. A calculator comparison recovers wall superheat as
 \(q/\alpha_{\mathrm{э}}\) and records the deviation as a figure read.
+
+Fig. 63 is alcohol boiling in the plotted coordinates \(Nu Pr^{-0.2}\) and
+\(K=q/r\rho_n w''\). Series 1–5 are ethanol, 6–7 methanol, and 8 butanol.
+The solid line is the calculated value by (V.24). The stored points are the
+experimental markers. The calculated line and the \(\pm 25\%\) dashes stay
+unread. Marks left of \(K=0.1\) or right of \(K=20\) are log-extrapolated
+from the nearest labelled ticks.
+
+Fig. 64 is freon boiling in the same plotted coordinates. Series 1 is
+freon-11, 2–4 freon-12, and 5–6 freon-22. The solid line is the calculated
+value by (V.24). The stored points are the experimental markers. The
+calculated line and the \(\pm 25\%\) dashes stay unread. Marks left of
+\(K=0.1\) or right of \(K=10\) are log-extrapolated from the nearest
+labelled ticks.
 
 ## 6. Done when
 

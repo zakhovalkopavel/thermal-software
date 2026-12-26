@@ -51,7 +51,7 @@ After editing `references.json`, run `make references-generate` and
 | File | Kind |
 |---|---|
 | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | Printed calculated nucleate HTC |
-| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 57, 58, and 59 figure reads |
+| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 57, 58, 59, 63, and 64 figure reads |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts` | Calculator comparison register |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-read-register.data.ts` | Figure-read comparison register |
 | `shared/processed/heat-treatment/quenchant-model-parameters/*.json` | Boiling / quench coefficients |
@@ -232,11 +232,11 @@ Resolve the Rini catalog / PDF author spelling before any new citation.
 ### 6.3 Figure reads still open
 
 The working list is the figure checklist. Stored so far: Tolubinsky Figs. 56,
-57, 58, and 59, and the printed nucleate checkpoints. Figs. 50 and 51 are
-skipped schematics. Still open: Tolubinsky 63–69; Kutateladze 1979 Figs. 21.1,
-21.10, 21.11, 22.1 and the caption rows; Borishansky 12-1–12-10; Nakoryakov
-14.x; later Mikheev, Isachenko, VDI H2, Incropera Fig. 10.4, Jamialahmadi and
-the other papers.
+57, 58, 59, 63, and 64, and the printed nucleate checkpoints. Figs. 50 and 51
+are skipped schematics. Still open: Tolubinsky 65–69 and 60–62; Kutateladze
+1979 Figs. 21.1, 21.10, 21.11, 22.1 and the caption rows; Borishansky
+12-1–12-10; Nakoryakov 14.x; later Mikheev, Isachenko, VDI H2, Incropera
+Fig. 10.4, Jamialahmadi and the other papers.
 
 The nucleate-boiling specs already read the shared JSON. Figure reads stay
 out of the checkpoint register.

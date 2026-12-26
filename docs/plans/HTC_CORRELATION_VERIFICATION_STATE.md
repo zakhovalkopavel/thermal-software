@@ -21,7 +21,7 @@ after the 2026-12-26 code-gap build. Tube condensation code uses \(C=0.729\).
 |---|---|---|
 | Formula proof | Page image or page-ocr of a local original prints the equation and coefficients | Session docs `HTC_00`–`HTC_05`, CH07 Appendices A–E |
 | Printed checkpoint | Number the source prints as its own calculated result, at printed inputs | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` |
-| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` (Figs. 56, 57, 58, 59) |
+| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` (Figs. 56, 57, 58, 59, 63, 64) |
 | Dataset number | Stored coefficient or \(k\), \(n\), \(\beta\) taken from a printed source | `shared/processed/heat-treatment/quenchant-model-parameters/` |
 | Code match | Implemented form equals the current documented form | `CorrelationName` and the Nu / boiling files |
 

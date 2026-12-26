@@ -78,6 +78,18 @@ Literature working copies, OCR dumps, and filename rules:
 
 ---
 
+## 📈 HTC figure reads
+
+### [HTC_FIGURE_READS.md](HTC_FIGURE_READS.md)
+**HTC adapter for boiling marker plots; generic reading is in source-extractor**
+- Reader: `source_extract.diagrams.markers` detects legend-shaped markers, scores isolation, and writes a review sheet
+- Adapter: `python/src/htc_figure_reads/` checks `RefKey` and keeps working files under the HTC report folder
+- Auto-keep is not overlay acceptance; a point is stored only after the mark sits on the drawn series
+- CLI: `python -m htc_figure_reads`
+- Output: working files in `tmp/reports/python/htc/figure-pipeline/`; never `shared/processed/heat-transfer/`
+
+---
+
 ## 🔬 Yaws 1999 Handbook
 
 ### [YAWS1999_PARSER_SPEC.md](YAWS1999_PARSER_SPEC.md)

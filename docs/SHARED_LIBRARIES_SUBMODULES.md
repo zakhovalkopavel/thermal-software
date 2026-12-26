@@ -16,6 +16,7 @@ flowchart TB
   subgraph adapters [thermal-software adapters]
     Yaws[yaws1999]
     Atlas[phase_diagrams Atlas NBS]
+    Htc[htc_figure_reads]
     PapersAd[future paper adapters]
   end
   subgraph extract [source-extract]
@@ -30,6 +31,7 @@ flowchart TB
   OCR[page-ocr]
   Yaws --> Tables
   Atlas --> Diagrams
+  Htc --> Diagrams
   PapersAd --> Papers
   extract --> OCR
 ```
@@ -49,7 +51,7 @@ One package with extract libraries **and** the single entry point (CLI / FastAPI
 | Subpackage | Role |
 | --- | --- |
 | `source_extract.tables` | Column schema, dataset/debug shape, export, verify, progress |
-| `source_extract.diagrams` | Figure/diagram CV (detect, trace, calibrate, overlay) |
+| `source_extract.diagrams` | Figure/diagram CV (detect, trace, calibrate, overlay, marker plots) |
 | `source_extract.papers` | Mixed papers (scaffold) |
 | `source_extract.pipeline` | `extract_and_save(ExtractRequest)` — high-level write path |
 | `source_extract.adapters` | `SourceAdapter` protocol + registry (entry points / `SE_ADAPTER_MODULES`) |
@@ -65,6 +67,7 @@ OCR stays in `page-ocr`; only `source-extract` depends on it. Host compose runs 
 | --- | --- |
 | `yaws1999/` (+ `adapter.py`) | `source_extract.tables`; SE registry stub for tables |
 | `phase_diagrams/` (+ `adapter.py`) | `source_extract.diagrams` for CV; Atlas/NBS/CLI/compounds stay host-side; SE commands delegate here |
+| `htc_figure_reads/` | `source_extract.diagrams.markers`; RefKey, HTC paths, and store refusal stay host-side |
 | future paper package | `source_extract.papers` / optionally `pipeline` |
 
 Production and image builds copy `vendor/*/src` into `/app/vendor/*/src` and set `PYTHONPATH` accordingly (`docker/python/Dockerfile`, `compose.production.yml`). Dev Compose still bind-mounts the vendor trees for live edits.

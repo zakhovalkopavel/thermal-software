@@ -29,8 +29,8 @@ figures already opened. Confirm every other printed page on the image.
 | 57 | 136 | `page-p136-300dpi.png` | helium \(q\) vs \(\Delta T_c\); \(p=0.1\) MPa; \(R_z=1,5,10\) μm | shared |
 | 58 | 150 | `page-p150-300dpi.png` | \(w''\), \(\alpha_э\), \(\alpha_р\) vs bulk subcooling; \(p=0.1\) MPa, \(q=0.47\) MW/m² | shared |
 | 59 | 150 | `page-p150-300dpi.png` | same series vs pressure; \(\Delta T_{нед}=20\) K | shared |
-| 63 | 157 | `page-p157-300dpi.png` | alcohol HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–8, calculated line (V.24), \(\pm 25\%\) | opened |
-| 64 | 158 | `page-p158-300dpi.png` | refrigerant HTC in generalized coordinates | caption |
+| 63 | 157 | `page-p157-300dpi.png` | alcohol HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–8 stored; calculated line (V.24) and \(\pm 25\%\) unread | shared |
+| 64 | 158 | `page-p158-300dpi.png` | refrigerant HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–6 stored; calculated line (V.24) and \(\pm 25\%\) unread | shared |
 | 65 | 159 | `page-p159-300dpi.png` | heavy hydrocarbon HTC, generalized | caption |
 | 66 | 160 | `page-p160-300dpi.png` | light hydrocarbon HTC, generalized | caption |
 | 67 | 161 | `page-p161-300dpi.png` | water HTC, generalized; saturated and subcooled | caption |
@@ -38,10 +38,12 @@ figures already opened. Confirm every other printed page on the image.
 | 69 | 163 | `page-p163-300dpi.png` | nitrogen HTC, generalized | caption |
 | 60–62 | 152–154 | matching `page-pNNN` | \(w''\) vs \(\Pi\); needed only if \(\alpha\) is recovered from \(w''\) | caption |
 
-Figs. 56, 57, 58, and 59 dataset:
+Figs. 56, 57, 58, 59, 63, and 64 dataset:
 `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json`.
-Fig. 57 stores 49 markers. Legend marks are omitted. The caption sits under
-Fig. 56.
+Fig. 57 stores 49 markers. Fig. 63 stores 146 experimental markers in eight
+series. Fig. 64 stores 112 experimental markers in six series. Legend marks
+are omitted. The Fig. 63 and Fig. 64 calculated lines and \(\pm 25\%\) dashes
+stay unread. The Fig. 57 caption sits under Fig. 56.
 Do not use the Chandra tables on `page-0150.txt`. Chandra `page-0136.txt`
 swapped the Fig. 56 and Fig. 57 captions; the page image is the source.
 
@@ -164,7 +166,7 @@ not an HTC plot. Kobasko Fig. 1 \(q_{cr1}\) is already
 ## Session checklist
 
 - [x] Specs read the shared JSON
-- [ ] Tolubinsky Figs. 57, 63–69; Figs. 50–51 skipped; Fig. 56 shared
+- [ ] Tolubinsky Figs. 65–69 and 60–62; Figs. 50–51 skipped; Figs. 56–59, 63, and 64 shared
 - [ ] Kutateladze 1979 Figs. 21.1, 21.10, 21.11, 22.1, then the caption rows
 - [ ] Borishansky 1958 Fig. 12-3, then 12-1, 12-2, 12-4 to 12-10
 - [ ] Nakoryakov 1984 Figs. 14.1, 14.2, 14.4, then the reprints

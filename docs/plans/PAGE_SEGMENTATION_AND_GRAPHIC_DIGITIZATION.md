@@ -1,6 +1,7 @@
 # Plan: page segmentation and universal graphic digitization
 
-Status: planned. Source-extractor is not changed by this plan.
+Status: planned. Marker-plot reading already lives in
+`source_extract.diagrams.markers`. The rest of this plan is still open.
 Related: [`SOURCE_EXTRACTOR_MIGRATION.md`](SOURCE_EXTRACTOR_MIGRATION.md),
 [`../scripts/OCR_POLICY.md`](../scripts/OCR_POLICY.md),
 [`../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md`](../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md),
@@ -28,6 +29,7 @@ command, or API.
 | Piece | Where it stands |
 |---|---|
 | Binary diagrams | Crop, frame, tick scale, stroke trace, anchors, fitted spans, review overlay, confirmed JSON. Construction: [`CURVE_CONSTRUCTION.md`](../algorithms/phase-diagrams/CURVE_CONSTRUCTION.md). |
+| Marker plots | Legend-template detection, axis calibration, working overlay, and review sheet in `source_extract.diagrams.markers`. Domain adapters add citation keys, paths, and store rules. |
 | Aqueous binary diagrams | Same binary extract and the same source-extractor review canvas. |
 | Ternary diagrams | Boundary curves stay polylines until the follow-up already named in the source-extractor plan. |
 | Page OCR | `page-ocr`: Surya by default, Chandra for Russian. Final dataset text comes from those engines. |
