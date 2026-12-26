@@ -28,7 +28,7 @@
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
 | **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: digitised curves, D11 verification |
-| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm writes `systems/<system>.json` with curve fits). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
+| **Source-extractor (SE)** | ~88% | Phases 0–5 + review port; §12 cutover still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md). Next: page segmentation and universal graphic digitization, plan only — [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](../plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) |
 
 ---
 
@@ -405,7 +405,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\).
-- [x] **Condensation Nu (hybrid film)** — plate Eq. 10.32, tube Eq. 10.46 C = 0.729, wavy 10.39 / Labuntsov 10.40; `chen_condensation` retired; water auto + overrides. Docs: `HTC_04_FILM_CONDENSATION.md`.
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; saturation-line \(\rho_v\) and Stephan kJ \(X_3,X_4\); film-boiling Bromley / Isachenko; calculator regime switch; printed nucleate HTC checkpoints. Docs: `HTC_02`–`HTC_04`.
 
 ### Medium priority
 
@@ -487,7 +487,7 @@ Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`]
 - ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
 - ❌ CCT; inverse HTC; original high-T Pitzer papers (U1)
 - ✅ A1 Conde ρ/σ plus SLE/VLE for LiCl/CaCl₂; Zemaitis γ± + 1–1 a_w/boiling via compound-data → solution-data (D10)
-- ✅ Solutions API: Conde SLE for LiCl/CaCl₂, diagram boiling/freeze-out/saturation, window refusals, MgCl₂ freeze-out refused until the ice limb is repaired while γ± still runs above the ice axis, °C/K form unit with matching result and plot temperatures, property sweeps (calculated grid + measured points with ref tooltip), solution HTC (β from density, `STANDARD_GRAVITY_M_S2`), Tolubinsky α and Kobasko duration — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md)
+- ✅ Solutions API: Conde SLE for LiCl/CaCl₂, diagram boiling/freeze-out/saturation, window refusals, MgCl₂ freeze-out refused until the ice limb is repaired while γ± still runs above the ice axis, °C/K form unit with matching result and plot temperatures, property sweeps (calculated grid + measured points with ref tooltip), solution HTC (β from density, `STANDARD_GRAVITY_M_S2`), Tolubinsky α, Jamialahmadi 2004 electrolyte α, and Kobasko duration — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md), [`HTC_03_ELECTROLYTE_POOL_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_ELECTROLYTE_POOL_BOILING.md)
 - ✅ B1/B2 boiling-window constants → `quenchant-model-parameter` (nucleate exponent + water (4-11), CHF `k` + water `q_cr1`, film β/Bromley/radiation-cessation, Labuntsov `β_*`); G6/D7 closed; U9 originals still open
 - ✅ B7 Fig.1 → `q_cr1_concentration`; B8 Table V → `ms_carbon`; G7/D8 closed. HTC docs recover Tolubinsky–Kobasko α from Nu; duration τ_nb is `HTC_05_TRANSIENT_NUCLEATE_DURATION.md`; name and sources sit before each formula, first-source index after
 - ✅ Zemaitis OCR/datasets + runtime via compound-data → `solution-data/`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md), [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md))
