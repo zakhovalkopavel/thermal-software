@@ -13,7 +13,7 @@ present. Chandra invented graph tables are not dataset numbers.
 
 | File | Role |
 |---|---|
-| `shared/references/references.json` | Single literature source. 175 keys; last index 175 `PeyghambarzadehHatamiEbrahimi2014` |
+| `shared/references/references.json` | Single literature source. 179 keys; last index 179 `Gelperin1981` |
 | `backend/src/common/thermal/enum/ref-key.enum.ts` | Generated TypeScript `RefKey` |
 | `backend/src/common/thermal/dto/ref-key.dto.ts` | Generated `REFERENCES_META` |
 | `python/src/references/ref_key.py` | Generated Python `RefKey` |
@@ -51,7 +51,7 @@ After editing `references.json`, run `make references-generate` and
 | File | Kind |
 |---|---|
 | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | Printed calculated nucleate HTC |
-| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 58, and 59 figure reads |
+| `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 57, 58, and 59 figure reads |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts` | Calculator comparison register |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-read-register.data.ts` | Figure-read comparison register |
 | `shared/processed/heat-treatment/quenchant-model-parameters/*.json` | Boiling / quench coefficients |
@@ -136,9 +136,9 @@ Python-container reports land in host `tmp/reports/python`, which is
 | `rini-chen-lou-2001` | surya | 20 | catalog `RiniChenChow2001` | PDF authors print Lou; catalog key prints Chow. Summary ref `RiniChenLou2001` is absent from the catalog |
 | `mikheev-1977` | chandra | 45 | `Mikheev1977` | Selected handbook pages |
 | `isachenko-osipova-1981` | chandra | 50 | `IsachenkoHeatTransfer` | Selected PDF pages 185–192 and later boiling pages; not the whole book |
-| `kutateladze-borishanskiy-1958` | chandra | 94 | summary `KutateladzeBorishanskiy1958` | No catalog key. `Borishanskii1959` is a different work |
-| `gelperin-1981` | chandra | 50 | summary `Gelperin1981` | No catalog key. Pages 141–190 |
-| `gogonin-2023` | surya | 213 | summary `Gogonin2023` | No catalog key. HTC_04 cites Gogonin only through VDI J1 |
+| `kutateladze-borishanskiy-1958` | chandra | 94 | `KutateladzeBorishanskiy1958` | `Borishanskii1959` is a different work |
+| `gelperin-1981` | chandra | 50 | `Gelperin1981` | Pages 141–190 |
+| `gogonin-2023` | surya | 213 | `Gogonin2023` | HTC_04 cites Gogonin only through VDI J1 |
 | `rohsenow-hartnett-cho-1998` | surya dumps | no `summary.json` | no `RefKey` | 138 page texts, `page-0191`–`page-0328` |
 
 ### 4.2 `tmp/sources/thermal-exchange/boiling/OCR/`
@@ -147,7 +147,7 @@ Python-container reports land in host `tmp/reports/python`, which is
 |---|---|---|---|---|
 | `tobulinsky-1980` | chandra | 316 | `Tolubinsky1980` | Folder spelling keeps the historical `tobulinsky` |
 | `kutateladze-1979` | chandra | 44 | `Kutateladze1979` | Selected boiling pages; cache page = printed page + 1 on opened figures |
-| `kutateladze-nakoryakov-1984` | chandra | 43 | summary `KutateladzeNakoryakov1984` | No catalog key. Summary paths still point at `/app/reports/thermal-exchange/...` |
+| `kutateladze-nakoryakov-1984` | chandra | 43 | `KutateladzeNakoryakov1984` | Summary paths still point at `/app/reports/thermal-exchange/...` |
 | `mikheev-1977` | surya | 8 | `Mikheev1977` | Older boiling-chapter dump; handbook Chandra dump is the later source |
 
 `OCR-compare/{surya,chandra,mineru,qwen}/mikheev-1977/summary.json` are engine
@@ -206,12 +206,11 @@ Wakao paper is not in the two HTC pools above.
 
 ### 6.1 Catalog gaps
 
-Add these only through `references.json` and `make references-generate`:
+Catalog keys `KutateladzeBorishanskiy1958`, `KutateladzeNakoryakov1984`,
+`Gogonin2023`, and `Gelperin1981` were added on 2026-12-26.
 
-- Kutateladze–Borishansky 1958
-- Kutateladze–Nakoryakov 1984
-- Gogonin 2023
-- Gelperin 1981
+Still unregistered:
+
 - Rohsenow–Hartnett–Cho 1998, if that handbook becomes a cited formula source
 
 Resolve the Rini catalog / PDF author spelling before any new citation.
@@ -232,11 +231,12 @@ Resolve the Rini catalog / PDF author spelling before any new citation.
 
 ### 6.3 Figure reads still open
 
-The working list is the figure checklist. Stored so far: Tolubinsky Figs. 58–59
-and the printed nucleate checkpoints. Still open: Tolubinsky 50, 51, 56, 57,
-63–69; Kutateladze 1979 Figs. 21.1, 21.10, 21.11, 22.1 and the caption rows;
-Borishansky 12-1–12-10; Nakoryakov 14.x; later Mikheev, Isachenko, VDI H2,
-Incropera Fig. 10.4, Jamialahmadi and the other papers.
+The working list is the figure checklist. Stored so far: Tolubinsky Figs. 56,
+57, 58, and 59, and the printed nucleate checkpoints. Figs. 50 and 51 are
+skipped schematics. Still open: Tolubinsky 63–69; Kutateladze 1979 Figs. 21.1,
+21.10, 21.11, 22.1 and the caption rows; Borishansky 12-1–12-10; Nakoryakov
+14.x; later Mikheev, Isachenko, VDI H2, Incropera Fig. 10.4, Jamialahmadi and
+the other papers.
 
 The nucleate-boiling specs already read the shared JSON. Figure reads stay
 out of the checkpoint register.
@@ -248,11 +248,11 @@ Borishanskii 1959, Wen–Yu 1966, Yang–Maas 1994, Kovalev 2001, Dorfman 1963,
 Bjorklund–Kays 1959, Owen 1952, Yuge 1960, Webb–Eckert–Goldstein 1971, and a
 page that prints Labuntsov \(l_*\) / \(w_*\).
 
-### 6.5 Code and dataset rests that belong in the build plan
+### 6.5 Code and dataset rests after the build
 
-- Coefficient and Auto-default gaps in the verification inventory. Specs already read the shared JSON
-- Stephan classes and Gorenflo non-water. Hamilton, CHF calculator, and Labuntsov nucleate stay deferred in the build plan
-- CHECKLIST PHASE 6 boxes brought back in line with code, without treating a checked box as formula proof
+- Specs already read the shared JSON
+- Hamilton, CHF calculator, Labuntsov nucleate, Sandall, and annulus / coil zones stay deferred
+- CHECKLIST PHASE 6 boxes mark code presence. A checked box is not formula proof
 - `heat-treatment/index.json` still has empty `quench-htc-profile` entries
 
 Source-extractor remains deferred. Figure digitization continues on the

@@ -11,10 +11,9 @@ and they still list Mikheev, Petukhov, Gunn, Labuntsov nucleate, and Isachenko
 vertical film as removed from docs. Later passes restored those docs, and code
 `mikheev` now uses the printed \(0.021\).
 
-`docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 boxes are stale: most
-geometry rows stay unchecked while the API already implements them.
-`CONDENSATION_HORIZONTAL_TUBE` is checked as \(C=0.729\) while code still uses
-\(0.725\). `POOL_BOILING` stays unchecked.
+`docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 boxes mark code presence
+after the 2026-12-26 code-gap build. Tube condensation code uses \(C=0.729\).
+`FLUIDIZED_BED`, rotating Auto, ellipse Auto, and cone Auto stay refused.
 
 ## 1. What counts as verified
 
@@ -22,7 +21,7 @@ geometry rows stay unchecked while the API already implements them.
 |---|---|---|
 | Formula proof | Page image or page-ocr of a local original prints the equation and coefficients | Session docs `HTC_00`–`HTC_05`, CH07 Appendices A–E |
 | Printed checkpoint | Number the source prints as its own calculated result, at printed inputs | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` |
-| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` (Figs. 56, 58, 59) |
+| Figure read | Marker or curve read, `confidence: figure-read` | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` (Figs. 56, 57, 58, 59) |
 | Dataset number | Stored coefficient or \(k\), \(n\), \(\beta\) taken from a printed source | `shared/processed/heat-treatment/quenchant-model-parameters/` |
 | Code match | Implemented form equals the current documented form | `CorrelationName` and the Nu / boiling files |
 
@@ -44,11 +43,11 @@ Chandra graph tables and unverified automatic mark lists are not dataset numbers
 | HTC_05 \(\tau_{nb}\) | Documented. Solution path already evaluates Kobasko duration |
 | Labuntsov nucleate Nu (13.14) | Documented in HTC_03. No `CorrelationName` |
 | Hamilton micro-fin eq. (6) | Documented in HTC_03. No backend thermodynamics method |
-| VDI G9 packed-bed default | Documented. Code Auto is `gunn` / `wakao_funazkri` |
-| VDI G3 coil default | Documented. Code Auto is `seban_mclaughlin` |
-| `FLUIDIZED_BED` | Geometry enum exists. Selector has no case; default falls through to Gnielinski |
+| VDI G9 packed-bed default | Documented. Code Auto is `vdi_g9_packed_bed` |
+| VDI G3 coil default | Documented. Code Auto is `vdi_g3_coil` |
+| `FLUIDIZED_BED` | Geometry enum exists. Auto refuses |
 
-`CorrelationName` has 65 members, including retired `chen_condensation`.
+`CorrelationName` has 68 members, including retired `chen_condensation` and the new G1 / G3 / G9 keys.
 
 ## 3. Printed nucleate HTC checkpoints
 
@@ -64,12 +63,13 @@ Specs read the shared JSON. Calculator registers stay in the backend:
 | `Mikheev1977` Example 4-1, p. 137, eq. (4-11) | water, \(q=1.5\times 10^6\): \(\alpha=7.05\times 10^4\) at 10 bar, \(1.86\times 10^5\) at 100 bar | `deviation`. Auto Rohsenow at the printed \(\Delta t\). \(\Delta\alpha\) \(257807\) and \(95397\,\mathrm{W/(m^2 K)}\) |
 | `VDI2010` Example 1, p. 776 | water, 100 bar: \(\alpha_1=15.77\), \(\alpha_2=70.0\,\mathrm{kW/m^2 K}\) | `deviation`. Gorenflo. \(\Delta\alpha\) \(125.47\) and \(559.08\,\mathrm{W/(m^2 K)}\) |
 | `VDI2010` Table 1, p. 768 | water \(\alpha_{0,\mathrm{calc}}=4.13\,\mathrm{kW/m^2 K}\) from printed \(P_f=1.268\) | `checked` for eq. (8). Calculator uses Table 1 \(\alpha_{0,\mathrm{exp}}=5.60\) |
-| `VDI2010` Example 2, p. 777 | R22 calculated \(\alpha\) steps | `input-not-printed`. Current Gorenflo uses water exponents; R22 auto properties are not filled |
+| `VDI2010` Example 2, p. 777 | R22 calculated \(\alpha\) steps | `input-not-printed`. Other-fluid Gorenflo \(n\) and \(F(p^*)\) evaluate; R22 auto properties are not filled |
 | `KobaskoHtFundamentals` Table 7, p. 12 | water salt solution; table label “water solution”; Tolubinsky 152248 / 193929 / 224989 / 271273 | `input-not-printed`. Salt, concentration, \(T_s\), \(W''\), and properties are not printed |
 
 Incropera Example 10.1 prints Rohsenow \(q''_s=836\,\mathrm{kW/m^2}\), not \(h\).
 Jamialahmadi 2004 prints figures, not a calculated \(\alpha\) table.
 
+Tolubinsky Fig. 57 is a helium figure read of \(q\) versus wall superheat.
 Tolubinsky Figs. 58–59 are figure reads of subcooled circulating boiling.
 They stay out of the checkpoint register.
 
@@ -85,8 +85,8 @@ that repair are in `tmp/reports/htc/tolubinsky-stephan-saturation-update.md`.
 | Rohsenow `Incropera2011` (10.5), Table 10.1 water \(C_{s,f}=0.0128\), \(n=1\) | HTC_03 | `rohsenow`, Auto of `pool_boiling` | Formula proven. Mikheev Example 4-1 is a different printed correlation; recorded deviation |
 | Tolubinsky–Kobasko \(Nu=75 K^{0.7}Pr^{-0.2}\) | HTC_03 | `tolubinsky_kobasko` | Formula proven on `Tolubinsky1980` p. 148. Kobasko Table 7 stored; calculator comparison blocked by missing inputs |
 | Cooper (8) | HTC_03 | `cooper` | Formula proven on `Cooper1984` p. 790. No printed calculated-\(\alpha\) checkpoint stored |
-| Stephan–Abdelsalam water (6); docs also print (7)–(10) | HTC_03 | `stephan_abdelsalam` evaluates water (6) only | Water form proven. Other fluid classes are documented and not implemented |
-| Gorenflo VDI H2 (5)–(9c) | HTC_03 | `gorenflo_pool`, water exponents, water \(\alpha_0\) default \(5600\) | Formula proven. Example 1 recorded deviation. Example 2 `input-not-printed` |
+| Stephan–Abdelsalam (6)–(10) | HTC_03 | `stephan_abdelsalam` dispatches by `stephanClass` | Formula proven. Water Auto stays (6) |
+| Gorenflo VDI H2 (5)–(9c) | HTC_03 | `gorenflo_pool`, water and other-fluid \(n\) / \(F(p^*)\), \(F_W\) (9c) | Formula proven. Example 1 recorded deviation. Example 2 `input-not-printed` |
 | Hamilton micro-fin (6) | HTC_03 | absent | Formula proven on the paper p. 10. Not on `pool_boiling` |
 | Jamialahmadi (41) | HTC_03 electrolyte | solution `/htc` | Formula proven. Paper prints figures, not a calculated-\(\alpha\) table. Specs cover the solution path |
 | Labuntsov (13.13)–(13.14) | HTC_03 | absent | Coefficients proven on Isachenko p. 266. \(l_*\) / \(w_*\) expansions still open |
@@ -95,7 +95,7 @@ that repair are in `tmp/reports/htc/tolubinsky-stephan-saturation-update.md`.
 | Isachenko vertical film (13.26), \(c=0.943\) | HTC_02 | `isachenko_film_vertical` | Coefficient proven. Printed radical has no \(r\) |
 | CHF \(k=0.14\), Zuber \(\pi/24\), \(q_{\min}\) \(C=0.09\), water \(\Delta T_{e,D}\approx 120^\circ\mathrm{C}\) | HTC_01 | no thermodynamics calculator; JSON datasets exist | Dataset numbers proven against local OCR |
 | Nusselt plate \(0.943\); wavy Kutateladze (10.39); Labuntsov condensation (10.40); wave-free (10.38) | HTC_04 | implemented | 2026-12-23 OCR KEEP |
-| Nusselt tube | HTC_04 and CHECKLIST \(C=0.729\) | `CONDENSATION.nusseltTubeCoeff = 0.725` | Docs proven. Code open |
+| Nusselt tube | HTC_04 and CHECKLIST \(C=0.729\) | `CONDENSATION.nusseltTubeCoeff = 0.729` | Docs proven. Code matches |
 | Nusselt sphere \(C=0.826\) | HTC_04 | no sphere condensation geometry | Docs only |
 | VDI J1 p. 907 (16)–(19) | HTC_04 optional | absent | Documented restatement |
 | `chen_condensation` | retired | throws | Keep retired |
@@ -106,53 +106,48 @@ Stephan simplified \(\alpha=c\dot{q}^n\) eqs. (11)–(14) stay unadopted: they n
 
 Re-read on 2026-12-26. Auto means the selector default for that geometry.
 
-### 5.1 Documented form differs from code
+### 5.1 Documented form and live code after the 2026-12-26 build
 
 | Item | Docs now | Code now | Auto? |
 |---|---|---|---|
-| `sphere_ranz_marshall` | \(2+0.6\,\mathrm{Re}^{1/2}\mathrm{Pr}^{1/3}\) | prefactor \(0.4\) | yes, `SPHERE_FORCED` unless `isDiffusion` |
-| `mills` | Hausen `Incropera2011` (8.57): \(0.0668\) / \(0.04\) | \(0.065\) / \(0.4\) | yes, laminar pipe |
-| `whitaker_pipe` | Eq. (22), \(\mathrm{Pr}^{0.42}\) | \(\mathrm{Pr}^{1/3}\), comment still Eq. (1) | no |
-| `whitaker_flat_plate` | plate Eqs. (23)–(29) | cylinder coefficients, comment Eq. (5) | no |
-| `whitaker_tube_bank` | staggered (58)/(59); inline fails | Zukauskas-like power law, comment Eq. (12) | no |
-| `whitaker_packed_bed` | (54) with no viscosity term; \(\mathrm{Re}\) from (51) | viscosity \(0.25\), comment Eq. (17) | no |
-| `zukauskas` | (7.58)–(7.59), Tables 7.5–7.6, \(\mathrm{Pr}/\mathrm{Pr}_s\) | no \(C_2\), no \(\mathrm{Pr}/\mathrm{Pr}_s\); mid-band \(C_1,m\) differ | yes, tube banks |
-| `nusselt_condensation` tube | \(C=0.729\) | \(C=0.725\) | yes, horizontal tube |
-| `mcadams_hot_down` | (9.32) \(0.52\,\mathrm{Ra}^{1/5}\) | \(0.27\,\mathrm{Ra}^{1/4}\) | yes, hot-down plate |
-| `petukhov` | preferred (48) with \(K_1,K_2\); (49) \(\xi=(1.82\log\mathrm{Re}-1.64)^{-2}\); (50) simplified | (50) form; friction \(0.79\ln\mathrm{Re}\) | no |
-| `gnielinski_v2` | Churchill (18) with \(0.27\varepsilon/D\) | smooth-pipe Churchill A-term; \(\mathrm{Re}<3000\) returns \(3.66\) | no |
-| `gnielinski` | Incropera (8.21) \(f=(0.790\ln\mathrm{Re}-1.64)^{-2}\) | \(0.79\) | yes, turbulent pipe |
-| `isachenko_roughness` | Gomelauri (8.20) is the documented rough-pipe Nu | \(0.023\mathrm{Re}^{0.8}\mathrm{Pr}^{0.4}(1+1.77 e/D)\) | no |
-| `martin_jet_single` | VDI G10 (6), printed p. 746 | Martin 1977 \(\mathrm{Re}^{0.5}\) form; comment VDI G8 | yes, single jet |
-| `martin_jet_array` | VDI G10 (8), \(\mathrm{Re}^{2/3}\) | Martin 1977 \(\mathrm{Re}^{0.5}\) form; comment VDI G8 | yes, jet array |
-| `elliptical_cylinder_owen` | Incropera (7.52) and Table 7.3 | Owen stub \(0.228\,\mathrm{Re}^{0.731}\) | yes, ellipse |
-| `seban_mclaughlin` | VDI G3 is the coil default; Seban stays the live key | Seban–McLaughlin | yes, `HELICAL_COIL` |
-| packed-bed default | VDI G9 | Auto `gunn` inside Gunn’s \(\mathrm{Re}\) and \(\varepsilon\) window, else `wakao_funazkri` | yes |
-| `dorfman_disk` | omitted; Incropera Problem 6.16 is \(h=C\) | Dorfman \(0.36\) / \(0.0195\) | yes, rotating disk |
-| `bjorklund_kays` | omitted; Incropera Problem 9.62 is \(0.133\,\mathrm{Re}_D^{2/3}\mathrm{Pr}^{1/3}\) | Bjorklund \(0.386(\mathrm{Ta}\,\mathrm{Pr})^{0.5}\) | yes, rotating cylinder |
+| `sphere_ranz_marshall` | \(2+0.6\,\mathrm{Re}^{1/2}\mathrm{Pr}^{1/3}\) | prefactor \(0.6\) | yes, `SPHERE_FORCED` unless `isDiffusion` |
+| `mills` | Hausen (8.57): \(0.0668\) / \(0.04\) | matches | yes, laminar pipe |
+| `whitaker_pipe` | Eq. (22), \(\mathrm{Pr}^{0.42}\) | matches | no |
+| `whitaker_flat_plate` | plate Eqs. (23)–(29) | matches | no |
+| `whitaker_tube_bank` | staggered (58)/(59); inline refuses | matches | no |
+| `whitaker_packed_bed` | (54); packed \(\mathrm{Re}\) from (51) | matches | no |
+| `zukauskas` | (7.58)–(7.59), Tables 7.5–7.6, \(\mathrm{Pr}/\mathrm{Pr}_s\) | matches; missing \(\mathrm{Pr}_s\) refuses | yes, tube banks |
+| `nusselt_condensation` tube | \(C=0.729\) | matches | yes, horizontal tube |
+| `mcadams_hot_down` | (9.32) \(0.52\,\mathrm{Ra}^{1/5}\) | matches | yes, hot-down plate |
+| `petukhov` | (48) with \(K_1,K_2\); (49) \(\xi=(1.82\log_{10}\mathrm{Re}-1.64)^{-2}\) | matches | no |
+| `gnielinski_v2` | Churchill Darcy with roughness | matches | no |
+| `gnielinski` | (8.21) \(f=(0.790\ln\mathrm{Re}-1.64)^{-2}\) | matches | yes, turbulent pipe |
+| `isachenko_roughness` | Gomelauri (8.20) | matches; missing \(s/\delta\) refuses | no |
+| `martin_jet_single` | VDI G10 (6), \(F(\mathrm{Re})\) | matches; reads `d_jet` | yes, single jet |
+| `martin_jet_array` | VDI G10 (8), \(\mathrm{Re}^{2/3}\) | matches; reads `d_jet` | yes, jet array |
+| `elliptical_cylinder_owen` | Incropera (7.52) and Table 7.3 | Owen stub remains; Auto refuses | Auto refused |
+| `seban_mclaughlin` | preferred coil key | unchanged | no |
+| `vdi_g3_coil` | VDI G3 | matches; missing \(T_\mathrm{surface}\) refuses | yes, `HELICAL_COIL` |
+| packed-bed default | VDI G9 | `vdi_g9_packed_bed`; missing \(\varepsilon\) refuses | yes |
+| `dorfman_disk` | omitted; Problem 6.16 is \(h=C\) | Dorfman remains; Auto refuses | Auto refused |
+| `bjorklund_kays` | omitted; Problem 9.62 is \(0.133\,\mathrm{Re}_D^{2/3}\mathrm{Pr}^{1/3}\) | Bjorklund remains; Auto refuses | Auto refused |
 
-Zukauskas mid-band details from the 2026-12-23 audit, still matching current
-`NuCoefficients.zukauskasCoeffs`:
-
-- \(100\le\mathrm{Re}<1000\): code uses \(0.27\) / \(0.35(S_T/S_L)^{0.2}\). Incropera says approximate as a single cylinder.
-- Aligned \(10^3\)–\(2\cdot 10^5\): code \(C_1=0.21\), \(m=0.70\). Incropera \(0.27\), \(0.63\) for \(S_T/S_L>0.7\).
-- Staggered \(10^3\)–\(2\cdot 10^5\): code always \(C_1=0.40\). Incropera \(0.35(S_T/S_L)^{1/5}\) if \(S_T/S_L<2\), else \(0.40\), and \(m=0.60\).
+Zukauskas now uses Tables 7.5–7.6, \(C_2\) from Table 7.6, \(\mathrm{Re}_{\max}\),
+and \((\mathrm{Pr}/\mathrm{Pr}_s)^{1/4}\) with exponent \(0.36\) for water heating.
 
 ### 5.2 Live code whose documented formula was left omitted
 
 | Key | Code form | Why it is still a gap |
 |---|---|---|
-| `transitional` | \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) | No local source. Selector uses it for \(2300\le\mathrm{Re}<3000\) |
-| `sphere_diffusion` | \(2+0.17\,\mathrm{Re}^{2/3}\) | \(\mathrm{Pr}=0.7\) special case. `isDiffusion` makes it the sphere Auto |
-| `webb_eckert_goldstein` | Blasius + Colburn, \(1.77 e/D\) | Named original not in the local pool. Auto of corrugated / ribbed |
-| `cone_yuge` | \(0.58\,\mathrm{Re}^{0.5}\mathrm{Pr}^{1/3}\) | Cone Nu still unsourced. Auto of `CONE_CROSSFLOW` |
-| `isachenko_roughness` | see §5.1 | Key remains; documented replacement is Gomelauri (8.20) |
+| `transitional` | G1 interpolation on the preferred key; the unsourced \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) body stays unused | Preferred key evaluates G1 |
+| `sphere_diffusion` | \(2+0.17\,\mathrm{Re}^{2/3}\) | \(\mathrm{Pr}=0.7\) special case. Preferred key still evaluates |
+| `webb_eckert_goldstein` | Blasius + Colburn, \(1.77 e/D\) | Named original not in the local pool. Preferred key |
+| `cone_yuge` | \(0.58\,\mathrm{Re}^{0.5}\mathrm{Pr}^{1/3}\) | Cone Nu still unsourced. Preferred key |
 
 ### 5.3 Documented and implemented, coefficient match already recorded
 
-These were OCR KEEP on 2026-12-23, or restored later, and this inventory did not
-find a later coefficient change. A build plan still re-reads the current method
-before patching:
+These were OCR KEEP on 2026-12-23, or restored later. The 2026-12-26 build
+re-read the methods it patched:
 
 `fully_developed_uniform_T`, `fully_developed_uniform_q`, `dittus_boelter`,
 `sieder_tate_laminar`, `sieder_tate_turbulent`, `mikheev` (\(0.021\), \(\varepsilon_l\)
@@ -162,31 +157,29 @@ from Table 3-1), `flat_plate_laminar`, `flat_plate_turbulent`, `flat_plate_mixed
 `morgan`, `churchill_chu_horizontal`, `mcadams_hot_up` (formula; citation §9.6.2),
 `churchill_inclined`, `churchill_sphere_natural`, `hollands` as the \(\tau=0\) limit,
 `globe_dropkin`, `gunn` (4.2) coefficients, `wakao_funazkri`, plate condensation
-family, `rohsenow`, `tolubinsky_kobasko`, `cooper`, water Stephan (6), water
-Gorenflo, Bromley, Isachenko vertical film.
+family, `rohsenow`, `tolubinsky_kobasko`, `cooper`, Stephan (6)–(10),
+water and other-fluid Gorenflo, Bromley, Isachenko vertical film.
 
-Open wiring notes that are not coefficient mismatches:
+Wiring after the build:
 
-- `raithby_hollands_cylinders` / `_spheres`: kernel matches; \(L_c\) / \(L_s\) of (9.60) / (9.63) not built from radii.
-- `macgregor_emery`: coefficients match; prior audit flagged \(H/L=b/a\) versus docs \(b/c\).
-- `mixed_power_sum`: blending \(n=3\) matches (9.64); code uses Dittus–Boelter for \(\mathrm{Nu}_F\) and omits the opposing-flow minus branch.
-- Martin methods take caller \(D\) and do not read a `d_jet` dimension.
-- Code comments still carry older Incropera section labels (§9.7 / §9.9 / §7.4 / §7.5). Docs already use the 7th-edition map.
-- Gorenflo constants include `otherN0` / `otherNSlope` / `otherNPExponent`; `gorenflo()` uses the water set.
+- `raithby_hollands_cylinders` / `_spheres`: \(L_c\) / \(L_s\) of (9.60) / (9.63) built from radii.
+- `macgregor_emery`: live API \(H/L=b/a\).
+- `mixed_power_sum`: \(\mathrm{Nu}_F\) from Auto pipe/plate; `opposingFlow` selects the minus branch.
+- G10 reads `d_jet`.
+- Gorenflo other fluids use the `other*` constants.
 
-### 5.4 Documented, no `CorrelationName` or no calculator
+### 5.4 Documented, still outside this build
 
-| Item | Next-plan question |
+| Item | State |
 |---|---|
-| CHF / MHF / Leidenfrost | Implement HTC_01, or keep the documented calculator switch |
+| CHF / MHF / Leidenfrost | Documented calculator switch |
 | Labuntsov nucleate Nu | Need printed \(l_*\) / \(w_*\) before a method |
 | Hamilton micro-fin | Separate flow-boiling geometry |
-| Stephan (7)–(10) | Fluid-class dispatch |
-| Gorenflo non-water | Uses the `other*` constants and a printed \(\alpha_0\) |
-| VDI G9, G3, G1 interpolation, Sandall (6), Gomelauri (8.20), Isachenko annulus (8.16) and coil zones | Docs restored; code Auto still the older keys |
-| Incropera Table 7.3, Problems 6.16 / 6.17 / 9.62 | Replace Owen, Dorfman, Bjorklund defaults |
+| Sandall (6) | Preferred second method |
+| Isachenko annulus (8.16) and coil zones | Docs only |
+| Incropera Table 7.3, Problems 6.16 / 6.17 / 9.62 | Auto refuses ellipse and rotating geometries |
 | VDI J1 condensation | Optional second method |
-| `FLUIDIZED_BED` | Selector case and M5 / Molerus–Wirth |
+| `FLUIDIZED_BED` | Auto refuses |
 
 ## 6. Still unproven, and not in current docs
 
@@ -215,7 +208,7 @@ named `CorrelationName` keys is listed in §5.2 or §5.1.
 | `tmp/reports/htc/htc-ch07-unverified-removed.md` | Same removal list |
 | `tmp/reports/htc/htc-still-unproven-correlations.md` | Opening paragraph still says code unchanged |
 | `tmp/reports/htc/tolubinsky-stephan-implementation-verification.md` | Pre-fix vapour density |
-| `docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 | Unchecked implemented geometries; tube condensation checked at a code value that is still \(0.725\) |
+| `docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 | Boxes are code-presence marks after the 2026-12-26 build |
 
 ## 8. Code-gap build plan
 

@@ -248,7 +248,7 @@ Units: \(h\) W/m²K, \(q/A\) W/m², \(R_p\) µm. Replace 55 by 95 for horizontal
 
 ## 7. Model 4: Stephan–Abdelsalam
 
-Printed class numbers on p. 82 are (6)–(9). The page text says prefer “(5)–(8)”; use the printed class numbers.
+Printed class numbers on p. 82 are (6)–(9). The page text says prefer “(5)–(8)”; use the printed class numbers. Code `stephan_abdelsalam` dispatches by `stephanClass`. Water Auto stays (6). A non-water request without a class uses (10). Cryogen (8) needs wall \(\lambda\rho c\).
 
 ### Water Nusselt number — Stephan, Abdelsalam
 *[StephanAbdelsalam1980, p. 82, eq. 6]*
@@ -317,7 +317,7 @@ $$C_6=\frac{(T_{LV}-T_{MV})\{279.8(x_v-x_l)-4298(T_d-T_b)/T_s\}}{T_s}$$
 
 ## 9. Optional second method: VDI H2 Gorenflo, printed pp. 757–792
 
-Reference state: \(q_0=20\,\mathrm{kW/m}^2\), \(p_0^*=0.1\), copper, \(R_{a0}=0.4\,\mu\mathrm{m}\). Prefer \(\alpha_{0,\mathrm{exp}}\) from H2 Table 1 when the row is reliable.
+Reference state: \(q_0=20\,\mathrm{kW/m}^2\), \(p_0^*=0.1\), copper, \(R_{a0}=0.4\,\mu\mathrm{m}\). Prefer \(\alpha_{0,\mathrm{exp}}\) from H2 Table 1 when the row is reliable. Code `gorenflo_pool` uses water exponents for water and (6a)/(7a) otherwise. Other fluids need a caller \(\alpha_0\). Missing wall material uses the copper ratio \(1\). Copper \(b_{\mathrm{Cu}}=35.35\,\mathrm{kW\,s^{0.5}/m^2K}\) from Table 2.
 
 ### Reduced nucleate coefficient — Gorenflo
 *[VDI2010, p. 761, eq. 5]*
@@ -398,12 +398,12 @@ The test dataset `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoint
 | `Mikheev1977` Example 4-1, p. 137 | water, \(q=1.5\times 10^6\,\mathrm{W/m^2}\): \(7.05\times 10^4\) at 10 bar, \(1.86\times 10^5\) at 100 bar | Auto Rohsenow at the printed \(\Delta t\); recorded deviation |
 | `VDI2010` Example 1, p. 776 | water, 100 bar: \(\alpha_1=15.77\), \(\alpha_2=70.0\,\mathrm{kW/m^2K}\) | Gorenflo at the printed \(\Delta T\); recorded deviation |
 | `VDI2010` Table 1, p. 768 | water \(\alpha_{0,\mathrm{calc}}=4.13\,\mathrm{kW/m^2K}\) from printed \(P_f=1.268\) | Eq. (8) matches the printed last digit |
-| `VDI2010` Example 2, p. 777 | R22 calculated \(\alpha\) steps | stored; R22 inputs are not closed for the current calculator |
+| `VDI2010` Example 2, p. 777 | R22 calculated \(\alpha\) steps | stored; other-fluid Gorenflo evaluates; R22 inputs are not closed |
 | `KobaskoHtFundamentals` Table 7, p. 12 | water salt solution; table label “water solution”; Tolubinsky 152248 / 193929 / 224989 / 271273 \(\mathrm{W/m^2K}\) | stored; salt, concentration, \(T_s\), \(W''\), and properties are not printed |
 
 Incropera Example 10.1 prints Rohsenow \(q''_s=836\,\mathrm{kW/m^2}\), not \(h\). Jamialahmadi 2004 prints figures, not a calculated \(\alpha\) table.
 
-Figure reads of heat flux and HTC are a separate test dataset under `shared/processed/heat-transfer/`. Tolubinsky 1980 Figs. 56, 58, and 59 are `tolubinsky1980/figure-reads.json`. The continuation list is [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md). Those reads are not printed checkpoints.
+Figure reads of heat flux and HTC are a separate test dataset under `shared/processed/heat-transfer/`. Tolubinsky 1980 Figs. 56, 57, 58, and 59 are `tolubinsky1980/figure-reads.json`. The continuation list is [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md). Those reads are not printed checkpoints.
 
 ---
 

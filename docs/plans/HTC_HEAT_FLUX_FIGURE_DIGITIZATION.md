@@ -121,12 +121,17 @@ Rejected automatic lists, do not store:
 | Dataset | Shared file | State |
 |---|---|---|
 | Tolubinsky 1980 Fig. 56 marker reads | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | water, \(p=0.4\,\mathrm{MPa}\), \(\Delta T_{\mathrm{нед}}=20\,\mathrm{K}\); three tube finishes |
+| Tolubinsky 1980 Fig. 57 marker reads | same file | helium, \(p=0.1\,\mathrm{MPa}\), \(q\) vs \(\Delta T_c\); \(R_z=1,5,10\,\mu\mathrm{m}\); 49 markers |
 | Tolubinsky 1980 Figs. 58–59 marker reads | same file | accepted markers and the station rows used by the current test |
 | Printed nucleate HTC checkpoints | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | printed cells only; figure reads omitted |
 
-The Tolubinsky experiment is subcooled circulating boiling of distilled
-water at \(q = 0.47\,\mathrm{MW/m^2}\). \(\alpha = q/(T_c - T_n)\), with
-\(T_n\) the saturation temperature. Fig. 58 varies bulk subcooling at
+Fig. 57 is helium boiling at \(p = 0.1\,\mathrm{MPa}\) on the horizontally
+placed end of a copper rod. The plotted axes are \(q\) and wall superheat
+\(\Delta T_c\).
+
+Figs. 58–59 are subcooled circulating boiling of distilled water at
+\(q = 0.47\,\mathrm{MW/m^2}\). \(\alpha = q/(T_c - T_n)\), with \(T_n\) the
+saturation temperature. Fig. 58 varies bulk subcooling at
 \(0.1\,\mathrm{MPa}\). Fig. 59 holds \(\Delta T_{\mathrm{нед}} = 20\,\mathrm{K}\)
 and varies pressure. A calculator comparison recovers wall superheat as
 \(q/\alpha_{\mathrm{э}}\) and records the deviation as a figure read.

@@ -26,10 +26,10 @@ figures already opened. Confirm every other printed page on the image.
 | 50 | 126 | `page-p126-300dpi.png` | schematic boiling regimes; \(\lg q\) and \(\lg \Delta T\) have no numeric ticks | skip |
 | 51 | 127 | `page-p127-300dpi.png` | schematic boiling curves [155]; no numeric ticks | skip |
 | 56 | 136 | `page-p136-300dpi.png` | water \(\alpha\) vs \(q\); \(p=0.4\) MPa, \(\Delta T_{нед}=20\) K; three tube finishes | shared |
-| 57 | 136 | `page-p136-300dpi.png` | helium \(q\) vs \(\Delta T_c\); \(p=0.1\) MPa; \(R_z=1,5,10\) μm | opened |
+| 57 | 136 | `page-p136-300dpi.png` | helium \(q\) vs \(\Delta T_c\); \(p=0.1\) MPa; \(R_z=1,5,10\) μm | shared |
 | 58 | 150 | `page-p150-300dpi.png` | \(w''\), \(\alpha_э\), \(\alpha_р\) vs bulk subcooling; \(p=0.1\) MPa, \(q=0.47\) MW/m² | shared |
 | 59 | 150 | `page-p150-300dpi.png` | same series vs pressure; \(\Delta T_{нед}=20\) K | shared |
-| 63 | 157 | `page-p157-300dpi.png` | alcohol HTC in generalized coordinates | caption |
+| 63 | 157 | `page-p157-300dpi.png` | alcohol HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–8, calculated line (V.24), \(\pm 25\%\) | opened |
 | 64 | 158 | `page-p158-300dpi.png` | refrigerant HTC in generalized coordinates | caption |
 | 65 | 159 | `page-p159-300dpi.png` | heavy hydrocarbon HTC, generalized | caption |
 | 66 | 160 | `page-p160-300dpi.png` | light hydrocarbon HTC, generalized | caption |
@@ -38,8 +38,10 @@ figures already opened. Confirm every other printed page on the image.
 | 69 | 163 | `page-p163-300dpi.png` | nitrogen HTC, generalized | caption |
 | 60–62 | 152–154 | matching `page-pNNN` | \(w''\) vs \(\Pi\); needed only if \(\alpha\) is recovered from \(w''\) | caption |
 
-Figs. 56, 58, and 59 dataset:
+Figs. 56, 57, 58, and 59 dataset:
 `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json`.
+Fig. 57 stores 49 markers. Legend marks are omitted. The caption sits under
+Fig. 56.
 Do not use the Chandra tables on `page-0150.txt`. Chandra `page-0136.txt`
 swapped the Fig. 56 and Fig. 57 captions; the page image is the source.
 
@@ -92,7 +94,7 @@ Do not use the Chandra tables on `page-0291.txt` and `page-0305.txt`.
 
 ## Current pass — Borishansky 1958
 
-No `RefKey` yet. Handbook OCR folder `kutateladze-borishanskiy-1958`.
+Catalog key `KutateladzeBorishanskiy1958`. Handbook OCR folder `kutateladze-borishanskiy-1958`.
 
 | Figure | Printed | Cache | What is plotted | State |
 |---|---|---|---|---|
@@ -117,7 +119,7 @@ span is about 9–13 on the printed scale, not the first seven candidate marks.
 
 ## Current pass — Nakoryakov 1984
 
-No `RefKey` yet. OCR folder `kutateladze-nakoryakov-1984`.
+Catalog key `KutateladzeNakoryakov1984`. OCR folder `kutateladze-nakoryakov-1984`.
 
 | Figure | Printed | Cache | What is plotted | State |
 |---|---|---|---|---|
@@ -166,6 +168,6 @@ not an HTC plot. Kobasko Fig. 1 \(q_{cr1}\) is already
 - [ ] Kutateladze 1979 Figs. 21.1, 21.10, 21.11, 22.1, then the caption rows
 - [ ] Borishansky 1958 Fig. 12-3, then 12-1, 12-2, 12-4 to 12-10
 - [ ] Nakoryakov 1984 Figs. 14.1, 14.2, 14.4, then the reprints
-- [ ] `RefKey` for Borishansky 1958 and Nakoryakov 1984
+- [x] `RefKey` for Borishansky 1958 and Nakoryakov 1984
 - [ ] Later-pass sources
 - [x] Docker test of the nucleate-boiling specs
