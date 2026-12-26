@@ -1,5 +1,6 @@
 import { GeometryDimsDto } from '../../dto/geometry/geometry-dims.dto';
 import { NuCoefficients } from '../nu-coefficients';
+import { MCADAMS_HOT_DOWN } from '../../constants/mcadams-hot-down.constants';
 
 /**
  * Nu correlations for natural convection.
@@ -80,13 +81,13 @@ export const naturalConvectionNu = {
   },
 
   /**
-   * McAdams (1954) — heated plate facing down / cooled plate facing up
-   * Nu = 0.27·Ra^0.25
-   * Source: McAdams W.H. (1954); [I7 §9.7]
-   * Range: Ra [10⁵–10¹¹]
+   * Hot plate facing down / cooled plate facing up
+   * Nu = 0.52·Ra^(1/5)
+   * Source: Incropera 2011 eq. (9.32)
+   * Range: 10^4 ≲ Ra ≲ 10^9, Pr ≳ 0.7
    */
   mcAdamsHotDown(ra: number): number {
-    return 0.27 * Math.pow(ra, 0.25);
+    return MCADAMS_HOT_DOWN.PREFACTOR * Math.pow(ra, MCADAMS_HOT_DOWN.RAYLEIGH_EXPONENT);
   },
 
   // ── Inclined plate ─────────────────────────────────────────────────────
@@ -176,16 +177,27 @@ export const naturalConvectionNu = {
    * Nu_comb = (Nu_forced^n ± Nu_natural^n)^(1/n)   n=3
    * Source: Churchill S.W. (1977) AIChE J. 23:10
    */
-  mixedPowerSum(re: number, pr: number, ra: number): number {
-    const Nu_f = 0.023 * Math.pow(re, 0.8) * Math.pow(pr, 0.4);
+  mixedPowerSum(re: number, pr: number, ra: number, nuForced?: number, opposing = false): number {
+    const Nu_f = nuForced ?? 0.023 * Math.pow(re, 0.8) * Math.pow(pr, 0.4);
     const inner = 0.825 + 0.387 * Math.pow(ra, 1/6)
       / Math.pow(1 + Math.pow(0.492 / pr, 9/16), 8/27);
     const Nu_n = inner * inner;
-    return Math.pow(Math.pow(Nu_f, 3) + Math.pow(Nu_n, 3), 1/3);
+    const signed = opposing
+      ? Math.pow(Nu_f, 3) - Math.pow(Nu_n, 3)
+      : Math.pow(Nu_f, 3) + Math.pow(Nu_n, 3);
+    return Math.pow(Math.abs(signed), 1/3);
   },
 
   // ── Dispatcher ─────────────────────────────────────────────────────────
-  compute(corr: string, re: number, pr: number, ra: number, dims: GeometryDimsDto): number {
+  compute(
+    corr: string,
+    re: number,
+    pr: number,
+    ra: number,
+    dims: GeometryDimsDto,
+    nuForced?: number,
+    opposing = false,
+  ): number {
     switch (corr) {
       case 'churchill_chu_laminar':      return naturalConvectionNu.churchillChuLaminar(ra, pr);
       case 'churchill_chu_all_ra':       return naturalConvectionNu.churchillChuAllRa(ra, pr);
@@ -201,7 +213,7 @@ export const naturalConvectionNu = {
       case 'hollands':                   return naturalConvectionNu.hollands(ra);
       case 'globe_dropkin':              return naturalConvectionNu.globeDropkin(ra, pr);
       case 'macgregor_emery':            return naturalConvectionNu.macGregorEmery(ra, pr, dims);
-      case 'mixed_power_sum':            return naturalConvectionNu.mixedPowerSum(re, pr, ra);
+      case 'mixed_power_sum':            return naturalConvectionNu.mixedPowerSum(re, pr, ra, nuForced, opposing);
       default: throw new Error(`Unknown natural-convection correlation: ${corr}`);
     }
   },

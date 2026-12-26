@@ -57,7 +57,7 @@ $$A = 0.037\,\mathrm{Re}_{x,c}^{4/5} - 0.664\,\mathrm{Re}_{x,c}^{1/2}$$
 
 ## FLAT_PLATE_ROUGH
 
-VDI 2010 F2, printed pp. 667–672, is free convection. Forced-plate chapter G4, printed pp. 713–715, prints smooth-plate Nu only. No plate-roughness Nusselt formula is printed in those dumps. Documented rough-pipe Nu is Gomelauri `IsachenkoHeatTransfer` (8.20) in [Appendix A](CH07_APPENDIX_A_INTERNAL_FLOW.md), with printed inputs \(s\), \(\delta\), and \(s/\delta\). Code still implements `isachenko_roughness` until the code pass.
+VDI 2010 F2, printed pp. 667–672, is free convection. Forced-plate chapter G4, printed pp. 713–715, prints smooth-plate Nu only. No plate-roughness Nusselt formula is printed in those dumps. Documented rough-pipe Nu is Gomelauri `IsachenkoHeatTransfer` (8.20) in [Appendix A](CH07_APPENDIX_A_INTERNAL_FLOW.md), with printed inputs \(s\), \(\delta\), and \(s/\delta\). Code `isachenko_roughness` evaluates that form.
 
 ---
 

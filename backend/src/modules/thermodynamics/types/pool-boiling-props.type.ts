@@ -1,3 +1,5 @@
+import { StephanFluidClass } from '../enums/stephan-fluid-class.enum';
+
 /**
  * Resolved nucleate pool-boiling properties at saturation.
  */
@@ -23,4 +25,9 @@ export type PoolBoilingProps = {
   alpha0_W_m2K?: number;
   Ra_um: number;
   capillaryLength_m: number;
+  isWater: boolean;
+  stephanClass?: StephanFluidClass;
+  wallLambda_W_mK?: number;
+  wallRho_kg_m3?: number;
+  wallCp_J_kgK?: number;
 };

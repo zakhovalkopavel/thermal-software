@@ -1,3 +1,5 @@
+import { RANZ_MARSHALL } from '../../constants/ranz-marshall.constants';
+
 /**
  * Nu correlations for external flow over spheres.
  * All equations taken directly from cited sources.
@@ -5,12 +7,15 @@
 export const sphereNu = {
 
   /**
-   * Ranz & Marshall (1952) — forced convection from sphere
-   * Nu = 2 + 0.4·Re^0.5·Pr^(1/3)
-   * Source: [Leg 841]; Ranz W.E., Marshall W.R. (1952) Chem.Eng.Prog. 48:141
+   * Ranz & Marshall — forced convection from sphere
+   * Nu = 2 + 0.6·Re^0.5·Pr^(1/3)
+   * Source: Incropera 2011 eq. (7.57)
    */
   ranzMarshall(re: number, pr: number): number {
-    return 2 + 0.4 * Math.pow(re, 0.5) * Math.pow(pr, 1/3);
+    return RANZ_MARSHALL.CONDUCTION_LIMIT
+      + RANZ_MARSHALL.REYNOLDS_PREFACTOR
+        * Math.pow(re, RANZ_MARSHALL.REYNOLDS_EXPONENT)
+        * Math.pow(pr, RANZ_MARSHALL.PRANDTL_EXPONENT);
   },
 
   /**

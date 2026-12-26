@@ -357,4 +357,12 @@ export enum RefKey {
   FengLiGuoLeiZhao2019 = 'FengLiGuoLeiZhao2019',
   /** [175] Peyghambarzadeh, Hatami & Ebrahimi — electrolyte departure diameter (2014) */
   PeyghambarzadehHatamiEbrahimi2014 = 'PeyghambarzadehHatamiEbrahimi2014',
+  /** [176] Kutateladze & Borishanskiy — Handbook of heat engineering (1958) */
+  KutateladzeBorishanskiy1958 = 'KutateladzeBorishanskiy1958',
+  /** [177] Kutateladze & Nakoryakov — Heat and mass transfer and waves (1984) */
+  KutateladzeNakoryakov1984 = 'KutateladzeNakoryakov1984',
+  /** [178] Gogonin — Heat Transfer in Nucleate Boiling (2023) */
+  Gogonin2023 = 'Gogonin2023',
+  /** [179] Gelperin — Basic processes and apparatus of chemical technology (1981) */
+  Gelperin1981 = 'Gelperin1981',
 }

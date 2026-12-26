@@ -99,10 +99,12 @@ export type CorrelationName =
   // ── Pipe / internal flow  →  Appendix A ────────────────────────────────
   | 'mills'                     | 'sieder_tate_laminar'
   | 'fully_developed_uniform_T' | 'fully_developed_uniform_q'
-  | 'transitional'              | 'gnielinski'           | 'gnielinski_v2'
+  | 'transitional'              | 'vdi_g1_transitional'
+  | 'gnielinski'                | 'gnielinski_v2'
   | 'dittus_boelter'            | 'sieder_tate_turbulent'
   | 'mikheev'                   | 'petukhov'             | 'whitaker_pipe'
-  | 'seban_mclaughlin'          | 'webb_eckert_goldstein'| 'isachenko_roughness'
+  | 'seban_mclaughlin'          | 'vdi_g3_coil'
+  | 'webb_eckert_goldstein'     | 'isachenko_roughness'
 
   // ── Plates & vertical surfaces  →  Appendix B ──────────────────────────
   | 'flat_plate_laminar'        | 'flat_plate_turbulent' | 'flat_plate_mixed'
@@ -126,6 +128,7 @@ export type CorrelationName =
   | 'hollands'                  | 'globe_dropkin'        | 'macgregor_emery'
   | 'mixed_power_sum'
   | 'gunn'                      | 'wakao_funazkri'       | 'whitaker_packed_bed'
+  | 'vdi_g9_packed_bed'
   | 'nusselt_condensation' | 'nusselt_condensation_wave_free' | 'kutateladze_condensation' | 'labuntsov_condensation'
   | 'dorfman_disk'              | 'bjorklund_kays'
   | 'martin_jet_single'         | 'martin_jet_array'
@@ -235,8 +238,8 @@ The fallback (and default when no `preferredCorrelation` is given) runs the foll
 ```
 isNatural  → 'churchill_chu'     (vertical cylinder, legacy logic preserved — [Leg 922–968])
 laminar    → 'mills'             ([Leg 871])
-transient  → Re < 3000 ? 'transitional' : 'gnielinski'   ([Leg 967])
-turbulent  → 'gnielinski'        ([Leg 968])
+\(2300\le\mathrm{Re}<3000\) → 'vdi_g1_transitional'  (VDI G1 p. 696; missing L refuses)
+Re ≥ 3000  → 'gnielinski'        (`Incropera2011` 8.62)
 ```
 
 #### External cylinder crossflow
@@ -247,8 +250,8 @@ fallback   → 'hilpert'               (if Re in [0.4, 4e5] and Pr ≥ 0.7)
 
 #### External sphere forced
 ```
-isDiffusion=false → 'sphere_ranz_marshall'   ([Leg 841])
-isDiffusion=true  → 'sphere_diffusion'       ([Leg 839])
+isDiffusion=false → 'sphere_ranz_marshall'   (`Incropera2011` 7.57)
+isDiffusion=true  → refuse Auto; keep preferred `sphere_diffusion`
 whitaker_sphere available as named alternative when 3.5 ≤ Re ≤ 7.6e4 and 0.71 ≤ Pr ≤ 380
 ```
 
@@ -274,8 +277,15 @@ all Re, Pr            → 'churchill_ozoe'  (preferred if Pr < 0.05 or Pr > 50)
 
 #### Packed bed
 ```
-default               → 'gunn'  (0 ≤ Re ≤ 1e5, 0.35 ≤ ε ≤ 1.0)
-Re > 1e5 or ε < 0.35 → 'wakao_funazkri'
+default               → 'vdi_g9_packed_bed'  (VDI G9; missing ε refuses)
+preferred             → 'gunn', 'wakao_funazkri', 'whitaker_packed_bed'
+```
+
+#### Helical coil, jets, and refused Auto
+```
+HELICAL_COIL          → 'vdi_g3_coil'  (VDI G3; missing T_surface_K refuses)
+IMPINGING_JET_*       → 'martin_jet_*' (VDI G10; reads d_jet)
+unsourced Auto        → refuse. Preferred unsourced keys still evaluate
 ```
 
 #### All other geometries: single correlation; best-equation = that correlation.
@@ -362,7 +372,7 @@ export class BodyGeometryResultDto {
 | Mode A: `nusselt(PIPE_CIRCULAR, Re=15000, Pr=0.7)` | gnielinski, turbulent |
 | Mode B: `nusselt({geometry:PIPE_CIRCULAR, fluid:'air', T_fluid_K:600, T_surface_K:400, w_m_s:5, dims:{a:0.05,c:1}})` | gnielinski or mills depending on Re |
 | `nusselt(DUCT_SQUARE, a=0.05, Re=10000, Pr=0.7)` | via D_h → gnielinski |
-| `nusselt(PACKED_BED, Re=100, Pr=0.7, ε=0.4)` | gunn |
+| `nusselt(PACKED_BED, Re=100, Pr=0.7, ε=0.4)` | vdi_g9_packed_bed |
 | `nusselt(VERTICAL_CYLINDER, Ra=1e8, Pr=0.7)` | churchill_chu_laminar |
 | `nusselt(SPHERE_NATURAL, Ra=1e6, Pr=0.7)` | churchill_sphere_natural |
 | `nusselt(HORIZONTAL_PLATE_HOT_UP, Ra=1e6, Pr=0.7)` | mcadams_hot_up (0.54·Ra^0.25) |

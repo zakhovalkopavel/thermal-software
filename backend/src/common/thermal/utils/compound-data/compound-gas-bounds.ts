@@ -1,17 +1,14 @@
 import { STANDARD_CONDITIONS } from '../../constants/standard-conditions.constants';
 import { EquationValue } from '../../types/equation-value.type';
-import { GAS_COMPOUND_BINDING } from '../../compound/gas/gas-compound-binding';
 import { Common } from '../common';
 import { EquationValidity } from '../equation-validity';
 import { BOILING_TEMPERATURE } from './constants/boiling-temperature.constants';
 import { CompoundDecomposition } from './compound-decomposition';
-import { CompoundText } from './compound-text';
+import { CompoundGasEquationSpan } from './compound-gas-equation-span';
+import { CompoundGasRecord } from './compound-gas-record';
 import { BoilingTemperatureSolve } from './types/bounds/boiling-temperature-solve.type';
 import { GasTemperatureBounds } from './types/bounds/gas-temperature-bounds.type';
-import { CompoundDataCompoundFile } from './types/record/compound-data-compound-file.type';
 import { CompoundDataRecord } from './types/record/compound-data-record.type';
-import { CompoundData } from './compound-data';
-import { CompoundDataEquationList } from './types/equation/compound-data-equation-list.type';
 import { CompoundDataIndexEntry } from './types/dataset/compound-data-index-entry.type';
 
 /**
@@ -27,13 +24,13 @@ export class CompoundGasBounds {
     id: string,
     P_Pa: number = STANDARD_CONDITIONS.PRESSURE_PA,
   ): GasTemperatureBounds {
-    const loaded = CompoundGasBounds.loadRecord(id);
+    const loaded = CompoundGasRecord.load(id);
     const { record, meta } = loaded;
     const capable = CompoundGasBounds.hasGasData(meta);
     const fullTransport = CompoundGasBounds.hasGasTransport(meta);
     const TbNormal = CompoundGasBounds.normalBoilingPoint(record);
-    const vpBucket = CompoundGasBounds.equationBucket(record.equations?.vaporPressure?.liquid)
-      ?? CompoundGasBounds.equationBucket(record.equations?.vaporPressure?.gas);
+    const vpBucket = CompoundGasEquationSpan.bucket(record.equations?.vaporPressure?.liquid)
+      ?? CompoundGasEquationSpan.bucket(record.equations?.vaporPressure?.gas);
     const vpEntry = CompoundGasBounds.pickVaporPressureEquation(vpBucket);
     let boilingPoint_K: number | null = null;
     let boilingPointSource: GasTemperatureBounds['boilingPointSource'] = null;
@@ -66,9 +63,9 @@ export class CompoundGasBounds {
       }
     }
 
-    let Tmin_K = boilingPoint_K ?? CompoundGasBounds.gasEquationFloor(record);
-    const overlapMax = CompoundGasBounds.gasEquationMax(record);
-    let Tmax_K = CompoundGasBounds.gasEquationCeiling(record) ?? overlapMax;
+    let Tmin_K = boilingPoint_K ?? CompoundGasEquationSpan.floor(record);
+    const overlapMax = CompoundGasEquationSpan.overlapMax(record);
+    let Tmax_K = CompoundGasEquationSpan.ceiling(record) ?? overlapMax;
 
     if (!capable) {
       message = [message, 'Compound has no gas Cp, μ or λ equations (and no NASA keys).']
@@ -253,105 +250,10 @@ export class CompoundGasBounds {
     return bucket.values[bucket.def] ?? bucket.values[0];
   }
 
-  private static equationBucket(
-    list: CompoundDataEquationList | undefined,
-  ): { def: number; values: EquationValue[] } | undefined {
-    if (!list?.values.length) return undefined;
-    return {
-      def: list.def ?? 0,
-      values: list.values.map((row) => CompoundData.toEquationValue(row)),
-    };
-  }
-
   private static normalBoilingPoint(record: CompoundDataRecord): number | null {
     const rows = record.properties?.boilingPoint;
     if (!rows?.length) return null;
     const value = rows.find((row) => typeof row.value === 'number')?.value;
     return typeof value === 'number' ? value : null;
-  }
-
-  /** Overlapping gas correlation ceiling (min of published maxima). */
-  private static gasEquationMax(record: CompoundDataRecord): number | null {
-    const maxima = CompoundGasBounds.gasEquationExtrema(record, 'max');
-    if (!maxima.length) return null;
-    return Math.min(...maxima);
-  }
-
-  /** Widest gas correlation ceiling (max of published maxima) for a usable T window. */
-  private static gasEquationCeiling(record: CompoundDataRecord): number | null {
-    const maxima = CompoundGasBounds.gasEquationExtrema(record, 'max');
-    if (!maxima.length) return null;
-    return Math.max(...maxima);
-  }
-
-  /** Lowest gas correlation floor when Tb is unknown. */
-  private static gasEquationFloor(record: CompoundDataRecord): number | null {
-    const minima = CompoundGasBounds.gasEquationExtrema(record, 'min');
-    if (!minima.length) return null;
-    return Math.min(...minima);
-  }
-
-  private static gasEquationExtrema(
-    record: CompoundDataRecord,
-    edge: 'min' | 'max',
-  ): number[] {
-    const buckets = [
-      CompoundGasBounds.equationBucket(record.equations?.heatCapacity?.gas),
-      CompoundGasBounds.equationBucket(record.equations?.viscosity?.gas),
-      CompoundGasBounds.equationBucket(record.equations?.thermalConductivity?.gas),
-    ].filter(Boolean) as Array<{ def: number; values: EquationValue[] }>;
-
-    const values: number[] = [];
-    for (const bucket of buckets) {
-      for (const row of bucket.values) {
-        const edgeValue = edge === 'min' ? row.min : row.max;
-        if (edgeValue != null && Number.isFinite(edgeValue)) values.push(edgeValue);
-      }
-    }
-    return values;
-  }
-
-  private static resolveRegistryKey(id: string): string | undefined {
-    const binding = (GAS_COMPOUND_BINDING as Record<string, { formula: string; nasa7Key: string }>)[id];
-    if (!binding) return undefined;
-    const index = CompoundData.loadIndex();
-    const hill = CompoundText.hillFormula(binding.formula);
-    const candidates = (index.byFormula[hill] ?? [])
-      .map((cid) => ({ id: cid, meta: index.compounds[cid] }))
-      .filter((row) => row.meta?.nasa7?.includes(binding.nasa7Key));
-    return candidates[0]?.id;
-  }
-
-  private static loadRecord(id: string): {
-    id: string;
-    cas: string | null;
-    name: string;
-    formula: string;
-    displayFormula: string;
-    record: CompoundDataRecord;
-    meta: CompoundDataIndexEntry;
-    doc: CompoundDataCompoundFile;
-  } {
-    const index = CompoundData.loadIndex();
-    const registryId = CompoundGasBounds.resolveRegistryKey(id);
-    const lookupId = registryId
-      ?? (index.compounds[id] ? id : undefined)
-      ?? index.byCas?.[id]
-      ?? index.byOtherCas[id];
-    const meta = lookupId ? index.compounds[lookupId] : undefined;
-    if (!meta || !lookupId) throw new Error(`Unknown compound id: ${id}`);
-    const doc = CompoundData.loadFile(meta.file);
-    const record = doc.entries[meta.entry];
-    if (!record) throw new Error(`Compound file ${meta.file} has no entry "${meta.entry}"`);
-    return {
-      id: lookupId,
-      cas: meta.cas ?? null,
-      name: meta.name ?? record.name ?? doc.displayFormula,
-      formula: meta.hill,
-      displayFormula: meta.displayFormula,
-      record,
-      meta,
-      doc,
-    };
   }
 }

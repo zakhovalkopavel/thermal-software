@@ -188,3 +188,7 @@ class RefKey(str, Enum):
     RiniChenChow2001                            = 'RiniChenChow2001'  # [173] Rini, Chen & Chow — FC-72 pool boiling (2001)
     FengLiGuoLeiZhao2019                        = 'FengLiGuoLeiZhao2019'  # [174] Feng et al. — EHD pool boiling by LBM (2019)
     PeyghambarzadehHatamiEbrahimi2014           = 'PeyghambarzadehHatamiEbrahimi2014'  # [175] Peyghambarzadeh, Hatami & Ebrahimi — electrolyte departure diameter (2014)
+    KutateladzeBorishanskiy1958                 = 'KutateladzeBorishanskiy1958'  # [176] Kutateladze & Borishanskiy — Handbook of heat engineering (1958)
+    KutateladzeNakoryakov1984                   = 'KutateladzeNakoryakov1984'  # [177] Kutateladze & Nakoryakov — Heat and mass transfer and waves (1984)
+    Gogonin2023                                 = 'Gogonin2023'  # [178] Gogonin — Heat Transfer in Nucleate Boiling (2023)
+    Gelperin1981                                = 'Gelperin1981'  # [179] Gelperin — Basic processes and apparatus of chemical technology (1981)

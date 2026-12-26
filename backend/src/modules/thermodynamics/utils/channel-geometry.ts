@@ -1,5 +1,6 @@
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
+import { RaithbyCharacteristicLength } from './raithby-characteristic-length';
 
 /**
  * Channel and flow geometry helpers.
@@ -62,7 +63,9 @@ export class ChannelGeometryHelper {
    *   packed bed        → particle diameter a
    */
   static characteristicLength(geometry: FlowGeometry, dims: GeometryDimsDto): number {
-    if (dims.L !== undefined) return dims.L;
+    if (dims.L !== undefined && !ChannelGeometryHelper.keepsHydraulicLength(geometry)) {
+      return dims.L;
+    }
     const { a = 0, b = 0 } = dims;
     switch (geometry) {
       case FlowGeometry.PIPE_CIRCULAR:    return 2 * a;
@@ -96,7 +99,31 @@ export class ChannelGeometryHelper {
         return (a * b) / (2 * (a + b));
       case FlowGeometry.PACKED_BED:
       case FlowGeometry.PACKED_BED_CYLINDER: return a;
+      case FlowGeometry.HELICAL_COIL: return dims.D ?? a;
+      case FlowGeometry.IMPINGING_JET_SINGLE:
+      case FlowGeometry.IMPINGING_JET_ARRAY: return dims.d_jet ?? a;
+      case FlowGeometry.TUBE_BANK_INLINE:
+      case FlowGeometry.TUBE_BANK_STAGGERED: return a;
+      case FlowGeometry.CONCENTRIC_CYLINDERS:
+        return RaithbyCharacteristicLength.cylinders(a, b);
+      case FlowGeometry.CONCENTRIC_SPHERES:
+        return RaithbyCharacteristicLength.spheres(a, b);
       default: return a;
     }
+  }
+
+  /** Pipe and duct Re stays on D_h. `L` is the streamwise length for Hausen and G1. */
+  private static keepsHydraulicLength(geometry: FlowGeometry): boolean {
+    return geometry === FlowGeometry.PIPE_CIRCULAR
+      || geometry === FlowGeometry.PIPE_ANNULUS
+      || geometry === FlowGeometry.DUCT_SQUARE
+      || geometry === FlowGeometry.DUCT_RECTANGULAR
+      || geometry === FlowGeometry.DUCT_TRIANGULAR
+      || geometry === FlowGeometry.DUCT_TRIANGULAR_SCALENE
+      || geometry === FlowGeometry.DUCT_ELLIPTICAL
+      || geometry === FlowGeometry.DUCT_TRAPEZOIDAL
+      || geometry === FlowGeometry.PARALLEL_PLATES
+      || geometry === FlowGeometry.HELICAL_COIL
+      || geometry === FlowGeometry.MIXED_PIPE_VERTICAL;
   }
 }

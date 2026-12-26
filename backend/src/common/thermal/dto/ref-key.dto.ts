@@ -186,4 +186,8 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.RiniChenChow2001]:                            { index: 173, name: 'Rini, Chen & Chow — FC-72 pool boiling', year: '2001' },
   [RefKey.FengLiGuoLeiZhao2019]:                        { index: 174, name: 'Feng et al. — EHD pool boiling by LBM', year: '2019' },
   [RefKey.PeyghambarzadehHatamiEbrahimi2014]:           { index: 175, name: 'Peyghambarzadeh, Hatami & Ebrahimi — electrolyte departure diameter', year: '2014' },
+  [RefKey.KutateladzeBorishanskiy1958]:                 { index: 176, name: 'Kutateladze & Borishanskiy — Handbook of heat engineering', year: '1958' },
+  [RefKey.KutateladzeNakoryakov1984]:                   { index: 177, name: 'Kutateladze & Nakoryakov — Heat and mass transfer and waves', year: '1984' },
+  [RefKey.Gogonin2023]:                                 { index: 178, name: 'Gogonin — Heat Transfer in Nucleate Boiling', year: '2023' },
+  [RefKey.Gelperin1981]:                                { index: 179, name: 'Gelperin — Basic processes and apparatus of chemical technology', year: '1981' },
 };

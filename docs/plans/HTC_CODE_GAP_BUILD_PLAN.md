@@ -1,7 +1,7 @@
 # Plan: HTC code-gap build
 
-Status: planned. This session writes the plan only. Code stays unchanged until a later
-implementation session.
+Status: implemented. Coefficient patches, documented Auto switches, optional-key
+patches, Stephan (7)–(10), and Gorenflo non-water are in code.
 Related: [`HTC_CORRELATION_VERIFICATION_STATE.md`](HTC_CORRELATION_VERIFICATION_STATE.md),
 [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md),
 [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](HTC_HEAT_FLUX_FIGURE_CHECKLIST.md),

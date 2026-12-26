@@ -98,6 +98,14 @@ export class PoolBoilingFilmService {
       alpha0_W_m2K: alpha0,
       Ra_um: overrides.Ra_um ?? GORENFLO_POOL.ra0_um,
       capillaryLength_m: capillary,
+      isWater: water,
+      ...(overrides.stephanClass !== undefined ? { stephanClass: overrides.stephanClass } : {}),
+      ...(this.isPositiveFinite(overrides.wallLambda_W_mK)
+        ? { wallLambda_W_mK: overrides.wallLambda_W_mK } : {}),
+      ...(this.isPositiveFinite(overrides.wallRho_kg_m3)
+        ? { wallRho_kg_m3: overrides.wallRho_kg_m3 } : {}),
+      ...(this.isPositiveFinite(overrides.wallCp_J_kgK)
+        ? { wallCp_J_kgK: overrides.wallCp_J_kgK } : {}),
     };
   }
 

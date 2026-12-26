@@ -274,8 +274,9 @@ Algorithm:
 **Nucleate `pool_boiling`:** `PoolBoilingFilmService` resolves water auto / overrides
 on the saturation line: saturated liquid at \(T_\mathrm{sat}\), vapour density at
 \(T_\mathrm{sat}\) and \(P\). Auto Nu is Rohsenow (`Incropera2011` 10.5). Optional:
-Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam water eq. (6) with the 1980
-kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2.
+Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam eqs. (6)–(10) by fluid class
+with the 1980 kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2 including
+other-fluid \(n\) and \(F(p^*)\) and wall factor (9c).
 Printed calculated HTC checkpoints: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
 Algorithm: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
 

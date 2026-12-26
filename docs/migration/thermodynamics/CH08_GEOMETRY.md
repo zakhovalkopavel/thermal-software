@@ -47,7 +47,7 @@ export enum FlowGeometry {
   CONCENTRIC_CYLINDERS      = 'concentric_cylinders',   // a = D_inner/2, b = D_outer/2
   CONCENTRIC_SPHERES        = 'concentric_spheres',     // a = r_inner, b = r_outer
   HORIZONTAL_CAVITY         = 'horizontal_cavity',      // heated from below
-  VERTICAL_CAVITY           = 'vertical_cavity',        // H/L aspect ratio via b, c
+  VERTICAL_CAVITY           = 'vertical_cavity',        // live API: a = gap L, b = height H, H/L = b/a
 
   // ── Mixed (combined forced + natural) ─────────────────────────────────────
   MIXED_PIPE_VERTICAL       = 'mixed_pipe_vertical',

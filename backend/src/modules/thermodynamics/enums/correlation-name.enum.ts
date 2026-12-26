@@ -17,6 +17,7 @@ export enum CorrelationName {
   FullyDevelopedUniformT   = 'fully_developed_uniform_T',
   FullyDevelopedUniformQ   = 'fully_developed_uniform_q',
   Transitional             = 'transitional',
+  VdiG1Transitional        = 'vdi_g1_transitional',
   Gnielinski               = 'gnielinski',
   GnielinskiV2             = 'gnielinski_v2',
   DittusBoelter            = 'dittus_boelter',
@@ -25,6 +26,7 @@ export enum CorrelationName {
   Petukhov                 = 'petukhov',
   WhitakerPipe             = 'whitaker_pipe',
   SebanMcLaughlin          = 'seban_mclaughlin',
+  VdiG3Coil                = 'vdi_g3_coil',
   WebbEckertGoldstein      = 'webb_eckert_goldstein',
   IsachenkoRoughness       = 'isachenko_roughness',
 
@@ -70,6 +72,7 @@ export enum CorrelationName {
   Gunn                     = 'gunn',
   WakaoFunazkri            = 'wakao_funazkri',
   WhitakerPackedBed        = 'whitaker_packed_bed',
+  VdiG9PackedBed           = 'vdi_g9_packed_bed',
 
   // ── Condensation ─────────────────────────────────────────────────────
   NusseltCondensation      = 'nusselt_condensation',

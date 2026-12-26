@@ -41,6 +41,14 @@ export class ResolvedDimensionlessPropsDto {
   @ApiProperty({ description: 'Kinematic viscosity ν = μ/ρ at bulk temperature [m²/s]' })
   @IsNumber() nu_f: number;
 
+  @ApiPropertyOptional({ description: 'Prandtl number at T_surface_K. Absent when the wall temperature is missing.' })
+  @IsOptional() @IsNumber()
+  Pr_s?: number;
+
+  @ApiPropertyOptional({ description: 'Dynamic viscosity μ at T_surface_K [Pa·s]. Absent when the wall temperature is missing.' })
+  @IsOptional() @IsNumber()
+  mu_s?: number;
+
   @ApiPropertyOptional({
     description: 'Resolved condensation film props (condensation_* geometries only)',
   })

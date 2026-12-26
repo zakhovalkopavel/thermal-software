@@ -27,6 +27,9 @@ export type { CompoundSearchDoc } from './types/search/compound-search-doc.type'
 export type { CompoundSolidConductor } from './types/search/compound-solid-conductor.type';
 export { CompoundGasBounds } from './compound-gas-bounds';
 export { CompoundGasConstants } from './compound-gas-constants';
+export { CompoundGasRecord } from './compound-gas-record';
+export { CompoundGasEquationSpan } from './compound-gas-equation-span';
+export type { CompoundGasLoadedRecord } from './types/bounds/compound-gas-loaded-record.type';
 export { CompoundLiquidBounds } from './compound-liquid-bounds';
 export { CompoundSolidBounds } from './compound-solid-bounds';
 export { CompoundDecomposition } from './compound-decomposition';

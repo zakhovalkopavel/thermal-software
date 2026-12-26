@@ -379,7 +379,7 @@ The objects are not `as const`: a literal type would break default parameters su
 
 Compound-data and boundary helpers follow the same **static utility class** pattern (not free-function
 `*.util.ts` files): `CompoundText`, `CompoundValueBuilder`, `CompoundSearch`, `CompoundGasBounds`,
-`CompoundGasConstants`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
+`CompoundGasConstants`, `CompoundGasRecord`, `CompoundGasEquationSpan`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
 
 ---
 

@@ -96,6 +96,28 @@
       ]
     },
     {
+      "name": "vdi_g1_transitional",
+      "geometry": [
+        "pipe_circular",
+        "duct_square",
+        "duct_rectangular",
+        "duct_triangular",
+        "duct_triangular_scalene",
+        "duct_elliptical",
+        "duct_trapezoidal",
+        "pipe_annulus",
+        "parallel_plates"
+      ],
+      "Re": [
+        2300,
+        10000
+      ],
+      "Pr": [
+        0.6,
+        1000
+      ]
+    },
+    {
       "name": "gnielinski",
       "geometry": [
         "pipe_circular",
@@ -331,12 +353,12 @@
         "flat_plate"
       ],
       "Re": [
-        40000,
-        300000
+        100000,
+        550000
       ],
       "Pr": [
         0.7,
-        400
+        380
       ]
     },
     {
@@ -421,16 +443,15 @@
     {
       "name": "whitaker_tube_bank",
       "geometry": [
-        "tube_bank_inline",
         "tube_bank_staggered"
       ],
       "Re": [
-        1000,
-        200000
+        1,
+        100000
       ],
       "Pr": [
         0.7,
-        500
+        760
       ]
     },
     {
@@ -594,12 +615,23 @@
         "packed_bed"
       ],
       "Re": [
-        10,
-        10000
+        22,
+        8000
       ],
       "Pr": [
         0.7,
         380
+      ]
+    },
+    {
+      "name": "vdi_g9_packed_bed",
+      "geometry": [
+        "packed_bed",
+        "packed_bed_cylinder"
+      ],
+      "Pr": [
+        0.6,
+        1000
       ]
     },
     {
@@ -665,6 +697,12 @@
     },
     {
       "name": "seban_mclaughlin",
+      "geometry": [
+        "helical_coil"
+      ]
+    },
+    {
+      "name": "vdi_g3_coil",
       "geometry": [
         "helical_coil"
       ]

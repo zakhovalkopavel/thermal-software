@@ -4,4 +4,5 @@ export { BodyGeometry } from './body-geometry.enum';
 export { CorrelationName   } from './correlation-name.enum';
 export { CorrelationFamily } from './correlation-family.enum';
 export { FluidPhase } from './fluid-phase.enum';
+export { StephanFluidClass } from './stephan-fluid-class.enum';
 

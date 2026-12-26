@@ -29,7 +29,7 @@ export const NUCLEATE_BOILING_HTC_CHECKPOINT_REGISTER = {
   },
   vdi2010Example2: {
     status: 'input-not-printed',
-    note: 'Printed R22 α values. Pool-boiling Gorenflo currently uses the water exponents, and R22 auto properties are not filled.',
+    note: 'Printed R22 α values. Gorenflo other-fluid n and F(p*) are implemented. R22 T_s, σ, and α0 are still not closed from printed inputs.',
   },
   kobaskoHtFundamentalsTable7: {
     status: 'input-not-printed',

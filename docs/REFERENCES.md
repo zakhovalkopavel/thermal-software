@@ -237,6 +237,10 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 173 | `RiniChenChow2001` | Rini, D.P.; Chen, R.-H.; Chow, L.C. — Bubble behavior and heat transfer mechanism in FC-72 pool boiling. Experimental Heat Transfer 14, 27–44 (2001). FC-72 visualization; no closed nucleate α. |
 | 174 | `FengLiGuoLeiZhao2019` | Feng, Y.; Li, H.; Guo, K.; Lei, X.; Zhao, J. — Numerical study on saturated pool boiling heat transfer in presence of a uniform electric field using lattice Boltzmann method. International Journal of Heat and Mass Transfer 135, 885–896 (2019). Lattice EHD study; CHF-ratio reprint Eq. (28), p. 894. |
 | 175 | `PeyghambarzadehHatamiEbrahimi2014` | Peyghambarzadeh, S.M.; Hatami, A.; Ebrahimi, A.; Alavi Fazel, S.A. — Photographic study of bubble departure diameter in saturated pool boiling to electrolyte solutions. Chemical Industry & Chemical Engineering Quarterly 20(1), 143–153 (2014). Departure-diameter photos; no new HTC. |
+| 176 | `KutateladzeBorishanskiy1958` | Kutateladze, S.S.; Borishanskiy, V.M. — Справочник по теплотехнике (Handbook of Heat Engineering). 1958. Local djvu; boiling figures used as figure-read sources. |
+| 177 | `KutateladzeNakoryakov1984` | Kutateladze, S.S.; Nakoryakov, V.E. — Тепломассообмен и волны (Heat and Mass Transfer and Waves). 1984. Local djvu; boiling figures used as figure-read sources. |
+| 178 | `Gogonin2023`    | Gogonin, I.I. — Heat Transfer in Nucleate Boiling. 2023. Local PDF; HTC_04 cites Gogonin through VDI J1. |
+| 179 | `Gelperin1981`   | Gelperin, N.I. — Основные процессы и аппараты химической технологии (Basic Processes and Apparatus of Chemical Technology). 1981. Local djvu; selected heat-transfer pages. |
 
 <!-- references:end -->
 

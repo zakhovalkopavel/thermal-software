@@ -62,7 +62,7 @@ $$\frac{\mathrm{Nu}_{D,c}}{\mathrm{Nu}_D} = \left(\frac{\mu}{\mu_s}\right)^{0.14
 
 ## PIPE_CIRCULAR — transitional (2300 ≤ Re ≤ 10000)
 
-`Incropera2011` has no numbered transitional correlation. Gnielinski (8.62) is valid from Re = 3000. Optional second method: VDI G1 interpolation, printed p. 696 (29)–(37). The unrestored \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) form stays omitted.
+`Incropera2011` has no numbered transitional correlation. Auto for \(2300\le\mathrm{Re}<3000\) is VDI G1 interpolation, printed p. 696 (29)–(37). Gnielinski (8.62) is valid from Re = 3000. The unrestored \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) form stays omitted. Preferred `transitional` evaluates G1.
 
 ### Transition interpolation — Gnielinski
 *[VDI2010, p. 696, eq. 29]*
@@ -224,7 +224,7 @@ $$\varepsilon_{\mathrm{ш}}=\exp\left[0.85\frac{s/\delta}{(s/\delta)_{\mathrm{о
 
 Printed for \(s/\delta\ge 8\). \(\delta\) is the roughness-bump height and \(s\) is the streamwise pitch. The same page recommends \((s/\delta)_{\mathrm{опт}}=12\div 14\) and takes \((s/\delta)_{\mathrm{опт}}=13\) for \(\mathrm{Pr}=1\)–\(80\). Determining temperature and size follow (8.16): mean fluid temperature and \(d_{\mathrm{экв}}\). Page image confirms \(0.022\) and \(0.47\). The §8.4.3 text is turbulent flow in rough pipes; experimental roughness was made by machining (накатка, нарезка). The fit also used tubes and annular slots. Documented rough-pipe Nu is this Gomelauri form. The printed inputs are \(s\), \(\delta\), and \(s/\delta\).
 
-The API key `isachenko_roughness` still exists in code as \(0.023\,\mathrm{Re}^{0.8}\,\mathrm{Pr}^{0.4}(1+1.77\,e/D)\) until the code pass. That \(1.77\,e/D\) form is not printed on Isachenko pp. 185–200. Mikheev (3-40) p. 92 prints the coil factor \(1+1.77\,d/R\).
+The API key `isachenko_roughness` evaluates Gomelauri (8.20). \(\delta\) maps to `e` and \(s\) maps to `p`. Missing \(s/\delta\) refuses the key. The \(1.77\,e/D\) form is not printed on Isachenko pp. 185–200. Mikheev (3-40) p. 92 prints the coil factor \(1+1.77\,d/R\).
 
 ### ERSR pipe restatements — Musschenga, Hamersma, Fortuin
 *[MusschengaHamersmaFortuin1992, p. 4379, eq. 48; p. 4380, eq. 60]*
@@ -239,6 +239,7 @@ These restatements do not replace Incropera Dittus–Boelter or Sieder–Tate. E
 
 - Natural convection when forced flow is absent, or when the natural Nu exceeds the forced Nu
 - Laminar → Hausen (`mills` API name), `Incropera2011` (8.57)
+- \(2300\le\mathrm{Re}<3000\) → VDI G1 interpolation (`vdi_g1_transitional`), printed p. 696 (29)–(37). Missing `L` refuses Auto
 - Re ≥ 3000 → Gnielinski, `Incropera2011` (8.62)
 - Natural Nu → Churchill–Chu (Appendix B)
 
@@ -301,7 +302,7 @@ $$\mathrm{Nu}=\gamma\,\mathrm{Nu}_l(\mathrm{Re}_{\mathrm{crit}})+(1-\gamma)\,\ma
 
 $$\gamma=\frac{2.2\cdot 10^4-\mathrm{Re}}{2.2\cdot 10^4-\mathrm{Re}_{\mathrm{crit}}}$$
 
-Code still implements `seban_mclaughlin`. VDI 2010 heat transfer in coils is G3, printed pp. 709–711, not L1.3. L1.2 §1.4 is coil friction. Default coil Nu stays VDI G3. Printed Isachenko coil method, with \(R\) the coil radius of curvature:
+Auto coil Nu is `vdi_g3_coil`. `seban_mclaughlin` stays a preferred key. VDI 2010 heat transfer in coils is G3, printed pp. 709–711, not L1.3. L1.2 §1.4 is coil friction. Printed Isachenko coil method, with \(R\) the coil radius of curvature:
 
 ### First coil critical Reynolds number — Isachenko
 *[IsachenkoHeatTransfer, p. 190, eq. 8.17]*

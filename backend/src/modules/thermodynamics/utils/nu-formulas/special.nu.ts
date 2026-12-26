@@ -4,6 +4,8 @@ import { FlowGeometry } from '../../enums/flow-geometry.enum';
 import { CondensationFilmProps } from '../../types/condensation-film-props.type';
 import { CondensationFilmReynolds } from '../condensation-film-reynolds';
 import { CondensationModifiedNu } from '../condensation-modified-nu';
+import { WhitakerPackedBed } from '../whitaker-packed-bed';
+import { VdiG10Jet } from '../vdi-g10-jet';
 
 /**
  * Nu correlations for special geometries:
@@ -37,14 +39,10 @@ export const specialNu = {
   },
 
   /**
-   * Whitaker (1972) — packed bed with viscosity correction
-   * Nu = (0.5·Re^0.5 + 0.2·Re^(2/3))·Pr^(1/3)·(μ/μ_s)^0.25
-   * Source: Whitaker S. (1972) AIChE J. 18:361, Eq.(17)
-   * Range: Re [10–10⁴], Pr [0.7–380]
+   * Whitaker (1972) packed bed, eq. (54). Reynolds number from (51).
    */
-  whitakerPackedBed(re: number, pr: number, mu: number, mu_s: number): number {
-    return (0.5 * Math.pow(re, 0.5) + 0.2 * Math.pow(re, 2/3))
-      * Math.pow(pr, 1/3) * Math.pow(mu / mu_s, 0.25);
+  whitakerPackedBed(re: number, pr: number, epsilon: number | undefined): number {
+    return WhitakerPackedBed.nusselt(re, pr, epsilon);
   },
 
   // ── Rotating surfaces ──────────────────────────────────────────────────
@@ -85,31 +83,17 @@ export const specialNu = {
   // ── Impinging jets ─────────────────────────────────────────────────────
 
   /**
-   * Martin (1977) — single impinging jet
-   * Nu = G·Re_D^0.5·Pr^0.42
-   * G = (D/r)·[(1−1.1·D/r)/(1+0.1·(H/D−6)·D/r)]^0.5
-   * Source: Martin H. (1977) Adv.Heat Transfer 13:1; [VDI G8]
-   * Range: Re [2000–4×10⁵]
+   * VDI G10 single round nozzle, printed p. 746 eq. (6). Reads d_jet.
    */
-  martinJetSingle(re: number, pr: number, dims: GeometryDimsDto, D: number): number {
-    const Hd = (dims.H ?? 6) / D;
-    const rd = (dims.r ?? 3 * D) / D;
-    const G  = (1/rd) * Math.sqrt(Math.max(0, (1 - 1.1/rd) / (1 + 0.1 * (Hd - 6) / rd)));
-    return G * Math.pow(re, 0.5) * Math.pow(pr, 0.42);
+  martinJetSingle(re: number, pr: number, dims: GeometryDimsDto, _D: number): number {
+    return VdiG10Jet.single(re, pr, dims);
   },
 
   /**
-   * Martin (1977) — array of impinging jets
-   * Source: Martin H. (1977) Adv.Heat Transfer 13:1; [VDI G8]
-   * Range: Re [2000–4×10⁵]
+   * VDI G10 array of round nozzles, printed p. 746 eq. (8), Re^{2/3}.
    */
-  martinJetArray(re: number, pr: number, dims: GeometryDimsDto, D: number): number {
-    const Hd = (dims.H ?? 6) / D;
-    const rd = (dims.r ?? 3 * D) / D;
-    const f  = dims.f_jet ?? 0.02;
-    const G  = (1/rd) * Math.sqrt(Math.max(0, (1 - 1.1/rd) / (1 + 0.1 * (Hd - 6) / rd)));
-    const K  = Math.pow(1 + Math.pow(Hd / (0.6 / Math.sqrt(f)), 6), -0.05);
-    return K * G * Math.pow(re, 0.5) * Math.pow(pr, 0.42);
+  martinJetArray(re: number, pr: number, dims: GeometryDimsDto, _D: number): number {
+    return VdiG10Jet.array(re, pr, dims);
   },
 
   // ── Condensation ───────────────────────────────────────────────────────
@@ -117,7 +101,7 @@ export const specialNu = {
   /**
    * Nusselt laminar film condensation (Incropera §10.7 / §10.9).
    * Plate: Nu_L = 0.943·[ρ_l(ρ_l−ρ_v)g h_fg' L³/(μ_l λ_l ΔT)]^(1/4)
-   * Tube:  Nu_D = 0.725·[… D³ …]^(1/4)
+   * Tube:  Nu_D = 0.729·[… D³ …]^(1/4)
    * Returns Nu_L = hL/k (or Nu_D). Wave-free regime Re_δ ≤ 30.
    */
   nusseltCondensation(film: CondensationFilmProps, L_or_D: number, geometry: FlowGeometry): number {
@@ -232,7 +216,7 @@ export const specialNu = {
     switch (corr) {
       case 'gunn':                     return specialNu.gunn(re, pr, dims.epsilon ?? 0.4);
       case 'wakao_funazkri':           return specialNu.wakaoFunazkri(re, pr);
-      case 'whitaker_packed_bed':      return specialNu.whitakerPackedBed(re, pr, mu, mu_s);
+      case 'whitaker_packed_bed':      return specialNu.whitakerPackedBed(re, pr, dims.epsilon);
       case 'dorfman_disk':             return specialNu.dorfmanDisk(re, pr, dims, nu_f);
       case 'bjorklund_kays':           return specialNu.bjorklundKays(pr, dims, nu_f);
       case 'martin_jet_single':        return specialNu.martinJetSingle(re, pr, dims, D);

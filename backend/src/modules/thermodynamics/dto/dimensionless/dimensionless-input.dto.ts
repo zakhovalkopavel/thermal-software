@@ -210,4 +210,10 @@ export class DimensionlessInputDto {
     default: false,
   })
   @IsOptional() @IsBoolean() isHeating?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'When true, mixed convection uses the opposing-flow minus branch of Incropera (9.64).',
+    default: false,
+  })
+  @IsOptional() @IsBoolean() opposingFlow?: boolean;
 }

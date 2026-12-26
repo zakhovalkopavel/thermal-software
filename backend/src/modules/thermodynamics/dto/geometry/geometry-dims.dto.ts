@@ -48,6 +48,9 @@ export class GeometryDimsDto {
   @ApiPropertyOptional({ description: 'Longitudinal pitch between tube-bank columns [m]' })
   @IsOptional() @IsNumber() S_L?: number;
 
+  @ApiPropertyOptional({ description: 'Number of tube-bank rows N_L. Missing N_L is treated as N_L ≥ 20.' })
+  @IsOptional() @IsNumber() N_L?: number;
+
   @ApiPropertyOptional({ description: 'Inclination angle from vertical for inclined plates [°], default 0' })
   @IsOptional() @IsNumber() angle_deg?: number;
 

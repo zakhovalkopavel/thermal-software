@@ -12,6 +12,7 @@ import { CondensationGeometry } from '../utils/condensation-geometry';
 import { BoilingGeometry } from '../utils/boiling-geometry';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
+import { TubeBankFlow } from '../utils/tube-bank-flow';
 
 /**
  * Resolves Re, Pr, Gr, Ra and phase-change film props for Nusselt / HTC.
@@ -69,8 +70,12 @@ export class DimensionlessPropsService {
     const Pr = this.numbers.prandtl(mu, Cp, lambda);
     let Re = 0;
     if (w > 0 && dto.dimensions) {
-      const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
+      const dims = dto.dimensions as GeometryDimsDto;
+      const L = this.numbers.characteristicLength(dto.geometry, dims);
       Re = this.numbers.reynolds(rho, w, L, mu);
+      if (TubeBankFlow.isTubeBank(dto.geometry)) {
+        Re *= TubeBankFlow.maxVelocityFactor(dto.geometry, dims);
+      }
     }
 
     let Gr = 0;
@@ -81,8 +86,25 @@ export class DimensionlessPropsService {
       Ra = Gr * Pr;
     }
 
+    const wall = Ts !== undefined && fluid && !isCondensation && !isPool && !isFilmBoil
+      ? resolveFluid({
+        fluid: dto.fluid,
+        compoundId: dto.compoundId,
+        composition: dto.composition,
+        T_fluid_K: Ts,
+        P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
+        phase: dto.phase,
+      })
+      : null;
+    const Pr_s = wall
+      ? this.numbers.prandtl(wall.mu_Pa_s, wall.Cp_J_kgK, wall.lambda)
+      : undefined;
+    const mu_s = wall?.mu_Pa_s;
+
     return {
       Re, Pr, Gr, Ra, lambda, mu_f: mu, nu_f,
+      ...(Pr_s !== undefined && Number.isFinite(Pr_s) ? { Pr_s } : {}),
+      ...(mu_s !== undefined && Number.isFinite(mu_s) ? { mu_s } : {}),
       ...(film ? { condensationFilm: film } : {}),
       ...(poolBoiling ? { poolBoiling } : {}),
       ...(filmBoiling ? { filmBoiling } : {}),

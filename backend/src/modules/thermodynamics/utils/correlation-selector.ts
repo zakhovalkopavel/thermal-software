@@ -3,7 +3,6 @@ import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
 import { CorrelationName } from '../enums/correlation-name.enum';
 import { CorrelationFamily } from '../enums/correlation-family.enum';
 import { CORRELATION_NAME_TO_FAMILY } from '../constants/correlation-families.constants';
-import { CONDENSATION } from '../constants/condensation.constants';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlowRegime } from '../types/flow-regime.type';
 import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
@@ -20,6 +19,10 @@ import { specialNu } from './nu-formulas/special.nu';
 import { PoolBoilingCorrelations } from './pool-boiling-correlations';
 import { FilmBoilingCorrelations } from './film-boiling-correlations';
 import { BoilingGeometry } from './boiling-geometry';
+import { CorrelationAuto } from './correlation-auto';
+import { VdiG1Transitional } from './vdi-g1-transitional';
+import { VdiG3Coil } from './vdi-g3-coil';
+import { VdiG9PackedBed } from './vdi-g9-packed-bed';
 
 /**
  * Routes a CorrelationName to its Nu-formula implementation.
@@ -79,11 +82,8 @@ export class CorrelationSelectorHelper {
     regime: FlowRegime,
   ): number {
     const { Re, Pr, Ra, mu_f, nu_f, condensationFilm, poolBoiling, filmBoiling } = resolved;
-    // mu_f = dynamic viscosity at bulk temperature — resolved from fluid state (Mode B).
-    // For wall-correction correlations (Sieder-Tate, Whitaker) the wall-temperature
-    // viscosity mu_s is not available from Mode B; use mu_f as a conservative fallback
-    // (ratio = 1, no correction). This is physically correct for gases with small ΔT.
-    const mu_s      = mu_f;
+    const mu_s      = resolved.mu_s ?? mu_f;
+    const pr_s      = resolved.Pr_s;
     const dims      = (params.dimensions ?? {}) as GeometryDimsDto;
     const D         = (dims.a ?? 0.05) * 2;
     const isHeating = params.isHeating !== false;
@@ -95,21 +95,38 @@ export class CorrelationSelectorHelper {
       )
       : 0;
 
+    if (corr === CorrelationName.VdiG1Transitional || corr === CorrelationName.Transitional) {
+      const length = dims.L ?? dims.c;
+      if (length === undefined) throw new Error('VDI G1 requires pipe length L.');
+      const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
+      return VdiG1Transitional.nusselt(Re, Pr, diameter, length);
+    }
+    if (corr === CorrelationName.VdiG3Coil) {
+      return VdiG3Coil.nusselt(Re, Pr, pr_s, mu_f, resolved.mu_s, dims.D ?? 0, dims.D_c ?? 0);
+    }
+    if (corr === CorrelationName.VdiG9PackedBed) {
+      return VdiG9PackedBed.nusselt(Re, Pr, dims.epsilon, params.geometry);
+    }
+
     const family = CORRELATION_NAME_TO_FAMILY[corr];
 
     switch (family) {
       case CorrelationFamily.PipeDuct:
-        return pipeDuctNu.compute(corr, dims, mu_f, mu_s, isHeating, Re, Pr, regime);
+        return pipeDuctNu.compute(corr, dims, mu_f, mu_s, isHeating, Re, Pr, regime, pr_s ?? Pr);
       case CorrelationFamily.FlatPlate:
-        return flatPlateNu.compute(corr, Re, Pr, mu_f, mu_s);
+        return flatPlateNu.compute(corr, Re, Pr, mu_f, resolved.mu_s);
       case CorrelationFamily.Cylinder:
         return cylinderNu.compute(corr, Re, Pr, mu_f, mu_s);
       case CorrelationFamily.Sphere:
         return sphereNu.compute(corr, Re, Pr, mu_f, mu_s);
       case CorrelationFamily.TubeBank:
-        return tubeBankNu.compute(corr, Re, Pr, mu_f, mu_s, dims, params.geometry);
-      case CorrelationFamily.NaturalConvection:
-        return naturalConvectionNu.compute(corr, Re, Pr, Ra, dims);
+        return tubeBankNu.compute(corr, Re, Pr, mu_f, mu_s, dims, params.geometry, pr_s);
+      case CorrelationFamily.NaturalConvection: {
+        const nuForced = corr === CorrelationName.MixedPowerSum
+          ? CorrelationSelectorHelper.mixedForcedNu(params, resolved)
+          : undefined;
+        return naturalConvectionNu.compute(corr, Re, Pr, Ra, dims, nuForced, params.opposingFlow === true);
+      }
       case CorrelationFamily.PoolBoiling: {
         if (!poolBoiling) throw new Error(`${corr} requires resolved pool-boiling props`);
         const alpha = PoolBoilingCorrelations.alpha(corr, poolBoiling);
@@ -145,91 +162,31 @@ export class CorrelationSelectorHelper {
     params: DimensionlessInputDto,
     Re_delta = 0,
   ): CorrelationName {
-    switch (geo) {
-      case FlowGeometry.PIPE_CIRCULAR:
-      case FlowGeometry.DUCT_SQUARE:
-      case FlowGeometry.DUCT_RECTANGULAR:
-      case FlowGeometry.DUCT_TRIANGULAR:
-      case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
-      case FlowGeometry.DUCT_ELLIPTICAL:
-      case FlowGeometry.DUCT_TRAPEZOIDAL:
-      case FlowGeometry.PIPE_ANNULUS:
-      case FlowGeometry.PARALLEL_PLATES:
-        if (regime === FlowRegime.NATURAL)      return CorrelationName.ChurchillChu;
-        if (regime === FlowRegime.LAMINAR)      return CorrelationName.Mills;
-        if (regime === FlowRegime.TRANSITIONAL) return Re < 3000 ? CorrelationName.Transitional : CorrelationName.Gnielinski;
-        return CorrelationName.Gnielinski;
-      case FlowGeometry.CYLINDER_CROSSFLOW:
-        return CorrelationName.ChurchillBernstein;
-      case FlowGeometry.SPHERE_FORCED:
-        return params.isDiffusion ? CorrelationName.SphereDiffusion : CorrelationName.SphereRanzMarshall;
-      case FlowGeometry.FLAT_PLATE:
-      case FlowGeometry.FLAT_PLATE_ROUGH:
-        return Re <= 5e5 ? CorrelationName.FlatPlateLaminar : CorrelationName.FlatPlateMixed;
-      case FlowGeometry.TUBE_BANK_INLINE:
-      case FlowGeometry.TUBE_BANK_STAGGERED:
-        return CorrelationName.Zukauskas;
-      case FlowGeometry.VERTICAL_PLATE:
-      case FlowGeometry.VERTICAL_CYLINDER:
-        return CorrelationName.ChurchillChu;
-      case FlowGeometry.HORIZONTAL_CYLINDER:
-        return CorrelationName.Morgan;
-      case FlowGeometry.HORIZONTAL_PLATE_HOT_UP:
-        return CorrelationName.McAdamsHotUp;
-      case FlowGeometry.HORIZONTAL_PLATE_HOT_DOWN:
-        return CorrelationName.McAdamsHotDown;
-      case FlowGeometry.INCLINED_PLATE:
-        return CorrelationName.ChurchillInclined;
-      case FlowGeometry.SPHERE_NATURAL:
-        return CorrelationName.ChurchillSphereNatural;
-      case FlowGeometry.CONCENTRIC_CYLINDERS:
-        return CorrelationName.RaithbyHollandsCylinders;
-      case FlowGeometry.CONCENTRIC_SPHERES:
-        return CorrelationName.RaithbyHollandsSpheres;
-      case FlowGeometry.HORIZONTAL_CAVITY:
-        return CorrelationName.Hollands;
-      case FlowGeometry.VERTICAL_CAVITY:
-        return CorrelationName.MacGregorEmery;
-      case FlowGeometry.MIXED_PIPE_VERTICAL:
-      case FlowGeometry.MIXED_PLATE_VERTICAL:
-        return CorrelationName.MixedPowerSum;
-      case FlowGeometry.PACKED_BED:
-      case FlowGeometry.PACKED_BED_CYLINDER:
-        return Re > 1e5 || (params.dimensions?.epsilon ?? 0.4) < 0.35
-          ? CorrelationName.WakaoFunazkri : CorrelationName.Gunn;
-      case FlowGeometry.HELICAL_COIL:
-        return CorrelationName.SebanMcLaughlin;
-      case FlowGeometry.CORRUGATED_PIPE:
-      case FlowGeometry.RIBBED_CHANNEL:
-        return CorrelationName.WebbEckertGoldstein;
-      case FlowGeometry.ELLIPTICAL_CYLINDER:
-        return CorrelationName.EllipticalCylinderOwen;
-      case FlowGeometry.CONE_CROSSFLOW:
-        return CorrelationName.ConeYuge;
-      case FlowGeometry.CONDENSATION_VERTICAL_PLATE:
-        if (Re_delta > CONDENSATION.turbulentReMin) return CorrelationName.LabuntsovCondensation;
-        if (Re_delta > CONDENSATION.waveFreeReMax) return CorrelationName.KutateladzeCondensation;
-        return CorrelationName.NusseltCondensation;
-      case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
-        return CorrelationName.NusseltCondensation;
-      case FlowGeometry.POOL_BOILING:
-        return CorrelationName.Rohsenow;
-      case FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER:
-        return CorrelationName.BromleyFilmCylinder;
-      case FlowGeometry.FILM_BOILING_SPHERE:
-        return CorrelationName.BromleyFilmSphere;
-      case FlowGeometry.FILM_BOILING_VERTICAL_PLATE:
-        return CorrelationName.IsachenkoFilmVertical;
-      case FlowGeometry.ROTATING_DISK:
-        return CorrelationName.DorfmanDisk;
-      case FlowGeometry.ROTATING_CYLINDER:
-        return CorrelationName.BjorklundKays;
-      case FlowGeometry.IMPINGING_JET_SINGLE:
-        return CorrelationName.MartinJetSingle;
-      case FlowGeometry.IMPINGING_JET_ARRAY:
-        return CorrelationName.MartinJetArray;
-      default:
-        return CorrelationName.Gnielinski;
+    return CorrelationAuto.best(geo, Re, regime, params, Re_delta);
+  }
+
+  private static mixedForcedNu(
+    params: DimensionlessInputDto,
+    resolved: ResolvedDimensionlessPropsDto,
+  ): number {
+    const { Re, Pr } = resolved;
+    if (params.geometry === FlowGeometry.MIXED_PLATE_VERTICAL) {
+      return Re <= 5e5
+        ? flatPlateNu.laminar(Re, Pr)
+        : flatPlateNu.mixed(Re, Pr);
     }
+    const dims = (params.dimensions ?? {}) as GeometryDimsDto;
+    if (Re < 2300) {
+      const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
+      const length = dims.L ?? dims.c ?? diameter;
+      return pipeDuctNu.mills(Re, Pr, diameter, length);
+    }
+    if (Re < 3000) {
+      const length = dims.L ?? dims.c;
+      if (length === undefined) throw new Error('Mixed pipe G1 needs length L.');
+      const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
+      return VdiG1Transitional.nusselt(Re, Pr, diameter, length);
+    }
+    return pipeDuctNu.gnielinski(Re, Pr);
   }
 }

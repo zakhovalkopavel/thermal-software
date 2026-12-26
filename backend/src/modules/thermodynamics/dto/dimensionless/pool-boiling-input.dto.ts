@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsNumber, IsOptional } from 'class-validator';
+import { IsBoolean, IsEnum, IsNumber, IsOptional } from 'class-validator';
+import { StephanFluidClass } from '../../enums/stephan-fluid-class.enum';
 
 /**
  * Optional nucleate pool-boiling overrides on a dimensionless / HTC request.
@@ -69,4 +70,23 @@ export class PoolBoilingInputDto {
   @ApiPropertyOptional({ description: 'Gorenflo wall roughness R_a [µm]. Default: 0.4 µm.', example: 0.4 })
   @IsOptional() @IsNumber()
   Ra_um?: number;
+
+  @ApiPropertyOptional({
+    enum: StephanFluidClass,
+    description: 'Stephan–Abdelsalam fluid class. Water Auto of this key stays eq. (6). Unknown class uses eq. (10).',
+  })
+  @IsOptional() @IsEnum(StephanFluidClass)
+  stephanClass?: StephanFluidClass;
+
+  @ApiPropertyOptional({ description: 'Wall thermal conductivity λ [W/(m·K)] for Gorenflo F_W and Stephan X9.' })
+  @IsOptional() @IsNumber()
+  wallLambda_W_mK?: number;
+
+  @ApiPropertyOptional({ description: 'Wall density ρ [kg/m³] for Gorenflo F_W and Stephan X9.' })
+  @IsOptional() @IsNumber()
+  wallRho_kg_m3?: number;
+
+  @ApiPropertyOptional({ description: 'Wall specific heat c [J/(kg·K)] for Gorenflo F_W and Stephan X9.' })
+  @IsOptional() @IsNumber()
+  wallCp_J_kgK?: number;
 }

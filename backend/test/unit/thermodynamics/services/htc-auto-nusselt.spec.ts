@@ -1,0 +1,115 @@
+import { DimensionlessCalculationService } from '../../../../src/modules/thermodynamics/services/dimensionless-calculation.service';
+import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
+import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
+import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
+import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
+import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
+import { CorrelationName } from '../../../../src/modules/thermodynamics/enums/correlation-name.enum';
+import { BadRequestException } from '@nestjs/common';
+
+describe('HTC Auto nusselt paths', () => {
+  let service: DimensionlessCalculationService;
+
+  beforeEach(() => {
+    const gasProps = new GasPropertiesService();
+    const transport = new TransportService();
+    const numbers = new DimensionlessNumbersService();
+    const compoundFluidProps = new CompoundFluidPropsService(gasProps, transport);
+    service = new DimensionlessCalculationService(
+      gasProps,
+      transport,
+      numbers,
+      compoundFluidProps,
+      new DimensionlessPropsService(
+        numbers,
+        new CondensationFilmService(compoundFluidProps),
+        new PoolBoilingFilmService(compoundFluidProps),
+        new FilmBoilingFilmService(compoundFluidProps),
+      ),
+    );
+  });
+
+  it('uses G1 Auto for transitional pipe flow when L is supplied', () => {
+    const res = service.nusselt({
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      dimensions: { a: 0.05, L: 2 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.4,
+    });
+    expect(res.Re).toBeGreaterThan(2300);
+    expect(res.Re).toBeLessThan(3000);
+    expect(res.correlation).toBe(CorrelationName.VdiG1Transitional);
+    expect(res.Nu).toBeGreaterThan(0);
+  });
+
+  it('refuses G1 Auto when pipe length L is missing', () => {
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      dimensions: { a: 0.05 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.4,
+    })).toThrow(BadRequestException);
+  });
+
+  it('uses packed-bed G9 Auto and helical-coil G3 Auto', () => {
+    const bed = service.nusselt({
+      geometry: FlowGeometry.PACKED_BED,
+      dimensions: { a: 0.01, epsilon: 0.4 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.5,
+    });
+    expect(bed.correlation).toBe(CorrelationName.VdiG9PackedBed);
+    expect(bed.Nu).toBeGreaterThan(2);
+
+    const coil = service.nusselt({
+      geometry: FlowGeometry.HELICAL_COIL,
+      dimensions: { D: 0.02, D_c: 0.4 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      T_surface_K: 320,
+      w_m_s: 1,
+    });
+    expect(coil.correlation).toBe(CorrelationName.VdiG3Coil);
+    expect(coil.Nu).toBeGreaterThan(0);
+  });
+
+  it('refuses Auto for an elliptical cylinder and still evaluates a preferred key', () => {
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.ELLIPTICAL_CYLINDER,
+      dimensions: { a: 0.02, b: 0.01 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 5,
+    })).toThrow(BadRequestException);
+
+    const preferred = service.nusselt({
+      geometry: FlowGeometry.ELLIPTICAL_CYLINDER,
+      dimensions: { a: 0.02, b: 0.01 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 5,
+      preferredCorrelation: CorrelationName.EllipticalCylinderOwen,
+    });
+    expect(preferred.correlation).toBe(CorrelationName.EllipticalCylinderOwen);
+    expect(preferred.Nu).toBeGreaterThan(0);
+  });
+
+  it('reads d_jet on single-jet Auto', () => {
+    const res = service.nusselt({
+      geometry: FlowGeometry.IMPINGING_JET_SINGLE,
+      dimensions: { d_jet: 0.01, H: 0.05, r: 0.04 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 20,
+    });
+    expect(res.correlation).toBe(CorrelationName.MartinJetSingle);
+    expect(res.Nu).toBeGreaterThan(0);
+  });
+});

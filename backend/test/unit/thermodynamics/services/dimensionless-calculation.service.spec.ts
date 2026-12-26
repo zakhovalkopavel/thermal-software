@@ -382,7 +382,7 @@ describe('specialNu condensation formulas', () => {
     ).toBeCloseTo(expected, 10);
   });
 
-  it('nusseltCondensation tube uses 0.725 coefficient', () => {
+  it('nusseltCondensation tube uses 0.729 coefficient', () => {
     const D = 0.05;
     const plate = specialNu.nusseltCondensation(film, D, FlowGeometry.CONDENSATION_VERTICAL_PLATE);
     const tube = specialNu.nusseltCondensation(film, D, FlowGeometry.CONDENSATION_HORIZONTAL_TUBE);

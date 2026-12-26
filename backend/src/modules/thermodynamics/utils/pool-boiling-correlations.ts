@@ -1,7 +1,8 @@
 import { CorrelationName } from '../enums/correlation-name.enum';
-import { GORENFLO_POOL } from '../constants/gorenflo-pool.constants';
 import { POOL_BOILING } from '../constants/pool-boiling.constants';
 import { PoolBoilingProps } from '../types/pool-boiling-props.type';
+import { GorenfloPool } from './gorenflo-pool';
+import { StephanAbdelsalam } from './stephan-abdelsalam';
 
 /**
  * Nucleate pool-boiling heat-transfer coefficients for a given wall superheat.
@@ -17,9 +18,9 @@ export class PoolBoilingCorrelations {
       case CorrelationName.Cooper:
         return PoolBoilingCorrelations.cooper(props);
       case CorrelationName.StephanAbdelsalam:
-        return PoolBoilingCorrelations.stephanAbdelsalam(props);
+        return StephanAbdelsalam.alpha(props);
       case CorrelationName.GorenfloPool:
-        return PoolBoilingCorrelations.gorenflo(props);
+        return GorenfloPool.alpha(props);
       default:
         return undefined;
     }
@@ -73,68 +74,20 @@ export class PoolBoilingCorrelations {
     return PoolBoilingCorrelations.fromPowerLaw(c, POOL_BOILING.cooperFluxExponent, props.deltaT_K);
   }
 
-  /**
-   * Stephan–Abdelsalam water eq. (6), d = 0.146 β b, β = 45°.
-   * X3 and X4 use the 1980 nomenclature kJ units; a' stays SI.
-   */
+  /** Kept for existing specs. Water eq. (6) stays the Auto class. */
   static stephanAbdelsalam(props: PoolBoilingProps): number | undefined {
-    const pr = props.P_Pa / props.Pc_Pa;
-    if (!(pr >= POOL_BOILING.stephanWaterPrMin) || !(pr <= POOL_BOILING.stephanWaterPrMax)) {
-      return undefined;
-    }
-    const d = PoolBoilingCorrelations.stephanDiameter(props);
-    if (d === undefined) return undefined;
-    const a_l = props.lambda_l / (props.rho_l * props.Cp_l);
-    if (!(a_l > 0)) return undefined;
-    const cpKilo = props.Cp_l / POOL_BOILING.stephanSiToKilo;
-    const latentKilo = props.h_fg / POOL_BOILING.stephanSiToKilo;
-    const x3 = (cpKilo * props.T_sat_K * d * d) / (a_l * a_l);
-    const x4 = (latentKilo * d * d) / (a_l * a_l);
-    const x13 = (props.rho_l - props.rho_v) / props.rho_l;
-    if (!(x3 > 0) || !(x4 > 0) || !(x13 > 0)) return undefined;
-    const unitFluxNu = POOL_BOILING.stephanWaterPrefactor
-      * ((d / (props.lambda_l * props.T_sat_K)) ** POOL_BOILING.stephanWaterX1)
-      * (x4 ** POOL_BOILING.stephanWaterX4)
-      * (x3 ** POOL_BOILING.stephanWaterX3)
-      * (x13 ** POOL_BOILING.stephanWaterX13);
-    const c = (unitFluxNu * props.lambda_l) / d;
-    const alpha = PoolBoilingCorrelations.fromPowerLaw(c, POOL_BOILING.stephanWaterX1, props.deltaT_K);
-    if (alpha === undefined) return undefined;
-    const rp = props.Rp_um / POOL_BOILING.roughnessDefault_um;
-    if (!(rp > 0)) return undefined;
-    return alpha * (rp ** POOL_BOILING.stephanRpExponent);
+    return StephanAbdelsalam.alpha(props);
   }
 
   /** VDI H2 eqs. (5)–(7b), (9c). Water uses Table 1 α0,exp unless overridden. */
   static gorenflo(props: PoolBoilingProps): number | undefined {
-    const pStar = props.P_Pa / props.Pc_Pa;
-    const alpha0 = props.alpha0_W_m2K;
-    if (!(pStar > 0) || !(pStar < 1) || alpha0 === undefined || !(alpha0 > 0) || !(props.deltaT_K > 0)) {
-      return undefined;
-    }
-    const n = GORENFLO_POOL.waterN0 - GORENFLO_POOL.waterNSlope * (pStar ** GORENFLO_POOL.waterNPExponent);
-    const fp = GORENFLO_POOL.waterFpA * (pStar ** GORENFLO_POOL.waterFpAExponent)
-      + GORENFLO_POOL.waterFpB * (pStar ** 2)
-      + (GORENFLO_POOL.waterFpC * (pStar ** 2)) / (1 - pStar ** 2);
-    const fw = (props.Ra_um / GORENFLO_POOL.ra0_um) ** GORENFLO_POOL.wallRoughnessExponent;
-    if (!(n < 1) || !(fp > 0) || !(fw > 0)) return undefined;
-    const factor = alpha0 * fp * fw;
-    const scaled = (props.deltaT_K / GORENFLO_POOL.q0_W_m2) ** n;
-    return (factor * scaled) ** (1 / (1 - n));
+    return GorenfloPool.alpha(props);
   }
 
   static capillaryLength(sigma: number, rhoL: number, rhoV: number, g: number): number | undefined {
     const denom = g * (rhoL - rhoV);
     if (!(sigma > 0) || !(denom > 0)) return undefined;
     return Math.sqrt(sigma / denom);
-  }
-
-  private static stephanDiameter(props: PoolBoilingProps): number | undefined {
-    const laplace = (2 * props.sigma) / (props.g_m_s2 * (props.rho_l - props.rho_v));
-    if (!(laplace > 0)) return undefined;
-    const b = Math.sqrt(laplace);
-    const d = POOL_BOILING.stephanBreakOffPrefactor * POOL_BOILING.stephanWaterContactAngle_deg * b;
-    return d > 0 ? d : undefined;
   }
 
   private static fromFlux(q: number, deltaT: number): number | undefined {

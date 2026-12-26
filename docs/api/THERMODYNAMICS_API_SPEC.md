@@ -101,12 +101,15 @@ See [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_
 
 For `pool_boiling`, optional nested `poolBoiling: PoolBoilingInputDto` may supply
 saturation props and correlation constants (`Csf`, `n`, `Rp_um`, `copperCylinder`,
-`alpha0_W_m2K`, `Ra_um`). Water auto-fills missing fields from the saturation
+`alpha0_W_m2K`, `Ra_um`, `stephanClass`, `wallLambda_W_mK`, `wallRho_kg_m3`,
+`wallCp_J_kgK`). Water auto-fills missing fields from the saturation
 line at \(T_\mathrm{sat}/P\): saturated liquid, and vapour density at that
 \(T_\mathrm{sat}\) and \(P\). Incomplete non-water props return 400. Auto
 correlation is `rohsenow`.
 Preferred names: `rohsenow`, `tolubinsky_kobasko`, `cooper`, `stephan_abdelsalam`,
 `gorenflo_pool`. Gorenflo needs \(\alpha_0\); water uses VDI Table 1 \(5.6\,\mathrm{kW/m^2K}\).
+Other fluids use Gorenflo (6a) and (7a). Missing wall material uses the copper ratio \(1\).
+Water Auto of `stephan_abdelsalam` stays eq. (6). A non-water request without a class uses eq. (10).
 Printed calculated nucleate HTC used by the checkpoint tests is listed in
 [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
 Wall \(T_\mathrm{surface}\) must be above \(T_\mathrm{sat}\).
@@ -122,6 +125,14 @@ See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FI
 
 The HTC calculator selects convection, nucleate boiling, film boiling, or condensation
 as an explicit regime. Solution `/htc` offers convection and nucleate only.
+
+Convection Auto: laminar pipe uses Hausen (`mills`); \(2300\le\mathrm{Re}<3000\) uses
+`vdi_g1_transitional` and needs `dimensions.L`; Re ≥ 3000 uses `gnielinski`.
+Packed-bed Auto is `vdi_g9_packed_bed`. Coil Auto is `vdi_g3_coil`. Jet Auto keeps
+`martin_jet_*` and reads `d_jet`. `opposingFlow` selects the mixed minus branch.
+Unsourced Auto geometries (`elliptical_cylinder`, `cone_crossflow`, corrugated /
+ribbed, rotating disk / cylinder, `fluidized_bed`, sphere `isDiffusion`) return 400.
+A preferred unsourced key still evaluates.
 
 ---
 

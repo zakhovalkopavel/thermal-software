@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
-import { CMS_SEED_PATHS } from '../constants/cms-paths.constants';
+import { CMS_PATHS } from '../constants/cms-paths.constants';
 import { RETIRED_CMS_PATHS } from '../constants/retired-cms-paths.constants';
 import type { PageSeedEntry } from '../types/page-seed-entry.type';
 import type { SiteSettingSeedEntry } from '../types/site-setting-seed-entry.type';
@@ -18,8 +18,8 @@ export class CmsSeedService {
   ) {}
 
   async importAll(): Promise<{ pages: number; settings: number }> {
-    const pagesPath = this.resolveSeedPath(CMS_SEED_PATHS.PAGES);
-    const settingsPath = this.resolveSeedPath(CMS_SEED_PATHS.SITE_SETTINGS);
+    const pagesPath = this.resolveSeedPath(CMS_PATHS.PAGES);
+    const settingsPath = this.resolveSeedPath(CMS_PATHS.SITE_SETTINGS);
 
     const pages = JSON.parse(
       await readFile(pagesPath, 'utf8'),

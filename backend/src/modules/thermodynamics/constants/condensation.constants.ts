@@ -5,8 +5,8 @@
 export const CONDENSATION = {
   /** Vertical plate laminar Nu_L = hL/k prefactor (§10.7) */
   nusseltPlateCoeff: 0.943,
-  /** Horizontal tube laminar Nu_D = hD/k prefactor (§10.9) */
-  nusseltTubeCoeff: 0.725,
+  /** Horizontal tube laminar Nu_D = hD/k prefactor, Incropera (10.46) */
+  nusseltTubeCoeff: 0.729,
   /** Sensible-heat correction: h_fg' = h_fg + factor·Cp_l·ΔT */
   hfgSensibleFactor: 0.68,
   /** Re_δ = 4·Γ/μ_l */

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { BodyGeometry } from '../enums/body-geometry.enum';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
@@ -158,14 +158,31 @@ export class DimensionlessNumbersService {
         preferredUsed = true;
       } else {
         preferredRejectedReason = rejection;
-        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+        try {
+          selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          throw new BadRequestException(message);
+        }
       }
     } else {
-      selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+      try {
+        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new BadRequestException(message);
+      }
     }
 
-    const mainResult = allResults[selectedCorr]
-      ?? CorrelationSelectorHelper.run(selectedCorr, resolved, params, regime);
+    let mainResult = allResults[selectedCorr];
+    if (!mainResult) {
+      try {
+        mainResult = CorrelationSelectorHelper.run(selectedCorr, resolved, params, regime);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new BadRequestException(message);
+      }
+    }
     const Nu        = mainResult.Nu;
     const boilingAlpha = poolBoiling
       ? PoolBoilingCorrelations.alpha(selectedCorr, poolBoiling)

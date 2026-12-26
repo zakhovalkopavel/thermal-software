@@ -1,7 +1,13 @@
 import { FlowRegime } from '../../types/flow-regime.type';
 import { GeometryDimsDto } from '../../dto/geometry/geometry-dims.dto';
 import { MIKHEEV_PIPE } from '../../constants/mikheev-pipe.constants';
+import { HAUSEN_ENTRY } from '../../constants/hausen-entry.constants';
+import { GNIELINSKI_PIPE } from '../../constants/gnielinski-pipe.constants';
+import { PETUKHOV } from '../../constants/petukhov.constants';
+import { GOMELAURI } from '../../constants/gomelauri.constants';
+import { WHITAKER } from '../../constants/whitaker.constants';
 import { mikheevEpsilonL } from '../mikheev-epsilon-l.util';
+import { ChurchillPipeFriction } from '../churchill-pipe-friction';
 
 /**
  * Nu correlations for internal pipe and duct flow.
@@ -10,14 +16,16 @@ import { mikheevEpsilonL } from '../mikheev-epsilon-l.util';
 export const pipeDuctNu = {
 
   /**
-   * Mills (1992) — laminar developing flow
-   * Nu = 3.66 + (0.065·Re·Pr·D/L) / (1 + 0.4·(Re·Pr·D/L)^(2/3))
-   * Source: [Leg 871]; Mills A.F. (1992) Heat Transfer, Irwin §8.4
+   * Hausen thermal-entry laminar Nu. API key remains `mills`.
+   * Nu = 3.66 + 0.0668·Gz / (1 + 0.04·Gz^(2/3)), Gz = (D/L)·Re·Pr
+   * Source: Incropera 2011 eq. (8.57)
    */
   mills(Re: number, Pr: number, D: number, L: number): number {
-    if (D <= 0 || L <= 0) return 3.66;
-    const x = 0.065 * Re * Pr * D / L;
-    return 3.66 + x / (1 + 0.4 * Math.pow(Re * Pr * D / L, 2/3));
+    if (D <= 0 || L <= 0) return HAUSEN_ENTRY.FULLY_DEVELOPED_NU;
+    const gz = Re * Pr * D / L;
+    return HAUSEN_ENTRY.FULLY_DEVELOPED_NU
+      + (HAUSEN_ENTRY.GRAETZ_NUMERATOR * gz)
+        / (1 + HAUSEN_ENTRY.GRAETZ_DENOMINATOR * Math.pow(gz, HAUSEN_ENTRY.GRAETZ_DENOMINATOR_EXPONENT));
   },
 
   /**
@@ -41,9 +49,8 @@ export const pipeDuctNu = {
   fullyDevelopedUniformQ(): number { return 4.36; },
 
   /**
-   * Transitional regime (2300 < Re < 10000)
+   * Unsourced legacy transitional form. Selector evaluates G1 on this key.
    * Nu = 0.008·Re^0.9·Pr^0.43
-   * Source: [Leg 882]
    */
   transitional(Re: number, Pr: number): number {
     return 0.008 * Math.pow(Re, 0.9) * Math.pow(Pr, 0.43);
@@ -51,14 +58,18 @@ export const pipeDuctNu = {
 
   /**
    * Gnielinski (1976) — turbulent
-   * f = (0.79·ln Re − 1.64)^−2
+   * f = (0.790·ln Re − 1.64)^−2
    * Nu = (f/8)·(Re−1000)·Pr / (1 + 12.7·√(f/8)·(Pr^(2/3)−1))
    * Source: [Leg 892]; Gnielinski V. (1976) Int.Chem.Eng. 16:359
    * Range: Re [3000–5×10⁶], Pr [0.5–2000]
    */
   gnielinski(Re: number, Pr: number): number {
-    const f = Math.pow(0.79 * Math.log(Re) - 1.64, -2);
-    return (f/8) * (Re - 1000) * Pr / (1 + 12.7 * Math.sqrt(f/8) * (Math.pow(Pr, 2/3) - 1));
+    const f = Math.pow(
+      GNIELINSKI_PIPE.FRICTION_LN_PREFACTOR * Math.log(Re) - GNIELINSKI_PIPE.FRICTION_LN_OFFSET,
+      -2,
+    );
+    return (f / 8) * (Re - GNIELINSKI_PIPE.RE_OFFSET) * Pr
+      / (1 + GNIELINSKI_PIPE.DENOM * Math.sqrt(f / 8) * (Math.pow(Pr, 2 / 3) - 1));
   },
 
   /**
@@ -66,12 +77,10 @@ export const pipeDuctNu = {
    * Extends Gnielinski to full Re range including laminar
    * Source: Churchill S.W. (1977) Chem.Eng.Comm. 1:354
    */
-  gnielinskiV2(Re: number, Pr: number): number {
-    const A = Math.pow(2.457 * Math.log(1 / Math.pow(7/Re, 0.9)), 16);
-    const B = Math.pow(37530 / Re, 16);
-    const f = 8 * Math.pow(Math.pow(8/Re, 12) + Math.pow(A + B, -1.5), 1/12);
-    if (Re < 3000) return 3.66;
-    return (f/8) * (Re - 1000) * Pr / (1 + 12.7 * Math.sqrt(f/8) * (Math.pow(Pr, 2/3) - 1));
+  gnielinskiV2(Re: number, Pr: number, roughness_m = 0, diameter_m = 1): number {
+    const f = ChurchillPipeFriction.darcy(Re, roughness_m, diameter_m);
+    return (f / 8) * (Re - GNIELINSKI_PIPE.RE_OFFSET) * Pr
+      / (1 + GNIELINSKI_PIPE.DENOM * Math.sqrt(f / 8) * (Math.pow(Pr, 2 / 3) - 1));
   },
 
   /**
@@ -135,18 +144,24 @@ export const pipeDuctNu = {
    * Range: Re [10⁴–5×10⁶], Pr [0.5–200]
    */
   petukhov(Re: number, Pr: number): number {
-    const f = Math.pow(0.79 * Math.log(Re) - 1.64, -2);
-    return (f/8) * Re * Pr / (1.07 + 12.7 * Math.sqrt(f/8) * (Math.pow(Pr, 2/3) - 1));
+    const xi = Math.pow(
+      PETUKHOV.FRICTION_LOG_PREFACTOR * Math.log10(Re) - PETUKHOV.FRICTION_LOG_OFFSET,
+      -2,
+    );
+    const k1 = 1 + PETUKHOV.K1_PREFACTOR * xi;
+    const k2 = PETUKHOV.K2_OFFSET + PETUKHOV.K2_PR_PREFACTOR * (Pr ** PETUKHOV.K2_PR_EXPONENT);
+    return (xi / 8) * Re * Pr / (k1 + k2 * Math.sqrt(xi / 8) * (Pr ** (2 / 3) - 1));
   },
 
   /**
    * Whitaker (1972) — pipe, with viscosity correction
-   * Nu = 0.015·Re^0.83·Pr^(1/3)·(μ/μ_w)^0.14
-   * Source: Whitaker S. (1972) AIChE J. 18:361, Eq.(1)
+   * Nu = 0.015·Re^0.83·Pr^0.42·(μ/μ_w)^0.14
+   * Source: Whitaker S. (1972) AIChE J. 18:361, Eq.(22)
    * Range: Re [10⁴–5×10⁵], Pr [0.7–700]
    */
   whitakerPipe(Re: number, Pr: number, mu: number, mu_s: number): number {
-    return 0.015 * Math.pow(Re, 0.83) * Math.pow(Pr, 1/3) * Math.pow(mu / mu_s, 0.14);
+    return WHITAKER.PIPE_PREFACTOR * Math.pow(Re, WHITAKER.PIPE_RE_EXPONENT)
+      * Math.pow(Pr, WHITAKER.PIPE_PR_EXPONENT) * Math.pow(mu / mu_s, WHITAKER.PIPE_VISCOSITY_EXPONENT);
   },
 
   /**
@@ -174,18 +189,28 @@ export const pipeDuctNu = {
   },
 
   /**
-   * Isachenko roughness correction — turbulent rough pipe
-   * Nu = 0.023·Re^0.8·Pr^0.4·(1 + 1.77·e/D)
-   * Source: Isachenko V.P. et al. (1981) Heat Transfer, Mir
+   * Gomelauri rough-pipe Nu. API key remains `isachenko_roughness`.
+   * δ maps to e, s maps to p. Source: Isachenko eq. (8.20).
    */
-  isachenkoRoughness(Re: number, Pr: number, e: number, D: number): number {
-    return 0.023 * Math.pow(Re, 0.8) * Math.pow(Pr, 0.4) * (1 + 1.77 * e / D);
+  isachenkoRoughness(Re: number, Pr: number, e: number, p: number | undefined, pr_w: number): number {
+    if (!(e > 0) || p === undefined || !(p > 0)) {
+      throw new Error('Gomelauri roughness requires e (δ) and p (s).');
+    }
+    const pitchRatio = p / e;
+    if (!(pitchRatio >= GOMELAURI.MIN_PITCH_RATIO)) {
+      throw new Error('Gomelauri (8.20) requires s/δ ≥ 8.');
+    }
+    const eps = pitchRatio > GOMELAURI.OPTIMAL_PITCH_RATIO
+      ? Math.exp(GOMELAURI.ROUGHNESS_EXPONENT_COEFF * GOMELAURI.OPTIMAL_PITCH_RATIO / pitchRatio)
+      : Math.exp(GOMELAURI.ROUGHNESS_EXPONENT_COEFF * pitchRatio / GOMELAURI.OPTIMAL_PITCH_RATIO);
+    return GOMELAURI.PREFACTOR * Math.pow(Re, GOMELAURI.RE_EXPONENT) * Math.pow(Pr, GOMELAURI.PR_EXPONENT)
+      * Math.pow(Pr / pr_w, GOMELAURI.PR_RATIO_EXPONENT) * eps;
   },
 
   // ── Dispatcher ─────────────────────────────────────────────────────────
   compute(corr: string, dims: GeometryDimsDto, mu: number, mu_s: number, isHeating: boolean, Re: number, Pr: number, regime: FlowRegime, pr_w = Pr): number {
     const D   = (dims.a ?? 0.05) * 2;
-    const L   = dims.c ?? 1;
+    const L   = dims.L ?? dims.c ?? 1;
     const L_d = D > 0 ? L / D : 50;
     switch (corr) {
       case 'mills':                     return pipeDuctNu.mills(Re, Pr, D, L);
@@ -194,7 +219,7 @@ export const pipeDuctNu = {
       case 'fully_developed_uniform_q': return pipeDuctNu.fullyDevelopedUniformQ();
       case 'transitional':              return pipeDuctNu.transitional(Re, Pr);
       case 'gnielinski':                return pipeDuctNu.gnielinski(Re, Pr);
-      case 'gnielinski_v2':             return pipeDuctNu.gnielinskiV2(Re, Pr);
+      case 'gnielinski_v2':             return pipeDuctNu.gnielinskiV2(Re, Pr, dims.e ?? 0, D);
       case 'dittus_boelter':            return pipeDuctNu.dittusBoelter(Re, Pr, isHeating);
       case 'sieder_tate_turbulent':     return pipeDuctNu.siederTateTurbulent(Re, Pr, mu, mu_s);
       case 'mikheev':                   return pipeDuctNu.mikheev(Re, Pr, L_d, pr_w);
@@ -202,7 +227,7 @@ export const pipeDuctNu = {
       case 'whitaker_pipe':             return pipeDuctNu.whitakerPipe(Re, Pr, mu, mu_s);
       case 'seban_mclaughlin':          return pipeDuctNu.sebanMcLaughlin(Re, Pr, D, dims.D_c ?? 0.5, regime);
       case 'webb_eckert_goldstein':     return pipeDuctNu.webbEckertGoldstein(Re, Pr, dims.e ?? 0.001, D);
-      case 'isachenko_roughness':       return pipeDuctNu.isachenkoRoughness(Re, Pr, dims.e ?? 0.001, D);
+      case 'isachenko_roughness':       return pipeDuctNu.isachenkoRoughness(Re, Pr, dims.e ?? 0, dims.p, pr_w);
       default: throw new Error(`Unknown pipe/duct correlation: ${corr}`);
     }
   },
