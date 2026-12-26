@@ -1,0 +1,311 @@
+{
+  "system": "KBr-H2O",
+  "components": [
+    "H2O",
+    "KBr"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "liquid_wt": "wt%",
+    "liquidus": "[wt% KBr, \u00b0C]"
+  },
+  "source": {
+    "ref": "handbook-crop-KBr-H2O",
+    "figure": "Fig. 86",
+    "diagram": "KBr\u2013H2O (SolubilityBook)",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "caption": "Fig. 86 drawn on handbook p. 40; caption p. 40.",
+    "hasBoiling": true,
+    "closedVolume": false,
+    "kind": "solubility-and-boiling",
+    "plateRole": "atmospheric"
+  },
+  "digitization": {
+    "render": "pdfPage 1 at 400 dpi (650 \u00d7 1458 px), full page coordinates",
+    "calibration": "x: mass% KBr ticks 20.0\u2192284, 40.0\u2192440 (piecewise linear); y: ticks \u00b0C 100.0\u2192211.2, 80.0\u2192368.3, 60.0\u2192522.1, 40.0\u2192680.0, 20.0\u2192835.9, 0.0\u2192993.9; scan rotation: frame bottom +0.2 px over 156 px, left frame dx/dy = +0.0016",
+    "axes": {
+      "x": {
+        "values": [
+          20.0,
+          40.0
+        ],
+        "pixels": [
+          284.50825164980506,
+          440.5742748158282
+        ]
+      },
+      "y": {
+        "values": [
+          100.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0
+        ],
+        "pixels": [
+          211.19407866391424,
+          368.27234538788457,
+          522.1305866004222,
+          679.9885538768104,
+          835.8539235371828,
+          993.9002048182152
+        ]
+      },
+      "bottomSlope": 0.00139902197513131,
+      "leftSlope": 0.001561673114366608,
+      "refPixel": [
+        126.82085472800391,
+        1148.6064608979473
+      ],
+      "xComponent": "KBr",
+      "otherComponent": "H2O"
+    },
+    "method": "Liquidus traced along the stroke centre (shortest ink path between the junctions, centred across the stroke); invariant lines from the horizontal strokes.; reviewed and confirmed in source-extract review",
+    "check": "Ice liquidus meets the axis at 0 \u00b0C (label 0.0). Boiling liquidus meets the axis at 100 \u00b0C (label 100.0). Digitized vs printed compositions (wt% KBr): 5.6 / '5.6', 29.8 / '29.8', 52.5 / '52.5', 58.2 / '58.2'.",
+    "confirmedAt": "2026-12-21T08:55:14.807716+00:00"
+  },
+  "phases": [
+    "ice",
+    "solid",
+    "KBr",
+    "boiling"
+  ],
+  "invariantPoints": [
+    {
+      "id": "kbr-j2",
+      "type": "binary",
+      "reaction": "eutectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": -12.3,
+      "liquid_wt": {
+        "KBr": 31.58,
+        "H2O": 68.42
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KBr-H2O",
+          "figure": "Fig. 86",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the lowest point of the traced liquidus curves",
+          "composition": "not labelled (mass% KBr); drawn junction at 29.8",
+          "pixel": [
+            374.8,
+            1091.3
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kbr-j3",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "solid"
+      ],
+      "temperature_C": 112.3,
+      "liquid_wt": {
+        "KBr": 52.67,
+        "H2O": 47.33
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KBr-H2O",
+          "figure": "Fig. 86",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KBr); drawn junction at 52.5",
+          "pixel": [
+            537.8,
+            115.2
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    },
+    {
+      "id": "kbr-j4",
+      "type": "binary",
+      "reaction": "peritectic",
+      "phases": [
+        "KBr"
+      ],
+      "temperature_C": 112.3,
+      "liquid_wt": {
+        "KBr": 52.67,
+        "H2O": 47.33
+      },
+      "status": "user",
+      "sources": [
+        {
+          "ref": "handbook-crop-KBr-H2O",
+          "figure": "Fig. 86",
+          "printedPage": 1,
+          "pdfPage": 1,
+          "temperature": "not labelled; no line detected, digitized at the junction pixel",
+          "composition": "not labelled (mass% KBr); drawn junction at 58.2",
+          "pixel": [
+            537.8,
+            115.2
+          ]
+        }
+      ],
+      "notes": "solid label not read; phase kept from the stroke"
+    }
+  ],
+  "boundaryCurves": [],
+  "isotherms": [],
+  "liquidus": [
+    {
+      "phase": "solid",
+      "from": "kbr-j1",
+      "to": "kbr-j2",
+      "status": "extracted",
+      "points": [
+        [
+          0.0,
+          0
+        ],
+        [
+          31.6,
+          -12.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            0.0,
+            -3.566420053411076,
+            -0.08108246848407848
+          ],
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            31.6,
+            -12.3
+          ],
+          "maxDeviation_px": 2.237688397564376
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "solid",
+      "from": "kbr-j2",
+      "to": "kbr-j3",
+      "status": "extracted",
+      "points": [
+        [
+          31.6,
+          -12.3
+        ],
+        [
+          52.7,
+          112.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 2,
+          "coefficients": [
+            15.228424997414322,
+            -4.934400589865732,
+            0.12858379430614367
+          ],
+          "from": [
+            31.6,
+            -12.3
+          ],
+          "to": [
+            52.7,
+            112.3
+          ],
+          "maxDeviation_px": 5.363068702576243
+        }
+      ],
+      "construction": "stroke"
+    },
+    {
+      "phase": "boiling",
+      "from": "boiling melting point",
+      "to": "kbr-j4",
+      "status": "extracted",
+      "points": [
+        [
+          -0.1,
+          100.2
+        ],
+        [
+          21.6,
+          102.4
+        ],
+        [
+          52.7,
+          112.3
+        ]
+      ],
+      "fits": [
+        {
+          "kind": "explicit",
+          "variable": "wt",
+          "degree": 1,
+          "coefficients": [
+            100.21013824884793,
+            0.10138248847926279
+          ],
+          "from": [
+            -0.1,
+            100.2
+          ],
+          "to": [
+            21.6,
+            102.4
+          ],
+          "maxDeviation_px": 2.7956809303234573
+        },
+        {
+          "kind": "explicit",
+          "variable": "temperature",
+          "degree": 2,
+          "coefficients": [
+            -2191.751808680215,
+            38.459563405791485,
+            -0.16449999657371842
+          ],
+          "from": [
+            21.6,
+            102.4
+          ],
+          "to": [
+            52.7,
+            112.3
+          ],
+          "maxDeviation_px": 3.5972188477617943
+        }
+      ],
+      "construction": "stroke"
+    }
+  ],
+  "liquidusSource": {
+    "ref": "handbook-crop-KBr-H2O",
+    "figure": "Fig. 86",
+    "printedPage": 1,
+    "pdfPage": 1,
+    "read": "stroke anchors at the printed ends and at inflections and corners; each span is the lowest-degree fit within the stroke (0.0, -2 (digitized) at 5.6, -11 (digitized) at 29.8, 110 (digitized) at 52.5, 112 (digitized) at 58.2, 100.0)."
+  }
+}
