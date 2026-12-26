@@ -43,8 +43,10 @@ with \(\delta=\rho/\rho_r\), \(\tau=T_r/T\), \(R\) the universal gas constant,
 \(\rho\) molar. Mass density = \(\rho\cdot M\).
 
 Root for \(\rho\) via approved `brentq` (`HELMHOLTZ_DENSITY` bracket constants).
-v1 assumes a single-phase gas bracket from an ideal-gas guess; no-bracket /
-two-phase cases throw.
+The solver keeps the lowest-density gas / vapour root. A subcritical isotherm
+can also cross \(P\) on the unstable and liquid-like branches; those roots are
+discarded. No-bracket cases throw. At saturation this vapour root is
+\(\rho''\).
 
 ## Pure fluid
 

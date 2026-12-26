@@ -50,6 +50,22 @@ describe('HelmholtzDensity / GasDensity', () => {
     expect(rho / ideal).toBeLessThan(1.3);
   });
 
+  it('water at 1 atm stays on the vapour root from 100 °C through 127 °C', () => {
+    const P = 101325;
+    const steam = HelmholtzDensity.pureMassDensity('Water', 373.15, P);
+    const superheat = HelmholtzDensity.pureMassDensity('Water', 400, P);
+    const idealSteam = GasDensity.ideal(
+      CoolpropHelmholtzData.loadFluid('Water').molarMass,
+      373.15,
+      P,
+    );
+    expect(steam).toBeGreaterThan(0.5);
+    expect(steam).toBeLessThan(0.7);
+    expect(Math.abs(steam / idealSteam - 1)).toBeLessThan(0.05);
+    expect(superheat).toBeGreaterThan(0.5);
+    expect(superheat).toBeLessThan(0.7);
+  });
+
   it('GasDensity uses Helmholtz for linked N2', () => {
     const n2 = GasDensity.forCompound(GAS_REGISTRY.N2, T, P_atm);
     const helm = HelmholtzDensity.pureMassDensity('Nitrogen', T, P_atm);

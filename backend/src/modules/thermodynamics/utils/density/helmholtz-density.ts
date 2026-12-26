@@ -9,7 +9,8 @@ import { CoolpropFluidEos } from '../../types/coolprop-fluid-eos.type';
 
 /**
  * Helmholtz EOS density from CoolProp fluid / mixture JSON.
- * Solves p(ρ,T)=P with brentq. Returns mass density [kg/m³].
+ * Solves p(ρ,T)=P and keeps the lowest-density gas / vapour root.
+ * Returns mass density [kg/m³].
  * Refs: [CoolProp].
  */
 export class HelmholtzDensity {
@@ -131,9 +132,35 @@ export class HelmholtzDensity {
     }
     if (fa * fb > 0) {
       throw new Error(
-        `Helmholtz density: no density bracket for T=${T_K} K, P=${P_Pa} Pa (single-phase gas assumed)`,
+        `Helmholtz density: no density bracket for T=${T_K} K, P=${P_Pa} Pa (gas root assumed)`,
       );
     }
-    return brentq(residual, a, b, HELMHOLTZ_DENSITY.BRENTQ_TOL_MOL_M3).root;
+    return HelmholtzDensity.firstGasRoot(residual, a, b);
+  }
+
+  /**
+   * Lowest-density root of p(ρ,T)=P. Subcritical isotherms can cross P on the
+   * vapour, unstable, and liquid-like branches; gas density is the first root.
+   */
+  private static firstGasRoot(
+    residual: (rho: number) => number,
+    a: number,
+    b: number,
+  ): number {
+    const steps = HELMHOLTZ_DENSITY.ROOT_SCAN_STEPS;
+    const ratio = (b / a) ** (1 / steps);
+    let left = a;
+    let fLeft = residual(left);
+    if (fLeft === 0) return left;
+    for (let i = 1; i <= steps; i += 1) {
+      const right = i === steps ? b : left * ratio;
+      const fRight = residual(right);
+      if (fLeft * fRight <= 0) {
+        return brentq(residual, left, right, HELMHOLTZ_DENSITY.BRENTQ_TOL_MOL_M3).root;
+      }
+      left = right;
+      fLeft = fRight;
+    }
+    throw new Error('Helmholtz density: gas root was not isolated in the density bracket');
   }
 }

@@ -25,6 +25,8 @@ Request ρ(T,P)
 
 Missing CoolProp **binary pairs** still use Helmholtz with default BIPs
 (`HELMHOLTZ_DENSITY.md`). Missing CoolProp **fluids** never invent \(\alpha^r\).
+Helmholtz, like Peng–Robinson, keeps the vapour / gas root when a subcritical
+isotherm has several density roots.
 
 ## Peng–Robinson
 
