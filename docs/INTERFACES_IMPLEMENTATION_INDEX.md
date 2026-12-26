@@ -189,7 +189,7 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
-Heat-treatment (`backend/.../heat-treatment/`): catalog / gaps / datasets — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions (`backend/.../solutions/`): `GET /salts`; bundle freeze-out / saturation / boiling; `POST /properties/sweep` (calculated grid + `measured` slice); `POST /htc` and `/htc/sweep`; mixture Laliberté / Magomedov / Mohamad. DTOs: `SolutionPropertySweepQueryDto`, `SolutionSweepMeasuredSeriesDto`, `SolutionHtcQueryDto`. `PropertyPredictionDto.value` is number or `null` — [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md).
+Heat-treatment (`backend/.../heat-treatment/`): catalog / gaps / datasets — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions (`backend/.../solutions/`): `GET /salts`; bundle freeze-out / saturation / boiling; `POST /properties/sweep`; `POST /htc` and `/htc/sweep` with optional `regime` `convection` \| `nucleate` and Tolubinsky or Jamialahmadi nucleate α. DTOs: `SolutionHtcQueryDto`, `SolutionHtcNucleateDto`, `PoolBoilingInputDto`, `FilmBoilingInputDto`. [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md).
 
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)

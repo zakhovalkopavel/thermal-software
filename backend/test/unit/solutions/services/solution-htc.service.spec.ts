@@ -13,7 +13,12 @@ import { SolutionBoilingSleService } from '../../../../src/modules/solutions/ser
 import { SolutionCondeSleService } from '../../../../src/modules/solutions/services/solution-conde-sle.service';
 import { SolutionExpansionService } from '../../../../src/modules/solutions/services/solution-expansion.service';
 import { SolutionHtcService } from '../../../../src/modules/solutions/services/solution-htc.service';
+import { SolutionHtcRegime } from '../../../../src/modules/solutions/enums/solution-htc-regime.enum';
+import { SolutionElectrolyteBoilingService } from '../../../../src/modules/solutions/services/solution-electrolyte-boiling.service';
 import { SolutionNucleateBoilingService } from '../../../../src/modules/solutions/services/solution-nucleate-boiling.service';
+import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
+import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
+import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { AqueousDiagramStore } from '../../../../src/modules/solutions/utils/aqueous-diagram-store';
 
 function buildHtc(): SolutionHtcService {
@@ -35,7 +40,15 @@ function buildHtc(): SolutionHtcService {
     properties,
     sle,
     new SolutionExpansionService(single),
-    new SolutionNucleateBoilingService(single, sle),
+    new SolutionNucleateBoilingService(
+      single,
+      sle,
+      new SolutionElectrolyteBoilingService(
+        single,
+        sle,
+        new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
+      ),
+    ),
     new DimensionlessNumbersService(),
   );
 }
@@ -86,6 +99,18 @@ describe('SolutionHtcService', () => {
     expect(result.comparison!.some((point) => point.flag === 'in_range')).toBe(true);
   });
 
+  it('returns Jamialahmadi nucleate α for dilute NaCl above saturation', () => {
+    const result = buildHtc().evaluate({
+      ...BASE,
+      massFraction: 0.02,
+      temperatureK: 293.15,
+      T_surface_K: 390,
+    });
+    expect(result.primary.flag).toBe('in_range');
+    expect(result.primary.nucleate?.correlation).toBe('jamialahmadi_2004');
+    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+  });
+
   it('recovers Tolubinsky nucleate α for the printed 25% NaCl row', () => {
     const result = buildHtc().evaluate({
       ...BASE,
@@ -93,8 +118,9 @@ describe('SolutionHtcService', () => {
       T_surface_K: 400,
     });
     expect(result.primary.flag).toBe('in_range');
-    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(1e3);
     expect(result.primary.nucleate?.Nu).toBeGreaterThan(0);
+    expect(result.primary.nucleate?.correlation).toBe('tolubinsky_kobasko');
   });
 
   it('reports Kobasko duration when part size, shape, and diffusivity are given', () => {
@@ -110,5 +136,24 @@ describe('SolutionHtcService', () => {
       },
     });
     expect(result.primary.nucleate?.duration_s).toBeGreaterThan(0);
+  });
+
+  it('reports convection h only when the convection regime is selected', () => {
+    const result = buildHtc().evaluate({ ...BASE, T_surface_K: 390, regime: SolutionHtcRegime.Convection });
+    expect(result.primary.flag).toBe('in_range');
+    expect(result.primary.nucleate).toBeNull();
+    expect(result.primary.h_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('reports nucleate α as h when the nucleate regime is selected', () => {
+    const result = buildHtc().evaluate({
+      ...BASE,
+      massFraction: 0.02,
+      T_surface_K: 390,
+      regime: SolutionHtcRegime.Nucleate,
+    });
+    expect(result.primary.flag).toBe('in_range');
+    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+    expect(result.primary.h_W_m2K).toBe(result.primary.nucleate?.alpha_W_m2K);
   });
 });

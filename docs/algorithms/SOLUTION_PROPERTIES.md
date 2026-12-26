@@ -153,6 +153,7 @@ coefficients.
 | Boiling / SLE / freeze-out | `solutions/services/solution-boiling-sle.service.ts` |
 | Diagram store and curve fits | `solutions/utils/aqueous-diagram-store.ts`, `aqueous-curve.ts` |
 | Property and HTC sweeps | `solutions/services/solution-property-sweep.service.ts`, `solution-sweep-measurements.ts`, `solution-htc.service.ts` |
+| Electrolyte nucleate α | `solutions/services/solution-electrolyte-boiling.service.ts`, `utils/jamialahmadi-electrolyte-boiling.ts` |
 | β from density | `solutions/utils/density-expansion.util.ts` |
 | Per-property + model select | `services/solution-single-property.service.ts`, `constants/solution-property-models.constants.ts` |
 | Model dispatch | `utils/solution-*-model-evaluate.ts`, `utils/solution-property-model-evaluate.ts` |

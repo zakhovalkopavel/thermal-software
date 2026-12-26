@@ -7,6 +7,7 @@ export type SolutionHtcRequest = {
   geometry: string;
   dimensions: Record<string, number>;
   g_m_s2?: number;
+  regime?: 'convection' | 'nucleate';
   comparison?: {
     solute?: string;
     massFraction?: number;

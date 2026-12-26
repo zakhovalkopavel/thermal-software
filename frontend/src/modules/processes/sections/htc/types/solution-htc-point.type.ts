@@ -20,6 +20,7 @@ export type SolutionHtcPoint = {
     Nu: number | null;
     capillaryLength_m: number | null;
     duration_s: number | null;
+    correlation?: string;
     message?: string;
   } | null;
 };

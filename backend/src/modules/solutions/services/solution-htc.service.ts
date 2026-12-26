@@ -16,6 +16,7 @@ import { SolutionBoilingSleService } from './solution-boiling-sle.service';
 import { SolutionExpansionService } from './solution-expansion.service';
 import { SolutionNucleateBoilingService } from './solution-nucleate-boiling.service';
 import { SolutionPropertySweepService } from './solution-property-sweep.service';
+import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
 
 /**
  * Natural-convection HTC for a solution: transport, β from density, Grashof, Nu, h.
@@ -141,25 +142,27 @@ export class SolutionHtcService {
       return refused('Natural-convection Nusselt evaluation failed');
     }
     const h = nusselt.h_W_m2K ?? (nusselt.Nu * lambda) / L;
-    return {
-      solute,
-      massFraction,
-      temperatureK,
-      flag: 'in_range',
-      h_W_m2K: h,
-      Nu: nusselt.Nu,
-      Pr,
-      Gr,
-      Ra,
-      beta_1_K: beta,
-      density_kg_m3: rho,
-      viscosity_Pa_s: mu,
-      thermalConductivity_W_mK: lambda,
-      heatCapacity_J_kgK: cp,
-      correlation: nusselt.correlation,
-      nucleate: this.nucleate.evaluate(
+    const nucleate = query.regime === SolutionHtcRegime.Convection
+      ? null
+      : this.nucleate.evaluate(
         solute, massFraction, temperatureK, query.pressurePa, query.T_surface_K, h, query.part,
-      ),
+      );
+    if (query.regime === SolutionHtcRegime.Nucleate) {
+      if (!nucleate || nucleate.alpha_W_m2K === null) {
+        return refused(nucleate?.message ?? 'Nucleate boiling requires the wall above saturation');
+      }
+      return {
+        solute, massFraction, temperatureK, flag: 'in_range',
+        h_W_m2K: nucleate.alpha_W_m2K, Nu: nucleate.Nu, Pr, Gr, Ra, beta_1_K: beta,
+        density_kg_m3: rho, viscosity_Pa_s: mu, thermalConductivity_W_mK: lambda,
+        heatCapacity_J_kgK: cp, correlation: nucleate.correlation, nucleate,
+      };
+    }
+    return {
+      solute, massFraction, temperatureK, flag: 'in_range',
+      h_W_m2K: h, Nu: nusselt.Nu, Pr, Gr, Ra, beta_1_K: beta,
+      density_kg_m3: rho, viscosity_Pa_s: mu, thermalConductivity_W_mK: lambda,
+      heatCapacity_J_kgK: cp, correlation: nusselt.correlation, nucleate,
     };
   }
 

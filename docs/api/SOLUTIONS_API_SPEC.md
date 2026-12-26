@@ -124,5 +124,14 @@ temperature, geometry, and dimensions. Velocity is 0. Gravity defaults to
 density. Optional `comparison` overlays a second solution.
 When the wall is above saturation and a printed Tolubinsky bubble row exists,
 the response also carries nucleate α from \(Nu = 75 K^{0.7} Pr^{-0.2}\).
+Liquid and vapour properties are taken on the saturation line at the solution
+boiling temperature and the requested pressure.
+When no bubble row matches and the salt is NaCl, \(\mathrm{Na}_2\mathrm{SO}_4\), or \(\mathrm{KNO}_3\)
+inside the Jamialahmadi 2004 Table 1 concentration window, nucleate α is eq. (41), p. 741.
+The implied heat flux from the wall superheat must also sit in \(10\)–\(350\,\mathrm{kW/m}^2\).
+Default pool boiling stays Rohsenow.
+Optional `regime`: `convection` reports natural-convection \(h\) only; `nucleate`
+reports nucleate \(\alpha\) as \(h\). Film boiling and condensation are not offered
+for solutions.
 `POST /htc/sweep` uses the same axis contract as the property sweep. A refused
 comparison point does not drop the primary series.

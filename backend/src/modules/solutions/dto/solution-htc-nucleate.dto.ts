@@ -14,5 +14,8 @@ export class SolutionHtcNucleateDto {
   duration_s!: number | null;
 
   @ApiPropertyOptional()
+  correlation?: string;
+
+  @ApiPropertyOptional()
   message?: string;
 }

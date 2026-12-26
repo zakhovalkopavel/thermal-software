@@ -9,6 +9,7 @@ import { AQUEOUS_DIAGRAM } from '../constants/aqueous-diagram.constants';
 import { SolutionSweepAxis } from '../enums/solution-sweep-axis.enum';
 import { SolutionHtcComparisonDto } from './solution-htc-comparison.dto';
 import { SolutionHtcPartDto } from './solution-htc-part.dto';
+import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
 
 /** HTC sweep on temperature or mass fraction, with the §7.1 axis contract. */
 export class SolutionHtcSweepQueryDto {
@@ -83,4 +84,9 @@ export class SolutionHtcSweepQueryDto {
   @ValidateNested()
   @Type(() => SolutionHtcPartDto)
   part?: SolutionHtcPartDto;
+
+  @ApiPropertyOptional({ enum: SolutionHtcRegime })
+  @IsOptional()
+  @IsEnum(SolutionHtcRegime)
+  regime?: SolutionHtcRegime;
 }

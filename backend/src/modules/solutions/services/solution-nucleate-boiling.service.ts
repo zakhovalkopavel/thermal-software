@@ -8,11 +8,13 @@ import { QuenchantModelParameter } from '../../heat-treatment/types/quenchant-mo
 import { HeatTreatmentDataset } from '../../heat-treatment/utils/heat-treatment-dataset';
 import { GasDensity } from '../../thermodynamics/utils/density/gas-density';
 import { WaterEnthalpyVaporization } from '../../thermodynamics/utils/water-enthalpy-vaporization';
+import { JAMIALAHMADI_ELECTROLYTE } from '../constants/jamialahmadi-electrolyte.constants';
 import { TOLUBINSKY_KOBASKO } from '../constants/tolubinsky-kobasko.constants';
 import { SolutionHtcPartDto } from '../dto/solution-htc-part.dto';
 import { SolutionHtcNucleate } from '../types/solution-htc-nucleate.type';
 import { TolubinskyKobasko } from '../utils/tolubinsky-kobasko';
 import { SolutionBoilingSleService } from './solution-boiling-sle.service';
+import { SolutionElectrolyteBoilingService } from './solution-electrolyte-boiling.service';
 
 /**
  * Tolubinsky nucleate α from Nu, and Kobasko duration when part data are present.
@@ -23,6 +25,7 @@ export class SolutionNucleateBoilingService {
   constructor(
     private readonly single: SolutionSinglePropertyService,
     private readonly sle: SolutionBoilingSleService,
+    private readonly electrolyte: SolutionElectrolyteBoilingService,
   ) {}
 
   evaluate(
@@ -37,12 +40,16 @@ export class SolutionNucleateBoilingService {
     const boilingK = this.sle.boilingTemperature(solute, massFraction, pressurePa);
     if (boilingK === undefined || !(surfaceK > boilingK)) return null;
     const growth = TolubinskyKobasko.bubbleGrowthRate(solute, massFraction);
+    if (growth === undefined) {
+      return this.electrolyte.evaluate(solute, massFraction, pressurePa, surfaceK)
+        ?? this.refused('Nucleate boiling needs a printed bubble row and saturation transport properties');
+    }
     const sigma = this.property(SolutionSelectablePropertyId.SurfaceTension, solute, massFraction, boilingK, pressurePa);
     const rhoL = this.property(SolutionSelectablePropertyId.Density, solute, massFraction, boilingK, pressurePa);
     const mu = this.property(SolutionSelectablePropertyId.Viscosity, solute, massFraction, boilingK, pressurePa);
     const lambda = this.property(SolutionSelectablePropertyId.ThermalConductivity, solute, massFraction, boilingK, pressurePa);
     const cp = this.property(SolutionSelectablePropertyId.HeatCapacity, solute, massFraction, boilingK, pressurePa);
-    if (growth === undefined || sigma === undefined || rhoL === undefined
+    if (sigma === undefined || rhoL === undefined
       || mu === undefined || lambda === undefined || cp === undefined) {
       return this.refused('Nucleate boiling needs a printed bubble row and saturation transport properties');
     }
@@ -51,6 +58,7 @@ export class SolutionNucleateBoilingService {
     let rhoV: number;
     let latent: number;
     try {
+      // Tolubinsky: liquid and vapour properties on the saturation line at T_b, P.
       rhoV = GasDensity.forCompound(vapor, boilingK, pressurePa);
       latent = WaterEnthalpyVaporization.at(boilingK);
     } catch {
@@ -77,6 +85,7 @@ export class SolutionNucleateBoilingService {
       Nu: nu ?? null,
       capillaryLength_m: capillary,
       duration_s: duration ?? null,
+      correlation: JAMIALAHMADI_ELECTROLYTE.TOLUBINSKY_CORRELATION,
       message: duration === undefined && part ? 'Kobasko duration needs part conductivity for Bi' : undefined,
     };
   }
@@ -125,6 +134,7 @@ export class SolutionNucleateBoilingService {
       Nu: null,
       capillaryLength_m: null,
       duration_s: null,
+      correlation: JAMIALAHMADI_ELECTROLYTE.TOLUBINSKY_CORRELATION,
       message,
     };
   }

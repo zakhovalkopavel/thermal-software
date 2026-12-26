@@ -2,7 +2,7 @@
 
 > **Activation condition:** see the display inequalities below and [HTC_00_REGIMES_OVERVIEW.md §2.3](HTC_00_REGIMES_OVERVIEW.md).
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Tolubinsky1980`, `KobaskoHtFundamentals`, `Kobasko2020Accuracy`, `Kutateladze1979`, `Cooper1984`, `StephanAbdelsalam1980`, `HamiltonKedzierskiKaul2005`, `AgmaYildiz2024`, `VDI2010`, `IsachenkoHeatTransfer`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Tolubinsky1980`, `KobaskoHtFundamentals`, `Kobasko2020Accuracy`, `Kutateladze1979`, `Cooper1984`, `StephanAbdelsalam1980`, `HamiltonKedzierskiKaul2005`, `AgmaYildiz2024`, `VDI2010`, `IsachenkoHeatTransfer`, `JamialahmadiHelalizadehMullerSteinhagen2004`, `Mikheev1977`
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 
@@ -24,8 +24,9 @@ This module defines the sourced pool-boiling models for the nucleate boiling hea
 | 4 | **Stephan–Abdelsalam** | Class eqs. (6)–(9); general eq. (10) |
 | 5 | **Hamilton micro-fin** | Refrigerant / mixture flow boiling in a micro-fin tube |
 | 6 | **VDI H2 Gorenflo** | Optional second method, printed pp. 757–792; Incropera / Cooper stay the named defaults |
+| 7 | **Jamialahmadi electrolyte** | Optional aqueous NaCl, \(\mathrm{Na}_2\mathrm{SO}_4\), \(\mathrm{KNO}_3\); [HTC_03_ELECTROLYTE_POOL_BOILING.md](HTC_03_ELECTROLYTE_POOL_BOILING.md) |
 
-Kutateladze 1979 prints the mass-calculation slope \(\alpha \sim q^{2/3}\) for developed nucleate boiling. Isachenko reprints the Labuntsov Nusselt form (13.14). Both are recorded below. Default pool boiling stays Rohsenow.
+Kutateladze 1979 prints the mass-calculation slope \(\alpha \sim q^{2/3}\) for developed nucleate boiling. Isachenko reprints the Labuntsov Nusselt form (13.14). Both are recorded below. Default pool boiling stays Rohsenow. Geometry `pool_boiling` lists `rohsenow`, `tolubinsky_kobasko`, `cooper`, `stephan_abdelsalam`, and `gorenflo_pool`. Hamilton stays a micro-fin flow-boiling method and is not offered on `pool_boiling`. Electrolyte pool boiling, printed Jamialahmadi 2004 eq. (41), is the optional solution method in the linked file.
 
 ---
 
@@ -43,13 +44,15 @@ $$g = 9.81$$
 
 ### 2.2. Fluid Thermophysical Properties at Saturation
 
+Evaluate every nucleate-boiling property at the saturation temperature \(T_s\) of the boiling pressure. Liquid symbols are saturated liquid. \(\rho_v\) is saturated vapour. Wall temperature enters only through \(\Delta T = T_{\text{wall}} - T_s\).
+
 | Symbol | Description | Units |
 |---|---|---|
-| ρ<sub>l</sub>, ρ<sub>v</sub> | Liquid and vapor densities | kg/m³ |
-| λ<sub>l</sub> | Thermal conductivity of the liquid | W/(m·K) |
-| μ<sub>l</sub>, ν<sub>l</sub> | Dynamic and kinematic viscosity of the liquid | Pa·s, m²/s |
-| c<sub>pl</sub> | Specific isobaric heat capacity of the liquid | J/(kg·K) |
-| a<sub>l</sub> | Thermal diffusivity of the liquid | m²/s |
+| ρ<sub>l</sub>, ρ<sub>v</sub> | Saturated-liquid and saturated-vapour densities | kg/m³ |
+| λ<sub>l</sub> | Thermal conductivity of the saturated liquid | W/(m·K) |
+| μ<sub>l</sub>, ν<sub>l</sub> | Dynamic and kinematic viscosity of the saturated liquid | Pa·s, m²/s |
+| c<sub>pl</sub> | Specific isobaric heat capacity of the saturated liquid | J/(kg·K) |
+| a<sub>l</sub> | Thermal diffusivity of the saturated liquid | m²/s |
 | r | Specific latent heat of vaporization | J/kg |
 | σ | Surface tension coefficient | N/m |
 | T<sub>s</sub> | Saturation temperature | K |
@@ -149,7 +152,7 @@ $$\Delta T_{\text{s}} = T_{\text{sf}} - T_{\text{s}}$$
 ### Bubble growth rate
 *[KobaskoHtFundamentals]*
 
-All fluid properties are taken on the saturation line.
+All fluid properties of the liquid and of the vapour are taken on the saturation line at \(T_s\).
 
 $$W'' = d_0 \cdot f$$
 
@@ -287,6 +290,8 @@ Mean absolute error 22.3 %. Prefer the class equation when the fluid class is kn
 
 $$X_1=\frac{\dot{q}d}{\lambda'T_s},\; X_2=\frac{a'^2\rho'}{\sigma d},\; X_3=\frac{c_p'T_s d^2}{a'^2},\; X_4=\frac{r d^2}{a'^2},\; X_5=\frac{\rho''}{\rho'},\; X_6=\frac{\nu'}{d'},\; X_9=\frac{(\rho c_p\lambda)_c}{\rho'c_p'\lambda'},\; X_{13}=\frac{\rho'-\rho''}{\rho'}$$
 
+P. 73 nomenclature: \(c_p\) in \(\mathrm{kJ/(kg\cdot K)}\), \(r\) in \(\mathrm{kJ/kg}\), \(a'\) in \(\mathrm{m^2/s}\). \(X_3\) and \(X_4\) use those kJ units. Stored API properties stay SI and are converted only inside those two groups. Superscript \((')\) is saturated liquid and \(('')\) is saturated vapour, both at \(T_s\).
+
 P. 83: \(\alpha\propto R_p^{0.133}\), \(R_p=1\,\mu\mathrm{m}\) assumed, \(0.1\le R_p\le 10\,\mu\mathrm{m}\). Simplified \(\alpha=c\dot{q}^n\) eqs. (11)–(14) use plotted \(c_i(p)\) and are not adopted.
 
 ---
@@ -380,10 +385,29 @@ Duration τ<sub>nb</sub>, superheats ϑ<sub>I</sub> and ϑ<sub>II</sub>, factor 
 | **Stephan–Abdelsalam** | Fluid class; general eq. (10) has larger error. |
 | **Hamilton** | Refrigerant, quality, and micro-fin geometry. |
 | **VDI H2 Gorenflo** | Reduced pressure, heat flux, \(\alpha_0\), and wall roughness / material. Printed pp. 757–792. |
+| **Jamialahmadi electrolyte** | Salt, \(C\), heat flux, and heater-specific \(\alpha_0=5\,\mathrm{kW/m^2K}\). Eq. (41), p. 741. |
 
 ---
 
-## 13. References
+## 13. Printed calculated HTC checkpoints
+
+The test dataset `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoints.data.ts` stores only numbers the source prints as a calculated nucleate-boiling result. The spec reads those cells, evaluates the pool-boiling calculator, and compares. Signed calculator-minus-printed differences live in `nucleate-boiling-htc-checkpoint-register.data.ts`.
+
+| Source | Printed calculated HTC | Calculator comparison |
+|---|---|---|
+| `Mikheev1977` Example 4-1, p. 137 | water, \(q=1.5\times 10^6\,\mathrm{W/m^2}\): \(7.05\times 10^4\) at 10 bar, \(1.86\times 10^5\) at 100 bar | Auto Rohsenow at the printed \(\Delta t\); recorded deviation |
+| `VDI2010` Example 1, p. 776 | water, 100 bar: \(\alpha_1=15.77\), \(\alpha_2=70.0\,\mathrm{kW/m^2K}\) | Gorenflo at the printed \(\Delta T\); recorded deviation |
+| `VDI2010` Table 1, p. 768 | water \(\alpha_{0,\mathrm{calc}}=4.13\,\mathrm{kW/m^2K}\) from printed \(P_f=1.268\) | Eq. (8) matches the printed last digit |
+| `VDI2010` Example 2, p. 777 | R22 calculated \(\alpha\) steps | stored; R22 inputs are not closed for the current calculator |
+| `KobaskoHtFundamentals` Table 7, p. 12 | water salt solution; table label “water solution”; Tolubinsky 152248 / 193929 / 224989 / 271273 \(\mathrm{W/m^2K}\) | stored; salt, concentration, \(T_s\), \(W''\), and properties are not printed |
+
+Incropera Example 10.1 prints Rohsenow \(q''_s=836\,\mathrm{kW/m^2}\), not \(h\). Jamialahmadi 2004 prints figures, not a calculated \(\alpha\) table.
+
+Figure reads of heat flux and HTC are a separate test dataset under `shared/processed/heat-transfer/`. Tolubinsky 1980 Figs. 58–59 are `tolubinsky1980/figure-reads.json`. The continuation list is [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md). Those reads are not printed checkpoints.
+
+---
+
+## 14. References
 
 **Refs** ([REFERENCES](../../REFERENCES.md)):
 
@@ -398,3 +422,5 @@ Duration τ<sub>nb</sub>, superheats ϑ<sub>I</sub> and ϑ<sub>II</sub>, factor 
 - [161] `AgmaYildiz2024`
 - [41] `VDI2010`
 - [156] `IsachenkoHeatTransfer`
+- [170] `JamialahmadiHelalizadehMullerSteinhagen2004`
+- [21] `Mikheev1977`

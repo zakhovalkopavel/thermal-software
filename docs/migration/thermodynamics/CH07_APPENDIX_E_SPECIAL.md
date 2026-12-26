@@ -333,7 +333,7 @@ horizontal tube. Sphere uses \(C = 0.826\).
 
 ## POOL_BOILING — phase change
 
-Rohsenow nucleate boiling is `Incropera2011` (10.5). Cooper (8), Stephan–Abdelsalam (6)–(10), and refrigerant micro-fin Hamilton (6) are in [`HTC_03_NUCLEATE_BOILING.md`](../../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md). VDI H2 Gorenflo, printed pp. 757–792, stays an optional second method.
+Rohsenow nucleate boiling is `Incropera2011` (10.5). Cooper (8), Stephan–Abdelsalam (6)–(10), and refrigerant micro-fin Hamilton (6) are in [`HTC_03_NUCLEATE_BOILING.md`](../../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md). VDI H2 Gorenflo, printed pp. 757–792, stays an optional second method. Jamialahmadi 2004 eq. (41) is the optional electrolyte method in [`HTC_03_ELECTROLYTE_POOL_BOILING.md`](../../algorithms/heat-transfer-coefficient/HTC_03_ELECTROLYTE_POOL_BOILING.md).
 
 ---
 

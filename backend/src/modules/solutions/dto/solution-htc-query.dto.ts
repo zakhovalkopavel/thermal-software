@@ -7,6 +7,7 @@ import { FlowGeometry } from '../../thermodynamics/enums/flow-geometry.enum';
 import { GeometryDimsDto } from '../../thermodynamics/dto/geometry/geometry-dims.dto';
 import { SolutionHtcComparisonDto } from './solution-htc-comparison.dto';
 import { SolutionHtcPartDto } from './solution-htc-part.dto';
+import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
 
 /** Natural-convection HTC for one aqueous solution. Velocity is 0. */
 export class SolutionHtcQueryDto {
@@ -60,4 +61,15 @@ export class SolutionHtcQueryDto {
   @ValidateNested()
   @Type(() => SolutionHtcPartDto)
   part?: SolutionHtcPartDto;
+
+  @ApiPropertyOptional({
+    enum: SolutionHtcRegime,
+    description:
+      'convection reports natural-convection h only. nucleate reports nucleate α as h. '
+      + 'Omit to keep the combined convection + optional nucleate result. '
+      + 'Film boiling and condensation are not offered for solutions.',
+  })
+  @IsOptional()
+  @IsEnum(SolutionHtcRegime)
+  regime?: SolutionHtcRegime;
 }
