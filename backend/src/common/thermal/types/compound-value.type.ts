@@ -133,5 +133,14 @@ export type CompoundValue = {
     def: number;
     values: EquationValue[];
   };
+
+  /**
+   * Surface tension σ [N/m] from liquid correlations (DIPPR 106, …).
+   * Present on liquid transport compounds when published.
+   */
+  readonly surfaceTension?: {
+    def: number;
+    values: EquationValue[];
+  };
 }
 

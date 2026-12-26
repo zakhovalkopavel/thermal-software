@@ -7,62 +7,10 @@ import type { NasaThermoProperty } from '../nasa';
 import { heatCapacityEntries } from './heat-capacity-entries.util';
 import { SolidThermoFromCp } from './solid-thermo-from-cp';
 import { PreferredApprox } from './types/preferred-approx.type';
+import { CompoundPropertyEntry } from './compound-property-entry';
 
 const NO_THERMO_MESSAGE =
   'No NASA data, and no ΔHf°298 + S°298 + Cp for the Cp-integral path.';
-
-/** True when the equation publishes a finite range that covers T. */
-function coversTemperature(entry: EquationValue, T: number): boolean {
-  return entry.min != null && entry.max != null && T >= entry.min && T <= entry.max;
-}
-
-/** True when the equation publishes a finite [min, max] (so out-of-range T can clamp). */
-function hasFiniteRange(entry: EquationValue): boolean {
-  return entry.min != null && entry.max != null;
-}
-
-/**
- * Resolves a single property value (Cp, μ, λ …) from a compound's
- * multi-approximation bucket.
- *
- * Selection priority:
- *   1. `preferred` as numeric index     → values[preferred]
- *   2. `preferred` as RefKey            → first entry whose ref === preferred
- *   3. when T is given and preferred is unset:
- *        prefer an equation whose [min, max] covers T (def if it covers, else first covering)
- *   4. no covering entry → prefer a ranged equation (def if ranged, else first ranged)
- *      so eval can clamp+warn; only then unbounded `def` (no clamp)
- *
- * If the preferred entry is not found, falls back to the default silently.
- */
-function resolveEntry(
-  bucket: { def: number; values: EquationValue[] },
-  preferred?: PreferredApprox,
-  T?: number,
-): EquationValue {
-  const { def, values } = bucket;
-  if (preferred !== undefined) {
-    if (typeof preferred === 'number') {
-      return values[preferred] ?? values[def];
-    }
-    const byRef = values.find(v => v.ref === preferred);
-    return byRef ?? values[def];
-  }
-
-  if (T !== undefined && values.length > 0) {
-    const defEntry = values[def];
-    if (defEntry && coversTemperature(defEntry, T)) return defEntry;
-    const covering = values.find(v => coversTemperature(v, T));
-    if (covering) return covering;
-    // Outside every published window: clamp via a ranged correlation rather than
-    // an unbounded def (e.g. VDI quartic μ for CH4 goes negative above ~2200 K).
-    if (defEntry && hasFiniteRange(defEntry)) return defEntry;
-    const ranged = values.find(v => hasFiniteRange(v));
-    if (ranged) return ranged;
-  }
-
-  return values[def];
-}
 
 /**
  * Hides all property calculation details from callers.
@@ -85,7 +33,7 @@ export class CompoundPropertyResolver {
   }
 
   heatCapacityResult(T: number, preferred?: PreferredApprox): EvaluationResult {
-    const entry = resolveEntry(heatCapacityEntries(this.compound), preferred, T);
+    const entry = CompoundPropertyEntry.resolve(heatCapacityEntries(this.compound), preferred, T);
     return EquationValidity.evaluateEquation(entry, T);
   }
 
@@ -99,7 +47,7 @@ export class CompoundPropertyResolver {
 
   heatCapacityAverageResult(T1: number, T2: number, preferred?: PreferredApprox): EvaluationResult {
     const mid = 0.5 * (T1 + T2);
-    const entry = resolveEntry(heatCapacityEntries(this.compound), preferred, mid);
+    const entry = CompoundPropertyEntry.resolve(heatCapacityEntries(this.compound), preferred, mid);
     return EquationValidity.evaluateEquationAverage(entry, T1, T2);
   }
 
@@ -158,7 +106,7 @@ export class CompoundPropertyResolver {
   viscosityResult(T: number, preferred?: PreferredApprox): EvaluationResult {
     const bucket = this.compound.viscosity;
     if (!bucket?.values.length) return CompoundPropertyResolver.unavailable(T, 'No viscosity/conductivity data');
-    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
   // ─── Thermal conductivity ───────────────────────────────────────────────────
@@ -174,7 +122,7 @@ export class CompoundPropertyResolver {
   thermalConductivityResult(T: number, preferred?: PreferredApprox): EvaluationResult {
     const bucket = this.compound.thermalConductivity;
     if (!bucket?.values.length) return CompoundPropertyResolver.unavailable(T, 'No viscosity/conductivity data');
-    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
   /** Average thermal conductivity λ [W/(m·K)] over [T1, T2]. */
@@ -192,7 +140,7 @@ export class CompoundPropertyResolver {
       return CompoundPropertyResolver.unavailable(0.5 * (T1 + T2), 'No viscosity/conductivity data');
     }
     const mid = 0.5 * (T1 + T2);
-    return EquationValidity.evaluateEquationAverage(resolveEntry(bucket, preferred, mid), T1, T2);
+    return EquationValidity.evaluateEquationAverage(CompoundPropertyEntry.resolve(bucket, preferred, mid), T1, T2);
   }
 
   // ─── Density ────────────────────────────────────────────────────────────────
@@ -208,7 +156,7 @@ export class CompoundPropertyResolver {
   densityResult(T: number, preferred?: PreferredApprox): EvaluationResult {
     const bucket = this.compound.density;
     if (!bucket?.values.length) return CompoundPropertyResolver.unavailable(T, 'No density data');
-    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
   // ─── Enthalpy of vaporization ───────────────────────────────────────────────
@@ -226,7 +174,7 @@ export class CompoundPropertyResolver {
     if (!bucket?.values.length) {
       return CompoundPropertyResolver.unavailable(T, 'No enthalpy of vaporization data');
     }
-    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
   // ─── Vapour pressure ────────────────────────────────────────────────────────
@@ -244,7 +192,25 @@ export class CompoundPropertyResolver {
     if (!bucket?.values.length) {
       return CompoundPropertyResolver.unavailable(T, 'No vapor pressure data');
     }
-    return EquationValidity.evaluateEquation(resolveEntry(bucket, preferred, T), T);
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
+  }
+
+  // ─── Surface tension ────────────────────────────────────────────────────────
+
+  /**
+   * Surface tension σ [N/m] at temperature T [K] from the liquid `surfaceTension` bucket.
+   * @param preferred  Index or RefKey to select approximation; default uses `def`.
+   */
+  surfaceTension(T: number, preferred?: PreferredApprox): number {
+    return this.surfaceTensionResult(T, preferred).value;
+  }
+
+  surfaceTensionResult(T: number, preferred?: PreferredApprox): EvaluationResult {
+    const bucket = this.compound.surfaceTension;
+    if (!bucket?.values.length) {
+      return CompoundPropertyResolver.unavailable(T, 'No surface tension data');
+    }
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
   // ─── Internals ──────────────────────────────────────────────────────────────
@@ -264,7 +230,7 @@ export class CompoundPropertyResolver {
   private solidHeatCapacityEntry(T: number): EquationValue | undefined {
     if (!SolidThermoFromCp.available(this.compound)) return undefined;
     try {
-      return resolveEntry(heatCapacityEntries(this.compound), undefined, T);
+      return CompoundPropertyEntry.resolve(heatCapacityEntries(this.compound), undefined, T);
     } catch {
       return undefined;
     }

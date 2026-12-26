@@ -305,7 +305,10 @@ Engine C ideal-liquid Gibbs minimisation. Gas transport is not required.
 `phase: 'liquid'` uses this partial set. Full μ∧λ∧ρ∧Cp (`hasTransport`) remains required for HTC
 and search `liquidsOnly`. `CompoundPropertyResolver.densityResult` evaluates ρ;
 `enthalpyVaporizationResult` evaluates ΔH_vap [J/mol] when the liquid bucket is published
-(used for water \(h_{fg}\) in film condensation). `CompoundFluidPropsService` uses the density
+(used for water \(h_{fg}\) in film condensation). `surfaceTensionResult` evaluates liquid
+\(\sigma\) [N/m] from the `surfaceTension` bucket (nucleate pool boiling). `forTransport`
+attaches `vaporPressure` and `surfaceTension` when those buckets exist.
+`CompoundFluidPropsService` uses the density
 bucket instead of gas EOS. `CompoundLiquidBounds`
 (`capable` = any liquid Cp/μ/λ/ρ **and** a real `[Tm, Tb(P)]` span at this P) and
 `GET /compounds/:id/liquid-bounds` report the liquid phase window `[Tm, Tb(P)]` (equation ranges
