@@ -18,11 +18,17 @@ import { naturalConvectionNu } from './nu-formulas/natural-convection.nu';
 import { specialNu } from './nu-formulas/special.nu';
 import { PoolBoilingCorrelations } from './pool-boiling-correlations';
 import { FilmBoilingCorrelations } from './film-boiling-correlations';
+import { FlowBoilingCorrelations } from './flow-boiling-correlations';
+import { MolerusNusselt } from './molerus-nusselt';
+import { InTubeCondensation } from './in-tube-condensation';
+import { IN_TUBE_CONDENSATION } from '../constants/in-tube-condensation.constants';
 import { BoilingGeometry } from './boiling-geometry';
 import { CorrelationAuto } from './correlation-auto';
 import { VdiG1Transitional } from './vdi-g1-transitional';
 import { VdiG3Coil } from './vdi-g3-coil';
 import { VdiG9PackedBed } from './vdi-g9-packed-bed';
+import { DuctLaminarNusselt } from './duct-laminar-nusselt';
+import { CorrelationOptional } from './correlation-optional';
 
 /**
  * Routes a CorrelationName to its Nu-formula implementation.
@@ -62,6 +68,19 @@ export class CorrelationSelectorHelper {
       rangeValid = false;
       warning = (warning ? warning + '; ' : '') + `Ra outside range`;
     }
+    if (corr === CorrelationName.DuctLaminarDeveloped) {
+      const duct = DuctLaminarNusselt.evaluate(
+        params.geometry,
+        (params.dimensions ?? {}) as GeometryDimsDto,
+        params.wallCondition,
+        params.heatedWall,
+      );
+      return {
+        Nu: duct.Nu,
+        rangeValid,
+        warning: [warning, duct.warning].filter(Boolean).join('; ') || undefined,
+      };
+    }
     const Nu = CorrelationSelectorHelper.compute(corr, resolved, params, regime);
     return { Nu, rangeValid, warning };
   }
@@ -81,7 +100,7 @@ export class CorrelationSelectorHelper {
     params: DimensionlessInputDto,
     regime: FlowRegime,
   ): number {
-    const { Re, Pr, Ra, mu_f, nu_f, condensationFilm, poolBoiling, filmBoiling } = resolved;
+    const { Re, Pr, Ra, mu_f, nu_f, condensationFilm, poolBoiling, filmBoiling, flowBoiling, fluidizedBed } = resolved;
     const mu_s      = resolved.mu_s ?? mu_f;
     const pr_s      = resolved.Pr_s;
     const dims      = (params.dimensions ?? {}) as GeometryDimsDto;
@@ -106,6 +125,14 @@ export class CorrelationSelectorHelper {
     }
     if (corr === CorrelationName.VdiG9PackedBed) {
       return VdiG9PackedBed.nusselt(Re, Pr, dims.epsilon, params.geometry);
+    }
+    if (corr === CorrelationName.DuctLaminarDeveloped) {
+      return DuctLaminarNusselt.evaluate(
+        params.geometry, dims, params.wallCondition, params.heatedWall,
+      ).Nu;
+    }
+    if (CorrelationOptional.handles(corr)) {
+      return CorrelationOptional.nusselt(corr, resolved, params);
     }
 
     const family = CORRELATION_NAME_TO_FAMILY[corr];
@@ -138,12 +165,25 @@ export class CorrelationSelectorHelper {
       }
       case CorrelationFamily.FilmBoiling: {
         if (!filmBoiling) throw new Error(`${corr} requires resolved film-boiling props`);
-        const L = BoilingGeometry.characteristicLength(params.geometry, dims);
+        const L = BoilingGeometry.filmLength(params.geometry, dims, filmBoiling);
         const alpha = FilmBoilingCorrelations.alpha(corr, filmBoiling, L);
         const Nu = alpha === undefined
           ? undefined
           : FilmBoilingCorrelations.nusselt(alpha, filmBoiling.lambda_v, L);
         if (Nu === undefined) throw new Error(`${corr} film-boiling coefficient could not be formed`);
+        return Nu;
+      }
+      case CorrelationFamily.FlowBoiling: {
+        if (!flowBoiling) throw new Error(`${corr} requires resolved flow-boiling props`);
+        const alpha = FlowBoilingCorrelations.alpha(corr, flowBoiling);
+        const Nu = alpha === undefined ? undefined : FlowBoilingCorrelations.nusselt(alpha, flowBoiling);
+        if (Nu === undefined) throw new Error(`${corr} flow-boiling coefficient could not be formed`);
+        return Nu;
+      }
+      case CorrelationFamily.FluidizedBed: {
+        if (!fluidizedBed) throw new Error(`${corr} requires resolved fluidized-bed props`);
+        const Nu = MolerusNusselt.nusselt(fluidizedBed);
+        if (Nu === undefined) throw new Error(`${corr} fluidized-bed coefficient could not be formed`);
         return Nu;
       }
       case CorrelationFamily.Special:
@@ -163,8 +203,18 @@ export class CorrelationSelectorHelper {
     regime: FlowRegime,
     params: DimensionlessInputDto,
     Re_delta = 0,
+    Pr?: number,
   ): CorrelationName {
-    return CorrelationAuto.best(geo, Re, regime, params, Re_delta);
+    return CorrelationAuto.best(geo, Re, regime, params, Re_delta, Pr);
+  }
+
+  static inTubeAuto(film: ResolvedDimensionlessPropsDto['condensationFilm']): CorrelationName {
+    if (!film) return CorrelationName.ShahCondensation;
+    const jg = InTubeCondensation.dimensionlessVapourVelocity(film);
+    if (jg !== undefined && jg < IN_TUBE_CONDENSATION.stratifiedJgMax) {
+      return CorrelationName.JasterKoskyCondensation;
+    }
+    return CorrelationName.ShahCondensation;
   }
 
   private static mixedForcedNu(

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ThermodynamicsController } from './controllers/thermodynamics.controller';
+import { ThermodynamicsChfController } from './controllers/thermodynamics-chf.controller';
 import { ThermodynamicsGasController } from './controllers/thermodynamics-gas.controller';
 import { ThermodynamicsBodyGeometryController } from './controllers/thermodynamics-body-geometry.controller';
 import { ThermodynamicsFluidController } from './controllers/thermodynamics-fluid.controller';
@@ -18,11 +19,16 @@ import { CompoundFluidPropsService } from './services/compound-fluid-props.servi
 import { CondensationFilmService } from './services/condensation-film.service';
 import { PoolBoilingFilmService } from './services/pool-boiling-film.service';
 import { FilmBoilingFilmService } from './services/film-boiling-film.service';
+import { FlowBoilingFilmService } from './services/flow-boiling-film.service';
+import { FluidizedBedFilmService } from './services/fluidized-bed-film.service';
+import { ChfFilmService } from './services/chf-film.service';
+import { ChfService } from './services/chf.service';
 import { DimensionlessPropsService } from './services/dimensionless-props.service';
 
 @Module({
   controllers: [
     ThermodynamicsController,
+    ThermodynamicsChfController,
     ThermodynamicsGasController,
     ThermodynamicsBodyGeometryController,
     ThermodynamicsFluidController,
@@ -36,6 +42,10 @@ import { DimensionlessPropsService } from './services/dimensionless-props.servic
     CondensationFilmService,
     PoolBoilingFilmService,
     FilmBoilingFilmService,
+    FlowBoilingFilmService,
+    FluidizedBedFilmService,
+    ChfFilmService,
+    ChfService,
     DimensionlessPropsService,
     FluidPropertyService,
     SolidPropertyService,
@@ -52,6 +62,9 @@ import { DimensionlessPropsService } from './services/dimensionless-props.servic
     CondensationFilmService,
     PoolBoilingFilmService,
     FilmBoilingFilmService,
+    FlowBoilingFilmService,
+    FluidizedBedFilmService,
+    ChfService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,

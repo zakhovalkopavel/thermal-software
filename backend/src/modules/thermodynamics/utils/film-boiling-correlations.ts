@@ -1,5 +1,6 @@
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 import { FILM_BOILING } from '../constants/film-boiling.constants';
+import { ROHSENOW_FILM_BOILING } from '../constants/rohsenow-film-boiling.constants';
 import { CorrelationName } from '../enums/correlation-name.enum';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FilmBoilingProps } from '../types/film-boiling-props.type';
@@ -25,6 +26,10 @@ export class FilmBoilingCorrelations {
         );
       case CorrelationName.IsachenkoFilmVertical:
         return FilmBoilingCorrelations.isachenko(props, characteristicLength_m);
+      case CorrelationName.HsuWestwaterFilmVertical:
+        return FilmBoilingCorrelations.hsuWestwater(props, characteristicLength_m);
+      case CorrelationName.BerensonFilmPlate:
+        return FilmBoilingCorrelations.berenson(props);
       default:
         return undefined;
     }
@@ -43,7 +48,61 @@ export class FilmBoilingCorrelations {
     if (geometry === FlowGeometry.FILM_BOILING_VERTICAL_PLATE) {
       return CorrelationName.IsachenkoFilmVertical;
     }
+    if (geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE) {
+      return CorrelationName.BerensonFilmPlate;
+    }
     return undefined;
+  }
+
+  static verticalAuto(props: FilmBoilingProps, height_m: number): CorrelationName {
+    const hLam = FilmBoilingCorrelations.isachenko(props, height_m);
+    if (hLam === undefined) return CorrelationName.IsachenkoFilmVertical;
+    const re = FilmBoilingCorrelations.vapourFilmReynolds(props, height_m, hLam);
+    if (re >= ROHSENOW_FILM_BOILING.turbulentReMin && re <= ROHSENOW_FILM_BOILING.turbulentReMax) {
+      return CorrelationName.HsuWestwaterFilmVertical;
+    }
+    return CorrelationName.IsachenkoFilmVertical;
+  }
+
+  /** Berenson (15.162), i' with C = 0.50. */
+  static berenson(props: FilmBoilingProps): number | undefined {
+    const { lambda_v, rho_v, rho_l, mu_v, g_m_s2, deltaT_K, h_fg, Cp_v, sigma } = props;
+    if (sigma === undefined || !(sigma > 0) || !(deltaT_K > 0) || !(mu_v > 0)) return undefined;
+    const hfgPrime = h_fg * (1 + ROHSENOW_FILM_BOILING.berensonLatentC * Cp_v * deltaT_K / h_fg);
+    const first = (lambda_v ** 3 * g_m_s2 * rho_v * (rho_l - rho_v) * hfgPrime)
+      / (mu_v * deltaT_K);
+    const second = Math.sqrt((g_m_s2 * (rho_l - rho_v)) / sigma);
+    const bracket = first * second;
+    if (!(bracket > 0)) return undefined;
+    return ROHSENOW_FILM_BOILING.berensonC * (bracket ** 0.25);
+  }
+
+  /** Hsu–Westwater turbulent vertical film (15.161). */
+  static hsuWestwater(props: FilmBoilingProps, height_m: number): number | undefined {
+    const hLam = FilmBoilingCorrelations.hsuLaminar(props, height_m);
+    if (hLam === undefined) return undefined;
+    const re = FilmBoilingCorrelations.vapourFilmReynolds(props, height_m, hLam);
+    if (!(re > 0)) return undefined;
+    const scale = (props.mu_v ** 2)
+      / (props.lambda_v ** 3 * props.rho_v * (props.rho_l - props.rho_v) * props.g_m_s2);
+    if (!(scale > 0)) return undefined;
+    return (ROHSENOW_FILM_BOILING.turbulentCoeff * (re ** ROHSENOW_FILM_BOILING.turbulentReExponent))
+      / (scale ** (1 / 3));
+  }
+
+  private static hsuLaminar(props: FilmBoilingProps, height_m: number): number | undefined {
+    const { lambda_v, rho_v, rho_l, mu_v, g_m_s2, deltaT_K, h_fg, Cp_v } = props;
+    if (!(height_m > 0) || !(deltaT_K > 0) || !(h_fg > 0)) return undefined;
+    const hfgPrime = h_fg * (1 + ROHSENOW_FILM_BOILING.hsuWestwaterLatentC * Cp_v * deltaT_K / h_fg);
+    const bracket = (g_m_s2 * (rho_l - rho_v) * rho_v * (lambda_v ** 3) * hfgPrime)
+      / (height_m * mu_v * deltaT_K);
+    if (!(bracket > 0)) return undefined;
+    return FILM_BOILING.isachenkoFreeInterfaceC * (bracket ** 0.25);
+  }
+
+  private static vapourFilmReynolds(props: FilmBoilingProps, length_m: number, h: number): number {
+    const gamma = (h * props.deltaT_K * length_m) / props.h_fg;
+    return (ROHSENOW_FILM_BOILING.filmReynoldsFactor * gamma) / props.mu_v;
   }
 
   /** Bromley Nu (10.8) recovered as α, plus optional radiation (10.10). */

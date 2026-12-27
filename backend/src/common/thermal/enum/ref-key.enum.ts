@@ -365,4 +365,6 @@ export enum RefKey {
   Gogonin2023 = 'Gogonin2023',
   /** [179] Gelperin — Basic processes and apparatus of chemical technology (1981) */
   Gelperin1981 = 'Gelperin1981',
+  /** [180] Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed. (1998) */
+  RohsenowHartnettCho1998 = 'RohsenowHartnettCho1998',
 }

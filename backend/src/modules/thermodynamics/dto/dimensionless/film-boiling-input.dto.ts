@@ -36,4 +36,8 @@ export class FilmBoilingInputDto {
   @ApiPropertyOptional({ description: 'Surface emissivity for Bromley radiation. Omit to skip radiation.', example: 0.8 })
   @IsOptional() @IsNumber()
   emissivity?: number;
+
+  @ApiPropertyOptional({ description: 'Surface tension σ [N/m]. Required for Berenson plate film boiling.', example: 0.059 })
+  @IsOptional() @IsNumber()
+  sigma?: number;
 }

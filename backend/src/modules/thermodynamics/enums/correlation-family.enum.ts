@@ -13,5 +13,7 @@ export enum CorrelationFamily {
   PoolBoiling       = 'pool_boiling',
   FilmBoiling       = 'film_boiling',
   Special           = 'special',
+  FlowBoiling       = 'flow_boiling',
+  FluidizedBed      = 'fluidized_bed',
 }
 

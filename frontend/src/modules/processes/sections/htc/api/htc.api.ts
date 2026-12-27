@@ -1,4 +1,6 @@
 import { api } from '@/shared/api/client';
+import type { ChfInput } from '../types/chf-input.type';
+import type { ChfResult } from '../types/chf-result.type';
 import type { BodyGeometryInput } from '../types/body-geometry-input.type';
 import type { BodyGeometryResult } from '../types/body-geometry-result.type';
 import type { CorrelationInfo } from '../types/correlation-info.type';
@@ -16,6 +18,8 @@ export const htcApi = {
   flowModes: async (): Promise<FlowModeInfo[]> => (await api.get<FlowModeInfo[]>('/thermodynamics/fluid/flow-modes')).data,
   dimensionless: async (input: DimensionlessInput): Promise<DimensionlessResult> =>
     (await api.post<DimensionlessResult>('/thermodynamics/dimensionless', input)).data,
+  chf: async (input: ChfInput): Promise<ChfResult> =>
+    (await api.post<ChfResult>('/thermodynamics/chf', input)).data,
   bodyGeometry: async (input: BodyGeometryInput): Promise<BodyGeometryResult> =>
     (await api.post<BodyGeometryResult>('/thermodynamics/body-geometry', input)).data,
   solutionHtc: async (input: SolutionHtcRequest): Promise<SolutionHtcResult> =>

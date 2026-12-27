@@ -40,4 +40,24 @@ export class CondensationFilmInputDto {
   @ApiPropertyOptional({ description: 'Latent heat of vaporization h_fg [J/kg]', example: 2.257e6 })
   @IsOptional() @IsNumber()
   h_fg?: number;
+
+  @ApiPropertyOptional({ description: 'Mass flux G [kg/(m²·s)] for in-tube condensation', example: 200 })
+  @IsOptional() @IsNumber()
+  G_kg_m2s?: number;
+
+  @ApiPropertyOptional({ description: 'Local quality x for in-tube condensation', example: 0.5 })
+  @IsOptional() @IsNumber()
+  x?: number;
+
+  @ApiPropertyOptional({ description: 'Critical pressure p_c [Pa] for Shah condensation' })
+  @IsOptional() @IsNumber()
+  Pc_Pa?: number;
+
+  @ApiPropertyOptional({ description: 'Fin efficiency η_f for Beatty–Katz. Omit to compute it from lambda_f.' })
+  @IsOptional() @IsNumber()
+  eta_f?: number;
+
+  @ApiPropertyOptional({ description: 'Fin conductivity λ_f [W/(m·K)], used when eta_f is omitted' })
+  @IsOptional() @IsNumber()
+  lambda_f?: number;
 }

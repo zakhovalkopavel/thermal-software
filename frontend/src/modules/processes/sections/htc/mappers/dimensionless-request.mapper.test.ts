@@ -179,4 +179,185 @@ describe('htc › dimensionless-request', () => {
       filmBoiling: { emissivity: 0.8 },
     });
   });
+
+  it('maps sphere and in-tube condensation, and requires in-tube G and x', () => {
+    const sphere = geometry('condensation_sphere');
+    const sphereInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'condensation',
+        geometry: sphere.key,
+        dims: { a: 0.02 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+      },
+      sphere,
+    );
+    expect(sphereInput).toMatchObject({
+      geometry: 'condensation_sphere',
+      compoundId: 'water',
+      dimensions: { a: 0.02 },
+    });
+
+    const tube = geometry('condensation_in_tube');
+    expect(() =>
+      toDimensionlessInput(
+        {
+          ...DRAFT,
+          regime: 'condensation',
+          geometry: tube.key,
+          dims: { a: 0.01 },
+          fluidMode: 'liquid',
+          liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+          values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+          condensation: { ...DRAFT.condensation, G_kg_m2s: null, x: null },
+        },
+        tube,
+      ),
+    ).toThrow('Enter in-tube mass flux G and quality x.');
+
+    const tubeInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'condensation',
+        geometry: tube.key,
+        dims: { a: 0.01 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+        condensation: { ...DRAFT.condensation, G_kg_m2s: 200, x: 0.5 },
+      },
+      tube,
+    );
+    expect(tubeInput).toMatchObject({
+      geometry: 'condensation_in_tube',
+      condensation: { G_kg_m2s: 200, x: 0.5 },
+    });
+  });
+
+  it('maps wall fields, inclined cavity, and finned-tube eta_f', () => {
+    const pipe = toDimensionlessInput(
+      { ...DRAFT, wallCondition: 'uniform_q' },
+      geometry('pipe_circular'),
+    );
+    expect(pipe).toMatchObject({ wallCondition: 'uniform_q' });
+
+    const plates = geometry('parallel_plates');
+    const plateInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: plates.key,
+        dims: { a: 0.2, b: 0.01 },
+        heatedWall: 'one',
+      },
+      plates,
+    );
+    expect(plateInput).toMatchObject({ heatedWall: 'one', dimensions: { a: 0.2, b: 0.01 } });
+
+    const cavity = geometry('inclined_cavity');
+    const cavityInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: cavity.key,
+        dims: { a: 0.02, b: 0.2, angle_deg: 45 },
+        values: { ...DRAFT.values, w_m_s: 0 },
+      },
+      cavity,
+    );
+    expect(cavityInput).toMatchObject({
+      geometry: 'inclined_cavity',
+      dimensions: { a: 0.02, b: 0.2, angle_deg: 45 },
+    });
+
+    const finned = geometry('condensation_finned_tube');
+    expect(() =>
+      toDimensionlessInput(
+        {
+          ...DRAFT,
+          regime: 'condensation',
+          geometry: finned.key,
+          dims: { a: 0.01, e: 0.002, p: 0.004, c: 0.0004 },
+          fluidMode: 'liquid',
+          liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+          values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+        },
+        finned,
+      ),
+    ).toThrow('Enter fin efficiency η_f or fin conductivity λ_f.');
+
+    const finnedInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'condensation',
+        geometry: finned.key,
+        dims: { a: 0.01, e: 0.002, p: 0.004, c: 0.0004 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+        condensation: { ...DRAFT.condensation, eta_f: 0.9 },
+      },
+      finned,
+    );
+    expect(finnedInput).toMatchObject({
+      geometry: 'condensation_finned_tube',
+      condensation: { eta_f: 0.9 },
+      dimensions: { a: 0.01, e: 0.002, p: 0.004, c: 0.0004 },
+    });
+
+    const computed = toDimensionlessInput(
+      {
+        ...DRAFT,
+        regime: 'condensation',
+        geometry: finned.key,
+        dims: { a: 0.01, e: 0.002, p: 0.004, c: 0.0004 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 363.15, w_m_s: 0 },
+        condensation: { ...DRAFT.condensation, lambda_f: 400 },
+      },
+      finned,
+    );
+    expect(computed.condensation).toMatchObject({ lambda_f: 400 });
+    expect(computed.condensation?.eta_f).toBeUndefined();
+  });
+
+  it('maps flow boiling and fluidized-bed inputs', () => {
+    const flow = geometry('flow_boiling_in_tube');
+    const flowInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: flow.key,
+        dims: { a: 0.01 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 373.15, w_m_s: 0 },
+      },
+      flow,
+    );
+    expect(flowInput).toMatchObject({
+      geometry: 'flow_boiling_in_tube',
+      flowBoiling: { G_kg_m2s: 400, x: 0.3, q_W_m2: 50000, horizontal: true },
+      condensation: { T_sat_K: 373.15 },
+    });
+
+    const bed = geometry('fluidized_bed');
+    const bedInput = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: bed.key,
+        dims: { a: 0.001 },
+        fluidMode: 'named',
+        fluid: 'air',
+        values: { ...DRAFT.values, T_fluid_K: 300, w_m_s: 0.2 },
+      },
+      bed,
+    );
+    expect(bedInput).toMatchObject({
+      geometry: 'fluidized_bed',
+      fluid: 'air',
+      dimensions: { a: 0.001 },
+      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45, U_mf_m_s: 0.05 },
+    });
+  });
 });

@@ -1,0 +1,7 @@
+export type FluidizedBedInput = {
+  rho_p?: number;
+  Cp_p?: number;
+  lambda_p?: number;
+  alpha_mf?: number;
+  U_mf_m_s?: number;
+};

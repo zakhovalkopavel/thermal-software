@@ -8,7 +8,11 @@ import { CondensationFilmProps } from '../types/condensation-film-props.type';
 export class CondensationGeometry {
   static isCondensation(geometry: FlowGeometry): boolean {
     return geometry === FlowGeometry.CONDENSATION_VERTICAL_PLATE
-      || geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE;
+      || geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE
+      || geometry === FlowGeometry.CONDENSATION_SPHERE
+      || geometry === FlowGeometry.CONDENSATION_IN_TUBE
+      || geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE
+      || geometry === FlowGeometry.CONDENSATION_FINNED_TUBE;
   }
 
   /** Map resolved film props onto the Mode-B transport fields used by Nu/HTC. */

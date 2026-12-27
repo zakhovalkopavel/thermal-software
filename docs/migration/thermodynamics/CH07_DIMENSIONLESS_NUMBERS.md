@@ -13,6 +13,8 @@
 — `FlowGeometry`, `BodyGeometry`, `GeometryDims`, `KnownFluid`, hydraulic diameter table, surface/volume/beam-length formulas
 
 **Appendix A — Internal flow:** [CH07_APPENDIX_A_INTERNAL_FLOW.md](CH07_APPENDIX_A_INTERNAL_FLOW.md)
+**Rohsenow internal-flow keys:** [CH07_APPENDIX_A_ROHSENOW.md](CH07_APPENDIX_A_ROHSENOW.md)
+**Rohsenow natural-convection keys:** [CH07_APPENDIX_NATURAL_ROHSENOW.md](CH07_APPENDIX_NATURAL_ROHSENOW.md)
 — Pipe/duct/helical/corrugated: Mills, Sieder-Tate, Gnielinski, Dittus-Boelter, Mikheev, Petukhov, Whitaker, Churchill friction factor
 
 **Appendix B — Plates & vertical surfaces:** [CH07_APPENDIX_B_PLATES.md](CH07_APPENDIX_B_PLATES.md)

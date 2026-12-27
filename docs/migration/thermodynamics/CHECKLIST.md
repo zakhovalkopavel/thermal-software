@@ -160,12 +160,17 @@ Citation layout: formula title on its own heading; reference codes in italics on
 **Packed / porous:**
 - [x] `PACKED_BED` — `VDI2010` G9 pp. 743–744 (1)–(14); Gunn `Gunn1978` (4.2); Whitaker `Whitaker1972` (54); wall Nu `GunnAhmadSabri1987` (15)
 - [x] `PACKED_BED_CYLINDER` — Whitaker `Whitaker1972` \(D_p = 6V_p/A_p\)
-- [ ] `FLUIDIZED_BED` — `MolerusWirth1997`; VDI 2010 heat transfer is M5 pp. 1301–1310, not L3.4
+- [x] `FLUIDIZED_BED` — Auto `molerus_fluidized` (`RohsenowHartnettCho1998` Table 13.3 eq. 13.3.3). Particle diameter is `dimensions.a`. Missing particle inputs refuse. VDI 2010 heat transfer is M5 pp. 1301–1310, not L3.4
 
 **Phase change:**
 - [x] `CONDENSATION_VERTICAL_PLATE` — Nusselt `Incropera2011` (10.32); Kutateladze wavy (10.39); Labuntsov turbulent (10.40) by Re_δ; h_fg' (10.27); optional VDI J1 p. 907 (16)–(19)
 - [x] `CONDENSATION_HORIZONTAL_TUBE` — Nusselt horizontal tube, `Incropera2011` (10.46) `C = 0.729`
+- [x] `CONDENSATION_SPHERE` — Auto Incropera \(0.826\); optional `nusselt_condensation_sphere_rohsenow` \(0.815\)
+- [x] `CONDENSATION_IN_TUBE` — Auto Shah when \(j_g^*\ge 0.5\), otherwise Jaster–Kosky
 - [x] `POOL_BOILING` — Rohsenow `Incropera2011` (10.5); Cooper `Cooper1984` (8); Stephan–Abdelsalam (6)–(10); optional VDI H2 p. 757 Gorenflo (5)–(9c). Hamilton micro-fin stays off this geometry
+- [x] `FILM_BOILING_HORIZONTAL_PLATE` — Auto `berenson_film_plate`
+- [x] `FLOW_BOILING_IN_TUBE` — Auto `gungor_winterton`; preferred `kandlikar_flow_boiling`
+- [x] `POST /thermodynamics/chf` — Lienhard–Dhir CHF, Ivey–Morris subcooling, Berenson \(q_{\min}\)
 
 **Rotating / special:**
 - [ ] `ROTATING_DISK` — Incropera Problem 6.16 states laminar \(h=C\) independent of radius; Problem 6.17 prints rotor–stator \(\mathrm{Nu}_r\); Dorfman \(0.36\) / \(0.0195\) stay omitted

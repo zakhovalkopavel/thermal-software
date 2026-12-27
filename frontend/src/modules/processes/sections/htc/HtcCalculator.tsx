@@ -5,6 +5,7 @@ import { AdvancedFields } from '../../components/AdvancedFields';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { HtcFluidSection } from './HtcFluidSection';
 import { HtcRegimeSwitch } from './HtcRegimeSwitch';
+import { HtcWallFields } from './HtcWallFields';
 import { HtcResults } from './HtcResults';
 import { SolutionHtcResults } from './SolutionHtcResults';
 import { CONDENSATION_GEOMETRIES } from './constants/condensation-geometries.constants';
@@ -20,11 +21,14 @@ import { toValidityText } from './mappers/correlation-validity-text.mapper';
 import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
 import { applyHtcRegime } from './mappers/htc-regime-draft.mapper';
+import { defaultHtcGeometryDims } from './mappers/htc-geometry-dims.mapper';
 import { toSolutionHtcRequest } from './mappers/solution-htc-request.mapper';
 import type { SolutionHtcRequest } from './types/solution-htc-request.type';
 import type { CondensationFilmKey } from './types/condensation-film-key.type';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
 import type { FilmBoilingKey } from './types/film-boiling-key.type';
+import type { FlowBoilingKey } from './types/flow-boiling-key.type';
+import type { FluidizedBedKey } from './types/fluidized-bed-key.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { HtcFieldKey } from './types/htc-field-key.type';
 import type { HtcRegime } from './types/htc-regime.type';
@@ -47,6 +51,8 @@ export function HtcCalculator() {
   const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
   const poolGeometry = draft.geometry === HTC_REGIME.nucleateGeometry;
   const filmGeometry = (HTC_REGIME.filmGeometries as readonly string[]).includes(draft.geometry);
+  const flowBoilingGeometry = draft.geometry === HTC_REGIME.flowBoilingGeometry;
+  const fluidizedGeometry = draft.geometry === HTC_REGIME.fluidizedGeometry;
   const dimensionFields = useMemo(() => (geometry ? toDimensionFieldSpecs(geometry) : []), [geometry]);
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
   const applicable = useMemo(() => correlationList.filter((item) => item.geometry.includes(draft.geometry)), [correlationList, draft.geometry]);
@@ -55,9 +61,11 @@ export function HtcCalculator() {
     ? HTC_FIELDS.condensationMain
     : poolGeometry || filmGeometry
       ? HTC_FIELDS.boilingMain
-      : solutionMode
-        ? HTC_FIELDS.solutionMain
-        : HTC_FIELDS.main;
+      : flowBoilingGeometry
+        ? HTC_FIELDS.flowBoilingMain
+        : solutionMode
+          ? HTC_FIELDS.solutionMain
+          : HTC_FIELDS.main;
 
   const patch = (next: Partial<HtcDraft>) => setDraft((previous) => ({ ...previous, ...next }));
   const setValue = (key: HtcFieldKey, value: number | null) => setDraft((previous) => ({ ...previous, values: { ...previous.values, [key]: value } }));
@@ -67,12 +75,43 @@ export function HtcCalculator() {
     setDraft((previous) => ({ ...previous, poolBoiling: { ...previous.poolBoiling, [key]: value } }));
   const setFilmBoil = (key: FilmBoilingKey, value: number | null) =>
     setDraft((previous) => ({ ...previous, filmBoiling: { ...previous.filmBoiling, [key]: value } }));
+  const setFlowBoil = (key: FlowBoilingKey, value: number | null) =>
+    setDraft((previous) => ({ ...previous, flowBoiling: { ...previous.flowBoiling, [key]: value } }));
+  const setFluidized = (key: FluidizedBedKey, value: number | null) =>
+    setDraft((previous) => ({ ...previous, fluidizedBed: { ...previous.fluidizedBed, [key]: value } }));
   const setDimension = (key: string, value: number | null) => setDraft((previous) => ({ ...previous, dims: { ...previous.dims, [key]: value } }));
   const selectGeometry = (key: string) =>
     setDraft((previous) => ({
       ...previous,
       geometry: key,
-      dims: key === 'film_boiling_vertical_plate' ? { b: previous.dims.b ?? 0.1 } : key.startsWith('film_boiling_') ? { a: previous.dims.a ?? 0.01 } : previous.dims,
+      dims: defaultHtcGeometryDims(key, previous.dims),
+      fluidMode:
+        key.startsWith('condensation_') || key === 'flow_boiling_in_tube'
+          ? 'liquid'
+          : key === 'fluidized_bed'
+            ? 'named'
+            : previous.fluidMode,
+      liquidCompound:
+        key.startsWith('condensation_') || key === 'flow_boiling_in_tube'
+          ? previous.liquidCompound ?? {
+              source: 'compound',
+              id: 'water',
+              label: 'water',
+              formula: 'H2O',
+              displayFormula: 'H2O',
+              cas: null,
+            }
+          : previous.liquidCompound,
+      values:
+        key === 'flow_boiling_in_tube'
+          ? { ...previous.values, T_fluid_K: previous.values.T_fluid_K ?? 373.15, w_m_s: previous.values.w_m_s ?? 0 }
+          : key === 'fluidized_bed'
+            ? {
+                ...previous.values,
+                T_fluid_K: 300,
+                w_m_s: previous.values.w_m_s && previous.values.w_m_s > 0.05 ? previous.values.w_m_s : 0.2,
+              }
+            : previous.values,
       preferredCorrelation: correlationList.some((item) => item.name === previous.preferredCorrelation && item.geometry.includes(key))
         ? previous.preferredCorrelation
         : '',
@@ -122,6 +161,13 @@ export function HtcCalculator() {
             </Typography>
           )}
           {dimensionFields.length > 0 && <NumberFieldGrid fields={dimensionFields} values={draft.dims} onChange={setDimension} />}
+          <HtcWallFields
+            geometry={draft.geometry}
+            wallCondition={draft.wallCondition}
+            heatedWall={draft.heatedWall}
+            onWall={(wallCondition) => patch({ wallCondition })}
+            onHeated={(heatedWall) => patch({ heatedWall })}
+          />
           <HtcFluidSection draft={draft} onDraft={setDraft} />
           <NumberFieldGrid fields={mainFields} values={draft.values} onChange={setValue} columns={3} />
           {condensationGeometry && (
@@ -129,10 +175,16 @@ export function HtcCalculator() {
               Water film properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need film overrides below.
             </Typography>
           )}
-          {(poolGeometry || filmGeometry) && (
+          {(poolGeometry || filmGeometry || flowBoilingGeometry) && (
             <Typography variant="body2" color="text.secondary">
               Water boiling properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need overrides below.
             </Typography>
+          )}
+          {flowBoilingGeometry && (
+            <NumberFieldGrid fields={HTC_FIELDS.flowBoiling} values={draft.flowBoiling} onChange={setFlowBoil} />
+          )}
+          {fluidizedGeometry && (
+            <NumberFieldGrid fields={HTC_FIELDS.fluidizedBed} values={draft.fluidizedBed} onChange={setFluidized} />
           )}
           {!solutionMode && (
             <TextField
@@ -181,6 +233,17 @@ export function HtcCalculator() {
                   <Typography variant="subtitle2">Film-boiling overrides</Typography>
                   <NumberFieldGrid fields={HTC_FIELDS.filmBoiling} values={draft.filmBoiling} onChange={setFilmBoil} />
                 </Stack>
+              )}
+              {flowBoilingGeometry && (
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={draft.flowBoilingHorizontal}
+                      onChange={(event) => patch({ flowBoilingHorizontal: event.target.checked })}
+                    />
+                  }
+                  label="Horizontal tube"
+                />
               )}
               <TextField
                 select

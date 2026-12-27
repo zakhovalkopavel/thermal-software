@@ -405,7 +405,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\).
-- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; saturation-line \(\rho_v\) and Stephan kJ \(X_3,X_4\); film-boiling Bromley / Isachenko; calculator regime switch; printed nucleate HTC checkpoints. Docs: `HTC_02`–`HTC_04`.
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Changelog: thermo log.
 
 ### Medium priority
 

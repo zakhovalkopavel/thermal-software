@@ -31,6 +31,11 @@ const DRAFT: HtcDraft = {
     lambda_l: null,
     Cp_l: null,
     h_fg: null,
+    G_kg_m2s: 200,
+    x: 0.5,
+    Pc_Pa: null,
+    eta_f: null,
+    lambda_f: null,
   },
   poolBoiling: {
     T_sat_K: null,
@@ -43,11 +48,28 @@ const DRAFT: HtcDraft = {
   filmBoiling: {
     T_sat_K: null,
     emissivity: null,
+    sigma: null,
+  },
+  flowBoiling: {
+    G_kg_m2s: 400,
+    x: 0.3,
+    q_W_m2: 50000,
+    F_fl: null,
+  },
+  flowBoilingHorizontal: true,
+  fluidizedBed: {
+    rho_p: 2500,
+    Cp_p: 800,
+    lambda_p: 1.5,
+    alpha_mf: 0.45,
+    U_mf_m_s: 0.05,
   },
   forceRegime: '',
   preferredCorrelation: '',
   isHeating: false,
   compareAll: true,
+  wallCondition: '',
+  heatedWall: '',
 };
 
 const SWEEP: VelocitySweepDraft = {

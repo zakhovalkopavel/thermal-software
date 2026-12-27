@@ -4,6 +4,7 @@ import { FlowGeometry } from '../../enums/flow-geometry.enum';
 import { CondensationFilmProps } from '../../types/condensation-film-props.type';
 import { CondensationFilmReynolds } from '../condensation-film-reynolds';
 import { CondensationModifiedNu } from '../condensation-modified-nu';
+import { InTubeCondensation } from '../in-tube-condensation';
 import { WhitakerPackedBed } from '../whitaker-packed-bed';
 import { VdiG10Jet } from '../vdi-g10-jet';
 
@@ -109,7 +110,9 @@ export const specialNu = {
     const hfgPrime = CondensationFilmReynolds.hfgPrime(film);
     const coeff = geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE
       ? CONDENSATION.nusseltTubeCoeff
-      : CONDENSATION.nusseltPlateCoeff;
+      : geometry === FlowGeometry.CONDENSATION_SPHERE
+        ? CONDENSATION.nusseltSphereCoeff
+        : CONDENSATION.nusseltPlateCoeff;
     const bracket =
       film.rho_l * (film.rho_l - film.rho_v) * film.g_m_s2 * hfgPrime * Math.pow(L_or_D, 3)
       / (film.mu_l * film.lambda_l * film.deltaT_K);
@@ -224,6 +227,25 @@ export const specialNu = {
       case 'nusselt_condensation':
         if (!film) throw new Error('nusselt_condensation requires resolved condensation film props');
         return specialNu.nusseltCondensation(film, L_cond, geo);
+      case 'nusselt_condensation_sphere_rohsenow': {
+        if (!film) throw new Error('nusselt_condensation_sphere_rohsenow requires resolved condensation film props');
+        const saved = CONDENSATION.nusseltSphereCoeff;
+        return specialNu.nusseltCondensation(
+          film, L_cond, FlowGeometry.CONDENSATION_SPHERE,
+        ) * (CONDENSATION.nusseltSphereRohsenowCoeff / saved);
+      }
+      case 'shah_condensation': {
+        if (!film) throw new Error('shah_condensation requires resolved condensation film props');
+        const Nu = InTubeCondensation.shah(film);
+        if (Nu === undefined) throw new Error('shah_condensation could not be formed');
+        return Nu;
+      }
+      case 'jaster_kosky_condensation': {
+        if (!film) throw new Error('jaster_kosky_condensation requires resolved condensation film props');
+        const Nu = InTubeCondensation.jasterKosky(film);
+        if (Nu === undefined) throw new Error('jaster_kosky_condensation could not be formed');
+        return Nu;
+      }
       case 'nusselt_condensation_wave_free':
         if (!film) throw new Error('nusselt_condensation_wave_free requires resolved condensation film props');
         return specialNu.nusseltCondensationWaveFree(film, Re_delta, L_cond);

@@ -3,6 +3,8 @@ import { IsNumber, IsOptional, IsObject } from 'class-validator';
 import { CondensationFilmProps } from '../../types/condensation-film-props.type';
 import { PoolBoilingProps } from '../../types/pool-boiling-props.type';
 import { FilmBoilingProps } from '../../types/film-boiling-props.type';
+import { FlowBoilingProps } from '../../types/flow-boiling-props.type';
+import { FluidizedBedProps } from '../../types/fluidized-bed-props.type';
 
 /**
  * Resolved dimensionless properties — output of DimensionlessCalculationService.resolveDimensionlessProperties().
@@ -66,4 +68,12 @@ export class ResolvedDimensionlessPropsDto {
   })
   @IsOptional() @IsObject()
   filmBoiling?: FilmBoilingProps;
+
+  @ApiPropertyOptional({ description: 'Resolved flow-boiling props (flow_boiling_in_tube only)' })
+  @IsOptional() @IsObject()
+  flowBoiling?: FlowBoilingProps;
+
+  @ApiPropertyOptional({ description: 'Resolved fluidized-bed props (fluidized_bed only)' })
+  @IsOptional() @IsObject()
+  fluidizedBed?: FluidizedBedProps;
 }

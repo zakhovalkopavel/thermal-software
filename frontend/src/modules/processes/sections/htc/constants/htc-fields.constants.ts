@@ -3,6 +3,8 @@ import type { CondensationFilmKey } from '../types/condensation-film-key.type';
 import type { HtcFieldKey } from '../types/htc-field-key.type';
 import type { FilmBoilingKey } from '../types/film-boiling-key.type';
 import type { PoolBoilingKey } from '../types/pool-boiling-key.type';
+import type { FlowBoilingKey } from '../types/flow-boiling-key.type';
+import type { FluidizedBedKey } from '../types/fluidized-bed-key.type';
 
 /** Limits follow DimensionlessInputDto. */
 export const HTC_FIELDS = {
@@ -69,6 +71,7 @@ export const HTC_FIELDS = {
   filmBoiling: [
     { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = fluid / saturation T' },
     { key: 'emissivity', label: 'Emissivity', min: 0, max: 1, helperText: 'Optional Bromley radiation; omit to skip' },
+    { key: 'sigma', label: 'σ', unit: 'N/m', min: 0, helperText: 'Berenson plate; water auto-fills' },
   ] satisfies NumberFieldSpec<FilmBoilingKey>[],
   condensationFilm: [
     { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = fluid / saturation T' },
@@ -78,5 +81,27 @@ export const HTC_FIELDS = {
     { key: 'lambda_l', label: 'λ_l', unit: 'W/(m·K)', min: 0 },
     { key: 'Cp_l', label: 'Cₚ,ₗ', unit: 'J/(kg·K)', min: 0 },
     { key: 'h_fg', label: 'h_fg', unit: 'J/kg', min: 0 },
+    { key: 'G_kg_m2s', label: 'G', unit: 'kg/(m²·s)', min: 0, helperText: 'In-tube condensation mass flux' },
+    { key: 'x', label: 'x', min: 0, max: 1, helperText: 'In-tube quality' },
+    { key: 'Pc_Pa', label: 'p_c', unit: 'Pa', min: 0, helperText: 'Shah; water auto-fills' },
+    { key: 'eta_f', label: 'η_f', min: 0, max: 1, helperText: 'Optional. Empty uses λ_f and Incropera (3.96)' },
+    { key: 'lambda_f', label: 'λ_f', unit: 'W/(m·K)', min: 0, helperText: 'Fin conductivity when η_f is empty' },
   ] satisfies NumberFieldSpec<CondensationFilmKey>[],
+  flowBoiling: [
+    { key: 'G_kg_m2s', label: 'G', unit: 'kg/(m²·s)', min: 0, required: true },
+    { key: 'x', label: 'x', min: 0, max: 1, required: true },
+    { key: 'q_W_m2', label: 'q', unit: 'W/m²', min: 0, required: true },
+    { key: 'F_fl', label: 'F_fl', min: 0, helperText: 'Kandlikar; water default 1' },
+  ] satisfies NumberFieldSpec<FlowBoilingKey>[],
+  fluidizedBed: [
+    { key: 'rho_p', label: 'ρ_p', unit: 'kg/m³', min: 0, required: true },
+    { key: 'Cp_p', label: 'Cₚ,p', unit: 'J/(kg·K)', min: 0, required: true },
+    { key: 'lambda_p', label: 'λ_p', unit: 'W/(m·K)', min: 0, required: true },
+    { key: 'alpha_mf', label: 'α_mf', min: 0, max: 1, required: true },
+    { key: 'U_mf_m_s', label: 'U_mf', unit: 'm/s', min: 0, required: true },
+  ] satisfies NumberFieldSpec<FluidizedBedKey>[],
+  flowBoilingMain: [
+    { key: 'T_fluid_K', label: 'Saturation temperature', unit: 'K', min: 1, required: true },
+    { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: 'Optional; mass flux G is the flow-boiling input' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
 };

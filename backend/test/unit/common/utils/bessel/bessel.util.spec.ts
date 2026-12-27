@@ -15,6 +15,14 @@ import {
   besselY0,
   besselY1,
   besselJ0Roots,
+  besselI0,
+  besselI1,
+  besselK0,
+  besselK1,
+  besselI0Scaled,
+  besselI1Scaled,
+  besselK0Scaled,
+  besselK1Scaled,
 } from '../../../../../src/common/utils/bessel';
 
 // ─── J₀ ──────────────────────────────────────────────────────────────────────
@@ -160,5 +168,23 @@ describe('besselJ0Roots', () => {
     for (let i = 10; i < 19; i++) {
       expect(roots[i + 1] - roots[i]).toBeCloseTo(Math.PI, 2);
     }
+  });
+});
+
+describe('modified Bessel I and K', () => {
+  it('matches SciPy values at x = 1 and x = 5', () => {
+    expect(besselI0(1)).toBeCloseTo(1.2660658777520082, 6);
+    expect(besselI1(1)).toBeCloseTo(0.5651591039924851, 6);
+    expect(besselK0(1)).toBeCloseTo(0.42102443824070823, 6);
+    expect(besselK1(1)).toBeCloseTo(0.6019072301972346, 6);
+    expect(besselI0(5)).toBeCloseTo(27.239871823604442, 5);
+    expect(besselK1(5)).toBeCloseTo(0.004044613445452163, 6);
+  });
+
+  it('keeps the scaled forms equal to the unscaled values times the exponential', () => {
+    expect(besselI0Scaled(5) * Math.exp(5)).toBeCloseTo(besselI0(5), 8);
+    expect(besselI1Scaled(-1)).toBeCloseTo(-besselI1Scaled(1), 8);
+    expect(besselK0Scaled(5) / Math.exp(5)).toBeCloseTo(besselK0(5), 8);
+    expect(besselK1Scaled(5) / Math.exp(5)).toBeCloseTo(besselK1(5), 8);
   });
 });

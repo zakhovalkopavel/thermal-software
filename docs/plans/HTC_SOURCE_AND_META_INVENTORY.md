@@ -13,7 +13,7 @@ present. Chandra invented graph tables are not dataset numbers.
 
 | File | Role |
 |---|---|
-| `shared/references/references.json` | Single literature source. 179 keys; last index 179 `Gelperin1981` |
+| `shared/references/references.json` | Single literature source. 180 keys; last index 180 `RohsenowHartnettCho1998` |
 | `backend/src/common/thermal/enum/ref-key.enum.ts` | Generated TypeScript `RefKey` |
 | `backend/src/common/thermal/dto/ref-key.dto.ts` | Generated `REFERENCES_META` |
 | `python/src/references/ref_key.py` | Generated Python `RefKey` |
@@ -26,9 +26,12 @@ present. Chandra invented graph tables are not dataset numbers.
 | `docs/algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md` | Nucleate boiling |
 | `docs/algorithms/heat-transfer-coefficient/HTC_03_ELECTROLYTE_POOL_BOILING.md` | Jamialahmadi and boiling papers |
 | `docs/algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md` | Condensation |
+| `docs/algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md` | Flow boiling and fluidized bed |
 | `docs/algorithms/heat-transfer-coefficient/HTC_05_TRANSIENT_NUCLEATE_DURATION.md` | \(\tau_{nb}\) |
 | `docs/algorithms/heat-transfer-coefficient/MIKHEEV_EPSILON_L.md` | Table 3-1 fit |
 | `docs/migration/thermodynamics/CH07_APPENDIX_A_INTERNAL_FLOW.md` | Pipe / duct / coil |
+| `docs/migration/thermodynamics/CH07_APPENDIX_A_ROHSENOW.md` | Rohsenow duct, liquid-metal, coil, roughness keys |
+| `docs/migration/thermodynamics/CH07_APPENDIX_NATURAL_ROHSENOW.md` | Rohsenow external and enclosure keys |
 | `docs/migration/thermodynamics/CH07_APPENDIX_B_PLATES.md` | Plates |
 | `docs/migration/thermodynamics/CH07_APPENDIX_C_CYLINDERS.md` | Cylinders |
 | `docs/migration/thermodynamics/CH07_APPENDIX_D_SPHERES.md` | Spheres |
@@ -139,7 +142,7 @@ Python-container reports land in host `tmp/reports/python`, which is
 | `kutateladze-borishanskiy-1958` | chandra | 94 | `KutateladzeBorishanskiy1958` | `Borishanskii1959` is a different work |
 | `gelperin-1981` | chandra | 50 | `Gelperin1981` | Pages 141–190 |
 | `gogonin-2023` | surya | 213 | `Gogonin2023` | HTC_04 cites Gogonin only through VDI J1 |
-| `rohsenow-hartnett-cho-1998` | surya dumps | no `summary.json` | no `RefKey` | 138 page texts, `page-0191`–`page-0328` |
+| `rohsenow-hartnett-cho-1998` | surya | dump covers PDF 191–511 and later phase-change pages; `summary.json` present | `RohsenowHartnettCho1998` | Chapters 4–6 plus the 34-page boiling / condensation / fluidized set |
 
 ### 4.2 `tmp/sources/thermal-exchange/boiling/OCR/`
 
@@ -209,9 +212,7 @@ Wakao paper is not in the two HTC pools above.
 Catalog keys `KutateladzeBorishanskiy1958`, `KutateladzeNakoryakov1984`,
 `Gogonin2023`, and `Gelperin1981` were added on 2026-12-26.
 
-Still unregistered:
-
-- Rohsenow–Hartnett–Cho 1998, if that handbook becomes a cited formula source
+`RohsenowHartnettCho1998` is catalog index 180.
 
 Resolve the Rini catalog / PDF author spelling before any new citation.
 
@@ -221,7 +222,7 @@ Resolve the Rini catalog / PDF author spelling before any new citation.
 |---|---|
 | Kang–Yang 2017 | PDF and pdftotext orientation exist. No OCR folder. Catalog says no closed Nu adopted |
 | Na–Chiou 1979 | Same |
-| Rohsenow 1998 | Partial page dumps; no `summary.json`; unread remainder of the handbook |
+| Rohsenow 1998 | Chapters 4–6 OCR plus the 34 phase-change pages. Remainder of the handbook unread |
 | Hamilton 2005 | Dump covers 18 pages. Pass-2 skipped later PDF pages |
 | Agma–Yildiz 2024 | Dump covers 4 pages |
 | Isachenko 1981 | 50 selected pages. Checklist: `page-p268`–`p272` absent; chapter 13 before Fig. 13.14 still `survey` |
@@ -251,7 +252,7 @@ page that prints Labuntsov \(l_*\) / \(w_*\).
 ### 6.5 Code and dataset rests after the build
 
 - Specs already read the shared JSON
-- Hamilton, CHF calculator, Labuntsov nucleate, Sandall, and annulus / coil zones stay deferred
+- Hamilton, Labuntsov nucleate, Sandall, and annulus / coil zones stay deferred. CHF is `POST /thermodynamics/chf`
 - CHECKLIST PHASE 6 boxes mark code presence. A checked box is not formula proof
 - `heat-treatment/index.json` still has empty `quench-htc-profile` entries
 

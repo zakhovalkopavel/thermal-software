@@ -2,7 +2,9 @@
 
 **Back:** [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md)
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`, `RohsenowHartnettCho1998`
+
+Optional Raithby–Hollands cylinder keys are in [CH07_APPENDIX_NATURAL_ROHSENOW.md](CH07_APPENDIX_NATURAL_ROHSENOW.md). Horizontal-cylinder Auto stays Morgan.
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 

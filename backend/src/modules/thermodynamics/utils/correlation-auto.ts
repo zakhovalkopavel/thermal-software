@@ -3,6 +3,7 @@ import { CorrelationName } from '../enums/correlation-name.enum';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlowRegime } from '../types/flow-regime.type';
 import { CONDENSATION } from '../constants/condensation.constants';
+import { NOTTER_SLEICHER } from '../constants/notter-sleicher.constants';
 
 /**
  * Auto correlation selection. Unsourced geometries throw instead of falling through.
@@ -15,19 +16,39 @@ export class CorrelationAuto {
     regime: FlowRegime,
     params: DimensionlessInputDto,
     Re_delta = 0,
+    Pr?: number,
   ): CorrelationName {
     switch (geo) {
       case FlowGeometry.PIPE_CIRCULAR:
+        if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
+        if (regime === FlowRegime.LAMINAR) return CorrelationName.Mills;
+        if (Re < 3000) return CorrelationName.VdiG1Transitional;
+        if (
+          Pr !== undefined
+          && Pr > NOTTER_SLEICHER.prMin
+          && Pr < NOTTER_SLEICHER.prMax
+          && Re > NOTTER_SLEICHER.reMin
+          && Re < NOTTER_SLEICHER.reMax
+        ) {
+          return CorrelationName.NotterSleicher;
+        }
+        return CorrelationName.Gnielinski;
       case FlowGeometry.DUCT_SQUARE:
       case FlowGeometry.DUCT_RECTANGULAR:
       case FlowGeometry.DUCT_TRIANGULAR:
-      case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
-      case FlowGeometry.DUCT_ELLIPTICAL:
-      case FlowGeometry.DUCT_TRAPEZOIDAL:
       case FlowGeometry.PIPE_ANNULUS:
       case FlowGeometry.PARALLEL_PLATES:
         if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
-        if (regime === FlowRegime.LAMINAR) return CorrelationName.Mills;
+        if (regime === FlowRegime.LAMINAR) return CorrelationName.DuctLaminarDeveloped;
+        if (Re < 3000) return CorrelationName.VdiG1Transitional;
+        return CorrelationName.Gnielinski;
+      case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
+      case FlowGeometry.DUCT_ELLIPTICAL:
+      case FlowGeometry.DUCT_TRAPEZOIDAL:
+        if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
+        if (regime === FlowRegime.LAMINAR) {
+          throw new Error(`${geo} laminar Auto is refused: the handbook prints no closed Nu.`);
+        }
         if (Re < 3000) return CorrelationName.VdiG1Transitional;
         return CorrelationName.Gnielinski;
       case FlowGeometry.CYLINDER_CROSSFLOW:
@@ -64,6 +85,8 @@ export class CorrelationAuto {
         return CorrelationName.Hollands;
       case FlowGeometry.VERTICAL_CAVITY:
         return CorrelationName.MacGregorEmery;
+      case FlowGeometry.INCLINED_CAVITY:
+        return CorrelationName.InclinedCavity;
       case FlowGeometry.MIXED_PIPE_VERTICAL:
       case FlowGeometry.MIXED_PLATE_VERTICAL:
         return CorrelationName.MixedPowerSum;
@@ -84,7 +107,14 @@ export class CorrelationAuto {
         if (Re_delta > CONDENSATION.waveFreeReMax) return CorrelationName.KutateladzeCondensation;
         return CorrelationName.NusseltCondensation;
       case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
+      case FlowGeometry.CONDENSATION_SPHERE:
         return CorrelationName.NusseltCondensation;
+      case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE:
+        return CorrelationName.NusseltCondensationBundle;
+      case FlowGeometry.CONDENSATION_FINNED_TUBE:
+        return CorrelationName.BeattyKatzCondensation;
+      case FlowGeometry.CONDENSATION_IN_TUBE:
+        return CorrelationName.ShahCondensation;
       case FlowGeometry.POOL_BOILING:
         return CorrelationName.Rohsenow;
       case FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER:
@@ -93,6 +123,8 @@ export class CorrelationAuto {
         return CorrelationName.BromleyFilmSphere;
       case FlowGeometry.FILM_BOILING_VERTICAL_PLATE:
         return CorrelationName.IsachenkoFilmVertical;
+      case FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE:
+        return CorrelationName.BerensonFilmPlate;
       case FlowGeometry.ROTATING_DISK:
         throw new Error('ROTATING_DISK Auto is refused: Problem 6.16 is not a Nu correlation.');
       case FlowGeometry.ROTATING_CYLINDER:
@@ -102,7 +134,9 @@ export class CorrelationAuto {
       case FlowGeometry.IMPINGING_JET_ARRAY:
         return CorrelationName.MartinJetArray;
       case FlowGeometry.FLUIDIZED_BED:
-        throw new Error('FLUIDIZED_BED Auto is refused in this build.');
+        return CorrelationName.MolerusFluidized;
+      case FlowGeometry.FLOW_BOILING_IN_TUBE:
+        return CorrelationName.GungorWinterton;
       default:
         throw new Error(`No Auto correlation for geometry ${geo}.`);
     }

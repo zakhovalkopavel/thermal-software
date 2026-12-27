@@ -23,4 +23,14 @@ export type CondensationFilmProps = {
   deltaT_K: number;
   /** Gravity [m/s²] */
   g_m_s2: number;
+  /** Mass flux G [kg/(m²·s)] for in-tube condensation */
+  G_kg_m2s?: number;
+  /** Local quality x for in-tube condensation */
+  x?: number;
+  /** Tube diameter [m] */
+  D_m?: number;
+  /** Absolute pressure [Pa] */
+  P_Pa?: number;
+  /** Critical pressure [Pa] */
+  Pc_Pa?: number;
 };

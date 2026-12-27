@@ -1,0 +1,58 @@
+import type { RectangleDuctNuRow } from '../types/rectangle-duct-nu-row.type';
+
+/**
+ * Printed fully developed laminar Nu for rectangular ducts, four walls heated,
+ * plus the parallel-plate limits. RohsenowHartnettCho1998 Tables 5.30 and 5.31,
+ * PDF pages 357–358. α* = null is the printed ∞ row. Blank cells are omitted.
+ */
+export const RECTANGLE_DUCT_NU_TABLE = {
+  table530FourWall: [
+    { aspect: 0, nuT: 7.541, nuH1: 8.235 },
+    { aspect: 0.1, nuT: 5.858, nuH1: 6.785 },
+    { aspect: 0.2, nuT: 4.803, nuH1: 5.738 },
+    { aspect: 0.3, nuT: 4.114, nuH1: 4.990 },
+    { aspect: 0.4, nuT: 3.670, nuH1: 4.472 },
+    { aspect: 0.5, nuT: 3.383, nuH1: 4.123 },
+    { aspect: 0.6, nuT: 3.198, nuH1: 3.895 },
+    { aspect: 0.7, nuT: 3.083, nuH1: 3.750 },
+    { aspect: 0.8, nuT: 3.014, nuH1: 3.664 },
+    { aspect: 0.9, nuT: 2.980, nuH1: 3.620 },
+    { aspect: 1, nuT: 2.970, nuH1: 3.608 },
+    { aspect: 2, nuT: 3.383, nuH1: 4.123 },
+    { aspect: 2.5, nuT: 3.670, nuH1: 4.472 },
+    { aspect: 5, nuT: 4.803, nuH1: 5.738 },
+    { aspect: 10, nuT: 5.858, nuH1: 6.785 },
+    { aspect: null, nuT: 7.541, nuH1: 8.235 },
+  ] as const satisfies readonly RectangleDuctNuRow[],
+  table530OneWallPlates: [
+    { aspect: 0, nuT: 4.861, nuH1: 5.385 },
+    { aspect: null, nuT: 4.861, nuH1: 5.385 },
+  ] as const satisfies readonly RectangleDuctNuRow[],
+  table531FourWall: [
+    { aspect: 1, nuT: 2.970, nuH1: 3.60795 },
+    { aspect: 0.9, nuT: 2.980, nuH1: 3.62045 },
+    { aspect: 1 / 1.2, nuH1: 3.64531 },
+    { aspect: 0.8, nuT: 3.014, nuH1: 3.66382 },
+    { aspect: 0.75, nuH1: 3.70052 },
+    { aspect: 1 / 1.4, nuT: 3.077, nuH1: 3.73419 },
+    { aspect: 0.7, nuT: 3.083, nuH1: 3.74961 },
+    { aspect: 2 / 3, nuT: 3.117, nuH1: 3.79033 },
+    { aspect: 0.6, nuT: 3.198, nuH1: 3.89456 },
+    { aspect: 0.5, nuT: 3.383, nuH1: 4.12330 },
+    { aspect: 0.4, nuT: 3.670, nuH1: 4.47185 },
+    { aspect: 1 / 3, nuT: 3.956, nuH1: 4.79480 },
+    { aspect: 0.3, nuT: 4.114, nuH1: 4.98989 },
+    { aspect: 0.25, nuT: 4.439, nuH1: 5.33106 },
+    { aspect: 0.2, nuT: 4.803, nuH1: 5.73769 },
+    { aspect: 1 / 6, nuT: 5.137, nuH1: 6.04946 },
+    { aspect: 1 / 7, nuH1: 6.29404 },
+    { aspect: 0.125, nuT: 5.597, nuH1: 6.49033 },
+    { aspect: 1 / 9, nuH1: 6.65107 },
+    { aspect: 0.1, nuT: 5.858, nuH1: 6.78495 },
+    { aspect: 1 / 12, nuH1: 6.99507 },
+    { aspect: 1 / 15, nuH1: 7.21683 },
+    { aspect: 1 / 20, nuH1: 7.45083 },
+    { aspect: 1 / 50, nuH1: 7.90589 },
+    { aspect: 0, nuT: 7.541, nuH1: 8.23529 },
+  ] as const satisfies readonly RectangleDuctNuRow[],
+} as const;

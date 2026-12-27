@@ -6,6 +6,8 @@ import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamic
 import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
 import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
+import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
@@ -35,6 +37,8 @@ describe('DimensionlessCalculationService', () => {
         new CondensationFilmService(compoundFluidProps),
         new PoolBoilingFilmService(compoundFluidProps),
         new FilmBoilingFilmService(compoundFluidProps),
+        new FlowBoilingFilmService(compoundFluidProps),
+        new FluidizedBedFilmService(compoundFluidProps),
       ),
     );
   });

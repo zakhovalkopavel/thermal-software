@@ -210,7 +210,7 @@ No fluid resolution — accepts pre-resolved transport properties.
 | `reynoldsKinematic(w, L, ν)` | Re = w·L / ν |
 | `prandtl(μ, Cp, λ)` | Pr = μ·Cp / λ |
 | `grashof(T_hot, T_cold, L, ν, g?)` | Gr = g·β·ΔT·L³ / ν²; β = 2/(T_hot+T_cold) |
-| `grashofFromBeta(T_s, T, L, ν, β, g?)` | Same Grashof with a caller-supplied β. Solution HTC uses β from density; gas and catalogue-liquid paths keep the ideal-gas β. |
+| `grashofFromBeta(T_s, T, L, ν, β, g?)` | Same Grashof with a caller-supplied β. Solution HTC and catalogue-liquid natural convection use β from the density model. Gas Grashof keeps the ideal-gas β. |
 | `rayleigh(T_hot, T_cold, L, ν, Pr, g?)` | Ra = Gr · Pr |
 | `htc(Nu, λ, L)` | h = Nu·λ / L  [W/(m²·K)] |
 
@@ -238,7 +238,8 @@ Returns `{ Nu, correlation, flowRegime, Re?, Pr?, Gr?, Ra?, validityWarnings[] }
 
 `characteristicLength(geometry, dimensions) → number`  
 Maps geometry key to the correct dimension from `GeometryDimsDto`
-(e.g. pipe → `a` = inner diameter; sphere → `a` = diameter).
+(pipe, cylinder and sphere → `a` = radius, characteristic length \(2a\);
+packed-bed and fluidized-bed particle → `a` = diameter).
 
 ---
 
@@ -254,11 +255,11 @@ obtains `{ρ, μ, Cp, λ, ν}` via `CompoundFluidPropsService` (gas EOS / mixtur
 equation buckets when `phase: 'liquid'`) before passing them to the pure-math service.
 Solids are not resolved here — see **SolidPropertyService** below.
 
-**Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube`):
+**Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube` / `condensation_sphere` / `condensation_in_tube` / `condensation_horizontal_tube_bundle` / `condensation_finned_tube`):
 injects `CondensationFilmService` for hybrid film props (water auto from \(T_\mathrm{sat}/P\) plus
 optional nested `condensation` overrides). Vertical plate auto-picks Nusselt (10.32) /
 Kutateladze wavy (10.39) / Labuntsov turbulent (10.40) by \(\mathrm{Re}_\delta\). Horizontal tube uses
-Nusselt (10.46) with \(C = 0.729\).
+Nusselt (10.46) with \(C = 0.729\). Bundle Auto is `nusselt_condensation_bundle`. Finned-tube Auto is `beatty_katz_condensation`. It uses `condensation.eta_f` when supplied; otherwise it computes \(\eta_f\) from `condensation.lambda_f` with Incropera (3.96).
 **Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`.
 Plate
 *[Incropera2011, p. 678, eq. 10.32]*
@@ -281,8 +282,13 @@ Printed calculated HTC checkpoints: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms
 Algorithm: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
 
 **Film boiling:** `FilmBoilingFilmService` evaluates vapour at \(T_\mathrm{film}\).
-Auto: Bromley cylinder \(C=0.62\), Bromley sphere \(C=0.67\), Isachenko vertical \(c=0.943\).
+Auto: Bromley cylinder \(C=0.62\), Bromley sphere \(C=0.67\), Isachenko vertical \(c=0.943\)
+or Hsu–Westwater when \(800<\mathrm{Re}_f<5000\), Berenson horizontal plate \(C=0.425\).
 Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
+
+**Flow boiling / fluidized bed / CHF:** `FlowBoilingFilmService`, `FluidizedBedFilmService`,
+and `ChfService` (`POST /thermodynamics/chf`). Concentric \(h\) refers to the inner surface.
+A rough plate returns a warning and uses the smooth-plate Nu.
 
 ### Public methods
 

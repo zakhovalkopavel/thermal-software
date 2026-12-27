@@ -116,11 +116,18 @@ export class ChannelGeometryHelper {
       case FlowGeometry.CONDENSATION_VERTICAL_PLATE:
         return b !== 0 ? b : a;
       case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:
+      case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE:
+      case FlowGeometry.CONDENSATION_FINNED_TUBE:
+      case FlowGeometry.CONDENSATION_SPHERE:
+      case FlowGeometry.CONDENSATION_IN_TUBE:
+      case FlowGeometry.FLOW_BOILING_IN_TUBE:
       case FlowGeometry.HORIZONTAL_CYLINDER:
       case FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER:
       case FlowGeometry.FILM_BOILING_SPHERE: return 2 * a;
       case FlowGeometry.FILM_BOILING_VERTICAL_PLATE:
         return b !== 0 ? b : a;
+      case FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE:
+        return (a * b) / (2 * (a + b));
       case FlowGeometry.HORIZONTAL_PLATE_HOT_UP:
       case FlowGeometry.HORIZONTAL_PLATE_HOT_DOWN:
         return (a * b) / (2 * (a + b));
@@ -135,6 +142,10 @@ export class ChannelGeometryHelper {
         return RaithbyCharacteristicLength.cylinders(a, b);
       case FlowGeometry.CONCENTRIC_SPHERES:
         return RaithbyCharacteristicLength.spheres(a, b);
+      case FlowGeometry.HORIZONTAL_CAVITY:
+      case FlowGeometry.VERTICAL_CAVITY:
+      case FlowGeometry.INCLINED_CAVITY:
+        return a;
       default: return a;
     }
   }

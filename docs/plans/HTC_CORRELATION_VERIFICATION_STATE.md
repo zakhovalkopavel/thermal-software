@@ -1,6 +1,6 @@
 # HTC correlation verification state
 
-Date: 2026-12-26. Inventory used by
+Date: 2026-12-27. Inventory used by
 [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md).
 Companion: [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md).
 Figure work stays on [`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](HTC_HEAT_FLUX_FIGURE_CHECKLIST.md).
@@ -13,7 +13,7 @@ vertical film as removed from docs. Later passes restored those docs, and code
 
 `docs/migration/thermodynamics/CHECKLIST.md` PHASE 6 boxes mark code presence
 after the 2026-12-26 code-gap build. Tube condensation code uses \(C=0.729\).
-`FLUIDIZED_BED`, rotating Auto, ellipse Auto, and cone Auto stay refused.
+Rotating Auto, ellipse Auto, and cone Auto stay refused. `FLUIDIZED_BED` Auto is Molerus.
 
 ## 1. What counts as verified
 
@@ -38,16 +38,16 @@ Chandra graph tables and unverified automatic mark lists are not dataset numbers
 | `POST /api/v1/thermodynamics/dimensionless` | Named `CorrelationName` on a `FlowGeometry` |
 | Calculator regime switch | Convection, nucleate `pool_boiling`, film `film_boiling_*`, condensation `condensation_*` |
 | Solution `/htc` | Convection, Tolubinsky nucleate, Jamialahmadi 2004 eq. (41) for NaCl, Na\(_2\)SO\(_4\), KNO\(_3\) |
-| HTC_00 regime orchestrator | Documented. CHF and Leidenfrost stay caller inputs. No CHF calculator in thermodynamics |
-| HTC_01 CHF / MHF | Documented. Coefficients also sit in quenchant-model-parameter JSON. No thermodynamics endpoint |
+| HTC_00 regime orchestrator | Documented. CHF and Leidenfrost stay caller inputs on the orchestrator path. `POST /thermodynamics/chf` evaluates pool CHF / MHF |
+| HTC_01 CHF / MHF | Documented. `POST /thermodynamics/chf` evaluates Lienhard–Dhir, Ivey–Morris and Berenson \(q_{\min}\). Dataset \(k=0.14\) stays |
 | HTC_05 \(\tau_{nb}\) | Documented. Solution path already evaluates Kobasko duration |
 | Labuntsov nucleate Nu (13.14) | Documented in HTC_03. No `CorrelationName` |
 | Hamilton micro-fin eq. (6) | Documented in HTC_03. No backend thermodynamics method |
 | VDI G9 packed-bed default | Documented. Code Auto is `vdi_g9_packed_bed` |
 | VDI G3 coil default | Documented. Code Auto is `vdi_g3_coil` |
-| `FLUIDIZED_BED` | Geometry enum exists. Auto refuses |
+| `FLUIDIZED_BED` | Auto is `molerus_fluidized` |
 
-`CorrelationName` has 68 members, including retired `chen_condensation` and the new G1 / G3 / G9 keys.
+`CorrelationName` has 93 members, including retired `chen_condensation`, the G1 / G3 / G9 keys, and the Rohsenow chapter 4–6 keys.
 
 ## 3. Printed nucleate HTC checkpoints
 
@@ -92,11 +92,16 @@ that repair are in `tmp/reports/htc/tolubinsky-stephan-saturation-update.md`.
 | Labuntsov (13.13)–(13.14) | HTC_03 | absent | Coefficients proven on Isachenko p. 266. \(l_*\) / \(w_*\) expansions still open |
 | Kutateladze \(\alpha\sim q^{2/3}\) | HTC_03 | slope only; no Nu method | Proven as a mass-calculation slope |
 | Bromley cylinder \(0.62\), sphere \(0.67\) | HTC_02 | `bromley_film_*` | Formula proven. Radiation uses (10.10) when \(h_{\mathrm{rad}}<h_{\mathrm{conv}}\); (10.9) is documented and not the live branch |
-| Isachenko vertical film (13.26), \(c=0.943\) | HTC_02 | `isachenko_film_vertical` | Coefficient proven. Printed radical has no \(r\) |
-| CHF \(k=0.14\), Zuber \(\pi/24\), \(q_{\min}\) \(C=0.09\), water \(\Delta T_{e,D}\approx 120^\circ\mathrm{C}\) | HTC_01 | no thermodynamics calculator; JSON datasets exist | Dataset numbers proven against local OCR |
+| Isachenko vertical film (13.26), \(c=0.943\) | HTC_02 | `isachenko_film_vertical` | Page image prints \(r\) under the radical. Code includes \(r\) |
+| CHF \(k=0.14\), Zuber \(\pi/24\), \(q_{\min}\) \(C=0.09\), water \(\Delta T_{e,D}\approx 120^\circ\mathrm{C}\) | HTC_01 | `POST /thermodynamics/chf` uses Lienhard–Dhir \(0.149\); JSON \(k=0.14\) stays | Dataset numbers proven against local OCR |
+| Berenson plate \(0.425\); Hsu–Westwater (15.161) | HTC_02 | `berenson_film_plate`, `hsu_westwater_film_vertical` | Page images of PDF 1049–1050 |
+| Sphere condensation \(0.826\) / Rohsenow \(0.815\) | HTC_04 | Auto \(0.826\); optional Rohsenow key | Both printed |
+| Shah / Jaster–Kosky | HTC_04 | in-tube Auto by \(j_g^*\) | Page images of PDF 947–951 |
+| Gungor–Winterton / Kandlikar | HTC_06 | flow-boiling Auto / preferred | Table 17.26 Froude and \(c_5\) |
+| Molerus (13.3.3) | HTC_06 | `molerus_fluidized` | Page image of PDF 890 |
 | Nusselt plate \(0.943\); wavy Kutateladze (10.39); Labuntsov condensation (10.40); wave-free (10.38) | HTC_04 | implemented | 2026-12-23 OCR KEEP |
 | Nusselt tube | HTC_04 and CHECKLIST \(C=0.729\) | `CONDENSATION.nusseltTubeCoeff = 0.729` | Docs proven. Code matches |
-| Nusselt sphere \(C=0.826\) | HTC_04 | no sphere condensation geometry | Docs only |
+| Nusselt sphere \(C=0.826\) | HTC_04 | `condensation_sphere` Auto | Docs and code |
 | VDI J1 p. 907 (16)–(19) | HTC_04 optional | absent | Documented restatement |
 | `chen_condensation` | retired | throws | Keep retired |
 
@@ -172,14 +177,14 @@ Wiring after the build:
 
 | Item | State |
 |---|---|
-| CHF / MHF / Leidenfrost | Documented calculator switch |
+| Leidenfrost temperature | Documented; CHF endpoint returns \(q_{\min}\) |
 | Labuntsov nucleate Nu | Need printed \(l_*\) / \(w_*\) before a method |
 | Hamilton micro-fin | Separate flow-boiling geometry |
 | Sandall (6) | Preferred second method |
 | Isachenko annulus (8.16) and coil zones | Docs only |
 | Incropera Table 7.3, Problems 6.16 / 6.17 / 9.62 | Auto refuses ellipse and rotating geometries |
 | VDI J1 condensation | Optional second method |
-| `FLUIDIZED_BED` | Auto refuses |
+| Bundle and finned condensation | Implemented. (14.61)–(14.62) and Beatty–Katz (14.86)–(14.87). Omitted `eta_f` is Incropera (3.96) from `lambda_f` |
 
 ## 6. Still unproven, and not in current docs
 
@@ -191,7 +196,7 @@ named `CorrelationName` keys is listed in §5.2 or §5.1.
 | Kandlikar CHF | `Kandlikar2001` | absent |
 | Henry \(q_{\mathrm{crit,2}}\) | `Henry1973` | absent |
 | Klimenko film Nu | `Klimenko1981` | absent |
-| Leidenfrost \(0.127\); film \(0.425\) | Berenson 1961 | absent |
+| Leidenfrost \(0.127\) | Berenson 1961 | absent. Film \(0.425\) is printed in RohsenowHartnettCho1998 (15.162) |
 | Kutateladze \(7\cdot 10^{-4}\) | `Kutateladze1952` | absent |
 | Borishanskii \(K(N)\) | `Borishanskii1959` | absent. 1958 handbook is a different work |
 | Wen–Yu \(\mathrm{Re}_{\mathrm{mf}}\) \(33.7\) / \(0.0408\) | `WenYu1966` | absent. VDI M5 prints (2a) |

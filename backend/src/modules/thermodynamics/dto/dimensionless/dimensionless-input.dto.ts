@@ -7,12 +7,16 @@ import { FlowGeometry } from '../../enums/flow-geometry.enum';
 import { FluidPhase } from '../../enums/fluid-phase.enum';
 import { FlowRegime } from '../../types/flow-regime.type';
 import { CorrelationName } from '../../types/correlation-name.type';
+import { WallCondition } from '../../enums/wall-condition.enum';
+import { HeatedWall } from '../../enums/heated-wall.enum';
 import { KnownFluid } from '../../types/known-fluid.type';
 import { KnownFluids } from '../../utils/known-fluids';
 import { GeometryDimsDto } from '../geometry/geometry-dims.dto';
 import { CondensationFilmInputDto } from './condensation-film-input.dto';
 import { PoolBoilingInputDto } from './pool-boiling-input.dto';
 import { FilmBoilingInputDto } from './film-boiling-input.dto';
+import { FluidizedBedInputDto } from './fluidized-bed-input.dto';
+import { FlowBoilingInputDto } from './flow-boiling-input.dto';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
 /** Standard temperature [K] — used as default bulk temperature when none supplied. */
@@ -165,6 +169,20 @@ export class DimensionlessInputDto {
   @IsOptional() @ValidateNested() @Type(() => FilmBoilingInputDto)
   filmBoiling?: FilmBoilingInputDto;
 
+  @ApiPropertyOptional({
+    type: FluidizedBedInputDto,
+    description: 'Fluidized-bed particle and minimum-fluidization inputs for Molerus Nu.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FluidizedBedInputDto)
+  fluidizedBed?: FluidizedBedInputDto;
+
+  @ApiPropertyOptional({
+    type: FlowBoilingInputDto,
+    description: 'In-tube saturated flow-boiling mass flux, quality and heat flux.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FlowBoilingInputDto)
+  flowBoiling?: FlowBoilingInputDto;
+
   // ── Gravity ───────────────────────────────────────────────────────────
   @ApiPropertyOptional({
     description:
@@ -216,4 +234,18 @@ export class DimensionlessInputDto {
     default: false,
   })
   @IsOptional() @IsBoolean() opposingFlow?: boolean;
+
+  @ApiPropertyOptional({
+    enum: WallCondition,
+    description: 'Laminar duct wall condition. Default uniform_T.',
+    default: WallCondition.UniformT,
+  })
+  @IsOptional() @IsEnum(WallCondition) wallCondition?: WallCondition;
+
+  @ApiPropertyOptional({
+    enum: HeatedWall,
+    description:
+      'Annulus: inner (default) or outer. Parallel plates: both (default) or one wall heated.',
+  })
+  @IsOptional() @IsEnum(HeatedWall) heatedWall?: HeatedWall;
 }

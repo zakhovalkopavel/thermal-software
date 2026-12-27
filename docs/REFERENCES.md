@@ -241,6 +241,7 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 177 | `KutateladzeNakoryakov1984` | Kutateladze, S.S.; Nakoryakov, V.E. — Тепломассообмен и волны (Heat and Mass Transfer and Waves). 1984. Local djvu; boiling figures used as figure-read sources. |
 | 178 | `Gogonin2023`    | Gogonin, I.I. — Heat Transfer in Nucleate Boiling. 2023. Local PDF; HTC_04 cites Gogonin through VDI J1. |
 | 179 | `Gelperin1981`   | Gelperin, N.I. — Основные процессы и аппараты химической технологии (Basic Processes and Apparatus of Chemical Technology). 1981. Local djvu; selected heat-transfer pages. |
+| 180 | `RohsenowHartnettCho1998` | Rohsenow, W.M.; Hartnett, J.P.; Cho, Y.I. — *Handbook of Heat Transfer*, 3rd ed. McGraw-Hill, 1998. Local PDF; chapters 4–6, 13–15 and 17 supply printed HTC, CHF, film-boiling, condensation and flow-boiling correlations. |
 
 <!-- references:end -->
 

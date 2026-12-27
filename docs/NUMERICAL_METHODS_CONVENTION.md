@@ -29,6 +29,7 @@ API differences.
 | Arbitrary nonlinear curve fit | `scipy.optimize.curve_fit` / `least_squares` | `levenbergMarquardt(x, y, model, p0)` | `ml-levenberg-marquardt` |
 | Dense linear system | `scipy.linalg.solve` / `numpy.linalg.solve` | `luSolve(A, b)` | `mathjs` |
 | 1-D cubic spline interpolation | `scipy.interpolate.CubicSpline(..., bc_type='natural')` | `cubicSpline(x, y)` | built-in (natural cubic / Thomas) |
+| Modified Bessel I, K and scaled forms | `scipy.special.i0`, `i1`, `k0`, `k1`, `i0e`, `i1e`, `k0e`, `k1e` | `besselI0`, `besselI1`, `besselK0`, `besselK1`, `besselI0Scaled`, `besselI1Scaled`, `besselK0Scaled`, `besselK1Scaled` | Abramowitz–Stegun §9.8 |
 
 > **Not covered:** sparse systems, global optimisation, integer programming, constrained optimisation (SLSQP).
 > Add a new wrapper if needed — do not call the underlying library directly.

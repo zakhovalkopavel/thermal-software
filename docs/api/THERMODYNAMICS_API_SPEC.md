@@ -68,6 +68,10 @@ The mapping of geometry → required dimension fields lives in `fluid-property.s
 → `getGeometryList()`. **Do not duplicate it in DTOs** — refer users to
 `GET /thermodynamics/geometry/list`.
 
+`GeometryDimsDto.a` is a **radius** for pipes, cylinders and spheres. It is a **diameter**
+for packed-bed and fluidized-bed particles, and the inner diameter of an annulus.
+Characteristic lengths then use \(D=2a\) where the correlation needs a diameter.
+
 ---
 
 ## 3. Prandtl Is Geometry-Free
@@ -86,11 +90,15 @@ pre-calculated `Nu` or `lambda`.
 
 ### Condensation film overrides
 
-For `condensation_vertical_plate` / `condensation_horizontal_tube`, optional nested
-`condensation: CondensationFilmInputDto` may supply film props (`rho_l`, `rho_v`, `mu_l`,
-`lambda_l`, `Cp_l`, `h_fg`, `T_sat_K`). Water auto-fills missing fields from \(T_\mathrm{sat}/P\);
-incomplete non-water props return 400.
-**Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`.
+For `condensation_vertical_plate` / `condensation_horizontal_tube` / `condensation_sphere` /
+`condensation_in_tube` / `condensation_horizontal_tube_bundle` / `condensation_finned_tube`,
+optional nested `condensation: CondensationFilmInputDto` may supply film props (`rho_l`,
+`rho_v`, `mu_l`, `lambda_l`, `Cp_l`, `h_fg`, `T_sat_K`). In-tube condensation also needs
+`G_kg_m2s` and `x`. Bundle condensation needs `N_L`. Finned-tube condensation uses `eta_f`
+when given; otherwise `lambda_f` is required and \(\eta_f\) comes from Incropera (3.96).
+Water auto-fills missing fields from \(T_\mathrm{sat}/P\);
+incomplete non-water props return 400. Sphere Auto stays Incropera \(0.826\).
+**Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`, `RohsenowHartnettCho1998`.
 Plate Nu is Nusselt
 *[Incropera2011, p. 678, eq. 10.32]*
 Tube Nu is Nusselt with \(C = 0.729\)
@@ -117,21 +125,43 @@ See [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_0
 
 ### Film-boiling overrides
 
-For `film_boiling_horizontal_cylinder` / `film_boiling_sphere` / `film_boiling_vertical_plate`,
-optional nested `filmBoiling: FilmBoilingInputDto` may supply film props. Water
-auto-fills missing fields. Auto: Bromley cylinder / Bromley sphere / Isachenko vertical.
+For `film_boiling_horizontal_cylinder` / `film_boiling_sphere` / `film_boiling_vertical_plate` /
+`film_boiling_horizontal_plate`, optional nested `filmBoiling: FilmBoilingInputDto` may supply
+film props. Water auto-fills missing fields, including \(\sigma\) for Berenson. Auto: Bromley
+cylinder / Bromley sphere / Isachenko or Hsu–Westwater vertical / Berenson plate.
 A water \(\Delta T\) below \(120\,\mathrm{K}\) still computes and attaches a Leidenfrost warning.
 See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
 
-The HTC calculator selects convection, nucleate boiling, film boiling, or condensation
-as an explicit regime. Solution `/htc` offers convection and nucleate only.
+### Flow boiling and fluidized bed
 
-Convection Auto: laminar pipe uses Hausen (`mills`); \(2300\le\mathrm{Re}<3000\) uses
+`flow_boiling_in_tube` needs `flowBoiling` mass flux, quality and heat flux. Auto is
+`gungor_winterton`. `fluidized_bed` needs particle props and \(U>U_{mf}\). Auto is
+`molerus_fluidized`. See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md).
+
+### CHF
+
+`POST /thermodynamics/chf` returns Lienhard–Dhir \(q_\mathrm{crit}\), Ivey–Morris subcooling,
+and Berenson \(q_\min\). See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
+
+The HTC calculator selects convection, nucleate boiling, film boiling, or condensation
+as an explicit regime. CHF is a separate tab. Solution `/htc` offers convection and nucleate only.
+
+Convection Auto: laminar pipe uses Hausen (`mills`); laminar square, rectangular,
+triangular, annulus and parallel-plate ducts use `duct_laminar_developed`.
+`wallCondition` defaults to `uniform_T`. Annulus `heatedWall` defaults to `inner`
+and warns when omitted. Parallel plates default to both walls heated.
+Fully developed laminar duct \(\mathrm{Nu}\) does not depend on \(\mathrm{Re}\) or \(\mathrm{Pr}\).
+The calculator returns \(h=\mathrm{Nu}\,\lambda/D_h\). Square-duct uniform \(T\) uses the
+Table 5.30 row \(\mathrm{Nu}_T=2.970\); the coded polynomial returns \(2.979\).
+Scalene, ellipse and trapezoid laminar Auto refuse. \(2300\le\mathrm{Re}<3000\) uses
 `vdi_g1_transitional` and needs `dimensions.L`; Re ≥ 3000 uses `gnielinski`.
+Pipe Auto with \(0.004<\mathrm{Pr}<0.1\) and \(10^4<\mathrm{Re}<10^6\) uses `notter_sleicher`.
+`inclined_cavity` Auto is `inclined_cavity` and needs `angle_deg` from horizontal.
+Turbulent ducts keep Gnielinski on \(D_h\); sharp corners make that length weak.
 Packed-bed Auto is `vdi_g9_packed_bed`. Coil Auto is `vdi_g3_coil`. Jet Auto keeps
 `martin_jet_*` and reads `d_jet`. `opposingFlow` selects the mixed minus branch.
 Unsourced Auto geometries (`elliptical_cylinder`, `cone_crossflow`, corrugated /
-ribbed, rotating disk / cylinder, `fluidized_bed`, sphere `isDiffusion`) return 400.
+ribbed, rotating disk / cylinder, sphere `isDiffusion`) return 400.
 A preferred unsourced key still evaluates.
 
 ---

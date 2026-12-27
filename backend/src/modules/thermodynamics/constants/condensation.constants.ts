@@ -7,6 +7,10 @@ export const CONDENSATION = {
   nusseltPlateCoeff: 0.943,
   /** Horizontal tube laminar Nu_D = hD/k prefactor, Incropera (10.46) */
   nusseltTubeCoeff: 0.729,
+  /** Sphere laminar Nu_D prefactor, Incropera (10.46) */
+  nusseltSphereCoeff: 0.826,
+  /** Sphere laminar Nu_D prefactor, RohsenowHartnettCho1998 (14.109) */
+  nusseltSphereRohsenowCoeff: 0.815,
   /** Sensible-heat correction: h_fg' = h_fg + factor·Cp_l·ΔT */
   hfgSensibleFactor: 0.68,
   /** Re_δ = 4·Γ/μ_l */

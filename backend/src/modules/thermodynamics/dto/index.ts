@@ -20,6 +20,11 @@ export { DimensionlessInputDto } from './dimensionless/dimensionless-input.dto';
 export { CondensationFilmInputDto } from './dimensionless/condensation-film-input.dto';
 export { PoolBoilingInputDto } from './dimensionless/pool-boiling-input.dto';
 export { FilmBoilingInputDto } from './dimensionless/film-boiling-input.dto';
+export { FluidizedBedInputDto } from './dimensionless/fluidized-bed-input.dto';
+export { FlowBoilingInputDto } from './dimensionless/flow-boiling-input.dto';
+export { ChfInputDto } from './dimensionless/chf-input.dto';
+export { ChfOverridesDto } from './dimensionless/chf-overrides.dto';
+export { ChfResultDto } from './dimensionless/chf-result.dto';
 export { DimensionlessResultDto } from './dimensionless/dimensionless-result.dto';
 export { ResolvedDimensionlessPropsDto } from './dimensionless/resolved-dimensionless-props.dto';
 

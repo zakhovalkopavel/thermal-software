@@ -13,5 +13,6 @@ export type FilmBoilingProps = {
   deltaT_K: number;
   T_film_K: number;
   g_m_s2: number;
+  sigma?: number;
   emissivity?: number;
 };

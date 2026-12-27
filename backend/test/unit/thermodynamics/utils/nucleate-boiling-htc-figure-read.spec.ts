@@ -8,6 +8,8 @@ import { DimensionlessCalculationService } from '../../../../src/modules/thermod
 import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
+import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
@@ -58,6 +60,8 @@ describe('nucleate-boiling HTC figure reads', () => {
         new CondensationFilmService(compoundFluidProps),
         new PoolBoilingFilmService(compoundFluidProps),
         new FilmBoilingFilmService(compoundFluidProps),
+        new FlowBoilingFilmService(compoundFluidProps),
+        new FluidizedBedFilmService(compoundFluidProps),
       ),
     );
   });

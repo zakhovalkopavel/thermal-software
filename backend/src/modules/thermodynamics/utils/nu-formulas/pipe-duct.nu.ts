@@ -232,6 +232,8 @@ export const pipeDuctNu = {
       case 'seban_mclaughlin':          return pipeDuctNu.sebanMcLaughlin(Re, Pr, D, dims.D_c ?? 0.5, regime);
       case 'webb_eckert_goldstein':     return pipeDuctNu.webbEckertGoldstein(Re, Pr, dims.e ?? 0.001, D);
       case 'isachenko_roughness':       return pipeDuctNu.isachenkoRoughness(Re, Pr, dims.e ?? 0, dims.p, pr_w);
+      case 'duct_laminar_developed':
+        throw new Error('duct_laminar_developed is evaluated by CorrelationSelectorHelper.');
       default: throw new Error(`Unknown pipe/duct correlation: ${corr}`);
     }
   },

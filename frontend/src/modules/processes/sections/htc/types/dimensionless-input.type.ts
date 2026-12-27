@@ -1,6 +1,8 @@
 import type { CondensationFilmInput } from './condensation-film-input.type';
 import type { FilmBoilingInput } from './film-boiling-input.type';
 import type { PoolBoilingInput } from './pool-boiling-input.type';
+import type { FlowBoilingInput } from './flow-boiling-input.type';
+import type { FluidizedBedInput } from './fluidized-bed-input.type';
 
 export type DimensionlessInput = {
   geometry: string;
@@ -17,8 +19,12 @@ export type DimensionlessInput = {
   condensation?: CondensationFilmInput;
   poolBoiling?: PoolBoilingInput;
   filmBoiling?: FilmBoilingInput;
+  flowBoiling?: FlowBoilingInput;
+  fluidizedBed?: FluidizedBedInput;
   forceRegime?: string;
   preferredCorrelation?: string;
   compareAll?: boolean;
   isHeating?: boolean;
+  wallCondition?: string;
+  heatedWall?: string;
 };

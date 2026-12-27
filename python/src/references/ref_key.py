@@ -192,3 +192,4 @@ class RefKey(str, Enum):
     KutateladzeNakoryakov1984                   = 'KutateladzeNakoryakov1984'  # [177] Kutateladze & Nakoryakov — Heat and mass transfer and waves (1984)
     Gogonin2023                                 = 'Gogonin2023'  # [178] Gogonin — Heat Transfer in Nucleate Boiling (2023)
     Gelperin1981                                = 'Gelperin1981'  # [179] Gelperin — Basic processes and apparatus of chemical technology (1981)
+    RohsenowHartnettCho1998                     = 'RohsenowHartnettCho1998'  # [180] Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed. (1998)

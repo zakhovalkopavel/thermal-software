@@ -4,7 +4,9 @@
 > - **First Critical Heat Flux (CHF):** Nucleate-to-film boiling transition.
 > - **Second Critical Heat Flux (MHF / Leidenfrost Point):** Film-to-nucleate re-wetting transition.
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Kutateladze1979`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Kutateladze1979`, `RohsenowHartnettCho1998`
+
+**API:** `POST /thermodynamics/chf`. Water auto-fills saturation properties. The stored dataset value \(k=0.14\) is unchanged; this endpoint uses Lienhard–Dhir.
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 
@@ -67,6 +69,15 @@ $$C = \pi/24 \approx 0.131$$
 
 For large horizontal plates, Incropera prints \(C = 0.149\).
 
+### Lienhard–Dhir plate and cylinder CHF
+*[RohsenowHartnettCho1998, pp. 15.60–15.63]*
+
+Large plate: \(K=0.149\). Horizontal cylinder: \(K=0.118\) when \(R'>1.17\), otherwise \(K=0.123/(R')^{0.25}\) for \(R'\ge 0.12\).
+
+$$R'=R\left[\frac{g(\rho_l-\rho_v)}{\sigma}\right]^{1/2}$$
+
+The handbook recommends Lienhard–Dhir \(0.149\) for a large plate. It does not print the stored dataset \(k=0.14\).
+
 ### First-crisis flux — Kutateladze
 *[Kutateladze1979, p. 307, eq. 22.2.5]*
 
@@ -101,6 +112,11 @@ $$\tilde{q}_{\text{кр}} \approx 1 + \zeta (\rho'/\rho'')^{3/4} \Delta i/r$$
 In practice (22.6.4) may be used with
 
 $$\zeta \approx 0.1$$
+
+### Ivey–Morris subcooling
+*[RohsenowHartnettCho1998, p. 15.66]*
+
+The CHF endpoint multiplies saturated CHF by the Ivey–Morris factor and caps the ratio at \(2.5\).
 
 ### Subcooled first-crisis flux
 *[Kutateladze1979, p. 312, eq. 22.6.2]*

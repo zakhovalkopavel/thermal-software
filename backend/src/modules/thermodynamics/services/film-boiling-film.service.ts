@@ -12,6 +12,7 @@ import { GasDensity } from '../utils/density/gas-density';
 import { KnownFluids } from '../utils/known-fluids';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
 import { WaterEnthalpyVaporization } from '../utils/water-enthalpy-vaporization';
+import { CompoundPropertyResolver } from '../../../common/thermal/utils/compound-properties/compound-property-resolver';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
 
 const FILM_PROP_KEYS = ['rho_l', 'rho_v', 'mu_v', 'lambda_v', 'Cp_v', 'h_fg'] as const;
@@ -66,10 +67,13 @@ export class FilmBoilingFilmService {
       T_film_K,
       g_m_s2: dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2,
       ...(overrides.emissivity !== undefined ? { emissivity: overrides.emissivity } : {}),
+      ...(this.isPositiveFinite(partial.sigma) ? { sigma: partial.sigma } : {}),
     };
   }
 
-  private seedFromOverrides(overrides: FilmBoilingInputDto): Partial<Record<FilmPropKey, number>> {
+  private seedFromOverrides(
+    overrides: FilmBoilingInputDto,
+  ): Partial<Record<FilmPropKey | 'sigma', number>> {
     return {
       rho_l: overrides.rho_l,
       rho_v: overrides.rho_v,
@@ -77,11 +81,12 @@ export class FilmBoilingFilmService {
       lambda_v: overrides.lambda_v,
       Cp_v: overrides.Cp_v,
       h_fg: overrides.h_fg,
+      sigma: overrides.sigma,
     };
   }
 
   private fillWaterAuto(
-    partial: Partial<Record<FilmPropKey, number>>,
+    partial: Partial<Record<FilmPropKey | 'sigma', number>>,
     T_sat_K: number,
     T_film_K: number,
     P_Pa: number,
@@ -117,6 +122,10 @@ export class FilmBoilingFilmService {
     }
     if (!this.isPositiveFinite(partial.h_fg)) {
       partial.h_fg = WaterEnthalpyVaporization.at(T_sat_K);
+    }
+    if (!this.isPositiveFinite(partial.sigma)) {
+      const sigma = new CompoundPropertyResolver(compound).surfaceTension(T_liquid_K);
+      if (this.isPositiveFinite(sigma)) partial.sigma = sigma;
     }
   }
 

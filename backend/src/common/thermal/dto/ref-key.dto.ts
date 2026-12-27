@@ -190,4 +190,5 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.KutateladzeNakoryakov1984]:                   { index: 177, name: 'Kutateladze & Nakoryakov — Heat and mass transfer and waves', year: '1984' },
   [RefKey.Gogonin2023]:                                 { index: 178, name: 'Gogonin — Heat Transfer in Nucleate Boiling', year: '2023' },
   [RefKey.Gelperin1981]:                                { index: 179, name: 'Gelperin — Basic processes and apparatus of chemical technology', year: '1981' },
+  [RefKey.RohsenowHartnettCho1998]:                     { index: 180, name: 'Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed.', year: '1998' },
 };

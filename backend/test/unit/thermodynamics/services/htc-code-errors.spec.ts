@@ -6,6 +6,8 @@ import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamic
 import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
 import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
+import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
@@ -34,6 +36,8 @@ describe('HTC code errors found against the handbooks', () => {
         new CondensationFilmService(compoundFluidProps),
         new PoolBoilingFilmService(compoundFluidProps),
         new FilmBoilingFilmService(compoundFluidProps),
+        new FlowBoilingFilmService(compoundFluidProps),
+        new FluidizedBedFilmService(compoundFluidProps),
       ),
     );
   });
@@ -85,8 +89,8 @@ describe('HTC code errors found against the handbooks', () => {
       geometry: FlowGeometry.DUCT_SQUARE, dimensions: { a: 0.02, L: 1 },
       fluid: 'air', T_fluid_K: 300, w_m_s: 1,
     });
-    expect(res.correlation).toBe(CorrelationName.Mills);
-    expect(res.Nu).toBeCloseTo(pipeDuctNu.mills(res.Re, res.Pr, 0.02, 1), 8);
+    expect(res.correlation).toBe(CorrelationName.DuctLaminarDeveloped);
+    expect(res.Nu).toBeCloseTo(2.978, 2);
   });
 
   it('uses the coil tube diameter in Seban–McLaughlin', () => {

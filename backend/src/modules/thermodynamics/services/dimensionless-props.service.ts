@@ -8,6 +8,8 @@ import { DimensionlessNumbersService } from './dimensionless-numbers.service';
 import { CondensationFilmService } from './condensation-film.service';
 import { PoolBoilingFilmService } from './pool-boiling-film.service';
 import { FilmBoilingFilmService } from './film-boiling-film.service';
+import { FlowBoilingFilmService } from './flow-boiling-film.service';
+import { FluidizedBedFilmService } from './fluidized-bed-film.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { GeometryDimsDto } from '../dto/geometry/geometry-dims.dto';
 import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
@@ -15,6 +17,7 @@ import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.c
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { CondensationGeometry } from '../utils/condensation-geometry';
 import { BoilingGeometry } from '../utils/boiling-geometry';
+import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
 import { TubeBankFlow } from '../utils/tube-bank-flow';
@@ -29,6 +32,8 @@ export class DimensionlessPropsService {
     private readonly condensationFilm: CondensationFilmService,
     private readonly poolBoilingFilm: PoolBoilingFilmService,
     private readonly filmBoilingFilm: FilmBoilingFilmService,
+    private readonly flowBoilingFilm: FlowBoilingFilmService,
+    private readonly fluidizedBedFilm: FluidizedBedFilmService,
   ) {}
 
   resolve(
@@ -41,10 +46,14 @@ export class DimensionlessPropsService {
     const isCondensation = CondensationGeometry.isCondensation(dto.geometry);
     const isPool = BoilingGeometry.isPoolBoiling(dto.geometry);
     const isFilmBoil = BoilingGeometry.isFilmBoiling(dto.geometry);
+    const isFlowBoil = dto.geometry === FlowGeometry.FLOW_BOILING_IN_TUBE;
+    const isFluidized = dto.geometry === FlowGeometry.FLUIDIZED_BED;
     const film = isCondensation ? this.condensationFilm.resolve(dto) : undefined;
     const poolBoiling = isPool ? this.poolBoilingFilm.resolve(dto) : undefined;
     const filmBoiling = isFilmBoil ? this.filmBoilingFilm.resolve(dto) : undefined;
-    const fluid = (film || poolBoiling || filmBoiling) ? null : resolveFluid({
+    const flowBoiling = isFlowBoil ? this.flowBoilingFilm.resolve(dto) : undefined;
+    const fluidizedBed = isFluidized ? this.fluidizedBedFilm.resolve(dto) : undefined;
+    const fluid = (film || poolBoiling || filmBoiling || flowBoiling) ? null : resolveFluid({
       fluid: dto.fluid,
       compoundId: dto.compoundId,
       composition: dto.composition,
@@ -53,7 +62,7 @@ export class DimensionlessPropsService {
       phase: dto.phase,
     });
 
-    if (!fluid && !film && !poolBoiling && !filmBoiling) {
+    if (!fluid && !film && !poolBoiling && !filmBoiling && !flowBoiling && !fluidizedBed) {
       throw new Error(
         'Cannot resolve fluid properties: supply compoundId, a known fluid name, or a composition map.',
       );
@@ -62,6 +71,14 @@ export class DimensionlessPropsService {
     const fromPhase = film ? CondensationGeometry.transportFromFilm(film)
       : poolBoiling ? BoilingGeometry.transportFromPool(poolBoiling)
         : filmBoiling ? BoilingGeometry.transportFromFilm(filmBoiling)
+          : flowBoiling ? {
+            mu: flowBoiling.mu_l, Cp: flowBoiling.Cp_l, lambda: flowBoiling.lambda_l,
+            rho: flowBoiling.rho_l, nu: flowBoiling.mu_l / flowBoiling.rho_l,
+          }
+          : fluidizedBed ? {
+            mu: fluidizedBed.mu_g, Cp: fluidizedBed.Cp_g, lambda: fluidizedBed.lambda_g,
+            rho: fluidizedBed.rho_g, nu: fluidizedBed.mu_g / fluidizedBed.rho_g,
+          }
           : null;
     const mu = fromPhase?.mu ?? fluid?.mu_Pa_s;
     const Cp = fromPhase?.Cp ?? fluid?.Cp_J_kgK;
@@ -85,7 +102,8 @@ export class DimensionlessPropsService {
 
     let Gr = 0;
     let Ra = 0;
-    if (Ts !== undefined && dto.dimensions && !isCondensation && !isPool && !isFilmBoil) {
+    if (Ts !== undefined && dto.dimensions && !isCondensation && !isPool && !isFilmBoil
+      && !isFlowBoil && !isFluidized) {
       const L = this.numbers.characteristicLength(dto.geometry, dto.dimensions as GeometryDimsDto);
       const regime = CorrelationValidity.resolveRegime(dto.geometry, Re, 0);
       const buoyancyDriven = regime === FlowRegime.NATURAL || regime === FlowRegime.MIXED;
@@ -97,6 +115,7 @@ export class DimensionlessPropsService {
     }
 
     const wall = Ts !== undefined && fluid && !isCondensation && !isPool && !isFilmBoil
+      && !isFlowBoil && !isFluidized
       ? resolveFluid({
         fluid: dto.fluid,
         compoundId: dto.compoundId,
@@ -118,6 +137,8 @@ export class DimensionlessPropsService {
       ...(film ? { condensationFilm: film } : {}),
       ...(poolBoiling ? { poolBoiling } : {}),
       ...(filmBoiling ? { filmBoiling } : {}),
+      ...(flowBoiling ? { flowBoiling } : {}),
+      ...(fluidizedBed ? { fluidizedBed } : {}),
     };
   }
 

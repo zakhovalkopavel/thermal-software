@@ -48,6 +48,7 @@ export enum FlowGeometry {
   CONCENTRIC_SPHERES        = 'concentric_spheres',     // a = r_inner, b = r_outer
   HORIZONTAL_CAVITY         = 'horizontal_cavity',      // heated from below
   VERTICAL_CAVITY           = 'vertical_cavity',        // live API: a = gap L, b = height H, H/L = b/a
+  INCLINED_CAVITY           = 'inclined_cavity',        // angle_deg from horizontal; a = gap, b = height
 
   // ── Mixed (combined forced + natural) ─────────────────────────────────────
   MIXED_PIPE_VERTICAL       = 'mixed_pipe_vertical',
@@ -61,6 +62,8 @@ export enum FlowGeometry {
   // ── Phase change ──────────────────────────────────────────────────────────
   CONDENSATION_VERTICAL_PLATE  = 'condensation_vertical_plate',
   CONDENSATION_HORIZONTAL_TUBE = 'condensation_horizontal_tube',
+  CONDENSATION_HORIZONTAL_TUBE_BUNDLE = 'condensation_horizontal_tube_bundle', // a = radius, N_L
+  CONDENSATION_FINNED_TUBE  = 'condensation_finned_tube', // a = root radius; e, p, c; eta_f or lambda_f
   POOL_BOILING              = 'pool_boiling',
 
   // ── Rotating / special ─────────────────────────────────────────────────────

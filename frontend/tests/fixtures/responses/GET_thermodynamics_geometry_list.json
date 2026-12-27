@@ -12,7 +12,8 @@
         "a"
       ],
       "optionalDims": [
-        "L"
+        "L",
+        "e"
       ]
     },
     {
@@ -49,12 +50,13 @@
     },
     {
       "key": "duct_triangular",
-      "description": "Equilateral triangular duct",
+      "description": "Isosceles triangular duct; apex 2φ defaults to 60°",
       "requiredDims": [
         "a"
       ],
       "optionalDims": [
-        "L"
+        "L",
+        "angle_deg"
       ]
     },
     {
@@ -291,6 +293,15 @@
       ]
     },
     {
+      "key": "inclined_cavity",
+      "description": "Inclined cavity; angle from horizontal",
+      "requiredDims": [
+        "a",
+        "b",
+        "angle_deg"
+      ]
+    },
+    {
       "key": "mixed_pipe_vertical",
       "description": "Vertical pipe (mixed convection)",
       "requiredDims": [
@@ -345,6 +356,45 @@
       ]
     },
     {
+      "key": "condensation_sphere",
+      "description": "Condensation on a sphere",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "condensation_in_tube",
+      "description": "Condensation inside a tube",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "condensation_horizontal_tube_bundle",
+      "description": "Condensation on a vertical row of horizontal tubes",
+      "requiredDims": [
+        "a",
+        "N_L"
+      ]
+    },
+    {
+      "key": "condensation_finned_tube",
+      "description": "Condensation on a horizontal finned tube",
+      "requiredDims": [
+        "a",
+        "e",
+        "p",
+        "c"
+      ]
+    },
+    {
+      "key": "flow_boiling_in_tube",
+      "description": "Saturated flow boiling inside a tube",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
       "key": "pool_boiling",
       "description": "Pool boiling (nucleate)",
       "requiredDims": []
@@ -367,6 +417,14 @@
       "key": "film_boiling_vertical_plate",
       "description": "Film boiling on a vertical plate",
       "requiredDims": [
+        "b"
+      ]
+    },
+    {
+      "key": "film_boiling_horizontal_plate",
+      "description": "Film boiling on a horizontal plate",
+      "requiredDims": [
+        "a",
         "b"
       ]
     },

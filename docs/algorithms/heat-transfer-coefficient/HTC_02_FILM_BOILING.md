@@ -10,7 +10,7 @@ $$T_s > T_{\text{Leidenfrost}}$$
 
 > Heat transitions across the stable continuous vapor curtain via a parallel additive circuit combining the Bromley conductive film derivation and surface thermal radiation.
 
-**API:** `POST /thermodynamics/dimensionless` with `film_boiling_horizontal_cylinder` (`bromley_film_cylinder`, \(C=0.62\)), `film_boiling_sphere` (`bromley_film_sphere`, \(C=0.67\)), or `film_boiling_vertical_plate` (`isachenko_film_vertical`, \(c=0.943\)). Water auto-fills vapour props at \(T_\mathrm{film}\). A \(\Delta T\) below the water Leidenfrost excess \(120\,\mathrm{K}\) still computes and warns.
+**API:** `POST /thermodynamics/dimensionless` with `film_boiling_horizontal_cylinder` (`bromley_film_cylinder`, \(C=0.62\)), `film_boiling_sphere` (`bromley_film_sphere`, \(C=0.67\)), `film_boiling_vertical_plate` (`isachenko_film_vertical`, \(c=0.943\); Auto switches to `hsu_westwater_film_vertical` for \(800<\mathrm{Re}_f<5000\)), or `film_boiling_horizontal_plate` (`berenson_film_plate`, \(C=0.425\)). Water auto-fills vapour props at \(T_\mathrm{film}\) and surface tension for Berenson. A \(\Delta T\) below the water Leidenfrost excess \(120\,\mathrm{K}\) still computes and warns.
 
 ---
 
@@ -72,9 +72,25 @@ Incropera notes that the condensation analogy is questionable for a vertical sur
 ### Laminar vertical-wall film boiling — Isachenko
 *[IsachenkoHeatTransfer, p. 274, eq. 13.26]*
 
-$$\bar{\alpha}=c\sqrt[4]{\frac{\lambda_{\mathrm{п}}^3\rho_{\mathrm{п}} g(\rho_{\mathrm{ж}}-\rho_{\mathrm{п}})}{\mu_{\mathrm{п}}\Delta t\, b}}$$
+$$\bar{\alpha}=c\sqrt[4]{\frac{\lambda_{\mathrm{п}}^3\rho_{\mathrm{п}} r g(\rho_{\mathrm{ж}}-\rho_{\mathrm{п}})}{\mu_{\mathrm{п}}\Delta t\, b}}$$
 
-For the free-interface condition (13.24), \(c=0.943\). Height is \(b\). Vapour properties. The printed radical uses \(\lambda_{\mathrm{п}}\), \(\rho_{\mathrm{п}}\), \(\mu_{\mathrm{п}}\), and \(b\). Horizontal-cylinder film boiling remains Bromley `Incropera2011` (10.8).
+For the free-interface condition (13.24), \(c=0.943\). Height is \(b\). Vapour properties. The page image of Isachenko p. 274 prints the latent heat \(r\) under the radical. Horizontal-cylinder film boiling remains Bromley `Incropera2011` (10.8).
+
+### Horizontal-plate film boiling — Berenson
+*[RohsenowHartnettCho1998, p. 15.72, eq. 15.162]*
+
+$$h=0.425\left[\frac{k_v^3 g\rho_v(\rho_l-\rho_v)i'}{\mu_v\Delta T}\sqrt{\frac{g(\rho_l-\rho_v)}{\sigma}}\right]^{1/4}$$
+
+$$i'=i_{fg}(1+0.50\,c_{p,v}\Delta T/i_{fg})$$
+
+Nu uses the Laplace length \(\sqrt{\sigma/[g(\rho_l-\rho_v)]}\).
+
+### Turbulent vertical film boiling — Hsu, Westwater
+*[RohsenowHartnettCho1998, p. 15.71, eq. 15.161]*
+
+$$h=0.002\,\mathrm{Re}_f^{0.6}\left[\frac{k_v^3\rho_v(\rho_l-\rho_v)g}{\mu_v^2}\right]^{1/3}$$
+
+Valid for \(800<\mathrm{Re}_f<5000\). \(\mathrm{Re}_f=4\Gamma/\mu_v\). Auto uses this branch when the laminar film Reynolds number lies in that interval.
 
 ### 2.2. Radiation Component
 *[Incropera2011, p. 664, eq. 10.11]*

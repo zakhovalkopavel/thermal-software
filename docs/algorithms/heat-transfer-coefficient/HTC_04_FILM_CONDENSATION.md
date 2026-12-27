@@ -2,9 +2,9 @@
 
 **Status:** Implemented (hybrid water auto + overrides)
 
-The HTC calculator Condensation regime uses `condensation_vertical_plate` and `condensation_horizontal_tube`. These correlations are not offered on solution `/htc`.
+The HTC calculator Condensation regime uses `condensation_vertical_plate`, `condensation_horizontal_tube`, `condensation_sphere`, `condensation_in_tube`, `condensation_horizontal_tube_bundle`, and `condensation_finned_tube`. These correlations are not offered on solution `/htc`.
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `VDI2010`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `VDI2010`, `RohsenowHartnettCho1998`
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 
@@ -14,6 +14,10 @@ Citation layout: formula title on its own heading; reference codes in italics on
 |---|---|---|
 | `condensation_vertical_plate` | height b | by Re<sub>δ</sub> (below) |
 | `condensation_horizontal_tube` | diameter | Nusselt tube, `Incropera2011` (10.46) |
+| `condensation_sphere` | diameter | Nusselt sphere \(C=0.826\). Optional `nusselt_condensation_sphere_rohsenow` uses \(0.815\) |
+| `condensation_in_tube` | diameter | Shah when \(j_g^*\ge 0.5\); Jaster–Kosky when \(j_g^*<0.5\) |
+| `condensation_horizontal_tube_bundle` | diameter | Row Nu is the single-tube value times \(N^{-1/4}\), `RohsenowHartnettCho1998` (14.61)–(14.62) |
+| `condensation_finned_tube` | root diameter \(d_r=2a\) | Beatty–Katz (14.86)–(14.87); needs `e`, `p`, `c`, and either `condensation.eta_f` or `condensation.lambda_f` |
 
 ### Tube diameter from radius
 *[Incropera2011, p. 684]*
@@ -101,9 +105,26 @@ $$\overline{\mathrm{Nu}}_L = \frac{\bar{h}_L L}{k_l} = 0.943\left[\frac{\rho_l g
 ### Sphere or horizontal tube — Nusselt
 *[Incropera2011, p. 684, eq. 10.46]*
 
-\(C = 0.826\) for a sphere and \(C = 0.729\) for a horizontal tube.
+\(C = 0.826\) for a sphere and \(C = 0.729\) for a horizontal tube. RohsenowHartnettCho1998 (14.109) prints the sphere coefficient \(0.815\). Auto stays \(0.826\).
 
 $$\overline{\mathrm{Nu}}_D = \frac{\bar{h}_D D}{k_l} = C\left[\frac{\rho_l g(\rho_l-\rho_v)\,h_{fg}'\,D^3}{\mu_l\,k_l\,(T_{\mathrm{sat}}-T_w)}\right]^{1/4}$$
+
+### Sphere Nusselt number — Dhir, Lienhard
+*[RohsenowHartnettCho1998, p. 14.28, eq. 14.109]*
+
+$$\overline{\mathrm{Nu}}_D=0.815\left[\frac{\rho_l(\rho_l-\rho_v)g h_{fg}' D^3}{\mu_l k_l\Delta T}\right]^{1/4}$$
+
+### In-tube Shah condensation
+*[RohsenowHartnettCho1998, eqs. 14.139–14.140; Table 17.25]*
+
+$$\mathrm{Nu}=\mathrm{Nu}_{lo}\left[(1-x)^{0.8}+\frac{3.8 x^{0.76}(1-x)^{0.04}}{(p/p_c)^{0.38}}\right]$$
+
+\(\mathrm{Nu}_{lo}=0.023\,\mathrm{Re}_{lo}^{0.8}\,\mathrm{Pr}_l^{0.4}\) with \(\mathrm{Re}_{lo}=GD/\mu_l\).
+
+### Stratified Jaster–Kosky
+*[RohsenowHartnettCho1998, eqs. 14.123–14.125]*
+
+Uses the void fraction from the Zivi / Fauske density ratio and a horizontal-tube Nusselt form with coefficient \(0.728\). Auto switches here when the Breber dimensionless vapour velocity \(j_g^*<0.5\).
 
 ### Horizontal-tube Nusselt number — Nusselt
 *[Incropera2011, p. 684, eq. 10.46]*
@@ -205,3 +226,40 @@ $$f_{\mathrm{well}}=\begin{cases}1 & \mathrm{Re}_{F}<1\\ \mathrm{Re}_{F}^{0.04} 
 $$f_\eta=\left(\frac{\eta_{F,S}}{\eta_{F,W}}\right)^{1/4}$$
 
 Validity of the local form, also used for the mean: \(\mathrm{Re}_{F}<10^4\), \(0.5<\mathrm{Pr}_F<500\), \(0.2<\eta_{F,S}/\eta_{F,W}<5\).
+
+## Tube bundle and finned tube
+
+### Tube-bundle row average
+*[RohsenowHartnettCho1998, pp. 14.17–14.18, eqs. 14.61–14.62]*
+
+(14.61) uses \(0.728\) and the latent heat \(i_{\ell g}\). The row average is \(N^{-1/4}\) times the single-tube value.
+
+### Beatty–Katz finned tube
+*[RohsenowHartnettCho1998, p. 14.23, eqs. 14.86–14.87c]*
+
+$$h_m=0.689\left[\frac{\rho_\ell^2 k_\ell^3 g i_{\ell g}}{\mu_\ell\Delta T\,d_{\mathrm{eq}}}\right]^{1/4}$$
+
+$$\left(\frac{1}{d_{\mathrm{eq}}}\right)^{1/4}=1.30\,\eta_f\frac{A_f}{A_{\mathrm{ef}}}\frac{1}{\bar L^{1/4}}+\frac{A_u}{A_{\mathrm{ef}}}\frac{1}{d_r^{1/4}}$$
+
+\(A_f\) is the two fin flanks. \(\bar L=\pi(d_o^2-d_r^2)/(4 d_o)\). \(A_{\mathrm{ef}}=\eta_f A_f+A_u\). Nu uses \(d_r\).
+
+Rohsenow names \(\eta_f\) and prints no formula for it. A supplied `condensation.eta_f` is used as given. When it is omitted, the calculator evaluates the rectangular annular-fin efficiency and needs `condensation.lambda_f`.
+
+### Annular fin efficiency
+*[Incropera2011, pp. 167–168, eq. (3.96)]*
+
+$$
+m=\sqrt{2h_f/(\lambda_f c)},\qquad r_1=a,\qquad r_{2c}=a+e+c/2
+$$
+
+$$
+\eta_f=\frac{2r_1}{m(r_{2c}^2-r_1^2)}\frac{K_1(mr_1)I_1(mr_{2c})-I_1(mr_1)K_1(mr_{2c})}{K_0(mr_1)I_1(mr_{2c})+I_0(mr_1)K_1(mr_{2c})}
+$$
+
+The fin coefficient is the Beatty–Katz flank term at the wall temperature difference:
+
+$$
+h_f=0.689\times 1.30\left[\frac{\rho_\ell^2 k_\ell^3 g i_{\ell g}}{\mu_\ell\Delta T\,\bar L}\right]^{1/4}
+$$
+
+\(h_f\) does not depend on \(\eta_f\), so the efficiency is evaluated once. Figure 14.14 draws a trapezoidal fin; the efficiency uses a rectangular profile of thickness \(c\).

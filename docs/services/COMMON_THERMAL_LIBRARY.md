@@ -422,7 +422,7 @@ Wrappers named after their SciPy equivalents (`brentq`, `brent`, `nelderMead`, `
 `cubicSpline` is used by `MetalThermalService` for tabulated alloy properties.
 
 ### `bessel/`, `math/`
-Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; `logMean`.
+Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; modified Bessel I₀, I₁, K₀, K₁ and their exponentially scaled forms; `logMean`.
 
 ### `numeric-format/`
 Formula-string builders for regression responses.  

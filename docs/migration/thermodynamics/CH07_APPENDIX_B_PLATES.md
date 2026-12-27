@@ -2,7 +2,9 @@
 
 **Back:** [CH07_DIMENSIONLESS_NUMBERS.md](CH07_DIMENSIONLESS_NUMBERS.md)
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`, `IsachenkoHeatTransfer`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Whitaker1972`, `IsachenkoHeatTransfer`, `RohsenowHartnettCho1998`
+
+Optional Raithby–Hollands plate keys are in [CH07_APPENDIX_NATURAL_ROHSENOW.md](CH07_APPENDIX_NATURAL_ROHSENOW.md). Auto stays Churchill–Chu and McAdams.
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 
@@ -57,7 +59,7 @@ $$A = 0.037\,\mathrm{Re}_{x,c}^{4/5} - 0.664\,\mathrm{Re}_{x,c}^{1/2}$$
 
 ## FLAT_PLATE_ROUGH
 
-VDI 2010 F2, printed pp. 667–672, is free convection. Forced-plate chapter G4, printed pp. 713–715, prints smooth-plate Nu only. No plate-roughness Nusselt formula is printed in those dumps. Documented rough-pipe Nu is Gomelauri `IsachenkoHeatTransfer` (8.20) in [Appendix A](CH07_APPENDIX_A_INTERNAL_FLOW.md), with printed inputs \(s\), \(\delta\), and \(s/\delta\). Code `isachenko_roughness` evaluates that form.
+VDI 2010 F2, printed pp. 667–672, is free convection. Forced-plate chapter G4, printed pp. 713–715, prints smooth-plate Nu only. No plate-roughness Nusselt formula is printed in those dumps. Code evaluates the smooth-plate Nu and returns a warning. Documented rough-pipe Nu is Gomelauri `IsachenkoHeatTransfer` (8.20) in [Appendix A](CH07_APPENDIX_A_INTERNAL_FLOW.md), with printed inputs \(s\), \(\delta\), and \(s/\delta\). Code `isachenko_roughness` evaluates that form.
 
 ---
 

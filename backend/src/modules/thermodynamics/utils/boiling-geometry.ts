@@ -16,7 +16,8 @@ export class BoilingGeometry {
   static isFilmBoiling(geometry: FlowGeometry): boolean {
     return geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER
       || geometry === FlowGeometry.FILM_BOILING_SPHERE
-      || geometry === FlowGeometry.FILM_BOILING_VERTICAL_PLATE;
+      || geometry === FlowGeometry.FILM_BOILING_VERTICAL_PLATE
+      || geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE;
   }
 
   static isBoiling(geometry: FlowGeometry): boolean {
@@ -29,6 +30,18 @@ export class BoilingGeometry {
     pool?: PoolBoilingProps,
   ): number {
     if (pool) return pool.capillaryLength_m;
+    return ChannelGeometryHelper.characteristicLength(geometry, dims);
+  }
+
+  static filmLength(
+    geometry: FlowGeometry,
+    dims: GeometryDimsDto,
+    film?: FilmBoilingProps,
+  ): number {
+    if (geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE && film?.sigma) {
+      const denom = film.g_m_s2 * (film.rho_l - film.rho_v);
+      if (denom > 0) return Math.sqrt(film.sigma / denom);
+    }
     return ChannelGeometryHelper.characteristicLength(geometry, dims);
   }
 

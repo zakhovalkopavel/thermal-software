@@ -33,6 +33,7 @@ export enum FlowGeometry {
   CONCENTRIC_SPHERES        = 'concentric_spheres',
   HORIZONTAL_CAVITY         = 'horizontal_cavity',
   VERTICAL_CAVITY           = 'vertical_cavity',
+  INCLINED_CAVITY           = 'inclined_cavity',
   // ── Mixed (forced + natural) ───────────────────────────────────────────
   MIXED_PIPE_VERTICAL       = 'mixed_pipe_vertical',
   MIXED_PLATE_VERTICAL      = 'mixed_plate_vertical',
@@ -43,10 +44,16 @@ export enum FlowGeometry {
   // ── Phase change ──────────────────────────────────────────────────────
   CONDENSATION_VERTICAL_PLATE  = 'condensation_vertical_plate',
   CONDENSATION_HORIZONTAL_TUBE = 'condensation_horizontal_tube',
+  CONDENSATION_SPHERE       = 'condensation_sphere',
+  CONDENSATION_IN_TUBE      = 'condensation_in_tube',
+  CONDENSATION_HORIZONTAL_TUBE_BUNDLE = 'condensation_horizontal_tube_bundle',
+  CONDENSATION_FINNED_TUBE  = 'condensation_finned_tube',
+  FLOW_BOILING_IN_TUBE      = 'flow_boiling_in_tube',
   POOL_BOILING              = 'pool_boiling',
   FILM_BOILING_HORIZONTAL_CYLINDER = 'film_boiling_horizontal_cylinder',
   FILM_BOILING_SPHERE       = 'film_boiling_sphere',
   FILM_BOILING_VERTICAL_PLATE = 'film_boiling_vertical_plate',
+  FILM_BOILING_HORIZONTAL_PLATE = 'film_boiling_horizontal_plate',
   // ── Rotating / special ─────────────────────────────────────────────────
   ROTATING_DISK             = 'rotating_disk',
   ROTATING_CYLINDER         = 'rotating_cylinder',

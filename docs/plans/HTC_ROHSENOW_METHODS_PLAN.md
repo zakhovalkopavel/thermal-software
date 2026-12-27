@@ -1,9 +1,9 @@
 # Plan: HTC methods from Rohsenow, Hartnett, Cho 1998
 
-Status: planned. No code in this planning session.
+Status: phases 2–6 implemented, including laminar duct Auto, liquid-metal Auto, optional chapter 4–5 keys, inclined cavity, and bundle / finned condensation.
 Source: *Handbook of Heat Transfer*, 3rd ed. (Rohsenow, Hartnett, Cho 1998).
 OCR: `tmp/sources/thermal-exchange/heat-transfer-handbooks/OCR/rohsenow-hartnett-cho-1998/`,
-PDF pages 191–511 (chapters 4–6). Chapters 13–15 and 17 are not OCR'd yet.
+PDF pages 191–511 (chapters 4–6) and the 34 phase-change pages listed in §4.
 Related: [`HTC_CORRELATION_VERIFICATION_STATE.md`](HTC_CORRELATION_VERIFICATION_STATE.md),
 [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md),
 [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md).
@@ -223,7 +223,7 @@ Done when:
 
 - Every new key reproduces its printed form and refuses missing inputs.
 - Laminar non-circular duct Auto uses the shape Nu, or refuses where the handbook prints no Nu.
-- Circular-pipe, coil and natural-convection Auto are unchanged.
+- Circular-pipe Auto stays Hausen / VDI G1 / Gnielinski except liquid-metal turbulent Pr. Coil and natural-convection Auto stay unchanged.
 - Every misprint used by code is recorded in the doc.
 - Docker tests, typecheck and build pass.
 - No doc over 500 lines grew past the limit.

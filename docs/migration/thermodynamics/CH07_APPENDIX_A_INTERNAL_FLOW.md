@@ -9,7 +9,10 @@ Citation layout: formula title on its own heading; reference codes in italics on
 Covers `FlowGeometry` values: `PIPE_CIRCULAR`, `PIPE_ANNULUS`, `DUCT_*`, `PARALLEL_PLATES`,
 `HELICAL_COIL`, `CORRUGATED_PIPE`, `RIBBED_CHANNEL`.
 
-All duct variants compute hydraulic diameter, then delegate to `PIPE_CIRCULAR` correlations.
+All duct variants compute hydraulic diameter \(D_h\) and pass that length to every duct correlation.
+Laminar Auto for square, rectangular, equilateral/isosceles triangular, annulus and parallel-plate ducts is `duct_laminar_developed`. Circular-pipe laminar Auto stays Hausen.
+Rohsenow optional keys and the duct-shape tables are in [CH07_APPENDIX_A_ROHSENOW.md](CH07_APPENDIX_A_ROHSENOW.md).
+Coil keys read `dimensions.D` for the tube and `D_c` for the coil centreline.
 Hydraulic diameter formulas by geometry → [CH08_GEOMETRY.md](CH08_GEOMETRY.md).
 
 ### Hydraulic diameter

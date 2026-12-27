@@ -18,6 +18,7 @@ import { specialNu } from '../utils/nu-formulas/special.nu';
 import { BoilingGeometry } from '../utils/boiling-geometry';
 import { PoolBoilingCorrelations } from '../utils/pool-boiling-correlations';
 import { FilmBoilingCorrelations } from '../utils/film-boiling-correlations';
+import { FlowBoilingCorrelations } from '../utils/flow-boiling-correlations';
 import { FILM_BOILING } from '../constants/film-boiling.constants';
 import { FLAT_PLATE_ROUGH } from '../constants/flat-plate-rough.constants';
 import { RaithbyCharacteristicLength } from '../utils/raithby-characteristic-length';
@@ -127,11 +128,16 @@ export class DimensionlessNumbersService {
     const { geometry, dimensions = {}, preferredCorrelation, compareAll } = params;
 
     const { Re, Pr, Ra } = resolved;
-    const { lambda, condensationFilm, poolBoiling, filmBoiling } = resolved;
-    const L = BoilingGeometry.characteristicLength(
-      geometry, dimensions as GeometryDimsDto, poolBoiling,
-    );
-    const Re_delta = condensationFilm
+    const { lambda, condensationFilm, poolBoiling, filmBoiling, flowBoiling } = resolved;
+    const L = filmBoiling
+      ? BoilingGeometry.filmLength(geometry, dimensions as GeometryDimsDto, filmBoiling)
+      : BoilingGeometry.characteristicLength(
+        geometry, dimensions as GeometryDimsDto, poolBoiling,
+      );
+    const skipFilmRe = geometry === FlowGeometry.CONDENSATION_IN_TUBE
+      || geometry === FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE
+      || geometry === FlowGeometry.CONDENSATION_FINNED_TUBE;
+    const Re_delta = condensationFilm && !skipFilmRe
       ? CondensationFilmReynolds.fromNusselt(
         specialNu.nusseltCondensation(condensationFilm, L, geometry),
         condensationFilm,
@@ -161,7 +167,7 @@ export class DimensionlessNumbersService {
       } else {
         preferredRejectedReason = rejection;
         try {
-          selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+          selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta, Pr);
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
           throw new BadRequestException(message);
@@ -169,10 +175,18 @@ export class DimensionlessNumbersService {
       }
     } else {
       try {
-        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta);
+        selectedCorr = CorrelationSelectorHelper.best(geometry, Re, regime, params, Re_delta, Pr);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         throw new BadRequestException(message);
+      }
+    }
+    if (!preferredUsed) {
+      if (geometry === FlowGeometry.FILM_BOILING_VERTICAL_PLATE && filmBoiling) {
+        selectedCorr = FilmBoilingCorrelations.verticalAuto(filmBoiling, L);
+      }
+      if (geometry === FlowGeometry.CONDENSATION_IN_TUBE) {
+        selectedCorr = CorrelationSelectorHelper.inTubeAuto(condensationFilm);
       }
     }
 
@@ -190,7 +204,9 @@ export class DimensionlessNumbersService {
       ? PoolBoilingCorrelations.alpha(selectedCorr, poolBoiling)
       : filmBoiling
         ? FilmBoilingCorrelations.alpha(selectedCorr, filmBoiling, L)
-        : undefined;
+        : flowBoiling
+          ? FlowBoilingCorrelations.alpha(selectedCorr, flowBoiling)
+          : undefined;
     const hLength   = this.htcLength(geometry, dimensions as GeometryDimsDto, L);
     const h_W_m2K   = boilingAlpha ?? (lambda && hLength > 0 ? this.htc(Nu, lambda, hLength) : undefined);
     const filmWarning = filmBoiling && filmBoiling.deltaT_K < FILM_BOILING.waterLeidenfrostExcess_K

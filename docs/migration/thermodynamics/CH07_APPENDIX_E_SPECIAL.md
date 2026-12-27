@@ -6,7 +6,9 @@
 
 Citation layout: formula title on its own heading; reference codes in italics on the next line, each used source in brackets with page and equation when known. Unused originals are omitted when the formula text came from a provided source. Formulas without source proof are omitted.
 
-Covers `FlowGeometry` values: `TUBE_BANK_*`, `HORIZONTAL_CAVITY`, `VERTICAL_CAVITY`,
+Rohsenow enclosure and inclined-cavity keys: [CH07_APPENDIX_NATURAL_ROHSENOW.md](CH07_APPENDIX_NATURAL_ROHSENOW.md).
+
+Covers `FlowGeometry` values: `TUBE_BANK_*`, `HORIZONTAL_CAVITY`, `VERTICAL_CAVITY`, `INCLINED_CAVITY`,
 `MIXED_PIPE_VERTICAL`, `MIXED_PLATE_VERTICAL`, `PACKED_BED*`, `FLUIDIZED_BED`,
 `CONDENSATION_*`, `POOL_BOILING`, `ROTATING_DISK`, `ROTATING_CYLINDER`,
 `IMPINGING_JET_*`.
@@ -443,3 +445,11 @@ $$N_{\mathrm{Re}} = \frac{D_p G}{\mu(1-\varepsilon)}$$
 \(G\) = superficial mass velocity, \(D_p = 6V_p/A_p\).
 
 **`CorrelationName`:** `'whitaker_packed_bed'`  **`FlowGeometry`:** `PACKED_BED`
+
+---
+
+## FLUIDIZED_BED
+
+Auto is `molerus_fluidized` (`RohsenowHartnettCho1998` Table 13.3 eq. 13.3.3). Particle diameter is `dimensions.a`. Missing particle inputs refuse.
+
+Liquid natural-convection Grashof uses \(\beta\) from the density model. Concentric \(h\) refers to the inner surface.

@@ -14,6 +14,8 @@ describe('CorrelationAuto', () => {
       .toBe(CorrelationName.VdiG1Transitional);
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 4000, FlowRegime.TURBULENT, dto))
       .toBe(CorrelationName.Gnielinski);
+    expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 5e4, FlowRegime.TURBULENT, dto, 0, 0.02))
+      .toBe(CorrelationName.NotterSleicher);
   });
 
   it('selects VDI G9, G3, and G10 Auto keys', () => {
@@ -44,7 +46,6 @@ describe('CorrelationAuto', () => {
       FlowGeometry.CONE_CROSSFLOW,
       FlowGeometry.ROTATING_DISK,
       FlowGeometry.ROTATING_CYLINDER,
-      FlowGeometry.FLUIDIZED_BED,
     ];
     for (const geo of refused) {
       expect(() => CorrelationAuto.best(geo, 1e4, FlowRegime.TURBULENT, dto)).toThrow();
@@ -58,5 +59,15 @@ describe('CorrelationAuto', () => {
       .toBe(CorrelationName.Zukauskas);
     expect(CorrelationAuto.best(FlowGeometry.POOL_BOILING, 0, FlowRegime.NATURAL, dto))
       .toBe(CorrelationName.Rohsenow);
+    expect(CorrelationAuto.best(FlowGeometry.FLUIDIZED_BED, 100, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.MolerusFluidized);
+    expect(CorrelationAuto.best(FlowGeometry.FLOW_BOILING_IN_TUBE, 0, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.GungorWinterton);
+    expect(CorrelationAuto.best(FlowGeometry.CONDENSATION_IN_TUBE, 0, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.ShahCondensation);
+    expect(CorrelationAuto.best(FlowGeometry.CONDENSATION_SPHERE, 0, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.NusseltCondensation);
+    expect(CorrelationAuto.best(FlowGeometry.FILM_BOILING_HORIZONTAL_PLATE, 0, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.BerensonFilmPlate);
   });
 });

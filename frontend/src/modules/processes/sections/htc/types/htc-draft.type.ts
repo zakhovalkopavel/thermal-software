@@ -5,6 +5,8 @@ import type { HtcFieldKey } from './htc-field-key.type';
 import type { HtcRegime } from './htc-regime.type';
 import type { FilmBoilingKey } from './film-boiling-key.type';
 import type { PoolBoilingKey } from './pool-boiling-key.type';
+import type { FlowBoilingKey } from './flow-boiling-key.type';
+import type { FluidizedBedKey } from './fluidized-bed-key.type';
 
 export type HtcDraft = {
   regime: HtcRegime;
@@ -32,10 +34,17 @@ export type HtcDraft = {
   poolBoiling: Record<PoolBoilingKey, number | null>;
   copperCylinder: boolean;
   filmBoiling: Record<FilmBoilingKey, number | null>;
+  flowBoiling: Record<FlowBoilingKey, number | null>;
+  flowBoilingHorizontal: boolean;
+  fluidizedBed: Record<FluidizedBedKey, number | null>;
   /** Empty string = let the backend choose. */
   forceRegime: string;
   /** Empty string = let the backend choose. */
   preferredCorrelation: string;
   isHeating: boolean;
   compareAll: boolean;
+  /** Empty string = backend default uniform_T. */
+  wallCondition: string;
+  /** Empty string = backend default. */
+  heatedWall: string;
 };
