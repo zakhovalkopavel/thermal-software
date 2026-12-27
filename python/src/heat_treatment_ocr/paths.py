@@ -57,6 +57,7 @@ OCR_JOB_REL: dict[str, str] = {
     "b16-worldwide-iq": "quenching/intensive-quenching/OCR/worldwide-iq",
     "b17-nanofluids": "quenching/oils-and-process/OCR/nanofluids",
     "b17-korad-low-carbon": "quenching/oils-and-process/OCR/korad-low-carbon",
+    "b20-brito-vegetable-oils": "quenching/oils-and-process/OCR/brito-2019",
     "b18-zakharchenko": "quenching/oils-and-process/OCR/zakharchenko-2014",
     "b18-oil-contamination": "quenching/oils-and-process/OCR/oil-contamination",
     "b18-segerberg": "quenching/oils-and-process/OCR/segerberg-2001",

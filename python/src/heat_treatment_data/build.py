@@ -12,6 +12,8 @@ Refs:
   [94] KobaskoIq2Salt
   [95] Kobasko2022Powder
   [97] Zemaitis1986
+  [181] BritoRamosResende2018
+  [182] BritoRamosResende2019
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from heat_treatment_data.brito_cooling_curves import BritoCoolingCurves
 from heat_treatment_data.parse_a2 import group_by_salt, parse_a2_ocr
 from heat_treatment_data.parse_a3_special_points import parse_a3_special_points
 from heat_treatment_data.parse_b7_qcr1 import parse_b7_qcr1
@@ -68,6 +71,9 @@ def build_datasets(root: Path | None = None) -> dict[str, Any]:
 
     index = load_or_empty_index(out)
     summary: dict[str, Any] = {"counts": {}, "warnings": []}
+
+    # --- B20 Brito vegetable-oil logger cooling curves ---
+    BritoCoolingCurves.promote(base, out, index, summary)
 
     # --- A2 quenchant properties (one file per salt) ---
     a2_dir = ocr_job_dir("a2-concentrative-properties", base)

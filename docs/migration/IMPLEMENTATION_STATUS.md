@@ -27,7 +27,7 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: digitised curves, D11 verification |
+| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: remaining digitised curves, D11 verification |
 | **Source-extractor (SE)** | ~88% | Phases 0–5 + review port; §12 cutover still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md). Next: page segmentation and universal graphic digitization, plan only — [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](../plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) |
 
 ---
@@ -232,7 +232,7 @@ Historical plan: [`STEP_02_FURNACE_MODULE.md`](STEP_02_FURNACE_MODULE.md) (banne
 **Path:** `backend/src/modules/combustion/`
 - [x] `combustion.module.ts` — imports `ThermodynamicsModule`, `ThermalExchangeModule`
 - [x] `services/combustion.service.ts` — facade; `flueGas()` runs the mode selected by the recuperator (`CombustionModeInputDto`); the carbon-equivalent `calculate()` and `POST /combustion/calculate` are removed (September 2026)
-- [x] Shared core: `combustion-enthalpy.service.ts` (absolute enthalpy, fuel ΔHf ⇄ LHV), `product-equilibrium.service.ts` (element balance + WGS Kp(T)), `flame-solver.service.ts` (brentq on H_prod + Q_loss − H_react)
+- [x] Shared core: enthalpy, WGS + NASA Kp dissociation (`OH`,`H`,`O`), brentq flame `T`
 - [x] Mode 1/2 `solid-combustion.service.ts` (direct; two-step with computed T_step1, generator and furnace losses)
 - [x] Mode 3 `fluid-combustion.service.ts` (gaseous by species, liquid by elemental analysis)
 - [x] Mode 4 `bed-combustion.service.ts` + `chemical-kinetics.service.ts` (layer march, legacy kinetics, Gunn/Ergun, `MultilayerWallService` wall losses, steam injection, burnout)
@@ -484,7 +484,7 @@ Plan: binary liquidus uses stroke anchors and fitted spans by default, one fit p
 
 Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
 - ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR under `tmp/sources/<topic>/<group>/OCR/<source-id>/` + `make heat-treatment-build` (RefKeys 86–90)
-- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
+- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`; Brito 2018 vegetable-oil logger curves as `quench-cooling-curve`
 - ❌ CCT; inverse HTC; original high-T Pitzer papers (U1)
 - ✅ A1 Conde ρ/σ plus SLE/VLE for LiCl/CaCl₂; Zemaitis γ± + 1–1 a_w/boiling via compound-data → solution-data (D10)
 - ✅ Solutions API: Conde SLE for LiCl/CaCl₂, diagram boiling/freeze-out/saturation, window refusals, MgCl₂ freeze-out refused until the ice limb is repaired while γ± still runs above the ice axis, °C/K form unit with matching result and plot temperatures, property sweeps (calculated grid + measured points with ref tooltip), solution HTC (β from density, `STANDARD_GRAVITY_M_S2`), Tolubinsky α, Jamialahmadi 2004 electrolyte α, and Kobasko duration — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md), [`HTC_03_ELECTROLYTE_POOL_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_ELECTROLYTE_POOL_BOILING.md)

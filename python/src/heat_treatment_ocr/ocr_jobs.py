@@ -279,6 +279,20 @@ _B17B = OcrJob(
     ),
     pages=_range(8),
 )
+_B20 = OcrJob(
+    job_id="b20-brito-vegetable-oils",
+    pick_list="B20",
+    ref="BritoRamosResende2019",
+    source_rel=(
+        "quenching/oils-and-process/Experimental investigation of cooling behavior "
+        "and residual stresses for quenching (Brito, Ramos, Resende 2019).pdf"
+    ),
+    pages=(6, 7, 8),
+    note=(
+        "Born-digital accepted manuscript. Materials and oil Table 1 (p6), "
+        "probe geometry and quench conditions (p7–8)."
+    ),
+)
 _A6A = OcrJob(
     job_id="a6-ua20154",
     pick_list="A6",
@@ -440,6 +454,7 @@ OCR_JOBS: dict[str, OcrJob] = {
         _B16C,
         _B17A,
         _B17B,
+        _B20,
         _A6A,
         _A6B,
         _A6C,

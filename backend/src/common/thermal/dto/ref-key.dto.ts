@@ -191,4 +191,6 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.Gogonin2023]:                                 { index: 178, name: 'Gogonin — Heat Transfer in Nucleate Boiling', year: '2023' },
   [RefKey.Gelperin1981]:                                { index: 179, name: 'Gelperin — Basic processes and apparatus of chemical technology', year: '1981' },
   [RefKey.RohsenowHartnettCho1998]:                     { index: 180, name: 'Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed.', year: '1998' },
+  [RefKey.BritoRamosResende2018]:                       { index: 181, name: 'Brito, Ramos & Resende — vegetable-oil quench cooling curves (2018)', year: '2018', url: 'https://doi.org/10.17632/ccrkcx7hkx.2' },
+  [RefKey.BritoRamosResende2019]:                       { index: 182, name: 'Brito, Ramos & Resende — vegetable-oil quench cooling and residual stress (2019)', year: '2019', url: 'https://doi.org/10.1016/j.jclepro.2019.01.194' },
 };

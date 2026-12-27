@@ -22,8 +22,37 @@ describe('HeatTreatmentCatalogService', () => {
     ).toBe(true);
   });
 
-  it('lists no cooling-curve entries until digitised', () => {
-    expect(service.listByKind(HeatTreatmentDatasetKind.QuenchCoolingCurve)).toEqual([]);
+  it('lists Brito vegetable-oil cooling curves', () => {
+    const entries = service.listByKind(HeatTreatmentDatasetKind.QuenchCoolingCurve);
+    expect(entries).toHaveLength(24);
+    const record = service.getValidatedRecord(
+      HeatTreatmentDatasetKind.QuenchCoolingCurve,
+      'brito-sunflower-oil-1045-25c',
+    ) as {
+      quenchant: string;
+      bathTemperature: number;
+      initialTemperature: number;
+      agitation: string;
+      confidence: string;
+      ref: string;
+      probe: { material: string; diameter: number; length: number };
+      series: Array<{ t: number; T: number }>;
+    };
+    expect(record.quenchant).toBe('sunflower-oil');
+    expect(record.bathTemperature).toBe(298.15);
+    expect(record.initialTemperature).toBe(1123.15);
+    expect(record.agitation).toBe('none');
+    expect(record.confidence).toBe('measured');
+    expect(record.ref).toBe('BritoRamosResende2018');
+    expect(record.probe).toEqual({
+      material: 'AISI 1045',
+      diameter: 0.013,
+      length: 0.06,
+    });
+    expect(record.series[0]).toEqual({ t: 1, T: 1120.15 });
+  });
+
+  it('lists no CCT entries until digitised', () => {
     expect(service.listByKind(HeatTreatmentDatasetKind.CctDiagram)).toEqual([]);
   });
 

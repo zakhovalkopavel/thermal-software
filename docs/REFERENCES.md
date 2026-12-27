@@ -242,6 +242,8 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 178 | `Gogonin2023`    | Gogonin, I.I. — Heat Transfer in Nucleate Boiling. 2023. Local PDF; HTC_04 cites Gogonin through VDI J1. |
 | 179 | `Gelperin1981`   | Gelperin, N.I. — Основные процессы и аппараты химической технологии (Basic Processes and Apparatus of Chemical Technology). 1981. Local djvu; selected heat-transfer pages. |
 | 180 | `RohsenowHartnettCho1998` | Rohsenow, W.M.; Hartnett, J.P.; Cho, Y.I. — *Handbook of Heat Transfer*, 3rd ed. McGraw-Hill, 1998. Local PDF; chapters 4–6, 13–15 and 17 supply printed HTC, CHF, film-boiling, condensation and flow-boiling correlations. |
+| 181 | `BritoRamosResende2018` | Brito, P.; Ramos, P.; Resende, L. — Cooling curve data obtained from quenching in vegetable oils. Mendeley Data, v2, 2018. DOI: 10.17632/ccrkcx7hkx.2. 1 Hz logger series for AISI 1045 and AISI 4340 in sunflower, soybean and mineral oils at 25, 40, 60 and 80 °C. |
+| 182 | `BritoRamosResende2019` | Brito, P.; Ramos, P.A.; Resende, L.P.; de Faria, D.A.; Ribas, O.K. — Experimental investigation of cooling behavior and residual stresses for quenching with vegetable oils at different bath temperatures. *Journal of Cleaner Production*, 2019. DOI: 10.1016/j.jclepro.2019.01.194. Probe geometry, austenitising temperatures, bath temperatures and unagitated immersion. |
 
 <!-- references:end -->
 

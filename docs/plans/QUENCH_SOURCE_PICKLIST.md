@@ -54,6 +54,7 @@ Serves [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) and
 | B17 | Dolinsky et al., cooling intensity of micro- and nanofluids (year to confirm); Korad et al. (2011), improving quench hardening of low-carbon steel | cooling curves of vegetable oils with additives; hardness profiles in brine, water, oil | oil curves, later | digitise | L | ⚪ |
 | B18 | Zakharchenko (2014), thesis on accelerated cooling of rail joint bars; effect of contamination on quench oils; Segerberg (2001), heat-treating R&D in Sweden | none for salt solutions; background on oils and process control | — | — | L | ⚪ |
 | B19 | Patents on dies and devices (device for salt-solution tank, die quenching) | none beyond A6 | — | — | L | ⚪ |
+| B20 | Brito, Ramos & Resende (2018) cooling-curve workbook; Brito, Ramos, Resende, de Faria & Ribas (2019), vegetable oils at 25–80 °C | 1 Hz logger curves of AISI 1045 and AISI 4340 specimens in sunflower, soybean and mineral oils; probe Ø 13 mm × 60 mm; baths not agitated | `quench-cooling-curve` | workbook numbers; paper for conditions | H | ✅ 24 curves promoted (`BritoRamosResende2018`; conditions `BritoRamosResende2019`) |
 
 ## 4. Problems found in the pool
 

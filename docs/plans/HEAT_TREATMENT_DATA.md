@@ -169,7 +169,7 @@ Database tables for these kinds are listed in [`DATABASE_AND_VERSIONING.md`](DAT
 | Step | Content | Done when |
 |---|---|---|
 | D1 Source survey | inventory the local quench source pool by kind (solution properties, cooling curves, intensive quench, oils); register usable literature in `shared/references/references.json` and the adapter catalog without original file names; `make references-check` passes | each planned dataset has at least one registered source |
-| D2 Cooling-curve adapter | adapter + format + first 5 curves digitised | curves review in the GUI; calibration error stored |
+| D2 Cooling-curve adapter | adapter + format + first 5 curves digitised | curves review in the GUI; calibration error stored. Brito 2018 measured logger curves (24) are promoted; plot digitisation of B10–B12 remains |
 | D3 HTC reconstruction | inverse solver on the thermal-distribution module; forward re-simulation check | residual report for each curve |
 | D4 Solution properties | boiling point and phase data for the six salts; density; then viscosity and conductivity where sources exist | table of coverage with confidence per property and salt |
 | D5 CCT adapter | adapter + format + first 10 steels | curves and hardness labels reviewed |

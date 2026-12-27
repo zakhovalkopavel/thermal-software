@@ -367,4 +367,8 @@ export enum RefKey {
   Gelperin1981 = 'Gelperin1981',
   /** [180] Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed. (1998) */
   RohsenowHartnettCho1998 = 'RohsenowHartnettCho1998',
+  /** [181] Brito, Ramos & Resende — vegetable-oil quench cooling curves (2018) (2018) */
+  BritoRamosResende2018 = 'BritoRamosResende2018',
+  /** [182] Brito, Ramos & Resende — vegetable-oil quench cooling and residual stress (2019) (2019) */
+  BritoRamosResende2019 = 'BritoRamosResende2019',
 }
