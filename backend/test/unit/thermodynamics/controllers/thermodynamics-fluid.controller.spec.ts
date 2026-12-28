@@ -14,7 +14,7 @@ import { GasPropertiesService } from '../../../../src/modules/thermodynamics/ser
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
 import { FlowRegime } from '../../../../src/modules/thermodynamics/types';
-import { FlowGeometry, CorrelationName, Species } from '../../../../src/modules/thermodynamics/enums';
+import { FlowGeometry, CorrelationName, Species, DensityModel } from '../../../../src/modules/thermodynamics/enums';
 
 // ── Factory ───────────────────────────────────────────────────────────────────
 
@@ -195,6 +195,16 @@ describe('POST /thermodynamics/fluid/density', () => {
     expect(result.rho_kg_m3).toBeGreaterThan(1.1);
     expect(result.rho_kg_m3).toBeLessThan(1.25);
     expect(result.molecularWeight_kg_mol).toBeCloseTo(0.028951, 4);
+  });
+
+  it('should refuse forced ideal-gas density outside the T_r, P_r envelope', () => {
+    const svc = buildService();
+    expect(() => svc.getDensity({
+      fluid: 'N2',
+      T_fluid_K: 300,
+      P_Pa: 5e6,
+      densityModel: DensityModel.Ideal,
+    })).toThrow(BadRequestException);
   });
 });
 

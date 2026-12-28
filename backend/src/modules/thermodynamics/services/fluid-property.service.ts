@@ -2,7 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { GasPropertiesService } from './gas-properties.service';
 import { TransportService } from './transport.service';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
-import { Species, CorrelationName, FluidPhase } from '../enums';
+import { Species, CorrelationName, FluidPhase, DensityModel } from '../enums';
 import { PHYSICAL_CONSTANTS, STANDARD_CONDITIONS } from '../../../common/thermal';
 import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
 import { FluidBaseInputDto } from '../dto/fluid/fluid-base-input.dto';
@@ -133,6 +133,7 @@ export class FluidPropertyService {
     const T = this._requireT(dto.T_fluid_K);
     const P = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
     const named = this._resolveNamedCompound(dto);
+    const model = dto.densityModel ?? DensityModel.Auto;
     if (named) {
       if (dto.phase === FluidPhase.Liquid || named.compound.density?.values.length) {
         const props = this.compoundFluidProps.resolve(
@@ -147,13 +148,13 @@ export class FluidPropertyService {
         };
       }
       return {
-        rho_kg_m3: GasDensity.forCompound(named.compound, T, P),
+        rho_kg_m3: this._gasDensity(() => GasDensity.forCompound(named.compound, T, P, model)),
         molecularWeight_kg_mol: named.compound.Mr, T_K: T, P_Pa: P,
       };
     }
     const mole = this._requireComposition(dto.composition);
     return {
-      rho_kg_m3: GasDensity.forMixture(mole, T, P),
+      rho_kg_m3: this._gasDensity(() => GasDensity.forMixture(mole, T, P, model)),
       molecularWeight_kg_mol: this.gasProps.molecularWeight(mole), T_K: T, P_Pa: P,
     };
   }
@@ -254,6 +255,14 @@ export class FluidPropertyService {
         `composition must not be provided when fluid is a named species ('${dto.fluid}'). ` +
         `Set fluid='gas_mix' and supply composition instead.`,
       );
+    }
+  }
+
+  private _gasDensity(evaluate: () => number): number {
+    try {
+      return evaluate();
+    } catch (error) {
+      throw new BadRequestException((error as Error).message);
     }
   }
 

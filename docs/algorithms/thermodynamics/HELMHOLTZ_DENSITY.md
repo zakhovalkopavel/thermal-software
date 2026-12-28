@@ -11,9 +11,8 @@ equations of state vendored from CoolProp. Residual thermal conductivity
 \(\lambda^r(T,\rho)\) uses this \(\rho\) via
 [`NISTIR_8209_THERMAL_CONDUCTIVITY.md`](NISTIR_8209_THERMAL_CONDUCTIVITY.md).
 
-When a species has no CoolProp fluid EOS (`coolpropKey` absent), density uses
-**Peng–Robinson** if \(T_c\), \(P_c\), \(\omega\) are on the compound, else
-**limited ideal gas** (see `GAS_DENSITY.md`). Missing **binary** CoolProp pair
+`GasDensity` selects Helmholtz from the \(T_r,P_r\) switch after ideal gas
+and Peng–Robinson (see `GAS_DENSITY.md`). Missing **binary** CoolProp pair
 rows do **not** leave Helmholtz: reducing uses estimated \(\beta,\gamma\) and
 \(F_{ij}=0\) (see below).
 
@@ -117,9 +116,9 @@ Improves reducing temperature for quantum / heavy pairs without fitted BIPs.
 | `HelmholtzBinaryDefaults` | CoolProp BIP or Rule 1 / Rule 2 estimate |
 | `HelmholtzMixtureReducing` | \(T_r\), \(\rho_r\) |
 | `HelmholtzDensity` | `brentq` density (pure / mix) |
-| `GasDensity` | API orchestration + ideal-gas fallback |
+| `GasDensity` | \(T_r,P_r\) switch: ideal gas → Peng–Robinson → Helmholtz |
 
 ## Fallback
 
-See [`GAS_DENSITY.md`](./GAS_DENSITY.md) for the full CoolProp → Peng–Robinson →
-limited ideal-gas ladder. This document covers only the Helmholtz branch.
+See [`GAS_DENSITY.md`](./GAS_DENSITY.md) for the full ideal gas →
+Peng–Robinson → Helmholtz ladder. This document covers only the Helmholtz branch.

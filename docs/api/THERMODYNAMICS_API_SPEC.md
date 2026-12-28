@@ -17,6 +17,7 @@ uses the **same flat fluid-identification fields** — never a nested object:
 | `phase` | `'gas' \| 'liquid'` | Default `gas`. Catalogue `compoundId` gas/liquid use whichever of Cp/NASA/μ/λ/ρ are published; missing props stay unavailable (endpoint returns 400 for that property; Prandtl still returns `resolvedFluid` with the available fields). |
 | `T_fluid_K` | `number` | Bulk temperature [K]. Always explicit; no magic defaults in DTOs (defaults only where documented). |
 | `P_Pa` | `number` | Absolute pressure [Pa]. Default: `STANDARD_CONDITIONS.PRESSURE_PA` (101 325 Pa). |
+| `densityModel` | `'auto' \| 'ideal' \| 'pengRobinson' \| 'helmholtz'` | Gas density on `POST /thermodynamics/fluid/density`. Default `auto`: ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\). Ignored by other fluid endpoints. |
 
 **Rule:** exactly one of `fluid` or `composition` must be provided; using both is allowed only
 when `fluid = "gas_mix"`. With `phase: 'liquid'`, supply `compoundId` (or `fluid: water`/`H2O`);

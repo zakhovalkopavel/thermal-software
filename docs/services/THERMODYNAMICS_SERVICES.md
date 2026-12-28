@@ -113,7 +113,7 @@ Mixture λ via density switch on Chung \(y = V_{c,m}/(6V)\) with
 See `docs/algorithms/thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md`.
 
 Property algorithm utils are split by concern:
-- `utils/density/` — `GasDensity` (Helmholtz → Peng–Robinson → limited ideal)
+- `utils/density/` — `GasDensity` (ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\))
 - `utils/conductivity/` — CoolProp NIST IR 8209, Chung, HE, Eucken
 - `utils/chapman-enskog/` — Neufeld Ω, LJ combining (shared by μ and D)
 - `utils/viscosity/` — CoolProp dense μ, Chung μ, CE μ/D, Wilke, `GasViscosity`
@@ -150,7 +150,8 @@ Returns `{ mu_Pa_s, nu_m2s, species, T_K }`.
 
 #### `getDensity(dto) → FluidDensityResultDto`
 Returns `{ rho_kg_m3, molecularWeight_kg_mol, T_K, P_Pa }`.
-Helmholtz EOS when CoolProp-linked; else Peng–Robinson / limited ideal gas (`utils/density/`).
+Auto switch ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\) (`utils/density/`).
+Optional `densityModel` overrides the switch (`ideal` only inside the envelope).
 
 #### `getThermalConductivity(dto) → FluidThermalConductivityResultDto`
 Returns `{ lambda_W_mK, species, T_K }`.

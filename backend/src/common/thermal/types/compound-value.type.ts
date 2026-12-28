@@ -61,7 +61,7 @@ export type CompoundValue = {
   /**
    * CoolProp fluid `INFO.NAME` for Helmholtz EOS density
    * (`shared/sources/coolprop/fluids/<NAME>.json`), from compound-data `coolprop[0]`.
-   * Absent → Peng–Robinson when \(T_c,P_c,\omega\) exist, else limited ideal gas.
+   * Helmholtz branch of the gas-density T_r/P_r switch (`GAS_DENSITY.md`).
    */
   readonly coolpropKey?: string;
 

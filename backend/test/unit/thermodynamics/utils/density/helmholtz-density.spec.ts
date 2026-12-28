@@ -66,9 +66,10 @@ describe('HelmholtzDensity / GasDensity', () => {
     expect(superheat).toBeLessThan(0.7);
   });
 
-  it('GasDensity uses Helmholtz for linked N2', () => {
-    const n2 = GasDensity.forCompound(GAS_REGISTRY.N2, T, P_atm);
-    const helm = HelmholtzDensity.pureMassDensity('Nitrogen', T, P_atm);
+  it('GasDensity uses Helmholtz for linked N2 above the Peng–Robinson envelope', () => {
+    const P = 5e6;
+    const n2 = GasDensity.forCompound(GAS_REGISTRY.N2, T, P);
+    const helm = HelmholtzDensity.pureMassDensity('Nitrogen', T, P);
     expect(n2).toBeCloseTo(helm, 10);
   });
 

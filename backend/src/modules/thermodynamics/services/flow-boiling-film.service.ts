@@ -10,6 +10,7 @@ import { CondensationFilmInputDto } from '../dto/dimensionless/condensation-film
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { FlowBoilingProps } from '../types/flow-boiling-props.type';
+import { DensityModel } from '../enums/density-model.enum';
 import { GasDensity } from '../utils/density/gas-density';
 import { KnownFluids } from '../utils/known-fluids';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
@@ -115,7 +116,7 @@ export class FlowBoilingFilmService {
     }
     if (!this.isPositiveFinite(partial.rho_v)) {
       const vapor = FLUID_REGISTRY.H2O;
-      if (vapor) partial.rho_v = GasDensity.forCompound(vapor, T_sat_K, P_Pa);
+      if (vapor) partial.rho_v = GasDensity.forCompound(vapor, T_sat_K, P_Pa, DensityModel.Helmholtz);
     }
     if (!this.isPositiveFinite(partial.h_fg)) {
       partial.h_fg = WaterEnthalpyVaporization.at(T_sat_K);

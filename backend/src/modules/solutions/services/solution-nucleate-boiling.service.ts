@@ -6,6 +6,7 @@ import { SolutionSelectablePropertyId } from '../../heat-treatment/enums/solutio
 import { SolutionSinglePropertyService } from '../../heat-treatment/services/solution-single-property.service';
 import { QuenchantModelParameter } from '../../heat-treatment/types/quenchant-model-parameter.type';
 import { HeatTreatmentDataset } from '../../heat-treatment/utils/heat-treatment-dataset';
+import { DensityModel } from '../../thermodynamics/enums/density-model.enum';
 import { GasDensity } from '../../thermodynamics/utils/density/gas-density';
 import { WaterEnthalpyVaporization } from '../../thermodynamics/utils/water-enthalpy-vaporization';
 import { JAMIALAHMADI_ELECTROLYTE } from '../constants/jamialahmadi-electrolyte.constants';
@@ -59,7 +60,7 @@ export class SolutionNucleateBoilingService {
     let latent: number;
     try {
       // Tolubinsky: liquid and vapour properties on the saturation line at T_b, P.
-      rhoV = GasDensity.forCompound(vapor, boilingK, pressurePa);
+      rhoV = GasDensity.forCompound(vapor, boilingK, pressurePa, DensityModel.Helmholtz);
       latent = WaterEnthalpyVaporization.at(boilingK);
     } catch {
       return this.refused('Saturation vapour density or latent heat is unavailable');
