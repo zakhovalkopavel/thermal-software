@@ -3,11 +3,17 @@ import { ApiBody, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swag
 import { MultilayerWallService } from '../services/multilayer-wall.service';
 import { MultilayerWallInputDto } from '../dto/multilayer-wall-input.dto';
 import { MultilayerWallResultDto } from '../dto/multilayer-wall-result.dto';
+import { RecuperatorHtcService } from '../services/recuperator-htc.service';
+import { RecuperatorHtcInputDto } from '../dto/recuperator-htc-input.dto';
+import { RecuperatorHtcTinyResultDto } from '../dto/recuperator-htc-tiny-result.dto';
 
 @ApiTags('thermal-exchange')
 @Controller('thermal-exchange')
 export class ThermalExchangeController {
-  constructor(private readonly multilayerWallService: MultilayerWallService) {}
+  constructor(
+    private readonly multilayerWallService: MultilayerWallService,
+    private readonly recuperatorHtc: RecuperatorHtcService,
+  ) {}
 
   @Post('multilayer-wall')
   @ApiOperation({
@@ -62,5 +68,41 @@ export class ThermalExchangeController {
   @ApiCreatedResponse({ type: MultilayerWallResultDto })
   calculateWall(@Body() dto: MultilayerWallInputDto): MultilayerWallResultDto {
     return this.multilayerWallService.calculate(dto);
+  }
+
+  @Post('recuperator-htc')
+  @ApiOperation({
+    summary: 'Overall recuperator HTC [W/(m²·K)] — tiny point',
+    description: 'Returns `{ alphaOverall_Wm2K }` only. Internal calculate keeps the rich side pack.',
+  })
+  @ApiBody({
+    type: RecuperatorHtcInputDto,
+    examples: {
+      counterflow: {
+        summary: 'Counter-flow section, smoke 800 °C, air 200 °C',
+        value: {
+          tSmoke_K: 1073,
+          wSmoke_ms: 8,
+          smokeComposition: { N2: 0.72, O2: 0.02, CO2: 0.13, CO: 0, H2O: 0.13, H2: 0 },
+          dSmoke_m: 0.05,
+          lSmoke_m: 0.2,
+          rayLengthSmoke_m: 0.05,
+          smokeEmissivity: 0.8,
+          tAir_K: 473,
+          wAir_ms: 10,
+          dAir_m: 0.04,
+          lAir_m: 0.18,
+          rayLengthAir_m: 0.04,
+          airEmissivity: 0.8,
+          wallThickness_m: 0.005,
+          wallLambda_WmK: 45,
+          length_m: 2,
+        },
+      },
+    },
+  })
+  @ApiCreatedResponse({ type: RecuperatorHtcTinyResultDto })
+  recuperatorHtcTiny(@Body() dto: RecuperatorHtcInputDto): RecuperatorHtcTinyResultDto {
+    return this.recuperatorHtc.alphaOverall(dto);
   }
 }

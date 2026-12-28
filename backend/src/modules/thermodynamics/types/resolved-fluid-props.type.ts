@@ -2,14 +2,10 @@ import {
   EquationValidity,
   MixtureValidity,
 } from '../../../common/thermal/types';
+import { FluidTransportScalars } from './fluid-transport-scalars.type';
 
-/** Resolved fluid transport properties — output of Mode B resolution. */
-export type ResolvedFluidProps = {
-  rho_kg_m3: number;
-  mu_Pa_s: number;
-  Cp_J_kgK: number;
-  lambda: number;
-  nu_m2s: number;
+/** Rich fluid transport properties with optional validity metadata. */
+export type ResolvedFluidProps = FluidTransportScalars & {
   validity?: EquationValidity;
   mixtureValidity?: MixtureValidity;
 };

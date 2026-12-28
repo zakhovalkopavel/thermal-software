@@ -11,7 +11,7 @@ describe('MultilayerWallService', () => {
     solidRadiationHTC: jest.Mock;
   };
   let mockDimensionless: {
-    nusselt: jest.Mock;
+    htc: jest.Mock;
   };
   let mockRefractoryThermal: {
     lambda: jest.Mock;
@@ -28,7 +28,7 @@ describe('MultilayerWallService', () => {
       solidRadiationHTC: jest.fn().mockReturnValue(10),
     };
     mockDimensionless = {
-      nusselt: jest.fn().mockReturnValue({ h_W_m2K: 100 }),
+      htc: jest.fn().mockReturnValue({ h_W_m2K: 100 }),
     };
     mockRefractoryThermal = {
       lambda: jest.fn().mockReturnValue(1.2),

@@ -30,7 +30,7 @@ All physics must delegate to already-implemented backend services.
 | `GasPropertiesService` | `cpMixture()`, `cpSpecies()`, `density()`, `molecularWeight()` | Gas heat-capacity integrals, air/smoke density |
 | `TransportService` | `viscosityMix()`, `thermalConductivityMix()`, `viscosity()`, `thermalConductivity()` | μ and λ for air and smoke at each temperature step |
 | `DimensionlessNumbersService` | `reynolds()`, `prandtl()`, `grashof()`, `rayleigh()`, `nusselt()`, `htc()`, `channelArea()`, `characteristicLength()` | Nu → convective α for air and smoke channels |
-| `DimensionlessCalculationService` | `resolveFluid()`, `resolveDimensionlessProperties()`, `nusselt()` | Full fluid + Nu resolution in one call |
+| `DimensionlessCalculationService` | `htc()` | Tiny convective HTC for each recuperator side |
 | `RadiationService` | `gasRadiationHTC()`, `solidRadiationHTC()`, `totalGasHTC()`, `gasEmissivity()` | Gas-phase radiation α (Hottel–Mikheev), surface radiation |
 
 ### 2.2 Thermal-distribution module (`ThermalDistributionModule`)

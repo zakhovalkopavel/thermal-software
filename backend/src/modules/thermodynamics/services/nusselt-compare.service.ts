@@ -1,0 +1,36 @@
+import { Injectable } from '@nestjs/common';
+import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
+import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
+import { DimensionlessNumbersService } from './dimensionless-numbers.service';
+import { DimensionlessPropsService } from './dimensionless-props.service';
+import { FluidResolveService } from './fluid-resolve.service';
+import { CorrelationValidity } from '../utils/correlation-validity';
+import { CorrelationSelectorHelper } from '../utils/correlation-selector';
+
+/**
+ * Fills `allCorrelations` for API comparison packs.
+ * Core Nusselt evaluates only the selected correlation.
+ */
+@Injectable()
+export class NusseltCompareService {
+  constructor(
+    private readonly numbers: DimensionlessNumbersService,
+    private readonly props: DimensionlessPropsService,
+    private readonly fluidResolve: FluidResolveService,
+  ) {}
+
+  nusseltCompare(dto: DimensionlessInputDto): DimensionlessResultDto {
+    const resolved = this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
+    const result = this.numbers.nusselt(dto, resolved);
+    const allCorrelations: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
+    for (const corr of CorrelationValidity.availableCorrelations(dto.geometry)) {
+      try {
+        allCorrelations[corr] = CorrelationSelectorHelper.run(
+          corr, resolved, dto, result.regime,
+        );
+      } catch { /* skip unsupported */ }
+    }
+    const { Re, Pr, Gr, Ra } = resolved;
+    return { Re, Pr, Gr, Ra, ...result, allCorrelations };
+  }
+}

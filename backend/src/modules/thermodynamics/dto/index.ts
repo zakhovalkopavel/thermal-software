@@ -26,6 +26,8 @@ export { ChfInputDto } from './dimensionless/chf-input.dto';
 export { ChfOverridesDto } from './dimensionless/chf-overrides.dto';
 export { ChfResultDto } from './dimensionless/chf-result.dto';
 export { DimensionlessResultDto } from './dimensionless/dimensionless-result.dto';
+export { NusseltTinyResultDto } from './dimensionless/nusselt-tiny-result.dto';
+export { HtcTinyResultDto } from './dimensionless/htc-tiny-result.dto';
 export { ResolvedDimensionlessPropsDto } from './dimensionless/resolved-dimensionless-props.dto';
 
 // ── Scalar dimensionless numbers ──────────────────────────────────────────────

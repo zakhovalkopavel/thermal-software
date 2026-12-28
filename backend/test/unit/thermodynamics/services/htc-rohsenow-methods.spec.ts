@@ -10,6 +10,8 @@ import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
+import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
+import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
@@ -38,19 +40,20 @@ describe('HTC Rohsenow methods', () => {
     const numbers = new DimensionlessNumbersService();
     const compoundFluidProps = new CompoundFluidPropsService(gasProps, transport);
     films = new FilmBoilingFilmService(compoundFluidProps);
-    service = new DimensionlessCalculationService(
-      gasProps,
-      transport,
+    const props = new DimensionlessPropsService(
       numbers,
-      compoundFluidProps,
-      new DimensionlessPropsService(
-        numbers,
-        new CondensationFilmService(compoundFluidProps),
-        new PoolBoilingFilmService(compoundFluidProps),
-        films,
-        new FlowBoilingFilmService(compoundFluidProps),
-        new FluidizedBedFilmService(compoundFluidProps),
-      ),
+      new CondensationFilmService(compoundFluidProps),
+      new PoolBoilingFilmService(compoundFluidProps),
+      films,
+      new FlowBoilingFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps),
+    );
+    const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    service = new DimensionlessCalculationService(
+      numbers,
+      props,
+      fluidResolve,
+      new NusseltCompareService(numbers, props, fluidResolve),
     );
     chf = new ChfService(new ChfFilmService(compoundFluidProps));
   });

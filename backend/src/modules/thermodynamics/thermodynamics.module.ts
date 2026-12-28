@@ -24,6 +24,8 @@ import { FluidizedBedFilmService } from './services/fluidized-bed-film.service';
 import { ChfFilmService } from './services/chf-film.service';
 import { ChfService } from './services/chf.service';
 import { DimensionlessPropsService } from './services/dimensionless-props.service';
+import { FluidResolveService } from './services/fluid-resolve.service';
+import { NusseltCompareService } from './services/nusselt-compare.service';
 
 @Module({
   controllers: [
@@ -47,6 +49,8 @@ import { DimensionlessPropsService } from './services/dimensionless-props.servic
     ChfFilmService,
     ChfService,
     DimensionlessPropsService,
+    FluidResolveService,
+    NusseltCompareService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,
@@ -69,6 +73,8 @@ import { DimensionlessPropsService } from './services/dimensionless-props.servic
     SolidPropertyService,
     DimensionlessNumbersService,
     DimensionlessCalculationService,
+    FluidResolveService,
+    NusseltCompareService,
     AerodynamicsService,
     DiffusionService,
     RadiationService,

@@ -12,6 +12,5 @@ export interface NusseltResult {
   preferredRejectedReason?: string;
   warning?: string;
   rangeValid: boolean;
-  allCorrelations?: Record<string, { Nu: number; rangeValid: boolean; warning?: string }>;
 }
 

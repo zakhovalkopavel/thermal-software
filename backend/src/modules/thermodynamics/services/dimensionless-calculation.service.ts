@@ -1,44 +1,34 @@
-import { Injectable } from '@nestjs/common';
-import { GasPropertiesService } from './gas-properties.service';
-import { TransportService } from './transport.service';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { DimensionlessNumbersService } from './dimensionless-numbers.service';
-import { CompoundFluidPropsService } from './compound-fluid-props.service';
 import { DimensionlessPropsService } from './dimensionless-props.service';
+import { FluidResolveService } from './fluid-resolve.service';
+import { NusseltCompareService } from './nusselt-compare.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
 import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
 import { ScalarDimensionlessResultDto } from '../dto/dimensionless/scalar-dimensionless-result.dto';
-import { FluidPhase } from '../enums/fluid-phase.enum';
-import { Species } from '../enums/species.enum';
+import { NusseltTinyResultDto } from '../dto/dimensionless/nusselt-tiny-result.dto';
+import { HtcTinyResultDto } from '../dto/dimensionless/htc-tiny-result.dto';
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { GrashofInputDto } from '../dto/dimensionless/grashof-input.dto';
 import { RayleighInputDto } from '../dto/dimensionless/rayleigh-input.dto';
 import { ReynoldsInputDto } from '../dto/dimensionless/reynolds-input.dto';
 import { PrandtlInputDto } from '../dto/dimensionless/prandtl-input.dto';
-import { KnownFluids } from '../utils/known-fluids';
-import { GasDensity } from '../utils/density/gas-density';
-import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
-import { CompoundValueBuilder } from '../../../common/thermal/utils/compound-data';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
-import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
 
 /**
- * Service responsible for orchestrating dimensionless number calculations.
- * Resolves fluid properties from flat-format inputs (fluid name + T_K + optional P_Pa)
- * and delegates the actual correlation maths to DimensionlessNumbersService.
+ * Orchestrates dimensionless and HTC API packs.
+ * Tiny cores return one asked quantity; rich packs keep Re/Pr/Gr/Ra and validity.
  */
 @Injectable()
 export class DimensionlessCalculationService {
   constructor(
-    private readonly gasProps: GasPropertiesService,
-    private readonly transport: TransportService,
     private readonly numbers: DimensionlessNumbersService,
-    private readonly compoundFluidProps: CompoundFluidPropsService,
     private readonly props: DimensionlessPropsService,
+    private readonly fluidResolve: FluidResolveService,
+    private readonly compare: NusseltCompareService,
   ) {}
-
-  // ── Scalar calculations ──────────────────────────────────────────────
 
   reynolds(dto: ReynoldsInputDto): ScalarDimensionlessResultDto {
     const T = dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
@@ -94,7 +84,7 @@ export class DimensionlessCalculationService {
     return {
       value: this.props.grashof(
         { ...dto, T_fluid_K: T }, dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, dto.g_m_s2, true,
-        (input) => this.resolveFluid(input),
+        (input) => this.fluidResolve.scalars(input),
       ),
       symbol: 'Gr', L_m: L,
       resolvedFluid: fluid,
@@ -117,7 +107,7 @@ export class DimensionlessCalculationService {
     const L  = this.numbers.characteristicLength(dto.geometry, dto.dimensions);
     const Gr = this.props.grashof(
       { ...dto, T_fluid_K: T }, dto.T_hot_K, dto.T_cold_K, L, fluid.nu_m2s, dto.g_m_s2, true,
-      (input) => this.resolveFluid(input),
+      (input) => this.fluidResolve.scalars(input),
     );
     return {
       value: Gr * Pr,
@@ -126,121 +116,38 @@ export class DimensionlessCalculationService {
     };
   }
 
-  // ── Full Nusselt correlation ──────────────────────────────────────────
-
+  /** Rich pack for `POST /thermodynamics/dimensionless`. */
   nusselt(dto: DimensionlessInputDto): DimensionlessResultDto {
+    if (dto.compareAll) return this.compare.nusseltCompare(dto);
     const resolved = this.resolveDimensionlessProperties(dto);
-    const result   = this.numbers.nusselt(dto, resolved);
+    const result = this.numbers.nusselt(dto, resolved);
     const { Re, Pr, Gr, Ra } = resolved;
     return { Re, Pr, Gr, Ra, ...result };
   }
 
-  // ── Fluid property resolution ─────────────────────────────────────────
+  /** Tiny Nusselt: selected Nu and correlation. compareAll uses the compare provider. */
+  nusseltTiny(dto: DimensionlessInputDto): NusseltTinyResultDto | DimensionlessResultDto {
+    if (dto.compareAll) return this.compare.nusseltCompare(dto);
+    const resolved = this.resolveDimensionlessProperties(dto);
+    const result = this.numbers.nusselt(dto, resolved);
+    return { Nu: result.Nu, correlation: result.correlation };
+  }
 
-  /**
-   * Resolve all transport properties from a flat-format fluid descriptor.
-   * Named fluids → compound (own equations, else composition mixture).
-   */
+  /** Tiny HTC: convective coefficient only. */
+  htc(dto: DimensionlessInputDto): HtcTinyResultDto {
+    const resolved = this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
+    const result = this.numbers.nusselt(dto, resolved);
+    if (result.h_W_m2K == null || !Number.isFinite(result.h_W_m2K)) {
+      throw new BadRequestException('Heat transfer coefficient is not defined for this input');
+    }
+    return { h_W_m2K: result.h_W_m2K };
+  }
+
   resolveFluid(input: FlatFluidInput): ResolvedFluidProps | null {
-    const T = input.T_fluid_K;
-    if (!T || T <= 0) return null;
-
-    const P = input.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
-
-    if (input.phase === FluidPhase.Liquid) {
-      return this.resolveLiquidFluid(input, T, P);
-    }
-
-    if (input.compoundId) {
-      try {
-        const compound = CompoundValueBuilder.fromId(input.compoundId);
-        const props = this.compoundFluidProps.resolve(compound, T, P);
-        return {
-          rho_kg_m3: props.rho_kg_m3,
-          mu_Pa_s: props.mu_Pa_s,
-          Cp_J_kgK: props.Cp_J_kgK,
-          lambda: props.lambda,
-          nu_m2s: props.nu_m2s,
-          validity: props.validity,
-          mixtureValidity: props.mixtureValidity,
-        };
-      } catch {
-        return null;
-      }
-    }
-
-    const fluid = KnownFluids.normalize(input.fluid);
-
-    if (fluid && fluid !== 'gas_mix') {
-      const compound = FLUID_REGISTRY[fluid];
-      if (!compound) return null;
-      const props = this.compoundFluidProps.resolve(compound, T, P);
-      return {
-        rho_kg_m3: props.rho_kg_m3,
-        mu_Pa_s: props.mu_Pa_s,
-        Cp_J_kgK: props.Cp_J_kgK,
-        lambda: props.lambda,
-        nu_m2s: props.nu_m2s,
-        validity: props.validity,
-        mixtureValidity: props.mixtureValidity,
-      };
-    }
-
-    if (!input.composition) return null;
-
-    const mole   = input.composition as Partial<Record<Species, number>>;
-    const M      = this.gasProps.molecularWeight(mole);
-    const muR    = this.transport.viscosityMixResult(mole, T, P);
-    const cpR    = this.gasProps.cpMixtureResult(mole, T);
-    const Cp     = cpR.value / M;
-    const cpBySp = Object.fromEntries(
-      (Object.keys(mole) as Species[]).map(sp => [sp, this.gasProps.cpSpecies(sp, T)]),
-    ) as Partial<Record<Species, number>>;
-    const lamR = this.transport.thermalConductivityMixResult(mole, T, cpBySp, P);
-    const rho  = GasDensity.forMixture(mole, T, P);
-    const validity = !cpR.mixtureValidity.allInRange ? cpR.validity
-      : !muR.mixtureValidity.allInRange ? muR.validity
-        : lamR.validity;
-
-    return {
-      rho_kg_m3: rho,
-      mu_Pa_s: muR.value,
-      Cp_J_kgK: Cp,
-      lambda: lamR.value,
-      nu_m2s: muR.value / rho,
-      validity,
-      mixtureValidity: cpR.mixtureValidity,
-    };
+    return this.fluidResolve.rich(input);
   }
 
-  private resolveLiquidFluid(
-    input: FlatFluidInput,
-    T: number,
-    P: number,
-  ): ResolvedFluidProps | null {
-    if (LiquidFluidResolve.hasComposition(input.composition)) return null;
-    try {
-      const { compound } = LiquidFluidResolve.compound(input.fluid, input.compoundId);
-      const props = this.compoundFluidProps.resolve(compound, T, P, true);
-      return {
-        rho_kg_m3: props.rho_kg_m3,
-        mu_Pa_s: props.mu_Pa_s,
-        Cp_J_kgK: props.Cp_J_kgK,
-        lambda: props.lambda,
-        nu_m2s: props.nu_m2s,
-        validity: props.validity,
-        mixtureValidity: props.mixtureValidity,
-      };
-    } catch {
-      return null;
-    }
-  }
-
-  /**
-   * Resolve Re, Pr, Gr, Ra, λ, ν — fluid props via `resolveFluid`.
-   * Condensation and boiling geometries also resolve hybrid phase-change props.
-   */
   resolveDimensionlessProperties(dto: DimensionlessInputDto): ResolvedDimensionlessPropsDto {
-    return this.props.resolve(dto, (input) => this.resolveFluid(input));
+    return this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
   }
 }

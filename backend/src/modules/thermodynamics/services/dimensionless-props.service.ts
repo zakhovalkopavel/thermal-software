@@ -19,7 +19,7 @@ import { CondensationGeometry } from '../utils/condensation-geometry';
 import { BoilingGeometry } from '../utils/boiling-geometry';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
-import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
+import { FluidTransportScalars } from '../types/fluid-transport-scalars.type';
 import { TubeBankFlow } from '../utils/tube-bank-flow';
 
 /**
@@ -38,7 +38,7 @@ export class DimensionlessPropsService {
 
   resolve(
     dto: DimensionlessInputDto,
-    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+    resolveFluid: (input: FlatFluidInput) => FluidTransportScalars | null,
   ): ResolvedDimensionlessPropsDto {
     const T  = dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
     const Ts = dto.T_surface_K;
@@ -155,7 +155,7 @@ export class DimensionlessPropsService {
     nu: number,
     g = PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2,
     buoyancyDriven: boolean,
-    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+    resolveFluid: (input: FlatFluidInput) => FluidTransportScalars | null,
   ): number {
     if (input.phase !== FluidPhase.Liquid) {
       return this.numbers.grashof(T_hot_K, T_cold_K, L, nu, g);
@@ -175,7 +175,7 @@ export class DimensionlessPropsService {
   private liquidBeta(
     input: FlatFluidInput,
     T_film_K: number,
-    resolveFluid: (input: FlatFluidInput) => ResolvedFluidProps | null,
+    resolveFluid: (input: FlatFluidInput) => FluidTransportScalars | null,
   ): number | undefined {
     const rhoAt = (T_K: number) => resolveFluid({ ...input, T_fluid_K: T_K })?.rho_kg_m3;
     const step = LIQUID_EXPANSION.DELTA_T_K;

@@ -108,7 +108,7 @@ RecuperatorController
 |---|---|---|
 | `GasPropertiesService` | `cpMixture(moleFractions, T_K, T0_K)` | Enthalpy of smoke mixture in the recuperator (combustion uses `absoluteEnthalpy`) |
 | `GasPropertiesService` | `density(M, T_K)`, `molecularWeight(fractions)` | Gas density |
-| `DimensionlessCalculationService` | `nusselt(dto)` → `h_W_m2K` | Internal convection HTC |
+| `DimensionlessCalculationService` | `htc(dto)` → `h_W_m2K` | Internal convection HTC |
 | `RadiationService` | `gasRadiationHTC(Tg, Ts, eps_s, pH2O, pCO2, L)` | Hottel–Mikheev gas radiation |
 | `RadiationService` | `solidRadiationHTC(T1, T2, e1, e2)` | Surface-to-surface radiation |
 | `TransportService` | `viscosityMix()`, `thermalConductivityMix()` | Transport properties |

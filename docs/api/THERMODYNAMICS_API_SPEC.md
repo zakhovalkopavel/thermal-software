@@ -87,7 +87,11 @@ Any endpoint computing Pr from fluid state should accept only `fluid`/`compositi
 
 `POST /thermodynamics/dimensionless/htc` accepts `DimensionlessInputDto` — identical to
 `/dimensionless/nusselt`. Nu is computed internally; the caller never supplies a
-pre-calculated `Nu` or `lambda`.
+pre-calculated `Nu` or `lambda`. The tiny HTC point returns `{ h_W_m2K }`.
+`POST /thermodynamics/dimensionless/nusselt` returns `{ Nu, correlation }` unless
+`compareAll: true`, which uses the compare provider and returns the rich pack with
+`allCorrelations`. The UI pack stays `POST /thermodynamics/dimensionless`
+(Re, Pr, Gr, Ra, Nu, h, optional `allCorrelations`).
 
 ### Condensation film overrides
 

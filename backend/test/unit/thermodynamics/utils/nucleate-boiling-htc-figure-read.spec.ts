@@ -7,6 +7,8 @@ import { CondensationFilmService } from '../../../../src/modules/thermodynamics/
 import { DimensionlessCalculationService } from '../../../../src/modules/thermodynamics/services/dimensionless-calculation.service';
 import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
+import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
+import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
@@ -50,19 +52,20 @@ describe('nucleate-boiling HTC figure reads', () => {
     const transport = new TransportService();
     const numbers = new DimensionlessNumbersService();
     const compoundFluidProps = new CompoundFluidPropsService(gasProps, transport);
-    service = new DimensionlessCalculationService(
-      gasProps,
-      transport,
+    const props = new DimensionlessPropsService(
       numbers,
-      compoundFluidProps,
-      new DimensionlessPropsService(
-        numbers,
-        new CondensationFilmService(compoundFluidProps),
-        new PoolBoilingFilmService(compoundFluidProps),
-        new FilmBoilingFilmService(compoundFluidProps),
-        new FlowBoilingFilmService(compoundFluidProps),
-        new FluidizedBedFilmService(compoundFluidProps),
-      ),
+      new CondensationFilmService(compoundFluidProps),
+      new PoolBoilingFilmService(compoundFluidProps),
+      new FilmBoilingFilmService(compoundFluidProps),
+      new FlowBoilingFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps),
+    );
+    const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    service = new DimensionlessCalculationService(
+      numbers,
+      props,
+      fluidResolve,
+      new NusseltCompareService(numbers, props, fluidResolve),
     );
   });
 

@@ -1,7 +1,7 @@
 # Thermodynamics Module — Service Reference
 
 **Base path:** `/api/v1/thermodynamics`, `/api/v1/numeric`  
-**Last Updated:** May 2026  
+**Last Updated:** December 2026  
 **Status:** Implemented — tests partial (see [IMPLEMENTATION_STATUS.md](../migration/IMPLEMENTATION_STATUS.md))
 
 For API input/output conventions (fluid interface, DTOs, Swagger rules) see
@@ -20,6 +20,8 @@ ThermodynamicsModule
 ├── GasPropertiesService          ← Cp (NASA-7, DIPPR 107, polynomial), mixture Cp, enthalpy
 ├── TransportService              ← μ (def / CE), λ (Eucken + NISTIR8209), mix HE/Chung
 ├── DimensionlessCalculationService ← orchestration: re/pr/gr/ra/Nu/HTC from flat fluid input
+├── FluidResolveService           ← tiny transport scalars vs rich validity pack
+├── NusseltCompareService         ← fills allCorrelations; core Nu runs one correlation
 ├── DimensionlessNumbersService   ← pure formulas: Re, Pr, Gr, Ra, Nu (correlations), HTC
 ├── CondensationFilmService       ← hybrid film props for condensation Nu (water auto + overrides)
 ├── PoolBoilingFilmService        ← hybrid nucleate pool-boiling props (water auto + overrides)
@@ -221,6 +223,9 @@ All `g` parameters default to `STANDARD_GRAVITY_M_S2 = 9.80665 m/s²`; supply ov
 
 `nusselt(dto, props) → NusseltResult`
 
+Runs only the selected (or auto-picked) correlation. `compareAll` is handled by
+`NusseltCompareService`, not by a loop over every geometry correlation.
+
 Selects correlation based on `geometry` + flow regime (forced forced/natural/mixed):
 
 | Geometry key | Regime | Correlation |
@@ -233,7 +238,7 @@ Selects correlation based on `geometry` + flow regime (forced forced/natural/mix
 | `cylinder_forced` | forced | Churchill-Bernstein |
 | `annulus_forced` | forced | Dittus-Boelter with hydraulic diameter |
 
-Returns `{ Nu, correlation, flowRegime, Re?, Pr?, Gr?, Ra?, validityWarnings[] }`.
+Core result: `{ Nu, h_W_m2K, correlation, regime, rangeValid, warning? }`.
 
 ### Characteristic length
 
@@ -299,8 +304,14 @@ A rough plate returns a warning and uses the smooth-plate Nu.
 | `prandtl(dto)` | `POST /thermodynamics/dimensionless/prandtl` |
 | `grashof(dto)` | `POST /thermodynamics/dimensionless/grashof` |
 | `rayleigh(dto)` | `POST /thermodynamics/dimensionless/rayleigh` |
-| `nusselt(dto)` | `POST /thermodynamics/dimensionless/nusselt` |
-| `htc(dto)` | `POST /thermodynamics/dimensionless/htc` — Nu computed internally |
+| `nusselt(dto)` | `POST /thermodynamics/dimensionless` — rich pack |
+| `nusseltTiny(dto)` | `POST /thermodynamics/dimensionless/nusselt` — `{ Nu, correlation }` or compare pack |
+| `htc(dto)` | `POST /thermodynamics/dimensionless/htc` — `{ h_W_m2K }` |
+
+`FluidResolveService.scalars` returns ρ, μ, Cp, λ, ν. `rich` adds validity for API packs.
+`NusseltCompareService.nusseltCompare` fills `allCorrelations`. Process callers
+(`RecuperatorHtcService`, `MultilayerWallService`) use tiny `htc()`.
+`POST /thermal-exchange/recuperator-htc` returns `{ alphaOverall_Wm2K }`.
 
 ---
 

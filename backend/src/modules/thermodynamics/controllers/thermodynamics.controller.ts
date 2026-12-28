@@ -3,6 +3,8 @@ import { ApiBody, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swag
 import { DimensionlessCalculationService } from '../services/dimensionless-calculation.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
+import { NusseltTinyResultDto } from '../dto/dimensionless/nusselt-tiny-result.dto';
+import { HtcTinyResultDto } from '../dto/dimensionless/htc-tiny-result.dto';
 import { ReynoldsInputDto } from '../dto/dimensionless/reynolds-input.dto';
 import { PrandtlInputDto } from '../dto/dimensionless/prandtl-input.dto';
 import { GrashofInputDto } from '../dto/dimensionless/grashof-input.dto';
@@ -147,11 +149,10 @@ export class ThermodynamicsController {
 
   @Post('dimensionless/nusselt')
   @ApiOperation({
-    summary: 'Nu + h — Nusselt number via correlation',
+    summary: 'Nu — tiny Nusselt point',
     description:
-      'Resolves Re, Pr, Gr, Ra from the fluid state and geometry, selects the best ' +
-      'applicable correlation, and returns Nu and h. Set `T_surface_K` to enable ' +
-      'natural/mixed convection (Gr/Ra). Set `compareAll: true` for all correlations.',
+      'Returns `{ Nu, correlation }` from the selected correlation. ' +
+      'Set `compareAll: true` for the rich comparison pack with `allCorrelations`.',
   })
   @ApiBody({
     type: DimensionlessInputDto,
@@ -188,19 +189,19 @@ export class ThermodynamicsController {
       },
     },
   })
-  @ApiCreatedResponse({ type: DimensionlessResultDto })
-  calcNusselt(@Body() dto: DimensionlessInputDto): DimensionlessResultDto {
-    return this.calc.nusselt(dto);
+  @ApiCreatedResponse({ type: NusseltTinyResultDto })
+  calcNusselt(@Body() dto: DimensionlessInputDto): NusseltTinyResultDto | DimensionlessResultDto {
+    return this.calc.nusseltTiny(dto);
   }
 
   // ── h from full fluid state ──────────────────────────────────────────
 
   @Post('dimensionless/htc')
   @ApiOperation({
-    summary: 'h [W/(m²·K)] — convective heat transfer coefficient',
+    summary: 'h [W/(m²·K)] — tiny HTC point',
     description:
-      'Computes Nu internally (same algorithm as /nusselt) then returns h = Nu·λ/L. ' +
-      'Accepts the same input format as /dimensionless/nusselt.',
+      'Returns `{ h_W_m2K }` only. The rich pack with Re, Pr, Gr, Ra, Nu and h is ' +
+      '`POST /thermodynamics/dimensionless`.',
   })
   @ApiBody({
     type: DimensionlessInputDto,
@@ -227,9 +228,9 @@ export class ThermodynamicsController {
       },
     },
   })
-  @ApiCreatedResponse({ type: DimensionlessResultDto })
-  calcHTC(@Body() dto: DimensionlessInputDto): DimensionlessResultDto {
-    return this.calc.nusselt(dto);
+  @ApiCreatedResponse({ type: HtcTinyResultDto })
+  calcHTC(@Body() dto: DimensionlessInputDto): HtcTinyResultDto {
+    return this.calc.htc(dto);
   }
 
   // ── Full dimensionless number set + Nu correlation ────────────────────

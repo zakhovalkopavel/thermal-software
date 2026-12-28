@@ -125,7 +125,7 @@ export class DimensionlessNumbersService {
     params: DimensionlessInputDto,
     resolved: ResolvedDimensionlessPropsDto,
   ): NusseltResult {
-    const { geometry, dimensions = {}, preferredCorrelation, compareAll } = params;
+    const { geometry, dimensions = {}, preferredCorrelation } = params;
 
     const { Re, Pr, Ra } = resolved;
     const { lambda, condensationFilm, poolBoiling, filmBoiling, flowBoiling } = resolved;
@@ -146,14 +146,6 @@ export class DimensionlessNumbersService {
 
     const regime    = CorrelationValidity.resolveRegime(geometry, Re, Ra, params.forceRegime);
     const isNatural = regime === FlowRegime.NATURAL;
-
-    const available  = CorrelationValidity.availableCorrelations(geometry);
-    const allResults: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
-    for (const corr of available) {
-      try {
-        allResults[corr] = CorrelationSelectorHelper.run(corr, resolved, params, regime);
-      } catch { /* skip unsupported */ }
-    }
 
     let selectedCorr: CorrelationName;
     let preferredUsed = false;
@@ -190,14 +182,12 @@ export class DimensionlessNumbersService {
       }
     }
 
-    let mainResult = allResults[selectedCorr];
-    if (!mainResult) {
-      try {
-        mainResult = CorrelationSelectorHelper.run(selectedCorr, resolved, params, regime);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        throw new BadRequestException(message);
-      }
+    let mainResult: { Nu: number; rangeValid: boolean; warning?: string };
+    try {
+      mainResult = CorrelationSelectorHelper.run(selectedCorr, resolved, params, regime);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new BadRequestException(message);
     }
     const Nu        = mainResult.Nu;
     const boilingAlpha = poolBoiling
@@ -225,7 +215,6 @@ export class DimensionlessNumbersService {
       preferredRejectedReason,
       warning: [mainResult.warning, geometryWarning].filter(Boolean).join('; ') || undefined,
       rangeValid: geometryWarning ? false : mainResult.rangeValid,
-      allCorrelations: compareAll ? allResults : undefined,
     };
   }
 

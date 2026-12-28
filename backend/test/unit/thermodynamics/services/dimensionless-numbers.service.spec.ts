@@ -108,7 +108,7 @@ describe('DimensionlessNumbersService', () => {
       );
     });
 
-    it('fills allCorrelations when compareAll is true', () => {
+    it('does not fill allCorrelations on the core Nusselt path', () => {
       const resolved = {
         Re: 5000,
         Pr: 0.7,
@@ -129,8 +129,8 @@ describe('DimensionlessNumbersService', () => {
         },
         resolved,
       );
-      expect(result.allCorrelations).toBeDefined();
-      expect(Object.keys(result.allCorrelations!).length).toBeGreaterThan(0);
+      expect(result).not.toHaveProperty('allCorrelations');
+      expect(result.Nu).toBeGreaterThan(0);
     });
   });
 });
