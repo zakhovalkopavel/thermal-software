@@ -53,7 +53,8 @@ id (see below).
    \(w_{\mathrm{sat}}(T_b(w, P)) - w\). No root is reported as crystallisation
    before boiling.
    Transport, activity, sweeps, and solution HTC run only inside that
-   homogeneous window and at or below boiling. A property sweep plots the
+   homogeneous window and at or below boiling. The bundle also reports
+   `liquidTmin_K` and `liquidTmax_K` for that composition and pressure. A property sweep plots the
    correlation on the grid and the stored measurements of that slice as
    unconnected points. A measured-point tooltip shows the literature `ref`.
 5. **Transport.** Ranked multi-model evaluation (same as the per-property

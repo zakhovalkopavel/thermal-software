@@ -6,6 +6,8 @@ import { HtcCorrelationSection } from './HtcCorrelationSection';
 import { HtcFluidSection } from './HtcFluidSection';
 import { HtcGeometrySection } from './HtcGeometrySection';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
+import { HtcRegimeHintAlert } from './HtcRegimeHintAlert';
+import { HtcSatSymbol } from './HtcSatSymbol';
 import { HtcResults } from './HtcResults';
 import { HtcSurfaceSection } from './HtcSurfaceSection';
 import { HtcUnitSwitch } from './HtcUnitSwitch';
@@ -19,6 +21,7 @@ import { useCorrelations } from './hooks/useCorrelations';
 import { useDimensionless } from './hooks/useDimensionless';
 import { useHtcLiquidTemperature } from './hooks/useHtcLiquidTemperature';
 import { useHtcRegimeHint } from './hooks/useHtcRegimeHint';
+import { useHtcSolutionTemperature } from './hooks/useHtcSolutionTemperature';
 import { useSolutionHtc } from './hooks/useSolutionHtc';
 import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
@@ -57,7 +60,7 @@ export function HtcCalculator() {
   const htc = useDimensionless(input);
   const solutionHtc = useSolutionHtc(solutionInput);
   const geometry = geometries.data?.find((item) => item.key === draft.geometry);
-  const predictedHint = useHtcRegimeHint(draft, geometry, !regimeManual);
+  const predictedHint = useHtcRegimeHint(draft, geometry, true);
   const predictedRegime = predictedHint?.regime ?? null;
   const formDraft = regimeManual || !predictedRegime ? draft : preselectHtcRegime(draft, predictedRegime);
   const solutionMode = formDraft.fluidMode === 'solution';
@@ -78,9 +81,13 @@ export function HtcCalculator() {
 
   const updateDraft = (next: HtcDraft) => {
     if (htcRegimeDriversChanged(formDraft, next)) setRegimeManual(false);
+    setFormError(null);
     setDraft(next);
   };
-  useHtcLiquidTemperature(formDraft, updateDraft);
+  const liquidState = useHtcLiquidTemperature(formDraft, updateDraft, temperatureUnit);
+  const solutionState = useHtcSolutionTemperature(formDraft, updateDraft, temperatureUnit);
+  const liquidStateError = liquidState.error ?? solutionState.error;
+  const liquidWindow = formDraft.fluidMode === 'liquid' ? liquidState.window : null;
   const patch = (next: Partial<HtcDraft>) => updateDraft({ ...formDraft, ...next });
   const setValue = (key: HtcFieldKey, value: number | null) =>
     updateDraft({ ...formDraft, values: { ...formDraft.values, [key]: value } });
@@ -102,6 +109,7 @@ export function HtcCalculator() {
   const calculate = () => {
     if (!geometryForForm) return;
     try {
+      if (liquidStateError) throw new Error(liquidStateError);
       if (formDraft.fluidMode === 'solution') {
         setSolutionInput(toSolutionHtcRequest(formDraft, geometryForForm));
         setInput(null);
@@ -143,12 +151,12 @@ export function HtcCalculator() {
           </Stack>
           {condensationGeometry && (
             <Typography variant="body2" color="text.secondary">
-              Water film properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need film overrides below.
+              Water film properties auto-resolve from <HtcSatSymbol /> and pressure when the fluid is water; other fluids need film overrides below.
             </Typography>
           )}
           {(poolGeometry || filmGeometry || flowBoilingGeometry) && (
             <Typography variant="body2" color="text.secondary">
-              Water boiling properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need overrides below.
+              Water boiling properties auto-resolve from <HtcSatSymbol /> and pressure when the fluid is water; other fluids need overrides below.
             </Typography>
           )}
           {flowBoilingGeometry && (
@@ -166,7 +174,7 @@ export function HtcCalculator() {
             onDraft={setDraft}
             onApplyHint={(regime: HtcRegime) => {
               setRegimeManual(true);
-              setDraft(applyHtcRegime(formDraft, regime));
+              setDraft(applyHtcRegime(formDraft, regime, temperatureUnit));
             }}
           />
           <AdvancedFields>
@@ -216,6 +224,8 @@ export function HtcCalculator() {
               />
             </Stack>
           </AdvancedFields>
+          {predictedHint && <HtcRegimeHintAlert hint={predictedHint} units={units} followForm={!regimeManual} />}
+          {liquidStateError && <Alert severity="error">{liquidStateError}</Alert>}
           {formError && <Alert severity="warning">{formError}</Alert>}
           <Box>
             <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometryForForm} />
@@ -232,7 +242,13 @@ export function HtcCalculator() {
             <SolutionHtcResults request={solutionInput} result={solutionHtc.data} units={units} />
           )}
           {!solutionMode && htc.data && input && (
-            <HtcResults input={input} result={htc.data} correlations={correlationList} units={units} />
+            <HtcResults
+              input={input}
+              result={htc.data}
+              correlations={correlationList}
+              units={units}
+              liquidWindow={liquidWindow}
+            />
           )}
         </ResultPanel>
       }

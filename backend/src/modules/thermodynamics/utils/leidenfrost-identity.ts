@@ -1,0 +1,42 @@
+import { LEIDENFROST } from '../constants/leidenfrost.constants';
+import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
+import { FlowGeometry } from '../enums/flow-geometry.enum';
+import { LeidenfrostLiquidKind } from '../enums/leidenfrost-liquid-kind.enum';
+import { LeidenfrostWallClass } from '../enums/leidenfrost-wall-class.enum';
+import { LeidenfrostRequest } from '../types/leidenfrost-request.type';
+import { HtcBoilingTemperature } from './htc-boiling-temperature';
+
+/** Identity helpers for the Leidenfrost gate. */
+export class LeidenfrostIdentity {
+  static catalogueId(request: LeidenfrostRequest): string | undefined {
+    if (request.compoundId) return request.compoundId;
+    return HtcBoilingTemperature.catalogueId({
+      compoundId: request.compoundId,
+      fluid: request.fluid,
+    } as DimensionlessInputDto);
+  }
+
+  static liquidKind(request: LeidenfrostRequest): LeidenfrostLiquidKind {
+    if (request.liquidKind) return request.liquidKind;
+    return LeidenfrostLiquidKind.Pure;
+  }
+
+  static isCryogen(compoundId: string | undefined): boolean {
+    return Boolean(compoundId && (LEIDENFROST.cryogenIds as readonly string[]).includes(compoundId));
+  }
+
+  static wallClass(request: LeidenfrostRequest): LeidenfrostWallClass {
+    if (request.wallClass) return request.wallClass;
+    const id = (request.wallCompoundId ?? '').toLowerCase();
+    if (id.includes('zircaloy')) return LeidenfrostWallClass.Zircaloy;
+    if (id.includes('stainless') || id === 'aisi_304') return LeidenfrostWallClass.Stainless;
+    if (id === 'copper') return LeidenfrostWallClass.Copper;
+    return LeidenfrostWallClass.Other;
+  }
+
+  static isPipe(geometry: FlowGeometry | undefined): boolean {
+    return geometry === FlowGeometry.PIPE_CIRCULAR
+      || geometry === FlowGeometry.FLOW_BOILING_IN_TUBE
+      || geometry === FlowGeometry.PIPE_ANNULUS;
+  }
+}

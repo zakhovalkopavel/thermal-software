@@ -18,6 +18,9 @@ import { HtcRegimeHintService } from '../../../../src/modules/thermodynamics/ser
 import { HtcCorrelationRankService } from '../../../../src/modules/thermodynamics/services/htc-correlation-rank.service';
 import { HtcGasRadiationService } from '../../../../src/modules/thermodynamics/services/htc-gas-radiation.service';
 import { HtcSectionService } from '../../../../src/modules/thermodynamics/services/htc-section.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
+import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
 import { RadiationService } from '../../../../src/modules/thermodynamics/services/radiation.service';
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { RefractoryThermalService } from '../../../../src/modules/refractory/services/catalog/refractory-thermal.service';
@@ -26,6 +29,8 @@ import { TransferSide } from '../../../../src/modules/thermodynamics/enums/trans
 import { SurfaceMaterialKind } from '../../../../src/modules/thermodynamics/enums/surface-material-kind.enum';
 import { HtcHintRegime } from '../../../../src/modules/thermodynamics/enums/htc-hint-regime.enum';
 import { CorrelationName } from '../../../../src/modules/thermodynamics/enums/correlation-name.enum';
+import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
+import { LeidenfrostWallClass } from '../../../../src/modules/thermodynamics/enums/leidenfrost-wall-class.enum';
 
 function section(): HtcSectionService {
   const gasProps = new GasPropertiesService();
@@ -41,14 +46,24 @@ function section(): HtcSectionService {
     new FluidizedBedFilmService(compoundFluidProps),
   );
   const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
-  const compare = new NusseltCompareService(numbers, props, fluidResolve);
-  const calc = new DimensionlessCalculationService(numbers, props, fluidResolve, compare);
+  const poolFilm = new PoolBoilingFilmService(compoundFluidProps);
+  const poolRange = new PoolBoilingRangeService(
+    new ChfService(new ChfFilmService(compoundFluidProps)),
+    poolFilm,
+  );
+  const compare = new NusseltCompareService(numbers, props, fluidResolve, poolRange);
+  const calc = new DimensionlessCalculationService(numbers, props, fluidResolve, compare, poolRange);
   return new HtcSectionService(
     calc,
     compare,
-    new HtcRegimeHintService(new ChfService(new ChfFilmService(compoundFluidProps))),
+    new HtcRegimeHintService(
+      new ChfService(new ChfFilmService(compoundFluidProps)),
+      poolRange,
+      new LeidenfrostGateService(new LeidenfrostPropsService(compoundFluidProps, new MetalThermalService())),
+    ),
     new HtcCorrelationRankService(),
     new HtcGasRadiationService(new RadiationService(), new MetalThermalService(), new RefractoryThermalService()),
+    poolRange,
   );
 }
 
@@ -71,6 +86,26 @@ describe('HtcSectionService', () => {
     expect(result.h_conv_W_m2K).toBeGreaterThan(0);
     expect(result.h_rad_W_m2K).toBeGreaterThan(0);
     expect(result.h_W_m2K).toBeCloseTo((result.h_conv_W_m2K ?? 0) + (result.h_rad_W_m2K ?? 0), 8);
+  });
+
+  it('does not name nucleate boiling for water at 20 °C bath and 181 °C wall', () => {
+    const result = section().evaluate({
+      geometry: FlowGeometry.POOL_BOILING,
+      compoundId: 'water',
+      phase: FluidPhase.Liquid,
+      T_fluid_K: 293.15,
+      T_surface_K: 454.15,
+      P_Pa: 101325,
+      w_m_s: 0,
+      compareAll: true,
+      transferSide: TransferSide.External,
+      surface: { wallClass: LeidenfrostWallClass.Stainless },
+    });
+    expect(result.regime).toBe('nucleate');
+    expect(result.isNatural).toBe(false);
+    expect(result.rangeValid).toBe(false);
+    expect(result.regimeHint?.regime).toBeNull();
+    expect(result.warning).toMatch(/critical heat flux/i);
   });
 
   it('returns 400 when transferSide disagrees with the geometry', () => {

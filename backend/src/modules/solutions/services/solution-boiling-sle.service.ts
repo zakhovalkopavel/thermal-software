@@ -111,8 +111,8 @@ export class SolutionBoilingSleService {
     const inside = (temperatureK: number) =>
       this.window({ solute, massFraction, temperatureK, pressurePa }).inside;
     if (!inside(Tmax_K)) return { Tmin_K: null, Tmax_K };
-    let lo = AQUEOUS_DIAGRAM.LIQUID_SPAN_T_MIN_K;
-    let hi = Tmax_K;
+    let lo: number = AQUEOUS_DIAGRAM.LIQUID_SPAN_T_MIN_K;
+    let hi: number = Tmax_K;
     if (inside(lo)) return { Tmin_K: lo, Tmax_K };
     for (let i = 0; i < AQUEOUS_DIAGRAM.LIQUID_SPAN_SEARCH_STEPS; i += 1) {
       const mid = 0.5 * (lo + hi);

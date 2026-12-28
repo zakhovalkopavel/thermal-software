@@ -177,7 +177,7 @@ Wiring after the build:
 
 | Item | State |
 |---|---|
-| Leidenfrost temperature | Water marker documented; CHF endpoint returns \(q_{\min}\). Model gate specified in `HTC_01_LEIDENFROST_GATE.md`, not implemented |
+| Leidenfrost temperature | CHF endpoint returns \(q_{\min}\). Model gate implemented in `LeidenfrostGateService`; the hint calls that gate |
 | Labuntsov nucleate Nu | Need printed \(l_*\) / \(w_*\) before a method |
 | Hamilton micro-fin | Separate flow-boiling geometry |
 | Sandall (6) | Preferred second method |

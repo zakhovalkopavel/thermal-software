@@ -11,6 +11,9 @@ import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
+import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
+import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
 import { Species } from '../../../../src/modules/thermodynamics/enums/species.enum';
@@ -38,11 +41,16 @@ describe('DimensionlessCalculationService', () => {
       new FluidizedBedFilmService(compoundFluidProps),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    const poolRange = new PoolBoilingRangeService(
+      new ChfService(new ChfFilmService(compoundFluidProps)),
+      new PoolBoilingFilmService(compoundFluidProps),
+    );
     service = new DimensionlessCalculationService(
       numbers,
       props,
       fluidResolve,
-      new NusseltCompareService(numbers, props, fluidResolve),
+      new NusseltCompareService(numbers, props, fluidResolve, poolRange),
+      poolRange,
     );
   });
 
@@ -188,6 +196,43 @@ describe('DimensionlessCalculationService', () => {
       expect(res.Nu).toBeGreaterThan(0);
       expect(Number.isFinite(res.Nu)).toBe(true);
       expect(res.h_W_m2K).toBeGreaterThan(0);
+    });
+
+    it('keeps a liquid pack when the wall is above boiling and the bath is still liquid', () => {
+      const res = service.nusselt({
+        geometry: FlowGeometry.PIPE_CIRCULAR,
+        dimensions: { a: 0.05 },
+        compoundId: 'water',
+        phase: FluidPhase.Liquid,
+        T_fluid_K: 293.15,
+        T_surface_K: 385,
+        w_m_s: 0,
+      });
+      expect(res.Nu).toBeGreaterThan(0);
+    });
+
+    it('refuses liquid water whose bath is outside the liquid window', () => {
+      expect(() =>
+        service.nusselt({
+          geometry: FlowGeometry.PIPE_CIRCULAR,
+          dimensions: { a: 0.01 },
+          compoundId: 'water',
+          phase: FluidPhase.Liquid,
+          T_fluid_K: 250,
+          T_surface_K: 270,
+          w_m_s: 0.5,
+        }),
+      ).toThrow(/not liquid/);
+      expect(() =>
+        service.nusselt({
+          geometry: FlowGeometry.POOL_BOILING,
+          compoundId: 'water',
+          phase: FluidPhase.Liquid,
+          T_fluid_K: 400,
+          T_surface_K: 420,
+          w_m_s: 0,
+        }),
+      ).toThrow(/not liquid/);
     });
 
     it('throws when fluid cannot be resolved', () => {

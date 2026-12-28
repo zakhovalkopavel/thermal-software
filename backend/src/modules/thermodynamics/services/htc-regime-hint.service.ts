@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
-import { FILM_BOILING } from '../constants/film-boiling.constants';
 import { HTC_HINT } from '../constants/htc-hint.constants';
+import { LEIDENFROST } from '../constants/leidenfrost.constants';
+import { POOL_BOILING_RANGE } from '../constants/pool-boiling-range.constants';
 import { ChfInputDto } from '../dto/dimensionless/chf-input.dto';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { ChfGeometry } from '../enums/chf-geometry.enum';
@@ -10,12 +11,19 @@ import { FluidPhase } from '../enums/fluid-phase.enum';
 import { HtcHintRegime } from '../enums/htc-hint-regime.enum';
 import { RegimeHint } from '../types/regime-hint.type';
 import { HtcBoilingTemperature } from '../utils/htc-boiling-temperature';
+import { LeidenfrostRequestFromDto } from '../utils/leidenfrost-request-from-dto';
 import { ChfService } from './chf.service';
+import { LeidenfrostGateService } from './leidenfrost-gate.service';
+import { PoolBoilingRangeService } from './pool-boiling-range.service';
 
 /** Advisory condensation / convection / nucleate / film hint. Does not change geometry. */
 @Injectable()
 export class HtcRegimeHintService {
-  constructor(private readonly chf: ChfService) {}
+  constructor(
+    private readonly chf: ChfService,
+    private readonly poolRange: PoolBoilingRangeService,
+    private readonly leidenfrost: LeidenfrostGateService,
+  ) {}
 
   forFluid(dto: DimensionlessInputDto): RegimeHint {
     const missing: string[] = [];
@@ -30,7 +38,15 @@ export class HtcRegimeHintService {
     if (Tsat === undefined) missing.push(HTC_HINT.missingBoilingPoint);
     const chf = this.tryChf(dto, Tsat, T, P);
     if (chf.missing) missing.push(HTC_HINT.missingChf);
-    const leidenfrost = this.leidenfrostK(dto, Tsat, P);
+    const gate = dto.phase === FluidPhase.Liquid
+      ? this.leidenfrost.evaluate(LeidenfrostRequestFromDto.of(dto))
+      : undefined;
+    const leidenfrost = gate?.temperature_K;
+    if (gate?.warnings.length) notes.push(...gate.warnings);
+    if (gate?.reason) notes.push(gate.reason);
+    const criticalTemperature_K = dto.phase === FluidPhase.Liquid
+      ? this.poolRange.criticalSurfaceTemperatureK(dto)
+      : undefined;
     if (
       dto.phase === FluidPhase.Liquid
       && leidenfrost === undefined
@@ -43,6 +59,7 @@ export class HtcRegimeHintService {
       regime: null,
       ...(Tsat !== undefined ? { boilingTemperature_K: Tsat } : {}),
       ...(leidenfrost !== undefined ? { leidenfrostTemperature_K: leidenfrost } : {}),
+      ...(criticalTemperature_K !== undefined ? { criticalTemperature_K } : {}),
       ...(chf.q_crit_W_m2 !== undefined ? { q_crit_W_m2: chf.q_crit_W_m2 } : {}),
       ...(chf.q_min_W_m2 !== undefined ? { q_min_W_m2: chf.q_min_W_m2 } : {}),
       missingBoundaries: missing,
@@ -68,7 +85,15 @@ export class HtcRegimeHintService {
       hint.regime = null;
       return hint;
     }
-    hint.regime = Ts > leidenfrost ? HtcHintRegime.Film : HtcHintRegime.Nucleate;
+    if (Ts > leidenfrost) {
+      hint.regime = HtcHintRegime.Film;
+      return hint;
+    }
+    if (this.poolRange.exceedsCritical(dto)) {
+      hint.notes = [...notes, POOL_BOILING_RANGE.pastCriticalFlux];
+      return hint;
+    }
+    hint.regime = HtcHintRegime.Nucleate;
     return hint;
   }
 
@@ -78,7 +103,7 @@ export class HtcRegimeHintService {
     boilingTemperature_K?: number;
   }): RegimeHint {
     const missing: string[] = [HTC_HINT.saltThresholdUnknown];
-    const notes: string[] = [HTC_HINT.solutionFilmRefused];
+    const notes: string[] = [HTC_HINT.solutionFilmRefused, LEIDENFROST.saltNoModel];
     if (input.boilingTemperature_K === undefined) {
       missing.push(HTC_HINT.missingBoilingPoint);
       return { regime: null, missingBoundaries: missing, notes };
@@ -102,18 +127,6 @@ export class HtcRegimeHintService {
     if (dto.phase === FluidPhase.Liquid) return false;
     if (Tsat === undefined) return false;
     return Ts < T && Ts < Tsat;
-  }
-
-  private leidenfrostK(
-    dto: DimensionlessInputDto,
-    Tsat: number | undefined,
-    P_Pa: number,
-  ): number | undefined {
-    if (Tsat === undefined || !HtcBoilingTemperature.isWater(dto)) return undefined;
-    if (Math.abs(P_Pa - HTC_HINT.waterLeidenfrostPressure_Pa) > HTC_HINT.waterLeidenfrostPressureAbsTol_Pa) {
-      return undefined;
-    }
-    return Tsat + FILM_BOILING.waterLeidenfrostExcess_K;
   }
 
   private tryChf(

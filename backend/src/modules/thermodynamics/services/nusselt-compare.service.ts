@@ -4,6 +4,7 @@ import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-resul
 import { DimensionlessNumbersService } from './dimensionless-numbers.service';
 import { DimensionlessPropsService } from './dimensionless-props.service';
 import { FluidResolveService } from './fluid-resolve.service';
+import { PoolBoilingRangeService } from './pool-boiling-range.service';
 import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
 
@@ -17,6 +18,7 @@ export class NusseltCompareService {
     private readonly numbers: DimensionlessNumbersService,
     private readonly props: DimensionlessPropsService,
     private readonly fluidResolve: FluidResolveService,
+    private readonly poolRange: PoolBoilingRangeService,
   ) {}
 
   nusseltCompare(dto: DimensionlessInputDto): DimensionlessResultDto {
@@ -34,6 +36,6 @@ export class NusseltCompareService {
       } catch { /* skip unsupported */ }
     }
     const { Re, Pr, Gr, Ra } = resolved;
-    return { Re, Pr, Gr, Ra, ...result, allCorrelations };
+    return this.poolRange.apply(dto, { Re, Pr, Gr, Ra, ...result, allCorrelations });
   }
 }

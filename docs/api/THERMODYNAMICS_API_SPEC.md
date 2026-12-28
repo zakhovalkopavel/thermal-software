@@ -21,7 +21,9 @@ uses the **same flat fluid-identification fields** — never a nested object:
 
 **Rule:** exactly one of `fluid` or `composition` must be provided; using both is allowed only
 when `fluid = "gas_mix"`. With `phase: 'liquid'`, supply `compoundId` (or `fluid: water`/`H2O`);
-mixtures are not supported for liquid.
+mixtures are not supported for liquid. A liquid request is refused with HTTP 400 when
+`(T_fluid_K, P_Pa)` lies outside that compound’s liquid window `[Tm, Tb(P)]`.
+Condensation geometries keep the vapour temperature and skip this liquid-window check.
 
 **Solids are not fluids.** Do not put `phase: 'solid'` on fluid or dimensionless DTOs.
 Solid Cp / λ live under [`SOLID_PROPERTIES_API_SPEC.md`](./SOLID_PROPERTIES_API_SPEC.md)
@@ -93,7 +95,8 @@ stays convection-only. `POST /thermodynamics/dimensionless/nusselt` returns
 and returns the rich pack with `allCorrelations`. The UI pack stays
 `POST /thermodynamics/dimensionless` (Re, Pr, Gr, Ra, Nu, h, optional
 `allCorrelations`). That pack also returns `transferSide`, an advisory
-`regimeHint`, ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
+`regimeHint` (including \(T_\mathrm{sat}\), CHF wall temperature,
+Leidenfrost, \(q_\mathrm{crit}\) and \(q_\mathrm{min}\)), ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
 `h_rad_W_m2K`, combined `h_W_m2K`, shares, and `meanBeamLength_m`, or
 `radiationSkippedReason`.
 
@@ -144,6 +147,9 @@ Water Auto of `stephan_abdelsalam` stays eq. (6). A non-water request without a 
 Printed calculated nucleate HTC used by the checkpoint tests is listed in
 [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
 Wall \(T_\mathrm{surface}\) must be above \(T_\mathrm{sat}\).
+When \(q=\alpha(T_\mathrm{surface}-T_\mathrm{sat})\) exceeds CHF, the pack keeps
+the nucleate \(h\) and sets `rangeValid` false. Pool boiling reports
+`regime: nucleate` and `isNatural: false`. Film boiling reports `regime: film`.
 See [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
 
 ### Film-boiling overrides
@@ -168,7 +174,10 @@ See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FI
 and Berenson \(q_\min\). See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
 
 The HTC calculator reports an advisory regime hint from medium, surface
-temperature, CHF and Leidenfrost. The user applies a regime; the calculator
+temperature, CHF and Leidenfrost. Leidenfrost comes from the gate in
+[`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md).
+Optional `surface` fields supply the cooling curve, contact, liquid kind and
+wall inputs that gate needs. The user applies a regime; the calculator
 does not change geometry by itself. CHF remains a separate tab. Solution
 `/htc` offers convection and nucleate only and returns the same hint.
 

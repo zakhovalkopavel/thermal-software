@@ -2,11 +2,11 @@
 
 > **Role:** Chooses the model for \(T_{\text{Leidenfrost}}\) from the liquid, its flow, and its subcooling. Parent: [HTC_01_CRITICAL_FLUX.md §4](HTC_01_CRITICAL_FLUX.md).
 >
-> **Status:** gate specified 2026-12-28, **not implemented**. The code uses only the water marker \(\Delta T_{e,D} \approx 120\,\text{K}\), for a warning.
+> **Status:** implemented 2026-12-28 in `LeidenfrostGateService`. The HTC regime hint calls that gate. Film-boiling \(\Delta T\) below \(120\,\text{K}\) still attaches the Incropera water warning.
 
 ## 1. Sources
 
-The sources below are not in `references.json` yet, except `Berenson1961`. Register them before coding.
+The sources below are registered in `references.json`.
 
 | Short name | Source |
 |---|---|
@@ -54,9 +54,9 @@ Apply the first row that matches.
 | 1 | A measured cooling curve exists for this liquid | Read film collapse from the curve | — |
 | 2 | Oil, polymer or other mixture, no curve | **No value**, message "measured curve required". Vegetable oils degrade instead of boiling (Simencio Otero 2018), so they have no \(T_{\text{sat}}\) for the formulas | — |
 | 3 | Salt solution, no curve | **No value**; no model above was tested on one. Additives raise the temperature (Carbajo 1985, p. 35) | — |
-| 4 | Cryogen in pipe flow, \(G > 0\) | De Salve–Panella | Warn for all except N₂ |
+| 4 | Cryogen in pipe flow, \(G > 0\) | De Salve–Panella is held; the row returns no value | The formula is coded for the later Figure 5 check |
 | 5 | Cryogen at rest | Kalinin 1975 | Warn for all except He, H₂, N₂, Ar, and for coated or oxidized walls |
-| 6 | Water below \(T_{\text{sat}}\), immersion quench | Carbajo: eq. (65) for stainless steel, eq. (66) for Zircaloy, eq. (55) as a range for \(\gamma = 1\) to \(10\) for other walls | Warn above 50 K subcooling on stainless steel, 80 K on copper, and at 1.5 MPa or more. For copper, warn that the data needed \(\gamma = 15\) to \(26\) |
+| 6 | Water below \(T_{\text{sat}}\), immersion quench | Carbajo: eq. (65) for stainless steel, eq. (66) for Zircaloy, eq. (55) for other walls when the caller supplies \(\gamma\) | Warn above 50 K subcooling on stainless steel, 80 K on copper, and at 1.5 MPa or more. For copper, warn that the data needed \(\gamma = 15\) to \(26\). Missing \(\gamma\) returns no value |
 | 7 | Any other pure liquid, including saturated water | Baumeister–Simon | Warn unless water, acetone, benzene or FC-72 |
 
 Rules for every row:
@@ -66,7 +66,7 @@ Rules for every row:
 - Cryogens are a named list (He, H₂, Ne, N₂, Ar, O₂, CH₄), not a temperature threshold.
 - Missing inputs give no value. Do not fall through to another model.
 
-Row 1 follows the oil rule in [QUENCH_ENGINE.md](../../plans/QUENCH_ENGINE.md). 24 curves for mineral, soybean and sunflower oil are stored in `shared/processed/heat-treatment/cooling-curves/`. Film-collapse temperatures have not been read from them yet.
+Row 1 follows the oil rule in [QUENCH_ENGINE.md](../../plans/QUENCH_ENGINE.md). 24 curves for mineral, soybean and sunflower oil are stored in `shared/processed/heat-treatment/cooling-curves/`. Each curve now has a film-collapse temperature or a recorded absence of a film minimum in `quenchant-model-parameters/brito_film_collapse.json`. A peak below \(1\,\mathrm{K/s}\) is treated as logger noise. A peak below half the main peak is not taken as the film-stage peak.
 
 ### Oils: published film-collapse temperatures
 
@@ -151,10 +151,12 @@ Carbajo's reprint of Baumeister–Simon (p. 37, eq. 23) has the exponent \(1/3\)
 | Groeneveld–Stewart 1982 | Recommended for water under pressure. Not in the Darr review and not in the gate | Carbajo 1985, p. 41 |
 | Subcooling | No effect on single water droplets at 10, 40 and 80 K subcooling. The strong effect in Carbajo applies to immersion only, so gate row 6 must not be used for droplets | Bernardin 1999; Carbajo 1985, p. 35 |
 
-## 6. Open before implementation
+## 6. Decisions and remaining checks
 
-- **De Salve–Panella:** a rough check for N₂ on stainless steel at 1 atm and \(G = 500\) gives about 80–90 K superheat. The review measured 30–50 K, at pressures of about 100–700 kPa. Holding \(G\) at Iloeje's upper limit of 136 gives about 49 K. That may be the cause, but it is not proven. Reproduce the review's Figure 5 before use.
-- **Carbajo:** a cold bath lies outside the stainless-steel data. At 20 °C, eq. (65) gives about 774 °C, but the data stop at 50 K subcooling (about 570 °C).
-- **Pressurised water:** decide whether Groeneveld–Stewart gets its own gate row.
-- **Oils:** apply the reading rule in section 3 to the 24 stored curves. They are sampled at 1 Hz, so short film stages may be missed.
-- **Wall inputs:** the gate needs \(k\), \(\rho\), \(c_p\) of the wall, and its atomic weight. The rule for an alloy's atomic weight is not defined.
+- **Pressurised water:** no Groeneveld–Stewart gate row. Saturated water stays Baumeister–Simon, with a warning above \(p/p_c=0.16\). Subcooled immersion stays Carbajo, with a warning at 1.5 MPa or more.
+- **Alloy atomic weight:** Baumeister–Simon uses \(A_t\) for a pure element or a caller-supplied value. An alloy without a supplied \(A_t\) returns no value.
+- **Mikheev Fig. 4-21 and Tolubinsky Fig. 126:** not digitised. Water has no Mikheev table value.
+- **De Salve–Panella:** still held until Figure 5 is reproduced. Gate row 4 returns no value.
+- **Carbajo:** a cold bath lies outside the stainless-steel data. The shortcut still returns a value and warns above 50 K subcooling.
+- **Oils:** the 24 curves have been read. A short film stage at 1 Hz can be missed, and those curves report no film stage.
+- **FC-72:** `perfluorohexane` has no sourced liquid surface tension, so Baumeister–Simon returns no value for that liquid.

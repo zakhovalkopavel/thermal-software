@@ -20,8 +20,13 @@ import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamic
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
 import { HtcRegimeHintService } from '../../../../src/modules/thermodynamics/services/htc-regime-hint.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { AqueousDiagramStore } from '../../../../src/modules/solutions/utils/aqueous-diagram-store';
 
 function buildHtc(): SolutionHtcService {
@@ -56,6 +61,20 @@ function buildHtc(): SolutionHtcService {
     new HtcRegimeHintService(
       new ChfService(
         new ChfFilmService(new CompoundFluidPropsService(new GasPropertiesService(), new TransportService())),
+      ),
+      new PoolBoilingRangeService(
+        new ChfService(
+          new ChfFilmService(new CompoundFluidPropsService(new GasPropertiesService(), new TransportService())),
+        ),
+        new PoolBoilingFilmService(
+          new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
+        ),
+      ),
+      new LeidenfrostGateService(
+        new LeidenfrostPropsService(
+          new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
+          new MetalThermalService(),
+        ),
       ),
     ),
   );

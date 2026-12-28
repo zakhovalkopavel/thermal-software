@@ -41,7 +41,7 @@ export class HtcBoilingTemperature {
     return Boolean(normalized && (LIQUID_FLUID.waterFluidKeys as readonly string[]).includes(normalized));
   }
 
-  private static catalogueId(dto: DimensionlessInputDto): string | undefined {
+  static catalogueId(dto: DimensionlessInputDto): string | undefined {
     if (dto.compoundId) return dto.compoundId;
     if (dto.phase === FluidPhase.Liquid) {
       return KnownFluids.liquidCatalogueId(dto.fluid, dto.compoundId);

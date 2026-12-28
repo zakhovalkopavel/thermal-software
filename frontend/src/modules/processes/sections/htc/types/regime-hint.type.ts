@@ -2,6 +2,7 @@ export type RegimeHint = {
   regime: 'condensation' | 'convection' | 'nucleate' | 'film' | null;
   boilingTemperature_K?: number;
   leidenfrostTemperature_K?: number;
+  criticalTemperature_K?: number;
   q_crit_W_m2?: number;
   q_min_W_m2?: number;
   missingBoundaries: string[];

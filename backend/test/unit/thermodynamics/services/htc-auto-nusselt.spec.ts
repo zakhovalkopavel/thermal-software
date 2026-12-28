@@ -11,6 +11,9 @@ import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
+import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
+import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { CorrelationName } from '../../../../src/modules/thermodynamics/enums/correlation-name.enum';
 import { BadRequestException } from '@nestjs/common';
@@ -32,11 +35,16 @@ describe('HTC Auto nusselt paths', () => {
       new FluidizedBedFilmService(compoundFluidProps),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    const poolRange = new PoolBoilingRangeService(
+      new ChfService(new ChfFilmService(compoundFluidProps)),
+      new PoolBoilingFilmService(compoundFluidProps),
+    );
     service = new DimensionlessCalculationService(
       numbers,
       props,
       fluidResolve,
-      new NusseltCompareService(numbers, props, fluidResolve),
+      new NusseltCompareService(numbers, props, fluidResolve, poolRange),
+      poolRange,
     );
   });
 

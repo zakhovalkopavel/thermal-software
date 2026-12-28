@@ -19,10 +19,15 @@ export const HTC_UI = {
   solutionSweepMinT_K: 274.15,
   /** Comparison slack on the liquid window [K]; covers 373.15 K versus water Tb at 1 atm. */
   liquidWindowSlack_K: 0.05,
+  /** Cap on 1-unit steps when an autoselect integer must stay inside a liquid window. */
+  autoselectSnapMaxSteps: 200,
   temperatureSweepDeltaT_K: 20,
   solutionSweepMassFrom: 0.02,
   solutionSweepMassToMax: 0.3,
   solutionSweepMassPad: 0.15,
   sweep: { minPoints: 2, maxPoints: 25, defaultFrom_m_s: 0.5, defaultTo_m_s: 20, defaultPoints: 20 },
   correlationTableMaxHeight: 360,
+  /** Medium-agnostic velocity wording for gas, mixture, liquid, and solution. */
+  flowVelocityLabel: 'Flow velocity',
+  flowVelocityChartTitle: 'Heat-transfer coefficient vs flow velocity',
 } as const;

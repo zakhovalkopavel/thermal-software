@@ -62,7 +62,9 @@ already measured.
 `meanIonicActivityCoefficient`, `boilingTemperature`,
 `freezeOutConcentration`, `saturationConcentration`, `boilingSaturation`,
 `density`, `viscosity`, `thermalConductivity`, `heatCapacity`,
-`surfaceTension`. Transport fields use the same ranked multi-model evaluation
+`surfaceTension`, `liquidTmin_K`, and `liquidTmax_K`. The last two are the
+homogeneous-liquid temperature span at the stated salt, mass fraction and
+pressure. Transport fields use the same ranked multi-model evaluation
 as the per-property routes. Activity and transport are evaluated only inside
 the homogeneous liquid window. `freezeOutConcentration` is the ice-limb limit;
 `saturationConcentration` is salt solubility. MgCl₂ freeze-out stays refused

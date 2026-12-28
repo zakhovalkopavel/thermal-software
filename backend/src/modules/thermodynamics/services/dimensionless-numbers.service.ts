@@ -144,7 +144,8 @@ export class DimensionlessNumbersService {
       )
       : 0;
 
-    const regime    = CorrelationValidity.resolveRegime(geometry, Re, Ra, params.forceRegime);
+    const regime    = this.boilingRegime(geometry)
+      ?? CorrelationValidity.resolveRegime(geometry, Re, Ra, params.forceRegime);
     const isNatural = regime === FlowRegime.NATURAL;
 
     let selectedCorr: CorrelationName;
@@ -216,6 +217,12 @@ export class DimensionlessNumbersService {
       warning: [mainResult.warning, geometryWarning].filter(Boolean).join('; ') || undefined,
       rangeValid: geometryWarning ? false : mainResult.rangeValid,
     };
+  }
+
+  private boilingRegime(geometry: FlowGeometry): FlowRegime | undefined {
+    if (BoilingGeometry.isPoolBoiling(geometry)) return FlowRegime.NUCLEATE;
+    if (BoilingGeometry.isFilmBoiling(geometry)) return FlowRegime.FILM;
+    return undefined;
   }
 
   /** Length that turns Nu into h. Concentric Nu is k_eff/k, so h refers to the inner surface. */

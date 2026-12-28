@@ -51,6 +51,11 @@ boiling (`pool_boiling`), film boiling (`film_boiling_*`), or condensation
 (`condensation_*`). The user can still change the regime. Solution `/htc`
 offers convection and nucleate only.
 
+The hint also lists the surface-temperature windows: convection at or below
+\(T_\mathrm{sat}\); developed nucleate boiling from \(T_\mathrm{sat}\) to the
+wall where Auto Rohsenow flux equals CHF; transition from that CHF wall to
+Leidenfrost; film boiling above Leidenfrost.
+
 ### 2.1. Critical Threshold Definitions
 
 | Boundary | Symbol | Source | Description |
@@ -106,7 +111,7 @@ $$T(\vec{x}, \tau)$$
 |---|---|
 | **[HTC_00_REGIMES_OVERVIEW.md](HTC_00_REGIMES_OVERVIEW.md)** | *(this file)* Orchestrator entry point, regime routing logic |
 | [HTC_01_CRITICAL_FLUX.md](HTC_01_CRITICAL_FLUX.md) | Critical Heat Flux (CHF) and Minimum Heat Flux (MHF): Zuber / Kutateladze saturated CHF, Kutateladze subcooling, Berenson q<sub>min</sub>, water Leidenfrost marker |
-| [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md) | Leidenfrost temperature: fluids each model was tested on, and the gate that picks the model (not implemented) |
+| [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md) | Leidenfrost temperature: fluids each model was tested on, and the gate that picks the model |
 | [HTC_02_FILM_BOILING.md](HTC_02_FILM_BOILING.md) | Film boiling regime: Bromley conductive film, radiation, Isachenko vertical \(c=0.943\) |
 | [HTC_03_NUCLEATE_BOILING.md](HTC_03_NUCLEATE_BOILING.md) | Nucleate boiling regime: Rohsenow and Tolubinsky–Kobasko; Labuntsov–Kutateladze slope \(\alpha \sim q^{2/3}\); Labuntsov \(\mathrm{Nu}_*\) (13.14) |
 | [HTC_03_ELECTROLYTE_POOL_BOILING.md](HTC_03_ELECTROLYTE_POOL_BOILING.md) | Optional Jamialahmadi 2004 electrolyte pool-boiling α; existence notes for the other boiling papers |

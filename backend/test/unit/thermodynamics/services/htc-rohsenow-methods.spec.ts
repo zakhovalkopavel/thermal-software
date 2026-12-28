@@ -12,6 +12,7 @@ import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
@@ -49,13 +50,18 @@ describe('HTC Rohsenow methods', () => {
       new FluidizedBedFilmService(compoundFluidProps),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    chf = new ChfService(new ChfFilmService(compoundFluidProps));
+    const poolRange = new PoolBoilingRangeService(
+      chf,
+      new PoolBoilingFilmService(compoundFluidProps),
+    );
     service = new DimensionlessCalculationService(
       numbers,
       props,
       fluidResolve,
-      new NusseltCompareService(numbers, props, fluidResolve),
+      new NusseltCompareService(numbers, props, fluidResolve, poolRange),
+      poolRange,
     );
-    chf = new ChfService(new ChfFilmService(compoundFluidProps));
   });
 
   it('computes water plate CHF with K = 0.149', () => {

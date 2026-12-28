@@ -39,8 +39,8 @@ describe('htc › switch-fluid-mode', () => {
     const draft = switchHtcFluidMode(HTC_DEFAULTS.draft, 'solution');
     expect(draft.fluidMode).toBe('solution');
     expect(draft.geometry).toBe('vertical_plate');
-    expect(draft.values.T_fluid_K).toBe(HTC_UI.solutionBath_K);
-    expect(draft.values.T_surface_K).toBe(HTC_UI.solutionSurface_K);
+    expect(draft.values.T_fluid_K).toBe(293);
+    expect(draft.values.T_surface_K).toBe(313);
     expect(draft.values.w_m_s).toBe(0);
   });
 });

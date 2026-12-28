@@ -9,7 +9,8 @@ describe('htc › regime-draft', () => {
     expect(draft.geometry).toBe('pool_boiling');
     expect(draft.fluidMode).toBe('liquid');
     expect(draft.liquidCompound?.id).toBe('water');
-    expect(draft.values.T_surface_K).toBeGreaterThan(draft.values.T_fluid_K!);
+    expect(draft.values.T_fluid_K).toBe(373);
+    expect(draft.values.T_surface_K).toBe(385);
     expect(draft.transferSide).toBe('external');
   });
 

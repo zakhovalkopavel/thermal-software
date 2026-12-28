@@ -371,4 +371,42 @@ export enum RefKey {
   BritoRamosResende2018 = 'BritoRamosResende2018',
   /** [182] Brito, Ramos & Resende — vegetable-oil quench cooling and residual stress (2019) (2019) */
   BritoRamosResende2019 = 'BritoRamosResende2019',
+  /** [183] Carbajo — A study on the rewetting temperature (1985) (1985) */
+  Carbajo1985 = 'Carbajo1985',
+  /** [184] Dhir — Minimum film boiling temperature as a criterion for molten metal–coolant interactions (1979) (1979) */
+  Dhir1979 = 'Dhir1979',
+  /** [185] Bernardin & Mudawar — The Leidenfrost point (1999) (1999) */
+  BernardinMudawar1999 = 'BernardinMudawar1999',
+  /** [186] Pron'ko & Bulanova — Thermodynamic crisis of film boiling (1978) (1978) */
+  PronkoBulanova1978 = 'PronkoBulanova1978',
+  /** [187] Olek, Zvirin & Elias — T_MFB comparison table (1991) (1991) */
+  OlekZvirinElias1991 = 'OlekZvirinElias1991',
+  /** [188] Simencio Otero et al. — vegetable and petroleum oil quench cooling (2018) (2018) */
+  SimencioOtero2018 = 'SimencioOtero2018',
+  /** [189] Simêncio et al. — soybean, palm and petroleum oil cooling (2016) (2016) */
+  Simencio2016 = 'Simencio2016',
+  /** [190] Kanamori & Ju — quenching-oil disk probe (2020) (2020) */
+  KanamoriJu2020 = 'KanamoriJu2020',
+  /** [191] Ma, Varde & Takahashi — mineral oil T-7-A quench (2003) (2003) */
+  MaVardeTakahashi2003 = 'MaVardeTakahashi2003',
+  /** [192] Yao & Henry — minimum film boiling temperature (1978) (1978) */
+  YaoHenry1978 = 'YaoHenry1978',
+  /** [193] Kobasko, Aronov & Powell — CHF and steel-part distortion (2010) (2010) */
+  KobaskoAronovPowell2010 = 'KobaskoAronovPowell2010',
+  /** [194] Kobasko, de Souza & Canale — vegetable oil quenchants (2010) (2010) */
+  KobaskoDeSouzaCanale2010 = 'KobaskoDeSouzaCanale2010',
+  /** [195] Ramilison & Lienhard — transition boiling and the film-transition regime (1987) (1987) */
+  RamilisonLienhard1987 = 'RamilisonLienhard1987',
+  /** [196] Hesse — nucleate, maximum and transition boiling of refrigerants (1973) (1973) */
+  Hesse1973 = 'Hesse1973',
+  /** [197] Plummer, Iloeje & Griffith — post-CHF forced convection (1973) (1973) */
+  PlummerIloejeGriffith1973 = 'PlummerIloejeGriffith1973',
+  /** [198] Bui & Dhir — transition boiling on a vertical surface (1985) (1985) */
+  BuiDhir1985 = 'BuiDhir1985',
+  /** [199] Ahmad, Meyer, Hartwig & Mudawar — cryogen minimum heat flux (2024) (2024) */
+  AhmadMeyerHartwigMudawar2024 = 'AhmadMeyerHartwigMudawar2024',
+  /** [200] Darr, Dong, Glikin, Hartwig & Chung — LN2 rewet correlations (2019) (2019) */
+  DarrDongGlikinHartwigChung2019 = 'DarrDongGlikinHartwigChung2019',
+  /** [201] Baumeister & Simon — Leidenfrost temperature (1973) (1973) */
+  BaumeisterSimon1973 = 'BaumeisterSimon1973',
 }

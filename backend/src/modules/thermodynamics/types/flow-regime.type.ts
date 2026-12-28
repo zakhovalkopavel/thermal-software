@@ -9,4 +9,6 @@ export enum FlowRegime {
   TRANSITIONAL = 'transitional',
   NATURAL      = 'natural',
   MIXED        = 'mixed',
+  NUCLEATE     = 'nucleate',
+  FILM         = 'film',
 }

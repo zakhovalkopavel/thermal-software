@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
@@ -70,6 +71,23 @@ describe('FluidResolveService', () => {
     expect(service.scalars({ fluid: 'air' })).toBeNull();
     expect(service.rich({ fluid: 'unobtainium', T_fluid_K: 300 })).toBeNull();
     expect(service.scalars({ compoundId: 'not-a-compound', T_fluid_K: 300 })).toBeNull();
+  });
+
+  it('refuses liquid water outside the liquid window', () => {
+    expect(() =>
+      service.scalars({
+        compoundId: 'water',
+        phase: FluidPhase.Liquid,
+        T_fluid_K: 250,
+      }),
+    ).toThrow(BadRequestException);
+    expect(() =>
+      service.scalars({
+        compoundId: 'water',
+        phase: FluidPhase.Liquid,
+        T_fluid_K: 400,
+      }),
+    ).toThrow(/not liquid/);
   });
 
   it('rejects liquid gas_mix', () => {

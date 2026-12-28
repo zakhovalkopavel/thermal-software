@@ -1,10 +1,9 @@
 # Plan: Leidenfrost data and the film-collapse gate
 
-Status: 🔵 planned · Uses the boiling OCR reports in
+Status: ✅ implemented · Uses the boiling OCR reports in
 `tmp/reports/htc/boiling-triage-2026/` and the gate already written in
 [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md).
-Nothing in this plan is implemented. Do the steps in §8 only after this plan
-is reviewed.
+L1 review is recorded in §2.
 
 ## 1. Goal
 
@@ -12,9 +11,8 @@ Store the printed film-collapse, oil, and boiling-curve numbers that the OCR
 pass confirmed. Then implement the gate that returns \(T_{\text{Leidenfrost}}\)
 for a named liquid, or says that no value is available.
 
-The HTC regime hint today uses only the water marker
-\(\Delta T_{e,D} \approx 120\,\text{K}\) near 1 atm. Other fluids leave
-nucleate versus film unnamed.
+The HTC regime hint now calls the gate. The Incropera marker
+\(\Delta T_{e,D} \approx 120\,\text{K}\) stays a water film-boiling warning.
 
 ## 2. Decisions this plan keeps
 
@@ -32,11 +30,11 @@ nucleate versus film unnamed.
 | Figure reads | A plot is stored only with `confidence: figure-read`. Chandra tables invented from a plot are not stored |
 | Missing inputs | No value, and no fall-through to another model |
 
-Open until review:
+Review decisions (2026-12-28):
 
-- Whether pressurised water gets a Groeneveld–Stewart row. Carbajo prints 289 °C at 0.101 MPa and \(x=0\), and says the value may be high because of flow.
-- The atomic weight to use for an alloy in Baumeister–Simon.
-- Whether Mikheev Fig. 4-21 and Tolubinsky Fig. 126 are digitised for water. Until then water has no Mikheev table value.
+- Pressurised water does not get a Groeneveld–Stewart gate row. The seven rows stay. The original 1983 paper is not in the source pool. The reprint ignores the wall, prints 289 °C at 0.101 MPa and \(x=0\), and Carbajo says that value may be high because of flow. Quality \(x\) is not an HTC input. Saturated water stays Baumeister–Simon, with a warning above \(p/p_c=0.16\). Subcooled immersion stays Carbajo, with a warning at 1.5 MPa or more. Groeneveld–Stewart stays a later check.
+- Baumeister–Simon uses \(A_t\) only for a pure element, or for a caller-supplied atomic weight. No alloy rule is invented. An alloy without a supplied \(A_t\) returns no value. Carbajo stainless-steel and Zircaloy shortcuts do not need \(A_t\).
+- Mikheev Fig. 4-21 and Tolubinsky Fig. 126 stay undigitised. Water has no Mikheev table value. Digitising those plots is a later figure-read set.
 
 ## 3. What can be stored as data
 
@@ -50,8 +48,8 @@ sit on the table, not on every point.
 | Olek Table 1 | 17 liquids, calculated and measured \(T_{\text{MFB}}\) | Olek 1991, page 2. Boyd holds the same table | First estimate only. Cite Olek for Freon-114 361.1 K, and record that Hesse does not print that temperature |
 | Oil cooling parameters | \(T_{A\text{-}B}\), times, cooling rates, peak flux | Simencio Otero 2018 Tables 3–4; Simêncio 2016 Table 5; Kobasko 2010 Table 3 | Oil choice. Centre temperature, named as such |
 | Oil viscosity | \(\nu\) at the printed temperatures | The same three papers, plus Kanamori Table 2 | Input for a later oil HTC. Do not use Kanamori's specific-heat column: the printed unit is wrong |
-| Oil HTC at two temperatures | \(h\) at 700 °C and 450 °C | Kobasko 2010 Table 3 | First rows for `htc-profiles/`, which is empty |
-| Salt CHF | 12 % NaCl 12, 12 % NaOH 16.5, 12 % CaCl₂ 16 MW/m² | Kobasko, Aronov, Powell Table 4 | Add to `q_cr1_concentration`. The paper prints no measurement method and no year |
+| Oil HTC at two temperatures | \(h\) at 700 °C and 450 °C | Kobasko 2010 Table 3 | Store with the oil cooling parameters. Two printed points are not a `quench-htc-profile` (that format needs a series, fit residual, and source curve) |
+| Salt CHF | 12 % NaCl 12, 12 % NaOH 16.5, 12 % CaCl₂ 16 MW/m² | Kobasko, Aronov, Powell Table 4 | New file `q_cr1_printed_mass_percent`. Do not mix with the digitised density rows in `q_cr1_concentration`. The paper prints no measurement method and no year |
 | Limiting superheat | Mikheev Table 4-3, eight organic liquids, 1 atm | `Mikheev1977` p. 136 | Check of \(\Delta t_{\text{кр2}}=c\Delta t_{\text{п}}\). These are \(t_{\text{п}}\), not collapse temperatures |
 | Water droplet temperatures | \(\approx 440\) K and \(\approx 500\) K, volume \(0.0465\) cm³ | `KutateladzeNakoryakov1984` printed pp. 279–280 | Droplet check only |
 | Inception superheat | \(\Delta T_{\text{кр3}}\) for benzene, potassium, caesium, ethanol | `Kutateladze1979` Table 22.3 and `KutateladzeNakoryakov1984` Table 15.1 | Separate limit. Not the immersion rewet temperature |
@@ -129,7 +127,7 @@ Same change as the code:
 | Carbajo at a cold bath | Eq. (65) at 20 °C is outside the stainless data, which stop at 50 K subcooling. Warn and keep the limit |
 | De Salve–Panella flow term | Reproduce the review figure before the pipe-flow row returns a value |
 | Brito curves at 1 Hz | A short film stage may be missed. Report no film stage rather than a guessed temperature |
-| Alloy atomic weight | Baumeister–Simon returns no value for an alloy until the rule is chosen |
+| Alloy atomic weight | Baumeister–Simon returns no value for an alloy unless the caller supplies \(A_t\) |
 | File length | New gate logic goes in a new service |
 
 ## 8. Work breakdown

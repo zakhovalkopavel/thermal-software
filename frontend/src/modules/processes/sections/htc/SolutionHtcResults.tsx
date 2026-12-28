@@ -5,7 +5,7 @@ import type { ResultTableColumn } from '@/shared/ui/calc';
 import { htcApi } from './api/htc.api';
 import { SolutionHtcChart } from './charts/SolutionHtcChart';
 import { HTC_UI } from './constants/htc-ui.constants';
-import { formatHtcTemperature } from './mappers/format-htc-temperature.mapper';
+import { HtcRegimeHintAlert } from './HtcRegimeHintAlert';
 import type { HtcUnits } from './types/htc-units.type';
 import type { SolutionHtcPoint } from './types/solution-htc-point.type';
 import type { SolutionHtcRequest } from './types/solution-htc-request.type';
@@ -77,16 +77,11 @@ export function SolutionHtcResults({
   return (
     <Stack spacing={2}>
       {result.regimeHint && (
-        <Alert severity="info">
-          Probable regime: {result.regimeHint.regime ?? 'undetermined'}
-          {result.regimeHint.boilingTemperature_K !== undefined
-            ? ` · T_sat ${formatHtcTemperature(result.regimeHint.boilingTemperature_K, units.temperature)}`
-            : ''}
-          {result.regimeHint.missingBoundaries.length > 0
-            ? ` · ${result.regimeHint.missingBoundaries.join(' ')}`
-            : '.'}
-          Solution HTC offers convection and nucleate only. The form regime follows this prediction until you change it.
-        </Alert>
+        <HtcRegimeHintAlert
+          hint={result.regimeHint}
+          units={units}
+          solutionNote="Solution HTC offers convection and nucleate only."
+        />
       )}
       {result.primary.flag === 'refused' && (
         <Alert severity="warning">{result.primary.message ?? 'Solution HTC refused'}</Alert>

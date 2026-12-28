@@ -46,11 +46,14 @@ export class SolutionPropertyService {
       ? undefined
       : this.refused(window.reason ?? 'Outside the homogeneous liquid window');
     const preferMeasured = query.preferMeasured !== false;
+    const span = this.sle.liquidSpan(solute, massFraction, pressurePa);
     return {
       solute,
       massFraction,
       temperatureK,
       pressurePa,
+      liquidTmin_K: span.Tmin_K,
+      liquidTmax_K: span.Tmax_K,
       waterActivity: outside ?? SolutionMeasurements.complete(
         'waterActivity',
         query,

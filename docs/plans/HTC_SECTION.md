@@ -51,10 +51,17 @@ temperature history, or quench stitching of boundary conditions.
 
 Pressure stays an optional medium field, default `STANDARD_CONDITIONS`.
 Switching from a named gas or a gas mixture to a liquid drops the gas
-temperatures. After a liquid is chosen, convection \(T\) and \(T_s\) come from
-that compound’s liquid window at the stated pressure: \(293.15\,\mathrm{K}\)
-when that point lies inside the window, otherwise the window midpoint.
-Changing the selected liquid writes that new compound’s window temperatures.
+temperatures. After a liquid or a solution is chosen, the medium temperature
+is kept when it already lies inside that medium’s liquid window at the stated
+pressure. Otherwise the form writes a preset: \(20\,^\circ\mathrm{C}\)
+(\(293\,\mathrm{K}\) when the form is in kelvin) when that point lies inside
+the window, otherwise the window midpoint for convection. Every autoselected
+temperature is an integer in the selected K or °C unit, and a window-edge
+preset stays inside the liquid range. Pool and film boiling clamp a bath
+above \(T_b(P)\) to the liquid ceiling.
+Changing the selected liquid, salt, or regime repeats that check. After the
+user edits \(T\) or \(P\), a state outside the liquid window is an error and is
+not auto-corrected.
 
 ## 4. Regime hint
 
@@ -86,12 +93,25 @@ pressure:
 | Surface state | Regime |
 |---|---|
 | \(T_s\) below boiling onset | convection |
-| from onset superheat up to the Leidenfrost point | nucleate boiling |
+| from onset superheat while Auto nucleate flux stays at or below CHF | nucleate boiling |
+| Auto nucleate flux above CHF and \(T_s\) at or below Leidenfrost | unnamed; transition toward Leidenfrost |
 | above Leidenfrost | film boiling |
 
+The calculator shows those surface-temperature windows as a table: regime
+and surface-temperature window. Developed nucleate boiling runs from
+\(T_\mathrm{sat}\) to the wall temperature where Auto Rohsenow flux equals
+CHF. Transition runs from that CHF wall to Leidenfrost. Film boiling starts
+above Leidenfrost. The same hint also shows \(q_\mathrm{crit}\) and
+\(q_\mathrm{min}\) under the table. Visible \(T_\mathrm{sat}\) uses a
+subscript.
+
 Leidenfrost is the film-collapse / MHF temperature, not the CHF temperature.
-CHF is the peak-flux point inside the nucleate branch. The hint reports both
-boundaries when the endpoint can compute them. If CHF or Leidenfrost cannot be
+CHF is the peak-flux point of the nucleate branch. The hint compares Auto
+Rohsenow \(q=\alpha\Delta T_\mathrm{sat}\) with `ChfService` at the same
+pressure and subcooling. A 181 °C wall in a 20 °C water bath is past that
+CHF point, so the hint does not name nucleate. If the user still selects
+`pool_boiling`, the pack keeps the nucleate numbers and sets `rangeValid`
+false with a CHF warning. If CHF or Leidenfrost cannot be
 evaluated, the hint says so and does not guess a regime from temperature alone.
 
 ### 4.4 Salt solutions and film-boiling suppression
@@ -119,7 +139,7 @@ When several algorithms apply to the same shape and conditions:
 
 | Control | Behaviour |
 |---|---|
-| Ranked list | Form-selected key or Auto first, then keys inside the printed Re / Pr / Ra range with the best fluid match first, then keys outside that range |
+| Ranked list | Form-selected key or Auto first, then keys inside the printed Re / Pr / Ra range with the best fluid match first, then keys outside that range. The list shows Auto or the selected key first; keys selected to compare stay visible; the rest collapse |
 | Preferred | User picks one key; Auto uses the top-ranked valid key |
 | Compare | User selects several keys, or all applicable keys; results show \(h\) side by side |
 
@@ -158,14 +178,19 @@ not to this HTC coefficient split.
 ## 7. Outputs
 
 - Primary \(h\) (and \(h_\mathrm{conv}\), \(h_\mathrm{rad}\) for radiating gas)
-- Regime hint and the boundaries used
+- Regime hint and the boundaries used, as a surface-temperature table, with
+  \(T_\mathrm{sat}\) subscripted
 - Geometry, internal/external, characteristic length
-- Ranked correlation list, the key used, validity warnings
+- Ranked correlation list: Auto or the selected key visible, keys selected to
+  compare visible, remaining ranks collapsed; the key used, validity warnings
 - Comparison table when requested
-- Existing charts: \(h\) versus velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\)
+- Convection charts: \(h\) versus flow velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\). The \(h\) axis is labelled Flow velocity for gas, mixture, and liquid
+- Pool and film boiling charts: \(h\) versus medium temperature. Velocity
+  sweeps and \(\mathrm{Nu}\) versus \(\mathrm{Re}\) stay off those regimes
 - Form, result, and plot temperatures follow the selected K or °C unit. A K↔°C
   switch rounds form temperatures to integers in the target unit; °C results and
-  plots also show integer °C
+  plots also show integer °C. Autoselected form temperatures are integers in
+  the selected unit
 - Pool and film boiling evaluate saturation properties at the pressure boiling
   point unless \(T_\mathrm{sat}\) is overridden. The bath temperature may stay
   below that boiling point

@@ -10,6 +10,16 @@ $$T_s \le T_{\text{Leidenfrost}}$$
 
 $$q > q_{\text{CHF2}}$$
 
+The HTC calculator names nucleate boiling only while the Auto Rohsenow flux
+\(q=\alpha\Delta T_\mathrm{sat}\) stays at or below the critical heat flux.
+A water wall at 181 °C in a 20 °C bath is past that CHF point: Rohsenow still
+evaluates, and the pack sets `rangeValid` false.
+
+Developed nucleate boiling on the calculator is that same Auto Rohsenow
+branch: wall temperature from \(T_\mathrm{sat}\) up to the CHF wall, where
+\(q=q_\mathrm{crit}\). Rohsenow \(q \propto \Delta T^{3}\) inverts that
+ceiling as \(\Delta T_\mathrm{CHF}=\Delta T\,(q_\mathrm{crit}/q)^{1/3}\).
+
 ---
 
 ## 1. Purpose & Scope

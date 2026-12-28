@@ -37,7 +37,7 @@ export function HtcFluidSection({
         value={draft.fluidMode}
         onChange={(_, mode: FluidMode | null) => {
           if (!mode) return;
-          onDraft(switchHtcFluidMode(draft, mode));
+          onDraft(switchHtcFluidMode(draft, mode, units.temperature));
         }}
       >
         <ToggleButton value="named">Single gas</ToggleButton>

@@ -7,7 +7,7 @@ import type { ChfInput } from './types/chf-input.type';
 import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.constants';
 
 const FIELDS = [
-  { key: 'T_sat_K', label: 'T_sat', unit: 'K', min: 1, required: true },
+  { key: 'T_sat_K', label: 'Tₛₐₜ', unit: 'K', min: 1, required: true },
   { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1 },
   { key: 'deltaT_sub_K', label: 'ΔT_sub', unit: 'K', min: 0 },
   { key: 'length_m', label: 'Radius / plate side', unit: 'm', min: 0, helperText: 'Required for a horizontal cylinder' },
@@ -16,7 +16,7 @@ const FIELDS = [
 export function ChfCalculator() {
   const [geometry, setGeometry] = useState<ChfInput['geometry']>('large_plate');
   const [values, setValues] = useState<Record<string, number | null>>({
-    T_sat_K: 373.15,
+    T_sat_K: 373,
     P_Pa: 101325,
     deltaT_sub_K: 0,
     length_m: null,

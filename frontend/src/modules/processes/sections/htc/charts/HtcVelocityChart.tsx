@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { XYLineChart } from '@/shared/ui/charts';
 import type { ChartAxis, XYLineChartProps, XYSeries } from '@/shared/ui/charts';
+import { HTC_UI } from '../constants/htc-ui.constants';
 import { toReLimitPlotLines } from '../mappers/re-limit-plot-lines.mapper';
 import { toVelocitySweepSeries } from '../mappers/velocity-sweep-series.mapper';
 import type { HtcVelocityChartProps } from '../types/htc-velocity-chart-props.type';
 
-const X_AXIS: XYLineChartProps['xAxis'] = { title: 'Gas velocity w', unit: 'm/s' };
+const X_AXIS: XYLineChartProps['xAxis'] = { title: HTC_UI.flowVelocityLabel, unit: 'm/s' };
 const Y_AXES: ChartAxis[] = [
   { title: 'h', unit: 'W/(m²·K)' },
   { title: 'Re', type: 'logarithmic', opposite: true },
@@ -23,7 +24,7 @@ export function HtcVelocityChart({ points, correlation }: HtcVelocityChartProps)
 
   return (
     <XYLineChart
-      title="Heat-transfer coefficient vs velocity"
+      title={HTC_UI.flowVelocityChartTitle}
       caption={
         correlation?.Re
           ? `Vertical lines: velocities at the Re bounds of ${correlation.name}.`

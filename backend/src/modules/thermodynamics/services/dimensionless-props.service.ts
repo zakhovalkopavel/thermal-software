@@ -64,7 +64,9 @@ export class DimensionlessPropsService {
     const filmBoiling = isFilmBoil ? this.filmBoilingFilm.resolve(dto) : undefined;
     const flowBoiling = isFlowBoil ? this.flowBoilingFilm.resolve(dto) : undefined;
     const fluidizedBed = isFluidized ? this.fluidizedBedFilm.resolve(dto) : undefined;
-    const fluid = (film || poolBoiling || filmBoiling || flowBoiling) ? null : resolveFluid({
+    const resolveAvailable = (input: FlatFluidInput): FluidTransportScalars | null =>
+      this.resolveAvailable(resolveFluid, input);
+    const fluid = (film || poolBoiling || filmBoiling || flowBoiling) ? null : resolveAvailable({
       fluid: dto.fluid,
       compoundId: dto.compoundId,
       composition: dto.composition,
@@ -120,14 +122,14 @@ export class DimensionlessPropsService {
       const buoyancyDriven = regime === FlowRegime.NATURAL || regime === FlowRegime.MIXED;
       Gr = this.grashof(
         { ...dto, T_fluid_K: T, P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA },
-        Ts, T, L, nu_f, dto.g_m_s2, buoyancyDriven, resolveFluid,
+        Ts, T, L, nu_f, dto.g_m_s2, buoyancyDriven, resolveAvailable,
       );
       Ra = Gr * Pr;
     }
 
     const wall = Ts !== undefined && fluid && !isCondensation && !isPool && !isFilmBoil
       && !isFlowBoil && !isFluidized
-      ? resolveFluid({
+      ? resolveAvailable({
         fluid: dto.fluid,
         compoundId: dto.compoundId,
         composition: dto.composition,
@@ -175,12 +177,23 @@ export class DimensionlessPropsService {
     if (beta !== undefined) {
       return this.numbers.grashofFromBeta(T_hot_K, T_cold_K, L, nu, beta, g);
     }
-    if (buoyancyDriven) {
-      throw new BadRequestException(
-        'Liquid density does not give a volumetric expansion coefficient at the film temperature.',
-      );
-    }
     return 0;
+  }
+
+  /**
+   * Wall and film-temperature property calls may sit outside the liquid window.
+   * The bath check already refused a liquid `(T_fluid, P)` outside that window.
+   */
+  private resolveAvailable(
+    resolveFluid: (input: FlatFluidInput) => FluidTransportScalars | null,
+    input: FlatFluidInput,
+  ): FluidTransportScalars | null {
+    try {
+      return resolveFluid(input);
+    } catch (error) {
+      if (error instanceof BadRequestException) return null;
+      throw error;
+    }
   }
 
   private liquidBeta(

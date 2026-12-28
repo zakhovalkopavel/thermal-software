@@ -18,8 +18,9 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `FlowGeometry.CONDENSATION_FINNED_TUBE` | Needs `a`, `e`, `p`, `c` |
 | `GeometryListEntryDto.transferSide` | `internal` or `external` on `GET /geometry/list` |
 | `DimensionlessInputDto.transferSide` / `compareKeys` | Side filter (400 on mismatch); selected comparison keys |
-| `HtcSurfaceInputDto` | Nested `surface`: material id/kind or scalar \(\varepsilon\) |
+| `HtcSurfaceInputDto` | Nested `surface`: material id/kind, scalar \(\varepsilon\), and optional Leidenfrost gate inputs |
 | `GasRadiationInputDto` | Nested `gasRadiation` enclosure for external gas \(L\) |
-| `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime and ranked correlation row |
+| `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime, boiling-curve windows (`criticalTemperature_K`), and ranked correlation row |
 | `DimensionlessResultDto` HTC pack fields | `regimeHint`, `correlations`, radiation split |
+| `FlowRegime.NUCLEATE` / `FlowRegime.FILM` | Pool and film boiling packs; `isNatural` is false |
 | `SolutionHtcResultDto.regimeHint` | Same hint on `POST /solutions/htc` |

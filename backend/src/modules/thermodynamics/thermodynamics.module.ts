@@ -32,6 +32,9 @@ import { HtcRegimeHintService } from './services/htc-regime-hint.service';
 import { HtcCorrelationRankService } from './services/htc-correlation-rank.service';
 import { HtcGasRadiationService } from './services/htc-gas-radiation.service';
 import { HtcSectionService } from './services/htc-section.service';
+import { PoolBoilingRangeService } from './services/pool-boiling-range.service';
+import { LeidenfrostPropsService } from './services/leidenfrost-props.service';
+import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
 
 @Module({
   imports: [MetalsModule, RefractoryModule],
@@ -62,6 +65,9 @@ import { HtcSectionService } from './services/htc-section.service';
     HtcCorrelationRankService,
     HtcGasRadiationService,
     HtcSectionService,
+    PoolBoilingRangeService,
+    LeidenfrostPropsService,
+    LeidenfrostGateService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,

@@ -7,11 +7,24 @@ import { TransportService } from '../../../../src/modules/thermodynamics/service
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
 import { HtcRegimeHintService } from '../../../../src/modules/thermodynamics/services/htc-regime-hint.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
+import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { DimensionlessInputDto } from '../../../../src/modules/thermodynamics/dto/dimensionless/dimensionless-input.dto';
+import { LeidenfrostLiquidKind } from '../../../../src/modules/thermodynamics/enums/leidenfrost-liquid-kind.enum';
+import { LeidenfrostWallClass } from '../../../../src/modules/thermodynamics/enums/leidenfrost-wall-class.enum';
 
 function hintService(): HtcRegimeHintService {
   const props = new CompoundFluidPropsService(new GasPropertiesService(), new TransportService());
-  return new HtcRegimeHintService(new ChfService(new ChfFilmService(props)));
+  const chf = new ChfService(new ChfFilmService(props));
+  const gate = new LeidenfrostGateService(new LeidenfrostPropsService(props, new MetalThermalService()));
+  return new HtcRegimeHintService(
+    chf,
+    new PoolBoilingRangeService(chf, new PoolBoilingFilmService(props)),
+    gate,
+  );
 }
 
 const water = (extra: Partial<DimensionlessInputDto>): DimensionlessInputDto => ({
@@ -43,15 +56,67 @@ describe('HtcRegimeHintService', () => {
   });
 
   it('names water nucleate boiling between onset and Leidenfrost at 1 atm', () => {
-    const hint = hintService().forFluid(water({ T_surface_K: 385 }));
+    const hint = hintService().forFluid(water({
+      T_surface_K: 385,
+      surface: { wallCompoundId: 'aluminum' },
+    }));
     expect(hint.regime).toBe(HtcHintRegime.Nucleate);
-    expect(hint.leidenfrostTemperature_K).toBeGreaterThan(480);
+    expect(hint.leidenfrostTemperature_K).toBeGreaterThan(385);
+    expect(hint.q_crit_W_m2).toBeGreaterThan(0);
+    expect(hint.criticalTemperature_K).toBeGreaterThan(385);
+    expect(hint.criticalTemperature_K).toBeLessThan(hint.leidenfrostTemperature_K!);
+  });
+
+  it('leaves water unnamed when the nucleate flux is past CHF and below Leidenfrost', () => {
+    const hint = hintService().forFluid(water({
+      T_fluid_K: 293.15,
+      T_surface_K: 454.15,
+      surface: { wallClass: LeidenfrostWallClass.Stainless },
+    }));
+    expect(hint.regime).toBeNull();
+    expect(hint.notes.join(' ')).toMatch(/critical heat flux/i);
     expect(hint.q_crit_W_m2).toBeGreaterThan(0);
   });
 
-  it('names water film boiling above the 1 atm Leidenfrost marker', () => {
-    const hint = hintService().forFluid(water({ T_surface_K: 520 }));
+  it('names water film boiling above the Leidenfrost temperature', () => {
+    const hint = hintService().forFluid(water({
+      T_surface_K: 520,
+      surface: { wallCompoundId: 'aluminum' },
+    }));
     expect(hint.regime).toBe(HtcHintRegime.Film);
+  });
+
+  it('leaves oil unnamed when no cooling curve is supplied', () => {
+    const hint = hintService().forFluid(water({
+      T_surface_K: 400,
+      surface: { liquidKind: LeidenfrostLiquidKind.Oil },
+    }));
+    expect(hint.regime).toBeNull();
+    expect(hint.notes.join(' ')).toMatch(/Measured curve required/i);
+  });
+
+  it('leaves a salt solution unnamed for Leidenfrost', () => {
+    const hint = hintService().forFluid(water({
+      T_surface_K: 400,
+      surface: { liquidKind: LeidenfrostLiquidKind.Salt },
+    }));
+    expect(hint.regime).toBeNull();
+    expect(hint.notes.join(' ')).toMatch(/salt solution/i);
+  });
+
+  it('names acetone nucleate boiling when wall properties are supplied', () => {
+    const hint = hintService().forFluid({
+      geometry: FlowGeometry.VERTICAL_PLATE,
+      dimensions: { b: 0.4 },
+      compoundId: 'acetone',
+      phase: FluidPhase.Liquid,
+      T_fluid_K: 329.15,
+      T_surface_K: 340,
+      P_Pa: 101325,
+      surface: { wallCompoundId: 'aluminum' },
+    } as DimensionlessInputDto);
+    expect(hint.leidenfrostTemperature_K).toBeGreaterThan(340);
+    expect(hint.regime).toBe(HtcHintRegime.Nucleate);
   });
 
   it('does not name nucleate versus film when Leidenfrost is unavailable', () => {

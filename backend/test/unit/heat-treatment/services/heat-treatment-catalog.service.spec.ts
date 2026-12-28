@@ -70,6 +70,29 @@ describe('HeatTreatmentCatalogService', () => {
     expect(row?.density).toBe(1147.8);
   });
 
+  it('validates the stored Leidenfrost oil and salt parameter files', () => {
+    const ids = [
+      'brito_film_collapse',
+      'q_cr1_printed_mass_percent',
+      'kobasko_2010_oil_cooling',
+      'kobasko_2010_oil_viscosity',
+      'simencio_2016_oil_cooling',
+      'simencio_2016_oil_viscosity',
+      'simencio_otero_2018_oil_cooling',
+      'simencio_otero_2018_oil_viscosity',
+      'simencio_otero_2018_oil_peak_flux',
+    ];
+    for (const id of ids) {
+      expect(service.getValidatedRecord(HeatTreatmentDatasetKind.QuenchantModelParameter, id)).toBeDefined();
+    }
+    const collapse = service.getValidatedRecord(
+      HeatTreatmentDatasetKind.QuenchantModelParameter,
+      'brito_film_collapse',
+    ) as { rows: unknown[]; basis: { ref: string } };
+    expect(collapse.rows).toHaveLength(24);
+    expect(collapse.basis.ref).toBe('BritoRamosResende2018');
+  });
+
   it('returns undefined for a missing record id', () => {
     expect(
       service.getValidatedRecord(HeatTreatmentDatasetKind.QuenchCoolingCurve, 'missing'),

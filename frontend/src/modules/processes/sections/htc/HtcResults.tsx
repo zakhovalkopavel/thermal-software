@@ -2,19 +2,27 @@ import { useMemo, useState } from 'react';
 import { Alert, Box, Chip, Grid, Stack, Typography } from '@mui/material';
 import { ResultCard, ResultTable } from '@/shared/ui/calc';
 import type { ResultTableColumn } from '@/shared/ui/calc';
+import { HtcTemperatureChart } from './charts/HtcTemperatureChart';
 import { HtcVelocityChart } from './charts/HtcVelocityChart';
 import { NusseltReynoldsChart } from './charts/NusseltReynoldsChart';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
+import { HtcRankedCorrelations } from './HtcRankedCorrelations';
+import { HtcRegimeHintAlert } from './HtcRegimeHintAlert';
+import { HtcTemperatureSweepPanel } from './HtcTemperatureSweepPanel';
 import { HtcVelocitySweepPanel } from './HtcVelocitySweepPanel';
+import { useTemperatureSweep } from './hooks/useTemperatureSweep';
 import { useVelocitySweep } from './hooks/useVelocitySweep';
+import { defaultHtcTemperatureSweep } from './mappers/default-htc-temperature-sweep.mapper';
+import { htcUsesTemperatureSweep } from './mappers/htc-boiling-plots.mapper';
 import { toCorrelationRows } from './mappers/correlation-rows.mapper';
 import { toCorrelationWarnings } from './mappers/correlation-warnings.mapper';
-import { formatHtcTemperature } from './mappers/format-htc-temperature.mapper';
+import { toTemperatureGrid } from './mappers/temperature-grid.mapper';
 import { toVelocityGrid } from './mappers/velocity-grid.mapper';
 import type { CorrelationRow } from './types/correlation-row.type';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
 import type { HtcResultsProps } from './types/htc-results-props.type';
+import type { TemperatureSweepDraft } from './types/temperature-sweep-draft.type';
 import type { VelocitySweepDraft } from './types/velocity-sweep-draft.type';
 
 const CORRELATION_COLUMNS: ResultTableColumn<CorrelationRow>[] = [
@@ -30,7 +38,8 @@ const CORRELATION_COLUMNS: ResultTableColumn<CorrelationRow>[] = [
   { key: 'warning', label: 'Warning', align: 'left' },
 ];
 
-export function HtcResults({ input, result, correlations, units }: HtcResultsProps) {
+export function HtcResults({ input, result, correlations, units, liquidWindow = null }: HtcResultsProps) {
+  const boilingPlots = htcUsesTemperatureSweep(input.geometry);
   const [sweep, setSweep] = useState<VelocitySweepDraft>(HTC_DEFAULTS.sweep);
   const [sweepRequest, setSweepRequest] = useState<{ input: DimensionlessInput; velocities: number[] } | null>(null);
   const [sweepError, setSweepError] = useState<string | null>(null);
@@ -41,11 +50,31 @@ export function HtcResults({ input, result, correlations, units }: HtcResultsPro
       return [];
     }
   }, []);
+  const defaultTemperatures = useMemo(() => {
+    try {
+      return toTemperatureGrid(defaultHtcTemperatureSweep(input.T_fluid_K, liquidWindow, units.temperature));
+    } catch {
+      return [];
+    }
+  }, [input.T_fluid_K, liquidWindow, units.temperature]);
+  const [tempSweep, setTempSweep] = useState<TemperatureSweepDraft>(
+    defaultHtcTemperatureSweep(input.T_fluid_K, liquidWindow, units.temperature),
+  );
+  const [tempRequest, setTempRequest] = useState<{ input: DimensionlessInput; temperatures: number[] } | null>(null);
+  const [tempError, setTempError] = useState<string | null>(null);
   const activeSweep = sweepRequest?.input === input
     ? sweepRequest
     : { input, velocities: defaultVelocities };
-  const sweepResult = useVelocitySweep(activeSweep.input, activeSweep.velocities);
+  const activeTemp = tempRequest?.input === input
+    ? tempRequest
+    : { input, temperatures: defaultTemperatures };
+  const sweepResult = useVelocitySweep(boilingPlots ? null : activeSweep.input, boilingPlots ? [] : activeSweep.velocities);
+  const tempResult = useTemperatureSweep(
+    boilingPlots ? activeTemp.input : null,
+    boilingPlots ? activeTemp.temperatures : [],
+  );
   const plotted = sweepResult.points.some((point) => point.result);
+  const tempPlotted = tempResult.points.some((point) => point.result);
 
   const selected = correlations.find((item) => item.name === (input.preferredCorrelation ?? result.correlation));
   const warnings = useMemo(() => toCorrelationWarnings(selected, result), [selected, result]);
@@ -60,24 +89,18 @@ export function HtcResults({ input, result, correlations, units }: HtcResultsPro
     }
   };
 
+  const runTempSweep = () => {
+    try {
+      setTempRequest({ input, temperatures: toTemperatureGrid(tempSweep) });
+      setTempError(null);
+    } catch (error) {
+      setTempError((error as Error).message);
+    }
+  };
+
   return (
     <Stack spacing={2}>
-      {result.regimeHint && (
-        <Alert severity={result.regimeHint.regime ? 'info' : 'warning'}>
-          Probable regime: {result.regimeHint.regime ?? 'undetermined'}
-          {result.regimeHint.boilingTemperature_K !== undefined
-            ? ` · T_sat ${formatHtcTemperature(result.regimeHint.boilingTemperature_K, units.temperature)}`
-            : ''}
-          {result.regimeHint.leidenfrostTemperature_K !== undefined
-            ? ` · Leidenfrost ${formatHtcTemperature(result.regimeHint.leidenfrostTemperature_K, units.temperature)}`
-            : ''}
-          {result.regimeHint.missingBoundaries.length > 0
-            ? ` · ${result.regimeHint.missingBoundaries.join(' ')}`
-            : ''}
-          {result.regimeHint.notes.length > 0 ? ` · ${result.regimeHint.notes.join(' ')}` : '.'}
-          The form regime follows this prediction until you change it.
-        </Alert>
-      )}
+      {result.regimeHint && <HtcRegimeHintAlert hint={result.regimeHint} units={units} />}
       {result.radiationSkippedReason && <Alert severity="info">{result.radiationSkippedReason}</Alert>}
       <Grid container spacing={1}>
         <Grid size={{ xs: 6, md: 3 }}>
@@ -123,9 +146,11 @@ export function HtcResults({ input, result, correlations, units }: HtcResultsPro
         <Grid size={{ xs: 6, md: 3 }}>
           <ResultCard label="Ra" value={result.Ra} />
         </Grid>
-        <Grid size={{ xs: 6, md: 3 }}>
-          <ResultCard label="Convection" value={result.isNatural ? 'natural' : 'forced'} />
-        </Grid>
+        {!boilingPlots && (
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard label="Convection" value={result.isNatural ? 'natural' : 'forced'} />
+          </Grid>
+        )}
         <Grid size={{ xs: 6, md: 3 }}>
           <ResultCard label="Correlation in range" value={result.rangeValid ? 'yes' : 'no'} />
         </Grid>
@@ -142,14 +167,12 @@ export function HtcResults({ input, result, correlations, units }: HtcResultsPro
         </Alert>
       ))}
       {result.correlations && result.correlations.length > 0 && (
-        <Box>
-          <Typography variant="subtitle2" gutterBottom>
-            Ranked correlations
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {result.correlations.map((item) => `${item.rank}. ${item.name}${item.auto ? ' (Auto)' : ''}${item.rangeValid ? '' : ' · out of range'}`).join(' · ')}
-          </Typography>
-        </Box>
+        <HtcRankedCorrelations
+          ranked={result.correlations}
+          compareAll={input.compareAll}
+          compareKeys={input.compareKeys}
+          preferredCorrelation={input.preferredCorrelation}
+        />
       )}
       {rows.length > 0 && (
         <Box>
@@ -162,28 +185,50 @@ export function HtcResults({ input, result, correlations, units }: HtcResultsPro
           </Typography>
         </Box>
       )}
-      <Box>
-        <Typography variant="subtitle2" gutterBottom>
-          Velocity sweep
-        </Typography>
-        <HtcVelocitySweepPanel
-          sweep={sweep}
-          loading={sweepResult.loading}
-          error={sweepError}
-          failed={sweepResult.failed}
-          onSweep={setSweep}
-          onRun={runSweep}
-        />
-      </Box>
-      {plotted && (
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, xl: 6 }}>
-            <HtcVelocityChart points={sweepResult.points} correlation={selected} />
-          </Grid>
-          <Grid size={{ xs: 12, xl: 6 }}>
-            <NusseltReynoldsChart points={sweepResult.points} correlation={selected} />
-          </Grid>
-        </Grid>
+      {boilingPlots ? (
+        <>
+          <Box>
+            <Typography variant="subtitle2" gutterBottom>
+              Medium-temperature sweep
+            </Typography>
+            <HtcTemperatureSweepPanel
+              sweep={tempSweep}
+              units={units}
+              loading={tempResult.loading}
+              error={tempError}
+              failed={tempResult.failed}
+              onSweep={setTempSweep}
+              onRun={runTempSweep}
+            />
+          </Box>
+          {tempPlotted && <HtcTemperatureChart points={tempResult.points} temperatureUnit={units.temperature} />}
+        </>
+      ) : (
+        <>
+          <Box>
+            <Typography variant="subtitle2" gutterBottom>
+              {HTC_UI.flowVelocityLabel} sweep
+            </Typography>
+            <HtcVelocitySweepPanel
+              sweep={sweep}
+              loading={sweepResult.loading}
+              error={sweepError}
+              failed={sweepResult.failed}
+              onSweep={setSweep}
+              onRun={runSweep}
+            />
+          </Box>
+          {plotted && (
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, xl: 6 }}>
+                <HtcVelocityChart points={sweepResult.points} correlation={selected} />
+              </Grid>
+              <Grid size={{ xs: 12, xl: 6 }}>
+                <NusseltReynoldsChart points={sweepResult.points} correlation={selected} />
+              </Grid>
+            </Grid>
+          )}
+        </>
       )}
     </Stack>
   );

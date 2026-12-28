@@ -315,7 +315,7 @@ attaches `vaporPressure` and `surfaceTension` when those buckets exist.
 bucket instead of gas EOS. `CompoundLiquidBounds`
 (`capable` = any liquid Cp/μ/λ/ρ **and** a real `[Tm, Tb(P)]` span at this P) and
 `GET /compounds/:id/liquid-bounds` report the liquid phase window `[Tm, Tb(P)]` (equation ranges
-do not shrink it). When `Tb(P) ≤ Tm` (sublimation, e.g. CO₂ at 1 atm), `capable` is false and no
+do not shrink it). Liquid fluid and HTC resolves refuse `(T, P)` outside that window. When `Tb(P) ≤ Tm` (sublimation, e.g. CO₂ at 1 atm), `capable` is false and no
 window is invented from equation ceilings. `Tb(P)` comes from the vapour-pressure solve at the
 requested P (extrapolated when outside the published span); the normal boiling point is used only
 near 1 atm when no VP solution exists. `CompoundGasBounds` reports
@@ -425,7 +425,7 @@ Wrappers named after their SciPy equivalents (`brentq`, `brent`, `nelderMead`, `
 `cubicSpline` is used by `MetalThermalService` for tabulated alloy properties.
 
 ### `bessel/`, `math/`
-Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; modified Bessel I₀, I₁, K₀, K₁ and their exponentially scaled forms; `logMean`.
+Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; modified Bessel I₀, I₁, K₀, K₁ and their exponentially scaled forms; `logMean`; `erfc`.
 
 ### `numeric-format/`
 Formula-string builders for regression responses.  

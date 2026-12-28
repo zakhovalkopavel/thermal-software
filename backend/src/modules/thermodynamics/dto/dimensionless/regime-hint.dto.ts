@@ -8,6 +8,10 @@ export class RegimeHintDto {
 
   @ApiPropertyOptional() boilingTemperature_K?: number;
   @ApiPropertyOptional() leidenfrostTemperature_K?: number;
+  @ApiPropertyOptional({
+    description: 'Wall temperature [K] where Auto Rohsenow flux equals the critical heat flux.',
+  })
+  criticalTemperature_K?: number;
   @ApiPropertyOptional() q_crit_W_m2?: number;
   @ApiPropertyOptional() q_min_W_m2?: number;
 

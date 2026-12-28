@@ -35,7 +35,6 @@ export class CorrelationValidity {
       FlowGeometry.SPHERE_NATURAL, FlowGeometry.CONCENTRIC_CYLINDERS,
       FlowGeometry.CONCENTRIC_SPHERES, FlowGeometry.HORIZONTAL_CAVITY,
       FlowGeometry.VERTICAL_CAVITY, FlowGeometry.INCLINED_CAVITY,
-      FlowGeometry.POOL_BOILING,
     ];
     if (naturalGeos.includes(geo)) return FlowRegime.NATURAL;
     if (geo === FlowGeometry.MIXED_PIPE_VERTICAL || geo === FlowGeometry.MIXED_PLATE_VERTICAL)

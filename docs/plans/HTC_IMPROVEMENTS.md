@@ -25,7 +25,7 @@ Do not add a quench module, heating solver, or furnace-wall radiation here.
 | Transfer side | `GET /thermodynamics/geometry/list` gains `transferSide`: `internal` or `external`. Existing geometry keys stay. Internal / external is a filter, not a second geometry name |
 | Regime | The form preselects the predicted regime and matching geometry. The user can still change it |
 | Auto correlation | `CorrelationSelectorHelper.best` stays the Auto switch. Ranking does not replace documented Auto |
-| Leidenfrost | Water at about 1 atm uses the printed \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) in [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md). Other fluids: if no sourced Leidenfrost temperature exists, the hint says so and does not name nucleate versus film from \(T_s\) alone. This holds until the gate in [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) is implemented |
+| Leidenfrost | The hint calls [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md). Missing wall properties, an oil curve, or a salt model leave nucleate versus film unnamed. The Incropera \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) marker stays a water film-boiling warning |
 | CHF tab | Keep the CHF / MHF tab as the detailed calculator. The hint reuses `ChfService` |
 | Salt threshold | No universal cutoff. Hint reports “threshold unknown” until a registered salt-specific source exists |
 | Solution film boiling | `/solutions/htc` keeps refusing film boiling |
@@ -173,7 +173,7 @@ Do these steps only after this plan is reviewed.
 
 | Risk | Handling |
 |---|---|
-| Leidenfrost known only for water at 1 atm | Hint states the missing boundary; no guessed regime |
+| Leidenfrost missing for the named liquid and wall | Hint states the missing boundary; no guessed regime |
 | Salt film-suppression concentration unknown | Hint says threshold unknown; solution path still refuses film |
 | External-flow \(L\) needs an enclosure the user may omit | Skip radiation and say why; convection \(h\) still returns |
 | File-length limits | Split calculator, DTOs, and docs before appending |

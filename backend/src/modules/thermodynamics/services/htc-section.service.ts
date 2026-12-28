@@ -8,6 +8,7 @@ import { DimensionlessCalculationService } from './dimensionless-calculation.ser
 import { HtcCorrelationRankService } from './htc-correlation-rank.service';
 import { HtcGasRadiationService } from './htc-gas-radiation.service';
 import { HtcRegimeHintService } from './htc-regime-hint.service';
+import { PoolBoilingRangeService } from './pool-boiling-range.service';
 import { NusseltCompareService } from './nusselt-compare.service';
 
 /**
@@ -22,6 +23,7 @@ export class HtcSectionService {
     private readonly hint: HtcRegimeHintService,
     private readonly rank: HtcCorrelationRankService,
     private readonly gasRadiation: HtcGasRadiationService,
+    private readonly poolRange: PoolBoilingRangeService,
   ) {}
 
   evaluate(dto: DimensionlessInputDto): DimensionlessResultDto {
@@ -43,7 +45,7 @@ export class HtcSectionService {
       ...pack,
       transferSide,
       regimeHint,
-      correlations: ranked,
+      correlations: this.poolRange.markRanked(dto, ranked),
     };
     if (pack.h_W_m2K === undefined) return result;
     const split = this.gasRadiation.split(dto, pack.h_W_m2K);

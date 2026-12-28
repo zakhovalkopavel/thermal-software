@@ -286,6 +286,8 @@ Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam eqs. (6)–(10) by fluid clas
 with the 1980 kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2 including
 other-fluid \(n\) and \(F(p^*)\) and wall factor (9c).
 Printed calculated HTC checkpoints: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
+`PoolBoilingRangeService` sets `rangeValid` false when \(q=\alpha\Delta T_\mathrm{sat}\) exceeds CHF.
+Pool boiling reports `regime: nucleate`; film boiling reports `regime: film`.
 Algorithm: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
 
 **Film boiling:** `FilmBoilingFilmService` evaluates vapour at \(T_\mathrm{film}\).
@@ -310,6 +312,7 @@ A rough plate returns a warning and uses the smooth-plate Nu.
 | `htc(dto)` | `POST /thermodynamics/dimensionless/htc` — `{ h_W_m2K }` |
 
 `FluidResolveService.scalars` returns ρ, μ, Cp, λ, ν. `rich` adds validity for API packs.
+A liquid resolve refuses `(T, P)` outside the compound liquid window.
 `NusseltCompareService.nusseltCompare` fills `allCorrelations`. Process callers
 (`RecuperatorHtcService`, `MultilayerWallService`) use tiny `htc()`.
 `POST /thermal-exchange/recuperator-htc` returns `{ alphaOverall_Wm2K }`.

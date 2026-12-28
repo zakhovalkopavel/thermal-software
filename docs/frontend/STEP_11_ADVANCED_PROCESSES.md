@@ -34,13 +34,13 @@ UI:
 - Geometry select → dimension fields rendered dynamically from `geometry/list`.
 - Fluid: named gas or mixture (`GasCompositionInput`), T_fluid, T_wall, velocity.
 - Correlation select filtered by geometry; show its validity range and warn when Re/Pr are outside.
-- Results: Re, Pr, Gr, Ra, Nu, h, correlation used. Secondary tab: body geometry calculator.
+- Results: Re, Pr, Gr, Ra, Nu, h, correlation used. The regime hint lists boiling windows in a table; \(T_\mathrm{sat}\) uses a subscript. Ranked correlations are a list: Auto or the selected key stays visible, remaining ranks collapse. Secondary tab: body geometry calculator.
 
 Charts:
 
 | Chart | Component | Axes / series |
 |-------|-----------|---------------|
-| h vs velocity | `XYLineChart` | x = gas velocity [m/s] (sweep, ≤ 25 points); y1 = h [W/(m²·K)]; y2 (right) = Re, **logarithmic**; vertical plot lines at the laminar / transition / turbulent Re limits of the chosen correlation |
+| h vs velocity | `XYLineChart` | x = flow velocity [m/s] (sweep, ≤ 25 points); y1 = h [W/(m²·K)]; y2 (right) = Re, **logarithmic**; vertical plot lines at the laminar / transition / turbulent Re limits of the chosen correlation |
 | Nu vs Re | `XYLineChart` | both axes **logarithmic**; the sweep points; plot band = correlation validity range |
 
 ---

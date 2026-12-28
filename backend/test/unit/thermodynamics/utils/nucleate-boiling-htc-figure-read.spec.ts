@@ -9,6 +9,9 @@ import { DimensionlessNumbersService } from '../../../../src/modules/thermodynam
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
+import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
+import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
@@ -61,11 +64,16 @@ describe('nucleate-boiling HTC figure reads', () => {
       new FluidizedBedFilmService(compoundFluidProps),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    const poolRange = new PoolBoilingRangeService(
+      new ChfService(new ChfFilmService(compoundFluidProps)),
+      new PoolBoilingFilmService(compoundFluidProps),
+    );
     service = new DimensionlessCalculationService(
       numbers,
       props,
       fluidResolve,
-      new NusseltCompareService(numbers, props, fluidResolve),
+      new NusseltCompareService(numbers, props, fluidResolve, poolRange),
+      poolRange,
     );
   });
 

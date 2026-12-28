@@ -63,6 +63,20 @@ describe('SolutionBoilingSleService', () => {
     expect(freeze.ref).toBe('Conde2014');
   });
 
+  it('returns a NaCl liquid span that contains room temperature', () => {
+    const span = sle.liquidSpan('NaCl', 0.1, ATMOSPHERE_PA);
+    expect(span.Tmin_K).toEqual(expect.any(Number));
+    expect(span.Tmax_K).toEqual(expect.any(Number));
+    expect(span.Tmin_K!).toBeLessThan(293.15);
+    expect(span.Tmax_K!).toBeGreaterThan(293.15);
+    expect(sle.window({
+      solute: 'NaCl',
+      massFraction: 0.1,
+      temperatureK: 293.15,
+      pressurePa: ATMOSPHERE_PA,
+    }).inside).toBe(true);
+  });
+
   it('keeps off-atmosphere NaCl boiling on the activity root', () => {
     const boiling = sle.boiling('NaCl', 0.1, 200000);
     expect(boiling.flag).toBe(PropertyRangeFlag.InRange);

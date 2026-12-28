@@ -50,6 +50,10 @@ describe('SolutionPropertyService', () => {
     });
     expect(inside.waterActivity.flag).toBe(PropertyRangeFlag.InRange);
     expect(inside.waterActivity.value).toBeCloseTo(1, 8);
+    expect(inside.liquidTmin_K).toEqual(expect.any(Number));
+    expect(inside.liquidTmax_K).toEqual(expect.any(Number));
+    expect(inside.liquidTmin_K!).toBeLessThan(ROOM_K);
+    expect(inside.liquidTmax_K!).toBeGreaterThan(ROOM_K);
 
     const outside = service.predict({
       solute: 'CaCl2',

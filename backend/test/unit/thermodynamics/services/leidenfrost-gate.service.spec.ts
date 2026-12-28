@@ -1,0 +1,285 @@
+import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
+import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
+import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
+import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { LeidenfrostContact } from '../../../../src/modules/thermodynamics/enums/leidenfrost-contact.enum';
+import { LeidenfrostLiquidKind } from '../../../../src/modules/thermodynamics/enums/leidenfrost-liquid-kind.enum';
+import { LeidenfrostModel } from '../../../../src/modules/thermodynamics/enums/leidenfrost-model.enum';
+import { LeidenfrostWallClass } from '../../../../src/modules/thermodynamics/enums/leidenfrost-wall-class.enum';
+import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
+import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
+import { HeatTreatmentDatasetKind } from '../../../../src/modules/heat-treatment/enums/heat-treatment-dataset-kind.enum';
+import { CoolingCurveFilmCollapse } from '../../../../src/modules/thermodynamics/utils/cooling-curve-film-collapse';
+
+function gate(metals: MetalThermalService = new MetalThermalService()): LeidenfrostGateService {
+  const props = new CompoundFluidPropsService(new GasPropertiesService(), new TransportService());
+  return new LeidenfrostGateService(new LeidenfrostPropsService(props, metals));
+}
+
+describe('LeidenfrostGateService', () => {
+  it('returns no value for oil, polymer, mixture and salt without a curve', () => {
+    for (const liquidKind of [
+      LeidenfrostLiquidKind.Oil,
+      LeidenfrostLiquidKind.Polymer,
+      LeidenfrostLiquidKind.Mixture,
+    ]) {
+      const result = gate().evaluate({
+        compoundId: 'water',
+        liquidKind,
+        T_fluid_K: 373.15,
+        P_Pa: 101325,
+      });
+      expect(result.temperature_K).toBeUndefined();
+      expect(result.reason).toMatch(/Measured curve required/);
+    }
+    const salt = gate().evaluate({
+      compoundId: 'water',
+      liquidKind: LeidenfrostLiquidKind.Salt,
+      T_fluid_K: 373.15,
+      P_Pa: 101325,
+    });
+    expect(salt.temperature_K).toBeUndefined();
+    expect(salt.reason).toMatch(/salt solution/);
+  });
+
+  it('returns the printed water droplet temperature only for a droplet request', () => {
+    const droplet = gate().evaluate({
+      compoundId: 'water',
+      contact: LeidenfrostContact.Droplet,
+      T_fluid_K: 353.15,
+      P_Pa: 101325,
+    });
+    expect(droplet.temperature_K).toBe(440);
+    expect(droplet.model).toBe(LeidenfrostModel.WaterDroplet);
+    const immersion = gate().evaluate({
+      compoundId: 'water',
+      contact: LeidenfrostContact.Immersion,
+      T_fluid_K: 353.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Stainless,
+    });
+    expect(immersion.model).toBe(LeidenfrostModel.Carbajo);
+    expect(immersion.temperature_K).not.toBe(440);
+  });
+
+  it('uses the Carbajo Zircaloy shortcut for subcooled immersion', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Zircaloy,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.temperature_K).toBeCloseTo(373.15 + 7.5 * 20 + 140, 6);
+  });
+
+  it('returns no Carbajo value for copper until gamma is supplied', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Copper,
+      wallCompoundId: 'copper',
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/gamma/);
+  });
+
+  it('returns no value when the named cooling curve is absent', () => {
+    const result = gate().evaluate({
+      liquidKind: LeidenfrostLiquidKind.Oil,
+      coolingCurveId: 'missing-curve',
+      T_fluid_K: 333.15,
+      P_Pa: 101325,
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/not in the stored dataset/);
+  });
+
+  it('uses the Carbajo stainless shortcut for subcooled immersion', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Stainless,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.temperature_K).toBeCloseTo(373.15 + 6.8 * 20 + 130, 6);
+  });
+
+  it('returns no Baumeister value for saturated water without wall properties', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 373.15,
+      P_Pa: 101325,
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/Wall properties/);
+  });
+
+  it('returns no value for FC-72 when surface tension is unsourced', () => {
+    const result = gate().evaluate({
+      compoundId: 'perfluorohexane',
+      T_fluid_K: 329.75,
+      P_Pa: 101325,
+      wallCompoundId: 'aluminum',
+    });
+    expect(result.temperature_K).toBeUndefined();
+  });
+
+  it('uses Carbajo eq. (55) when gamma and wall properties are supplied', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Other,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+  });
+
+  it('warns outside the Carbajo stainless pressure and subcooling limits', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 303.15,
+      T_sat_K: 373.15,
+      P_Pa: 1.6e6,
+      wallClass: LeidenfrostWallClass.Stainless,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
+    });
+    expect(result.warnings.join(' ')).toMatch(/1.5 MPa/);
+    expect(result.warnings.join(' ')).toMatch(/50 K/);
+  });
+
+  it('warns when Kalinin is used on an untested cryogen', () => {
+    const result = gate().evaluate({
+      compoundId: 'neon',
+      T_fluid_K: 27.1,
+      P_Pa: 101325,
+      wallCompoundId: 'copper',
+      wallCoated: true,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Kalinin);
+    expect(result.warnings.join(' ')).toMatch(/not tested/);
+    expect(result.warnings.join(' ')).toMatch(/coated/);
+  });
+
+  it('returns no Baumeister value for an alloy whose metals table supplies wall properties', () => {
+    const metals = {
+      lambda: () => 16,
+      density: () => 8000,
+      specificHeat: () => 500,
+    } as unknown as MetalThermalService;
+    const result = gate(metals).evaluate({
+      compoundId: 'water',
+      T_fluid_K: 373.15,
+      T_surface_K: 400,
+      P_Pa: 101325,
+      wallCompoundId: 'aisi_304',
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/atomic weight/);
+  });
+
+  it('returns no Baumeister value for aisi_304 when wall density and heat capacity are unsourced', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 373.15,
+      T_surface_K: 400,
+      P_Pa: 101325,
+      wallCompoundId: 'aisi_304',
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/Wall properties/);
+  });
+
+  it('returns a Baumeister temperature for saturated water on aluminium', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 373.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aluminum',
+    });
+    expect(result.model).toBe(LeidenfrostModel.BaumeisterSimon);
+    expect(result.temperature_K).toBeGreaterThan(380);
+  });
+
+  it('returns no Baumeister value for an alloy wall without a supplied atomic weight', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 373.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aisi_304',
+      wallLambda_W_mK: 16,
+      wallRho_kg_m3: 7900,
+      wallCp_J_kgK: 500,
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/atomic weight/);
+  });
+
+  it('holds the cryogen pipe-flow row', () => {
+    const result = gate().evaluate({
+      compoundId: 'nitrogen',
+      T_fluid_K: 77,
+      P_Pa: 101325,
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      massFlux_kg_m2s: 100,
+      wallCompoundId: 'aluminum',
+    });
+    expect(result.temperature_K).toBeUndefined();
+    expect(result.reason).toMatch(/Figure 5/);
+  });
+
+  it('uses Kalinin for a cryogen at rest when wall properties exist', () => {
+    const result = gate().evaluate({
+      compoundId: 'nitrogen',
+      T_fluid_K: 77.3,
+      P_Pa: 101325,
+      wallCompoundId: 'copper',
+    });
+    expect(result.model).toBe(LeidenfrostModel.Kalinin);
+    expect(result.temperature_K).toBeGreaterThan(77);
+  });
+
+  it('reads film collapse from stored Brito curves', () => {
+    HeatTreatmentDataset.resetCache();
+    const ids = HeatTreatmentDataset.listEntryIds(HeatTreatmentDatasetKind.QuenchCoolingCurve);
+    expect(ids).toHaveLength(24);
+    const reads = ids.map((id) => CoolingCurveFilmCollapse.read(id)!);
+    expect(reads.every((read) => read.curveId)).toBe(true);
+    const withFilm = reads.filter((read) => !read.noFilmStage);
+    const withoutFilm = reads.filter((read) => read.noFilmStage);
+    expect(withFilm.length + withoutFilm.length).toBe(24);
+    if (withFilm[0]) {
+      const result = gate().evaluate({
+        compoundId: 'water',
+        liquidKind: LeidenfrostLiquidKind.Oil,
+        coolingCurveId: withFilm[0].curveId,
+        T_fluid_K: 333.15,
+        P_Pa: 101325,
+      });
+      expect(result.model).toBe(LeidenfrostModel.MeasuredCurve);
+      expect(result.temperature_K).toBe(withFilm[0].temperature_K);
+    }
+    if (withoutFilm[0]) {
+      const result = gate().evaluate({
+        liquidKind: LeidenfrostLiquidKind.Oil,
+        coolingCurveId: withoutFilm[0].curveId,
+        T_fluid_K: 333.15,
+        P_Pa: 101325,
+      });
+      expect(result.noFilmStage).toBe(true);
+      expect(result.temperature_K).toBeUndefined();
+    }
+  });
+});

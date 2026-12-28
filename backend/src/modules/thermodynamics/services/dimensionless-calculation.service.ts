@@ -3,6 +3,7 @@ import { DimensionlessNumbersService } from './dimensionless-numbers.service';
 import { DimensionlessPropsService } from './dimensionless-props.service';
 import { FluidResolveService } from './fluid-resolve.service';
 import { NusseltCompareService } from './nusselt-compare.service';
+import { PoolBoilingRangeService } from './pool-boiling-range.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
 import { ResolvedDimensionlessPropsDto } from '../dto/dimensionless/resolved-dimensionless-props.dto';
@@ -28,6 +29,7 @@ export class DimensionlessCalculationService {
     private readonly props: DimensionlessPropsService,
     private readonly fluidResolve: FluidResolveService,
     private readonly compare: NusseltCompareService,
+    private readonly poolRange: PoolBoilingRangeService,
   ) {}
 
   reynolds(dto: ReynoldsInputDto): ScalarDimensionlessResultDto {
@@ -122,7 +124,7 @@ export class DimensionlessCalculationService {
     const resolved = this.resolveDimensionlessProperties(dto);
     const result = this.numbers.nusselt(dto, resolved);
     const { Re, Pr, Gr, Ra } = resolved;
-    return { Re, Pr, Gr, Ra, ...result };
+    return this.poolRange.apply(dto, { Re, Pr, Gr, Ra, ...result });
   }
 
   /** Tiny Nusselt: selected Nu and correlation. compareAll uses the compare provider. */

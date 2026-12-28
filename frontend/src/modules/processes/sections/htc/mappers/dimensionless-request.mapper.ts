@@ -119,7 +119,8 @@ function surfacePayload(
   filmGeometry: boolean,
 ): Pick<DimensionlessInput, 'surface' | 'poolBoiling' | 'filmBoiling'> | Record<string, never> {
   const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
-  if (!gas && !poolGeometry && !filmGeometry) return {};
+  const liquid = draft.fluidMode === 'liquid';
+  if (!gas && !liquid && !poolGeometry && !filmGeometry) return {};
   const surface = {
     ...(draft.surfaceMaterial && draft.surfaceMaterialKind
       ? { surfaceMaterial: draft.surfaceMaterial, surfaceMaterialKind: draft.surfaceMaterialKind }

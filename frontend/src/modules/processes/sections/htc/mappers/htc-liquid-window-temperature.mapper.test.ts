@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { HTC_UI } from '../constants/htc-ui.constants';
 import { htcLiquidWindowTemperature } from './htc-liquid-window-temperature.mapper';
 
 describe('htc › liquid-window-temperature', () => {
@@ -7,15 +6,24 @@ describe('htc › liquid-window-temperature', () => {
     expect(
       htcLiquidWindowTemperature({ capable: true, Tmin_K: 273.15, Tmax_K: 373.14 }),
     ).toEqual({
-      T_fluid_K: HTC_UI.solutionBath_K,
-      T_surface_K: HTC_UI.solutionBath_K + HTC_UI.solutionSweepDeltaT_K,
+      T_fluid_K: 293,
+      T_surface_K: 313,
+    });
+  });
+
+  it('writes integer Celsius presets as the matching kelvin', () => {
+    expect(
+      htcLiquidWindowTemperature({ capable: true, Tmin_K: 273.15, Tmax_K: 373.14 }, 'C'),
+    ).toEqual({
+      T_fluid_K: 293.15,
+      T_surface_K: 313.15,
     });
   });
 
   it('uses the liquid-window midpoint when 20 °C is below melting', () => {
     const next = htcLiquidWindowTemperature({ capable: true, Tmin_K: 370.98, Tmax_K: 1157.12 });
-    expect(next?.T_fluid_K).toBeCloseTo(0.5 * (370.98 + 1157.12), 8);
-    expect(next?.T_surface_K).toBeCloseTo(next!.T_fluid_K + HTC_UI.solutionSweepDeltaT_K, 8);
+    expect(next?.T_fluid_K).toBe(764);
+    expect(next?.T_surface_K).toBe(784);
   });
 
   it('returns null when the compound cannot form a liquid window', () => {
