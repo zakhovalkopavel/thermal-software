@@ -16,7 +16,7 @@ Literature working copies, OCR dumps, and filename rules:
 - Package: `python/src/nasa_thermo/` — parsers, models, writers
 - CLI: `python/src/scripts/parse_nasa_thermo.py`
 - Make commands: `make nasa-parse`, `make nasa-test`
-- Source files: `tmp/sources/NASA/`
+- Source files: `tmp/sources/physical-properties/NASA/`
 - Output: `shared/processed/nasa7.json`, `shared/processed/nasa9.json`
 
 ---
@@ -48,7 +48,7 @@ Literature working copies, OCR dumps, and filename rules:
 - Packages: `python/src/chemical_formula/`, `chemicals_tables/` (table parsers), `pubchem/` (PubChem client and per-class files), `dataset_layout/` (file names, output clearing), `compound_data/` (merge and output)
 - CLI: `python/src/scripts/build_compound_data.py`, `python/src/scripts/fetch_pubchem_identifiers.py`
 - Make commands: `make compound-data-build` (step 1, offline, also writes `missing-cas.txt`), `make compound-data-pubchem` (step 2: PubChem identifiers of the missing CAS numbers and CAS of the records without one, slow and resumable), `make compound-data-test`
-- Source files: `shared/sources/compound-data/chemicals/` (https://github.com/CalebBell/chemicals, pinned commit), `shared/sources/compound-data/nist-janaf/`, `tmp/sources/NASA/` (NASA-7 / NASA-9 keys, checked by ΔfH°), the PubChem files `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` and `shared/sources/transport-parameters.json` (White, NASA TN D-481, Mamedov 2014, Svehla 1995)
+- Source files: `shared/sources/compound-data/chemicals/` (https://github.com/CalebBell/chemicals, pinned commit), `shared/sources/compound-data/nist-janaf/`, `tmp/sources/physical-properties/NASA/` (NASA-7 / NASA-9 keys, checked by ΔfH°), the PubChem files `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` and `shared/sources/transport-parameters.json` (White, NASA TN D-481, Mamedov 2014, Svehla 1995)
 - Output: `shared/processed/compound-data/inorganic/<Element>/<IUPAC formula>-<name>.json`, `organic/<family>/<Hill>-<name>.json`, `unresolved.json`, `index.json`, `units.json`, `sources.json` + `interactions.json` (cleared before writing)
 - Report: `tmp/reports/python/compound-data/report.json`
 
@@ -59,8 +59,8 @@ Literature working copies, OCR dumps, and filename rules:
 - Polite and resumable: spacing by the `X-Throttling-Control` status, pauses when PubChem is busy or overloaded, stops when it blocks the client; every query is appended as soon as it is done
 - Package: `python/src/pubchem/`; CLI: `python/src/scripts/fetch_pubchem_identifiers.py` (`--class`, `--all-cas`, `--no-formulas`, `--retry`, `--no-experimental`, pacing options), `python/src/scripts/pubchem_search.py`
 - Make commands: `make compound-data-pubchem PUBCHEM_ARGS="…"`, `make pubchem-search Q="…"`, `make pubchem-decomposition-check PUBCHEM_ARGS="--limit 20"` / `--retry-failed`
-- Output: `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`, one JSON line per query (CAS, `formula:<Hill>`, `name:<name>`) with the full answers
-- Decomposition scan outputs (same folder as class files): `shared/sources/compound-data/pubchem/processed-compounds.json`, `decomposition-temperatures.json` / `.csv`, `failed.log`
+- Output: `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`, one JSON line per query (CAS, `formula:<Hill>`, `name:<name>`) with the full answers
+- Decomposition scan outputs (same folder as class files): `tmp/sources/physical-properties/pubchem/processed-compounds.json`, `decomposition-temperatures.json` / `.csv`, `failed.log`
 
 ---
 
@@ -100,7 +100,7 @@ Literature working copies, OCR dumps, and filename rules:
 - Rebuild from dumps: `make yaws1999-rebuild` / `TABLE=1-1`
 - Package: `python/src/yaws1999/` (thin adapter; no engine choice in Yaws)
 - Make: `yaws1999-parse`, `yaws1999-rebuild`, `yaws1999-ocr-smoke`, `yaws1999-test` (Modal deploy: `page-ocr-deploy-*` in `scripts/make.d/21-page-ocr.mk`)
-- Source: `shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu`
+- Source: `tmp/sources/physical-properties/yaws/Chemical properties handbook (Yaws 1999).djvu`
 
 ---
 
@@ -112,7 +112,7 @@ Literature working copies, OCR dumps, and filename rules:
 - Dataset: Contents `chapters/` + `reactions/` sheets (species thermo, experimental rows, citations, preferred A/E, notes, raw text); no `dataset/pages/`
 - Arrhenius subset for Td: `shared/processed/nsrds21/nsrds21-arrhenius.json`
 - Make: `nsrds21-ocr-smoke`, `nsrds21-ocr`, `nsrds21-ocr-missing`, `nsrds21-build`, `nsrds21-test`
-- Source: `tmp/sources/nsrds/kinetic-monographs/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf`
+- Source: `tmp/sources/chemical-kinetics/gas-phase-reactions/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf`
 
 ---
 
@@ -120,7 +120,7 @@ Literature working copies, OCR dumps, and filename rules:
 
 ### [STERN_NSRDS_SPEC.md](STERN_NSRDS_SPEC.md)
 **Surya OCR → full salt sections + equilibrium Td subset (Algorithm 3)**
-- Sources: `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf`, `tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf`
+- Sources: `tmp/sources/chemical-kinetics/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf`, `tmp/sources/chemical-kinetics/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf`
 - Equilibrium subset at \(P^*=10^{-3}\) atm: `shared/processed/stern-nsrds{7,30}/stern-equilibrium.json`
 - Make: `stern-nsrds-ocr-smoke`, `stern-nsrds-ocr`, `stern-nsrds-build`, `stern-nsrds-test` (`SOURCE=7|30|all`)
 
@@ -138,7 +138,7 @@ Literature working copies, OCR dumps, and filename rules:
 **Zemaitis 1986: which pages hold formulas, which hold the tables**
 - parameter tables are stored; the single-salt steps are `docs/algorithms/zemaitis/`
 - `make heat-treatment-zemaitis-pages` → `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`
-- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`
+- `make heat-treatment-zemaitis-ocr` runs Surya on `ocrPages` (`PAGE=204` for one page) → `tmp/sources/solutions/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`
 - `make heat-treatment-zemaitis-datasets` → `formulas.md` and `shared/processed/solution/zemaitis1986/<compound>.json`
 - runtime: `make solution-data-build` → compound-data `solutionData` → `solution-data/models/…` (not the source tree)
 - Aqueous phase diagrams: [heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md](heat-treatment/AQUEOUS_PHASE_DIAGRAMS.md)

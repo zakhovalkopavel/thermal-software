@@ -1,10 +1,10 @@
 # Metal-data synthesizer — ASM / Abu-Eishah raw tables → per-alloy JSON
-# Source:  shared/sources/metal-data/raw-tables/
+# Source:  tmp/sources/metals/property-tables/raw-tables/
 # Output:  shared/processed/metal-data/
 # Report:  tmp/reports/python/metal-data/
 # Spec:    docs/scripts/METAL_DATA_SPEC.md
 
-METAL_DATA_RAW := shared/sources/metal-data/raw-tables
+METAL_DATA_RAW := tmp/sources/metals/property-tables/raw-tables
 METAL_DATA_OUT := shared/processed/metal-data
 METAL_DATA_TESTS := /app/tests/metal_data/
 

@@ -56,7 +56,7 @@ class TestIdentifiers:
         assert {cls: t.key for cls, t in PUBCHEM_TABLES.items()} == {
             "inorganic": "idPubchemRestInorganic", "organic": "idPubchemRestOrganic",
             "unclassified": "idPubchemRestUnclassified"}
-        assert INORGANIC.path == "shared/sources/compound-data/pubchem/pubchem-inorganic.jsonl"
+        assert INORGANIC.path == "tmp/sources/physical-properties/pubchem/pubchem-inorganic.jsonl"
 
     def test_ok_record_becomes_identifier(self):
         identifier = pubchem_identifier(PubchemResult.from_properties("1299-86-1", [AL4C3], DAY), 7, INORGANIC)
@@ -136,9 +136,9 @@ class TestSources:
         assert data["files"]["idPubchemRestInorganic"] == {
             "name": "PubChem REST (inorganic)", "path": INORGANIC.path, "ref": None, "url": None}
         assert data["files"]["idPubchemRestOrganic"]["path"] == organic.path
-        assert data["pubchem"]["cache"] == "shared/sources/compound-data/pubchem"
+        assert data["pubchem"]["cache"] == "tmp/sources/physical-properties/pubchem"
         assert data["pubchem"]["compoundUrl"] == "https://pubchem.ncbi.nlm.nih.gov/compound/{cid}"
-        assert data["pubchem"]["references"] == "shared/sources/compound-data/pubchem/pubchem-references.jsonl"
+        assert data["pubchem"]["references"] == "tmp/sources/physical-properties/pubchem/pubchem-references.jsonl"
         assert data["pubchem"]["ref"] == "pubchem{refNumber}"
         assert "refNumber 151" in data["pubchem"]["refNote"]
 

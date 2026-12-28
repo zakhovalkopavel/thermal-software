@@ -256,7 +256,7 @@ class SternDatasetBuilder:
             ),
             "ref": ref_enum,
             "P_star_atm": STERN_NOTICEABLE_P_ATM,
-            "sourcePdf": f"tmp/sources/nsrds/salt-decomposition/{pdf_name(self.source)}",
+            "sourcePdf": f"tmp/sources/chemical-kinetics/salt-decomposition/{pdf_name(self.source)}",
             "entries": equilibrium,
         }
         eq_path.write_text(

@@ -3,8 +3,8 @@
 Refs:
   [70] Mao2006
 
-Source PDF: tmp copy under ``tmp/sources/thermodynamic/oxide-melt-assessments/``
-Prefer Modal/Surya OCR under ``tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`` (Table I + III).
+Source PDF: tmp copy under ``tmp/sources/melts/oxide-melt-assessments/``
+Prefer Modal/Surya OCR under ``tmp/sources/melts/oxide-melt-assessments/OCR/mao-2006-cas/`` (Table I + III).
 """
 
 from __future__ import annotations

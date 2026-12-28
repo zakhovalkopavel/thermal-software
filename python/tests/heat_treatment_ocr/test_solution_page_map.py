@@ -103,11 +103,11 @@ def test_interparticle_is_not_opened() -> None:
 
 def test_survey_records_the_interparticle_skip(tmp_path: Path) -> None:
     drafts = {
-        "solution/aseyev/OCR-tesseract/aseyev-methods": "FOREWORD only\n",
-        "solution/aseyev/OCR-tesseract/aseyev-interparticle": "coefficient table\n",
-        "solution/aseyev/OCR-tesseract/aseyev-properties": "introduction without a table caption\n",
-        "solution/aseyev/OCR-tesseract/aseyev-equilibria": "introduction without a table caption\n",
-        "solution/transport-models/OCR-tesseract/matubayasi-2013": "introduction without a table caption\n",
+        "solutions/aseyev/OCR-tesseract/aseyev-methods": "FOREWORD only\n",
+        "solutions/aseyev/OCR-tesseract/aseyev-interparticle": "coefficient table\n",
+        "solutions/aseyev/OCR-tesseract/aseyev-properties": "introduction without a table caption\n",
+        "solutions/aseyev/OCR-tesseract/aseyev-equilibria": "introduction without a table caption\n",
+        "solutions/transport-models/OCR-tesseract/matubayasi-2013": "introduction without a table caption\n",
     }
     for rel, text in drafts.items():
         folder = tmp_path / rel

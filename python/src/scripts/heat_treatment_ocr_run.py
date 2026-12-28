@@ -7,6 +7,7 @@ Examples::
   make heat-treatment-ocr-job JOB=a1-conde BACKEND=modal
   make heat-treatment-ocr-next BACKEND=modal
   make heat-treatment-ocr-priority BACKEND=modal
+  make boiling-ocr            # selected boiling papers, local Surya
 
 Existing ``page-NNNN.txt`` dumps are skipped unless ``FORCE=1``.
 """
@@ -17,17 +18,17 @@ import argparse
 import sys
 from pathlib import Path
 
+from heat_treatment_ocr.boiling_ocr_jobs import BOILING_ORDER
+from heat_treatment_ocr.ocr_batch import OcrBatch
 from heat_treatment_ocr.ocr_jobs import OCR_JOBS, PRIORITY_ORDER, OcrJob
+from heat_treatment_ocr.ocr_progress import missing_pages
 from heat_treatment_ocr.paths import ocr_job_dir, ocr_write_target, repo_root, sources_root
+
+BATCHES: dict[str, tuple[str, ...]] = {"boiling": BOILING_ORDER}
 
 
 def _job_complete(job: OcrJob, job_report: Path) -> bool:
-    ocr_dir = job_report
-    if not ocr_dir.is_dir():
-        return False
-    expected = len(job.image_rels) if job.image_rels else len(job.pages)
-    present = len(list(ocr_dir.glob("page-*.txt")))
-    return present >= expected
+    return not missing_pages(job, job_report)
 
 
 def _run_job(
@@ -126,6 +127,17 @@ def _list_jobs(root: Path) -> int:
     return 0
 
 
+def _list_batch(jobs: list[OcrJob], root: Path) -> int:
+    left_total = 0
+    for job in jobs:
+        left = len(missing_pages(job, ocr_job_dir(job.job_id, root)))
+        left_total += left
+        mark = "ok" if (sources_root(root) / job.source_rel).is_file() else "MISSING"
+        print(f"  {job.job_id:34} pages={len(job.pages):3} left={left:3} [{mark}]  {job.note}")
+    print(f"{len(jobs)} papers, {sum(len(j.pages) for j in jobs)} pages, {left_total} left")
+    return 0
+
+
 def _next_pending(root: Path) -> str | None:
     for job_id in PRIORITY_ORDER:
         job = OCR_JOBS[job_id]
@@ -151,11 +163,30 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Run the next incomplete PRIORITY_ORDER job only",
     )
+    parser.add_argument(
+        "--batch",
+        choices=sorted(BATCHES),
+        help="Run a named group of jobs; continue after a failed paper",
+    )
     parser.add_argument("--page", type=int, action="append", default=[])
     parser.add_argument("--dpi", type=int, default=None)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--quant", default=None)
     args = parser.parse_args(argv)
+
+    if args.batch:
+        if args.job or args.next or args.priority or args.page or args.force:
+            parser.error("--batch cannot be combined with --job, --next, --priority, --page, --force")
+        batch_jobs = [OCR_JOBS[job_id] for job_id in BATCHES[args.batch]]
+        if args.list:
+            return _list_batch(batch_jobs, root)
+        return OcrBatch(
+            batch_jobs,
+            run_job=lambda job: _run_job(
+                job, root=root, dpi=args.dpi, force=False, quant=args.quant, page_override=[]
+            ),
+            dump_dir=lambda job_id: ocr_job_dir(job_id, root),
+        ).run()
 
     if args.list:
         return _list_jobs(root)

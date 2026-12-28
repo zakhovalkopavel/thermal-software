@@ -177,7 +177,7 @@ Wiring after the build:
 
 | Item | State |
 |---|---|
-| Leidenfrost temperature | Documented; CHF endpoint returns \(q_{\min}\) |
+| Leidenfrost temperature | Water marker documented; CHF endpoint returns \(q_{\min}\). Model gate specified in `HTC_01_LEIDENFROST_GATE.md`, not implemented |
 | Labuntsov nucleate Nu | Need printed \(l_*\) / \(w_*\) before a method |
 | Hamilton micro-fin | Separate flow-boiling geometry |
 | Sandall (6) | Preferred second method |
@@ -196,7 +196,11 @@ named `CorrelationName` keys is listed in §5.2 or §5.1.
 | Kandlikar CHF | `Kandlikar2001` | absent |
 | Henry \(q_{\mathrm{crit,2}}\) | `Henry1973` | absent |
 | Klimenko film Nu | `Klimenko1981` | absent |
-| Leidenfrost \(0.127\) | Berenson 1961 | absent. Film \(0.425\) is printed in RohsenowHartnettCho1998 (15.162) |
+| Leidenfrost \(0.127\) | `Berenson1961` | present, p. 356 eq. (40). Not implemented and not a chosen model. Film \(0.425\) is printed in RohsenowHartnettCho1998 (15.162) |
+| Leidenfrost, default | Baumeister, Simon 1973 | original absent. SI form printed in Bernardin, Mudawar 1999, p. 894 eq. (1) |
+| Leidenfrost, cryogens at rest | Kalinin 1975 | original absent. Printed in Ahmad et al. 2024, p. 4 Table 1 |
+| Leidenfrost, cryogens in pipe flow | De Salve, Panella 1982 | original absent. Reprinted in the Darr et al. review; check against its data still open |
+| Leidenfrost, subcooled water quench | Carbajo 1985 | present, pp. 42–45 eqs. (55)–(66). Surface factor is not predictable; no oil data |
 | Kutateladze \(7\cdot 10^{-4}\) | `Kutateladze1952` | absent |
 | Borishanskii \(K(N)\) | `Borishanskii1959` | absent. 1958 handbook is a different work |
 | Wen–Yu \(\mathrm{Re}_{\mathrm{mf}}\) \(33.7\) / \(0.0408\) | `WenYu1966` | absent. VDI M5 prints (2a) |

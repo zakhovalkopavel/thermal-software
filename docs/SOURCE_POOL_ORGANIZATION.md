@@ -13,7 +13,8 @@ Local filenames belong only in the untracked register `tmp/source_pool_register.
 
 ## Directory layout
 
-Similar sources share one group. Topic and group folder names are `kebab-case`.
+Topics are subjects, not publication series: an NSRDS volume goes to the subject
+it covers. Similar sources share one group. Topic and group folder names are `kebab-case`.
 
 ```text
 tmp/sources/<topic>/<group>/
@@ -21,6 +22,7 @@ tmp/sources/<topic>/<group>/
   OCR/<source-id>/                 # page-ocr dumps: page-NNNN.txt + .ocr.json
   OCR-tesseract/<source-id>/       # optional orientation drafts
   OCR-compare/                     # optional engine bake-off
+  not-used/                        # checked, not needed now
 ```
 
 | Path | Role |
@@ -28,30 +30,45 @@ tmp/sources/<topic>/<group>/
 | `tmp/sources/<topic>/<group>/` | Literature originals for that similarity group |
 | `…/OCR/<source-id>/` | Authoritative OCR dump for one source |
 | `…/OCR-tesseract/<source-id>/` | Tesseract drafts for page maps and layout |
-| `tmp/sources/solution/extracted/<source-id>/` | Derived solution JSON |
-| `tmp/sources/yaws1999/extracted/` | Derived Yaws JSON |
+| `…/not-used/` | Checked sources that are not needed now, and duplicate copies |
+| `tmp/sources/solutions/extracted/<source-id>/` | Derived solution JSON |
+| `tmp/sources/physical-properties/yaws/extracted/` | Derived Yaws JSON |
 | `tmp/sources/quenching/salt-cooling-curves/OCR-cooling-rates/<source-id>/` | Cooling-rate dumps |
 
 `<source-id>` is a stable `kebab-case` slug such as `zemaitis-1986` or `nsrds-21`.
 It stays independent of the literature filename.
 
+### Used and unused sources
+
+- The group root holds only sources that are used or selected for processing.
+- Move a checked source that is not needed now to `not-used/` in the same group.
+  Create the folder only when it is needed, and add no deeper subfolders.
+- Record the reason in `tmp/source_pool_register.md`. When the source is needed
+  again, move it back to the group root.
+- OCR dumps stay in `OCR/<source-id>/` even when their original moves.
+- `rejected/` is different: it holds files with wrong or faulty content.
+
 ### Current topics and groups
 
 Put a new source in the matching group. Add a new `kebab-case` group when no
-existing group fits, and record the file in `tmp/source_pool_register.md`.
+existing group fits, and record the file in `tmp/source_pool_register.md`. A single
+general source that covers the whole topic may sit at the topic root.
 
 | Topic | Groups |
 |---|---|
-| `quenching/` | `kobasko-heat-transfer/`, `intensive-quenching/`, `salt-cooling-curves/`, `oils-and-process/`, `patents/`, `rejected/` |
-| `solution/` | `transport-models/`, `phase-diagrams/`, `aseyev/`, `electrolyte-thermodynamics/`, `solubility-handbooks/`, `laliberte-2009/`, `extracted/` |
-| `thermal-exchange/` | `boiling/`, `heat-transfer-handbooks/`, `regular-regime/`, `htc/` |
-| `thermodynamic/` | `mineral-tables/`, `oxide-melt-assessments/`, `supporting/` |
-| `nsrds/` | `kinetic-monographs/`, `salt-decomposition/` |
-| `slag-viscosity/` | `iida/`, `nakamoto/` |
-| `physical-properties/` | `water-tables/` |
-| `yaws1999/` | `handbook/`, `extracted/` |
-| `compound-data/` | `slag-atlas/`, `pubchem/` |
-| `NASA/`, `metal-data/`, `bainite/` | Machine datasets and the year-grouped bainite archive; keep their current internal layout |
+| `chemical-kinetics/` | `salt-decomposition/`, `gas-phase-reactions/` |
+| `physical-properties/` | `yaws/` (with `extracted/`), `NASA/`, `pubchem/`, `minerals/`; general property books at the topic root |
+| `melts/` | `phase-diagrams/` (oxides and molten salts), `oxide-melt-assessments/`, `slag-viscosity/` |
+| `metals/` | `bainite/`, `property-tables/` |
+| `solutions/` | `transport-models/`, `phase-diagrams/` (water–salt), `aseyev/`, `electrolyte-thermodynamics/`, `solubility-handbooks/`, `laliberte-2009/`, `extracted/` |
+| `quenching/` | `kobasko-heat-transfer/`, `intensive-quenching/`, `salt-cooling-curves/`, `oils-and-process/`, `rejected/` |
+| `thermal-exchange/` | `boiling/`, `heat-transfer-handbooks/`, `regular-regime/` |
+
+Create `physical-properties/perry/`, `melts/eutectics/`, or `thermodynamics/` when
+the first source for it arrives.
+
+`NASA/`, `pubchem/`, `property-tables/`, and the year-grouped `bainite/` keep their
+current internal layout.
 
 ## Literature filenames
 
@@ -71,7 +88,9 @@ Rules:
 4. Put a space, then the four-digit year, then `)`. No comma before the year.
 5. Keep the real extension (`.pdf`, `.djvu`, `.png`, `.tsv`, `.json`). Give a
    PDF that arrived without an extension the `.pdf` suffix.
-6. Keep the original language of the title.
+6. Keep the original language of a title in Latin or Cyrillic script. For a source
+   in Chinese, Japanese, or Korean, use the English title and romanized family names
+   printed in the paper. File names contain no CJK characters.
 
 Examples:
 
@@ -93,6 +112,9 @@ such as `NaCl-H2O.png`.
 
 ## Patent filenames
 
+Patents have no folder of their own. Put each one in the group of its subject, for
+example `quenching/salt-cooling-curves/`.
+
 A patent uses:
 
 ```text
@@ -109,10 +131,10 @@ short name follows one underscore.
 These trees are machine datasets or established archives. Leave their internal
 filenames as they are:
 
-- `tmp/sources/NASA/` (`*.dat`, `*-format.txt`)
-- `tmp/sources/compound-data/pubchem/`
-- `tmp/sources/metal-data/` raw tables
-- `tmp/sources/bainite/` (grouped by year)
+- `tmp/sources/physical-properties/NASA/` (`*.dat`, `*-format.txt`)
+- `tmp/sources/physical-properties/pubchem/`
+- `tmp/sources/metals/property-tables/` raw tables
+- `tmp/sources/metals/bainite/` (grouped by year)
 - Laliberté `.xls` compound files named by formula
 - `hp633ver.dat`
 - OCR dump files (`page-NNNN.txt`, `*.ocr.json`, `*.pdftotext.txt`)

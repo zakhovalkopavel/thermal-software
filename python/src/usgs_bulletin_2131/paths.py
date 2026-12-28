@@ -18,7 +18,7 @@ USGS_2131_TMP_PDF_NAME = "Thermodynamic properties of minerals (Robie, Hemingway
 
 def default_source_dir(repo_root: Path) -> Path:
     """Similarity group that holds the bulletin PDF."""
-    rel = Path("thermodynamic") / "mineral-tables"
+    rel = Path("physical-properties") / "minerals"
     host = repo_root / "tmp" / "sources" / rel
     if host.is_dir() or (repo_root / "tmp" / "sources").is_dir():
         return host
@@ -29,7 +29,7 @@ def default_source_dir(repo_root: Path) -> Path:
 
 
 def default_ocr_dir(repo_root: Path) -> Path:
-    """Surya dumps for USGS 2131 under the mineral-tables group."""
+    """Surya dumps for USGS 2131 under the minerals group."""
     return default_source_dir(repo_root) / "OCR" / "usgs-bulletin-2131"
 
 

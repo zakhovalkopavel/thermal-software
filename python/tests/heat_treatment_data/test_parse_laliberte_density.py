@@ -157,7 +157,7 @@ def test_pdf_extract_splits_every_printed_solute() -> None:
         repo_root()
         / "tmp"
         / "sources"
-        / "solution"
+        / "solutions"
         / "transport-models"
         / PDF_NAME
     )

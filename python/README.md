@@ -148,7 +148,7 @@ Modular parser for NASA-7 (SP-273/1971) and NASA-9 (RP-1311/1996 + Burcat ANL-05
 
 **Spec**: [docs/scripts/NASA_THERMO_PARSER_SPEC.md](../docs/scripts/NASA_THERMO_PARSER_SPEC.md)
 
-**Source files**: `tmp/sources/NASA/`
+**Source files**: `tmp/sources/physical-properties/NASA/`
 
 **Output**: `shared/processed/nasa7.json`, `shared/processed/nasa9.json`
 
@@ -183,7 +183,7 @@ Merges the CRC, Perry, Poling, Yaws, TRC, Zabransky, NIST WebBook Shomate and VD
 
 **Spec**: [docs/scripts/COMPOUND_DATA_SPEC.md](../docs/scripts/COMPOUND_DATA_SPEC.md)
 
-**Source files**: `shared/sources/compound-data/chemicals/` (`chemicals/<repo path>`, `dev/data/janaf/janaf_tables_index.csv`, `PROVENANCE.txt`), `shared/sources/compound-data/nist-janaf/` (optional; `--no-janaf` skips it), `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` (optional; `--no-pubchem` skips them) and `shared/sources/transport-parameters.json` (optional; `--no-transport` skips it)
+**Source files**: `shared/sources/compound-data/chemicals/` (`chemicals/<repo path>`, `dev/data/janaf/janaf_tables_index.csv`, `PROVENANCE.txt`), `shared/sources/compound-data/nist-janaf/` (optional; `--no-janaf` skips it), `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` (optional; `--no-pubchem` skips them) and `shared/sources/transport-parameters.json` (optional; `--no-transport` skips it)
 
 **Output**: `shared/processed/compound-data/` (`inorganic/`, `organic/`, `unresolved.json`, `index.json`, `units.json`, `sources.json`, `interactions.json`; cleared before writing); report `tmp/reports/python/compound-data/report.json`
 

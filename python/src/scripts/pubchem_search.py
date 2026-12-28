@@ -18,7 +18,7 @@ Output
   stdout — per query: status, CID, CAS, title, formula, molecular weight (candidates when not ok),
            the melting / boiling point, density and decomposition strings of the chosen compound and its
            PubChem URL
-  shared/sources/compound-data/pubchem/pubchem-<class>.jsonl — the records (class from --class, else from
+  tmp/sources/physical-properties/pubchem/pubchem-<class>.jsonl — the records (class from --class, else from
            the found formula), so the fetch step skips them and the next build reads them
 
 A stored complete record is shown without asking PubChem (--refresh asks again). A formula search picks

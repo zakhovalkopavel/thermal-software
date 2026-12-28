@@ -8,13 +8,13 @@ from thermodynamic_staging.jung_parse import parse_jung_table1
 
 
 def _ocr_dir() -> Path:
-    p = Path("/opt/thermal-software/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/jung-2009")
+    p = Path("/opt/thermal-software/tmp/sources/melts/oxide-melt-assessments/OCR/jung-2009")
     if p.is_dir() and (p / "page-0002.txt").is_file():
         return p
     for parent in Path(__file__).resolve().parents:
         for cand in (
-            parent / "tmp/sources/thermodynamic/oxide-melt-assessments/OCR/jung-2009",
-            Path("/app/tmp/sources/thermodynamic/oxide-melt-assessments/OCR/jung-2009"),
+            parent / "tmp/sources/melts/oxide-melt-assessments/OCR/jung-2009",
+            Path("/app/tmp/sources/melts/oxide-melt-assessments/OCR/jung-2009"),
         ):
             if cand.is_dir() and (cand / "page-0002.txt").is_file():
                 return cand

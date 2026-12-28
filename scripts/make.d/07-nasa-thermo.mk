@@ -1,12 +1,12 @@
 # NASA thermodynamic database parser — targets
-# Source files: tmp/sources/NASA/
+# Source files: tmp/sources/physical-properties/NASA/
 # Output files: shared/processed/nasa7.json, nasa9.json
 # Spec: docs/scripts/NASA_THERMO_PARSER_SPEC.md
 # Implementation: python/src/nasa_thermo/
 
-NASA7_SRC  := tmp/sources/NASA/nasa7-origin.dat
-NASA9_SRC1 := tmp/sources/NASA/nasa9-origin.dat
-NASA9_SRC2 := tmp/sources/NASA/nasa9-new.dat
+NASA7_SRC  := tmp/sources/physical-properties/NASA/nasa7-origin.dat
+NASA9_SRC1 := tmp/sources/physical-properties/NASA/nasa9-origin.dat
+NASA9_SRC2 := tmp/sources/physical-properties/NASA/nasa9-new.dat
 NASA_OUT   := shared/processed/NASA
 
 .PHONY: nasa-parse nasa-parse-nasa7 nasa-parse-nasa9 nasa-parse-gaseous nasa-test nasa-test-all

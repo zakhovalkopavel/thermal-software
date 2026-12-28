@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_root()
         / "tmp"
         / "sources"
-        / "solution"
+        / "solutions"
         / "transport-models"
         / DEFAULT_NAME
     )

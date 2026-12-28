@@ -1,7 +1,7 @@
 """Orchestrate extraction of compact thermochemical datasets.
 
 Texts / raw dumps stay under ``tmp/reports/python/minerals-thermodynamic/``.
-OCR dumps stay under ``tmp/sources/thermodynamic/<group>/OCR/<source>/``.
+OCR dumps stay under ``tmp/sources/<topic>/<group>/OCR/<source>/``.
 ``shared/processed/minerals-thermodynamic/`` holds compact JSON datasets only.
 
 Refs:

@@ -23,15 +23,15 @@ from heat_treatment_ocr.solution_page_record import SolutionPageRecord
 from heat_treatment_ocr.solution_source import SolutionSources
 
 _INTERPARTICLE_PDF = (
-    "solution/aseyev/Electrolytes interparticle interactions (Aseyev 1998).pdf"
+    "solutions/aseyev/Electrolytes interparticle interactions (Aseyev 1998).pdf"
 )
 _STEPS = ("coefficients", "surface-tension", "thermal-conductivity", "equilibria")
 _DRAFT_REL = {
-    "aseev-methods": "solution/aseyev/OCR-tesseract/aseyev-methods",
-    "aseev-properties": "solution/aseyev/OCR-tesseract/aseyev-properties",
-    "aseev-equilibria": "solution/aseyev/OCR-tesseract/aseyev-equilibria",
-    "aseev-interparticle": "solution/aseyev/OCR-tesseract/aseyev-interparticle",
-    "matubayasi": "solution/transport-models/OCR-tesseract/matubayasi-2013",
+    "aseev-methods": "solutions/aseyev/OCR-tesseract/aseyev-methods",
+    "aseev-properties": "solutions/aseyev/OCR-tesseract/aseyev-properties",
+    "aseev-equilibria": "solutions/aseyev/OCR-tesseract/aseyev-equilibria",
+    "aseev-interparticle": "solutions/aseyev/OCR-tesseract/aseyev-interparticle",
+    "matubayasi": "solutions/transport-models/OCR-tesseract/matubayasi-2013",
 }
 
 

@@ -5,6 +5,7 @@
 
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
 	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
+	boiling-ocr boiling-ocr-list \
 	heat-treatment-formula-report heat-treatment-zemaitis-pages \
 	heat-treatment-zemaitis-ocr heat-treatment-zemaitis-datasets \
 	heat-treatment-laliberte-density heat-treatment-laliberte-dataset \
@@ -84,6 +85,22 @@ heat-treatment-ocr-priority: ## OCR all PRIORITY_ORDER jobs sequentially [BACKEN
 		$(if $(FORCE),--force)
 	@echo "✅ → tmp/reports/python/heat-treatment/"
 
+boiling-ocr-list: ## Boiling papers of the OCR batch: pages read and pages left
+	@docker compose run --rm --no-deps -T $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --batch boiling --list
+
+# Always local Surya, whatever .env says; stop with Ctrl+C, run again to continue.
+boiling-ocr: BACKEND := local
+boiling-ocr: ENGINE := surya
+boiling-ocr: MODEL := $(PAGE_OCR_MODEL_DEFAULT)
+boiling-ocr: ## Local Surya OCR of the selected boiling papers, resumable [QUANT=q8] [DPI=300]
+	@echo "🧪 Boiling papers OCR, local Surya…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --batch boiling \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI))
+	@echo "✅ → tmp/sources/<topic>/<group>/OCR/<source-id>/"
+
 heat-treatment-build: ## Promote clean OCR tables → shared/processed/heat-treatment/
 	@echo "🧪 Heat-treatment dataset build…"
 	@docker compose run --rm --no-deps $(HT_OCR_VOLUMES) \
@@ -137,7 +154,7 @@ heat-treatment-zemaitis-ocr: ## Surya OCR of Zemaitis ocrPages [BACKEND=modal] [
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/"
+	@echo "✅ → tmp/sources/solutions/electrolyte-thermodynamics/OCR/zemaitis-1986/"
 
 heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets from Surya dumps
 	@echo "🧪 Zemaitis formulas and parameter datasets…"
@@ -163,7 +180,7 @@ heat-treatment-solution-ocr: ## Surya one solution step [STEP=coefficients] [BAC
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/sources/solution/<group>/OCR/<source-id>/"
+	@echo "✅ → tmp/sources/solutions/<group>/OCR/<source-id>/"
 
 heat-treatment-solution-datasets: ## Datasets from Surya dumps for one step [STEP=coefficients]
 	@test -n "$(STEP)" || (echo "Usage: make heat-treatment-solution-datasets STEP=coefficients"; exit 1)

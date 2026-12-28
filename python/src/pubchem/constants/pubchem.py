@@ -38,7 +38,7 @@ PUBCHEM_PROPERTIES: tuple[str, ...] = (
     "IUPACName", "Title", "ExactMass", "MonoisotopicMass", "Charge", "XLogP",
     "IsotopeAtomCount", "AnnotationTypeCount", "LiteratureCount", "PatentCount",
 )
-PUBCHEM_DIR = "shared/sources/compound-data/pubchem"
+PUBCHEM_DIR = "tmp/sources/physical-properties/pubchem"
 PUBCHEM_FILE = "pubchem-{cls}.jsonl"
 PUBCHEM_REFERENCES_FILE = "pubchem-references.jsonl"
 PUBCHEM_PROCESSED_COMPOUNDS_FILE = "processed-compounds.json"

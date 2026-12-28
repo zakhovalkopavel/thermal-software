@@ -2,7 +2,8 @@
 
 Writes narrative chapters, reaction data sheets, and the Arrhenius subset for
 Td. Does not invent preferred Arrhenius values — only OCR-parsed preferred
-rows. OCR page dumps stay under ``tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/`` (no ``dataset/pages/``).
+rows. OCR page dumps stay under
+``tmp/sources/chemical-kinetics/gas-phase-reactions/OCR/nsrds-21/`` (no ``dataset/pages/``).
 
 Refs:
   [74] NSRDS21
@@ -145,7 +146,7 @@ class Nsrds21DatasetBuilder:
             ),
             "ref": RefKey.NSRDS21.value,
             "sourcePdf": (
-                "tmp/sources/nsrds/kinetic-monographs/"
+                "tmp/sources/chemical-kinetics/gas-phase-reactions/"
                 "Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf"
             ),
             "entries": arrhenius_entries,

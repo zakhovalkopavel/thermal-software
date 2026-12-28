@@ -21,7 +21,7 @@ from pubchem.pubchem_view import PubchemView
 from references import RefKey
 
 RETRIEVED = "2026-10-14T09:30:00+00:00"
-PATH = Path("shared/sources/compound-data/pubchem/pubchem-inorganic.jsonl")
+PATH = Path("tmp/sources/physical-properties/pubchem/pubchem-inorganic.jsonl")
 
 
 def _link(key: str, ref: RefKey | None, ref_text: str | None = None) -> SourceLink:

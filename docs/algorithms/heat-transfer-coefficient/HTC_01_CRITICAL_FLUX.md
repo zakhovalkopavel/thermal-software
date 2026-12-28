@@ -150,6 +150,12 @@ $$T_{\text{Leidenfrost}} = T_{\text{sat}} + \Delta T_{e,D}$$
 
 Film boiling occupies excess temperatures beyond the Leidenfrost point ([Incropera2011, p. 663]).
 
+### Leidenfrost model by liquid — chosen, not implemented
+
+The model is chosen by the gate in [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md), which also lists the fluids each model was tested on. In short: Baumeister–Simon by default, Kalinin for cryogens at rest, De Salve–Panella for cryogens in pipe flow, Carbajo for quenching in subcooled water, and measured cooling curves for oils.
+
+The code still uses only the water marker \(\Delta T_{e,D} \approx 120\,\text{K}\) above, for a warning.
+
 ---
 
 ## 5. References

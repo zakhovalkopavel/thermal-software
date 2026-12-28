@@ -405,7 +405,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\).
-- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Changelog: thermo log.
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost model gate: specified in `HTC_01_LEIDENFROST_GATE.md`, not implemented. Changelog: thermo log.
 
 ### Medium priority
 
@@ -431,7 +431,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 
 ### Thermochemical staging from free Tier-1/2 sources (November 2026)
 
-- [x] Sources under `shared/sources/minerals-thermodynamic/` with working copies in `tmp/sources/thermodynamic/<group>/` (Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh, Nagai; USGS PDF + OCR)
+- [x] Sources under `shared/sources/minerals-thermodynamic/` with working copies in `tmp/sources/<topic>/<group>/` (Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh, Nagai; USGS PDF + OCR)
 - [x] Processed root `shared/processed/minerals-thermodynamic/` (renamed from `thermodynamic-staging/`) holds **`index.json` only** at root + per-source subfolders
 - [x] **Universal contract:** every extracted source → `phases.json` only (calculable numbers + `ref` + `convention` + per-phase `status`); texts/OCR/raw in tmp — [`THERMOCHEMICAL_STAGING_SPEC.md`](../scripts/THERMOCHEMICAL_STAGING_SPEC.md)
 - [x] Extractor `make thermodynamic-staging-extract` → HP633, Abdul, Robie, Koroleva, Malan, Watanabe, Jung Table 1, Nagai, Pankratz oxides, Mao scope
@@ -439,9 +439,9 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Modal Surya OCR helpers: `thermodynamic-staging-ocr-jung` / `-pankratz` / `-mao` ([`16-thermodynamic-staging.mk`](../../scripts/make.d/16-thermodynamic-staging.mk))
 - [x] Melt OCR catalog + runner: `ocr_jobs.py` + `thermodynamic_staging_ocr_run.py`; `make thermodynamic-staging-ocr-melt` / `-ocr-job` / `-ocr-yazhenskikh` / `-ocr-malan` / `-ocr-mao-papers` (skip existing dumps; Mao Papers I–V from `shared/sources/minerals-thermodynamic/mao-papers/`)
 - [x] RefKeys `HollandPowell2011` … `Nagai2009`
-- [x] Mao 2006 CAS paper + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`). Pool layout and names: [`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md)
+- [x] Mao 2006 CAS paper + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR under `tmp/sources/melts/oxide-melt-assessments/OCR/mao-2006-cas/`). Pool layout and names: [`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md)
 - [x] `mao-2005/` removed from processed (kappa thesis has no usable coeffs); only `mao-2006/` staged
-- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/<source>/`)
+- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/sources/melts/oxide-melt-assessments/OCR/<source>/`)
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
 - [x] Koroleva 2017 Modal Surya OCR (10 pp) + `koroleva_parse.py` → silicate/borate Tables 1–2 + regression eqs (6)(7)(10)(11) in `koroleva-2017/phases.json`
 - [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); `page-ocr` AI engines = final dataset OCR (Surya default; **Chandra preferred for Russian**; MinerU / Qwen optional) — linked from CONVENTIONS / AGENTS / staging specs

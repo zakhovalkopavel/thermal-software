@@ -43,6 +43,19 @@ Bake-off note (Mikheev 1977 sample pages): for **Russian** scientific OCR, prefe
 5. **Parsers that build datasets must read `page-NNNN.txt`** (or the documented page-ocr product), not `*.pdftotext.txt`, unless the source has a trustworthy born-digital text layer **and** the domain spec explicitly allows it (rare). Documented exception: the Laliberté–Cooper 2004 density supporting information (`make heat-treatment-laliberte-density`). Surya drops the short residual-statistic rows; the JSON stays under `tmp/reports/` and is not promoted. See [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
 6. When AI OCR is missing for a required job, extract should report `missing_ocr` (or equivalent) and point at the matching Modal make target — do not silently fall back to pdftotext for production datasets.
 
+## Batch of selected boiling papers (local Surya)
+
+`make boiling-ocr` reads the papers selected for the film-collapse and boiling
+work. The catalog (papers, order, page lists) is
+`python/src/heat_treatment_ocr/boiling_ocr_jobs.py`; `make boiling-ocr-list`
+shows pages read and left.
+
+- The backend is always local Surya, whatever `.env` says.
+- One page at a time on the CPU: 176 s per page on average (494 pages, q8, 300 dpi).
+- Stop with Ctrl+C and run the same command again: finished pages are skipped.
+- A failed paper is reported at the end and does not stop the others; the exit code is then 1.
+- A page outside the catalog list: `make heat-treatment-ocr-job JOB=jordan-1969 PAGE=45 BACKEND=local`.
+
 ## Anti-patterns
 
 - Building Robie / Koroleva / Jung / Mao / etc. phases from pdftotext because “it was faster”

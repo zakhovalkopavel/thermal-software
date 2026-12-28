@@ -1,13 +1,13 @@
 # Stern NSRDS-NBS 7 (sulfates) / 30 (carbonates) — page-ocr + equilibrium dataset
-# PDFs: tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts {sulfates,carbonates}
-# OCR: tmp/sources/nsrds/salt-decomposition/OCR/nsrds-{7,30}/
+# PDFs: tmp/sources/chemical-kinetics/salt-decomposition/High temperature properties of inorganic salts {sulfates,carbonates}
+# OCR: tmp/sources/chemical-kinetics/salt-decomposition/OCR/nsrds-{7,30}/
 # Processed: shared/processed/stern-nsrds{7,30}/
 # Spec: docs/scripts/STERN_NSRDS_SPEC.md
 # Refs: SternNSRDS7, SternNSRDS30
 
 STERN_SOURCE ?= 30
-STERN_PDF_TMP_7 := tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf
-STERN_PDF_TMP_30 := tmp/sources/nsrds/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf
+STERN_PDF_TMP_7 := tmp/sources/chemical-kinetics/salt-decomposition/High temperature properties of inorganic salts sulfates (Stern, Weise 1966).pdf
+STERN_PDF_TMP_30 := tmp/sources/chemical-kinetics/salt-decomposition/High temperature properties of inorganic salts carbonates (Stern, Weise 1969).pdf
 STERN_PDF_SHARED_7 := shared/sources/stern-nsrds7/nbsnsrds7.pdf
 STERN_PDF_SHARED_30 := shared/sources/stern-nsrds30/nbsnsrds30.pdf
 
@@ -62,12 +62,12 @@ stern-nsrds-ocr: ## OCR Stern NSRDS pages [SOURCE=30] [BACKEND=local|modal] [PAG
 		python python src/scripts/stern_nsrds_ocr.py \
 		--source $$SRC \
 		--pdf "$$PDF_CTR" \
-		--report-dir /app/tmp/sources/nsrds/salt-decomposition \
+		--report-dir /app/tmp/sources/chemical-kinetics/salt-decomposition \
 		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force); \
-	echo "✅ → tmp/sources/nsrds/salt-decomposition/OCR/nsrds-$$SRC/"
+	echo "✅ → tmp/sources/chemical-kinetics/salt-decomposition/OCR/nsrds-$$SRC/"
 
 stern-nsrds-ocr-smoke: ## Smoke one Stern page (default SOURCE=30 PAGE=23 CaCO3 table)
 	@$(MAKE) stern-nsrds-ocr SOURCE=$(or $(SOURCE),30) BACKEND=$(or $(BACKEND),local) \

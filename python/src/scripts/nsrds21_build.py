@@ -12,7 +12,7 @@ Outputs:
   shared/processed/nsrds21/nsrds21-arrhenius.json       — preferred A/E subset for Td
   tmp/reports/python/nsrds21/build/report.json
 
-OCR page dumps remain under tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/ (no dataset/pages/).
+OCR page dumps remain under tmp/sources/chemical-kinetics/gas-phase-reactions/OCR/nsrds-21/ (no dataset/pages/).
 """
 
 from __future__ import annotations

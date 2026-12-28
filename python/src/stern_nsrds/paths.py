@@ -79,8 +79,8 @@ def default_pdf_path(repo_root: Path, source: str) -> Path:
     candidates = [
         repo_root / "shared" / "sources" / slug / shared_name,
         repo_root / "shared" / "sources" / slug / tmp_name,
-        repo_root / "tmp" / "sources" / "nsrds" / "salt-decomposition" / tmp_name,
-        Path("/app/tmp/sources") / "nsrds" / "salt-decomposition" / tmp_name,
+        repo_root / "tmp" / "sources" / "chemical-kinetics" / "salt-decomposition" / tmp_name,
+        Path("/app/tmp/sources") / "chemical-kinetics" / "salt-decomposition" / tmp_name,
         Path("/app/shared/sources") / slug / shared_name,
         Path("/app/shared/sources") / slug / tmp_name,
     ]
@@ -93,7 +93,7 @@ def default_pdf_path(repo_root: Path, source: str) -> Path:
 def default_source_dir(repo_root: Path, source: str) -> Path:
     """Similarity group that holds the Stern NSRDS PDFs."""
     normalize_source(source)
-    rel = Path("nsrds") / "salt-decomposition"
+    rel = Path("chemical-kinetics") / "salt-decomposition"
     host = repo_root / "tmp" / "sources" / rel
     if host.is_dir() or (repo_root / "tmp" / "sources").is_dir():
         return host

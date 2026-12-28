@@ -9,7 +9,7 @@ cross-source analysis, then compound-data only for confident rows.
 |----------|----------|
 | `shared/processed/minerals-thermodynamic/` | Root: **`index.json` only**; per-source subfolders with calculable JSON |
 | `shared/sources/minerals-thermodynamic/` | Original PDFs / `.dat` (not part of staging commits) |
-| `tmp/sources/thermodynamic/<group>/` | Working copies of those sources; OCR dumps under `OCR/<source-id>/` |
+| `tmp/sources/<topic>/<group>/` | Working copies of those sources; OCR dumps under `OCR/<source-id>/` |
 | `tmp/reports/python/minerals-thermodynamic/` | pdftotext, TDB text, raw ThermoML, analysis |
 
 ## Contract — every source (mandatory)
@@ -67,7 +67,7 @@ flowchart LR
 | `jung-2009/` | `Jung2009AlTiO` | Al2TiO5 / Al4TiO8 + liquid MQM (Table 1 OCR) |
 | `nagai-2009/` | `Nagai2009` | Experimental series points from ThermoML |
 | `pankratz-1982/` | `Pankratz1982` | Mn/Ce/La/Y oxide 298 K rows (selected OCR) |
-| `mao-2006/` | `Mao2006` | CAS solids (Table I) + ionic liquid G/L (Table III) from the Mao, Hillert, Selleby 2006 paper — **only** Mao folder in processed (`mao-2005` skipped; OCR dumps stay under `tmp/sources/thermodynamic/oxide-melt-assessments/OCR/mao-2006-cas/`) |
+| `mao-2006/` | `Mao2006` | CAS solids (Table I) + ionic liquid G/L (Table III) from the Mao, Hillert, Selleby 2006 paper — **only** Mao folder in processed (`mao-2005` skipped; OCR dumps stay under `tmp/sources/melts/oxide-melt-assessments/OCR/mao-2006-cas/`) |
 | `malan-2019/` | `Malan2019` | Fe2TiO5 298 K + Table 3 quasichemical/SS params (page-ocr) |
 | `yazhenskikh-2007/` … `2009/` | `Yazhenskikh2007`… | Associate-species inventories (workshop OCR; no numeric L) |
 | *(tmp only)* `abdul-2023-ccr` OCR | `Abdul2023` | CCR Table 8/9 cross-check — **not** written under processed (thesis TDB wins) |

@@ -8,10 +8,10 @@ evaluate thermal properties in the backend with natural cubic splines.
 
 | Role | Path |
 |------|------|
-| Raw tables (kept) | `shared/sources/metal-data/raw-tables/*.json` |
+| Raw tables (kept) | `tmp/sources/metals/property-tables/raw-tables/*.json` |
 | Synthesized alloys | `shared/processed/metal-data/alloys/{group}/[family/]<id>.json` |
 | Index / units / sources | `shared/processed/metal-data/{index,units,sources}.json` |
-| Abu-Eishah join source | `shared/sources/metal-data/metal-conductivity-abu-eishah.json` |
+| Abu-Eishah join source | `tmp/sources/metals/property-tables/metal-conductivity-abu-eishah.json` |
 | ASM chem-composition PDF | `shared/sources/steel/ASM Handbook - … Vol 01_chem_composition.pdf` |
 | Chem-composition OCR reports | `tmp/reports/python/metal-data/asm-chem-composition/` |
 | Reports | `tmp/reports/python/metal-data/{report,donor-fill,approximations,composition-gap-fill}.json` |

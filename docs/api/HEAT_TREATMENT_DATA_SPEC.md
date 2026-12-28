@@ -92,7 +92,7 @@ Container mount: `/app/tmp/sources/<topic>/<group>/OCR/<source-id>/`.
 `make heat-treatment-zemaitis-pages` →
 `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`.
 `make heat-treatment-zemaitis-ocr` runs Surya on that `ocrPages` list
-(`PAGE=204` checks one page). Dumps: `tmp/sources/solution/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`.
+(`PAGE=204` checks one page). Dumps: `tmp/sources/solutions/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`.
 `make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
 and one file per compound at `shared/processed/solution/zemaitis1986/<compound>.json`.
 `make solution-data-build` merges coefficients into `solution-data/models/…`

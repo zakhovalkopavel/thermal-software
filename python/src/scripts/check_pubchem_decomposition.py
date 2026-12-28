@@ -11,10 +11,10 @@ PUG). Successful responses are written to ``processed-compounds.json``; failures
 Input
 -----
   shared/processed/compound-data/index.json — catalogue compounds (CAS / formula / name)
-  shared/sources/compound-data/pubchem/    — stored PubChem class files (optional; filled on fetch)
+  tmp/sources/physical-properties/pubchem/    — stored PubChem class files (optional; filled on fetch)
   PubChem PUG REST / PUG View              — when a stored experimental record is missing
 
-Output (under --report-dir, default ``PUBCHEM_DIR`` = ``shared/sources/compound-data/pubchem/``)
+Output (under --report-dir, default ``PUBCHEM_DIR`` = ``tmp/sources/physical-properties/pubchem/``)
 ------
   processed-compounds.json          — every successful PubChem response (resume state)
   decomposition-temperatures.json   — clear {compound → Td [K]} dataset (updated as soon as Td found)

@@ -11,7 +11,7 @@ Supports two format variants
 
 Format reference
 ----------------
-  tmp/sources/NASA/nasa-1996-format.txt  (see SOURCE header inside the file)
+  tmp/sources/physical-properties/NASA/nasa-1996-format.txt  (see SOURCE header inside the file)
 
 Refs
 ----

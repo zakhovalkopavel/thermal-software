@@ -25,7 +25,7 @@ Do not add a quench module, heating solver, or furnace-wall radiation here.
 | Transfer side | `GET /thermodynamics/geometry/list` gains `transferSide`: `internal` or `external`. Existing geometry keys stay. Internal / external is a filter, not a second geometry name |
 | Regime | The hint is advisory. The calculator does **not** change geometry by itself. The user applies the hint, or forces a regime as now |
 | Auto correlation | `CorrelationSelectorHelper.best` stays the Auto switch. Ranking does not replace documented Auto |
-| Leidenfrost | Water at about 1 atm uses the printed \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) in [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md). Other fluids: if no sourced Leidenfrost temperature exists, the hint says so and does not name nucleate versus film from \(T_s\) alone |
+| Leidenfrost | Water at about 1 atm uses the printed \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) in [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md). Other fluids: if no sourced Leidenfrost temperature exists, the hint says so and does not name nucleate versus film from \(T_s\) alone. This holds until the gate in [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) is implemented |
 | CHF tab | Keep the CHF / MHF tab as the detailed calculator. The hint reuses `ChfService` |
 | Salt threshold | No universal cutoff. Hint reports “threshold unknown” until a registered salt-specific source exists |
 | Solution film boiling | `/solutions/htc` keeps refusing film boiling |

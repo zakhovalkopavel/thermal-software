@@ -194,19 +194,19 @@
     },
     "idPubchemRestInorganic": {
       "name": "PubChem REST (inorganic)",
-      "path": "shared/sources/compound-data/pubchem/pubchem-inorganic.jsonl",
+      "path": "tmp/sources/physical-properties/pubchem/pubchem-inorganic.jsonl",
       "ref": null,
       "url": null
     },
     "idPubchemRestOrganic": {
       "name": "PubChem REST (organic)",
-      "path": "shared/sources/compound-data/pubchem/pubchem-organic.jsonl",
+      "path": "tmp/sources/physical-properties/pubchem/pubchem-organic.jsonl",
       "ref": null,
       "url": null
     },
     "idPubchemRestUnclassified": {
       "name": "PubChem REST (unclassified)",
-      "path": "shared/sources/compound-data/pubchem/pubchem-unclassified.jsonl",
+      "path": "tmp/sources/physical-properties/pubchem/pubchem-unclassified.jsonl",
       "ref": null,
       "url": null
     },
@@ -626,15 +626,15 @@
       "ref": "NASA7",
       "dataset": "shared/processed/NASA/nasa7.json",
       "sources": [
-        "tmp/sources/NASA/nasa7-origin.dat"
+        "tmp/sources/physical-properties/NASA/nasa7-origin.dat"
       ]
     },
     "nasa9": {
       "ref": "NASA9",
       "dataset": "shared/processed/NASA/nasa9.json",
       "sources": [
-        "tmp/sources/NASA/nasa9-origin.dat",
-        "tmp/sources/NASA/nasa9-new.dat"
+        "tmp/sources/physical-properties/NASA/nasa9-origin.dat",
+        "tmp/sources/physical-properties/NASA/nasa9-new.dat"
       ]
     }
   },
@@ -647,9 +647,9 @@
   },
   "pubchem": {
     "api": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
-    "cache": "shared/sources/compound-data/pubchem",
+    "cache": "tmp/sources/physical-properties/pubchem",
     "compoundUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
-    "references": "shared/sources/compound-data/pubchem/pubchem-references.jsonl",
+    "references": "tmp/sources/physical-properties/pubchem/pubchem-references.jsonl",
     "ref": "pubchem{refNumber}",
     "refNote": "pubchem151 is refNumber 151 in references (source, refCode). The same refNumber is on the citation in the class file (pubchem-inorganic.jsonl or pubchem-organic.jsonl). It is not a key of the main references database."
   }

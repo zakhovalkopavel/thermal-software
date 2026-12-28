@@ -1,12 +1,12 @@
 # NSRDS-NBS 21 (Benson & O’Neal) — local/Modal page-ocr + full kinetic dataset
-# Source PDF: tmp/sources/nsrds/kinetic-monographs/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf
+# Source PDF: tmp/sources/chemical-kinetics/gas-phase-reactions/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf
 # (or shared/sources/nsrds21/nbsnsrds21.pdf)
-# OCR dumps: tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/
+# OCR dumps: tmp/sources/chemical-kinetics/gas-phase-reactions/OCR/nsrds-21/
 # Processed: shared/processed/nsrds21/dataset/{chapters,reactions}/ + nsrds21-arrhenius.json
 # Spec: docs/scripts/NSRDS21_SPEC.md
 # Refs: NSRDS21
 
-NSRDS21_PDF_TMP := tmp/sources/nsrds/kinetic-monographs/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf
+NSRDS21_PDF_TMP := tmp/sources/chemical-kinetics/gas-phase-reactions/Kinetic data on gas phase unimolecular reactions (Benson, O'Neal 1970).pdf
 NSRDS21_PDF_SHARED := shared/sources/nsrds21/nbsnsrds21.pdf
 NSRDS21_REPORT := tmp/reports/python/nsrds21
 NSRDS21_PROCESSED := shared/processed/nsrds21
@@ -54,12 +54,12 @@ nsrds21-ocr: ## OCR NSRDS-21 pages via Surya [BACKEND=local|modal] [PAGE=] [QUAN
 		$(NSRDS21_PDF_MOUNT) \
 		python python src/scripts/nsrds21_ocr.py \
 		--pdf "$(NSRDS21_PDF_IN_CONTAINER)" \
-		--report-dir /app/tmp/sources/nsrds/kinetic-monographs \
+		--report-dir /app/tmp/sources/chemical-kinetics/gas-phase-reactions \
 		$(if $(PAGE),$(foreach p,$(PAGE),--page $(p))) \
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/sources/nsrds/kinetic-monographs/OCR/nsrds-21/"
+	@echo "✅ → tmp/sources/chemical-kinetics/gas-phase-reactions/OCR/nsrds-21/"
 
 nsrds21-ocr-smoke: ## Smoke one NSRDS-21 data-sheet page (default PDF 85 = printed 65)
 	@$(MAKE) nsrds21-ocr BACKEND=$(or $(BACKEND),local) PAGE=$(or $(PAGE),85) QUANT=$(QUANT) FORCE=$(FORCE)

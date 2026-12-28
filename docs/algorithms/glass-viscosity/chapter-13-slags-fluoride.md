@@ -245,7 +245,7 @@ table, citing a **non-existent** ISIJ Int. **47(11):1583–1590** paper. That fo
 **not** appear in the real Nakamoto / Tanaka ISIJ papers and must not be used.
 
 The verified sources (PDFs and Surya OCR under
-`tmp/sources/slag-viscosity/nakamoto/` with OCR under `OCR/nakamoto-2007/` and `OCR/nakamoto-2009/`) are:
+`tmp/sources/melts/slag-viscosity/` with OCR under `OCR/nakamoto-2007/` and `OCR/nakamoto-2009/`) are:
 
 ### Source
 

@@ -10,9 +10,9 @@ Refs:
   [72] Yazhenskikh2008
   [73] Yazhenskikh2009
 
-Each job maps a source PDF under ``tmp/sources/thermodynamic/<group>/``
+Each job maps a source PDF under ``tmp/sources/<topic>/<group>/``
 (or a matching ``shared/sources/minerals-thermodynamic/`` copy) to
-``tmp/sources/thermodynamic/<group>/OCR/<id>/``. Existing ``page-NNNN.txt`` dumps are
+``tmp/sources/<topic>/<group>/OCR/<id>/``. Existing ``page-NNNN.txt`` dumps are
 skipped by ``thermodynamic_staging_ocr.py`` unless ``FORCE=1``.
 
 Mao journal papers live under ``shared/sources/minerals-thermodynamic/mao-papers/``.
@@ -43,7 +43,7 @@ _YAZH_07 = OcrJob(
     job_id="yazhenskikh-2007",
     ref="Yazhenskikh2007",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Thermochemical assessments of alkali oxide systems (Yazhenskikh, Hack, Mueller 2007).pdf"
     ),
     report_rel="minerals-thermodynamic/yazhenskikh-2007",
@@ -54,7 +54,7 @@ _YAZH_08 = OcrJob(
     job_id="yazhenskikh-2008",
     ref="Yazhenskikh2008",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Alkali-containing oxide systems (Yazhenskikh, Hack, Mueller 2008).pdf"
     ),
     report_rel="minerals-thermodynamic/yazhenskikh-2008",
@@ -65,7 +65,7 @@ _YAZH_09 = OcrJob(
     job_id="yazhenskikh-2009",
     ref="Yazhenskikh2009",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "K2O and Na2O alumina silica optimisation (Yazhenskikh, Hack, Mueller 2009).pdf"
     ),
     report_rel="minerals-thermodynamic/yazhenskikh-2009",
@@ -76,7 +76,7 @@ _JUNG = OcrJob(
     job_id="jung-2009",
     ref="Jung2009AlTiO",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Thermodynamic modeling of the Al2O3-Ti2O3-TiO2 system (Jung, Eriksson, Wu 2009).pdf"
     ),
     report_rel="minerals-thermodynamic/jung-2009",
@@ -87,7 +87,7 @@ _MALAN = OcrJob(
     job_id="malan-2019",
     ref="Malan2019",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Fe-Ti-V-O system in air (Malan, Akdogan, Taskinen 2019).pdf"
     ),
     report_rel="minerals-thermodynamic/malan-2019",
@@ -98,7 +98,7 @@ _MAO_2006 = OcrJob(
     job_id="mao-2006-cas",
     ref="Mao2006",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Thermodynamic assessment of the CaO-Al2O3-SiO2 system (Mao, Hillert, Selleby 2006).pdf"
     ),
     report_rel="minerals-thermodynamic/mao-2006-cas",
@@ -109,7 +109,7 @@ _ABDUL_CCR = OcrJob(
     job_id="abdul-2023-ccr",
     ref="Abdul2023",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "CaO-SiO2 assessment using 3rd generation CALPHAD (Abdul, Mawalala, Pisch 2023).pdf"
     ),
     report_rel="minerals-thermodynamic/abdul-2023-ccr",
@@ -120,7 +120,7 @@ _KOROLEVA = OcrJob(
     job_id="koroleva-2017",
     ref="Koroleva2017",
     pdf_rel=(
-        "tmp/sources/thermodynamic/oxide-melt-assessments/"
+        "tmp/sources/melts/oxide-melt-assessments/"
         "Silicate and borate thermodynamic properties (Koroleva, Shtenberg, Bychinsky 2017).pdf"
     ),
     report_rel="minerals-thermodynamic/koroleva-2017",

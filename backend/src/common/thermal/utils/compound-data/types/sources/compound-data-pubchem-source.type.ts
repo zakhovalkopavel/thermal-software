@@ -5,7 +5,7 @@
 export type CompoundDataPubchemSource = {
   /** PUG REST base URL the files were filled from */
   api: string;
-  /** Local folder of the pubchem-<class>.jsonl files, e.g. "shared/sources/compound-data/pubchem" */
+  /** Local folder of the pubchem-<class>.jsonl files, e.g. "tmp/sources/physical-properties/pubchem" */
   cache: string;
   /** Compound page template with "{cid}" (`CompoundDataRecord.pubchemCid`) */
   compoundUrl: string;

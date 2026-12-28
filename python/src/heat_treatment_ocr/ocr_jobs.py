@@ -10,22 +10,8 @@ Large handbooks (400+ pages) are catalogued but not in the default
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class OcrJob:
-    """One source file (or ordered image set) → OCR report directory."""
-
-    job_id: str
-    pick_list: str
-    ref: str
-    source_rel: str
-    pages: tuple[int, ...]
-    note: str = ""
-    # Extra raster pages for multi-image scans (relative to tmp/sources).
-    image_rels: tuple[str, ...] = ()
-    skip_reason: str = ""
+from heat_treatment_ocr.boiling_ocr_jobs import BOILING_OCR_JOBS
+from heat_treatment_ocr.ocr_job import OcrJob
 
 
 def _range(n: int) -> tuple[int, ...]:
@@ -38,7 +24,7 @@ _A1 = OcrJob(
     job_id="a1-conde",
     pick_list="A1",
     ref="Conde2014",
-    source_rel="solution/transport-models/Aqueous LiCl and CaCl2 property formulations (Conde 2014).pdf",
+    source_rel="solutions/transport-models/Aqueous LiCl and CaCl2 property formulations (Conde 2014).pdf",
     pages=(6, 8, 11, 12, 13, 14, 15, 16, 17, 18),
     note=(
         "Conde 2014 correlation pages only: Tables 1–2 SLE (p6), Table 3 VLE (p8), "
@@ -51,7 +37,7 @@ _A2 = OcrJob(
     job_id="a2-concentrative-properties",
     pick_list="A2",
     ref="ConcentrativePropertiesHandbook",
-    source_rel="solution/transport-models/Concentrative properties of aqueous solutions (Wolf 1966).pdf",
+    source_rel="solutions/transport-models/Concentrative properties of aqueous solutions (Wolf 1966).pdf",
     pages=(4, 11, 21, 22),
     note=(
         "20 °C concentrative properties: CaCl₂ (p4), LiCl+MgCl₂ (p11), "
@@ -62,7 +48,7 @@ _A3_CACL2 = OcrJob(
     job_id="a3-cacl2-diagram",
     pick_list="A3",
     ref="RussianPhaseEquilibriaHandbook",
-    source_rel="solution/phase-diagrams/CaCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png",
+    source_rel="solutions/phase-diagrams/CaCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png",
     pages=(1,),
     note="CaCl₂–H₂O phase diagram scan",
 )
@@ -70,7 +56,7 @@ _A3_MGCL2 = OcrJob(
     job_id="a3-mgcl2-diagram",
     pick_list="A3",
     ref="RussianPhaseEquilibriaHandbook",
-    source_rel="solution/phase-diagrams/MgCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png",
+    source_rel="solutions/phase-diagrams/MgCl2-H2O diagram (Киргинцев, Трушникова, Лаврентьева 1972).png",
     pages=(1,),
     note="MgCl₂–H₂O phase diagram scan",
 )
@@ -79,7 +65,7 @@ _A3_BOOK = OcrJob(
     pick_list="A3",
     ref="RussianPhaseEquilibriaHandbook",
     source_rel=(
-        "solution/phase-diagrams/Растворимость неорганических веществ "
+        "solutions/phase-diagrams/Растворимость неорганических веществ "
         "(Киргинцев, Трушникова, Лаврентьева 1972).djvu"
     ),
     pages=_range(248),
@@ -90,7 +76,7 @@ _A4 = OcrJob(
     pick_list="A4",
     ref="Radebe2026",
     source_rel=(
-        "solution/phase-diagrams/Magnesium chloride saltwater solutions "
+        "solutions/phase-diagrams/Magnesium chloride saltwater solutions "
         "(Radebe, Sekele, Ndanduleni 2026).pdf"
     ),
     pages=(4, 7, 8, 9),
@@ -297,28 +283,28 @@ _A6A = OcrJob(
     job_id="a6-ua20154",
     pick_list="A6",
     ref="PatentUa20154",
-    source_rel="quenching/patents/UA20154_NaCl.pdf",
+    source_rel="quenching/salt-cooling-curves/UA20154_NaCl.pdf",
     pages=_range(8),
 )
 _A6B = OcrJob(
     job_id="a6-ua20904",
     pick_list="A6",
     ref="PatentUa20904",
-    source_rel="quenching/patents/UA20904_NaCl.pdf",
+    source_rel="quenching/salt-cooling-curves/UA20904_NaCl.pdf",
     pages=_range(8),
 )
 _A6C = OcrJob(
     job_id="a6-ua432",
     pick_list="A6",
     ref="PatentUa432",
-    source_rel="quenching/patents/UA432_bischofite.pdf",
+    source_rel="quenching/salt-cooling-curves/UA432_bischofite.pdf",
     pages=_range(1),
 )
 _A6D = OcrJob(
     job_id="a6-ua3591",
     pick_list="A6",
     ref="PatentUa3591",
-    source_rel="quenching/patents/SU1576578_heat_treatment.pdf",
+    source_rel="quenching/salt-cooling-curves/SU1576578_heat_treatment.pdf",
     pages=_range(8),
 )
 _B2 = OcrJob(
@@ -386,7 +372,7 @@ _WANG = OcrJob(
     pick_list="solutions",
     ref="WangAnderko2012",
     source_rel=(
-        "solution/transport-models/Modeling thermal conductivity of electrolyte "
+        "solutions/transport-models/Modeling thermal conductivity of electrolyte "
         "mixtures (Wang, Anderko 2012).pdf"
     ),
     pages=_range(26),
@@ -397,7 +383,7 @@ _MAGOMEDOV = OcrJob(
     pick_list="solutions",
     ref="Magomedov1998",
     source_rel=(
-        "solution/transport-models/Теплопроводность водных растворов неорганических "
+        "solutions/transport-models/Теплопроводность водных растворов неорганических "
         "веществ (Магомедов 1998).pdf"
     ),
     pages=_range(7),
@@ -408,7 +394,7 @@ _MOHAMAD = OcrJob(
     pick_list="solutions",
     ref="MohamadJawad2022",
     source_rel=(
-        "solution/transport-models/Thermal conductivity of highly mineralized water "
+        "solutions/transport-models/Thermal conductivity of highly mineralized water "
         "(Mohamad, Jawad, Grimaldo Guerrero 2022).pdf"
     ),
     pages=_range(16),
@@ -470,6 +456,7 @@ OCR_JOBS: dict[str, OcrJob] = {
         _B3,
         _B4,
         _B18A,
+        *BOILING_OCR_JOBS.values(),
     )
 }
 

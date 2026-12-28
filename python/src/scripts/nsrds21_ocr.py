@@ -90,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.pdf.is_file():
         print(f"PDF not found: {args.pdf}", file=sys.stderr)
         print(
-            "Place the NSRDS-21 PDF under shared/sources/nsrds21/ or tmp/sources/nsrds/kinetic-monographs/",
+            "Place the NSRDS-21 PDF under shared/sources/nsrds21/ "
+            "or tmp/sources/chemical-kinetics/gas-phase-reactions/",
             file=sys.stderr,
         )
         return 1
