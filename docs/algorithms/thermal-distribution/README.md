@@ -17,6 +17,7 @@
 → **BC III geometries:** `../heat-conduction/HEAT_CONDUCTION_08–13_BC3_*.md`
 → **Time stepping / oil quench:** `../heat-conduction/HEAT_CONDUCTION_14_TIME_STEPPING.md`
 → **BC selection & Kondratiev:** `../heat-conduction/HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md`
+→ **BC I polynomial read-out:** `../heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`
 
 ### "I need to understand complex geometries / β-scaling"
 → `../heat-conduction/HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md`

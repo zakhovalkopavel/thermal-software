@@ -113,6 +113,7 @@ Specification for temperature field and thermal distribution calculations (not y
 | [`HEAT_CONDUCTION_14_TIME_STEPPING.md`](./heat-conduction/HEAT_CONDUCTION_14_TIME_STEPPING.md) | Nonlinear time-stepping, iterative convergence loop, sequential interval method |
 | [`HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md`](./heat-conduction/HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md) | BC selection criteria, Kondratiev Regular Thermal Regime, inverse IHCP solver |
 | [`HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md`](./heat-conduction/HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md) | Engineering approximations for complex shapes, automated topology classification |
+| [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](./heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md) | Even 4th-degree BC I read-out, error tables, approximation boundaries |
 
 ### Heat transfer coefficient — [`heat-transfer-coefficient/`](./heat-transfer-coefficient/)
 **Role:** Multi-regime HTC orchestrator — entry point for $\alpha(T_s)$ calculation used by the heat conduction solver

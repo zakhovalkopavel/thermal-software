@@ -1,0 +1,185 @@
+# Plan: HTC section contract
+
+Status: 🔵 planned · Formalizes the Processes **HTC** calculator from the
+2026-12-27 request. Implementation steps are in
+[`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md). Quench, heating of a body, and
+Kobasko nucleate-boiling duration stay outside this section. Algorithm formulas
+stay in [`../algorithms/heat-transfer-coefficient/`](../algorithms/heat-transfer-coefficient/HTC_00_REGIMES_OVERVIEW.md).
+Live endpoints stay in [`../api/THERMODYNAMICS_API_SPEC.md`](../api/THERMODYNAMICS_API_SPEC.md)
+and [`../api/SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md).
+
+## 1. Goal
+
+The HTC section returns a heat-transfer coefficient for a chosen cooling or
+heating medium and a chosen geometry. The calculator also states the probable
+heat-transfer regime, ranks applicable correlations, and, for radiating gases,
+splits convective, radiative, and combined coefficients.
+
+The HTC section does **not** compute Kobasko nucleate-boiling duration, body
+temperature history, or quench stitching of boundary conditions.
+
+## 2. Current calculator versus this contract
+
+| Topic | Live now | Required |
+|---|---|---|
+| Medium and geometry | Fluid mode, then an explicit regime switch, then geometry | Medium first, then geometry, then dimensions |
+| Geometry | Dimensions from `geometry/list`; duct wall condition; annulus heated wall | Dimensions, internal or external transfer, surface material, roughness |
+| Medium state | `T_fluid`, `T_surface`, velocity | Medium temperature and flow velocity; surface temperature remains an analysis input |
+| Regime | User picks convection / nucleate / film / condensation | Hint of the probable regime from medium, concentration, and surface state |
+| Solutions | Convection or nucleate only; film and condensation refused | Same film-suppression rule when a sourced concentration threshold exists; otherwise hint, do not invent a cutoff |
+| CHF | Separate tab | Used inside the regime hint for pure liquids and low-concentration solutions |
+| Correlations | Auto, preferred key, compare all | Rank by suitability; pick preferred; compare a chosen set |
+| Kobasko duration | Checkbox on the solution HTC form | Move to Quenching |
+| Gas radiation | `RadiationService` exists; HTC calculator returns convection `h` only | Add gas radiative `h`, combined `h`, and the share of each |
+| Mean beam length | Body-geometry tab; Hottel \(3.6 V/S\) plus sphere / cylinder / cube | Same sources; expose \(L\) on the gas HTC path |
+
+## 3. Input order
+
+1. **Medium.** Named gas, gas mixture, liquid, or aqueous solution. Then medium
+   temperature and flow velocity. A solution also takes salt and mass fraction.
+   A radiating gas takes mole fractions of \(\mathrm{H_2O}\) and \(\mathrm{CO_2}\).
+2. **Geometry.** Shape from `geometry/list`, then dimensions. State whether heat
+   transfer is **internal** (pipe, duct, annulus) or **external** (plate,
+   cylinder or sphere in cross-flow, pool). Internal / external selects the
+   correlation family; it is not a second geometry name.
+3. **Surface.** Material from the metals / refractory catalogue when a
+   correlation or radiation model needs emissivity. Roughness \(R_a\) or
+   sand-grain \(e\) when the chosen correlation uses it (Gorenflo, Cooper,
+   rough ducts). Omit unused surface fields.
+4. **Surface temperature.** Required for natural convection, boiling,
+   condensation, and gas radiation. The regime hint uses this value.
+
+Pressure stays an optional medium field, default `STANDARD_CONDITIONS`.
+
+## 4. Regime hint
+
+The hint is advisory. The user may still force a regime. The hint never invents
+a missing boiling point, CHF, or concentration threshold.
+
+### 4.1 Condensation
+
+Condensation is possible when the surface is colder than the vapour and colder
+than the boiling point of that vapour at the stated pressure. The hint then
+names condensation. Film-condensation correlations stay on the condensation
+geometries already in the calculator.
+
+### 4.2 Single-phase convection
+
+If the surface is below the boiling onset for that medium, or the fluid cannot
+boil under the stated conditions, the hint names convection. Velocity \(0\) is
+natural convection; otherwise forced or mixed, as the existing flow-mode helper
+already classifies.
+
+### 4.3 Boiling window for pure liquids and low-concentration solutions
+
+Analyse CHF / MHF from [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md)
+before naming a boiling regime.
+
+On the boiling curve, with \(T_\mathrm{sat}\) the boiling point at the stated
+pressure:
+
+| Surface state | Regime |
+|---|---|
+| \(T_s\) below boiling onset | convection |
+| from onset superheat up to the Leidenfrost point | nucleate boiling |
+| above Leidenfrost | film boiling |
+
+Leidenfrost is the film-collapse / MHF temperature, not the CHF temperature.
+CHF is the peak-flux point inside the nucleate branch. The hint reports both
+boundaries when the endpoint can compute them. If CHF or Leidenfrost cannot be
+evaluated, the hint says so and does not guess a regime from temperature alone.
+
+### 4.4 Salt solutions and film-boiling suppression
+
+Above a salt-specific concentration, film boiling is suppressed. The remaining
+regimes are convection and nucleate boiling. That is the Kobasko intensive-quench
+window already noted in [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md) §3.2.
+
+**Concentration threshold.** There is no single cutoff for every salt. The
+project stores verification examples with no film boiling (8 % and 12 %
+\(\mathrm{CaCl_2}\), 6 % \(\mathrm{Na_2CO_3}\), 12 % \(\mathrm{NaCl}\), all at
+20 °C) in [`SOLUTION_VERIFICATION_EXAMPLES.md`](SOLUTION_VERIFICATION_EXAMPLES.md)
+§3.5. Those rows are case reports, not a general threshold. Until a registered
+source prints a salt-specific suppression concentration, the hint must say that
+the threshold is unknown and must not treat the example mass percents as a
+universal limit.
+
+When a sourced threshold exists and the bath is at or above it, the hint omits
+film boiling. Solution `/htc` already refuses film boiling; the hint must still
+explain why.
+
+## 5. Correlation choice
+
+When several algorithms apply to the same shape and conditions:
+
+| Control | Behaviour |
+|---|---|
+| Ranked list | Order applicable correlations by suitability: geometry match, fluid match, then whether Re / Pr / Ra sit inside the printed validity range |
+| Preferred | User picks one key; Auto uses the top-ranked valid key |
+| Compare | User selects several keys, or all applicable keys; results show \(h\) side by side |
+
+Auto keeps the documented switches in the thermodynamics spec. An unsourced Auto
+geometry still refuses. A preferred unsourced key still evaluates, as now.
+
+## 6. Gas convection plus radiation
+
+For a gas or gas mixture the result has three coefficients:
+
+| Symbol | Meaning |
+|---|---|
+| \(h_\mathrm{conv}\) | existing convection HTC |
+| \(h_\mathrm{rad}\) | gas radiative HTC from `RadiationService.gasRadiationHTC` |
+| \(h\) | \(h_\mathrm{conv}+h_\mathrm{rad}\) |
+
+Show the share of each contribution. Radiating species in this step are
+\(\mathrm{H_2O}\) and \(\mathrm{CO_2}\), alone or together. The model is the
+existing Hottel–Mikheev emissivity in `RadiationService`, with Mikheev 1977 as
+the registered source.
+
+Mean beam length \(L\):
+
+- default: bounding gas volume and surface, \(L = 3.6 V/S\);
+- sphere, cylinder, and cube: the shape formulae already in
+  `BodyGeometryHelper.meanBeamLength`.
+
+Surface emissivity comes from the chosen material at surface temperature, or
+from a scalar override. If emissivity or \(L\) is missing, return \(h_\mathrm{conv}\)
+and state that radiation was skipped.
+
+Furnace-wall re-radiation, wall temperature different from gas temperature, and
+open-space ambient radiation belong to the heating-process plan, not to this
+HTC coefficient split.
+
+## 7. Outputs
+
+- Primary \(h\) (and \(h_\mathrm{conv}\), \(h_\mathrm{rad}\) for radiating gas)
+- Regime hint and the boundaries used
+- Geometry, internal/external, characteristic length
+- Ranked correlation list, the key used, validity warnings
+- Comparison table when requested
+- Existing charts: \(h\) versus velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\)
+
+## 8. Out of this section
+
+| Item | Where it goes |
+|---|---|
+| Kobasko nucleate-boiling duration \(\tau_{nb}\) | Quenching; [`HTC_05_TRANSIENT_NUCLEATE_DURATION.md`](../algorithms/heat-transfer-coefficient/HTC_05_TRANSIENT_NUCLEATE_DURATION.md) remains the algorithm note |
+| Body heating and \(T(\mathbf{x},t)\) | Separate heating-process plan |
+| Dirichlet / Robin stitching with piecewise \(h(T_s)\) | Quenching |
+| Inverse HTC from a cooling curve | [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md), quench engine |
+
+## 9. Work breakdown
+
+Implementation steps I1–I7 are in [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md).
+Review that plan before any HTC code change. Do not start quench or heating
+work from this contract.
+
+## 10. Open items
+
+1. Salt-specific film-suppression concentrations need registered sources. Until
+   then the hint reports “threshold unknown”.
+2. Whether solution film boiling is ever offered below the threshold is a quench
+   data question; the HTC section may keep refusing film boiling for solutions
+   until a sourced model exists.
+3. Ranking weights are locked in [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md)
+   §2.2, pending review of that plan.

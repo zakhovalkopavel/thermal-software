@@ -27,7 +27,7 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: remaining digitised curves, D11 verification |
+| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). HTC improvements plan [`HTC_IMPROVEMENTS.md`](../plans/HTC_IMPROVEMENTS.md) reviewed. Quench plan [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md) covers stitch, piecewise \(h\), BC I start, Kirchhoff \(\lambda(T)\) and BC I polynomial gates in [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md); heating stays a separate plan. Lozano 2015 AISI 304 cooling curves noted as pick-list B21 for later digitisation. Next: remaining digitised curves, quench plan review, D11 verification |
 | **Source-extractor (SE)** | ~88% | Phases 0–5 + review port; §12 cutover still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md). Next: page segmentation and universal graphic digitization, plan only — [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](../plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) |
 
 ---
@@ -125,26 +125,26 @@
 - [x] `thermodynamics-fluid.controller.ts` (fluid/gas property endpoints)
 - [x] `numeric.controller.ts` (Brent, Nelder-Mead, regression endpoints)
 
-### Services (8 / 8 created)
+### Services
 
 | Service | Lines | Tests | Notes |
 |---------|-------|-------|-------|
-| `fluid-property.service.ts` | 261 | ✅ Added | catalogues + Cp/μ/ρ/λ + validation |
-| `dimensionless-calculation.service.ts` | 244 | ✅ Added | resolveFluid, Re/Pr/Gr/Ra, Nu |
+| `fluid-property.service.ts` | 290 | ✅ Added | Cp/μ/ρ/λ; gas ρ uses T_r/P_r switch |
+| `dimensionless-calculation.service.ts` | 153 | ✅ Added | rich `/dimensionless`; tiny `nusseltTiny` / `htc` |
+| `fluid-resolve.service.ts` / `nusselt-compare.service.ts` | 158 / 36 | ✅ Added | tiny scalars vs rich validity; `allCorrelations` |
 | `gas-properties.service.ts` | 297 | ✅ Present | NASA H/S/G + Cp (97 lines) |
 | `radiation.service.ts` | 165 | ✅ Full (192 lines) | |
-| `dimensionless-numbers.service.ts` | 156 | ✅ Added | scalars, geometry, Nu dispatcher |
+| `dimensionless-numbers.service.ts` | 232 | ✅ Added | selected correlation only |
 | `transport.service.ts` | 263 | ✅ Present | mixture λ/μ (180 lines) |
-| `diffusion.service.ts` | 67 | ✅ Expanded | binary + Wilke effective D |
-| `aerodynamics.service.ts` | 40 | ✅ Added | Ergun ΔP/L + superficial velocity |
+| `diffusion.service.ts` / `aerodynamics.service.ts` | 67 / 40 | ✅ Added | Wilke D; Ergun ΔP/L |
 | `compound-fluid-props.service.ts` | 187 | ✅ Present | 103 lines |
 
 ### DTOs (25+ files) — ✅ Complete
-All input/output DTOs for fluid, dimensionless, geometry, numeric endpoints in `dto/index.ts`.
+Tiny `nusselt-tiny-result.dto.ts` / `htc-tiny-result.dto.ts` sit beside the rich pack in `dto/index.ts`.
 
 ### Types (4 files) — ✅ Complete
 - [x] `known-fluid.type.ts` + `KnownFluids` — named fluids = `FLUID_REGISTRY` keys (+ `gas_mix`); no separate allowlist
-- [x] `correlation-name.type.ts`
+- [x] `correlation-name.type.ts`; `fluid-transport-scalars.type.ts`; `resolved-fluid-props.type.ts`
 - [x] `flow-regime.type.ts`
 
 ### Interfaces / catalogue types — ✅ Complete
