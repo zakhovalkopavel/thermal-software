@@ -127,8 +127,8 @@ backend/src/modules/refractory/constants/
 ### Combustion module — types (November 2026)
 
 Former `modules/combustion/interfaces/*.interface.ts` data shapes are `export type` under
-`modules/combustion/types/` (`CondensedFuel`, `GasStream`, `MarchResult`, …). Bed layer physics:
-`BedMarchService`; orchestration: `BedCombustionService`.
+`modules/combustion/types/` (`CondensedFuel`, `DissociationReactionId`, …). Flame products: WGS then
+`DissociationEquilibriumService`; bed: `BedMarchService`; orchestration: `BedCombustionService`.
 
 ### Common thermal library — types vs interfaces (November 2026)
 
@@ -169,7 +169,7 @@ backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPER
 ├── solid-property-input.dto.ts              SolidPropertyInputDto
 ├── solid-cp-result.dto.ts                   SolidCpResultDto
 ├── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
-└── solid-range-average-*.dto.ts             SolidRangeAverageInputDto / SolidRangeAverageResultDto
+└── solid-range-average-*.dto.ts             SolidRangeAverage*; tiny Nu/HTC DTOs; `FluidResolveService`
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto
@@ -494,7 +494,7 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 ---
 
 **Created:** February 2, 2026, 07:00  
-**Last Updated:** February 2, 2026, 07:00  
+**Last Updated:** December 28, 2026 (tiny Nusselt/HTC DTOs; FluidResolveService)  
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
 

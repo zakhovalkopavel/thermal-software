@@ -1,6 +1,6 @@
 # 01 — Shared Physics
 
-**Services:** `CombustionEnthalpyService`, `ProductEquilibriumService`, `FlameSolverService`
+**Services:** `CombustionEnthalpyService`, `ProductEquilibriumService`, `DissociationEquilibriumService`, `FlameSolverService`
 **Utils:** `utils/element-balance/`, `utils/gas-flows/`, `utils/fuel-resolver/`, `utils/step-result/` (one function per file)
 
 ## 1.1 Enthalpy reference
@@ -87,9 +87,27 @@ Kp(T) · (C − x)(E − x) = x · (H/2 − E + x),     Kp = exp(−ΔG°_WGS / 
 x ∈ [max(0, E − H/2), min(C, E)]               (brentq, tol 1e-12·(x_max − x_min))
 ```
 
-`ΔG°` from `GasPropertiesService.gibbsEnergy` (NASA-7): Kp(1100 K) ≈ 1, Kp(600 K) > 20, Kp(1500 K) < 0.5.
+`ΔG°` from `GasPropertiesService.gibbsEnergy` (NASA-9 when the compound has `nasa9Key`, otherwise NASA-7):
+Kp(1100 K) ≈ 1, Kp(600 K) > 20, Kp(1500 K) < 0.5.
 The WGS is equimolar, so Kp does not depend on pressure. Inert species (Ar) pass through unchanged.
 Insufficient O for SO2 throws.
+
+After the split, `DissociationEquilibriumService.apply` re-equilibrates the gas at `(T, P)` with
+`P = COMBUSTION.ATMOSPHERIC_PRESSURE_PA` (NASA standard state `P° = 1 bar`):
+
+```
+CO2 ⇌ CO + ½ O2     CO + H2O ⇌ CO2 + H2     H2O ⇌ ½ H2 + OH
+½ H2 ⇌ H            ½ O2 ⇌ O
+K(T) = exp(−ΔG°(T) / RT)     Kp uses partial pressures p_i / P°
+```
+
+The WGS row plus CO2 dissociation span `H2O ⇌ H2 + ½ O2` and keep the Newton Jacobian
+well-conditioned when `n(O2)` is tiny. Extents are solved with Newton and `luSolve`; mole numbers
+stay non-negative. Mole-changing steps depend on `P`. Below `K = 1e-12` the dissociated share is
+negligible and the undissociated / WGS split is returned. N2, SO2 and inerts pass through.
+At 1500 K lean products stay on the complete-combustion split; at flame `T` a few percent of
+CO, H2, OH, H and O appear and `T_flame` drops. Packed-bed layers stay kinetic and radical-free;
+only the burnout flame solve uses this equilibrium.
 
 ## 1.5 Flame solver (`FlameSolverService.solveStep`)
 
@@ -134,13 +152,15 @@ takes an **absolute** x-tolerance, like `scipy.optimize.brentq(xtol=tol)`; the l
 | `DIVISION_FLOOR` | 1e-300 | lower bound of divisors that may be zero |
 
 Other constants in `constants/` (one object per file): `ATOMIC_MASS` and `ELEMENTS` (reacting elements),
-`PRODUCT_SPECIES` (fixed keys of species maps in responses), `BED_KINETICS` and `BED_REACTIONS` (mode 4),
+`PRODUCT_SPECIES` (fixed keys of species maps in responses, including OH, H, O),
+`DISSOCIATION_REACTIONS` (Kp stoichiometry and Newton tolerances), `BED_KINETICS` and `BED_REACTIONS` (mode 4),
 `MODE_INPUT_KEY` (flue-gas facade), `COMBUSTION_EXAMPLES` (Swagger examples).
 
 ## 1.7 Validation (unit tests)
 
 - H(298) = ΔHf for all NASA species (±0.5 kJ/mol; NO/NO2 ±1.5), enthalpy monotone to 10 000 K, S298
-- pure C in O2 releases −ΔHf(CO2); CH4 LHV ≈ 50 MJ/kg; LHV ⇄ ΔHf round trip; briquette LHV ≈ 22.95 MJ/kg
-- lean / rich / very rich regimes; WGS satisfied at the solved composition
+- pure C in O2 closes energy and element balances (CO from dissociation); CH4 LHV ≈ 50 MJ/kg; LHV ⇄ ΔHf round trip; briquette LHV ≈ 22.95 MJ/kg
+- lean / rich / very rich regimes; WGS satisfied at the solved composition before dissociation
+- dissociation `K(T)` matches `exp(−ΔG°/RT)` from NASA `G`; methane/air λ = 1 shows CO, H2, OH and a lower `T_flame` than the undissociated 2250–2400 K band
 - element residual < 1e-9; energy residual < 0.01 K-equivalent (residual / (m_gas · 1000 J/(kg·K)))
 - SO2/SO3 NASA-7 coefficient sets were swapped (low/high) in the compound files and are fixed

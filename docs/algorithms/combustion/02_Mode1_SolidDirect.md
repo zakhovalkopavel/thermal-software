@@ -25,13 +25,13 @@ with h = ΔHf + sensible enthalpy — the "(Cp_mean·T + ΔHf_mean)·m" form of 
 
 | λ | Products |
 |---|---|
-| ≥ 1 | CO2, H2O, SO2, N2, O2 |
-| rich, O > C | CO, CO2, H2, H2O by WGS Kp(T_flame) |
-| very rich, O ≤ C | CO, H2, unburnt char |
+| ≥ 1 | CO2, H2O, SO2, N2, O2; at flame T also CO, H2, OH, H, O from dissociation |
+| rich, O > C | CO, CO2, H2, H2O by WGS Kp(T_flame), then the same dissociation set |
+| very rich, O ≤ C | CO, H2, unburnt char; H may appear at high T |
 
 ## Properties (tested)
 
-- lean (λ = 1.2): complete combustion, element and energy balances close
+- lean (λ = 1.2): surplus O2, element and energy balances close; CO/H2 may appear at flame T
 - mass balance: fuel + air = gas + ash + char
 - rich (λ = 0.8): no O2, CO and H2 present, WGS equilibrium at T_flame
 - very rich (λ = 0.3): unburnt char

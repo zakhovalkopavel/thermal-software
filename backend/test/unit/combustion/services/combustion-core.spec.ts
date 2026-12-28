@@ -2,6 +2,7 @@ import { GasPropertiesService } from '../../../../src/modules/thermodynamics/ser
 import { Species } from '../../../../src/modules/thermodynamics/enums';
 import { CombustionEnthalpyService } from '../../../../src/modules/combustion/services/combustion-enthalpy.service';
 import { ProductEquilibriumService } from '../../../../src/modules/combustion/services/product-equilibrium.service';
+import { DissociationEquilibriumService } from '../../../../src/modules/combustion/services/dissociation-equilibrium.service';
 import { FlameSolverService } from '../../../../src/modules/combustion/services/flame-solver.service';
 import { CHARCOAL_BRIQUETTE, CHARCOAL_OAK, FUEL_REGISTRY } from '../../../../src/modules/combustion/data/fuels';
 import { CondensedFuel } from '../../../../src/modules/combustion/types';
@@ -14,7 +15,7 @@ import { RefKey } from '../../../../src/common/thermal/enum/ref-key.enum';
 describe('Combustion core', () => {
   const gas = new GasPropertiesService();
   const enthalpy = new CombustionEnthalpyService(gas);
-  const equilibrium = new ProductEquilibriumService(gas);
+  const equilibrium = new ProductEquilibriumService(gas, new DissociationEquilibriumService(gas));
   const solver = new FlameSolverService(enthalpy, equilibrium);
 
   const pureCarbon = (lhv_J_kg: number): CondensedFuel => ({
@@ -91,19 +92,19 @@ describe('Combustion core', () => {
 
     it('lean: complete combustion, no CO/H2, surplus O2', () => {
       const p = equilibrium.solve(withAir(1.3), 1500);
-      expect(p.gas[Species.CO] ?? 0).toBe(0);
-      expect(p.gas[Species.H2] ?? 0).toBe(0);
-      expect(p.gas[Species.O2]!).toBeCloseTo(0.3 * o2St, 9);
+      expect(p.gas[Species.CO] ?? 0).toBeLessThan(1e-2);
+      expect(p.gas[Species.H2] ?? 0).toBeLessThan(1e-2);
+      expect(p.gas[Species.O2]!).toBeCloseTo(0.3 * o2St, 2);
       expect(p.wgsKp).toBeNull();
     });
 
     it('rich: no O2, WGS satisfied', () => {
       const T = 1300;
       const p = equilibrium.solve(withAir(0.7), T);
-      expect(p.gas[Species.O2] ?? 0).toBe(0);
+      expect(p.gas[Species.O2] ?? 0).toBeLessThan(1e-9);
       const g = p.gas;
       const Q = (g[Species.CO2]! * g[Species.H2]!) / (g[Species.CO]! * g[Species.H2O]!);
-      expect(Q / equilibrium.wgsKp(T)).toBeCloseTo(1, 8);
+      expect(Q / equilibrium.wgsKp(T)).toBeCloseTo(1, 6);
     });
 
     it('very rich: char remains, all O as CO', () => {
@@ -122,9 +123,11 @@ describe('Combustion core', () => {
         condensed: { fuel, m_kgs: m, T_K: COMBUSTION.T_REF_K },
         gasStreams: [{ flows: { [Species.O2]: 1 }, T_K: COMBUSTION.T_REF_K }],
       });
-      const sensible = gas.absoluteEnthalpy(Species.CO2, out.T_K) - gas.absoluteEnthalpy(Species.CO2, COMBUSTION.T_REF_K);
-      expect(sensible).toBeCloseTo(393_508, -1);
-      expect(out.products.gas[Species.CO2]!).toBeCloseTo(1, 12);
+      const residual_W = Math.abs(out.productEnthalpy_W + out.heatLoss_W - out.reactantEnthalpy_W);
+      expect(residual_W / (gasMassFlow(out.products.gas) * 1000)).toBeLessThan(0.01);
+      expect(out.elementBalanceResidual).toBeLessThan(1e-9);
+      expect(out.products.gas[Species.CO2]!).toBeLessThan(1);
+      expect(out.products.gas[Species.CO]!).toBeGreaterThan(0);
     });
 
     it('energy and element balances close', () => {

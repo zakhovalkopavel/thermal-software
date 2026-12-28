@@ -5,7 +5,7 @@
 `modules/ChemicalKinetics.js`, `classes/FuelDatabase.js`), `legacy/scripts/recuperator.js` (`findMaxFlameT`)
 
 All four calculation modes share one energy balance (absolute enthalpies, solved with `brentq`)
-and one product-composition routine (element balance + water-gas shift equilibrium). The
+and one product-composition routine (element balance + water-gas shift + NASA Kp dissociation). The
 recuperator selects one of the four modes and uses its flue gas (`CombustionService.flueGas()`).
 
 | Chapter | Content |
@@ -39,6 +39,7 @@ CombustionController ──► CombustionService (facade; flueGas() = selected m
 shared core:
   FlameSolverService ──► CombustionEnthalpyService ──► GasPropertiesService.absoluteEnthalpy (NASA-7)
                      └─► ProductEquilibriumService  ──► GasPropertiesService.gibbsEnergy   (WGS Kp)
+                                              └─► DissociationEquilibriumService (OH, H, O, CO, H2)
 utils: element-balance (formula parsing, air flows, residuals), fuel-resolver (preset/custom fuel,
        fuel flow from power), step-result mapper
 data:  data/fuels (charcoal-briquette, charcoal-oak, map-pro)
@@ -62,8 +63,8 @@ data:  data/fuels (charcoal-briquette, charcoal-oak, map-pro)
   C → CO is then nearly thermoneutral and the mode 2 generator with cold primary air cools to
   ≈ 180–320 K (formally valid root, physically meaningless). Use preheated primary air or an
   LHV-based fuel definition (`lhv_J_kg`, e.g. 30 MJ/kg). The preset data is kept unchanged.
-- No dissociation beyond the water-gas shift (CO2 ⇌ CO + ½O2, H2O ⇌ H2 + ½O2 are not modelled);
-  lean/stoichiometric flame temperatures above ≈ 2300 K are overestimated.
+- Dissociation covers OH, H and O (plus CO and H2). HO2, H2O2, N and thermal NO are left for a later
+  cut; thermal NO barely moves flame `T`.
 - Bed kinetics has no sulphur chemistry (fuels with S are rejected) and no reverse methanation;
   the legacy Boudouard constants make the reduction zone sluggish (see [05](05_Mode4_Bed.md)).
 - The MAP-Pro preset composition (C3H6 0.995 / C3H8 0.005) is to be confirmed against the supplier SDS.

@@ -58,7 +58,7 @@ primary/secondary air; mode 4 adds the per-layer table. Results as cards (temper
 
 | Chart | Component | Axes / series |
 |-------|-----------|---------------|
-| Product composition | `CategoryBarChart` (grouped) | categories = `N2, O2, CO2, CO, H2O, H2, SO2`; series = mole fractions of each step result (modes 2, 4: `generator` and `burnout`) |
+| Product composition | `CategoryBarChart` (grouped) | categories = `N2, O2, CO2, CO, H2O, H2, SO2, OH, H, O`; series = mole fractions of each step result (modes 2, 4: `generator` and `burnout`) |
 | Mass balance | `CategoryBarChart` (stacked) | column 1 = `mFuel_kgs` + air (+ steam, mode 4) stacked, column 2 = `mGas_kgs` + char + ash of the last step — visual check of the balance |
 | Excess-air sweep | `XYLineChart` | x = `kExcessAir` (1.0–2.0, step 0.05, ≤ 21 points via `useQueries`); y1 = `tFlame_K` [K]; y2 (right) = `mGas_kgs` of the last step; vertical plot line at the entered α. Runs on "Sweep α" button, not on every Calculate; modes 1–3 only |
 | Bed profile (mode 4) | `XYLineChart` | x = `layers[].z_m`; y1 = `tGas_K`, `tSolid_K`; y2 (right) = mole fractions O2, CO2, CO |

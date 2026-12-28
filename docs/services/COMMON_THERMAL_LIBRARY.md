@@ -18,10 +18,10 @@ shared/processed/NASA/
 backend/src/common/thermal/
 ├── index.ts                    ← barrel export
 ├── compound/
-│   ├── gas/                    ← 16 pure-species CompoundValue objects
-│   │   ├── air.ts, ar.ts, ch4.ts, co.ts, co2.ts, h2.ts, h2o.ts
-│   │   ├── n2.ts, nh3.ts, no.ts, no2.ts, o2.ts, so2.ts, so3.ts
+│   ├── gas/                    ← 24 pure-species CompoundValue objects from compound-data
 │   │   ├── registry.ts         ← GAS_REGISTRY: Record<Species, CompoundValue>
+│   │   ├── gas-compound-binding.ts
+│   │   ├── air.ts
 │   │   └── index.ts
 │   └── composition/
 │       ├── air.composition.ts  ← AIR_MOLE_COMPOSITION (dry air mole fractions)
@@ -65,7 +65,7 @@ backend/src/common/utils/       ← numerics: bessel/, root-finding/, optimizati
 **File:** `compound/gas/registry.ts`  
 **Type:** `Record<Species, CompoundValue>`
 
-Sixteen pure-species compounds, keyed by the `Species` enum from the thermodynamics module:
+Twenty-four pure-species compounds, keyed by the `Species` enum from the thermodynamics module:
 
 | Key | Name | Mr [kg/mol] | Data sources |
 |-----|------|-------------|--------------|
@@ -75,6 +75,9 @@ Sixteen pure-species compounds, keyed by the `Species` enum from the thermodynam
 | `H2O` | Water vapour | 0.018015 | NASA-7, polynomial Cp |
 | `CO` | Carbon monoxide | 0.028010 | NASA-7, polynomial Cp |
 | `H2` | Hydrogen | 0.002016 | NASA-7, polynomial Cp |
+| `OH` | Hydroxyl | 0.017007 | NASA-9/NASA-7 (`OH`); formula `HO`; Svehla transport tables, no fitted μ/λ |
+| `H` | Atomic hydrogen | 0.00100794 | NASA-9/NASA-7; bound by compound id `atomic_hydrogen` |
+| `O` | Atomic oxygen | 0.0159994 | NASA-7 only |
 | `CH4` | Methane | 0.016043 | NASA-7, DIPPR 107 Cp |
 | `NH3` | Ammonia | 0.017031 | Polynomial Cp |
 | `NO` | Nitric oxide | 0.030006 | NASA-7 |
@@ -118,10 +121,10 @@ export type CompoundValue = {
   epsilonToKb?: number;                 // K  (Lennard-Jones ε/k)
   stockmayerDelta?: number;             // [-] Stockmayer δ (polar CE)
   criticalTemperature?: number;         // K
-  criticalPressure?: number;            // Pa (Peng–Robinson fallback)
+  criticalPressure?: number;            // Pa (T_r, P_r density switch)
   criticalVolume?: number;              // m³/mol
   acentricFactor?: number;              // [-]
-  coolpropKey?: string;                 // CoolProp fluid NAME → Helmholtz ρ + TRANSPORT λ
+  coolpropKey?: string;                 // CoolProp fluid NAME → Helmholtz ρ branch + TRANSPORT λ
   nasa7Key?: string;                    // key in shared/processed/NASA/nasa7.json
   nasa9Key?: string;                    // key in shared/processed/NASA/nasa9.json
   heatCapacity?: {                      // optional when a NASA key is present

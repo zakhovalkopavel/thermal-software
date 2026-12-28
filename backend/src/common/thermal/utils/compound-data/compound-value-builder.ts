@@ -18,6 +18,8 @@ export class CompoundValueBuilder {
    * One `CompoundValue` for a `GAS_REGISTRY` key.
    * Gas-phase equations and the first gas-phase formation values are kept.
    * Lennard-Jones σ is converted from metres to angstroms.
+   * Flame radicals may carry NASA keys without fitted μ/λ equations (Svehla tables only);
+   * those species still register so combustion can read H and G.
    */
   static forGas(key: string, query: GasCompoundQuery): CompoundValue {
     const { doc, record, meta } = CompoundValueBuilder.matchingRecord(key, query);
@@ -30,8 +32,9 @@ export class CompoundValueBuilder {
       record.equations?.thermalConductivity?.gas,
       `${key} thermal conductivity`,
     );
-    if (!viscosity) throw new Error(`Compound data has no gas viscosity for ${key}`);
-    if (!thermalConductivity) {
+    const hasNasa = Boolean(query.nasa7Key || query.nasa9Key);
+    if (!viscosity && !hasNasa) throw new Error(`Compound data has no gas viscosity for ${key}`);
+    if (!thermalConductivity && !hasNasa) {
       throw new Error(`Compound data has no gas thermal conductivity for ${key}`);
     }
 
@@ -61,8 +64,8 @@ export class CompoundValueBuilder {
       ...(query.nasa9Key ? { nasa9Key: query.nasa9Key } : {}),
       ...(coolpropKey ? { coolpropKey } : {}),
       ...(heatCapacity ? { heatCapacity } : {}),
-      viscosity,
-      thermalConductivity,
+      ...(viscosity ? { viscosity } : {}),
+      ...(thermalConductivity ? { thermalConductivity } : {}),
     };
   }
 

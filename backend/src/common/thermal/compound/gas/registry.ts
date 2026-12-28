@@ -16,6 +16,9 @@ export const GAS_REGISTRY: Record<keyof typeof GAS_COMPOUND_BINDING, CompoundVal
   H2O:    CompoundValueBuilder.forGas('H2O', GAS_COMPOUND_BINDING.H2O),
   H2:     CompoundValueBuilder.forGas('H2', GAS_COMPOUND_BINDING.H2),
   CH4:    CompoundValueBuilder.forGas('CH4', GAS_COMPOUND_BINDING.CH4),
+  OH:     CompoundValueBuilder.forGas('OH', GAS_COMPOUND_BINDING.OH),
+  H:      CompoundValueBuilder.fromId('atomic_hydrogen'),
+  O:      CompoundValueBuilder.forGas('O', GAS_COMPOUND_BINDING.O),
   C2H6:   CompoundValueBuilder.forGas('C2H6', GAS_COMPOUND_BINDING.C2H6),
   C3H8:   CompoundValueBuilder.forGas('C3H8', GAS_COMPOUND_BINDING.C3H8),
   C4H10:  CompoundValueBuilder.forGas('C4H10', GAS_COMPOUND_BINDING.C4H10),
@@ -42,6 +45,7 @@ export const FLUID_REGISTRY: Readonly<Record<string, CompoundValue>> = {
 
 export const {
   Ar, N2, O2, CO2, CO, H2O, H2, CH4,
+  OH, H, O,
   C2H6, C3H8, C4H10, iC4H10, C2H2, C3H4, aC3H4, C3H6,
   NH3, SO2, SO3, NO, NO2,
 } = GAS_REGISTRY;

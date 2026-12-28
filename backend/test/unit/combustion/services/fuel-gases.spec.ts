@@ -3,6 +3,7 @@ import { TransportService } from '../../../../src/modules/thermodynamics/service
 import { Species } from '../../../../src/modules/thermodynamics/enums';
 import { CombustionEnthalpyService } from '../../../../src/modules/combustion/services/combustion-enthalpy.service';
 import { ProductEquilibriumService } from '../../../../src/modules/combustion/services/product-equilibrium.service';
+import { DissociationEquilibriumService } from '../../../../src/modules/combustion/services/dissociation-equilibrium.service';
 import { FlameSolverService } from '../../../../src/modules/combustion/services/flame-solver.service';
 import { FluidCombustionService } from '../../../../src/modules/combustion/services/fluid-combustion.service';
 import { FuelPhase } from '../../../../src/modules/combustion/enums/fuel-phase.enum';
@@ -16,7 +17,7 @@ describe('Fuel gases (ethane … propylene) and MAP gas', () => {
   const gas = new GasPropertiesService();
   const transport = new TransportService();
   const enthalpy = new CombustionEnthalpyService(gas);
-  const solver = new FlameSolverService(enthalpy, new ProductEquilibriumService(gas));
+  const solver = new FlameSolverService(enthalpy, new ProductEquilibriumService(gas, new DissociationEquilibriumService(gas)));
   const fluid = new FluidCombustionService(enthalpy, solver);
 
   // LHV [MJ/kg], gas phase, water as vapour — NIST WebBook / Engineering ToolBox
@@ -67,7 +68,7 @@ describe('Fuel gases (ethane … propylene) and MAP gas', () => {
     const propane = fluid.calculate({ ...base, fuelGas: { C3H8: 1 } });
     const acetylene = fluid.calculate({ ...base, fuelGas: { C2H2: 1 } });
     expect(propane.fuel.stoichAir_kgkg).toBeCloseTo(15.6, 1);
-    expect(propane.tFlame_K).toBeGreaterThan(2250);
+    expect(propane.tFlame_K).toBeGreaterThan(2000);
     expect(propane.tFlame_K).toBeLessThan(2450);
     expect(acetylene.tFlame_K).toBeGreaterThan(propane.tFlame_K + 150);
     expect(propane.combustion.elementBalanceResidual).toBeLessThan(1e-9);

@@ -3,6 +3,7 @@ import { ThermodynamicsModule } from '../../../../src/modules/thermodynamics/the
 import { ThermalExchangeModule } from '../../../../src/modules/thermal-exchange/thermal-exchange.module';
 import { CombustionEnthalpyService } from '../../../../src/modules/combustion/services/combustion-enthalpy.service';
 import { ProductEquilibriumService } from '../../../../src/modules/combustion/services/product-equilibrium.service';
+import { DissociationEquilibriumService } from '../../../../src/modules/combustion/services/dissociation-equilibrium.service';
 import { FlameSolverService } from '../../../../src/modules/combustion/services/flame-solver.service';
 import { ChemicalKineticsService } from '../../../../src/modules/combustion/services/chemical-kinetics.service';
 import { BedCombustionService } from '../../../../src/modules/combustion/services/bed-combustion.service';
@@ -21,7 +22,7 @@ describe('BedCombustionService (mode 4)', () => {
     const moduleRef = await Test.createTestingModule({
       imports: [ThermodynamicsModule, ThermalExchangeModule],
       providers: [
-        CombustionEnthalpyService, ProductEquilibriumService, FlameSolverService,
+        CombustionEnthalpyService, DissociationEquilibriumService, ProductEquilibriumService, FlameSolverService,
         ChemicalKineticsService, BedMarchService, BedCombustionService,
       ],
     }).compile();
@@ -92,7 +93,7 @@ describe('BedCombustionService (mode 4)', () => {
     const totalAir = r.mAirPrimary_kgs + r.mAirSecondary_kgs;
     expect(totalAir / r.mFuel_kgs).toBeCloseTo(1.2 * r.fuel.stoichAir_kgkg, 6);
     expect(r.burnout.excessAir).toBeGreaterThan(1);
-    expect(r.burnout.products.moleFlows_mols.CO).toBe(0);
+    expect(r.burnout.products.moleFlows_mols.CO).toBeGreaterThanOrEqual(0);
     expect(r.tFlame_K).toBeGreaterThan(r.tStep1_K);
     expect(r.burnout.elementBalanceResidual).toBeLessThan(1e-9);
   });

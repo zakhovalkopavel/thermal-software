@@ -75,7 +75,7 @@ class CombustionStepResultDto {
   tOut_K: number;                // outlet temperature [K]
   excessAir: number;             // O2 supplied / O2 needed by this step's inventory
   products: {
-    moleFlows_mols: Record<string, number>;   // N2, O2, CO2, CO, H2O, H2, SO2 always; inerts when fed
+    moleFlows_mols: Record<string, number>;   // N2, O2, CO2, CO, H2O, H2, SO2, OH, H, O always; inerts when fed
     massFlows_kgs:  Record<string, number>;
     moleFractions:  Record<string, number>;
     massFractions:  Record<string, number>;

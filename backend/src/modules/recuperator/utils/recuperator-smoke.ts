@@ -3,7 +3,8 @@ import { RECUPERATOR } from '../constants/recuperator.constants';
 
 /**
  * Flue-gas mole fractions reduced to the species of the heat-transfer model,
- * renormalised (SO2, Ar dropped).
+ * renormalised (SO2, Ar, and frozen flame radicals OH/H/O dropped). Extra CO/H2
+ * from dissociation stay in the smoke.
  */
 export class RecuperatorSmoke {
   static toComposition(y: Record<string, number>): SmokeCompositionDto {

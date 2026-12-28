@@ -47,12 +47,13 @@ type Sp = typeof NASA7_SPECIES[number];
 /** All registered species — must match GAS_REGISTRY exactly. */
 const ALL_SPECIES = [
   'Ar', 'N2', 'O2', 'CO2', 'CO', 'H2O', 'H2', 'CH4', 'NH3', 'SO2', 'SO3', 'NO', 'NO2',
+  'OH', 'H', 'O',
   'C2H6', 'C3H8', 'C4H10', 'iC4H10', 'C2H2', 'C3H4', 'aC3H4', 'C3H6',
 ] as const;
 
 // ─── Registry ─────────────────────────────────────────────────────────────────
 
-describe('GAS_REGISTRY — 21 species registered', () => {
+describe('GAS_REGISTRY — 24 species registered', () => {
   it('contains exactly the combustion, sulphur, nitrogen and fuel-gas species', () => {
     for (const sp of ALL_SPECIES) {
       expect(GAS_REGISTRY).toHaveProperty(sp);
@@ -139,8 +140,8 @@ for (const sp of NASA7_SPECIES as unknown as Sp[]) {
 
 // ─── NASA-9 datasets and heat capacity sources ───────────────────────────────
 
-/** nasa9.json keys CO2, O2, NO2 hold other species (Burcat entries: ΔHf ≠ that of the gas) */
-const WITHOUT_NASA9 = ['CO2', 'O2', 'NO2'];
+/** nasa9.json keys CO2, O2, NO2 hold other species (Burcat entries: ΔHf ≠ that of the gas); atomic O has NASA-7 only */
+const WITHOUT_NASA9 = ['CO2', 'O2', 'NO2', 'O'];
 
 describe('NASA databases', () => {
   it('every nasa7Key / nasa9Key exists in nasa7.json / nasa9.json', () => {
@@ -184,7 +185,7 @@ describe('CoolProp compound-data keys', () => {
 });
 
 describe('NASA-9 datasets', () => {
-  it('present for every species except CO2, O2, NO2', () => {
+  it('present for every species except CO2, O2, NO2, O', () => {
     const withNasa9 = ALL_SPECIES.filter(sp => GAS_REGISTRY[sp].nasa9Key);
     expect([...withNasa9].sort()).toEqual(ALL_SPECIES.filter(sp => !WITHOUT_NASA9.includes(sp)).sort());
   });
@@ -250,7 +251,7 @@ describe('NASA-9 datasets', () => {
     expect(values[def].type).toBe(EquationTypeDto.nasa9);
   });
 
-  it('without NASA-9 the default is NASA-7 (CO2, O2, NO2)', () => {
+  it('without NASA-9 the default is NASA-7 (CO2, O2, NO2, O)', () => {
     for (const sp of WITHOUT_NASA9) {
       const { def, values } = heatCapacityEntries(GAS_REGISTRY[sp]);
       expect(values[def].type).toBe(EquationTypeDto.nasa7);
