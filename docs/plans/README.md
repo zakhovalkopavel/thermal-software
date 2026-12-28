@@ -22,7 +22,9 @@ Technical plans behind [`../PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md). Each pl
 | 5e | HTC code-gap build | [`HTC_CODE_GAP_BUILD_PLAN.md`](HTC_CODE_GAP_BUILD_PLAN.md) | ✅ done |
 | 5f | HTC methods from Rohsenow 1998 | [`HTC_ROHSENOW_METHODS_PLAN.md`](HTC_ROHSENOW_METHODS_PLAN.md) | ✅ done |
 | 5g | HTC section contract (medium, geometry, regime hint, ranking, gas radiation) | [`HTC_SECTION.md`](HTC_SECTION.md) | 🔵 planned |
-| 5h | HTC section improvements | [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md) | 🟡 reviewed |
+| 5h | HTC section improvements | [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md) | ✅ implemented |
+| 5i | Leidenfrost data and film-collapse gate | [`HTC_LEIDENFROST_DATA_PLAN.md`](HTC_LEIDENFROST_DATA_PLAN.md) | 🔵 planned |
+| 5j | Fluidized-bed calculation | [`HTC_FLUIDIZED_BED_PLAN.md`](HTC_FLUIDIZED_BED_PLAN.md) | 🔵 planned |
 | 6–8 | Plan to 3D, geometry, fields, properties, furnaces | [`GEOMETRY_FIELDS_PROPERTIES.md`](GEOMETRY_FIELDS_PROPERTIES.md) | 🔵 planned |
 
 Dependencies: 1 → 3 → 4 → 5 → 6 → 7 → 8; phase 2 (slag viscosity) can run beside 1;

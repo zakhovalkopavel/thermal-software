@@ -1,8 +1,8 @@
 import { FlowGeometry } from '../enums/flow-geometry.enum';
-import type { GeometryListEntry } from '../types/geometry-list-entry.type';
+import type { GeometryCatalogueRow } from '../types/geometry-catalogue-row.type';
 
 /** Catalogue of flow geometries for GET /thermodynamics/geometry/list. */
-export const GEOMETRY_LIST: readonly GeometryListEntry[] = [
+export const GEOMETRY_LIST: readonly GeometryCatalogueRow[] = [
 
     { key: FlowGeometry.PIPE_CIRCULAR,             description: 'Circular pipe (internal flow)',            requiredDims: ['a'],       optionalDims: ['L', 'e'] },
     { key: FlowGeometry.PIPE_ANNULUS,              description: 'Annular gap between concentric cylinders', requiredDims: ['a', 'b'],   optionalDims: ['L'] },

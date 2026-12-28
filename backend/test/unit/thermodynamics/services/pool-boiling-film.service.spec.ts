@@ -35,7 +35,9 @@ describe('PoolBoilingFilmService', () => {
     expect(props.rho_v).toBeLessThan(0.7);
     expect(props.sigma).toBeGreaterThan(0);
     expect(props.h_fg).toBeGreaterThan(2e6);
-    expect(props.deltaT_K).toBeCloseTo(11.85, 8);
+    expect(props.T_sat_K).toBeGreaterThan(370);
+    expect(props.T_sat_K).toBeLessThan(376);
+    expect(props.deltaT_K).toBeCloseTo(385 - props.T_sat_K, 8);
     expect(props.capillaryLength_m).toBeGreaterThan(0);
     const alpha = PoolBoilingCorrelations.rohsenow(props);
     expect(alpha).toBeGreaterThan(0);
@@ -69,6 +71,27 @@ describe('PoolBoilingFilmService', () => {
 
   it('throws when the wall is not above saturation', () => {
     expect(() => service.resolve({ ...waterDto, T_surface_K: 370 })).toThrow(BadRequestException);
+  });
+
+  it('uses the pressure boiling point when the bath is subcooled', () => {
+    const saturated = service.resolve(waterDto);
+    const subcooled = service.resolve({ ...waterDto, T_fluid_K: 293.15, T_surface_K: 454.15 });
+    expect(subcooled.T_sat_K).toBeGreaterThan(370);
+    expect(subcooled.T_sat_K).toBeLessThan(376);
+    expect(subcooled.deltaT_K).toBeCloseTo(454.15 - subcooled.T_sat_K, 8);
+    expect(subcooled.rho_v).toBeCloseTo(saturated.rho_v, 8);
+    expect(subcooled.lambda_l).toBeCloseTo(saturated.lambda_l, 8);
+  });
+
+  it('keeps an explicit T_sat override', () => {
+    const props = service.resolve({
+      ...waterDto,
+      T_fluid_K: 293.15,
+      T_surface_K: 400,
+      poolBoiling: { T_sat_K: 380 },
+    });
+    expect(props.T_sat_K).toBe(380);
+    expect(props.deltaT_K).toBe(20);
   });
 
   it('throws when a non-water fluid has incomplete overrides', () => {

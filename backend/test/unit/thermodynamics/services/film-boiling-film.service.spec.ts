@@ -34,10 +34,19 @@ describe('FilmBoilingFilmService', () => {
     expect(props.rho_v).toBeGreaterThan(0);
     expect(props.mu_v).toBeGreaterThan(0);
     expect(props.lambda_v).toBeGreaterThan(0);
-    expect(props.deltaT_K).toBeCloseTo(126.85, 8);
-    expect(props.T_film_K).toBeCloseTo(436.575, 8);
+    expect(props.T_sat_K).toBeGreaterThan(370);
+    expect(props.T_sat_K).toBeLessThan(376);
+    expect(props.deltaT_K).toBeCloseTo(500 - props.T_sat_K, 8);
+    expect(props.T_film_K).toBeCloseTo(0.5 * (500 + props.T_sat_K), 8);
     const alpha = FilmBoilingCorrelations.alpha(CorrelationName.BromleyFilmCylinder, props, 0.02);
     expect(alpha).toBeGreaterThan(0);
+  });
+
+  it('uses the pressure boiling point when the bath is subcooled', () => {
+    const props = service.resolve({ ...waterDto, T_fluid_K: 293.15, T_surface_K: 500 });
+    expect(props.T_sat_K).toBeGreaterThan(370);
+    expect(props.T_sat_K).toBeLessThan(376);
+    expect(props.deltaT_K).toBeCloseTo(500 - props.T_sat_K, 8);
   });
 
   it('prefers explicit vapour overrides over water auto', () => {

@@ -5,7 +5,10 @@ import { IsNumber, IsOptional } from 'class-validator';
  * Optional film-boiling overrides. Water auto-fills missing fields from T_sat / P.
  */
 export class FilmBoilingInputDto {
-  @ApiPropertyOptional({ description: 'Saturation temperature [K]. Default: T_fluid_K.', example: 373.15 })
+  @ApiPropertyOptional({
+    description: 'Saturation temperature [K]. Default: boiling point at P, else T_fluid_K.',
+    example: 373.15,
+  })
   @IsOptional() @IsNumber()
   T_sat_K?: number;
 

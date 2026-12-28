@@ -155,6 +155,9 @@ Film boiling occupies excess temperatures beyond the Leidenfrost point ([Incrope
 The model is chosen by the gate in [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md), which also lists the fluids each model was tested on. In short: Baumeister–Simon by default, Kalinin for cryogens at rest, De Salve–Panella for cryogens in pipe flow, Carbajo for quenching in subcooled water, and measured cooling curves for oils.
 
 The code still uses only the water marker \(\Delta T_{e,D} \approx 120\,\text{K}\) above, for a warning.
+The HTC calculator hint uses that same marker for water near 1 atm. Other
+fluids, and water away from 1 atm, leave nucleate versus film unnamed until
+the Leidenfrost gate is implemented.
 
 ---
 

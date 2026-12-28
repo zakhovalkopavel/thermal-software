@@ -2,62 +2,42 @@ import { Checkbox, FormControlLabel, MenuItem, Stack, TextField, ToggleButton, T
 import { GasCompositionInput } from '@/shared/ui/calc';
 import { CompoundAutocomplete, useGasList } from '../../../materials';
 import type { CompoundSelection } from '../../../materials';
-import { HTC_UI } from './constants/htc-ui.constants';
+import { HTC_FIELDS } from './constants/htc-fields.constants';
+import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { useSolutionSalts } from './hooks/useSolutionHtc';
-import { applyHtcRegime } from './mappers/htc-regime-draft.mapper';
+import { switchHtcFluidMode } from './mappers/switch-htc-fluid-mode.mapper';
 import type { FluidMode } from './types/fluid-mode.type';
 import type { HtcDraft } from './types/htc-draft.type';
+import type { HtcFieldKey } from './types/htc-field-key.type';
+import type { HtcUnits } from './types/htc-units.type';
 
 export function HtcFluidSection({
   draft,
+  units,
   onDraft,
 }: {
   draft: HtcDraft;
+  units: HtcUnits;
   onDraft: (next: HtcDraft) => void;
 }) {
   const gasList = useGasList();
   const salts = useSolutionSalts();
   const gasSpecies = (gasList.data ?? []).filter((gas) => gas.formula !== null).map((gas) => gas.key);
   const patch = (next: Partial<HtcDraft>) => onDraft({ ...draft, ...next });
+  const setValue = (key: HtcFieldKey, value: number | null) =>
+    onDraft({ ...draft, values: { ...draft.values, [key]: value } });
+  const mediumFields = draft.fluidMode === 'solution' ? HTC_FIELDS.solutionMedium : HTC_FIELDS.medium;
 
   return (
     <Stack spacing={1}>
-      <Typography variant="subtitle2">Fluid</Typography>
+      <Typography variant="subtitle2">Medium</Typography>
       <ToggleButtonGroup
         exclusive
         size="small"
         value={draft.fluidMode}
         onChange={(_, mode: FluidMode | null) => {
           if (!mode) return;
-          if (mode === 'solution') {
-            onDraft(
-              applyHtcRegime(
-                {
-                  ...draft,
-                  fluidMode: mode,
-                  geometry: 'vertical_plate',
-                  dims: { ...draft.dims, b: draft.dims.b ?? HTC_UI.solutionPlateHeight_m },
-                  values: {
-                    ...draft.values,
-                    T_fluid_K: HTC_UI.solutionBath_K,
-                    T_surface_K: HTC_UI.solutionSurface_K,
-                    w_m_s: 0,
-                  },
-                },
-                draft.regime === 'nucleate' ? 'nucleate' : 'convection',
-              ),
-            );
-            return;
-          }
-          if (draft.regime === 'nucleate' || draft.regime === 'film' || draft.regime === 'condensation') {
-            if (mode === 'liquid') {
-              onDraft(applyHtcRegime({ ...draft, fluidMode: 'liquid' }, draft.regime));
-              return;
-            }
-            onDraft({ ...applyHtcRegime(draft, 'convection'), fluidMode: mode });
-            return;
-          }
-          patch({ fluidMode: mode });
+          onDraft(switchHtcFluidMode(draft, mode));
         }}
       >
         <ToggleButton value="named">Single gas</ToggleButton>
@@ -128,67 +108,6 @@ export function HtcFluidSection({
               />
             </>
           )}
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={draft.partEnabled}
-                onChange={(event) => patch({ partEnabled: event.target.checked })}
-              />
-            }
-            label="Kobasko nucleate-boiling duration"
-          />
-          {draft.partEnabled && (
-            <>
-              <TextField
-                select
-                size="small"
-                fullWidth
-                label="Part shape"
-                value={draft.partShape}
-                onChange={(event) => patch({ partShape: event.target.value })}
-              >
-                {HTC_UI.solutionPartShapes.map((shape) => (
-                  <MenuItem key={shape.value} value={shape.value}>
-                    {shape.label}
-                  </MenuItem>
-                ))}
-              </TextField>
-              <TextField
-                size="small"
-                type="number"
-                label="Part thickness D"
-                value={draft.partThicknessM ?? ''}
-                onChange={(event) =>
-                  patch({ partThicknessM: event.target.value === '' ? null : Number(event.target.value) })
-                }
-                helperText="m; cylinder diameter"
-              />
-              <TextField
-                size="small"
-                type="number"
-                label="Part diffusivity a"
-                value={draft.partDiffusivityM2s ?? ''}
-                onChange={(event) =>
-                  patch({
-                    partDiffusivityM2s: event.target.value === '' ? null : Number(event.target.value),
-                  })
-                }
-                helperText="m²/s"
-              />
-              <TextField
-                size="small"
-                type="number"
-                label="Part conductivity λ"
-                value={draft.partConductivityWmK ?? ''}
-                onChange={(event) =>
-                  patch({
-                    partConductivityWmK: event.target.value === '' ? null : Number(event.target.value),
-                  })
-                }
-                helperText="W/(m·K), needed for Bi"
-              />
-            </>
-          )}
         </Stack>
       ) : draft.fluidMode === 'named' ? (
         <TextField select size="small" fullWidth label="Gas" value={gasSpecies.includes(draft.fluid) ? draft.fluid : ''} onChange={(event) => patch({ fluid: event.target.value })}>
@@ -226,6 +145,7 @@ export function HtcFluidSection({
           }
         />
       )}
+      <HtcNumberFieldGrid fields={mediumFields} values={draft.values} onChange={setValue} units={units} columns={3} />
     </Stack>
   );
 }

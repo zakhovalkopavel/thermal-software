@@ -1,5 +1,5 @@
 import {
-  IsEnum, IsIn, IsNumber, IsObject, IsOptional, IsBoolean, IsString, ValidateNested,
+  IsArray, IsEnum, IsIn, IsNumber, IsObject, IsOptional, IsBoolean, IsString, ValidateNested,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -17,6 +17,9 @@ import { PoolBoilingInputDto } from './pool-boiling-input.dto';
 import { FilmBoilingInputDto } from './film-boiling-input.dto';
 import { FluidizedBedInputDto } from './fluidized-bed-input.dto';
 import { FlowBoilingInputDto } from './flow-boiling-input.dto';
+import { HtcSurfaceInputDto } from './htc-surface-input.dto';
+import { GasRadiationInputDto } from './gas-radiation-input.dto';
+import { TransferSide } from '../../enums/transfer-side.enum';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
 /** Standard temperature [K] — used as default bulk temperature when none supplied. */
@@ -216,6 +219,34 @@ export class DimensionlessInputDto {
     default: false,
   })
   @IsOptional() @IsBoolean() compareAll?: boolean;
+
+  @ApiPropertyOptional({
+    type: [String],
+    description:
+      'Selected comparison set of correlation keys. When supplied, `allCorrelations` contains only these keys. '
+      + '`compareAll` still evaluates every applicable key.',
+  })
+  @IsOptional() @IsArray() @IsString({ each: true })
+  compareKeys?: CorrelationName[];
+
+  @ApiPropertyOptional({
+    enum: TransferSide,
+    description:
+      'Internal or external transfer. When supplied, a geometry on the other side returns 400. '
+      + 'Internal / external is a filter, not a second geometry name.',
+  })
+  @IsOptional() @IsEnum(TransferSide) transferSide?: TransferSide;
+
+  @ApiPropertyOptional({ type: HtcSurfaceInputDto, description: 'Surface material or scalar emissivity.' })
+  @IsOptional() @ValidateNested() @Type(() => HtcSurfaceInputDto)
+  surface?: HtcSurfaceInputDto;
+
+  @ApiPropertyOptional({
+    type: GasRadiationInputDto,
+    description: 'External-flow gas enclosure. Internal ducts use the duct as the enclosure.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => GasRadiationInputDto)
+  gasRadiation?: GasRadiationInputDto;
 
   @ApiPropertyOptional({
     description: 'When true, uses mass-diffusion-based correlation (Schmidt number replaces Prandtl).',

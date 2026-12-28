@@ -54,6 +54,14 @@ describe('NusseltCompareService', () => {
     expect(Object.keys(result.allCorrelations!).length).toBeGreaterThan(1);
   });
 
+  it('returns only the selected compareKeys subset', () => {
+    const result = compare.nusseltCompare({
+      ...pipe,
+      compareKeys: ['gnielinski', 'dittus_boelter'] as never,
+    });
+    expect(Object.keys(result.allCorrelations ?? {}).sort()).toEqual(['dittus_boelter', 'gnielinski']);
+  });
+
   it('evaluates more correlations than the core Nusselt path', () => {
     const run = jest.spyOn(CorrelationSelectorHelper, 'run');
     const resolved = {

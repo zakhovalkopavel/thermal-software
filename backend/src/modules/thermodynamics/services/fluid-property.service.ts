@@ -19,6 +19,8 @@ import type { GeometryListEntry } from '../types/geometry-list-entry.type';
 import type { CorrelationListEntry } from '../types/correlation-list-entry.type';
 import { GasDensity } from '../utils/density/gas-density';
 import { NamedFluidResolve } from '../utils/named-fluid-resolve';
+import { TransferSideGeometry } from '../utils/transfer-side-geometry';
+import { FlowGeometry } from '../enums/flow-geometry.enum';
 
 /**
  * FluidPropertyService — orchestration for /thermodynamics/fluid/*.
@@ -216,7 +218,10 @@ export class FluidPropertyService {
   // ── Geometry list ─────────────────────────────────────────────────────────
 
   getGeometryList(): GeometryListEntry[] {
-    return [...GEOMETRY_LIST];
+    return GEOMETRY_LIST.map((entry) => ({
+      ...entry,
+      transferSide: TransferSideGeometry.of(entry.key as FlowGeometry),
+    }));
   }
 
   // ── Correlation list ──────────────────────────────────────────────────────

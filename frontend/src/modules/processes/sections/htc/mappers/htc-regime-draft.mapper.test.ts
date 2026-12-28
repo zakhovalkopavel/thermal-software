@@ -10,6 +10,7 @@ describe('htc › regime-draft', () => {
     expect(draft.fluidMode).toBe('liquid');
     expect(draft.liquidCompound?.id).toBe('water');
     expect(draft.values.T_surface_K).toBeGreaterThan(draft.values.T_fluid_K!);
+    expect(draft.transferSide).toBe('external');
   });
 
   it('keeps solution nucleate on the vertical plate', () => {

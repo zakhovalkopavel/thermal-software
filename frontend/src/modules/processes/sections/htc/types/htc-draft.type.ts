@@ -7,9 +7,11 @@ import type { FilmBoilingKey } from './film-boiling-key.type';
 import type { PoolBoilingKey } from './pool-boiling-key.type';
 import type { FlowBoilingKey } from './flow-boiling-key.type';
 import type { FluidizedBedKey } from './fluidized-bed-key.type';
+import type { TransferSide } from './transfer-side.type';
 
 export type HtcDraft = {
   regime: HtcRegime;
+  transferSide: TransferSide;
   geometry: string;
   dims: Record<string, number | null>;
   fluidMode: FluidMode;
@@ -22,11 +24,6 @@ export type HtcDraft = {
   comparisonSolute: string;
   comparisonMassPercent: number | null;
   comparisonTemperature_K: number | null;
-  partEnabled: boolean;
-  partShape: string;
-  partThicknessM: number | null;
-  partDiffusivityM2s: number | null;
-  partConductivityWmK: number | null;
   composition: Record<string, number>;
   values: Record<HtcFieldKey, number | null>;
   /** Optional condensation film overrides (hybrid water auto fills the rest). */
@@ -43,6 +40,14 @@ export type HtcDraft = {
   preferredCorrelation: string;
   isHeating: boolean;
   compareAll: boolean;
+  compareKeys: string[];
+  surfaceMaterial: string;
+  surfaceMaterialKind: '' | 'metal' | 'refractory';
+  emissivity: number | null;
+  enclosureGeometry: string;
+  enclosureDims: Record<string, number | null>;
+  enclosureVolume_m3: number | null;
+  enclosureArea_m2: number | null;
   /** Empty string = backend default uniform_T. */
   wallCondition: string;
   /** Empty string = backend default. */

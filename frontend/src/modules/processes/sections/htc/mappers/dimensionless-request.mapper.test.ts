@@ -14,7 +14,7 @@ describe('htc › dimensionless-request', () => {
       {
         "T_fluid_K": 1200,
         "T_surface_K": 800,
-        "compareAll": true,
+        "compareAll": false,
         "composition": {
           "CO2": 0.12,
           "H2O": 0.1,
@@ -27,9 +27,33 @@ describe('htc › dimensionless-request', () => {
         "fluid": "gas_mix",
         "geometry": "pipe_circular",
         "isHeating": false,
+        "surface": {
+          "surfaceMaterial": "aisi_304",
+          "surfaceMaterialKind": "metal",
+        },
+        "transferSide": "internal",
         "w_m_s": 5,
       }
     `);
+  });
+
+  it('sends a selected comparison set and does not send part', () => {
+    const input = toDimensionlessInput(
+      { ...DRAFT, compareAll: false, compareKeys: ['gnielinski', 'dittus_boelter'] },
+      geometry('pipe_circular'),
+    );
+    expect(input.compareKeys).toEqual(['gnielinski', 'dittus_boelter']);
+    expect(input).not.toHaveProperty('part');
+  });
+
+  it('sends enclosure inputs for external gas radiation', () => {
+    const plate = geometry('vertical_plate');
+    const input = toDimensionlessInput(
+      { ...DRAFT, geometry: plate.key, dims: { b: 0.4 }, transferSide: 'external' },
+      plate,
+    );
+    expect(input.transferSide).toBe('external');
+    expect(input.gasRadiation).toMatchObject({ bodyGeometry: 'cylinder', dimensions: { a: 0.05, b: 0.2 } });
   });
 
   it('sends a named fluid with the forced regime and preferred correlation', () => {

@@ -2,6 +2,7 @@ import { HTC_REGIME } from '../constants/htc-regime.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { HtcRegime } from '../types/htc-regime.type';
+import { geometryTransferSide } from './geometry-transfer-side.mapper';
 
 const WATER = {
   source: 'compound' as const,
@@ -14,6 +15,11 @@ const WATER = {
 
 /** Applies geometry, temperatures, and fluid defaults for the selected HTC regime. */
 export function applyHtcRegime(draft: HtcDraft, regime: HtcRegime): HtcDraft {
+  const next = applyHtcRegimeGeometry(draft, regime);
+  return { ...next, transferSide: geometryTransferSide(next.geometry) };
+}
+
+function applyHtcRegimeGeometry(draft: HtcDraft, regime: HtcRegime): HtcDraft {
   const preferredCorrelation = '';
   if (draft.fluidMode === 'solution') {
     const solutionRegime = regime === 'nucleate' ? 'nucleate' : 'convection';

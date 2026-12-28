@@ -13,10 +13,22 @@ export const HTC_FIELDS = {
     { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, helperText: 'Needed for Gr and Ra' },
     { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: '0 = natural convection' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  medium: [
+    { key: 'T_fluid_K', label: 'Fluid temperature', unit: 'K', min: 1, required: true },
+    { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: '0 = natural convection' },
+    { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  surfaceTemperature: [
+    { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, helperText: 'Needed for Gr, Ra, boiling, condensation and gas radiation' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
   /** Solution mode: bath / wall temperatures only. Velocity stays 0. */
   solutionMain: [
     { key: 'T_fluid_K', label: 'Bath temperature', unit: 'K', min: 1, required: true },
     { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, required: true, helperText: 'Needed for Gr, Ra, and nucleate boiling' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  solutionMedium: [
+    { key: 'T_fluid_K', label: 'Bath temperature', unit: 'K', min: 1, required: true },
+    { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
   /** Main fields when geometry is condensation_* — T_fluid is T_sat by default. */
   condensationMain: [
@@ -39,7 +51,6 @@ export const HTC_FIELDS = {
     { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: 'Usually 0 for film condensation' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
   advanced: [
-    { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
     { key: 'g_m_s2', label: 'Gravity', unit: 'm/s²', min: 0, helperText: 'Default 9.80665 m/s²' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
   boilingMain: [
@@ -62,14 +73,14 @@ export const HTC_FIELDS = {
     { key: 'w_m_s', label: 'Velocity', unit: 'm/s', min: 0, helperText: 'Usually 0 for pool / film boiling' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
   poolBoiling: [
-    { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = fluid / saturation T' },
+    { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = boiling point at pressure' },
     { key: 'Csf', label: 'C_sf', helperText: 'Rohsenow; default water–copper polished 0.0128' },
     { key: 'Rp_um', label: 'R_p', unit: 'µm', min: 0, helperText: 'Default 1 µm' },
     { key: 'Ra_um', label: 'R_a', unit: 'µm', min: 0, helperText: 'Gorenflo; default 0.4 µm' },
     { key: 'alpha0_W_m2K', label: 'α₀', unit: 'W/(m²·K)', min: 0, helperText: 'Gorenflo; water default 5600' },
   ] satisfies NumberFieldSpec<PoolBoilingKey>[],
   filmBoiling: [
-    { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = fluid / saturation T' },
+    { key: 'T_sat_K', label: 'T_sat override', unit: 'K', min: 1, helperText: 'Default = boiling point at pressure' },
     { key: 'emissivity', label: 'Emissivity', min: 0, max: 1, helperText: 'Optional Bromley radiation; omit to skip' },
     { key: 'sigma', label: 'σ', unit: 'N/m', min: 0, helperText: 'Berenson plate; water auto-fills' },
   ] satisfies NumberFieldSpec<FilmBoilingKey>[],

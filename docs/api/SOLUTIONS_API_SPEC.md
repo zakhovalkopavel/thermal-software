@@ -132,6 +132,11 @@ The implied heat flux from the wall superheat must also sit in \(10\)–\(350\,\
 Default pool boiling stays Rohsenow.
 Optional `regime`: `convection` reports natural-convection \(h\) only; `nucleate`
 reports nucleate \(\alpha\) as \(h\). Film boiling and condensation are not offered
-for solutions.
+for solutions. The response includes `regimeHint`. The salt film-suppression
+threshold is unknown until a registered salt-specific source exists. Optional
+`part` remains on the API for later quench use; the HTC calculator does not
+send it and does not show Kobasko duration.
 `POST /htc/sweep` uses the same axis contract as the property sweep. A refused
-comparison point does not drop the primary series.
+comparison point does not drop the primary series. The HTC calculator plots
+those sweeps after Calculate and redraws the temperature axis when the form
+switches K or °C, with integer °C on that axis.

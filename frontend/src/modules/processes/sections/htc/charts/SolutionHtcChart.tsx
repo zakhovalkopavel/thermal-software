@@ -1,16 +1,21 @@
 import { XYLineChart } from '@/shared/ui/charts';
 import type { XYSeries } from '@/shared/ui/charts';
+import { htcResultTemperature } from '../mappers/htc-result-temperature.mapper';
+import { htcTemperatureUnitLabel } from '../mappers/htc-temperature-unit-label.mapper';
+import type { HtcTemperatureUnit } from '../types/htc-temperature-unit.type';
 import type { SolutionHtcSweepResult } from '../types/solution-htc-sweep-result.type';
 
 export function SolutionHtcChart({
   sweep,
   axis,
+  temperatureUnit,
 }: {
   sweep: SolutionHtcSweepResult;
   axis: 'temperature' | 'massFraction';
+  temperatureUnit: HtcTemperatureUnit;
 }) {
   const toX = (point: SolutionHtcSweepResult['primary'][number]) =>
-    axis === 'temperature' ? point.temperatureK : point.massFraction;
+    axis === 'temperature' ? htcResultTemperature(point.temperatureK, temperatureUnit) : point.massFraction;
   const series: XYSeries[] = [
     {
       name: sweep.primary[0]?.solute ?? 'Solution',
@@ -30,7 +35,11 @@ export function SolutionHtcChart({
   return (
     <XYLineChart
       title={axis === 'temperature' ? 'HTC versus bath temperature' : 'HTC versus concentration'}
-      xAxis={axis === 'temperature' ? { title: 'Bath temperature', unit: 'K' } : { title: 'Mass fraction' }}
+      xAxis={
+        axis === 'temperature'
+          ? { title: 'Bath temperature', unit: htcTemperatureUnitLabel(temperatureUnit) }
+          : { title: 'Mass fraction' }
+      }
       yAxes={[{ title: 'h', unit: 'W/(m²·K)' }]}
       series={series}
     />

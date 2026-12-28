@@ -16,6 +16,7 @@ import { DensityModel } from '../enums/density-model.enum';
 import { GasDensity } from '../utils/density/gas-density';
 import { KnownFluids } from '../utils/known-fluids';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
+import { HtcBoilingTemperature } from '../utils/htc-boiling-temperature';
 import { PoolBoilingCorrelations } from '../utils/pool-boiling-correlations';
 import { WaterEnthalpyVaporization } from '../utils/water-enthalpy-vaporization';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
@@ -37,7 +38,7 @@ export class PoolBoilingFilmService {
 
   resolve(dto: DimensionlessInputDto): PoolBoilingProps {
     const overrides = dto.poolBoiling ?? {};
-    const T_sat_K = overrides.T_sat_K ?? dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
+    const T_sat_K = HtcBoilingTemperature.saturationK(dto, overrides.T_sat_K);
     const T_wall_K = dto.T_surface_K;
     if (T_wall_K === undefined || !(T_wall_K > 0)) {
       throw new BadRequestException('Pool boiling requires T_surface_K above T_sat.');

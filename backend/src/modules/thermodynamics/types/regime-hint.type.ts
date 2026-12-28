@@ -1,0 +1,12 @@
+import { HtcHintRegime } from '../enums/htc-hint-regime.enum';
+
+/** Advisory regime hint attached to an HTC result. */
+export type RegimeHint = {
+  regime: HtcHintRegime | null;
+  boilingTemperature_K?: number;
+  leidenfrostTemperature_K?: number;
+  q_crit_W_m2?: number;
+  q_min_W_m2?: number;
+  missingBoundaries: string[];
+  notes: string[];
+};

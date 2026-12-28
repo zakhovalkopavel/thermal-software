@@ -45,7 +45,11 @@ flowchart TD
 
 The switching boundaries are computed dynamically by [HTC_01_CRITICAL_FLUX.md](HTC_01_CRITICAL_FLUX.md). They must be evaluated **before** entering the regime coefficient calculation loop.
 
-The HTC calculator uses an explicit regime switch: convection, nucleate boiling (`pool_boiling`), film boiling (`film_boiling_*`), or condensation (`condensation_*`). Solution `/htc` offers convection and nucleate only.
+The HTC calculator reports a probable regime from medium, surface
+temperature, CHF and Leidenfrost, then preselects convection, nucleate
+boiling (`pool_boiling`), film boiling (`film_boiling_*`), or condensation
+(`condensation_*`). The user can still change the regime. Solution `/htc`
+offers convection and nucleate only.
 
 ### 2.1. Critical Threshold Definitions
 

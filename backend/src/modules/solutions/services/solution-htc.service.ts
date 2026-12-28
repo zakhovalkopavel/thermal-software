@@ -17,6 +17,7 @@ import { SolutionExpansionService } from './solution-expansion.service';
 import { SolutionNucleateBoilingService } from './solution-nucleate-boiling.service';
 import { SolutionPropertySweepService } from './solution-property-sweep.service';
 import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
+import { HtcRegimeHintService } from '../../thermodynamics/services/htc-regime-hint.service';
 
 /**
  * Natural-convection HTC for a solution: transport, β from density, Grashof, Nu, h.
@@ -30,6 +31,7 @@ export class SolutionHtcService {
     private readonly expansion: SolutionExpansionService,
     private readonly nucleate: SolutionNucleateBoilingService,
     private readonly numbers: DimensionlessNumbersService,
+    private readonly hint: HtcRegimeHintService,
   ) {}
 
   evaluate(query: SolutionHtcQueryDto): SolutionHtcResult {
@@ -38,6 +40,13 @@ export class SolutionHtcService {
       comparison: query.comparison
         ? this.comparisonPoint(query, query.comparison)
         : null,
+      regimeHint: this.hint.forSolution({
+        temperatureK: query.temperatureK,
+        T_surface_K: query.T_surface_K,
+        boilingTemperature_K: this.sle.boilingTemperature(
+          query.solute, query.massFraction, query.pressurePa,
+        ),
+      }),
     };
   }
 

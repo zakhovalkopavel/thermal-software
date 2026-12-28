@@ -7,7 +7,10 @@ import { StephanFluidClass } from '../../enums/stephan-fluid-class.enum';
  * Missing fields are filled for water; other fluids need the required set.
  */
 export class PoolBoilingInputDto {
-  @ApiPropertyOptional({ description: 'Saturation temperature [K]. Default: T_fluid_K.', example: 373.15 })
+  @ApiPropertyOptional({
+    description: 'Saturation temperature [K]. Default: boiling point at P, else T_fluid_K.',
+    example: 373.15,
+  })
   @IsOptional() @IsNumber()
   T_sat_K?: number;
 

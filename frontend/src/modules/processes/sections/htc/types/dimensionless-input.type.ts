@@ -24,6 +24,19 @@ export type DimensionlessInput = {
   forceRegime?: string;
   preferredCorrelation?: string;
   compareAll?: boolean;
+  compareKeys?: string[];
+  transferSide?: 'internal' | 'external';
+  surface?: {
+    surfaceMaterial?: string;
+    surfaceMaterialKind?: 'metal' | 'refractory';
+    emissivity?: number;
+  };
+  gasRadiation?: {
+    bodyGeometry?: string;
+    dimensions?: Record<string, number>;
+    volume_m3?: number;
+    area_m2?: number;
+  };
   isHeating?: boolean;
   wallCondition?: string;
   heatedWall?: string;

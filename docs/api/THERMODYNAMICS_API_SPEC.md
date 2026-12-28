@@ -87,11 +87,26 @@ Any endpoint computing Pr from fluid state should accept only `fluid`/`compositi
 
 `POST /thermodynamics/dimensionless/htc` accepts `DimensionlessInputDto` — identical to
 `/dimensionless/nusselt`. Nu is computed internally; the caller never supplies a
-pre-calculated `Nu` or `lambda`. The tiny HTC point returns `{ h_W_m2K }`.
-`POST /thermodynamics/dimensionless/nusselt` returns `{ Nu, correlation }` unless
-`compareAll: true`, which uses the compare provider and returns the rich pack with
-`allCorrelations`. The UI pack stays `POST /thermodynamics/dimensionless`
-(Re, Pr, Gr, Ra, Nu, h, optional `allCorrelations`).
+pre-calculated `Nu` or `lambda`. The tiny HTC point returns `{ h_W_m2K }` and
+stays convection-only. `POST /thermodynamics/dimensionless/nusselt` returns
+`{ Nu, correlation }` unless `compareAll: true`, which uses the compare provider
+and returns the rich pack with `allCorrelations`. The UI pack stays
+`POST /thermodynamics/dimensionless` (Re, Pr, Gr, Ra, Nu, h, optional
+`allCorrelations`). That pack also returns `transferSide`, an advisory
+`regimeHint`, ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
+`h_rad_W_m2K`, combined `h_W_m2K`, shares, and `meanBeamLength_m`, or
+`radiationSkippedReason`.
+
+`GET /thermodynamics/geometry/list` includes `transferSide`: `internal` or
+`external`. Optional `transferSide` on the dimensionless input must match the
+geometry; a mismatch returns 400. `compareKeys` selects a comparison subset;
+`compareAll` still evaluates every applicable key. Ranking order is the
+form-selected key or Auto, then in-range keys best for the fluid, then
+out-of-range keys. Auto stays `CorrelationSelectorHelper.best`. Optional nested `surface` takes a
+catalogue material or a scalar emissivity. External gas radiation takes nested
+`gasRadiation` (`bodyGeometry` + dimensions, or `volume_m3` and `area_m2`).
+Internal ducts use the duct as the enclosure. HTC calculator orchestration:
+[`THERMODYNAMICS_HTC_SERVICES.md`](../services/THERMODYNAMICS_HTC_SERVICES.md).
 
 ### Condensation film overrides
 
@@ -115,7 +130,10 @@ See [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_
 For `pool_boiling`, optional nested `poolBoiling: PoolBoilingInputDto` may supply
 saturation props and correlation constants (`Csf`, `n`, `Rp_um`, `copperCylinder`,
 `alpha0_W_m2K`, `Ra_um`, `stephanClass`, `wallLambda_W_mK`, `wallRho_kg_m3`,
-`wallCp_J_kgK`). Water auto-fills missing fields from the saturation
+`wallCp_J_kgK`). \(T_\mathrm{sat}\) is `poolBoiling.T_sat_K` when given,
+otherwise the boiling point at \(P\), otherwise `T_fluid_K`. A subcooled bath
+stays `T_fluid_K`; wall superheat is \(T_\mathrm{surface}-T_\mathrm{sat}\).
+Water auto-fills missing fields from the saturation
 line at \(T_\mathrm{sat}/P\): saturated liquid, and vapour density at that
 \(T_\mathrm{sat}\) and \(P\). Incomplete non-water props return 400. Auto
 correlation is `rohsenow`.
@@ -132,7 +150,8 @@ See [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_0
 
 For `film_boiling_horizontal_cylinder` / `film_boiling_sphere` / `film_boiling_vertical_plate` /
 `film_boiling_horizontal_plate`, optional nested `filmBoiling: FilmBoilingInputDto` may supply
-film props. Water auto-fills missing fields, including \(\sigma\) for Berenson. Auto: Bromley
+film props. \(T_\mathrm{sat}\) follows the same override / pressure boiling-point
+rule as pool boiling. Water auto-fills missing fields, including \(\sigma\) for Berenson. Auto: Bromley
 cylinder / Bromley sphere / Isachenko or Hsu–Westwater vertical / Berenson plate.
 A water \(\Delta T\) below \(120\,\mathrm{K}\) still computes and attaches a Leidenfrost warning.
 See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
@@ -148,8 +167,10 @@ See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FI
 `POST /thermodynamics/chf` returns Lienhard–Dhir \(q_\mathrm{crit}\), Ivey–Morris subcooling,
 and Berenson \(q_\min\). See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
 
-The HTC calculator selects convection, nucleate boiling, film boiling, or condensation
-as an explicit regime. CHF is a separate tab. Solution `/htc` offers convection and nucleate only.
+The HTC calculator reports an advisory regime hint from medium, surface
+temperature, CHF and Leidenfrost. The user applies a regime; the calculator
+does not change geometry by itself. CHF remains a separate tab. Solution
+`/htc` offers convection and nucleate only and returns the same hint.
 
 Convection Auto: laminar pipe uses Hausen (`mills`); laminar square, rectangular,
 triangular, annulus and parallel-plate ducts use `duct_laminar_developed`.

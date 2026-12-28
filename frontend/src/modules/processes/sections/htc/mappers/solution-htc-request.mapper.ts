@@ -23,16 +23,6 @@ export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo
         temperatureK: draft.comparisonTemperature_K ?? draft.values.T_fluid_K,
       }
     : undefined;
-  const part = draft.partEnabled
-    && draft.partThicknessM !== null
-    && draft.partDiffusivityM2s !== null
-    ? {
-        shape: draft.partShape,
-        thicknessM: draft.partThicknessM,
-        diffusivityM2s: draft.partDiffusivityM2s,
-        ...(draft.partConductivityWmK !== null ? { conductivityWmK: draft.partConductivityWmK } : {}),
-      }
-    : undefined;
   return {
     solute: draft.solutionSolute,
     massFraction: draft.solutionMassPercent / HTC_UI.massPercentPerFraction,
@@ -43,7 +33,6 @@ export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo
     dimensions,
     ...(draft.values.g_m_s2 !== null ? { g_m_s2: draft.values.g_m_s2 } : {}),
     ...(comparison ? { comparison } : {}),
-    ...(part ? { part } : {}),
     ...(draft.regime === 'convection' || draft.regime === 'nucleate' ? { regime: draft.regime } : {}),
   };
 }

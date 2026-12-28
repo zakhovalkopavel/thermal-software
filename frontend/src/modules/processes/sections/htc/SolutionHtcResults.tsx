@@ -5,6 +5,8 @@ import type { ResultTableColumn } from '@/shared/ui/calc';
 import { htcApi } from './api/htc.api';
 import { SolutionHtcChart } from './charts/SolutionHtcChart';
 import { HTC_UI } from './constants/htc-ui.constants';
+import { formatHtcTemperature } from './mappers/format-htc-temperature.mapper';
+import type { HtcUnits } from './types/htc-units.type';
 import type { SolutionHtcPoint } from './types/solution-htc-point.type';
 import type { SolutionHtcRequest } from './types/solution-htc-request.type';
 import type { SolutionHtcResult } from './types/solution-htc-result.type';
@@ -14,9 +16,11 @@ type Row = { quantity: string; primary: string; comparison: string };
 export function SolutionHtcResults({
   request,
   result,
+  units,
 }: {
   request: SolutionHtcRequest;
   result: SolutionHtcResult;
+  units: HtcUnits;
 }) {
   const temperatureSweep = useQuery({
     queryKey: ['processes', 'htc', 'solution-sweep-t', request],
@@ -59,7 +63,6 @@ export function SolutionHtcResults({
     ['Ra', result.primary.Ra, result.comparison?.Ra],
     ['β', result.primary.beta_1_K, result.comparison?.beta_1_K],
     ['Nucleate α', result.primary.nucleate?.alpha_W_m2K ?? null, result.comparison?.nucleate?.alpha_W_m2K ?? null],
-    ['Kobasko duration', result.primary.nucleate?.duration_s ?? null, result.comparison?.nucleate?.duration_s ?? null],
   ].map(([quantity, primary, comparison]) => ({
     quantity: String(quantity),
     primary: format(primary as number | null, result.primary),
@@ -73,6 +76,18 @@ export function SolutionHtcResults({
 
   return (
     <Stack spacing={2}>
+      {result.regimeHint && (
+        <Alert severity="info">
+          Probable regime: {result.regimeHint.regime ?? 'undetermined'}
+          {result.regimeHint.boilingTemperature_K !== undefined
+            ? ` · T_sat ${formatHtcTemperature(result.regimeHint.boilingTemperature_K, units.temperature)}`
+            : ''}
+          {result.regimeHint.missingBoundaries.length > 0
+            ? ` · ${result.regimeHint.missingBoundaries.join(' ')}`
+            : '.'}
+          Solution HTC offers convection and nucleate only. The form regime follows this prediction until you change it.
+        </Alert>
+      )}
       {result.primary.flag === 'refused' && (
         <Alert severity="warning">{result.primary.message ?? 'Solution HTC refused'}</Alert>
       )}
@@ -83,8 +98,12 @@ export function SolutionHtcResults({
         {result.primary.correlation ?? 'No correlation'} · properties at the bath temperature
       </Typography>
       <ResultTable columns={columns} rows={rows} />
-      {temperatureSweep.data && <SolutionHtcChart sweep={temperatureSweep.data} axis="temperature" />}
-      {concentrationSweep.data && <SolutionHtcChart sweep={concentrationSweep.data} axis="massFraction" />}
+      {temperatureSweep.data && (
+        <SolutionHtcChart sweep={temperatureSweep.data} axis="temperature" temperatureUnit={units.temperature} />
+      )}
+      {concentrationSweep.data && (
+        <SolutionHtcChart sweep={concentrationSweep.data} axis="massFraction" temperatureUnit={units.temperature} />
+      )}
     </Stack>
   );
 }

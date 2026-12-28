@@ -23,7 +23,10 @@ export class NusseltCompareService {
     const resolved = this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
     const result = this.numbers.nusselt(dto, resolved);
     const allCorrelations: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
-    for (const corr of CorrelationValidity.availableCorrelations(dto.geometry)) {
+    const keys = dto.compareKeys && dto.compareKeys.length > 0 && !dto.compareAll
+      ? dto.compareKeys.filter((key) => CorrelationValidity.availableCorrelations(dto.geometry).includes(key))
+      : CorrelationValidity.availableCorrelations(dto.geometry);
+    for (const corr of keys) {
       try {
         allCorrelations[corr] = CorrelationSelectorHelper.run(
           corr, resolved, dto, result.regime,

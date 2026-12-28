@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { MetalsModule } from '../metals/metals.module';
+import { RefractoryModule } from '../refractory/refractory.module';
 import { ThermodynamicsController } from './controllers/thermodynamics.controller';
 import { ThermodynamicsChfController } from './controllers/thermodynamics-chf.controller';
 import { ThermodynamicsGasController } from './controllers/thermodynamics-gas.controller';
@@ -26,8 +28,13 @@ import { ChfService } from './services/chf.service';
 import { DimensionlessPropsService } from './services/dimensionless-props.service';
 import { FluidResolveService } from './services/fluid-resolve.service';
 import { NusseltCompareService } from './services/nusselt-compare.service';
+import { HtcRegimeHintService } from './services/htc-regime-hint.service';
+import { HtcCorrelationRankService } from './services/htc-correlation-rank.service';
+import { HtcGasRadiationService } from './services/htc-gas-radiation.service';
+import { HtcSectionService } from './services/htc-section.service';
 
 @Module({
+  imports: [MetalsModule, RefractoryModule],
   controllers: [
     ThermodynamicsController,
     ThermodynamicsChfController,
@@ -51,6 +58,10 @@ import { NusseltCompareService } from './services/nusselt-compare.service';
     DimensionlessPropsService,
     FluidResolveService,
     NusseltCompareService,
+    HtcRegimeHintService,
+    HtcCorrelationRankService,
+    HtcGasRadiationService,
+    HtcSectionService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,
@@ -75,6 +86,8 @@ import { NusseltCompareService } from './services/nusselt-compare.service';
     DimensionlessCalculationService,
     FluidResolveService,
     NusseltCompareService,
+    HtcSectionService,
+    HtcRegimeHintService,
     AerodynamicsService,
     DiffusionService,
     RadiationService,

@@ -280,7 +280,8 @@ Algorithm:
 
 **Nucleate `pool_boiling`:** `PoolBoilingFilmService` resolves water auto / overrides
 on the saturation line: saturated liquid at \(T_\mathrm{sat}\), vapour density at
-\(T_\mathrm{sat}\) and \(P\). Auto Nu is Rohsenow (`Incropera2011` 10.5). Optional:
+\(T_\mathrm{sat}\) and \(P\). \(T_\mathrm{sat}\) is the override, else the boiling
+point at \(P\), else `T_fluid_K`. Auto Nu is Rohsenow (`Incropera2011` 10.5). Optional:
 Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam eqs. (6)–(10) by fluid class
 with the 1980 kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2 including
 other-fluid \(n\) and \(F(p^*)\) and wall factor (9c).
@@ -312,6 +313,8 @@ A rough plate returns a warning and uses the smooth-plate Nu.
 `NusseltCompareService.nusseltCompare` fills `allCorrelations`. Process callers
 (`RecuperatorHtcService`, `MultilayerWallService`) use tiny `htc()`.
 `POST /thermal-exchange/recuperator-htc` returns `{ alphaOverall_Wm2K }`.
+The Processes HTC UI pack (`HtcSectionService`) is documented in
+[`THERMODYNAMICS_HTC_SERVICES.md`](THERMODYNAMICS_HTC_SERVICES.md).
 
 ---
 

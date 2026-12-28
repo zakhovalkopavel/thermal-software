@@ -9,6 +9,7 @@ import { FilmBoilingInputDto } from '../dto/dimensionless/film-boiling-input.dto
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { FilmBoilingProps } from '../types/film-boiling-props.type';
 import { GasDensity } from '../utils/density/gas-density';
+import { HtcBoilingTemperature } from '../utils/htc-boiling-temperature';
 import { KnownFluids } from '../utils/known-fluids';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
 import { WaterEnthalpyVaporization } from '../utils/water-enthalpy-vaporization';
@@ -29,7 +30,7 @@ export class FilmBoilingFilmService {
 
   resolve(dto: DimensionlessInputDto): FilmBoilingProps {
     const overrides = dto.filmBoiling ?? {};
-    const T_sat_K = overrides.T_sat_K ?? dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
+    const T_sat_K = HtcBoilingTemperature.saturationK(dto, overrides.T_sat_K);
     const T_wall_K = dto.T_surface_K;
     if (T_wall_K === undefined || !(T_wall_K > 0)) {
       throw new BadRequestException('Film boiling requires T_surface_K above T_sat.');

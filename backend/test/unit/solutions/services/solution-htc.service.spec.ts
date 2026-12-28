@@ -17,6 +17,9 @@ import { SolutionHtcRegime } from '../../../../src/modules/solutions/enums/solut
 import { SolutionElectrolyteBoilingService } from '../../../../src/modules/solutions/services/solution-electrolyte-boiling.service';
 import { SolutionNucleateBoilingService } from '../../../../src/modules/solutions/services/solution-nucleate-boiling.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
+import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
+import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
+import { HtcRegimeHintService } from '../../../../src/modules/thermodynamics/services/htc-regime-hint.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { AqueousDiagramStore } from '../../../../src/modules/solutions/utils/aqueous-diagram-store';
@@ -50,6 +53,11 @@ function buildHtc(): SolutionHtcService {
       ),
     ),
     new DimensionlessNumbersService(),
+    new HtcRegimeHintService(
+      new ChfService(
+        new ChfFilmService(new CompoundFluidPropsService(new GasPropertiesService(), new TransportService())),
+      ),
+    ),
   );
 }
 
@@ -71,6 +79,8 @@ describe('SolutionHtcService', () => {
     expect(Number.isFinite(result.primary.h_W_m2K!)).toBe(true);
     expect(result.primary.beta_1_K).not.toBeNull();
     expect(result.comparison).toBeNull();
+    expect(result.regimeHint.missingBoundaries.join(' ')).toMatch(/threshold is unknown/i);
+    expect(result.regimeHint.notes.join(' ')).toMatch(/does not offer film boiling/i);
   });
 
   it('refuses HTC above salt saturation', () => {

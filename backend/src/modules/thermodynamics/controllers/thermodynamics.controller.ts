@@ -1,6 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { DimensionlessCalculationService } from '../services/dimensionless-calculation.service';
+import { HtcSectionService } from '../services/htc-section.service';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
 import { NusseltTinyResultDto } from '../dto/dimensionless/nusselt-tiny-result.dto';
@@ -16,6 +17,7 @@ import { ScalarDimensionlessResultDto } from '../dto/dimensionless/scalar-dimens
 export class ThermodynamicsController {
   constructor(
     private readonly calc: DimensionlessCalculationService,
+    private readonly section: HtcSectionService,
   ) {}
 
   // ── Individual dimensionless numbers ─────────────────────────────────
@@ -283,7 +285,7 @@ export class ThermodynamicsController {
   })
   @ApiCreatedResponse({ type: DimensionlessResultDto })
   calcDimensionless(@Body() dto: DimensionlessInputDto): DimensionlessResultDto {
-    return this.calc.nusselt(dto);
+    return this.section.evaluate(dto);
   }
 
 }

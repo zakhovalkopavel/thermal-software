@@ -13,10 +13,4 @@ export type SolutionHtcRequest = {
     massFraction?: number;
     temperatureK?: number;
   };
-  part?: {
-    shape: string;
-    thicknessM: number;
-    diffusivityM2s: number;
-    conductivityWmK?: number;
-  };
 };

@@ -9,4 +9,7 @@ export { StephanFluidClass } from './stephan-fluid-class.enum';
 export { ChfGeometry } from './chf-geometry.enum';
 export { WallCondition } from './wall-condition.enum';
 export { HeatedWall } from './heated-wall.enum';
+export { TransferSide } from './transfer-side.enum';
+export { HtcHintRegime } from './htc-hint-regime.enum';
+export { SurfaceMaterialKind } from './surface-material-kind.enum';
 

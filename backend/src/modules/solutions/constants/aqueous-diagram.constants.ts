@@ -44,4 +44,8 @@ export const AQUEOUS_DIAGRAM = {
   WINDOW_T_SLACK_K: 1e-6,
   /** Window comparison slack on mass fraction. */
   WINDOW_W_SLACK: 1e-9,
+  /** Lower temperature [K] scanned when locating the liquid Tmin of a composition. */
+  LIQUID_SPAN_T_MIN_K: 180,
+  /** Binary-search steps for the liquid temperature span. */
+  LIQUID_SPAN_SEARCH_STEPS: 40,
 } as const;

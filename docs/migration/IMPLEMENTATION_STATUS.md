@@ -27,7 +27,7 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). HTC improvements plan [`HTC_IMPROVEMENTS.md`](../plans/HTC_IMPROVEMENTS.md) reviewed. Quench plan [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md) covers stitch, piecewise \(h\), BC I start, Kirchhoff \(\lambda(T)\) and BC I polynomial gates in [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md); heating plan [`BODY_HEATING.md`](../plans/BODY_HEATING.md) written. Lozano 2015 AISI 304 cooling curves noted as pick-list B21 for later digitisation. Next: remaining digitised curves, heating plan review, D11 verification |
+| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). HTC improvements [`HTC_IMPROVEMENTS.md`](../plans/HTC_IMPROVEMENTS.md) implemented, with form regime preselect, ranked compare rows, auto velocity plots, and K/°C–Pa/bar switching with integer temperatures on a K↔°C switch. Pool and film boiling take \(T_\mathrm{sat}\) from pressure, so a 20 °C water bath is not treated as the boiling point. Switching the HTC form from a gas or mixture to a liquid drops the gas temperatures; convection \(T\) then follows the selected liquid window, including when the liquid is changed. Quench plan [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md) covers stitch, piecewise \(h\), BC I start, Kirchhoff \(\lambda(T)\) and BC I polynomial gates in [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md); heating plan [`BODY_HEATING.md`](../plans/BODY_HEATING.md) written. Lozano 2015 AISI 304 cooling curves noted as pick-list B21 for later digitisation. Next: remaining digitised curves, heating plan review, D11 verification |
 | **Source-extractor (SE)** | ~88% | Phases 0–5 + review port; §12 cutover still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md). Next: page segmentation and universal graphic digitization, plan only — [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](../plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) |
 
 ---
@@ -117,48 +117,9 @@
 
 ## Thermodynamics Module — ~55%
 
-**Base path:** `backend/src/modules/thermodynamics/`
-
-### Structure
-- [x] `thermodynamics.module.ts`
-- [x] `thermodynamics.controller.ts` (dimensionless + HTC endpoints)
-- [x] `thermodynamics-fluid.controller.ts` (fluid/gas property endpoints)
-- [x] `numeric.controller.ts` (Brent, Nelder-Mead, regression endpoints)
-
-### Services
-
-| Service | Lines | Tests | Notes |
-|---------|-------|-------|-------|
-| `fluid-property.service.ts` | 290 | ✅ Added | Cp/μ/ρ/λ; gas ρ uses T_r/P_r switch |
-| `dimensionless-calculation.service.ts` | 153 | ✅ Added | rich `/dimensionless`; tiny `nusseltTiny` / `htc` |
-| `fluid-resolve.service.ts` / `nusselt-compare.service.ts` | 158 / 36 | ✅ Added | tiny scalars vs rich validity; `allCorrelations` |
-| `gas-properties.service.ts` | 297 | ✅ Present | NASA H/S/G + Cp (97 lines) |
-| `radiation.service.ts` | 165 | ✅ Full (192 lines) | |
-| `dimensionless-numbers.service.ts` | 232 | ✅ Added | selected correlation only |
-| `transport.service.ts` | 263 | ✅ Present | mixture λ/μ (180 lines) |
-| `diffusion.service.ts` / `aerodynamics.service.ts` | 67 / 40 | ✅ Added | Wilke D; Ergun ΔP/L |
-| `compound-fluid-props.service.ts` | 187 | ✅ Present | 103 lines |
-
-### DTOs (25+ files) — ✅ Complete
-Tiny `nusselt-tiny-result.dto.ts` / `htc-tiny-result.dto.ts` sit beside the rich pack in `dto/index.ts`.
-
-### Types (4 files) — ✅ Complete
-- [x] `known-fluid.type.ts` + `KnownFluids` — named fluids = `FLUID_REGISTRY` keys (+ `gas_mix`); no separate allowlist
-- [x] `correlation-name.type.ts`; `fluid-transport-scalars.type.ts`; `resolved-fluid-props.type.ts`
-- [x] `flow-regime.type.ts`
-
-### Interfaces / catalogue types — ✅ Complete
-- [x] fluid catalogue shapes → `types/flow-mode-entry.type.ts` etc. (Phase 8)
-- [x] `nusselt-result.interface.ts`
-
-### Controller test
-- [x] `thermodynamics-fluid.controller.spec.ts` (332 lines)
-
-### Documentation
-- [x] [`docs/api/THERMODYNAMICS_API_SPEC.md`](../api/THERMODYNAMICS_API_SPEC.md) — API conventions (input format, DTOs, Swagger rules)
-- [x] [`docs/api/REFRACTORY_API_SPEC.md`](../api/REFRACTORY_API_SPEC.md) — Refractory API conventions
-- [x] `docs/services/THERMODYNAMICS_SERVICES.md` — Service method reference (formulas, correlations) ← **new May 2026**
-- [x] Algorithm entries in `docs/algorithms/README.md` — thermodynamics section + `docs/algorithms/thermodynamics/`
+Module tables, HTC calculator services, and docs:
+[`IMPLEMENTATION_STATUS_THERMODYNAMICS.md`](IMPLEMENTATION_STATUS_THERMODYNAMICS.md).
+Transport log: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
 
 ---
 
@@ -405,7 +366,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\).
-- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost model gate: specified in `HTC_01_LEIDENFROST_GATE.md`, not implemented. Changelog: thermo log.
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost model gate: specified in `HTC_01_LEIDENFROST_GATE.md`, not implemented. Data and implementation plan: [`HTC_LEIDENFROST_DATA_PLAN.md`](../plans/HTC_LEIDENFROST_DATA_PLAN.md). Fluidized-bed calculation plan: [`HTC_FLUIDIZED_BED_PLAN.md`](../plans/HTC_FLUIDIZED_BED_PLAN.md). Changelog: thermo log.
 
 ### Medium priority
 

@@ -13,6 +13,7 @@ import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { FluidizedBedInput } from '../types/fluidized-bed-input.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { PoolBoilingInput } from '../types/pool-boiling-input.type';
+import { geometryTransferSide } from './geometry-transfer-side.mapper';
 
 const isCondensation = (key: string) =>
   (CONDENSATION_GEOMETRIES as readonly string[]).includes(key);
@@ -103,7 +104,41 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
     ...(draft.preferredCorrelation ? { preferredCorrelation: draft.preferredCorrelation } : {}),
     isHeating: draft.isHeating,
     compareAll: draft.compareAll,
+    ...(draft.compareKeys.length > 0 && !draft.compareAll ? { compareKeys: draft.compareKeys } : {}),
+    transferSide: geometryTransferSide(geometry),
+    ...surfacePayload(draft, poolGeometry, filmGeometry),
+    ...gasRadiationPayload(draft),
     ...(draft.wallCondition ? { wallCondition: draft.wallCondition } : {}),
     ...(draft.heatedWall ? { heatedWall: draft.heatedWall } : {}),
+  };
+}
+
+function surfacePayload(
+  draft: HtcDraft,
+  poolGeometry: boolean,
+  filmGeometry: boolean,
+): Pick<DimensionlessInput, 'surface' | 'poolBoiling' | 'filmBoiling'> | Record<string, never> {
+  const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
+  if (!gas && !poolGeometry && !filmGeometry) return {};
+  const surface = {
+    ...(draft.surfaceMaterial && draft.surfaceMaterialKind
+      ? { surfaceMaterial: draft.surfaceMaterial, surfaceMaterialKind: draft.surfaceMaterialKind }
+      : {}),
+    ...(draft.emissivity !== null ? { emissivity: draft.emissivity } : {}),
+  };
+  return Object.keys(surface).length > 0 ? { surface } : {};
+}
+
+function gasRadiationPayload(draft: HtcDraft): Pick<DimensionlessInput, 'gasRadiation'> | Record<string, never> {
+  const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
+  if (!gas || geometryTransferSide(draft.geometry) !== 'external') return {};
+  const dimensions = withoutNulls(draft.enclosureDims) as Record<string, number>;
+  return {
+    gasRadiation: {
+      ...(draft.enclosureGeometry ? { bodyGeometry: draft.enclosureGeometry } : {}),
+      ...(Object.keys(dimensions).length > 0 ? { dimensions } : {}),
+      ...(draft.enclosureVolume_m3 !== null ? { volume_m3: draft.enclosureVolume_m3 } : {}),
+      ...(draft.enclosureArea_m2 !== null ? { area_m2: draft.enclosureArea_m2 } : {}),
+    },
   };
 }

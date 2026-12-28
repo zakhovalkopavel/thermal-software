@@ -1,27 +1,32 @@
 import { useMemo, useState } from 'react';
-import { Alert, Box, Checkbox, FormControlLabel, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Checkbox, FormControlLabel, Stack, Typography } from '@mui/material';
 import { CalculateButton, CalculatorPage, ResultPanel } from '@/shared/ui/calc';
 import { AdvancedFields } from '../../components/AdvancedFields';
-import { NumberFieldGrid } from '../../components/NumberFieldGrid';
+import { HtcCorrelationSection } from './HtcCorrelationSection';
 import { HtcFluidSection } from './HtcFluidSection';
-import { HtcRegimeSwitch } from './HtcRegimeSwitch';
-import { HtcWallFields } from './HtcWallFields';
+import { HtcGeometrySection } from './HtcGeometrySection';
+import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { HtcResults } from './HtcResults';
+import { HtcSurfaceSection } from './HtcSurfaceSection';
+import { HtcUnitSwitch } from './HtcUnitSwitch';
 import { SolutionHtcResults } from './SolutionHtcResults';
 import { CONDENSATION_GEOMETRIES } from './constants/condensation-geometries.constants';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { HTC_REGIME } from './constants/htc-regime.constants';
+import { HTC_UI } from './constants/htc-ui.constants';
 import { useCorrelations } from './hooks/useCorrelations';
 import { useDimensionless } from './hooks/useDimensionless';
+import { useHtcLiquidTemperature } from './hooks/useHtcLiquidTemperature';
+import { useHtcRegimeHint } from './hooks/useHtcRegimeHint';
 import { useSolutionHtc } from './hooks/useSolutionHtc';
 import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
-import { toValidityText } from './mappers/correlation-validity-text.mapper';
-import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
+import { convertHtcDraftTemperatureUnit } from './mappers/convert-htc-draft-temperature-unit.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import { htcRegimeDriversChanged } from './mappers/htc-regime-drivers.mapper';
 import { applyHtcRegime } from './mappers/htc-regime-draft.mapper';
-import { defaultHtcGeometryDims } from './mappers/htc-geometry-dims.mapper';
+import { preselectHtcRegime } from './mappers/preselect-htc-regime.mapper';
 import { toSolutionHtcRequest } from './mappers/solution-htc-request.mapper';
 import type { SolutionHtcRequest } from './types/solution-htc-request.type';
 import type { CondensationFilmKey } from './types/condensation-film-key.type';
@@ -31,7 +36,9 @@ import type { FlowBoilingKey } from './types/flow-boiling-key.type';
 import type { FluidizedBedKey } from './types/fluidized-bed-key.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { HtcFieldKey } from './types/htc-field-key.type';
+import type { HtcPressureUnit } from './types/htc-pressure-unit.type';
 import type { HtcRegime } from './types/htc-regime.type';
+import type { HtcTemperatureUnit } from './types/htc-temperature-unit.type';
 import type { PoolBoilingKey } from './types/pool-boiling-key.type';
 import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.constants';
 
@@ -43,89 +50,63 @@ export function HtcCalculator() {
   const [input, setInput] = useState<DimensionlessInput | null>(null);
   const [solutionInput, setSolutionInput] = useState<SolutionHtcRequest | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [regimeManual, setRegimeManual] = useState(false);
+  const [temperatureUnit, setTemperatureUnit] = useState<HtcTemperatureUnit>(HTC_UI.defaultTemperatureUnit);
+  const [pressureUnit, setPressureUnit] = useState<HtcPressureUnit>(HTC_UI.defaultPressureUnit);
+  const units = { temperature: temperatureUnit, pressure: pressureUnit };
   const htc = useDimensionless(input);
   const solutionHtc = useSolutionHtc(solutionInput);
-  const solutionMode = draft.fluidMode === 'solution';
-
   const geometry = geometries.data?.find((item) => item.key === draft.geometry);
-  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
-  const poolGeometry = draft.geometry === HTC_REGIME.nucleateGeometry;
-  const filmGeometry = (HTC_REGIME.filmGeometries as readonly string[]).includes(draft.geometry);
-  const flowBoilingGeometry = draft.geometry === HTC_REGIME.flowBoilingGeometry;
-  const fluidizedGeometry = draft.geometry === HTC_REGIME.fluidizedGeometry;
-  const dimensionFields = useMemo(() => (geometry ? toDimensionFieldSpecs(geometry) : []), [geometry]);
+  const predictedHint = useHtcRegimeHint(draft, geometry, !regimeManual);
+  const predictedRegime = predictedHint?.regime ?? null;
+  const formDraft = regimeManual || !predictedRegime ? draft : preselectHtcRegime(draft, predictedRegime);
+  const solutionMode = formDraft.fluidMode === 'solution';
+  const geometryForForm = geometries.data?.find((item) => item.key === formDraft.geometry) ?? geometry;
+  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(formDraft.geometry);
+  const poolGeometry = formDraft.geometry === HTC_REGIME.nucleateGeometry;
+  const filmGeometry = (HTC_REGIME.filmGeometries as readonly string[]).includes(formDraft.geometry);
+  const flowBoilingGeometry = formDraft.geometry === HTC_REGIME.flowBoilingGeometry;
+  const fluidizedGeometry = formDraft.geometry === HTC_REGIME.fluidizedGeometry;
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
-  const applicable = useMemo(() => correlationList.filter((item) => item.geometry.includes(draft.geometry)), [correlationList, draft.geometry]);
-  const preferred = applicable.find((item) => item.name === draft.preferredCorrelation);
-  const mainFields = condensationGeometry
-    ? HTC_FIELDS.condensationMain
-    : poolGeometry || filmGeometry
-      ? HTC_FIELDS.boilingMain
-      : flowBoilingGeometry
-        ? HTC_FIELDS.flowBoilingMain
-        : solutionMode
-          ? HTC_FIELDS.solutionMain
-          : HTC_FIELDS.main;
+  const applicable = useMemo(
+    () => correlationList.filter((item) => item.geometry.includes(formDraft.geometry)),
+    [correlationList, formDraft.geometry],
+  );
+  const surfaceTempFields = condensationGeometry || poolGeometry || filmGeometry
+    ? HTC_FIELDS.surfaceTemperature.map((field) => ({ ...field, required: true }))
+    : HTC_FIELDS.surfaceTemperature;
 
-  const patch = (next: Partial<HtcDraft>) => setDraft((previous) => ({ ...previous, ...next }));
-  const setValue = (key: HtcFieldKey, value: number | null) => setDraft((previous) => ({ ...previous, values: { ...previous.values, [key]: value } }));
+  const updateDraft = (next: HtcDraft) => {
+    if (htcRegimeDriversChanged(formDraft, next)) setRegimeManual(false);
+    setDraft(next);
+  };
+  useHtcLiquidTemperature(formDraft, updateDraft);
+  const patch = (next: Partial<HtcDraft>) => updateDraft({ ...formDraft, ...next });
+  const setValue = (key: HtcFieldKey, value: number | null) =>
+    updateDraft({ ...formDraft, values: { ...formDraft.values, [key]: value } });
   const setFilm = (key: CondensationFilmKey, value: number | null) =>
-    setDraft((previous) => ({ ...previous, condensation: { ...previous.condensation, [key]: value } }));
+    setDraft({ ...formDraft, condensation: { ...formDraft.condensation, [key]: value } });
   const setPool = (key: PoolBoilingKey, value: number | null) =>
-    setDraft((previous) => ({ ...previous, poolBoiling: { ...previous.poolBoiling, [key]: value } }));
+    setDraft({ ...formDraft, poolBoiling: { ...formDraft.poolBoiling, [key]: value } });
   const setFilmBoil = (key: FilmBoilingKey, value: number | null) =>
-    setDraft((previous) => ({ ...previous, filmBoiling: { ...previous.filmBoiling, [key]: value } }));
+    setDraft({ ...formDraft, filmBoiling: { ...formDraft.filmBoiling, [key]: value } });
   const setFlowBoil = (key: FlowBoilingKey, value: number | null) =>
-    setDraft((previous) => ({ ...previous, flowBoiling: { ...previous.flowBoiling, [key]: value } }));
+    setDraft({ ...formDraft, flowBoiling: { ...formDraft.flowBoiling, [key]: value } });
   const setFluidized = (key: FluidizedBedKey, value: number | null) =>
-    setDraft((previous) => ({ ...previous, fluidizedBed: { ...previous.fluidizedBed, [key]: value } }));
-  const setDimension = (key: string, value: number | null) => setDraft((previous) => ({ ...previous, dims: { ...previous.dims, [key]: value } }));
-  const selectGeometry = (key: string) =>
-    setDraft((previous) => ({
-      ...previous,
-      geometry: key,
-      dims: defaultHtcGeometryDims(key, previous.dims),
-      fluidMode:
-        key.startsWith('condensation_') || key === 'flow_boiling_in_tube'
-          ? 'liquid'
-          : key === 'fluidized_bed'
-            ? 'named'
-            : previous.fluidMode,
-      liquidCompound:
-        key.startsWith('condensation_') || key === 'flow_boiling_in_tube'
-          ? previous.liquidCompound ?? {
-              source: 'compound',
-              id: 'water',
-              label: 'water',
-              formula: 'H2O',
-              displayFormula: 'H2O',
-              cas: null,
-            }
-          : previous.liquidCompound,
-      values:
-        key === 'flow_boiling_in_tube'
-          ? { ...previous.values, T_fluid_K: previous.values.T_fluid_K ?? 373.15, w_m_s: previous.values.w_m_s ?? 0 }
-          : key === 'fluidized_bed'
-            ? {
-                ...previous.values,
-                T_fluid_K: 300,
-                w_m_s: previous.values.w_m_s && previous.values.w_m_s > 0.05 ? previous.values.w_m_s : 0.2,
-              }
-            : previous.values,
-      preferredCorrelation: correlationList.some((item) => item.name === previous.preferredCorrelation && item.geometry.includes(key))
-        ? previous.preferredCorrelation
-        : '',
-    }));
-  const selectRegime = (regime: HtcRegime) => setDraft((previous) => applyHtcRegime(previous, regime));
+    setDraft({ ...formDraft, fluidizedBed: { ...formDraft.fluidizedBed, [key]: value } });
+  const switchTemperatureUnit = (unit: HtcTemperatureUnit) => {
+    setTemperatureUnit(unit);
+    setDraft(convertHtcDraftTemperatureUnit(formDraft, unit));
+  };
 
   const calculate = () => {
-    if (!geometry) return;
+    if (!geometryForForm) return;
     try {
-      if (draft.fluidMode === 'solution') {
-        setSolutionInput(toSolutionHtcRequest(draft, geometry));
+      if (formDraft.fluidMode === 'solution') {
+        setSolutionInput(toSolutionHtcRequest(formDraft, geometryForForm));
         setInput(null);
       } else {
-        setInput(toDimensionlessInput(draft, geometry));
+        setInput(toDimensionlessInput(formDraft, geometryForForm));
         setSolutionInput(null);
       }
       setFormError(null);
@@ -147,29 +128,19 @@ export function HtcCalculator() {
           }}
         >
           {geometries.error && <Alert severity="error">Geometries could not be loaded: {geometries.error.message}</Alert>}
-          <HtcRegimeSwitch
-            regime={solutionMode && draft.regime !== 'nucleate' ? 'convection' : draft.regime}
-            geometry={draft.geometry}
-            geometries={geometries.data ?? []}
-            solutionMode={solutionMode}
-            onRegime={selectRegime}
-            onGeometry={selectGeometry}
+          <HtcUnitSwitch
+            temperatureUnit={temperatureUnit}
+            pressureUnit={pressureUnit}
+            onTemperatureUnit={switchTemperatureUnit}
+            onPressureUnit={setPressureUnit}
           />
-          {geometry && dimensionFields.length === 0 && (
-            <Typography variant="body2" color="text.secondary">
-              This geometry needs no dimensions.
-            </Typography>
-          )}
-          {dimensionFields.length > 0 && <NumberFieldGrid fields={dimensionFields} values={draft.dims} onChange={setDimension} />}
-          <HtcWallFields
-            geometry={draft.geometry}
-            wallCondition={draft.wallCondition}
-            heatedWall={draft.heatedWall}
-            onWall={(wallCondition) => patch({ wallCondition })}
-            onHeated={(heatedWall) => patch({ heatedWall })}
-          />
-          <HtcFluidSection draft={draft} onDraft={setDraft} />
-          <NumberFieldGrid fields={mainFields} values={draft.values} onChange={setValue} columns={3} />
+          <HtcFluidSection draft={formDraft} units={units} onDraft={updateDraft} />
+          <HtcGeometrySection draft={formDraft} geometries={geometries.data ?? []} onDraft={setDraft} />
+          <HtcSurfaceSection draft={formDraft} geometry={geometryForForm} onDraft={setDraft} />
+          <Stack spacing={1}>
+            <Typography variant="subtitle2">Surface temperature</Typography>
+            <HtcNumberFieldGrid fields={surfaceTempFields} values={formDraft.values} onChange={setValue} units={units} columns={3} />
+          </Stack>
           {condensationGeometry && (
             <Typography variant="body2" color="text.secondary">
               Water film properties auto-resolve from T_sat and pressure when the fluid is water; other fluids need film overrides below.
@@ -181,49 +152,43 @@ export function HtcCalculator() {
             </Typography>
           )}
           {flowBoilingGeometry && (
-            <NumberFieldGrid fields={HTC_FIELDS.flowBoiling} values={draft.flowBoiling} onChange={setFlowBoil} />
+            <HtcNumberFieldGrid fields={HTC_FIELDS.flowBoiling} values={formDraft.flowBoiling} onChange={setFlowBoil} units={units} />
           )}
           {fluidizedGeometry && (
-            <NumberFieldGrid fields={HTC_FIELDS.fluidizedBed} values={draft.fluidizedBed} onChange={setFluidized} />
+            <HtcNumberFieldGrid fields={HTC_FIELDS.fluidizedBed} values={formDraft.fluidizedBed} onChange={setFluidized} units={units} />
           )}
-          {!solutionMode && (
-            <TextField
-              select
-              size="small"
-              fullWidth
-              label="Preferred correlation"
-              value={preferred ? draft.preferredCorrelation : ''}
-              onChange={(event) => patch({ preferredCorrelation: event.target.value })}
-              helperText={preferred ? `Valid for ${toValidityText(preferred) || 'any range listed by the backend'}` : 'Auto: the backend picks the best valid correlation'}
-            >
-              <MenuItem value="">Auto</MenuItem>
-              {applicable.map((item) => (
-                <MenuItem key={item.name} value={item.name}>
-                  {item.name}
-                  {toValidityText(item) && (
-                    <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-                      {toValidityText(item)}
-                    </Typography>
-                  )}
-                </MenuItem>
-              ))}
-            </TextField>
-          )}
+          <HtcCorrelationSection
+            draft={formDraft}
+            applicable={applicable}
+            ranked={htc.data && input ? htc.data.correlations : undefined}
+            flowModes={flowModes.data ?? []}
+            solutionMode={solutionMode}
+            onDraft={setDraft}
+            onApplyHint={(regime: HtcRegime) => {
+              setRegimeManual(true);
+              setDraft(applyHtcRegime(formDraft, regime));
+            }}
+          />
           <AdvancedFields>
             <Stack spacing={2}>
-              <NumberFieldGrid fields={HTC_FIELDS.advanced} values={draft.values} onChange={setValue} />
+              <HtcNumberFieldGrid fields={HTC_FIELDS.advanced} values={formDraft.values} onChange={setValue} units={units} />
               {condensationGeometry && (
                 <Stack spacing={1}>
                   <Typography variant="subtitle2">Condensation film overrides</Typography>
-                  <NumberFieldGrid fields={HTC_FIELDS.condensationFilm} values={draft.condensation} onChange={setFilm} />
+                  <HtcNumberFieldGrid fields={HTC_FIELDS.condensationFilm} values={formDraft.condensation} onChange={setFilm} units={units} />
                 </Stack>
               )}
               {poolGeometry && (
                 <Stack spacing={1}>
                   <Typography variant="subtitle2">Pool-boiling overrides</Typography>
-                  <NumberFieldGrid fields={HTC_FIELDS.poolBoiling} values={draft.poolBoiling} onChange={setPool} />
+                  <HtcNumberFieldGrid
+                    fields={HTC_FIELDS.poolBoiling.filter((field) => field.key !== 'Ra_um' && field.key !== 'Rp_um')}
+                    values={formDraft.poolBoiling}
+                    onChange={setPool}
+                    units={units}
+                  />
                   <FormControlLabel
-                    control={<Checkbox checked={draft.copperCylinder} onChange={(event) => patch({ copperCylinder: event.target.checked })} />}
+                    control={<Checkbox checked={formDraft.copperCylinder} onChange={(event) => patch({ copperCylinder: event.target.checked })} />}
                     label="Cooper: horizontal copper cylinder (C = 95)"
                   />
                 </Stack>
@@ -231,48 +196,29 @@ export function HtcCalculator() {
               {filmGeometry && (
                 <Stack spacing={1}>
                   <Typography variant="subtitle2">Film-boiling overrides</Typography>
-                  <NumberFieldGrid fields={HTC_FIELDS.filmBoiling} values={draft.filmBoiling} onChange={setFilmBoil} />
+                  <HtcNumberFieldGrid fields={HTC_FIELDS.filmBoiling} values={formDraft.filmBoiling} onChange={setFilmBoil} units={units} />
                 </Stack>
               )}
               {flowBoilingGeometry && (
                 <FormControlLabel
                   control={
                     <Checkbox
-                      checked={draft.flowBoilingHorizontal}
+                      checked={formDraft.flowBoilingHorizontal}
                       onChange={(event) => patch({ flowBoilingHorizontal: event.target.checked })}
                     />
                   }
                   label="Horizontal tube"
                 />
               )}
-              <TextField
-                select
-                size="small"
-                fullWidth
-                label="Force regime"
-                value={draft.forceRegime}
-                onChange={(event) => patch({ forceRegime: event.target.value })}
-              >
-                <MenuItem value="">Auto-detect</MenuItem>
-                {(flowModes.data ?? []).map((mode) => (
-                  <MenuItem key={mode.key} value={mode.key}>
-                    {mode.key} — {mode.description}
-                  </MenuItem>
-                ))}
-              </TextField>
               <FormControlLabel
-                control={<Checkbox checked={draft.isHeating} onChange={(event) => patch({ isHeating: event.target.checked })} />}
+                control={<Checkbox checked={formDraft.isHeating} onChange={(event) => patch({ isHeating: event.target.checked })} />}
                 label="Fluid is heated by the surface"
-              />
-              <FormControlLabel
-                control={<Checkbox checked={draft.compareAll} onChange={(event) => patch({ compareAll: event.target.checked })} />}
-                label="Compare all applicable correlations"
               />
             </Stack>
           </AdvancedFields>
           {formError && <Alert severity="warning">{formError}</Alert>}
           <Box>
-            <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometry} />
+            <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometryForForm} />
           </Box>
         </Stack>
       }
@@ -283,10 +229,10 @@ export function HtcCalculator() {
           hasResult={solutionMode ? Boolean(solutionHtc.data && solutionInput) : Boolean(htc.data && input)}
         >
           {solutionMode && solutionHtc.data && solutionInput && (
-            <SolutionHtcResults request={solutionInput} result={solutionHtc.data} />
+            <SolutionHtcResults request={solutionInput} result={solutionHtc.data} units={units} />
           )}
           {!solutionMode && htc.data && input && (
-            <HtcResults input={input} result={htc.data} correlations={correlationList} />
+            <HtcResults input={input} result={htc.data} correlations={correlationList} units={units} />
           )}
         </ResultPanel>
       }

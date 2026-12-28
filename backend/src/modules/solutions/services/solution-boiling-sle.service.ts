@@ -4,6 +4,7 @@ import { PropertyPrediction } from '../../heat-treatment/types/property-predicti
 import { SolutionPropertyQuery } from '../../heat-treatment/types/solution-property-query.type';
 import { AQUEOUS_DIAGRAM } from '../constants/aqueous-diagram.constants';
 import { CONDE_SOLUTE } from '../constants/conde-solute.constants';
+import { SolutionLiquidSpan } from '../types/solution-liquid-span.type';
 import { SolutionWindowState } from '../types/solution-window-state.type';
 import { AqueousDiagramStore } from '../utils/aqueous-diagram-store';
 import { AqueousSle } from '../utils/aqueous-sle';
@@ -94,6 +95,31 @@ export class SolutionBoilingSleService {
     }
     if (this.usesConde(query.solute)) return this.conde.window(query);
     return AqueousSle.window(query.solute, query.massFraction, query.temperatureK);
+  }
+
+  /**
+   * Homogeneous-liquid temperature span at fixed salt, mass fraction and pressure.
+   * Tmax is the boiling point. Tmin is the lowest T still inside the window.
+   */
+  liquidSpan(
+    solute: string,
+    massFraction: number,
+    pressurePa: number,
+  ): SolutionLiquidSpan {
+    const Tmax_K = this.boilingTemperature(solute, massFraction, pressurePa) ?? null;
+    if (Tmax_K == null) return { Tmin_K: null, Tmax_K: null };
+    const inside = (temperatureK: number) =>
+      this.window({ solute, massFraction, temperatureK, pressurePa }).inside;
+    if (!inside(Tmax_K)) return { Tmin_K: null, Tmax_K };
+    let lo = AQUEOUS_DIAGRAM.LIQUID_SPAN_T_MIN_K;
+    let hi = Tmax_K;
+    if (inside(lo)) return { Tmin_K: lo, Tmax_K };
+    for (let i = 0; i < AQUEOUS_DIAGRAM.LIQUID_SPAN_SEARCH_STEPS; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (inside(mid)) hi = mid;
+      else lo = mid;
+    }
+    return { Tmin_K: hi, Tmax_K };
   }
 
   usesConde(solute: string): boolean {

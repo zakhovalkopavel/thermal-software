@@ -16,3 +16,10 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `FlowGeometry.INCLINED_CAVITY` | Inclined enclosure; `angle_deg` from horizontal |
 | `FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE` | Needs `N_L` |
 | `FlowGeometry.CONDENSATION_FINNED_TUBE` | Needs `a`, `e`, `p`, `c` |
+| `GeometryListEntryDto.transferSide` | `internal` or `external` on `GET /geometry/list` |
+| `DimensionlessInputDto.transferSide` / `compareKeys` | Side filter (400 on mismatch); selected comparison keys |
+| `HtcSurfaceInputDto` | Nested `surface`: material id/kind or scalar \(\varepsilon\) |
+| `GasRadiationInputDto` | Nested `gasRadiation` enclosure for external gas \(L\) |
+| `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime and ranked correlation row |
+| `DimensionlessResultDto` HTC pack fields | `regimeHint`, `correlations`, radiation split |
+| `SolutionHtcResultDto.regimeHint` | Same hint on `POST /solutions/htc` |

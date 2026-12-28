@@ -5,6 +5,10 @@ export const HTC_UI = {
   /** Named-fluid default; "air" fails in the dimensionless endpoint (no Sutherland parameters). */
   defaultNamedFluid: 'N2',
   defaultPressurePa: 101325,
+  defaultTemperatureUnit: 'K' as const,
+  defaultPressureUnit: 'Pa' as const,
+  temperatureDisplayDecimals: 6,
+  regimeHintDebounce_ms: 400,
   massPercentPerFraction: 100,
   solutionSweepPoints: 11,
   solutionBath_K: 293.15,
@@ -13,16 +17,12 @@ export const HTC_UI = {
   solutionSweepDeltaT_K: 20,
   solutionSweepSurfaceGap_K: 1,
   solutionSweepMinT_K: 274.15,
+  /** Comparison slack on the liquid window [K]; covers 373.15 K versus water Tb at 1 atm. */
+  liquidWindowSlack_K: 0.05,
+  temperatureSweepDeltaT_K: 20,
   solutionSweepMassFrom: 0.02,
   solutionSweepMassToMax: 0.3,
   solutionSweepMassPad: 0.15,
-  solutionPartShapes: [
-    { value: 'slab', label: 'Slab' },
-    { value: 'cylinder', label: 'Cylinder' },
-    { value: 'sphere', label: 'Sphere' },
-    { value: 'cylinder-z-eq-d', label: 'Cylinder, Z = D' },
-    { value: 'cube', label: 'Cube' },
-  ],
   sweep: { minPoints: 2, maxPoints: 25, defaultFrom_m_s: 0.5, defaultTo_m_s: 20, defaultPoints: 20 },
   correlationTableMaxHeight: 360,
 } as const;

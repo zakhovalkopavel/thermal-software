@@ -123,8 +123,15 @@ export class FluidResolveService {
     rich: boolean,
   ): ResolvedFluidProps | null {
     if (LiquidFluidResolve.hasComposition(input.composition)) return null;
+    let compound;
+    let label: string;
     try {
-      const { compound } = LiquidFluidResolve.compound(input.fluid, input.compoundId);
+      ({ compound, label } = LiquidFluidResolve.compound(input.fluid, input.compoundId));
+    } catch {
+      return null;
+    }
+    LiquidFluidResolve.assertWindow(label, T, P);
+    try {
       const props = this.compoundFluidProps.resolve(compound, T, P, true);
       return this.pack(props, rich);
     } catch {

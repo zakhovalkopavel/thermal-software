@@ -60,6 +60,27 @@ describe('DimensionlessCalculationService boiling HTC', () => {
     expect(res.Nu).toBeGreaterThan(0);
   });
 
+  it('evaluates subcooled-bath pool boiling on the pressure saturation line', () => {
+    const saturated = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.POOL_BOILING,
+      T_surface_K: 454.15,
+      compareAll: true,
+    });
+    const subcooled = service.nusselt({
+      ...water,
+      geometry: FlowGeometry.POOL_BOILING,
+      T_fluid_K: 293.15,
+      T_surface_K: 454.15,
+      compareAll: true,
+    });
+    expect(subcooled.Pr).toBeCloseTo(saturated.Pr, 8);
+    expect(subcooled.h_W_m2K).toBeCloseTo(saturated.h_W_m2K!, 6);
+    expect(subcooled.regime).toBe('natural');
+    expect(subcooled.allCorrelations?.tolubinsky_kobasko.Nu).toBeGreaterThan(1);
+    expect(subcooled.allCorrelations?.stephan_abdelsalam.Nu).toBeGreaterThan(1);
+  });
+
   it('uses the preferred pool-boiling correlation when it is valid', () => {
     const res = service.nusselt({
       ...water,

@@ -17,10 +17,12 @@ import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.c
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { CondensationGeometry } from '../utils/condensation-geometry';
 import { BoilingGeometry } from '../utils/boiling-geometry';
+import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
 import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { FluidTransportScalars } from '../types/fluid-transport-scalars.type';
 import { TubeBankFlow } from '../utils/tube-bank-flow';
+import { TransferSideGeometry } from '../utils/transfer-side-geometry';
 
 /**
  * Resolves Re, Pr, Gr, Ra and phase-change film props for Nusselt / HTC.
@@ -40,10 +42,19 @@ export class DimensionlessPropsService {
     dto: DimensionlessInputDto,
     resolveFluid: (input: FlatFluidInput) => FluidTransportScalars | null,
   ): ResolvedDimensionlessPropsDto {
+    TransferSideGeometry.assertMatch(dto.geometry, dto.transferSide);
     const T  = dto.T_fluid_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
     const Ts = dto.T_surface_K;
     const w  = dto.w_m_s ?? 0;
     const isCondensation = CondensationGeometry.isCondensation(dto.geometry);
+    if (dto.phase === FluidPhase.Liquid && !isCondensation) {
+      LiquidFluidResolve.assertState(
+        dto.fluid,
+        dto.compoundId,
+        T,
+        dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
+      );
+    }
     const isPool = BoilingGeometry.isPoolBoiling(dto.geometry);
     const isFilmBoil = BoilingGeometry.isFilmBoiling(dto.geometry);
     const isFlowBoil = dto.geometry === FlowGeometry.FLOW_BOILING_IN_TUBE;

@@ -50,11 +50,16 @@ temperature history, or quench stitching of boundary conditions.
    condensation, and gas radiation. The regime hint uses this value.
 
 Pressure stays an optional medium field, default `STANDARD_CONDITIONS`.
+Switching from a named gas or a gas mixture to a liquid drops the gas
+temperatures. After a liquid is chosen, convection \(T\) and \(T_s\) come from
+that compound’s liquid window at the stated pressure: \(293.15\,\mathrm{K}\)
+when that point lies inside the window, otherwise the window midpoint.
+Changing the selected liquid writes that new compound’s window temperatures.
 
 ## 4. Regime hint
 
-The hint is advisory. The user may still force a regime. The hint never invents
-a missing boiling point, CHF, or concentration threshold.
+The form preselects the predicted regime. The user may still change it. The
+hint never invents a missing boiling point, CHF, or concentration threshold.
 
 ### 4.1 Condensation
 
@@ -114,7 +119,7 @@ When several algorithms apply to the same shape and conditions:
 
 | Control | Behaviour |
 |---|---|
-| Ranked list | Order applicable correlations by suitability: geometry match, fluid match, then whether Re / Pr / Ra sit inside the printed validity range |
+| Ranked list | Form-selected key or Auto first, then keys inside the printed Re / Pr / Ra range with the best fluid match first, then keys outside that range |
 | Preferred | User picks one key; Auto uses the top-ranked valid key |
 | Compare | User selects several keys, or all applicable keys; results show \(h\) side by side |
 
@@ -158,6 +163,12 @@ not to this HTC coefficient split.
 - Ranked correlation list, the key used, validity warnings
 - Comparison table when requested
 - Existing charts: \(h\) versus velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\)
+- Form, result, and plot temperatures follow the selected K or °C unit. A K↔°C
+  switch rounds form temperatures to integers in the target unit; °C results and
+  plots also show integer °C
+- Pool and film boiling evaluate saturation properties at the pressure boiling
+  point unless \(T_\mathrm{sat}\) is overridden. The bath temperature may stay
+  below that boiling point
 
 ## 8. Out of this section
 
@@ -181,5 +192,5 @@ work from this contract.
 2. Whether solution film boiling is ever offered below the threshold is a quench
    data question; the HTC section may keep refusing film boiling for solutions
    until a sourced model exists.
-3. Ranking weights are locked in [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md)
-   §2.2, pending review of that plan.
+3. Ranking order is the form-selected key or Auto, then in-range keys best for
+   the fluid, then out-of-range keys.

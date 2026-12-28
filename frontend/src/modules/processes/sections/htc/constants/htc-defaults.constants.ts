@@ -5,6 +5,7 @@ import { HTC_UI } from './htc-ui.constants';
 
 const DRAFT: HtcDraft = {
   regime: 'convection',
+  transferSide: 'internal',
   geometry: 'pipe_circular',
   dims: { a: 0.05 },
   fluidMode: 'mixture',
@@ -16,11 +17,6 @@ const DRAFT: HtcDraft = {
   comparisonSolute: 'KCl',
   comparisonMassPercent: 10,
   comparisonTemperature_K: null,
-  partEnabled: false,
-  partShape: 'cylinder',
-  partThicknessM: 0.018,
-  partDiffusivityM2s: 4e-6,
-  partConductivityWmK: 45,
   composition: { N2: 0.72, CO2: 0.12, H2O: 0.1, O2: 0.06 },
   values: { T_fluid_K: 1200, T_surface_K: 800, w_m_s: 5, P_Pa: null, g_m_s2: null },
   condensation: {
@@ -67,7 +63,15 @@ const DRAFT: HtcDraft = {
   forceRegime: '',
   preferredCorrelation: '',
   isHeating: false,
-  compareAll: true,
+  compareAll: false,
+  compareKeys: [],
+  surfaceMaterial: 'aisi_304',
+  surfaceMaterialKind: 'metal',
+  emissivity: null,
+  enclosureGeometry: 'cylinder',
+  enclosureDims: { a: 0.05, b: 0.2, c: null },
+  enclosureVolume_m3: null,
+  enclosureArea_m2: null,
   wallCondition: '',
   heatedWall: '',
 };

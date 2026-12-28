@@ -342,6 +342,13 @@ describe('GET /thermodynamics/geometry/list', () => {
     const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.PIPE_CIRCULAR);
     expect(entry).toBeDefined();
     expect(entry!.requiredDims).toContain('a');
+    expect(entry!.transferSide).toBe('internal');
+  });
+
+  it('should mark a flat plate as external transfer', () => {
+    const svc = buildService();
+    const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.FLAT_PLATE);
+    expect(entry!.transferSide).toBe('external');
   });
 
   it('should document required dimension fields for tube_bank_inline', () => {

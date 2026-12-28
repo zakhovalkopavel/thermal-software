@@ -1,6 +1,6 @@
 # Plan: HTC section improvements
 
-Status: 🟡 reviewed · Implements [`HTC_SECTION.md`](HTC_SECTION.md). Quench
+Status: ✅ implemented · Implements [`HTC_SECTION.md`](HTC_SECTION.md). Quench
 stitching, piecewise \(h(T_s)\), and Kobasko \(\tau_{nb}\) stay in
 [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md). Body heating is
 [`BODY_HEATING.md`](BODY_HEATING.md). Algorithm formulas stay in
@@ -23,7 +23,7 @@ Do not add a quench module, heating solver, or furnace-wall radiation here.
 | Contract | [`HTC_SECTION.md`](HTC_SECTION.md) remains the product contract. This file is the implementation plan |
 | Form order | Medium and medium state first. Then internal / external. Then geometry, dimensions, surface, surface temperature |
 | Transfer side | `GET /thermodynamics/geometry/list` gains `transferSide`: `internal` or `external`. Existing geometry keys stay. Internal / external is a filter, not a second geometry name |
-| Regime | The hint is advisory. The calculator does **not** change geometry by itself. The user applies the hint, or forces a regime as now |
+| Regime | The form preselects the predicted regime and matching geometry. The user can still change it |
 | Auto correlation | `CorrelationSelectorHelper.best` stays the Auto switch. Ranking does not replace documented Auto |
 | Leidenfrost | Water at about 1 atm uses the printed \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) in [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md). Other fluids: if no sourced Leidenfrost temperature exists, the hint says so and does not name nucleate versus film from \(T_s\) alone. This holds until the gate in [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) is implemented |
 | CHF tab | Keep the CHF / MHF tab as the detailed calculator. The hint reuses `ChfService` |
@@ -47,13 +47,13 @@ A request whose geometry disagrees with a supplied `transferSide` returns 400.
 
 Order applicable keys:
 
-1. Documented Auto key, when it is range-valid
-2. Other keys whose Re / Pr / Ra sit inside the printed validity range
+1. The form-selected key, or the documented Auto key when it is range-valid
+2. Other keys whose Re / Pr / Ra sit inside the printed validity range, with
+   keys whose printed Pr window contains the fluid first
 3. Keys outside that range
 
 Ties keep the catalogue order already returned by `GET /thermodynamics/correlations`.
-The ranked list marks the Auto key. Preferred remains a user-picked key. Compare
-takes a selected set of keys, or all applicable keys.
+The ranked list marks the Auto key. Compare results follow the same order.
 
 ## 3. Live gaps this plan closes
 
@@ -62,7 +62,7 @@ takes a selected set of keys, or all applicable keys.
 | `HtcCalculator` | Regime switch, then geometry, then fluid | Medium, side, geometry, surface, \(T_s\) |
 | Geometry list | `key`, `description`, dims | Also `transferSide` |
 | Surface | Pool \(R_a\), duct \(e\), film-boiling emissivity override | Material when \(\varepsilon\) or wall properties are needed; roughness only when the active correlation uses it |
-| Regime | User picks convection / nucleate / film / condensation | Hint plus optional force / apply |
+| Regime | User picks convection / nucleate / film / condensation | Predicted regime preselected; user can change it |
 | Correlations | Auto, one preferred key, compare all | Ranked list, preferred, compare selected or all |
 | Solution HTC | Kobasko duration checkbox | Duration gone from HTC |
 | Gas HTC | Convection \(h\) only | \(h_\mathrm{conv}\), \(h_\mathrm{rad}\), \(h\), shares, \(L\) |
