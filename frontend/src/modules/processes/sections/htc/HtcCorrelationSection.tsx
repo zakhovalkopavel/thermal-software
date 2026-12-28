@@ -1,5 +1,6 @@
-import { Checkbox, FormControlLabel, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { toValidityText } from './mappers/correlation-validity-text.mapper';
+import { HtcCompareSection } from './HtcCompareSection';
 import { HTC_REGIME } from './constants/htc-regime.constants';
 import type { CorrelationInfo } from './types/correlation-info.type';
 import type { FlowModeInfo } from './types/flow-mode-info.type';
@@ -29,12 +30,6 @@ export function HtcCorrelationSection({
     ? ranked.map((item) => applicable.find((corr) => corr.name === item.name)).filter((item): item is CorrelationInfo => Boolean(item))
     : applicable;
   const hintOptions = solutionMode ? HTC_REGIME.solutionOptions : HTC_REGIME.options;
-  const toggleKey = (name: string, checked: boolean) => {
-    const compareKeys = checked
-      ? [...draft.compareKeys.filter((key) => key !== name), name]
-      : draft.compareKeys.filter((key) => key !== name);
-    onDraft({ ...draft, compareKeys, compareAll: false });
-  };
 
   return (
     <Stack spacing={1}>
@@ -55,7 +50,7 @@ export function HtcCorrelationSection({
             return (
               <MenuItem key={item.name} value={item.name}>
                 {rank ? `${rank.rank}. ` : ''}
-                {item.name}
+                {item.title ?? item.name}
                 {rank?.auto ? ' · Auto' : ''}
                 {toValidityText(item) && (
                   <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
@@ -67,21 +62,7 @@ export function HtcCorrelationSection({
           })}
         </TextField>
       )}
-      {!solutionMode && (
-        <Stack>
-          <FormControlLabel
-            control={<Checkbox checked={draft.compareAll} onChange={(event) => onDraft({ ...draft, compareAll: event.target.checked, compareKeys: event.target.checked ? [] : draft.compareKeys })} />}
-            label="Compare all applicable correlations"
-          />
-          {!draft.compareAll && ordered.map((item) => (
-            <FormControlLabel
-              key={item.name}
-              control={<Checkbox checked={draft.compareKeys.includes(item.name)} onChange={(event) => toggleKey(item.name, event.target.checked)} />}
-              label={`Compare ${item.name}`}
-            />
-          ))}
-        </Stack>
-      )}
+      <HtcCompareSection draft={draft} ordered={ordered} onDraft={onDraft} />
       <TextField
         select
         size="small"

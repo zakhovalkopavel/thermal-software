@@ -17,7 +17,7 @@ export enum CorrelationName {
   FullyDevelopedUniformT   = 'fully_developed_uniform_T',
   FullyDevelopedUniformQ   = 'fully_developed_uniform_q',
   Transitional             = 'transitional',
-  VdiG1Transitional        = 'vdi_g1_transitional',
+  GnielinskiTurbulent      = 'gnielinski_turbulent',
   Gnielinski               = 'gnielinski',
   GnielinskiV2             = 'gnielinski_v2',
   DittusBoelter            = 'dittus_boelter',
@@ -89,6 +89,8 @@ export enum CorrelationName {
   WhitakerPackedBed        = 'whitaker_packed_bed',
   VdiG9PackedBed           = 'vdi_g9_packed_bed',
   MolerusFluidized         = 'molerus_fluidized',
+  VdiM5GasFluidized        = 'vdi_m5_gas_fluidized',
+  VdiM5LiquidFluidized     = 'vdi_m5_liquid_fluidized',
 
   // ── Flow boiling ─────────────────────────────────────────────────────
   GungorWinterton          = 'gungor_winterton',

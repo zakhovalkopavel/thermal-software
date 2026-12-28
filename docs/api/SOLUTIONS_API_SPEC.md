@@ -124,6 +124,10 @@ limits.
 temperature, geometry, and dimensions. Velocity is 0. Gravity defaults to
 `PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2`. β comes from a central difference of
 density. Optional `comparison` overlays a second solution.
+Optional `preferredCorrelation`, `compareAll` and `compareKeys` select and
+compare natural-convection Nusselt correlations the same way as
+`POST /thermodynamics/dimensionless`. The pack returns ranked `correlations[]`
+and, when a comparison was requested, `allCorrelations`.
 When the wall is above saturation and a printed Tolubinsky bubble row exists,
 the response also carries nucleate α from \(Nu = 75 K^{0.7} Pr^{-0.2}\).
 Liquid and vapour properties are taken on the saturation line at the solution
@@ -137,7 +141,8 @@ reports nucleate \(\alpha\) as \(h\). Film boiling and condensation are not offe
 for solutions. The response includes `regimeHint`. The salt film-suppression
 threshold is unknown until a registered salt-specific source exists. Optional
 `part` remains on the API for later quench use; the HTC calculator does not
-send it and does not show Kobasko duration.
+send it and does not show Kobasko duration. The calculator results table does
+not list nucleate \(\alpha\) as its own row.
 `POST /htc/sweep` uses the same axis contract as the property sweep. A refused
 comparison point does not drop the primary series. The HTC calculator plots
 those sweeps after Calculate and redraws the temperature axis when the form

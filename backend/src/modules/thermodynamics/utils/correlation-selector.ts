@@ -19,7 +19,8 @@ import { specialNu } from './nu-formulas/special.nu';
 import { PoolBoilingCorrelations } from './pool-boiling-correlations';
 import { FilmBoilingCorrelations } from './film-boiling-correlations';
 import { FlowBoilingCorrelations } from './flow-boiling-correlations';
-import { MolerusNusselt } from './molerus-nusselt';
+import { FluidizedBedCorrelations } from './fluidized-bed-correlations';
+import { VDI_M5_FLUIDIZED } from '../constants/vdi-m5-fluidized.constants';
 import { InTubeCondensation } from './in-tube-condensation';
 import { IN_TUBE_CONDENSATION } from '../constants/in-tube-condensation.constants';
 import { BoilingGeometry } from './boiling-geometry';
@@ -82,7 +83,11 @@ export class CorrelationSelectorHelper {
       };
     }
     const Nu = CorrelationSelectorHelper.compute(corr, resolved, params, regime);
-    return { Nu, rangeValid, warning };
+    const fine = resolved.fluidizedBed
+      && resolved.fluidizedBed.d_p_m < VDI_M5_FLUIDIZED.finePowderDiameter_m
+      ? 'Particle diameter is below 40 µm; M5 says the fine-powder trend is not decided by the data.'
+      : undefined;
+    return { Nu, rangeValid, warning: [warning, fine].filter(Boolean).join('; ') || undefined };
   }
 
   /**
@@ -114,7 +119,7 @@ export class CorrelationSelectorHelper {
       )
       : 0;
 
-    if (corr === CorrelationName.VdiG1Transitional || corr === CorrelationName.Transitional) {
+    if (corr === CorrelationName.GnielinskiTurbulent || corr === CorrelationName.Transitional) {
       const length = ChannelGeometryHelper.streamLength(params.geometry, dims);
       if (length === undefined) throw new Error('VDI G1 requires pipe length L.');
       const diameter = ChannelGeometryHelper.characteristicLength(params.geometry, dims);
@@ -182,7 +187,7 @@ export class CorrelationSelectorHelper {
       }
       case CorrelationFamily.FluidizedBed: {
         if (!fluidizedBed) throw new Error(`${corr} requires resolved fluidized-bed props`);
-        const Nu = MolerusNusselt.nusselt(fluidizedBed);
+        const Nu = FluidizedBedCorrelations.nusselt(corr, fluidizedBed);
         if (Nu === undefined) throw new Error(`${corr} fluidized-bed coefficient could not be formed`);
         return Nu;
       }

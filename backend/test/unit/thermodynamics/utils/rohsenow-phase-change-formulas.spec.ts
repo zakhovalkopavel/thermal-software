@@ -38,7 +38,9 @@ const tubeFilm: CondensationFilmProps = {
 
 const bed: FluidizedBedProps = {
   d_p_m: 0.001, rho_g: 1.2, mu_g: 1.8e-5, lambda_g: 0.026, Cp_g: 1005,
-  rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45, U_m_s: 0.2, U_mf_m_s: 0.05, g_m_s2: 9.80665,
+  rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45, U_m_s: 0.2, U_mf_m_s: 0.05,
+  U_t_m_s: 8, U_mf_supplied: true, voidage: 0.5, g_m_s2: 9.80665, liquid: false,
+  T_K: 300, P_Pa: 101325, molarMass_kg_mol: 0.02897, C_A: 2.8,
 };
 
 describe('Rohsenow phase-change formulas', () => {
@@ -80,16 +82,15 @@ describe('Rohsenow phase-change formulas', () => {
     expect(Nu).toBeGreaterThan(0);
     const slip = bed.U_m_s - bed.U_mf_m_s;
     const L = (bed.mu_g / Math.sqrt(bed.g_m_s2 * (bed.rho_p - bed.rho_g))) ** (2 / 3);
-    const A = MOLERUS.aPrefactor * ((slip / bed.U_mf_m_s) ** (1 / 3))
-      * (((bed.rho_p * bed.Cp_p) / (bed.lambda_p * bed.g_m_s2)) ** (1 / 3)) / slip;
+    const group = ((bed.rho_p * bed.Cp_p) / (bed.lambda_g * bed.g_m_s2)) ** (1 / 3);
+    const A = MOLERUS.aPrefactor / (((slip / bed.U_mf_m_s) ** (1 / 3)) * group * slip);
     const B = MOLERUS.bPrefactor * ((1 - bed.alpha_mf) ** 2)
       * Math.sqrt(bed.rho_g / (bed.rho_p - bed.rho_g));
-    const C = ((((bed.rho_p * bed.Cp_p) / (bed.lambda_p * bed.g_m_s2)) ** (1 / 3)) * slip) ** 2
-      * (bed.U_mf_m_s / slip);
+    const C = (group * slip) ** 2 * (bed.U_mf_m_s / slip);
     const E = ((bed.rho_g / (bed.rho_p - bed.rho_g)) ** (1 / 3))
       / (1 + MOLERUS.eSlipCoeff * (bed.U_mf_m_s / slip));
     const particle = (MOLERUS.particleCoeff * (1 - bed.alpha_mf) / (1 + A))
-      / (1 + (bed.lambda_p / (2 * bed.Cp_p * bed.mu_g)) * (1 + B * C));
+      / (1 + (bed.lambda_g / (2 * bed.Cp_p * bed.mu_g)) * (1 + B * C));
     const Pr = (bed.mu_g * bed.Cp_g) / bed.lambda_g;
     const expected = (particle + MOLERUS.gasCoeff * (Pr ** (1 / 3)) * E) * bed.d_p_m / L;
     expect(Nu).toBeCloseTo(expected, 10);

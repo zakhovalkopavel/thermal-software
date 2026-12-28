@@ -7,6 +7,7 @@ import { FluidResolveService } from './fluid-resolve.service';
 import { PoolBoilingRangeService } from './pool-boiling-range.service';
 import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
+import { CorrelationNameAlias } from '../utils/correlation-name-alias';
 
 /**
  * Fills `allCorrelations` for API comparison packs.
@@ -26,7 +27,9 @@ export class NusseltCompareService {
     const result = this.numbers.nusselt(dto, resolved);
     const allCorrelations: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
     const keys = dto.compareKeys && dto.compareKeys.length > 0 && !dto.compareAll
-      ? dto.compareKeys.filter((key) => CorrelationValidity.availableCorrelations(dto.geometry).includes(key))
+      ? dto.compareKeys
+        .map((key) => CorrelationNameAlias.resolve(key))
+        .filter((key) => CorrelationValidity.availableCorrelations(dto.geometry).includes(key))
       : CorrelationValidity.availableCorrelations(dto.geometry);
     for (const corr of keys) {
       try {

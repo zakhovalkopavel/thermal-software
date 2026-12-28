@@ -16,9 +16,9 @@ describe('htc › correlation-rows', () => {
       }),
     );
     expect(rows).toEqual([
-      { name: 'gnielinski', Nu: 40, h_W_m2K: 64, rangeValid: true, warning: undefined, used: true },
-      { name: 'dittus_boelter', Nu: 44, h_W_m2K: expect.closeTo(70.4), rangeValid: true, warning: undefined, used: false },
-      { name: 'transitional', Nu: 30, h_W_m2K: expect.closeTo(48), rangeValid: false, warning: 'Re above range', used: false },
+      { name: 'gnielinski', title: 'gnielinski', Nu: 40, h_W_m2K: 64, rangeValid: true, warning: undefined, used: true },
+      { name: 'dittus_boelter', title: 'dittus_boelter', Nu: 44, h_W_m2K: expect.closeTo(70.4), rangeValid: true, warning: undefined, used: false },
+      { name: 'transitional', title: 'transitional', Nu: 30, h_W_m2K: expect.closeTo(48), rangeValid: false, warning: 'Re above range', used: false },
     ]);
   });
 

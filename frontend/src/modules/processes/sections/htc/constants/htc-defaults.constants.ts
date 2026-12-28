@@ -59,6 +59,7 @@ const DRAFT: HtcDraft = {
     lambda_p: 1.5,
     alpha_mf: 0.45,
     U_mf_m_s: 0.05,
+    C_A: null,
   },
   forceRegime: '',
   preferredCorrelation: '',

@@ -3,6 +3,7 @@ import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.
 import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-result.dto';
 import { CorrelationName } from '../enums/correlation-name.enum';
 import { CorrelationAuto } from '../utils/correlation-auto';
+import { CorrelationNameAlias } from '../utils/correlation-name-alias';
 import { TransferSideGeometry } from '../utils/transfer-side-geometry';
 import { DimensionlessCalculationService } from './dimensionless-calculation.service';
 import { HtcCorrelationRankService } from './htc-correlation-rank.service';
@@ -37,7 +38,9 @@ export class HtcSectionService {
       pack.Pr ?? 0,
       pack.Ra ?? 0,
       autoKey,
-      dto.preferredCorrelation,
+      dto.preferredCorrelation
+        ? CorrelationNameAlias.resolve(dto.preferredCorrelation)
+        : undefined,
     );
     const regimeHint = this.hint.forFluid(dto);
     const transferSide = dto.transferSide ?? TransferSideGeometry.of(dto.geometry);

@@ -120,6 +120,7 @@
 Module tables, HTC calculator services, and docs:
 [`IMPLEMENTATION_STATUS_THERMODYNAMICS.md`](IMPLEMENTATION_STATUS_THERMODYNAMICS.md).
 Transport log: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
+G1 Auto key is `gnielinski_turbulent` (alias `vdi_g1_transitional`); formula remains G1 (29)–(37).
 
 ---
 
@@ -168,6 +169,11 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] HTC convection \(h\) versus velocity plot, medium field, and sweep heading use Flow velocity for gas, mixture, and liquid
 - [x] HTC autoselected temperatures are integers in the selected K or °C unit
 - [x] HTC regime windows are a table; ranked correlations collapse after Auto or the selected comparison keys; \(T_\mathrm{sat}\) uses a subscript
+- [x] HTC regime hint, windows, CHF and MHF sit in one results table after Calculate, not on the form
+- [x] HTC form shows Compare all applicable correlations; individual compare keys stay collapsed until opened
+- [x] HTC results hint table has no fill, a merged header with the info icon on the right, and a coloured semibold predicted-regime row
+- [x] HTC shows correlation literature names, opens remaining lists with … more and closes them with less, lets solutions compare correlations, and omits Nucleate α from the liquid/solution results table
+- [x] HTC results hint table lists probable regime, \(T_\mathrm{sat}\) and Leidenfrost as rows
 - [x] Phase 2: SectionIntro bodies from seeds (not hardcoded calculator `description`); RefKey-style refs without `[N]` prefixes; glass per-model pages with coefficient excerpts
 - [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot
 - [x] `/about` CV tabs (Experience / Education & languages / Competencies) from `tmp/CV/index.html` via seed markup + `CmsHtmlTabs` in `HtmlContent`
@@ -369,7 +375,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
 - Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\).
-- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost gate implemented: printed tables stored, Brito curves read, hint calls the gate. Plan: [`HTC_LEIDENFROST_DATA_PLAN.md`](../plans/HTC_LEIDENFROST_DATA_PLAN.md). Fluidized-bed calculation plan: [`HTC_FLUIDIZED_BED_PLAN.md`](../plans/HTC_FLUIDIZED_BED_PLAN.md). Changelog: thermo log.
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost gate implemented: printed tables stored, Brito curves read, hint calls the gate. Plan: [`HTC_LEIDENFROST_DATA_PLAN.md`](../plans/HTC_LEIDENFROST_DATA_PLAN.md). Fluidized-bed calculation implemented: limits, voidage, M5 wall and particle \(h\), liquid bed. Plan: [`HTC_FLUIDIZED_BED_PLAN.md`](../plans/HTC_FLUIDIZED_BED_PLAN.md). Changelog: thermo log.
 
 ### Medium priority
 

@@ -94,6 +94,7 @@ import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
     NusseltCompareService,
     HtcSectionService,
     HtcRegimeHintService,
+    HtcCorrelationRankService,
     AerodynamicsService,
     DiffusionService,
     RadiationService,

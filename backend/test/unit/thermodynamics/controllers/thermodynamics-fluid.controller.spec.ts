@@ -382,6 +382,7 @@ describe('GET /thermodynamics/correlations', () => {
     expect(entry!.Re).toBeDefined();
     expect(entry!.Re![0]).toBe(3000);
     expect(entry!.Pr).toBeDefined();
+    expect(entry!.title).toBe('Gnielinski');
   });
 
   it('should include applicable geometry list for each correlation', () => {

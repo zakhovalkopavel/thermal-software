@@ -5,6 +5,13 @@ import { SolutionPropertyService } from '../../heat-treatment/services/solution-
 import { DimensionlessInputDto } from '../../thermodynamics/dto/dimensionless/dimensionless-input.dto';
 import { ResolvedDimensionlessPropsDto } from '../../thermodynamics/dto/dimensionless/resolved-dimensionless-props.dto';
 import { DimensionlessNumbersService } from '../../thermodynamics/services/dimensionless-numbers.service';
+import { HtcCorrelationRankService } from '../../thermodynamics/services/htc-correlation-rank.service';
+import { CorrelationAuto } from '../../thermodynamics/utils/correlation-auto';
+import { CorrelationSelectorHelper } from '../../thermodynamics/utils/correlation-selector';
+import { CorrelationValidity } from '../../thermodynamics/utils/correlation-validity';
+import { CorrelationName } from '../../thermodynamics/enums/correlation-name.enum';
+import { FlowRegime } from '../../thermodynamics/types/flow-regime.type';
+import { RankedCorrelation } from '../../thermodynamics/types/ranked-correlation.type';
 import { SolutionHtcComparisonDto } from '../dto/solution-htc-comparison.dto';
 import { SolutionHtcQueryDto } from '../dto/solution-htc-query.dto';
 import { SolutionHtcSweepQueryDto } from '../dto/solution-htc-sweep-query.dto';
@@ -32,11 +39,13 @@ export class SolutionHtcService {
     private readonly nucleate: SolutionNucleateBoilingService,
     private readonly numbers: DimensionlessNumbersService,
     private readonly hint: HtcRegimeHintService,
+    private readonly rank: HtcCorrelationRankService,
   ) {}
 
   evaluate(query: SolutionHtcQueryDto): SolutionHtcResult {
+    const primary = this.point(query, query.solute, query.massFraction, query.temperatureK);
     return {
-      primary: this.point(query, query.solute, query.massFraction, query.temperatureK),
+      primary,
       comparison: query.comparison
         ? this.comparisonPoint(query, query.comparison)
         : null,
@@ -47,6 +56,7 @@ export class SolutionHtcService {
           query.solute, query.massFraction, query.pressurePa,
         ),
       }),
+      ...this.correlationPack(query, primary),
     };
   }
 
@@ -140,6 +150,7 @@ export class SolutionHtcService {
       w_m_s: 0,
       P_Pa: query.pressurePa,
       g_m_s2: g,
+      ...(query.preferredCorrelation ? { preferredCorrelation: query.preferredCorrelation } : {}),
     } as DimensionlessInputDto;
     const resolved: ResolvedDimensionlessPropsDto = {
       Re: 0, Pr, Gr, Ra, lambda, mu_f: mu, nu_f: nu,
@@ -173,6 +184,53 @@ export class SolutionHtcService {
       density_kg_m3: rho, viscosity_Pa_s: mu, thermalConductivity_W_mK: lambda,
       heatCapacity_J_kgK: cp, correlation: nusselt.correlation, nucleate,
     };
+  }
+
+  private correlationPack(
+    query: SolutionHtcQueryDto,
+    primary: SolutionHtcPoint,
+  ): { correlations: RankedCorrelation[]; allCorrelations?: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> } {
+    if (primary.flag === 'refused' || primary.Pr === null || primary.Ra === null) {
+      return { correlations: [] };
+    }
+    const dto = {
+      geometry: query.geometry,
+      dimensions: query.dimensions,
+      T_fluid_K: query.temperatureK,
+      T_surface_K: query.T_surface_K,
+      w_m_s: 0,
+      P_Pa: query.pressurePa,
+      ...(query.preferredCorrelation ? { preferredCorrelation: query.preferredCorrelation } : {}),
+    } as DimensionlessInputDto;
+    let autoKey: CorrelationName | undefined;
+    try {
+      autoKey = CorrelationAuto.best(query.geometry, 0, FlowRegime.NATURAL, dto, 0, primary.Pr);
+    } catch {
+      autoKey = undefined;
+    }
+    const correlations = this.rank.rank(
+      query.geometry, 0, primary.Pr, primary.Ra, autoKey, query.preferredCorrelation,
+    );
+    const wantsCompare = Boolean(query.compareAll) || Boolean(query.compareKeys && query.compareKeys.length > 0);
+    if (!wantsCompare || primary.density_kg_m3 === null || primary.viscosity_Pa_s === null
+      || primary.thermalConductivity_W_mK === null) {
+      return { correlations };
+    }
+    const resolved = {
+      Re: 0, Pr: primary.Pr, Gr: primary.Gr ?? 0, Ra: primary.Ra,
+      lambda: primary.thermalConductivity_W_mK, mu_f: primary.viscosity_Pa_s,
+      nu_f: primary.viscosity_Pa_s / primary.density_kg_m3,
+    };
+    const allCorrelations: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
+    const keys = query.compareKeys && query.compareKeys.length > 0 && !query.compareAll
+      ? query.compareKeys.filter((key) => CorrelationValidity.availableCorrelations(query.geometry).includes(key))
+      : CorrelationValidity.availableCorrelations(query.geometry);
+    for (const corr of keys) {
+      try {
+        allCorrelations[corr] = CorrelationSelectorHelper.run(corr, resolved, dto, FlowRegime.NATURAL);
+      } catch { /* skip unsupported */ }
+    }
+    return { correlations, allCorrelations };
   }
 
   private value(prediction: { flag: PropertyRangeFlag; value: number | null }): number | undefined {

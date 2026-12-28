@@ -1,6 +1,12 @@
 export const HTC_REGIME_RANGE = {
-  regimeColumn: 'Regime',
-  windowColumn: 'Surface temperature',
+  probableRegime: 'Probable regime',
+  boilingTemperatureKey: 'tSat',
+  leidenfrost: 'Leidenfrost',
+  notes: 'Notes',
+  missing: 'Missing boundaries',
+  formRegime: 'Form regime',
+  formFollows: 'follows this prediction until you change it',
+  undetermined: 'undetermined',
   convection: 'Convection',
   developedNucleate: 'Developed nucleate boiling',
   transition: 'Transition',
@@ -8,4 +14,12 @@ export const HTC_REGIME_RANGE = {
   convectionWindow: 'surface at or below',
   filmWindow: 'surface above',
   windowJoin: ' to ',
+  criticalHeatFlux: 'Critical heat flux',
+  minimumHeatFlux: 'Minimum heat flux',
+  fluxUnit: 'W/m²',
+  regimeWindowKey: {
+    convection: 'convection',
+    nucleate: 'nucleate',
+    film: 'film',
+  },
 } as const;

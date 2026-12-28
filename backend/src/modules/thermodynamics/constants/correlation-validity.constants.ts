@@ -30,7 +30,7 @@ export const CORRELATION_VALIDITY: Partial<Record<CorrelationName, {
   [CorrelationName.FullyDevelopedUniformT]:  { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[0,2300] },
   [CorrelationName.FullyDevelopedUniformQ]:  { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[0,2300] },
   [CorrelationName.Transitional]:            { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[2300,10000] },
-  [CorrelationName.VdiG1Transitional]:       { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[2300,10000], Pr:[0.6,1000] },
+  [CorrelationName.GnielinskiTurbulent]:     { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[2300,10000], Pr:[0.6,1000] },
   [CorrelationName.Gnielinski]:              { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[3000,5e6], Pr:[0.5,2000], notes: 'Ducts use D_h; sharp corners make D_h a weak length.' },
   [CorrelationName.GnielinskiV2]:            { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[0,Infinity], Pr:[0.5,2000] },
   [CorrelationName.DittusBoelter]:           { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[1e4,Infinity], Pr:[0.6,160] },
@@ -88,6 +88,8 @@ export const CORRELATION_VALIDITY: Partial<Record<CorrelationName, {
   [CorrelationName.NusseltCondensationBundle]: { geometries:[FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE] },
   [CorrelationName.BeattyKatzCondensation]:  { geometries:[FlowGeometry.CONDENSATION_FINNED_TUBE] },
   [CorrelationName.MolerusFluidized]:        { geometries:[FlowGeometry.FLUIDIZED_BED] },
+  [CorrelationName.VdiM5GasFluidized]:       { geometries:[FlowGeometry.FLUIDIZED_BED] },
+  [CorrelationName.VdiM5LiquidFluidized]:    { geometries:[FlowGeometry.FLUIDIZED_BED], Pr:[1.65, 7700] },
   [CorrelationName.GungorWinterton]:         { geometries:[FlowGeometry.FLOW_BOILING_IN_TUBE] },
   [CorrelationName.KandlikarFlowBoiling]:    { geometries:[FlowGeometry.FLOW_BOILING_IN_TUBE] },
   [CorrelationName.NusseltCondensationWaveFree]: {

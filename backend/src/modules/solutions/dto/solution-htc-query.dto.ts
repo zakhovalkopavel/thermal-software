@@ -1,8 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
-  IsEnum, IsNumber, IsOptional, IsString, Min, ValidateNested,
+  IsArray, IsBoolean, IsEnum, IsNumber, IsOptional, IsString, Min, ValidateNested,
 } from 'class-validator';
+import { CorrelationName } from '../../thermodynamics/enums/correlation-name.enum';
 import { FlowGeometry } from '../../thermodynamics/enums/flow-geometry.enum';
 import { GeometryDimsDto } from '../../thermodynamics/dto/geometry/geometry-dims.dto';
 import { SolutionHtcComparisonDto } from './solution-htc-comparison.dto';
@@ -72,4 +73,20 @@ export class SolutionHtcQueryDto {
   @IsOptional()
   @IsEnum(SolutionHtcRegime)
   regime?: SolutionHtcRegime;
+
+  @ApiPropertyOptional({ description: 'Preferred Nusselt correlation key.' })
+  @IsOptional()
+  @IsString()
+  preferredCorrelation?: CorrelationName;
+
+  @ApiPropertyOptional({ description: 'When true, return Nu from every applicable correlation.' })
+  @IsOptional()
+  @IsBoolean()
+  compareAll?: boolean;
+
+  @ApiPropertyOptional({ type: [String], description: 'Selected comparison set of correlation keys.' })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  compareKeys?: CorrelationName[];
 }

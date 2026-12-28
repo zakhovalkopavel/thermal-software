@@ -33,8 +33,8 @@ UI:
 
 - Geometry select → dimension fields rendered dynamically from `geometry/list`.
 - Fluid: named gas or mixture (`GasCompositionInput`), T_fluid, T_wall, velocity.
-- Correlation select filtered by geometry; show its validity range and warn when Re/Pr are outside.
-- Results: Re, Pr, Gr, Ra, Nu, h, correlation used. The regime hint lists boiling windows in a table; \(T_\mathrm{sat}\) uses a subscript. Ranked correlations are a list: Auto or the selected key stays visible, remaining ranks collapse. Secondary tab: body geometry calculator.
+- Correlation select filtered by geometry; show its validity range and warn when Re/Pr are outside. Labels use the correlation literature name. The form shows **Compare all applicable correlations** for gas, liquid and solution; individual compare keys open with **… more** and close with **less** at the bottom.
+- Results: Re, Pr, Gr, Ra, Nu, h, correlation used. After Calculate, one results table holds the probable regime, \(T_\mathrm{sat}\) and Leidenfrost as rows, then boiling windows, CHF and MHF; the probable-regime row and the predicted window row are coloured and semibold; \(T_\mathrm{sat}\) uses a subscript. The form does not show that table. Ranked correlations are a list: Auto or the selected key stays visible, remaining ranks open with **… more** and close with **less** at the bottom. Solution results omit a Nucleate α row. Secondary tab: body geometry calculator.
 
 Charts:
 

@@ -100,6 +100,9 @@ Leidenfrost, \(q_\mathrm{crit}\) and \(q_\mathrm{min}\)), ranked `correlations[]
 `h_rad_W_m2K`, combined `h_W_m2K`, shares, and `meanBeamLength_m`, or
 `radiationSkippedReason`.
 
+`GET /thermodynamics/correlations` returns each key with a literature `title`.
+The HTC calculator shows that title in the form and results.
+
 `GET /thermodynamics/geometry/list` includes `transferSide`: `internal` or
 `external`. Optional `transferSide` on the dimensionless input must match the
 geometry; a mismatch returns 400. `compareKeys` selects a comparison subset;
@@ -165,8 +168,11 @@ See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FI
 ### Flow boiling and fluidized bed
 
 `flow_boiling_in_tube` needs `flowBoiling` mass flux, quality and heat flux. Auto is
-`gungor_winterton`. `fluidized_bed` needs particle props and \(U>U_{mf}\). Auto is
-`molerus_fluidized`. See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md).
+`gungor_winterton`. `fluidized_bed` needs particle props. \(U_{mf}\) is optional and
+is computed from VDI M5 eq. (2a) when omitted. Gas Auto is `molerus_fluidized`.
+Preferred gas key `vdi_m5_gas_fluidized`. Liquid Auto is `vdi_m5_liquid_fluidized`.
+The pack reports limits, voidage, regime, wall \(h\) and particle \(h\).
+See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md).
 
 ### CHF
 
@@ -189,7 +195,8 @@ Fully developed laminar duct \(\mathrm{Nu}\) does not depend on \(\mathrm{Re}\) 
 The calculator returns \(h=\mathrm{Nu}\,\lambda/D_h\). Square-duct uniform \(T\) uses the
 Table 5.30 row \(\mathrm{Nu}_T=2.970\); the coded polynomial returns \(2.979\).
 Scalene, ellipse and trapezoid laminar Auto refuse. \(2300\le\mathrm{Re}<3000\) uses
-`vdi_g1_transitional` and needs `dimensions.L`; Re ≥ 3000 uses `gnielinski`.
+`gnielinski_turbulent` and needs `dimensions.L`; Re ≥ 3000 uses `gnielinski`.
+The former key `vdi_g1_transitional` is accepted as an alias.
 Pipe Auto with \(0.004<\mathrm{Pr}<0.1\) and \(10^4<\mathrm{Re}<10^6\) uses `notter_sleicher`.
 `inclined_cavity` Auto is `inclined_cavity` and needs `angle_deg` from horizontal.
 Turbulent ducts keep Gnielinski on \(D_h\); sharp corners make that length weak.

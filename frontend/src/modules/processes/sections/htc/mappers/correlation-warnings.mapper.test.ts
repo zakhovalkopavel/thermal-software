@@ -15,8 +15,8 @@ describe('htc › correlation-warnings', () => {
   it('warns for each value outside its range', () => {
     expect(toCorrelationWarnings(correlation('gnielinski'), dimensionlessResult({ Re: 1500, Pr: 0.3 }))).toMatchInlineSnapshot(`
       [
-        "Re = 1500 is outside the validity range of gnielinski (3000 – 5.000·10⁶).",
-        "Pr = 0.3 is outside the validity range of gnielinski (0.5 – 2000).",
+        "Re = 1500 is outside the validity range of Gnielinski (3000 – 5.000·10⁶).",
+        "Pr = 0.3 is outside the validity range of Gnielinski (0.5 – 2000).",
       ]
     `);
   });

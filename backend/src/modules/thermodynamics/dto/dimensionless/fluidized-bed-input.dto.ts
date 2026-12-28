@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumber, IsOptional } from 'class-validator';
 
-/** Fluidized-bed inputs for Molerus eq. 13.3.3. Particle diameter is dimensions.a. */
+/** Fluidized-bed inputs. Particle diameter is dimensions.a. U_mf is optional. */
 export class FluidizedBedInputDto {
   @ApiPropertyOptional({ description: 'Particle density ρ_p [kg/m³]', example: 2500 })
   @IsOptional() @IsNumber()
@@ -19,7 +19,11 @@ export class FluidizedBedInputDto {
   @IsOptional() @IsNumber()
   alpha_mf?: number;
 
-  @ApiPropertyOptional({ description: 'Minimum fluidization velocity U_mf [m/s]', example: 0.05 })
+  @ApiPropertyOptional({ description: 'Minimum fluidization velocity U_mf [m/s]. Computed from M5 eq. (2a) when omitted.', example: 0.05 })
   @IsOptional() @IsNumber()
   U_mf_m_s?: number;
+
+  @ApiPropertyOptional({ description: 'Accommodation constant C_A for VDI M5 eq. (23). Looked up for named gases when omitted.', example: 2.8 })
+  @IsOptional() @IsNumber()
+  C_A?: number;
 }

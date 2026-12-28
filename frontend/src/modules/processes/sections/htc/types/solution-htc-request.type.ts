@@ -8,6 +8,9 @@ export type SolutionHtcRequest = {
   dimensions: Record<string, number>;
   g_m_s2?: number;
   regime?: 'convection' | 'nucleate';
+  preferredCorrelation?: string;
+  compareAll?: boolean;
+  compareKeys?: string[];
   comparison?: {
     solute?: string;
     massFraction?: number;

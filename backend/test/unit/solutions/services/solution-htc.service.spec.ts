@@ -6,6 +6,7 @@ import { SolutionSinglePropertyService } from '../../../../src/modules/heat-trea
 import { SolutionDataStore } from '../../../../src/modules/heat-treatment/utils/solution-data-store';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
+import { HtcCorrelationRankService } from '../../../../src/modules/thermodynamics/services/htc-correlation-rank.service';
 import { SolutionPartShape } from '../../../../src/modules/solutions/enums/solution-part-shape.enum';
 import { SolutionSweepAxis } from '../../../../src/modules/solutions/enums/solution-sweep-axis.enum';
 import { SolutionActivityBoilingService } from '../../../../src/modules/solutions/services/solution-activity-boiling.service';
@@ -77,6 +78,7 @@ function buildHtc(): SolutionHtcService {
         ),
       ),
     ),
+    new HtcCorrelationRankService(),
   );
 }
 
@@ -184,5 +186,12 @@ describe('SolutionHtcService', () => {
     expect(result.primary.flag).toBe('in_range');
     expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
     expect(result.primary.h_W_m2K).toBe(result.primary.nucleate?.alpha_W_m2K);
+  });
+
+  it('returns ranked correlations and a compare pack when compareAll is set', () => {
+    const result = buildHtc().evaluate({ ...BASE, compareAll: true });
+    expect(result.correlations.length).toBeGreaterThan(0);
+    expect(result.allCorrelations).toBeDefined();
+    expect(Object.keys(result.allCorrelations ?? {}).length).toBeGreaterThan(0);
   });
 });

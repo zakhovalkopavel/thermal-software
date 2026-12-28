@@ -45,7 +45,7 @@ Chandra graph tables and unverified automatic mark lists are not dataset numbers
 | Hamilton micro-fin eq. (6) | Documented in HTC_03. No backend thermodynamics method |
 | VDI G9 packed-bed default | Documented. Code Auto is `vdi_g9_packed_bed` |
 | VDI G3 coil default | Documented. Code Auto is `vdi_g3_coil` |
-| `FLUIDIZED_BED` | Auto is `molerus_fluidized` |
+| `FLUIDIZED_BED` | Gas Auto is `molerus_fluidized`. Liquid Auto is `vdi_m5_liquid_fluidized` |
 
 `CorrelationName` has 93 members, including retired `chen_condensation`, the G1 / G3 / G9 keys, and the Rohsenow chapter 4–6 keys.
 

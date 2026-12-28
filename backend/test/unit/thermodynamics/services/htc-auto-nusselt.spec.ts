@@ -58,8 +58,21 @@ describe('HTC Auto nusselt paths', () => {
     });
     expect(res.Re).toBeGreaterThan(2300);
     expect(res.Re).toBeLessThan(3000);
-    expect(res.correlation).toBe(CorrelationName.VdiG1Transitional);
+    expect(res.correlation).toBe(CorrelationName.GnielinskiTurbulent);
     expect(res.Nu).toBeGreaterThan(0);
+  });
+
+  it('accepts the retired vdi_g1_transitional preferred key', () => {
+    const res = service.nusselt({
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      dimensions: { a: 0.05, L: 2 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.4,
+      preferredCorrelation: 'vdi_g1_transitional' as never,
+    });
+    expect(res.correlation).toBe(CorrelationName.GnielinskiTurbulent);
+    expect(res.preferredUsed).toBe(true);
   });
 
   it('refuses G1 Auto when pipe length L is missing', () => {

@@ -12,6 +12,7 @@ import { FluidDensityResultDto } from '../dto/fluid/fluid-density-result.dto';
 import { FluidThermalConductivityResultDto } from '../dto/fluid/fluid-thermal-conductivity-result.dto';
 import { FlowRegime } from '../types';
 import { CORRELATION_VALIDITY } from '../constants/correlation-validity.constants';
+import { CORRELATION_TITLES } from '../data/correlation-titles.data';
 import { GEOMETRY_LIST } from '../data/geometry-list.data';
 import type { FlowModeEntry } from '../types/flow-mode-entry.type';
 import type { FluidListEntry } from '../types/fluid-list-entry.type';
@@ -229,7 +230,7 @@ export class FluidPropertyService {
   getCorrelationList(): CorrelationListEntry[] {
     return (Object.keys(CORRELATION_VALIDITY) as CorrelationName[]).map(name => {
       const v = CORRELATION_VALIDITY[name]!;
-      const entry: CorrelationListEntry = { name, geometry: v.geometries };
+      const entry: CorrelationListEntry = { name, title: CORRELATION_TITLES[name], geometry: v.geometries };
       const sanitiseBound = (n: number): number | string =>
         Number.isFinite(n) ? n : 'Infinity';
       if (v.Re) entry.Re = [v.Re[0], sanitiseBound(v.Re[1])];

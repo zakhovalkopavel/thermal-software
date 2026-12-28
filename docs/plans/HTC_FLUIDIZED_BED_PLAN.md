@@ -1,10 +1,10 @@
 # Plan: fluidized-bed calculation
 
-Status: 🔵 planned · Wall-to-bed Nusselt number for a gas-fluidized bed is
-already implemented as `molerus_fluidized`. This plan extends that path to a
-bed calculation: fluidization limits, bed expansion, particle-to-gas transfer,
-and the VDI M5 wall coefficient. Do the steps in §7 only after this plan is
-reviewed.
+Status: ✅ implemented · Wall-to-bed Nusselt number for a gas-fluidized bed is
+`molerus_fluidized`. This plan extended that path to a bed calculation:
+fluidization limits, bed expansion, particle-to-gas transfer, and the VDI M5
+wall coefficient. The two open decisions in §2 were reviewed on 2026-12-28
+and locked.
 
 ## 1. What exists
 
@@ -25,9 +25,9 @@ VDI M5, printed pp. 1301–1309, is in the local dump as PDF pages 1370–1378. 
 | Topic | Decision |
 |---|---|
 | Gas-fluidized wall coefficient | Keep Molerus eq. (13.3.3) as Auto. Add the VDI M5 sum, eqs. (19)–(26), as a preferred key |
-| Fluidization limits | Compute \(U_{mf}\) and \(U_t\) from VDI M5 eqs. (2a) and (3a) when the user does not supply \(U_{mf}\). A supplied \(U_{mf}\) wins |
+| Fluidization limits | Compute \(U_{mf}\) from eq. (2a) when the user does not supply \(U_{mf}\). A supplied \(U_{mf}\) wins. Liquid \(U_t\) is eq. (3a). Gas \(U_t\) is the larger of eqs. (3a) and (3b), as M5 states for eq. (4a) |
 | Outside the range | \(U\le U_{mf}\) or \(U\ge U_t\) returns no fluidized-bed \(h\), and names fixed bed or entrainment |
-| Bed voidage | Homogeneous expansion, VDI M5 eq. (4), with \(n\) from eq. (33). Bubbling beds use the same expansion only as the M5 input \(\psi\) |
+| Bed voidage | Liquid beds use homogeneous expansion, VDI M5 eq. (4), with \(n\) from eq. (33). Gas beds use the linear bubbling expansion, eq. (4a), as M5 §3.3.3 recommends |
 | Particle-to-gas | VDI M5 eq. (7): single-sphere Nu at \(\mathrm{Re}_t\). Report it beside the wall coefficient. It is not the wall coefficient |
 | Radiation | Include M5 eq. (26) only when emissivity and a bed temperature are supplied. Otherwise omit \(\alpha_R\) and say so |
 | Liquid-fluidized bed | Separate preferred key, VDI M5 eqs. (31)–(35), for a liquid whose Pr is inside 1.65–7700. Gas-bed equations are not used |
@@ -35,10 +35,10 @@ VDI M5, printed pp. 1301–1309, is in the local dump as PDF pages 1370–1378. 
 | Wen–Yu 1966 | Not used. The original is absent. VDI M5 eq. (2a) is the local printed form |
 | Pressure drop | Out of this plan. M5 does not print a bed pressure-drop formula on these pages |
 
-Open until review:
+Reviewed and locked:
 
-- Whether Molerus stays Auto after the M5 wall key exists. This plan keeps Molerus as Auto because it is already the live path.
-- Whether a bubbling-bed voidage other than eq. (4) is required. M5 uses \(\psi\) from the expansion relation.
+- Molerus stays Auto for a gas-fluidized bed. It is the live path, and the M5 wall key needs \(C_A\) and molar mass, which Molerus does not.
+- A bubbling gas bed uses eq. (4a), not eq. (4). Eq. (4) is homogeneous expansion and remains the liquid-bed relation. M5 §3.3.3 recommends eq. (4a) for \(\alpha(u)\) while the surface lies in \(z<L_{mf}\).
 
 ## 3. Formulas to add
 
@@ -56,7 +56,7 @@ Check each formula on the page image before code. OCR of Table 13.3 and of M5 eq
 | Bed-to-gas, low Re | Rohsenow eq. (13.3.2) | PDF 890. Range \(0.1<\mathrm{Re}_{pf}<100\) |
 | Gas convection | Rohsenow eqs. (13.3.4) and (13.3.5) | Same Baskakov form as M5 eq. (25). Use the M5 form |
 
-Molerus eq. (13.3.3) on the PDF 890 page image writes \(A\) as an inverse group. The live code builds \(A\) without that inverse. Step F1 recalculates one case from the page image and either confirms the code or corrects it before any new key is added. The denominator on that page prints \(K/(2c\mu)\). The earlier verification read \(K\) and \(c\) as particle properties. F1 confirms that reading on the image.
+Molerus eq. (13.3.3) on the PDF 890 page image writes \(A\) as an inverse group. F1 applies that inverse. The same page writes \(K\) in \(hL/K\) and in \(K/(2c\mu)\) with no particle subscript. Table 13.3 uses \(K\) as the conductivity in Nu, so \(K\) is the gas conductivity and \(c\) is the particle heat capacity. The earlier particle-conductivity reading is not confirmed.
 
 Example 3 prints \(\psi_{opt}=(2.691-1/0.75)/(2.291-1)=0.803\). Eq. (35) with \(n=2.691\) gives 0.803. The printed denominator 2.291 does not. The checkpoint follows eq. (35) and records the printed denominator as a typesetting error.
 

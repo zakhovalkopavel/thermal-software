@@ -6,7 +6,8 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 |---|---|
 | `ChfInputDto` / `ChfOverridesDto` / `ChfResultDto` | `POST /thermodynamics/chf` |
 | `FlowBoilingInputDto` | Nested `flowBoiling` on `DimensionlessInputDto` |
-| `FluidizedBedInputDto` | Nested `fluidizedBed` on `DimensionlessInputDto` |
+| `FluidizedBedInputDto` | Nested `fluidizedBed` on `DimensionlessInputDto`; `U_mf_m_s` optional; optional `C_A` |
+| `FluidizedBedResultDto` | Nested `fluidizedBed` on `DimensionlessResultDto`: limits, voidage, regime, wall and particle \(h\) |
 | `FilmBoilingInputDto.sigma` | Berenson plate surface tension |
 | `CondensationFilmInputDto` `G_kg_m2s`, `x`, `Pc_Pa` | In-tube condensation |
 | `CondensationFilmInputDto.eta_f` | Beatty–Katz fin efficiency; omit to compute it |
@@ -23,4 +24,6 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime, boiling-curve windows (`criticalTemperature_K`), and ranked correlation row |
 | `DimensionlessResultDto` HTC pack fields | `regimeHint`, `correlations`, radiation split |
 | `FlowRegime.NUCLEATE` / `FlowRegime.FILM` | Pool and film boiling packs; `isNatural` is false |
-| `SolutionHtcResultDto.regimeHint` | Same hint on `POST /solutions/htc` |
+| `CorrelationListEntryDto.title` | Literature name on `GET /thermodynamics/correlations` |
+| `SolutionHtcQueryDto.preferredCorrelation` / `compareAll` / `compareKeys` | Solution correlation choice and comparison set |
+| `SolutionHtcResultDto.regimeHint` / `correlations` / `allCorrelations` | Same hint on `POST /solutions/htc`; ranked keys and optional compare pack |

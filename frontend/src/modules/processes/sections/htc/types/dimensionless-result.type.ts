@@ -2,6 +2,7 @@ import type { CorrelationComparison } from './correlation-comparison.type';
 import type { RankedCorrelation } from './ranked-correlation.type';
 import type { RegimeHint } from './regime-hint.type';
 import type { TransferSide } from './transfer-side.type';
+import type { FluidizedBedResult } from './fluidized-bed-result.type';
 
 export type DimensionlessResult = {
   Re: number;
@@ -29,4 +30,5 @@ export type DimensionlessResult = {
   shareRad?: number;
   meanBeamLength_m?: number;
   radiationSkippedReason?: string;
+  fluidizedBed?: FluidizedBedResult;
 };

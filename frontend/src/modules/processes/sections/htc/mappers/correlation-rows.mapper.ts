@@ -1,13 +1,22 @@
+import type { CorrelationInfo } from '../types/correlation-info.type';
 import type { CorrelationRow } from '../types/correlation-row.type';
 import type { DimensionlessResult } from '../types/dimensionless-result.type';
+import { htcCorrelationTitle } from './htc-correlation-title.mapper';
 
-export function toCorrelationRows(result: DimensionlessResult): CorrelationRow[] {
+export function toCorrelationRows(
+  result: Pick<
+    DimensionlessResult,
+    'Nu' | 'h_W_m2K' | 'h_conv_W_m2K' | 'correlation' | 'preferredRequested' | 'correlations' | 'allCorrelations'
+  >,
+  catalogue: readonly CorrelationInfo[] = [],
+): CorrelationRow[] {
   const hUsed = result.h_conv_W_m2K ?? result.h_W_m2K;
   const hPerNu = result.Nu > 0 ? hUsed / result.Nu : 0;
   const rankOf = new Map((result.correlations ?? []).map((item) => [item.name, item.rank]));
   return Object.entries(result.allCorrelations ?? {})
     .map(([name, comparison]) => ({
       name,
+      title: htcCorrelationTitle(name, catalogue),
       Nu: comparison.Nu,
       h_W_m2K: comparison.Nu * hPerNu,
       rangeValid: comparison.rangeValid,

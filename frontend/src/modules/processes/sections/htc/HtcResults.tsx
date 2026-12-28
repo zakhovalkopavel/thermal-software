@@ -15,6 +15,7 @@ import { useTemperatureSweep } from './hooks/useTemperatureSweep';
 import { useVelocitySweep } from './hooks/useVelocitySweep';
 import { defaultHtcTemperatureSweep } from './mappers/default-htc-temperature-sweep.mapper';
 import { htcUsesTemperatureSweep } from './mappers/htc-boiling-plots.mapper';
+import { htcCorrelationTitle } from './mappers/htc-correlation-title.mapper';
 import { toCorrelationRows } from './mappers/correlation-rows.mapper';
 import { toCorrelationWarnings } from './mappers/correlation-warnings.mapper';
 import { toTemperatureGrid } from './mappers/temperature-grid.mapper';
@@ -26,7 +27,7 @@ import type { TemperatureSweepDraft } from './types/temperature-sweep-draft.type
 import type { VelocitySweepDraft } from './types/velocity-sweep-draft.type';
 
 const CORRELATION_COLUMNS: ResultTableColumn<CorrelationRow>[] = [
-  { key: 'name', label: 'Correlation', align: 'left', render: (row) => (row.used ? <strong>{row.name} (used)</strong> : row.name) },
+  { key: 'title', label: 'Correlation', align: 'left', render: (row) => (row.used ? <strong>{row.title} (used)</strong> : row.title) },
   { key: 'Nu', label: 'Nu' },
   { key: 'h_W_m2K', label: 'h', unit: 'W/(m²·K)' },
   {
@@ -78,7 +79,7 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
 
   const selected = correlations.find((item) => item.name === (input.preferredCorrelation ?? result.correlation));
   const warnings = useMemo(() => toCorrelationWarnings(selected, result), [selected, result]);
-  const rows = useMemo(() => toCorrelationRows(result), [result]);
+  const rows = useMemo(() => toCorrelationRows(result, correlations), [result, correlations]);
 
   const runSweep = () => {
     try {
@@ -132,7 +133,7 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
           </Grid>
         )}
         <Grid size={{ xs: 6, md: 3 }}>
-          <ResultCard label="Nu" value={result.Nu} hint={result.correlation} />
+          <ResultCard label="Nu" value={result.Nu} hint={htcCorrelationTitle(result.correlation, correlations)} />
         </Grid>
         <Grid size={{ xs: 6, md: 3 }}>
           <ResultCard label="Re" value={result.Re} hint={`Regime: ${result.regime}`} />
@@ -157,8 +158,32 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
       </Grid>
       {result.preferredRequested && !result.preferredUsed && (
         <Alert severity="warning">
-          {result.preferredRequested} was not used: {result.preferredRejectedReason ?? 'rejected by the backend'}. {result.correlation} was used instead.
+          {htcCorrelationTitle(result.preferredRequested, correlations)} was not used: {result.preferredRejectedReason ?? 'rejected by the backend'}. {htcCorrelationTitle(result.correlation, correlations)} was used instead.
         </Alert>
+      )}
+      {result.fluidizedBed && (
+        <Grid container spacing={1}>
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard
+              label="U_mf"
+              value={result.fluidizedBed.U_mf_m_s}
+              unit="m/s"
+              hint={result.fluidizedBed.U_mf_supplied ? 'supplied' : 'computed'}
+            />
+          </Grid>
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard label="U_t" value={result.fluidizedBed.U_t_m_s} unit="m/s" />
+          </Grid>
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard label="voidage" value={result.fluidizedBed.voidage} hint={result.fluidizedBed.regime} />
+          </Grid>
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard label="h_wall" value={result.fluidizedBed.h_wall_W_m2K} unit="W/(m²·K)" />
+          </Grid>
+          <Grid size={{ xs: 6, md: 3 }}>
+            <ResultCard label="h_particle" value={result.fluidizedBed.h_particle_W_m2K} unit="W/(m²·K)" />
+          </Grid>
+        </Grid>
       )}
       {result.warning && <Alert severity="warning">{result.warning}</Alert>}
       {warnings.map((warning) => (
@@ -169,6 +194,7 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
       {result.correlations && result.correlations.length > 0 && (
         <HtcRankedCorrelations
           ranked={result.correlations}
+          correlations={correlations}
           compareAll={input.compareAll}
           compareKeys={input.compareKeys}
           preferredCorrelation={input.preferredCorrelation}

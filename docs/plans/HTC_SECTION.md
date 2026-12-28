@@ -67,6 +67,7 @@ not auto-corrected.
 
 The form preselects the predicted regime. The user may still change it. The
 hint never invents a missing boiling point, CHF, or concentration threshold.
+The hint table appears in the results after Calculate, not on the form.
 
 ### 4.1 Condensation
 
@@ -97,13 +98,15 @@ pressure:
 | Auto nucleate flux above CHF and \(T_s\) at or below Leidenfrost | unnamed; transition toward Leidenfrost |
 | above Leidenfrost | film boiling |
 
-The calculator shows those surface-temperature windows as a table: regime
-and surface-temperature window. Developed nucleate boiling runs from
-\(T_\mathrm{sat}\) to the wall temperature where Auto Rohsenow flux equals
-CHF. Transition runs from that CHF wall to Leidenfrost. Film boiling starts
-above Leidenfrost. The same hint also shows \(q_\mathrm{crit}\) and
-\(q_\mathrm{min}\) under the table. Visible \(T_\mathrm{sat}\) uses a
-subscript.
+The results show one table. The first rows are the probable regime,
+\(T_\mathrm{sat}\) and Leidenfrost, with the info icon on the probable-regime
+row. Later rows list notes, the surface-temperature windows, \(q_\mathrm{crit}\)
+and \(q_\mathrm{min}\). The probable-regime row and the predicted window row
+are coloured and semibold.
+Developed nucleate boiling runs from \(T_\mathrm{sat}\) to the wall
+temperature where Auto Rohsenow flux equals CHF. Transition runs from that
+CHF wall to Leidenfrost. Film boiling starts above Leidenfrost. Visible
+\(T_\mathrm{sat}\) uses a subscript.
 
 Leidenfrost is the film-collapse / MHF temperature, not the CHF temperature.
 CHF is the peak-flux point of the nucleate branch. The hint compares Auto
@@ -131,7 +134,9 @@ universal limit.
 
 When a sourced threshold exists and the bath is at or above it, the hint omits
 film boiling. Solution `/htc` already refuses film boiling; the hint must still
-explain why.
+explain why. The solution results table lists \(h\), Nu, Pr, Gr, Ra and \(\beta\).
+Nucleate \(\alpha\) stays on the nucleate pack when that regime is selected; it
+is not a separate row.
 
 ## 5. Correlation choice
 
@@ -139,9 +144,9 @@ When several algorithms apply to the same shape and conditions:
 
 | Control | Behaviour |
 |---|---|
-| Ranked list | Form-selected key or Auto first, then keys inside the printed Re / Pr / Ra range with the best fluid match first, then keys outside that range. The list shows Auto or the selected key first; keys selected to compare stay visible; the rest collapse |
+| Ranked list | Form-selected key or Auto first, then keys inside the printed Re / Pr / Ra range with the best fluid match first, then keys outside that range. The list shows Auto or the selected key first; keys selected to compare stay visible; the rest open with **… more**, as in the info block, and close with **less** under the expanded list. Visible labels use the correlation literature name, not the API key |
 | Preferred | User picks one key; Auto uses the top-ranked valid key |
-| Compare | User selects several keys, or all applicable keys; results show \(h\) side by side |
+| Compare | **Compare all applicable correlations** stays visible for gases, mixtures, liquids and solutions; individual keys open with **… more** and close with **less** under the expanded list. Labels use the literature name. User selects several keys, or all applicable keys; results show \(h\) side by side |
 
 Auto keeps the documented switches in the thermodynamics spec. An unsourced Auto
 geometry still refuses. A preferred unsourced key still evaluates, as now.
@@ -178,8 +183,8 @@ not to this HTC coefficient split.
 ## 7. Outputs
 
 - Primary \(h\) (and \(h_\mathrm{conv}\), \(h_\mathrm{rad}\) for radiating gas)
-- Regime hint and the boundaries used, as a surface-temperature table, with
-  \(T_\mathrm{sat}\) subscripted
+- Regime hint and the boundaries used, as one results table, with
+  \(T_\mathrm{sat}\) subscripted. The form does not show this table
 - Geometry, internal/external, characteristic length
 - Ranked correlation list: Auto or the selected key visible, keys selected to
   compare visible, remaining ranks collapsed; the key used, validity warnings

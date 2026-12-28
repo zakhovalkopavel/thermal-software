@@ -11,7 +11,7 @@ describe('CorrelationAuto', () => {
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 1000, FlowRegime.LAMINAR, dto))
       .toBe(CorrelationName.Mills);
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 2500, FlowRegime.TRANSITIONAL, dto))
-      .toBe(CorrelationName.VdiG1Transitional);
+      .toBe(CorrelationName.GnielinskiTurbulent);
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 4000, FlowRegime.TURBULENT, dto))
       .toBe(CorrelationName.Gnielinski);
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 5e4, FlowRegime.TURBULENT, dto, 0, 0.02))
@@ -61,6 +61,10 @@ describe('CorrelationAuto', () => {
       .toBe(CorrelationName.Rohsenow);
     expect(CorrelationAuto.best(FlowGeometry.FLUIDIZED_BED, 100, FlowRegime.LAMINAR, dto))
       .toBe(CorrelationName.MolerusFluidized);
+    expect(CorrelationAuto.best(
+      FlowGeometry.FLUIDIZED_BED, 100, FlowRegime.LAMINAR,
+      { ...dto, phase: 'liquid' } as DimensionlessInputDto,
+    )).toBe(CorrelationName.VdiM5LiquidFluidized);
     expect(CorrelationAuto.best(FlowGeometry.FLOW_BOILING_IN_TUBE, 0, FlowRegime.LAMINAR, dto))
       .toBe(CorrelationName.GungorWinterton);
     expect(CorrelationAuto.best(FlowGeometry.CONDENSATION_IN_TUBE, 0, FlowRegime.LAMINAR, dto))

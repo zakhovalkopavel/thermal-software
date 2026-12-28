@@ -1,6 +1,7 @@
 /**
  * Molerus wall-to-bed Nusselt coefficients.
  * RohsenowHartnettCho1998 Table 13.3 eq. 13.3.3.
+ * K is the gas conductivity. c is the particle heat capacity.
  */
 export const MOLERUS = {
   particleCoeff: 0.125,

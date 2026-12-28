@@ -384,5 +384,25 @@ describe('htc › dimensionless-request', () => {
       dimensions: { a: 0.001 },
       fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45, U_mf_m_s: 0.05 },
     });
+
+    const liquidBed = toDimensionlessInput(
+      {
+        ...DRAFT,
+        geometry: bed.key,
+        dims: { a: 0.003 },
+        fluidMode: 'liquid',
+        liquidCompound: { source: 'compound', id: 'water', label: 'water' },
+        values: { ...DRAFT.values, T_fluid_K: 293.15, w_m_s: 0.1 },
+        fluidizedBed: { ...DRAFT.fluidizedBed, U_mf_m_s: null, C_A: null },
+      },
+      bed,
+    );
+    expect(liquidBed).toMatchObject({
+      geometry: 'fluidized_bed',
+      compoundId: 'water',
+      phase: 'liquid',
+      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
+    });
+    expect(liquidBed.fluidizedBed?.U_mf_m_s).toBeUndefined();
   });
 });

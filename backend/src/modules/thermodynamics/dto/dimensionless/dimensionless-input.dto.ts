@@ -174,7 +174,7 @@ export class DimensionlessInputDto {
 
   @ApiPropertyOptional({
     type: FluidizedBedInputDto,
-    description: 'Fluidized-bed particle and minimum-fluidization inputs for Molerus Nu.',
+    description: 'Fluidized-bed particle inputs. U_mf is optional and is computed from VDI M5 eq. (2a) when omitted.',
   })
   @IsOptional() @ValidateNested() @Type(() => FluidizedBedInputDto)
   fluidizedBed?: FluidizedBedInputDto;

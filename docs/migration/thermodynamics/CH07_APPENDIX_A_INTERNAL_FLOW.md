@@ -65,7 +65,7 @@ $$\frac{\mathrm{Nu}_{D,c}}{\mathrm{Nu}_D} = \left(\frac{\mu}{\mu_s}\right)^{0.14
 
 ## PIPE_CIRCULAR — transitional (2300 ≤ Re ≤ 10000)
 
-`Incropera2011` has no numbered transitional correlation. Auto for \(2300\le\mathrm{Re}<3000\) is VDI G1 interpolation, printed p. 696 (29)–(37). Gnielinski (8.62) is valid from Re = 3000. The unrestored \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) form stays omitted. Preferred `transitional` evaluates G1.
+`Incropera2011` has no numbered transitional correlation. Auto for \(2300\le\mathrm{Re}<3000\) is VDI G1 interpolation, printed p. 696 (29)–(37). Gnielinski (8.62) is valid from Re = 3000. The unrestored \(0.008\,\mathrm{Re}^{0.9}\,\mathrm{Pr}^{0.43}\) form stays omitted. Preferred `transitional` and `gnielinski_turbulent` evaluate G1 (29)–(37).
 
 ### Transition interpolation — Gnielinski
 *[VDI2010, p. 696, eq. 29]*
@@ -242,7 +242,7 @@ These restatements do not replace Incropera Dittus–Boelter or Sieder–Tate. E
 
 - Natural convection when forced flow is absent, or when the natural Nu exceeds the forced Nu
 - Laminar → Hausen (`mills` API name), `Incropera2011` (8.57)
-- \(2300\le\mathrm{Re}<3000\) → VDI G1 interpolation (`vdi_g1_transitional`), printed p. 696 (29)–(37). Missing `L` refuses Auto
+- \(2300\le\mathrm{Re}<3000\) → VDI G1 interpolation (`gnielinski_turbulent`), printed p. 696 (29)–(37). Missing `L` refuses Auto. Former key `vdi_g1_transitional` remains an alias
 - Re ≥ 3000 → Gnielinski, `Incropera2011` (8.62)
 - Natural Nu → Churchill–Chu (Appendix B)
 

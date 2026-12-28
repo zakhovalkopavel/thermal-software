@@ -6,7 +6,6 @@ import { HtcCorrelationSection } from './HtcCorrelationSection';
 import { HtcFluidSection } from './HtcFluidSection';
 import { HtcGeometrySection } from './HtcGeometrySection';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
-import { HtcRegimeHintAlert } from './HtcRegimeHintAlert';
 import { HtcSatSymbol } from './HtcSatSymbol';
 import { HtcResults } from './HtcResults';
 import { HtcSurfaceSection } from './HtcSurfaceSection';
@@ -168,7 +167,13 @@ export function HtcCalculator() {
           <HtcCorrelationSection
             draft={formDraft}
             applicable={applicable}
-            ranked={htc.data && input ? htc.data.correlations : undefined}
+            ranked={
+              solutionMode
+                ? solutionHtc.data?.correlations
+                : htc.data && input
+                  ? htc.data.correlations
+                  : undefined
+            }
             flowModes={flowModes.data ?? []}
             solutionMode={solutionMode}
             onDraft={setDraft}
@@ -224,7 +229,6 @@ export function HtcCalculator() {
               />
             </Stack>
           </AdvancedFields>
-          {predictedHint && <HtcRegimeHintAlert hint={predictedHint} units={units} followForm={!regimeManual} />}
           {liquidStateError && <Alert severity="error">{liquidStateError}</Alert>}
           {formError && <Alert severity="warning">{formError}</Alert>}
           <Box>
@@ -239,7 +243,12 @@ export function HtcCalculator() {
           hasResult={solutionMode ? Boolean(solutionHtc.data && solutionInput) : Boolean(htc.data && input)}
         >
           {solutionMode && solutionHtc.data && solutionInput && (
-            <SolutionHtcResults request={solutionInput} result={solutionHtc.data} units={units} />
+            <SolutionHtcResults
+              request={solutionInput}
+              result={solutionHtc.data}
+              units={units}
+              correlations={correlationList}
+            />
           )}
           {!solutionMode && htc.data && input && (
             <HtcResults

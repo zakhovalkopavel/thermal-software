@@ -4,4 +4,5 @@ export type FluidizedBedInput = {
   lambda_p?: number;
   alpha_mf?: number;
   U_mf_m_s?: number;
+  C_A?: number;
 };

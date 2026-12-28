@@ -110,7 +110,8 @@ export const HTC_FIELDS = {
     { key: 'Cp_p', label: 'Cₚ,p', unit: 'J/(kg·K)', min: 0, required: true },
     { key: 'lambda_p', label: 'λ_p', unit: 'W/(m·K)', min: 0, required: true },
     { key: 'alpha_mf', label: 'α_mf', min: 0, max: 1, required: true },
-    { key: 'U_mf_m_s', label: 'U_mf', unit: 'm/s', min: 0, required: true },
+    { key: 'U_mf_m_s', label: 'U_mf', unit: 'm/s', min: 0, helperText: 'Optional; computed from M5 eq. (2a) when empty' },
+    { key: 'C_A', label: 'C_A', min: 0, helperText: 'Optional accommodation constant for VDI M5; named gases are looked up' },
   ] satisfies NumberFieldSpec<FluidizedBedKey>[],
   flowBoilingMain: [
     { key: 'T_fluid_K', label: 'Saturation temperature', unit: 'K', min: 1, required: true },

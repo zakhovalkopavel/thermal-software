@@ -14,7 +14,7 @@ const CORRELATION_FAMILY_MAP: Readonly<Record<CorrelationFamily, ReadonlySet<Cor
     CorrelationName.FullyDevelopedUniformT,
     CorrelationName.FullyDevelopedUniformQ,
     CorrelationName.Transitional,
-    CorrelationName.VdiG1Transitional,
+    CorrelationName.GnielinskiTurbulent,
     CorrelationName.Gnielinski,
     CorrelationName.GnielinskiV2,
     CorrelationName.DittusBoelter,
@@ -100,6 +100,8 @@ const CORRELATION_FAMILY_MAP: Readonly<Record<CorrelationFamily, ReadonlySet<Cor
   ]),
   [CorrelationFamily.FluidizedBed]: new Set([
     CorrelationName.MolerusFluidized,
+    CorrelationName.VdiM5GasFluidized,
+    CorrelationName.VdiM5LiquidFluidized,
   ]),
   [CorrelationFamily.Special]: new Set([
     CorrelationName.Gunn,

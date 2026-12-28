@@ -13,12 +13,14 @@ export { NusseltResult } from '../interfaces/nusselt-result.interface';
 import { BodyGeometryHelper } from '../utils/body-geometry';
 import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
+import { CorrelationNameAlias } from '../utils/correlation-name-alias';
 import { CondensationFilmReynolds } from '../utils/condensation-film-reynolds';
 import { specialNu } from '../utils/nu-formulas/special.nu';
 import { BoilingGeometry } from '../utils/boiling-geometry';
 import { PoolBoilingCorrelations } from '../utils/pool-boiling-correlations';
 import { FilmBoilingCorrelations } from '../utils/film-boiling-correlations';
 import { FlowBoilingCorrelations } from '../utils/flow-boiling-correlations';
+import { FluidizedBedPack } from '../utils/fluidized-bed-pack';
 import { FILM_BOILING } from '../constants/film-boiling.constants';
 import { FLAT_PLATE_ROUGH } from '../constants/flat-plate-rough.constants';
 import { RaithbyCharacteristicLength } from '../utils/raithby-characteristic-length';
@@ -153,9 +155,10 @@ export class DimensionlessNumbersService {
     let preferredRejectedReason: string | undefined;
 
     if (preferredCorrelation) {
-      const rejection = CorrelationValidity.validatePreferredCorrelation(preferredCorrelation, geometry, Re, Pr, Ra);
+      const preferred = CorrelationNameAlias.resolve(preferredCorrelation);
+      const rejection = CorrelationValidity.validatePreferredCorrelation(preferred, geometry, Re, Pr, Ra);
       if (!rejection) {
-        selectedCorr = preferredCorrelation;
+        selectedCorr = preferred;
         preferredUsed = true;
       } else {
         preferredRejectedReason = rejection;
@@ -207,6 +210,9 @@ export class DimensionlessNumbersService {
       ? FLAT_PLATE_ROUGH.SMOOTH_PLATE_WARNING
       : filmWarning;
 
+    const fluidizedBed = resolved.fluidizedBed && h_W_m2K !== undefined
+      ? FluidizedBedPack.from(resolved.fluidizedBed, h_W_m2K)
+      : undefined;
     return {
       Nu, h_W_m2K,
       correlation: selectedCorr,
@@ -214,8 +220,13 @@ export class DimensionlessNumbersService {
       preferredRequested: preferredCorrelation,
       preferredUsed,
       preferredRejectedReason,
-      warning: [mainResult.warning, geometryWarning].filter(Boolean).join('; ') || undefined,
+      warning: [mainResult.warning, geometryWarning, fluidizedBed?.finePowderWarning]
+        .filter(Boolean).join('; ') || undefined,
       rangeValid: geometryWarning ? false : mainResult.rangeValid,
+      ...(fluidizedBed ? { fluidizedBed } : {}),
+      ...(fluidizedBed?.radiationSkippedReason
+        ? { radiationSkippedReason: fluidizedBed.radiationSkippedReason }
+        : {}),
     };
   }
 

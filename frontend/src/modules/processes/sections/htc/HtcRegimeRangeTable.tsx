@@ -1,14 +1,48 @@
-import { ResultTable } from '@/shared/ui/calc';
-import type { ResultTableColumn } from '@/shared/ui/calc';
-import { HTC_REGIME_RANGE } from './constants/htc-regime-range.constants';
-import type { HtcRegimeRangeRow } from './types/htc-regime-range-row.type';
+import { Box, Table, TableBody, TableCell, TableContainer, TableRow } from '@mui/material';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { HtcSatSymbol } from './HtcSatSymbol';
+import type { HtcRegimeHintRow } from './types/htc-regime-hint-row.type';
+import type { RegimeHint } from './types/regime-hint.type';
 
-const COLUMNS: ResultTableColumn<HtcRegimeRangeRow>[] = [
-  { key: 'regime', label: HTC_REGIME_RANGE.regimeColumn, align: 'left' },
-  { key: 'window', label: HTC_REGIME_RANGE.windowColumn, align: 'left' },
-];
-
-export function HtcRegimeRangeTable({ rows }: { rows: HtcRegimeRangeRow[] }) {
+export function HtcRegimeRangeTable({
+  hint,
+  rows,
+}: {
+  hint: RegimeHint;
+  rows: HtcRegimeHintRow[];
+}) {
   if (rows.length === 0) return null;
-  return <ResultTable columns={COLUMNS} rows={rows} rowKey={(row) => row.regime} />;
+  return (
+    <TableContainer sx={{ width: '100%' }}>
+      <Table size="small" sx={{ width: '100%' }}>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.key}>
+              <TableCell
+                align="left"
+                sx={row.emphasis ? { color: 'info.main', fontWeight: 600 } : undefined}
+              >
+                {row.satLabel ? <HtcSatSymbol /> : row.label}
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={row.emphasis ? { color: 'info.main', fontWeight: 600 } : undefined}
+              >
+                {row.key === 'probable' ? (
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
+                    <Box component="span" sx={{ color: hint.regime ? 'info.main' : 'warning.main', fontWeight: 600 }}>
+                      {row.value}
+                    </Box>
+                    <InfoOutlinedIcon fontSize="small" color={hint.regime ? 'info' : 'warning'} />
+                  </Box>
+                ) : (
+                  row.value
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
 }

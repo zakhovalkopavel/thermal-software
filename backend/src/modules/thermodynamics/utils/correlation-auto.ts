@@ -4,6 +4,7 @@ import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { FlowRegime } from '../types/flow-regime.type';
 import { CONDENSATION } from '../constants/condensation.constants';
 import { NOTTER_SLEICHER } from '../constants/notter-sleicher.constants';
+import { FluidPhase } from '../enums/fluid-phase.enum';
 
 /**
  * Auto correlation selection. Unsourced geometries throw instead of falling through.
@@ -22,7 +23,7 @@ export class CorrelationAuto {
       case FlowGeometry.PIPE_CIRCULAR:
         if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
         if (regime === FlowRegime.LAMINAR) return CorrelationName.Mills;
-        if (Re < 3000) return CorrelationName.VdiG1Transitional;
+        if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
         if (
           Pr !== undefined
           && Pr > NOTTER_SLEICHER.prMin
@@ -40,7 +41,7 @@ export class CorrelationAuto {
       case FlowGeometry.PARALLEL_PLATES:
         if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
         if (regime === FlowRegime.LAMINAR) return CorrelationName.DuctLaminarDeveloped;
-        if (Re < 3000) return CorrelationName.VdiG1Transitional;
+        if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
         return CorrelationName.Gnielinski;
       case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
       case FlowGeometry.DUCT_ELLIPTICAL:
@@ -49,7 +50,7 @@ export class CorrelationAuto {
         if (regime === FlowRegime.LAMINAR) {
           throw new Error(`${geo} laminar Auto is refused: the handbook prints no closed Nu.`);
         }
-        if (Re < 3000) return CorrelationName.VdiG1Transitional;
+        if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
         return CorrelationName.Gnielinski;
       case FlowGeometry.CYLINDER_CROSSFLOW:
         return CorrelationName.ChurchillBernstein;
@@ -134,7 +135,9 @@ export class CorrelationAuto {
       case FlowGeometry.IMPINGING_JET_ARRAY:
         return CorrelationName.MartinJetArray;
       case FlowGeometry.FLUIDIZED_BED:
-        return CorrelationName.MolerusFluidized;
+        return params.phase === FluidPhase.Liquid
+          ? CorrelationName.VdiM5LiquidFluidized
+          : CorrelationName.MolerusFluidized;
       case FlowGeometry.FLOW_BOILING_IN_TUBE:
         return CorrelationName.GungorWinterton;
       default:

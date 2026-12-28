@@ -21,6 +21,7 @@ export { CondensationFilmInputDto } from './dimensionless/condensation-film-inpu
 export { PoolBoilingInputDto } from './dimensionless/pool-boiling-input.dto';
 export { FilmBoilingInputDto } from './dimensionless/film-boiling-input.dto';
 export { FluidizedBedInputDto } from './dimensionless/fluidized-bed-input.dto';
+export { FluidizedBedResultDto } from './dimensionless/fluidized-bed-result.dto';
 export { FlowBoilingInputDto } from './dimensionless/flow-boiling-input.dto';
 export { HtcSurfaceInputDto } from './dimensionless/htc-surface-input.dto';
 export { GasRadiationInputDto } from './dimensionless/gas-radiation-input.dto';

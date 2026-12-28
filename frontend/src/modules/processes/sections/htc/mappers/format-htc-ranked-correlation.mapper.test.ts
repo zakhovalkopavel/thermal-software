@@ -3,11 +3,11 @@ import { formatHtcRankedCorrelation } from './format-htc-ranked-correlation.mapp
 
 describe('htc › format-ranked-correlation', () => {
   it('marks Auto and out-of-range keys', () => {
-    expect(formatHtcRankedCorrelation({ name: 'gnielinski', rank: 1, rangeValid: true, auto: true })).toBe(
-      '1. gnielinski (Auto)',
+    expect(formatHtcRankedCorrelation({ name: 'gnielinski', rank: 1, rangeValid: true, auto: true }, 'Gnielinski')).toBe(
+      '1. Gnielinski (Auto)',
     );
-    expect(formatHtcRankedCorrelation({ name: 'mills', rank: 13, rangeValid: false, auto: false })).toBe(
-      '13. mills · out of range',
+    expect(formatHtcRankedCorrelation({ name: 'mills', rank: 13, rangeValid: false, auto: false }, 'Mills')).toBe(
+      '13. Mills · out of range',
     );
   });
 });

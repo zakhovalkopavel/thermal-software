@@ -27,7 +27,7 @@ export function HtcVelocityChart({ points, correlation }: HtcVelocityChartProps)
       title={HTC_UI.flowVelocityChartTitle}
       caption={
         correlation?.Re
-          ? `Vertical lines: velocities at the Re bounds of ${correlation.name}.`
+          ? `Vertical lines: velocities at the Re bounds of ${correlation.title ?? correlation.name}.`
           : 'Select a correlation with an Re range to mark its validity limits.'
       }
       xAxis={X_AXIS}

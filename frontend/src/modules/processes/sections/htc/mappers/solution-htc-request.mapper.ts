@@ -34,5 +34,8 @@ export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo
     ...(draft.values.g_m_s2 !== null ? { g_m_s2: draft.values.g_m_s2 } : {}),
     ...(comparison ? { comparison } : {}),
     ...(draft.regime === 'convection' || draft.regime === 'nucleate' ? { regime: draft.regime } : {}),
+    ...(draft.preferredCorrelation ? { preferredCorrelation: draft.preferredCorrelation } : {}),
+    ...(draft.compareAll ? { compareAll: true } : {}),
+    ...(draft.compareKeys.length > 0 && !draft.compareAll ? { compareKeys: draft.compareKeys } : {}),
   };
 }

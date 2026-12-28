@@ -167,7 +167,7 @@ Lists all available `geometry` keys with required `dimensions` subfields.
 duplicate this mapping in DTOs.
 
 #### `getCorrelationList() → CorrelationListEntry[]`
-Lists all Nusselt correlations with validity ranges.  
+Lists all Nusselt correlations with a literature `title` and validity ranges.  
 Re/Pr ranges serialised as `[min, "Infinity"]` when unbounded (never `null`).
 
 #### `getFlowModeList() → FlowModeEntry[]`
@@ -296,7 +296,9 @@ or Hsu–Westwater when \(800<\mathrm{Re}_f<5000\), Berenson horizontal plate \(
 Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
 
 **Flow boiling / fluidized bed / CHF:** `FlowBoilingFilmService`, `FluidizedBedFilmService`,
-and `ChfService` (`POST /thermodynamics/chf`). Concentric \(h\) refers to the inner surface.
+and `ChfService` (`POST /thermodynamics/chf`). Fluidized-bed resolve computes \(U_{mf}\),
+\(U_t\), voidage and regime. Gas Auto stays Molerus. VDI M5 gas and liquid keys are preferred
+or liquid Auto. Concentric \(h\) refers to the inner surface.
 A rough plate returns a warning and uses the smooth-plate Nu.
 
 ### Public methods

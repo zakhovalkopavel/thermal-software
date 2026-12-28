@@ -101,7 +101,7 @@ export type CorrelationName =
   // ── Pipe / internal flow  →  Appendix A ────────────────────────────────
   | 'mills'                     | 'sieder_tate_laminar'
   | 'fully_developed_uniform_T' | 'fully_developed_uniform_q'
-  | 'transitional'              | 'vdi_g1_transitional'
+  | 'transitional'              | 'gnielinski_turbulent'
   | 'gnielinski'                | 'gnielinski_v2'
   | 'dittus_boelter'            | 'sieder_tate_turbulent'
   | 'mikheev'                   | 'petukhov'             | 'whitaker_pipe'
@@ -240,7 +240,7 @@ The fallback (and default when no `preferredCorrelation` is given) runs the foll
 ```
 isNatural  → 'churchill_chu'     (vertical cylinder, legacy logic preserved — [Leg 922–968])
 laminar    → 'mills'             ([Leg 871])
-\(2300\le\mathrm{Re}<3000\) → 'vdi_g1_transitional'  (VDI G1 p. 696; missing L refuses)
+\(2300\le\mathrm{Re}<3000\) → 'gnielinski_turbulent'  (VDI G1 p. 696; missing L refuses)
 Re ≥ 3000  → 'gnielinski'        (`Incropera2011` 8.62)
 ```
 

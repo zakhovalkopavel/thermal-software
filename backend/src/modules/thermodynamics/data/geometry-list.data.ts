@@ -40,7 +40,7 @@ export const GEOMETRY_LIST: readonly GeometryCatalogueRow[] = [
     { key: FlowGeometry.MIXED_PLATE_VERTICAL,      description: 'Vertical plate (mixed convection)',     requiredDims: ['b'] },
     { key: FlowGeometry.PACKED_BED,                description: 'Packed bed (sphere particles)',         requiredDims: ['a', 'epsilon'] },
     { key: FlowGeometry.PACKED_BED_CYLINDER,       description: 'Packed bed (cylinder particles)',       requiredDims: ['a', 'epsilon'] },
-    { key: FlowGeometry.FLUIDIZED_BED,             description: 'Fluidized bed (Molerus wall Nu)',     requiredDims: ['a'] },
+    { key: FlowGeometry.FLUIDIZED_BED,             description: 'Fluidized bed (Molerus or VDI M5 wall Nu)', requiredDims: ['a'] },
     { key: FlowGeometry.CONDENSATION_VERTICAL_PLATE,  description: 'Condensation on vertical plate',    requiredDims: ['b'] },
     { key: FlowGeometry.CONDENSATION_HORIZONTAL_TUBE, description: 'Condensation on horizontal tube',   requiredDims: ['a'] },
     { key: FlowGeometry.CONDENSATION_SPHERE,       description: 'Condensation on a sphere',             requiredDims: ['a'] },

@@ -167,6 +167,61 @@ describe('HTC Rohsenow methods', () => {
     expect(res.correlation).toBe(CorrelationName.MolerusFluidized);
     expect(res.Nu).toBeGreaterThan(0);
     expect(res.h_W_m2K).toBeGreaterThan(0);
+    expect(res.fluidizedBed?.regime).toBe('fluidized');
+    expect(res.fluidizedBed?.h_particle_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('computes U_mf when it is omitted and refuses a fixed bed', () => {
+    const computed = service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.0002 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.3,
+      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
+    });
+    expect(computed.fluidizedBed?.U_mf_supplied).toBe(false);
+    expect(computed.fluidizedBed?.U_mf_m_s).toBeGreaterThan(0);
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.0002 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 1e-6,
+      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
+    })).toThrow(/fixed_bed/);
+  });
+
+  it('refuses molten salt and a liquid on the Molerus path', () => {
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.001 },
+      compoundId: 'sodium_nitrate',
+      phase: FluidPhase.Liquid,
+      T_fluid_K: 600,
+      w_m_s: 0.2,
+      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
+    })).toThrow(/Molten salt/);
+    const liquid = service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.003 },
+      compoundId: 'water',
+      phase: FluidPhase.Liquid,
+      T_fluid_K: 293.15,
+      w_m_s: 0.1,
+      fluidizedBed: { rho_p: 2500, alpha_mf: 0.4 },
+    });
+    expect(liquid.correlation).toBe(CorrelationName.VdiM5LiquidFluidized);
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.003 },
+      compoundId: 'water',
+      phase: FluidPhase.Liquid,
+      T_fluid_K: 293.15,
+      w_m_s: 0.1,
+      preferredCorrelation: CorrelationName.MolerusFluidized,
+      fluidizedBed: { rho_p: 2500, alpha_mf: 0.4 },
+    })).toThrow(/could not be formed/);
   });
 
   it('uses Gungor–Winterton Auto for in-tube flow boiling', () => {
