@@ -147,8 +147,8 @@ from a scalar override. If emissivity or \(L\) is missing, return \(h_\mathrm{co
 and state that radiation was skipped.
 
 Furnace-wall re-radiation, wall temperature different from gas temperature, and
-open-space ambient radiation belong to the heating-process plan, not to this
-HTC coefficient split.
+open-space ambient radiation belong to [`BODY_HEATING.md`](BODY_HEATING.md),
+not to this HTC coefficient split.
 
 ## 7. Outputs
 
@@ -164,7 +164,7 @@ HTC coefficient split.
 | Item | Where it goes |
 |---|---|
 | Kobasko nucleate-boiling duration \(\tau_{nb}\) | Quenching; [`HTC_05_TRANSIENT_NUCLEATE_DURATION.md`](../algorithms/heat-transfer-coefficient/HTC_05_TRANSIENT_NUCLEATE_DURATION.md) remains the algorithm note |
-| Body heating and \(T(\mathbf{x},t)\) | Separate heating-process plan |
+| Body heating and \(T(\mathbf{x},t)\) | [`BODY_HEATING.md`](BODY_HEATING.md) |
 | Dirichlet / Robin stitching with piecewise \(h(T_s)\) | Quenching |
 | Inverse HTC from a cooling curve | [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md), quench engine |
 

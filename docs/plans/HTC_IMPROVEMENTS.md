@@ -2,8 +2,8 @@
 
 Status: 🟡 reviewed · Implements [`HTC_SECTION.md`](HTC_SECTION.md). Quench
 stitching, piecewise \(h(T_s)\), and Kobasko \(\tau_{nb}\) stay in
-[`QUENCH_ENGINE.md`](QUENCH_ENGINE.md). Body heating is a separate process
-plan. Algorithm formulas stay in
+[`QUENCH_ENGINE.md`](QUENCH_ENGINE.md). Body heating is
+[`BODY_HEATING.md`](BODY_HEATING.md). Algorithm formulas stay in
 [`../algorithms/heat-transfer-coefficient/`](../algorithms/heat-transfer-coefficient/HTC_00_REGIMES_OVERVIEW.md).
 
 ## 1. Goal

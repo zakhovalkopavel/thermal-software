@@ -13,6 +13,7 @@ Technical plans behind [`../PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md). Each pl
 | 3b | Algorithm for predicting salt-solution properties | [`SOLUTION_PROPERTY_ALGORITHM.md`](SOLUTION_PROPERTY_ALGORITHM.md) | 🟣 research |
 | 3c | Verification examples taken from sources | [`SOLUTION_VERIFICATION_EXAMPLES.md`](SOLUTION_VERIFICATION_EXAMPLES.md) | 🟣 research |
 | 4 | Quench and heat-treatment engine | [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md) | 🔵 planned · stitch, piecewise \(h\), BC I generalisation |
+| 4a | Body heating | [`BODY_HEATING.md`](BODY_HEATING.md) | 🔵 planned · constant \(T\), constant flux, furnace, open space |
 | 5 | Source-extractor as the one door to every source | [`SOURCE_EXTRACTOR_MIGRATION.md`](SOURCE_EXTRACTOR_MIGRATION.md) | 🟡 design accepted |
 | 5a | Page segmentation and universal graphic digitization | [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) | 🔵 planned |
 | 5b | Heat-flux and HTC figure digitization | [`HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md`](HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md) | 🟡 in progress |

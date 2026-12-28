@@ -1,7 +1,8 @@
 # Plan: Plan-to-3D, geometry, fields, properties, furnaces (Roadmap phases 6–8)
 
 Status: 🔵 planned · Part of [`PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) ·
-Depends on [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md) (boundary conditions, process sequences) and
+Depends on [`QUENCH_ENGINE.md`](QUENCH_ENGINE.md) (boundary conditions, process sequences),
+[`BODY_HEATING.md`](BODY_HEATING.md) (part heating history) and
 [`HEAT_TREATMENT_DATA.md`](HEAT_TREATMENT_DATA.md) (CCT data) ·
 Covers phases 6 (geometry and fields), 7 (phases and properties) and 8 (furnaces and recuperators)
 

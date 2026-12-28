@@ -48,7 +48,7 @@ flowchart TB
   P["Part: shape, size, λ(T), cp(T)"] --> TD[Thermal-distribution solver]
   BC --> TD
   TD --> Hist["T(ξ, t) cooling history"]
-  Hist --> Stitch[Carry T(ξ) into the next stage]
+  Hist --> Stitch["Carry T(ξ) into the next stage"]
   Stitch --> TD
   Hist --> Inv["Inverse problems: time, cooling rate, h"]
   Hist --> Proc["Process sequence: interrupt, transfer, hold"]
@@ -242,8 +242,9 @@ A cooling-rate shift of that peak needs a registered source before use.
 ### 3.11 Heating
 
 Body heating under constant ambient temperature, constant heat flux, furnace
-heating, and open-space gas heating is a separate process plan. Quench may
-later consume that solver. This plan does not specify furnace-wall radiation.
+heating, and open-space gas heating is
+[`BODY_HEATING.md`](BODY_HEATING.md). Quench may later consume that solver.
+This plan does not specify furnace-wall radiation.
 
 ## 4. Backend module layout
 
