@@ -22,9 +22,9 @@ export const HTC_FIELDS = {
   surfaceTemperature: [
     { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, helperText: 'Needed for Gr, Ra, boiling, condensation and gas radiation' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  /** The flow velocity of a bed is a slider, not a number field. */
   fluidizedMedium: [
     { key: 'T_fluid_K', label: 'Fluid temperature', unit: 'K', min: 1, required: true },
-    { key: 'w_m_s', label: HTC_UI.flowVelocityLabel, unit: 'm/s', min: 0, required: true, helperText: 'Superficial velocity through the bed' },
     { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
   /** Solution mode: bath / wall temperatures only. Velocity stays 0. */

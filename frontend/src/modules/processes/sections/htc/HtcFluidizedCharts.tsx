@@ -2,9 +2,8 @@ import { useMemo, useState } from 'react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import { useCompoundLiquidBounds } from '../../../materials/hooks/useCompoundLiquidBounds';
 import { useCompoundSolidBounds } from '../../../materials/hooks/useCompoundSolidBounds';
+import { HtcFluidizedVelocityChart } from './charts/HtcFluidizedVelocityChart';
 import { HtcTemperatureChart } from './charts/HtcTemperatureChart';
-import { HtcVelocityChart } from './charts/HtcVelocityChart';
-import { HtcVoidFractionChart } from './charts/HtcVoidFractionChart';
 import { HTC_UI } from './constants/htc-ui.constants';
 import { HtcTemperatureSweepPanel } from './HtcTemperatureSweepPanel';
 import { HtcVelocitySweepPanel } from './HtcVelocitySweepPanel';
@@ -13,7 +12,6 @@ import { useVelocitySweep } from './hooks/useVelocitySweep';
 import { fluidizedSweepGaps } from './mappers/fluidized-sweep-gaps.mapper';
 import { fluidizedTemperatureSweep } from './mappers/fluidized-temperature-sweep.mapper';
 import { fluidizedVelocitySweep } from './mappers/fluidized-velocity-sweep.mapper';
-import { fluidizedVelocityWarning } from './mappers/fluidized-velocity-warning.mapper';
 import { toTemperatureGrid } from './mappers/temperature-grid.mapper';
 import { toVelocityGrid } from './mappers/velocity-grid.mapper';
 import type { DimensionlessInput } from './types/dimensionless-input.type';
@@ -22,7 +20,7 @@ import type { HtcUnits } from './types/htc-units.type';
 import type { TemperatureSweepDraft } from './types/temperature-sweep-draft.type';
 import type { VelocitySweepDraft } from './types/velocity-sweep-draft.type';
 
-/** h of a fluidized bed against flow velocity, bed void fraction and bath temperature. Mount once per result. */
+/** h and void fraction of a fluidized bed against flow velocity, and h against bath temperature. Mount once per result. */
 export function HtcFluidizedCharts({
   input,
   bed,
@@ -59,9 +57,6 @@ export function HtcFluidizedCharts({
 
   const runVelocity = () => {
     try {
-      const outside =
-        fluidizedVelocityWarning(velocitySweep.from_m_s, bed) ?? fluidizedVelocityWarning(velocitySweep.to_m_s, bed);
-      if (outside) throw new Error(outside);
       setVelocityRun(toVelocityGrid(velocitySweep, true));
       setVelocityError(null);
     } catch (error) {
@@ -85,6 +80,7 @@ export function HtcFluidizedCharts({
         </Typography>
         <HtcVelocitySweepPanel
           sweep={velocitySweep}
+          range={defaultVelocity}
           loading={velocity.loading}
           error={velocityError}
           failed={velocity.failed}
@@ -93,10 +89,7 @@ export function HtcFluidizedCharts({
         />
       </Box>
       {velocity.points.some((point) => point.result) && (
-        <>
-          <HtcVelocityChart points={velocity.points} correlation={undefined} showRe={false} />
-          <HtcVoidFractionChart points={velocity.points} />
-        </>
+        <HtcFluidizedVelocityChart points={velocity.points} />
       )}
       <Box>
         <Typography variant="subtitle2" gutterBottom>

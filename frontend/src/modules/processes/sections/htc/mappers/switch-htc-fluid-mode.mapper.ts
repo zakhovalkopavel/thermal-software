@@ -64,7 +64,8 @@ function toFluidized(draft: HtcDraft): HtcDraft {
     forceRegime: '',
     values: {
       ...draft.values,
-      w_m_s: liquid ? HTC_UI.fluidizedLiquidVelocity_m_s : HTC_UI.fluidizedVelocity_m_s,
+      // Null: the bed starts at the velocity of its highest h.
+      w_m_s: null,
     },
   };
 }
@@ -75,6 +76,7 @@ function restoreFromBed(draft: HtcDraft): HtcDraft {
     ...draft,
     geometry: 'pipe_circular',
     dims: { a: HTC_DEFAULTS.draft.dims.a },
+    values: { ...draft.values, w_m_s: HTC_DEFAULTS.draft.values.w_m_s },
     transferSide: 'internal',
     regime: 'convection',
   };

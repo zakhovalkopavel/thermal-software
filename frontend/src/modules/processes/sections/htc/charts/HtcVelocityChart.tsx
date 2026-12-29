@@ -11,28 +11,27 @@ const Y_AXES: ChartAxis[] = [
   { title: 'h', unit: 'W/(m²·K)' },
   { title: 'Re', type: 'logarithmic', opposite: true },
 ];
-const H_AXIS = Y_AXES.slice(0, 1);
 
-export function HtcVelocityChart({ points, correlation, showRe = true }: HtcVelocityChartProps) {
+export function HtcVelocityChart({ points, correlation }: HtcVelocityChartProps) {
   const series = useMemo<XYSeries[]>(() => {
     const { h, re } = toVelocitySweepSeries(points);
-    const hSeries: XYSeries = { name: 'h', data: h, unit: 'W/(m²·K)', emphasis: true, showMarkers: true };
-    return showRe ? [hSeries, { name: 'Re', data: re, yAxis: 1, dashStyle: 'Dash' }] : [hSeries];
-  }, [points, showRe]);
-  const limits = useMemo(() => (showRe ? toReLimitPlotLines(points, correlation) : []), [points, correlation, showRe]);
+    return [
+      { name: 'h', data: h, unit: 'W/(m²·K)', emphasis: true, showMarkers: true },
+      { name: 'Re', data: re, yAxis: 1, dashStyle: 'Dash' },
+    ];
+  }, [points]);
+  const limits = useMemo(() => toReLimitPlotLines(points, correlation), [points, correlation]);
 
   return (
     <XYLineChart
       title={HTC_UI.flowVelocityChartTitle}
       caption={
-        !showRe
-          ? undefined
-          : correlation?.Re
-            ? `Vertical lines: velocities at the Re bounds of ${correlation.title ?? correlation.name}.`
-            : 'Select a correlation with an Re range to mark its validity limits.'
+        correlation?.Re
+          ? `Vertical lines: velocities at the Re bounds of ${correlation.title ?? correlation.name}.`
+          : 'Select a correlation with an Re range to mark its validity limits.'
       }
       xAxis={X_AXIS}
-      yAxes={showRe ? Y_AXES : H_AXIS}
+      yAxes={Y_AXES}
       series={series}
       xPlotLines={limits}
     />

@@ -29,6 +29,9 @@ export const HTC_UI = {
   correlationTableMaxHeight: 360,
   /** Medium-agnostic velocity wording for gas, mixture, liquid, and solution. */
   flowVelocityLabel: 'Flow velocity',
+  velocitySliderSteps: 200,
+  /** Significant digits of a velocity picked on a slider. */
+  velocitySliderDigits: 3,
   /** Carbajo γ for a smooth fully wetted wall. */
   carbajoSmoothGamma: 1,
   carbajoGammaMin: 1,
@@ -44,8 +47,4 @@ export const HTC_UI = {
   fluidizedSweepMinT_K: 293,
   fluidizedTemperatureChartPoints: 20,
   bathTemperatureLabel: 'Bath temperature',
-  /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in air. */
-  fluidizedVelocity_m_s: 1.2,
-  /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in water. */
-  fluidizedLiquidVelocity_m_s: 0.05,
 } as const;

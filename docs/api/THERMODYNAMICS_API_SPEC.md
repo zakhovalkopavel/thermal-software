@@ -190,7 +190,9 @@ one Particles section after the gas, particle diameter in µm on the form, and
 fluidization. \(U_{mf}\) is the minimum fluidization velocity.
 
 `POST /thermodynamics/fluidized-bed/limits` takes the same body and returns
-`U_mf_m_s` and `U_t_m_s`. It does not use `w_m_s`. The bed is fluidized when
+`U_mf_m_s`, `U_t_m_s` and `U_hmax_m_s`, the velocity of the highest wall \(h\) for
+`preferredCorrelation` or Auto. When \(h\) stays flat up to \(U_t\), `U_hmax_m_s` is the
+lowest velocity that reaches 99 % of the maximum. It does not use `w_m_s`. The bed is fluidized when
 \(U_{mf}<U<U_t\). The form shows both values read-only beside the flow velocity.
 
 `GET /compounds/search?solidsOnly=true` returns

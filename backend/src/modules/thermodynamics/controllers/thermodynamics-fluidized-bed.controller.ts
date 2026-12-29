@@ -14,7 +14,8 @@ export class ThermodynamicsFluidizedBedController {
   @ApiOperation({
     summary: 'Fluidization velocity range',
     description:
-      'Returns U_mf and U_t from VDI M5 for the fluid, particle and temperature. '
+      'Returns U_mf and U_t from VDI M5 for the fluid, particle and temperature, '
+      + 'and the velocity of the highest wall h. '
       + 'The bed is fluidized when U_mf < U < U_t. The flow velocity w_m_s is not used.',
   })
   @ApiBody({

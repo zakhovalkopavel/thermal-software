@@ -419,4 +419,6 @@ export enum RefKey {
   KalininBerlinKostiouk1987 = 'KalininBerlinKostiouk1987',
   /** [206] Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014 (2014) */
   Zakharchenko2014 = 'Zakharchenko2014',
+  /** [207] Price & Fletcher — surface HTC during quenching of steel plates (1980) (1980) */
+  PriceFletcher1980 = 'PriceFletcher1980',
 }

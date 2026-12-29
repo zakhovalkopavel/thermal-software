@@ -6,7 +6,6 @@ import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { HtcFluidizedRange } from './HtcFluidizedRange';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { useSolutionSalts } from './hooks/useSolutionHtc';
-import { fluidizedMediumFields } from './mappers/fluidized-medium-fields.mapper';
 import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
 import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import { switchHtcFluidMode } from './mappers/switch-htc-fluid-mode.mapper';
@@ -40,7 +39,7 @@ export function HtcFluidSection({
   const mediumFields = draft.fluidMode === 'solution'
     ? HTC_FIELDS.solutionMedium
     : draft.fluidMode === 'fluidized'
-      ? fluidizedMediumFields(bedLimits)
+      ? HTC_FIELDS.fluidizedMedium
       : HTC_FIELDS.medium;
   const namedGas = htcUsesNamedGas(draft);
   const liquid = htcUsesLiquid(draft);
@@ -179,7 +178,12 @@ export function HtcFluidSection({
       ) : null}
       <HtcNumberFieldGrid fields={mediumFields} values={draft.values} onChange={setValue} units={units} columns={3} />
       {draft.fluidMode === 'fluidized' && (
-        <HtcFluidizedRange velocity_m_s={draft.values.w_m_s} limits={bedLimits} error={bedLimitsError} />
+        <HtcFluidizedRange
+          velocity_m_s={draft.values.w_m_s}
+          limits={bedLimits}
+          error={bedLimitsError}
+          onVelocity={(velocity) => setValue('w_m_s', velocity)}
+        />
       )}
     </Stack>
   );

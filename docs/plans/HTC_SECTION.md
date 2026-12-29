@@ -210,7 +210,8 @@ not to this HTC coefficient split.
 - Ranked correlation list: Auto or the selected key visible, keys selected to
   compare visible, remaining ranks collapsed; the key used, validity warnings
 - Comparison table when requested
-- Fluidized-bed charts: \(h\) versus flow velocity, bed void fraction, and bath temperature
+- Fluidized-bed flow velocity and its chart interval: sliders over the fluidized range
+- Fluidized-bed charts: \(h\) and bed void fraction versus flow velocity; \(h\) versus bath temperature
 - Convection charts: \(h\) versus flow velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\). The \(h\) axis is labelled Flow velocity for gas, mixture, and liquid
 - Pool and film boiling charts: \(h\) versus medium temperature. Velocity
   sweeps and \(\mathrm{Nu}\) versus \(\mathrm{Re}\) stay off those regimes

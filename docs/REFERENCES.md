@@ -268,6 +268,7 @@ See [`docs/PYTHON_CODE_STANDARDS.md`](./PYTHON_CODE_STANDARDS.md) § 7 for the f
 | 204 | `IloejePlummerRohsenow1975` | Iloeje, O.C.; Plummer, D.N.; Rohsenow, W.M.; Griffith, P. — An Investigation of the Collapse and Surface Rewet in Film Boiling in Forced Vertical Flow. J. Heat Transfer 97, 166–172, 1975. Water at 1000 psia. Eqs. (5)–(6) give the minimum-film superheat. |
 | 205 | `KalininBerlinKostiouk1987` | Kalinin, E.K.; Berlin, I.I.; Kostiouk, V.V. — Transition Boiling Heat Transfer. *Advances in Heat Transfer* 18, 241–323, Academic Press, 1987. Eqs. (57)–(63); Fig. 47 reprints measured boiling curves of Klimenko (nitrogen), Berenson (n-pentane) and Kovalev et al. (water, Freon-113). |
 | 206 | `Zakharchenko2014` | Захарченко М. В. — *Разработка и внедрение устройства и технологии ускоренного охлаждения для обеспечения механических свойств металла рельсовых накладок* (Accelerated cooling of rail joint bars), дис. канд. техн. наук 05.16.02, ВНИИМТ / УрФУ, Екатеринбург, 2014. Figs. 2.18–2.20: thermocouple curves of R65 joint bars under water jets. Fig. 1.3 reprints Luty (2010): HTC of clean and oxidized steel in 20 °C water. |
+| 207 | `PriceFletcher1980` | Price, R.F.; Fletcher, A.J. — Determination of surface heat-transfer coefficients during quenching of steel plates. *Metals Technology* 7(5), 203–211, May 1980. AISI 304 plates from 850 °C into still water at 20 °C, Aquaquench 1250 and oil. Fig. 10: HTC against surface temperature for clean and lightly oxidized 15 mm plates. |
 
 <!-- references:end -->
 

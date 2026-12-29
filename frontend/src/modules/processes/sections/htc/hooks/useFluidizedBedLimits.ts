@@ -9,7 +9,7 @@ import type { DimensionlessInput } from '../types/dimensionless-input.type';
 import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 
-/** U_mf and U_t for the current form, before Calculate. */
+/** U_mf, U_t and the velocity of the highest h for the current form, before Calculate. */
 export function useFluidizedBedLimits(draft: HtcDraft, geometry: FlowGeometryInfo | undefined) {
   const currentKey = JSON.stringify(fluidizedBedLimitsRequest(draft, geometry));
   const debouncedKey = useDebouncedValue(currentKey, HTC_UI.regimeHintDebounce_ms);
@@ -25,5 +25,6 @@ export function useFluidizedBedLimits(draft: HtcDraft, geometry: FlowGeometryInf
   return {
     limits: current ? query.data : undefined,
     error: current ? query.error : null,
+    pending: currentKey !== 'null' && (!current || query.isLoading),
   };
 }

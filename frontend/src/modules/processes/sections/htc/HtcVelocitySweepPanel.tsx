@@ -1,10 +1,14 @@
 import { Alert, Button, LinearProgress, Stack } from '@mui/material';
 import { NumberField } from '@/shared/ui/calc';
 import { HTC_UI } from './constants/htc-ui.constants';
+import { HtcVelocitySlider } from './HtcVelocitySlider';
+import type { VelocityRange } from './types/velocity-range.type';
 import type { VelocitySweepDraft } from './types/velocity-sweep-draft.type';
 
+/** Sweep inputs. With a range, the interval is dragged on a slider instead of typed. */
 export function HtcVelocitySweepPanel({
   sweep,
+  range,
   loading,
   error,
   failed,
@@ -12,6 +16,7 @@ export function HtcVelocitySweepPanel({
   onRun,
 }: {
   sweep: VelocitySweepDraft;
+  range?: VelocityRange;
   loading: boolean;
   error: string | null;
   failed: number;
@@ -23,9 +28,21 @@ export function HtcVelocitySweepPanel({
 
   return (
     <Stack spacing={1}>
+      {range && (
+        <HtcVelocitySlider
+          label="Velocity interval"
+          values_m_s={[sweep.from_m_s ?? range.from_m_s, sweep.to_m_s ?? range.to_m_s]}
+          range={range}
+          onChange={([from_m_s, to_m_s]) => onSweep({ ...sweep, from_m_s, to_m_s })}
+        />
+      )}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-        <NumberField label="From" unit="m/s" value={sweep.from_m_s} onChange={setSweepValue('from_m_s')} min={0} />
-        <NumberField label="To" unit="m/s" value={sweep.to_m_s} onChange={setSweepValue('to_m_s')} min={0} />
+        {!range && (
+          <>
+            <NumberField label="From" unit="m/s" value={sweep.from_m_s} onChange={setSweepValue('from_m_s')} min={0} />
+            <NumberField label="To" unit="m/s" value={sweep.to_m_s} onChange={setSweepValue('to_m_s')} min={0} />
+          </>
+        )}
         <NumberField
           label="Points"
           value={sweep.points}

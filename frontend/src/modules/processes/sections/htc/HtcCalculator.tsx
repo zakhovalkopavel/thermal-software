@@ -29,7 +29,7 @@ import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
 import { convertHtcDraftTemperatureUnit } from './mappers/convert-htc-draft-temperature-unit.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
-import { fluidizedVelocityWarning } from './mappers/fluidized-velocity-warning.mapper';
+import { fluidizedVelocity } from './mappers/fluidized-velocity.mapper';
 import { htcCalculationDraft } from './mappers/htc-calculation-draft.mapper';
 import { htcCalculationGeometry } from './mappers/htc-calculation-geometry.mapper';
 import { htcCalculationGeometryKey } from './mappers/htc-calculation-geometry-key.mapper';
@@ -123,8 +123,9 @@ export function HtcCalculator() {
     if (!geometryForForm) return;
     try {
       if (liquidStateError) throw new Error(liquidStateError);
-      const velocityWarning = fluidizedVelocityWarning(formDraft.values.w_m_s, bedLimits.limits);
-      if (velocityWarning) throw new Error(velocityWarning);
+      if (bedLimits.error) throw new Error(bedLimits.error.message);
+      const w_m_s = fluidizedVelocity(formDraft.values.w_m_s, bedLimits.limits);
+      const calculated = { ...formDraft, values: { ...formDraft.values, w_m_s } };
       if (formDraft.fluidMode === 'solution') {
         setSolutionInput(toSolutionHtcRequest(formDraft, geometryForForm));
         setInput(null);
@@ -132,7 +133,7 @@ export function HtcCalculator() {
         setInput(
           htcKobaskoCalculationInput(
             toDimensionlessInput(
-              htcCalculationDraft(formDraft),
+              htcCalculationDraft(calculated),
               htcCalculationGeometry(formDraft, geometryForForm, geometries.data ?? []),
             ),
             formDraft,
@@ -269,7 +270,7 @@ export function HtcCalculator() {
           {liquidStateError && <Alert severity="error">{liquidStateError}</Alert>}
           {formError && <Alert severity="warning">{formError}</Alert>}
           <Box>
-            <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometryForForm} />
+            <CalculateButton loading={solutionMode ? solutionHtc.isFetching : htc.isFetching} disabled={!geometryForForm || bedLimits.pending} />
           </Box>
         </Stack>
       }

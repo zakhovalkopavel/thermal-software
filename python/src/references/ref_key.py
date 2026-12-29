@@ -219,3 +219,4 @@ class RefKey(str, Enum):
     IloejePlummerRohsenow1975                   = 'IloejePlummerRohsenow1975'  # [204] Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow (1975)
     KalininBerlinKostiouk1987                   = 'KalininBerlinKostiouk1987'  # [205] Kalinin, Berlin & Kostiouk — transition boiling heat transfer (1987)
     Zakharchenko2014                            = 'Zakharchenko2014'  # [206] Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014 (2014)
+    PriceFletcher1980                           = 'PriceFletcher1980'  # [207] Price & Fletcher — surface HTC during quenching of steel plates (1980) (1980)

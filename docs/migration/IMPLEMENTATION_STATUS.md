@@ -167,7 +167,7 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
 - [x] HTC convection \(h\) versus velocity plot, medium field, and sweep heading use Flow velocity for gas, mixture, and liquid
-- [x] HTC Fluidized bed tab shows \(U_{mf}\), \(U_t\) and the allowed flow-velocity range before Calculate, and charts \(h\) against velocity, bed void fraction and bath temperature; Molerus \(L\) follows the printed root
+- [x] HTC Fluidized bed tab shows \(U_{mf}\), \(U_t\) and the allowed flow-velocity range before Calculate, and charts \(h\) with bed void fraction against velocity, and \(h\) against bath temperature; Molerus \(L\) follows the printed root
 - [x] HTC autoselected temperatures are integers in the selected K or °C unit
 - [x] HTC regime windows are a table; ranked correlations collapse after Auto or the selected comparison keys; \(T_\mathrm{sat}\) uses a subscript
 - [x] HTC regime hint, windows, CHF and MHF sit in one results table after Calculate, not on the form

@@ -226,4 +226,5 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.IloejePlummerRohsenow1975:                   {'index': 204, 'name': 'Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow', 'year': '1975'},
     RefKey.KalininBerlinKostiouk1987:                   {'index': 205, 'name': 'Kalinin, Berlin & Kostiouk — transition boiling heat transfer', 'year': '1987'},
     RefKey.Zakharchenko2014:                            {'index': 206, 'name': 'Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014', 'year': '2014'},
+    RefKey.PriceFletcher1980:                           {'index': 207, 'name': 'Price & Fletcher — surface HTC during quenching of steel plates (1980)', 'year': '1980'},
 }

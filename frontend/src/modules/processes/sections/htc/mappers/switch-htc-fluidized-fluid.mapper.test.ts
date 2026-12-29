@@ -15,11 +15,11 @@ describe('htc › switch-fluidized-fluid', () => {
     expect(liquid.values.T_fluid_K).toBeNull();
     expect(liquid.values.T_surface_K).toBeNull();
     expect(liquid.values.P_Pa).toBeNull();
-    expect(liquid.values.w_m_s).toBe(HTC_UI.fluidizedLiquidVelocity_m_s);
+    expect(liquid.values.w_m_s).toBeNull();
     expect(liquid.geometry).toBe('fluidized_bed');
     const gas = switchHtcFluidizedFluid(liquid, 'named');
     expect(gas.fluidizedFluid).toBe('named');
     expect(gas.fluid).toBe(HTC_UI.fluidizedNamedFluid);
-    expect(gas.values.w_m_s).toBe(HTC_UI.fluidizedVelocity_m_s);
+    expect(gas.values.w_m_s).toBeNull();
   });
 });

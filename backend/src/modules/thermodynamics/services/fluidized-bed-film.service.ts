@@ -3,6 +3,7 @@ import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.c
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { CompoundSolidBounds, CompoundSolidDensity } from '../../../common/thermal/utils/compound-data';
 import { MOLTEN_SALT_FLUIDIZED } from '../constants/molten-salt-fluidized.constants';
+import { CorrelationName } from '../enums/correlation-name.enum';
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { FluidizedBedInputDto } from '../dto/dimensionless/fluidized-bed-input.dto';
@@ -12,6 +13,8 @@ import { FluidizedBedParticleProps } from '../types/fluidized-bed-particle-props
 import { FluidizedBedProps } from '../types/fluidized-bed-props.type';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
 import { SolidPropertyService } from './solid-property.service';
+import { FluidizedBedCorrelations } from '../utils/fluidized-bed-correlations';
+import { FluidizedBedOptimum } from '../utils/fluidized-bed-optimum';
 import { NamedFluidResolve } from '../utils/named-fluid-resolve';
 import { VdiM5Fluidization } from '../utils/vdi-m5-fluidization';
 import { VdiM5GasFluidizedNusselt } from '../utils/vdi-m5-gas-fluidized-nusselt';
@@ -24,10 +27,12 @@ export class FluidizedBedFilmService {
     private readonly solidProps: SolidPropertyService,
   ) {}
 
-  /** Velocity range in which the bed is fluidized. The flow velocity is not used. */
+  /** Fluidized velocity range and the velocity of the highest wall h. The flow velocity is not used. */
   limits(dto: DimensionlessInputDto): FluidizedBedLimitsDto {
-    const { U_mf_m_s, U_t_m_s } = this.base(dto);
-    return { U_mf_m_s, U_t_m_s };
+    const base = this.base(dto);
+    const { U_mf_m_s, U_t_m_s } = base;
+    const U_hmax_m_s = this.optimumVelocity(base, dto.preferredCorrelation);
+    return { U_mf_m_s, U_t_m_s, ...(U_hmax_m_s !== undefined ? { U_hmax_m_s } : {}) };
   }
 
   resolve(dto: DimensionlessInputDto): FluidizedBedProps {
@@ -43,6 +48,15 @@ export class FluidizedBedFilmService {
     }
     this.assertFluidized(U, base);
     return { ...base, U_m_s: U, voidage: this.voidage(U, base) };
+  }
+
+  /** The preferred correlation decides, or Auto when it gives no value for this bed. */
+  private optimumVelocity(base: FluidizedBedBase, preferred?: CorrelationName): number | undefined {
+    const auto = base.liquid ? CorrelationName.VdiM5LiquidFluidized : CorrelationName.MolerusFluidized;
+    const velocity = (correlation: CorrelationName) =>
+      FluidizedBedOptimum.velocity(base.U_mf_m_s, base.U_t_m_s, (U) =>
+        FluidizedBedCorrelations.nusselt(correlation, { ...base, U_m_s: U, voidage: this.voidage(U, base) }));
+    return (preferred ? velocity(preferred) : undefined) ?? velocity(auto);
   }
 
   private base(dto: DimensionlessInputDto): FluidizedBedBase {

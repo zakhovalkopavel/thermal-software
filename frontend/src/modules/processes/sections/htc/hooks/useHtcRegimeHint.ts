@@ -34,7 +34,8 @@ function mapHintInput(
   geometry: FlowGeometryInfo | undefined,
   enabled: boolean,
 ): HintRequest {
-  if (!enabled || !geometry || draft.values.T_surface_K === null) return { kind: 'none' };
+  // A fluidized bed has one regime, and its velocity is unknown until its limits are.
+  if (!enabled || !geometry || draft.fluidMode === 'fluidized' || draft.values.T_surface_K === null) return { kind: 'none' };
   try {
     if (draft.fluidMode === 'solution') {
       return { kind: 'solution', input: toSolutionHtcRequest(draft, geometry) };

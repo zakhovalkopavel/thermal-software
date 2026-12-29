@@ -8,7 +8,7 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `LeidenfrostInputDto` / `LeidenfrostResultDto` | `POST /thermodynamics/leidenfrost`; optional `method` forces one model |
 | `FlowBoilingInputDto` | Nested `flowBoiling` on `DimensionlessInputDto` |
 | `FluidizedBedInputDto` | Nested `fluidizedBed` on `DimensionlessInputDto`; optional `particleCompoundId`; `U_mf_m_s` optional; optional `C_A` |
-| `FluidizedBedLimitsDto` | `POST /thermodynamics/fluidized-bed/limits`: \(U_{mf}\) and \(U_t\) |
+| `FluidizedBedLimitsDto` | `POST /thermodynamics/fluidized-bed/limits`: \(U_{mf}\), \(U_t\) and the velocity of the highest wall \(h\) |
 | `FluidizedBedResultDto` | Nested `fluidizedBed` on `DimensionlessResultDto`: limits, voidage, regime, wall and particle \(h\) |
 | `FilmBoilingInputDto.sigma` | Berenson plate surface tension |
 | `CondensationFilmInputDto` `G_kg_m2s`, `x`, `Pc_Pa` | In-tube condensation |

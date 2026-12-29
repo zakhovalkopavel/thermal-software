@@ -36,14 +36,14 @@ describe('htc › switch-fluid-mode', () => {
     expect(mixture.values.T_fluid_K).toBe(HTC_UI.solutionBath_K);
   });
 
-  it('opens the fluidized-bed tab with air, a fluidizing velocity and quartz', () => {
+  it('opens the fluidized-bed tab with air, no chosen velocity and quartz', () => {
     const draft = switchHtcFluidMode(HTC_DEFAULTS.draft, 'fluidized');
     expect(draft.fluidMode).toBe('fluidized');
     expect(draft.fluidizedFluid).toBe('named');
     expect(draft.fluid).toBe(HTC_UI.fluidizedNamedFluid);
     expect(draft.geometry).toBe('fluidized_bed');
     expect(draft.dims.a).toBe(HTC_UI.fluidizedParticleDiameter_m);
-    expect(draft.values.w_m_s).toBe(HTC_UI.fluidizedVelocity_m_s);
+    expect(draft.values.w_m_s).toBeNull();
     expect(draft.particleCompound?.id).toBe(HTC_PARTICLE_MATERIALS.defaultId);
   });
 
@@ -56,7 +56,7 @@ describe('htc › switch-fluid-mode', () => {
     expect(draft.fluidMode).toBe('fluidized');
     expect(draft.fluidizedFluid).toBe('liquid');
     expect(draft.liquidCompound?.id).toBe('water');
-    expect(draft.values.w_m_s).toBe(HTC_UI.fluidizedLiquidVelocity_m_s);
+    expect(draft.values.w_m_s).toBeNull();
   });
 
   it('returns from the fluidized-bed tab to the pipe default', () => {
@@ -64,6 +64,7 @@ describe('htc › switch-fluid-mode', () => {
     const named = switchHtcFluidMode(bed, 'named');
     expect(named.fluidMode).toBe('named');
     expect(named.geometry).toBe('pipe_circular');
+    expect(named.values.w_m_s).toBe(HTC_DEFAULTS.draft.values.w_m_s);
   });
 
   it('still sends a solution onto the vertical plate at bath conditions', () => {
