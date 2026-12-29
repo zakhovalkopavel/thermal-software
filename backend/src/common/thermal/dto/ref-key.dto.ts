@@ -212,4 +212,7 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.AhmadMeyerHartwigMudawar2024]:                { index: 199, name: 'Ahmad, Meyer, Hartwig & Mudawar — cryogen minimum heat flux (2024)', year: '2024' },
   [RefKey.DarrDongGlikinHartwigChung2019]:              { index: 200, name: 'Darr, Dong, Glikin, Hartwig & Chung — LN2 rewet correlations (2019)', year: '2019' },
   [RefKey.BaumeisterSimon1973]:                         { index: 201, name: 'Baumeister & Simon — Leidenfrost temperature (1973)', year: '1973' },
+  [RefKey.PetersonBajorek2002]:                         { index: 202, name: 'Peterson & Bajorek — minimum film boiling on vertical cylinders', year: '2002' },
+  [RefKey.GroeneveldStewart1982]:                       { index: 203, name: 'Groeneveld & Stewart — minimum film boiling temperature of water', year: '1982' },
+  [RefKey.IloejePlummerRohsenow1975]:                   { index: 204, name: 'Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow', year: '1975' },
 };

@@ -199,6 +199,7 @@ named `CorrelationName` keys is listed in §5.2 or §5.1.
 | Leidenfrost \(0.127\) | `Berenson1961` | present, p. 356 eq. (40). Not implemented and not a chosen model. Film \(0.425\) is printed in RohsenowHartnettCho1998 (15.162) |
 | Leidenfrost, default | Baumeister, Simon 1973 | original absent. SI form printed in Bernardin, Mudawar 1999, p. 894 eq. (1) |
 | Leidenfrost, cryogens at rest | Kalinin 1975 | original absent. Printed in Ahmad et al. 2024, p. 4 Table 1 |
+| Cryogen MHF point, saturated pool boiling | Ahmad 2024 eqs. (3)–(8) | present. Usable for He, H₂, N₂, Ar. Gate row stays Kalinin until coded |
 | Leidenfrost, cryogens in pipe flow | De Salve, Panella 1982 | original absent. Reprinted in the Darr et al. review; check against its data still open |
 | Leidenfrost, subcooled water quench | Carbajo 1985 | present, pp. 42–45 eqs. (55)–(66). Surface factor is not predictable; no oil data |
 | Kutateladze \(7\cdot 10^{-4}\) | `Kutateladze1952` | absent |

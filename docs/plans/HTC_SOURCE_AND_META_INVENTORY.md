@@ -177,6 +177,7 @@ comparison dumps, not the dataset source.
 - `Теплообмен при кипении (Толубинский 1980).pdf`
 - `Тепломассообмен и волны (Кутателадзе, Накоряков 1984).djvu`
 - `Основы теплопередачи (Михеев, Михеева 1977).pdf`
+- `Development of new universal correlations for minimum heat flux point (Ahmad, Mayer, Hartwig, Mudawar 2024).pdf` (`AhmadMeyerHartwigMudawar2024`; cryogen \(T_{\min}\) and \(q_{\min}\))
 
 ### 5.2 Handbook pool `tmp/sources/thermal-exchange/heat-transfer-handbooks/`
 

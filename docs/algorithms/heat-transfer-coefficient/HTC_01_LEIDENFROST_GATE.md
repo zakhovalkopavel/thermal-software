@@ -2,7 +2,7 @@
 
 > **Role:** Chooses the model for \(T_{\text{Leidenfrost}}\) from the liquid, its flow, and its subcooling. Parent: [HTC_01_CRITICAL_FLUX.md §4](HTC_01_CRITICAL_FLUX.md).
 >
-> **Status:** implemented 2026-12-28 in `LeidenfrostGateService`. The HTC regime hint calls that gate. Film-boiling \(\Delta T\) below \(120\,\text{K}\) still attaches the Incropera water warning.
+> **Status:** `LeidenfrostGateService` applies the rows below. The HTC regime hint calls that service. `POST /thermodynamics/leidenfrost` returns the gate value, or one forced method when `method` is set. Film-boiling \(\Delta T\) below \(120\,\text{K}\) still attaches the Incropera water warning.
 
 ## 1. Sources
 
@@ -16,7 +16,9 @@ The sources below are registered in `references.json`.
 | Ahmad 2024 | Ahmad, Meyer, Hartwig, Mudawar, *Int. J. Heat Mass Transfer* 234, 126099 (2024) |
 | Carbajo 1985 | Carbajo, *Nuclear Engineering and Design* 84, 21–52 (1985). Original available |
 | Pron'ko 1978 | Pron'ko, Bulanova, *J. Engineering Physics* 34(5), 534–538 (1978) |
-| Iloeje 1972, 1973 | Iloeje, Plummer, Rohsenow, Griffith, MIT reports on film-boiling collapse in N₂ (1972) and water (1973) |
+| Iloeje 1972, 1975 | Iloeje, Plummer, Rohsenow, Griffith. N₂ tube report (1972). Water journal paper, *J. Heat Transfer* 97, 166–172 (1975) |
+| Peterson–Bajorek 2002 | Peterson, Bajorek, ICONE10-22520. Water vertical cylinders |
+| Groeneveld–Stewart 1982 | Groeneveld, Stewart, 7th Int. Heat Transfer Conf. Equation from Carbajo 1985, p. 41 |
 | Simencio Otero 2018 | Simencio Otero, Viscaino, Xu, Gu, Totten, Canale, *Materials Performance and Characterization* (2018). Vegetable and petroleum oils |
 | Simêncio 2016 | Simêncio, Simencio Otero, Canale, Totten, *La Metallurgia Italiana* 3 (2016). Soybean, palm and petroleum oils |
 | Kanamori 2020 | Kanamori, Ju, *Materials Transactions* 61(5), 884–892 (2020). Steel disk in quenching oil |
@@ -26,19 +28,23 @@ The sources below are registered in `references.json`.
 
 ## 2. Fluids each model was tested on
 
-All models listed in the Darr review.
+Models listed in the Darr review, plus the Ahmad 2024 cryogen correlations.
 
 | Model | Tested fluids and conditions | Result | Gate use |
 |---|---|---|---|
-| Baumeister–Simon 1973 | Liquid metals, cryogens, hydrocarbons, water (original abstract). Acetone, benzene, water, FC-72 droplets on polished aluminium (Bernardin 1999, Table 6) | Within 4, 4, 14 and 12 K. Cryogens at rest, clean surface: 25 % (Ahmad 2024) | **Default** |
+| Baumeister–Simon 1973 | Liquid metals, cryogens, hydrocarbons, water (original abstract). Acetone, benzene, water, FC-72 droplets on polished aluminium (Bernardin 1999, Table 6) | Within 4, 4, 14 and 12 K. Cryogens at rest, clean surface: 25 % (Ahmad 2024) | Last row for a pure liquid that left the rows above |
 | Kalinin 1975 | He, H₂, N₂, Ar at rest (Ahmad 2024) | Best earlier model on clean surfaces: 14 %. Poor on coated or oxidized surfaces: 61 % | **Cryogens at rest** |
+| Ahmad 2024 eqs. (3)–(8) | Saturated pool boiling of He, H₂, N₂, Ar on flat plates, clean and treated surfaces | \(T_{\min}\) MAE 9.05 % clean, 7.7 % treated. \(q''_{\min}\) MAE 21.5 % clean, 25.22 % treated | **Cryogenic liquids**. Gate row stays Kalinin. A forced call evaluates these formulas |
 | De Salve–Panella 1982 | Water reflooding a 10 mm tube (original); N₂ in pipe flow (Darr review) | N₂: 19 % of \(\Delta T\), best earlier model over the full flow range | **Cryogens in pipe flow** |
-| Carbajo 1985 | Saturated: water, ethanol, acetone, benzene, CCl₄ (Table 4). Subcooled: water on copper, chromium-plated copper, stainless steel and Zircaloy (Figs. 17, 18; Table 7) | Table 4: within 7 K. The general form excludes cryogens and liquid metals (p. 43). No oil data | **Subcooled water quench** |
-| Berenson 1961 | *n*-Pentane, CCl₄, horizontal plate, 1 atm | Normal fluids 14 %; N₂ 41 %; He 698 % (Cai 2020) | Cross-check only |
-| Henry 1974 | Water, *n*-pentane, ethanol, Freon-11, sodium, potassium; saturated and subcooled (Darr review, p. 9) | Normal fluids 20 %; cryogens 208 % (Cai 2020) | None |
+| Carbajo 1985 | Saturated: water, ethanol, acetone, benzene, CCl₄ (Table 4). Subcooled: water on copper, chromium-plated copper, stainless steel and Zircaloy (Figs. 17, 18; Table 7) | Table 4: within 7 K. The general form excludes cryogens and liquid metals (p. 43). No oil data | Subcooled water immersion inside 50 K on stainless steel, 80 K on copper, and below 1.5 MPa |
+| Berenson 1961 | *n*-Pentane, CCl₄, horizontal plate, 1 atm. Property model for other pure liquids | Normal fluids 14 %; N₂ 41 %; He 698 % (Cai 2020). Too high above 0.4 MPa for water and 0.2 MPa for ethanol (Carbajo 1985, p. 35) | Saturated pool at or below those pressures, when Henry wall properties are missing |
+| Henry 1974 | Water, *n*-pentane, ethanol, Freon-11, sodium, potassium; saturated and subcooled (Darr review, p. 9) | Normal fluids 20 %; cryogens 208 % (Cai 2020). Too high at high pressure; weak subcooling effect (Carbajo 1985, pp. 35–39) | Pool boiling of those fluids at or below the Berenson pressure limits, when wall \(k\), \(\rho\), \(c_p\) are known |
 | Spiegler 1963 | Water, alcohols, refrigerants, hydrocarbons, CCl₄, FC-72, N₂, He at rest (Cai 2020) | Normal fluids 8 %; N₂ 7 %; He 23 %. Ignores pressure and wall | Cross-check only |
 | Lienhard 1976 | Same data as Spiegler | Normal fluids 13 %; cryogens 14 % | Cross-check only |
-| Iloeje 1975 | Water, high pressure and mass flux, 12.5 mm Inconel tube | N₂ pipe: 345 % | None |
+| Iloeje 1975 | Water, 1000 psia, vertical Inconel tube, quality 0.3–1.0. Fit at \(40\,000\)–\(50\,000\) and \(100\,000\,\mathrm{lbm}/(\mathrm{hr}\cdot\mathrm{ft}^2)\) | Scale on the tube raised the measured values. N₂ pipe: 345 % | Water forced vertical flow inside that pressure and mass-flux range |
+| Groeneveld–Stewart 1982 | Water. Carbajo recommends eqs. (46)–(47) for water | At 1 atm and \(x=0\) the printed value is \(289^\circ\mathrm{C}\), high against other data (Carbajo 1985, p. 41) | Water above 0.4 MPa and below \(P_c\) |
+| Peterson–Bajorek 2002 | Water vertical cylinders, 0.101–3.0 MPa, subcooling to \(34^\circ\mathrm{C}\). 316 stainless steel, 1018 carbon steel, Zircaloy-4 | Bias 1.1 K with roughness, −0.5 K without | Water vertical cylinder inside that pressure and subcooling range |
+| Dhir 1979 | Water, spheres, subcooling | Check only | None |
 | Simon–Simoneau 1968 | N₂, vertical flow in a heated tube. Followed the heating path, not quenching | N₂ pipe: 53 % | None |
 | Bernardin–Mudawar 2002 | Water on aluminium, nickel, silver; FC-72 on aluminium | Within a few degrees; acetone 42 K low. Needs surface cavity data | None |
 | Schroeder-Richter–Bartsch 1990 | Benzene, water, FC-72 droplets on aluminium | 5, 51 and 26 K high. N₂ pipe: 25 % | None |
@@ -47,24 +53,31 @@ All models listed in the Darr review.
 
 ## 3. Gate
 
-Apply the first row that matches.
+Apply the first row whose fluid and printed boundary contain the case. A case outside that boundary continues to the next row. Missing inputs of the selected row give no value and do not fall through.
 
-| # | Condition | Model | Outside tested fluids |
+| # | Fluid and boundary | Model | Outside the boundary |
 |---|---|---|---|
 | 1 | A measured cooling curve exists for this liquid | Read film collapse from the curve | — |
 | 2 | Oil, polymer or other mixture, no curve | **No value**, message "measured curve required". Vegetable oils degrade instead of boiling (Simencio Otero 2018), so they have no \(T_{\text{sat}}\) for the formulas | — |
 | 3 | Salt solution, no curve | **No value**; no model above was tested on one. Additives raise the temperature (Carbajo 1985, p. 35) | — |
-| 4 | Cryogen in pipe flow, \(G > 0\) | De Salve–Panella is held; the row returns no value | The formula is coded for the later Figure 5 check |
-| 5 | Cryogen at rest | Kalinin 1975 | Warn for all except He, H₂, N₂, Ar, and for coated or oxidized walls |
-| 6 | Water below \(T_{\text{sat}}\), immersion quench | Carbajo: eq. (65) for stainless steel, eq. (66) for Zircaloy, eq. (55) for other walls when the caller supplies \(\gamma\) | Warn above 50 K subcooling on stainless steel, 80 K on copper, and at 1.5 MPa or more. For copper, warn that the data needed \(\gamma = 15\) to \(26\). Missing \(\gamma\) returns no value |
-| 7 | Any other pure liquid, including saturated water | Baumeister–Simon | Warn unless water, acetone, benzene or FC-72 |
+| 4 | Water droplet | Printed spheroid temperature \(440\,\mathrm{K}\). Subcooling does not change a single-droplet Leidenfrost temperature | Immersion rows do not apply |
+| 5 | Cryogen in pipe flow, \(G > 0\) | De Salve–Panella is held; the row returns no value | The formula is coded for the later Figure 5 check |
+| 6 | Cryogen at rest | Kalinin 1975 | Warn for all except He, H₂, N₂, Ar, and for coated or oxidized walls. Ahmad 2024 is the recommended saturated-pool cryogen model after the wall check in §4 |
+| 7 | Water, forced vertical tube flow, \(X_E \ge 0\), pressure within 2 % of the 1000 psia data, \(40\,000 \le G \le 100\,000\,\mathrm{lbm}/(\mathrm{hr}\cdot\mathrm{ft}^2)\) | Iloeje 1975 eq. (6) | Leave this row. Pool flow at rest is outside the mass-flux range |
+| 8 | Water, vertical cylinder, \(0.101\)–\(3.0\,\mathrm{MPa}\), subcooling \(0\)–\(34\,\mathrm{K}\) | Peterson–Bajorek eqs. (6) or (8) | Leave this row |
+| 9 | Water, \(P > 0.4\,\mathrm{MPa}\) and \(P < P_c\) | Groeneveld–Stewart, Carbajo eqs. (46)–(47). Positive quality is taken as zero. Omitted quality uses \(x = -c_p\Delta T_{\mathrm{sub}}/h_{fg}\) | Leave this row. At 1 atm the printed \(289^\circ\mathrm{C}\) is high against other data |
+| 10 | Subcooled water immersion, \(P < 1.5\,\mathrm{MPa}\), subcooling \(\le 50\,\mathrm{K}\) on stainless steel or \(\le 80\,\mathrm{K}\) on copper | Carbajo eq. (55) when wall \(k\), \(\rho\), \(c_p\) and \(\gamma\) are known. The HTC calculator supplies \(\gamma = 1\) when the caller omits it | Leave this row when the subcooling or pressure is outside the printed water data. For copper, warn that the data needed \(\gamma = 15\) to \(26\). Direct gate calls with missing \(\gamma\) return no value |
+| 11 | Water, *n*-pentane, ethanol or Freon-11 pool, at or below \(0.4\,\mathrm{MPa}\) for water and \(0.2\,\mathrm{MPa}\) for ethanol, wall \(k\), \(\rho\), \(c_p\) known | Henry | Leave this row above those pressures |
+| 12 | Saturated pool of a pure liquid, Henry wall properties missing. Water at or below \(0.4\,\mathrm{MPa}\). Ethanol at or below \(0.2\,\mathrm{MPa}\) | Berenson eq. (40) | Leave this row above those two pressure limits |
+| 13 | Any other pure liquid, including a water case that left the rows above | Baumeister–Simon | Warn unless water, acetone, benzene or FC-72. An alloy without a supplied atomic weight returns no value |
 
 Rules for every row:
 
 - Return the model name and any warning with the value. Every formula result is an estimate: roughness and contamination alone moved water on aluminium from 171 to 280 °C (Bernardin 1999, Table 4).
 - Warn above \(p/p_c = 0.16\). Except for helium, Ahmad 2024 found no cryogen data above it, and the critical-temperature models hold only well below \(p_c\) (Cai 2020).
 - Cryogens are a named list (He, H₂, Ne, N₂, Ar, O₂, CH₄), not a temperature threshold.
-- Missing inputs give no value. Do not fall through to another model.
+- A wall without a printed Carbajo subcooling bound uses the stainless-steel bound of \(50\,\mathrm{K}\).
+- Water-only rows 7–10 return no value for another liquid. They do not run outside their fluid.
 
 Row 1 follows the oil rule in [QUENCH_ENGINE.md](../../plans/QUENCH_ENGINE.md). 24 curves for mineral, soybean and sunflower oil are stored in `shared/processed/heat-treatment/cooling-curves/`. Each curve now has a film-collapse temperature or a recorded absence of a film minimum in `quenchant-model-parameters/brito_film_collapse.json`. A peak below \(1\,\mathrm{K/s}\) is treated as logger noise. A peak below half the main peak is not taken as the film-stage peak.
 
@@ -106,7 +119,28 @@ $$T_L = T_f + \frac{0.844\,T_c\left\{1-\exp\left(-0.016\left[\dfrac{(\rho_s/A_t)
 
 $$T_L = T_{\text{sat}} + (T_c - T_{\text{sat}})\left[0.16 + 2.4\left(\frac{(k\rho c_p)_f}{(k\rho c_p)_w}\right)^{1/4}\right]$$
 
-The Darr review prints a different Kalinin form, from 1969. Ahmad 2024 (p. 19, Table 7) refits the 1975 form to 9 % on the same data. It is not chosen: most of that data is on copper, and it rises steeply for stainless steel.
+The Darr review prints a different Kalinin form, from 1969. Ahmad 2024 also prints new cryogen correlations, eqs. (3)–(8) below. Those correlations can be used for cryogenic liquids: saturated pool boiling of He, H₂, N₂ and Ar. The gate row for a cryogen at rest remains Kalinin 1975. A forced `ahmad-2024` call evaluates eqs. (3)–(8).
+
+### Ahmad 2024, cryogenic liquids
+*[AhmadMeyerHartwigMudawar2024, pp. 19, 21–22, eqs. (3)–(8)]*
+
+Saturated pool boiling of He, H₂, N₂ and Ar. Properties of the liquid, vapour and wall are taken at \(T_{\mathrm{sat}}\). \(\delta\) is coating thickness in m, \(k_c\) coating conductivity, \(\theta\) inclination in degrees.
+
+$$T_{\min} = T_{\mathrm{sat}} + (T_c - T_{\mathrm{sat}})\left[-9.1 + 12\left(\frac{(k\rho c_p)_f}{(k\rho c_p)_w}\right)^{0.025}\right] S_T$$
+
+Clean surface: \(S_T = 1\). Oxidized surface: \(S_T = 2.3\). Coated surface:
+
+$$S_T = \frac{(\delta - 1.2999\cdot 10^{-6})^{0.042}}{(0.06\,k_c)^{0.247}(\theta + 0.2)^{0.012}}$$
+
+The coated form needs \(\delta > 1.30\,\mu\mathrm{m}\).
+
+$$q''_{\min} = 0.043\left[\frac{c_{p,g} k_g^2}{\mu_g}\rho_g g(\rho_f - \rho_g)\right]^{0.567}\left[-0.107 + 0.38\,(\Delta T_{\min})^{0.39}\right]^{3.094} S_q$$
+
+\(\Delta T_{\min}\) is the clean-surface superheat from the \(T_{\min}\) equation with \(S_T = 1\). Clean surface: \(S_q = 1\). Oxidized surface: \(S_q = 2.18\). Coated surface:
+
+$$S_q = \frac{(\delta - 1.28\cdot 10^{-6})^{0.1}}{(0.132\,k_c)^{0.43}(\theta + 0.05)^{0.07}}$$
+
+The fit is mostly copper and liquid helium. On the default `aisi_304` wall the \(T_{\min}\) form can exceed \(T_c\) for N₂ and H₂. Keep Kalinin as the gate row until that wall check is repeated with sourced properties. No O₂ or CH₄ points were in the fit. Except for helium, the paper found no cryogen data above \(p/p_c = 0.16\).
 
 ### De Salve–Panella
 *[Darr review, p. 19, Table 1]*
@@ -124,12 +158,13 @@ $$\Delta T_{\text{iso}} = \frac{T_c - T_{\text{sat}}}{271.4\sqrt{\mu_f}}\ \text{
 
 $$a = \frac{4180}{c_{p,f}}\,\frac{h_{fg}}{h_f}\left\{\beta\,\frac{h_{fg}}{c_{p,w}\,\Delta T_{\text{iso}}}\right\}^{0.1}$$
 
-Shortcuts for water below 1.5 MPa:
+Printed shortcuts for water below 1.5 MPa, kept as checks and not used by the gate:
 
 $$\Delta T_{\text{MFB}} = 6.8\,\Delta T_{\text{sub}} + 130\ \text{(stainless steel)}, \qquad \Delta T_{\text{MFB}} = 7.5\,\Delta T_{\text{sub}} + 140\ \text{(Zircaloy)}$$
 
-- \(\gamma\) is the surface factor: 1 for smooth, fully wetted walls, 1–10 recommended, more for rough walls. It cannot be predicted. Fitted values run from 1 to 52 (Table 6).
-- Use \(G = 0\) up to 2 kg/(m²·s), and \(G = 400\) above 400.
+- The gate evaluates eq. (55) for stainless steel and Zircaloy as well. Eqs. (65) and (66) stay printed checks.
+- \(\gamma\) is the surface factor: 1 for smooth, fully wetted walls, 1–10 recommended, more for rough walls. It cannot be predicted. Fitted values run from 1 to 52 (Table 6). The HTC calculator defaults \(\gamma\) to 1.
+- Use \(G = 0\) up to 2 kg/(m²·s), and \(G = 400\) above 400. When the caller omits \(G\), the HTC path uses \(G = \rho_f w\) from the bath density and the flow velocity.
 - Valid for flat or large-diameter bodies. The result is the **surface** temperature.
 - \(h_f\) depends on the enthalpy zero point, so \(a\) is safe only for water with the usual 0 °C reference.
 - Check: \(\Delta T_{\text{iso}}\) for water, ethanol and benzene comes out at 60, 70 and 71 K, against 60, 69.7 and 70 K printed. For N₂ the general form gives over 1000 K, which confirms the exclusion.
@@ -145,18 +180,23 @@ Carbajo's reprint of Baumeister–Simon (p. 37, eq. 23) has the exponent \(1/3\)
 | Berenson | Too high above 0.4 MPa for water and 0.2 MPa for ethanol | Carbajo 1985, p. 35 |
 | Berenson | N₂ in an Inconel tube: within 6 % of the measured superheat, which did not depend on mass flux. This contradicts the Darr review | Iloeje 1972 |
 | Henry | Too high at high pressure; far too weak a subcooling effect | Carbajo 1985, pp. 35–39 |
-| Iloeje | Fitted to water at 6.9 MPa on a tube with scale, which the authors say raised the values | Iloeje 1973 |
+| Iloeje | Fitted to water at 6.9 MPa on a tube with scale, which the authors say raised the values | Iloeje 1975, eqs. (5)–(6) |
 | Spiegler | Too high near 1 atm. Falls below saturation above 11 MPa for water | Carbajo 1985, p. 37 |
 | Lienhard | Higher than Spiegler; also too high for water near 1 atm | Carbajo 1985, p. 37 |
-| Groeneveld–Stewart 1982 | Recommended for water under pressure. Not in the Darr review and not in the gate | Carbajo 1985, p. 41 |
-| Subcooling | No effect on single water droplets at 10, 40 and 80 K subcooling. The strong effect in Carbajo applies to immersion only, so gate row 6 must not be used for droplets | Bernardin 1999; Carbajo 1985, p. 35 |
+| Groeneveld–Stewart 1982 | Recommended for water under pressure. Gate row 9 above 0.4 MPa | Carbajo 1985, p. 41 |
+| Peterson–Bajorek 2002 | Water vertical-cylinder correlation. Gate row 8 inside 0.101–3.0 MPa and 34 K subcooling | ICONE10-22520, p. 7 |
+| Berenson and Henry | Pool models inside the Carbajo pressure limits. Gate rows 11 and 12 | Berenson 1961; Carbajo 1985, p. 35 |
+| Subcooling | No effect on single water droplets at 10, 40 and 80 K subcooling. The strong effect in Carbajo applies to immersion only, so gate row 10 must not be used for droplets | Bernardin 1999; Carbajo 1985, p. 35 |
 
 ## 6. Decisions and remaining checks
 
-- **Pressurised water:** no Groeneveld–Stewart gate row. Saturated water stays Baumeister–Simon, with a warning above \(p/p_c=0.16\). Subcooled immersion stays Carbajo, with a warning at 1.5 MPa or more.
+- **Gate rows:** §3 is the rule. A case outside a method’s fluid or printed boundary leaves that row. `POST /thermodynamics/leidenfrost` with `method` evaluates that method even outside the gate order and warns.
+- **Pressurised water:** Groeneveld–Stewart is gate row 9 above 0.4 MPa. Formulas: [HTC_01_MINIMUM_FILM_CHECKS.md](HTC_01_MINIMUM_FILM_CHECKS.md).
+- **Carbajo subcooling:** stainless steel leaves row 10 above 50 K. Copper leaves row 10 above 80 K. The next matching row is then used. The default HTC wall `aisi_304` takes poly \(\lambda\) and table \(\rho\), \(c_p\) from `aisi-304`. A one-point density stays constant. A table temperature outside the knot range clamps to that range.
 - **Alloy atomic weight:** Baumeister–Simon uses \(A_t\) for a pure element or a caller-supplied value. An alloy without a supplied \(A_t\) returns no value.
 - **Mikheev Fig. 4-21 and Tolubinsky Fig. 126:** not digitised. Water has no Mikheev table value.
-- **De Salve–Panella:** still held until Figure 5 is reproduced. Gate row 4 returns no value.
-- **Carbajo:** a cold bath lies outside the stainless-steel data. The shortcut still returns a value and warns above 50 K subcooling.
+- **De Salve–Panella:** still held until Figure 5 is reproduced. Gate row 5 returns no value.
 - **Oils:** the 24 curves have been read. A short film stage at 1 Hz can be missed, and those curves report no film stage.
-- **FC-72:** `perfluorohexane` has no sourced liquid surface tension, so Baumeister–Simon returns no value for that liquid.
+- **FC-72:** `perfluorohexane` has no sourced liquid surface tension. A saturated pool case selects Berenson, which also needs that surface tension, so the row returns no value.
+- **Ahmad 2024:** eqs. (3)–(8) are coded. The gate still returns Kalinin for a cryogen at rest. A forced `ahmad-2024` call returns \(T_{\min}\) and \(q''_{\min}\) for He, H₂, N₂ and Ar.
+- **Cross-checks:** Spiegler, Lienhard 1976 and Dhir stay off the gate. A forced call evaluates them.

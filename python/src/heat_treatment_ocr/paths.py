@@ -95,6 +95,9 @@ OCR_JOB_REL: dict[str, str] = {
     "ramilison-lienhard-1987": "thermal-exchange/boiling/OCR/ramilison-lienhard-1987",
     "kalinin-berlin-kostiouk-1987": "thermal-exchange/boiling/OCR/kalinin-berlin-kostiouk-1987",
     "jordan-1969": "thermal-exchange/boiling/OCR/jordan-1969",
+    "peterson-bajorek-2002": "thermal-exchange/boiling/OCR/peterson-bajorek-2002",
+    "iloeje-plummer-rohsenow-1975": "thermal-exchange/boiling/OCR/iloeje-plummer-rohsenow-1975",
+    "ahmad-meyer-hartwig-mudawar-2024": "thermal-exchange/boiling/OCR/ahmad-meyer-hartwig-mudawar-2024",
 }
 
 

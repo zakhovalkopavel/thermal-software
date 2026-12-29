@@ -4,6 +4,7 @@ import { TransportService } from '../../../../src/modules/thermodynamics/service
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
 import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { leidenfrostGate } from '../leidenfrost-gate.factory';
 import { LeidenfrostContact } from '../../../../src/modules/thermodynamics/enums/leidenfrost-contact.enum';
 import { LeidenfrostLiquidKind } from '../../../../src/modules/thermodynamics/enums/leidenfrost-liquid-kind.enum';
 import { LeidenfrostModel } from '../../../../src/modules/thermodynamics/enums/leidenfrost-model.enum';
@@ -15,7 +16,7 @@ import { CoolingCurveFilmCollapse } from '../../../../src/modules/thermodynamics
 
 function gate(metals: MetalThermalService = new MetalThermalService()): LeidenfrostGateService {
   const props = new CompoundFluidPropsService(new GasPropertiesService(), new TransportService());
-  return new LeidenfrostGateService(new LeidenfrostPropsService(props, metals));
+  return leidenfrostGate(props, metals);
 }
 
 describe('LeidenfrostGateService', () => {
@@ -59,21 +60,26 @@ describe('LeidenfrostGateService', () => {
       T_fluid_K: 353.15,
       P_Pa: 101325,
       wallClass: LeidenfrostWallClass.Stainless,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
     });
     expect(immersion.model).toBe(LeidenfrostModel.Carbajo);
     expect(immersion.temperature_K).not.toBe(440);
   });
 
-  it('uses the Carbajo Zircaloy shortcut for subcooled immersion', () => {
+  it('uses Carbajo eq. (55) for subcooled Zircaloy immersion', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 353.15,
       T_sat_K: 373.15,
       P_Pa: 101325,
       wallClass: LeidenfrostWallClass.Zircaloy,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
     });
     expect(result.model).toBe(LeidenfrostModel.Carbajo);
-    expect(result.temperature_K).toBeCloseTo(373.15 + 7.5 * 20 + 140, 6);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+    expect(result.temperature_K).not.toBeCloseTo(373.15 + 7.5 * 20 + 140, 6);
   });
 
   it('returns no Carbajo value for copper until gamma is supplied', () => {
@@ -100,26 +106,67 @@ describe('LeidenfrostGateService', () => {
     expect(result.reason).toMatch(/not in the stored dataset/);
   });
 
-  it('uses the Carbajo stainless shortcut for subcooled immersion', () => {
+  it('uses Carbajo eq. (55) for subcooled stainless immersion', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 353.15,
       T_sat_K: 373.15,
       P_Pa: 101325,
       wallClass: LeidenfrostWallClass.Stainless,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
     });
     expect(result.model).toBe(LeidenfrostModel.Carbajo);
-    expect(result.temperature_K).toBeCloseTo(373.15 + 6.8 * 20 + 130, 6);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+    expect(result.temperature_K).not.toBeCloseTo(373.15 + 6.8 * 20 + 130, 6);
   });
 
-  it('returns no Baumeister value for saturated water without wall properties', () => {
+  it('raises the Carbajo temperature when flow velocity supplies mass flux', () => {
+    const still = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
+      w_m_s: 0,
+    });
+    const flowing = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
+      w_m_s: 5,
+    });
+    expect(still.temperature_K).toBeGreaterThan(373.15);
+    expect(flowing.temperature_K).toBeGreaterThan(still.temperature_K!);
+  });
+
+  it('resolves aisi_304 wall properties for Carbajo eq. (55)', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 293.15,
+      T_sat_K: 373.15,
+      T_surface_K: 313.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aisi_304',
+      surfaceFactorGamma: 1,
+      w_m_s: 5,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Henry);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+  });
+
+  it('uses Berenson for saturated water when wall properties are missing', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 373.15,
       P_Pa: 101325,
     });
-    expect(result.temperature_K).toBeUndefined();
-    expect(result.reason).toMatch(/Wall properties/);
+    expect(result.model).toBe(LeidenfrostModel.Berenson);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
   it('returns no value for FC-72 when surface tension is unsourced', () => {
@@ -146,7 +193,7 @@ describe('LeidenfrostGateService', () => {
     expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
-  it('warns outside the Carbajo stainless pressure and subcooling limits', () => {
+  it('leaves Carbajo above 0.4 MPa and uses Groeneveld–Stewart', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 303.15,
@@ -156,8 +203,8 @@ describe('LeidenfrostGateService', () => {
       wallCompoundId: 'aluminum',
       surfaceFactorGamma: 1,
     });
-    expect(result.warnings.join(' ')).toMatch(/1.5 MPa/);
-    expect(result.warnings.join(' ')).toMatch(/50 K/);
+    expect(result.model).toBe(LeidenfrostModel.GroeneveldStewart);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
   it('warns when Kalinin is used on an untested cryogen', () => {
@@ -173,50 +220,64 @@ describe('LeidenfrostGateService', () => {
     expect(result.warnings.join(' ')).toMatch(/coated/);
   });
 
-  it('returns no Baumeister value for an alloy whose metals table supplies wall properties', () => {
-    const metals = {
-      lambda: () => 16,
-      density: () => 8000,
-      specificHeat: () => 500,
-    } as unknown as MetalThermalService;
-    const result = gate(metals).evaluate({
-      compoundId: 'water',
-      T_fluid_K: 373.15,
-      T_surface_K: 400,
-      P_Pa: 101325,
-      wallCompoundId: 'aisi_304',
-    });
-    expect(result.temperature_K).toBeUndefined();
-    expect(result.reason).toMatch(/atomic weight/);
-  });
-
-  it('returns no Baumeister value for aisi_304 when wall density and heat capacity are unsourced', () => {
+  it('uses Henry for saturated water when wall properties are known', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 373.15,
       T_surface_K: 400,
-      P_Pa: 101325,
-      wallCompoundId: 'aisi_304',
-    });
-    expect(result.temperature_K).toBeUndefined();
-    expect(result.reason).toMatch(/Wall properties/);
-  });
-
-  it('returns a Baumeister temperature for saturated water on aluminium', () => {
-    const result = gate().evaluate({
-      compoundId: 'water',
-      T_fluid_K: 373.15,
       P_Pa: 101325,
       wallCompoundId: 'aluminum',
     });
-    expect(result.model).toBe(LeidenfrostModel.BaumeisterSimon);
-    expect(result.temperature_K).toBeGreaterThan(380);
+    expect(result.model).toBe(LeidenfrostModel.Henry);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
-  it('returns no Baumeister value for an alloy wall without a supplied atomic weight', () => {
+  it('leaves Carbajo when stainless subcooling exceeds 50 K', () => {
     const result = gate().evaluate({
       compoundId: 'water',
-      T_fluid_K: 373.15,
+      T_fluid_K: 293.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallClass: LeidenfrostWallClass.Stainless,
+      wallCompoundId: 'aluminum',
+      surfaceFactorGamma: 1,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Henry);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+  });
+
+  it('returns a forced Berenson temperature outside the gate order', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 293.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      wallCompoundId: 'aluminum',
+      method: LeidenfrostModel.Berenson,
+    });
+    expect(result.model).toBe(LeidenfrostModel.Berenson);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+    expect(result.warnings.join(' ')).toMatch(/forced method/);
+  });
+
+  it('uses Peterson–Bajorek for a water vertical cylinder inside the printed range', () => {
+    const result = gate().evaluate({
+      compoundId: 'water',
+      T_fluid_K: 353.15,
+      T_sat_K: 373.15,
+      P_Pa: 101325,
+      geometry: FlowGeometry.VERTICAL_CYLINDER,
+      wallCompoundId: 'aluminum',
+    });
+    expect(result.model).toBe(LeidenfrostModel.PetersonBajorek);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
+  });
+
+  it('returns no Baumeister value for acetone on an alloy without a supplied atomic weight', () => {
+    const result = gate().evaluate({
+      compoundId: 'acetone',
+      T_fluid_K: 300,
+      T_sat_K: 329.15,
       P_Pa: 101325,
       wallCompoundId: 'aisi_304',
       wallLambda_W_mK: 16,

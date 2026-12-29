@@ -196,6 +196,30 @@ _JOBS: tuple[OcrJob, ...] = (
         ),
         "Film boiling equations, minimum heat flux, nomenclature (not all 74 pp)",
     ),
+    _job(
+        "peterson-bajorek-2002",
+        "PetersonBajorek2002",
+        "Experimental Investigation of Minimum Film Boiling Temperature for Vertical "
+        "Cylinders at Elevated Pressure (Peterson, Bajorek 2002).pdf",
+        _range(1, 10),
+        "Berenson, Henry and Peterson–Bajorek T_min equations (all 10 pp)",
+    ),
+    _job(
+        "iloeje-plummer-rohsenow-1975",
+        "IloejePlummerRohsenow1975",
+        "An Investigation of the Collapse and Surface Rewet in Film Boiling in Forced "
+        "Vertical Flow (Iloeje, Plummer, Rohsenow 1975).pdf",
+        _range(1, 7),
+        "Forced-flow ΔT_min correlation, eqs. (5)–(6) (all 7 pp)",
+    ),
+    _job(
+        "ahmad-meyer-hartwig-mudawar-2024",
+        "AhmadMeyerHartwigMudawar2024",
+        "Development of new universal correlations for minimum heat flux point "
+        "(Ahmad, Mayer, Hartwig, Mudawar 2024).pdf",
+        _range(1, 25),
+        "Cryogen T_min and q_min, eqs. (3)–(8); usable for He, H₂, N₂, Ar (all 25 pp)",
+    ),
 )
 
 BOILING_OCR_JOBS: dict[str, OcrJob] = {job.job_id: job for job in _JOBS}

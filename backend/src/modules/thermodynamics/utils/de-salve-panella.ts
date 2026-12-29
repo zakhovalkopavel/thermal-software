@@ -3,7 +3,7 @@ import { LEIDENFROST } from '../constants/leidenfrost.constants';
 
 /**
  * De Salve–Panella form reprinted by the Darr review.
- * The pipe-flow gate row does not call this until Figure 5 is reproduced.
+ * The pipe-flow gate row stays held. A forced method call evaluates this form.
  */
 export class DeSalvePanella {
   static temperatureK(input: {

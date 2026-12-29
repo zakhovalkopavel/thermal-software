@@ -214,3 +214,6 @@ class RefKey(str, Enum):
     AhmadMeyerHartwigMudawar2024                = 'AhmadMeyerHartwigMudawar2024'  # [199] Ahmad, Meyer, Hartwig & Mudawar — cryogen minimum heat flux (2024) (2024)
     DarrDongGlikinHartwigChung2019              = 'DarrDongGlikinHartwigChung2019'  # [200] Darr, Dong, Glikin, Hartwig & Chung — LN2 rewet correlations (2019) (2019)
     BaumeisterSimon1973                         = 'BaumeisterSimon1973'  # [201] Baumeister & Simon — Leidenfrost temperature (1973) (1973)
+    PetersonBajorek2002                         = 'PetersonBajorek2002'  # [202] Peterson & Bajorek — minimum film boiling on vertical cylinders (2002)
+    GroeneveldStewart1982                       = 'GroeneveldStewart1982'  # [203] Groeneveld & Stewart — minimum film boiling temperature of water (1982)
+    IloejePlummerRohsenow1975                   = 'IloejePlummerRohsenow1975'  # [204] Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow (1975)

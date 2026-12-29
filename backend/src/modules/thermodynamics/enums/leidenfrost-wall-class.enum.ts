@@ -1,4 +1,4 @@
-/** Wall class for Carbajo stainless-steel and Zircaloy shortcuts. */
+/** Wall class for Carbajo stainless-steel, Zircaloy and copper warnings. */
 export enum LeidenfrostWallClass {
   Stainless = 'stainless',
   Zircaloy = 'zircaloy',

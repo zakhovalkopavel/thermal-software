@@ -29,7 +29,9 @@ export class LeidenfrostIdentity {
     if (request.wallClass) return request.wallClass;
     const id = (request.wallCompoundId ?? '').toLowerCase();
     if (id.includes('zircaloy')) return LeidenfrostWallClass.Zircaloy;
-    if (id.includes('stainless') || id === 'aisi_304') return LeidenfrostWallClass.Stainless;
+    if (id.includes('stainless') || (LEIDENFROST.stainlessWallIds as readonly string[]).includes(id)) {
+      return LeidenfrostWallClass.Stainless;
+    }
     if (id === 'copper') return LeidenfrostWallClass.Copper;
     return LeidenfrostWallClass.Other;
   }
@@ -37,6 +39,31 @@ export class LeidenfrostIdentity {
   static isPipe(geometry: FlowGeometry | undefined): boolean {
     return geometry === FlowGeometry.PIPE_CIRCULAR
       || geometry === FlowGeometry.FLOW_BOILING_IN_TUBE
-      || geometry === FlowGeometry.PIPE_ANNULUS;
+      || geometry === FlowGeometry.PIPE_ANNULUS
+      || geometry === FlowGeometry.MIXED_PIPE_VERTICAL;
+  }
+
+  static isVerticalCylinder(geometry: FlowGeometry | undefined): boolean {
+    return geometry === FlowGeometry.VERTICAL_CYLINDER;
+  }
+
+  static fluidKey(compoundId: string | undefined): string {
+    return (compoundId ?? '').toLowerCase();
+  }
+
+  static isHenryFluid(compoundId: string | undefined): boolean {
+    return (LEIDENFROST.henryFluidIds as readonly string[]).includes(
+      LeidenfrostIdentity.fluidKey(compoundId),
+    );
+  }
+
+  static isAhmadFluid(compoundId: string | undefined): boolean {
+    return (LEIDENFROST.ahmadFluidIds as readonly string[]).includes(
+      LeidenfrostIdentity.fluidKey(compoundId),
+    );
+  }
+
+  static isWater(compoundId: string | undefined): boolean {
+    return LeidenfrostIdentity.fluidKey(compoundId) === 'water';
   }
 }

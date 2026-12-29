@@ -132,6 +132,8 @@ describe('Leidenfrost formulas', () => {
       .toBe(LeidenfrostWallClass.Zircaloy);
     expect(LeidenfrostIdentity.wallClass({ T_fluid_K: 300, P_Pa: 101325, wallCompoundId: 'aisi_304' }))
       .toBe(LeidenfrostWallClass.Stainless);
+    expect(LeidenfrostIdentity.wallClass({ T_fluid_K: 300, P_Pa: 101325, wallCompoundId: 'aisi-304' }))
+      .toBe(LeidenfrostWallClass.Stainless);
     expect(LeidenfrostIdentity.wallClass({ T_fluid_K: 300, P_Pa: 101325, wallCompoundId: 'copper' }))
       .toBe(LeidenfrostWallClass.Copper);
     expect(LeidenfrostIdentity.wallClass({ T_fluid_K: 300, P_Pa: 101325, wallCompoundId: 'aluminum' }))

@@ -409,4 +409,10 @@ export enum RefKey {
   DarrDongGlikinHartwigChung2019 = 'DarrDongGlikinHartwigChung2019',
   /** [201] Baumeister & Simon — Leidenfrost temperature (1973) (1973) */
   BaumeisterSimon1973 = 'BaumeisterSimon1973',
+  /** [202] Peterson & Bajorek — minimum film boiling on vertical cylinders (2002) */
+  PetersonBajorek2002 = 'PetersonBajorek2002',
+  /** [203] Groeneveld & Stewart — minimum film boiling temperature of water (1982) */
+  GroeneveldStewart1982 = 'GroeneveldStewart1982',
+  /** [204] Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow (1975) */
+  IloejePlummerRohsenow1975 = 'IloejePlummerRohsenow1975',
 }

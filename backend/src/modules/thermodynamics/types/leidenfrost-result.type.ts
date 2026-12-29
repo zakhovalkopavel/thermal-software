@@ -7,4 +7,5 @@ export type LeidenfrostResult = {
   warnings: string[];
   reason?: string;
   noFilmStage?: boolean;
+  q_min_W_m2?: number;
 };

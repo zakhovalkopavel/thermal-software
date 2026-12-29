@@ -14,6 +14,51 @@ for a named liquid, or says that no value is available.
 The HTC regime hint now calls the gate. The Incropera marker
 \(\Delta T_{e,D} \approx 120\,\text{K}\) stays a water film-boiling warning.
 
+## Gate now
+
+`LeidenfrostGateService` takes the first row whose fluid and printed boundary
+contain the case. A case outside that boundary continues. Missing inputs of
+the selected row return no value. A request `method` skips the row order.
+Row limits are in [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) §3.
+
+```mermaid
+flowchart TD
+  start([Leidenfrost request]) --> forced{"method set?"}
+  forced -->|Yes| one["Evaluate that method. Warn if outside the printed boundary"]
+  forced -->|No| curve{"Cooling curve named?"}
+  curve -->|Yes| measured["Read film collapse from the curve"]
+  curve -->|No| mix{"Oil, polymer or mixture?"}
+  mix -->|Yes| noMix["No value: measured curve required"]
+  mix -->|No| salt{"Salt solution?"}
+  salt -->|Yes| noSalt["No value: no salt model"]
+  salt -->|No| drop{"Water droplet?"}
+  drop -->|Yes| droplet["440 K"]
+  drop -->|No| pipe{"Cryogen pipe flow and G > 0?"}
+  pipe -->|Yes| held["No value: De Salve-Panella held"]
+  pipe -->|No| cryo{"Cryogen?"}
+  cryo -->|Yes| kalinin["Kalinin 1975"]
+  cryo -->|No| tsat{"Tsat known?"}
+  tsat -->|No| baum0["Baumeister-Simon"]
+  tsat -->|Yes| iloeje{"Water tube, within 2% of 1000 psia, G in 40000-100000 lb/hr ft2?"}
+  iloeje -->|Yes| iloejeM["Iloeje eq. (6)"]
+  iloeje -->|No| peterson{"Water vertical cylinder, 0.101-3.0 MPa, subcooling 0-34 K?"}
+  peterson -->|Yes| petersonM["Peterson-Bajorek"]
+  peterson -->|No| gro{"Water, P > 0.4 MPa and P < Pc?"}
+  gro -->|Yes| groM["Groeneveld-Stewart"]
+  gro -->|No| carbajo{"Subcooled water immersion, P < 1.5 MPa, subcooling within the wall bound?"}
+  carbajo -->|Yes| carbajoM["Carbajo eq. (55)"]
+  carbajo -->|No| henry{"Water, pentane, ethanol or Freon-11, pressure limit, wall k rho cp known?"}
+  henry -->|Yes| henryM["Henry"]
+  henry -->|No| berenson{"Saturated pool within the Berenson pressure limits?"}
+  berenson -->|Yes| berensonM["Berenson eq. (40)"]
+  berenson -->|No| baum["Baumeister-Simon"]
+```
+
+Carbajo subcooling stops at 50 K on stainless steel and 80 K on copper. A wall
+without a printed Carbajo bound uses 50 K. Henry and Berenson stay at or below
+0.4 MPa for water and 0.2 MPa for ethanol. Ahmad 2024, Spiegler, Lienhard 1976
+and Dhir stay off this order and run when `method` names them.
+
 ## 2. Decisions this plan keeps
 
 | Topic | Decision |
@@ -33,7 +78,7 @@ The HTC regime hint now calls the gate. The Incropera marker
 Review decisions (2026-12-28):
 
 - Pressurised water does not get a Groeneveld–Stewart gate row. The seven rows stay. The original 1983 paper is not in the source pool. The reprint ignores the wall, prints 289 °C at 0.101 MPa and \(x=0\), and Carbajo says that value may be high because of flow. Quality \(x\) is not an HTC input. Saturated water stays Baumeister–Simon, with a warning above \(p/p_c=0.16\). Subcooled immersion stays Carbajo, with a warning at 1.5 MPa or more. Groeneveld–Stewart stays a later check.
-- Baumeister–Simon uses \(A_t\) only for a pure element, or for a caller-supplied atomic weight. No alloy rule is invented. An alloy without a supplied \(A_t\) returns no value. Carbajo stainless-steel and Zircaloy shortcuts do not need \(A_t\).
+- Baumeister–Simon uses \(A_t\) only for a pure element, or for a caller-supplied atomic weight. No alloy rule is invented. An alloy without a supplied \(A_t\) returns no value. Carbajo eq. (55) does not need \(A_t\).
 - Mikheev Fig. 4-21 and Tolubinsky Fig. 126 stay undigitised. Water has no Mikheev table value. Digitising those plots is a later figure-read set.
 
 ## 3. What can be stored as data
@@ -75,7 +120,7 @@ Digitising, if done later, stays a separate figure-read set: Yao Figs. 3–5, Sa
 |---|---|
 | `LeidenfrostGateService` | Apply the first matching gate row. Return the temperature, the model name, and any warning. Missing wall properties, contact data required by the chosen row, or a curve give no value |
 | Baumeister–Simon | Bernardin 1999 eq. (1). Unit test: acetone, benzene, water, FC-72 against Table 6, with sourced properties |
-| Carbajo | Eqs. (55)–(66) for immersion in subcooled water. Stainless steel eq. (65) and Zircaloy eq. (66) below 1.5 MPa. Warn outside the printed subcooling and pressure limits |
+| Carbajo | Eq. (55) for immersion in subcooled water, including stainless steel and Zircaloy. Eqs. (65) and (66) stay printed checks. Warn outside the printed subcooling and pressure limits |
 | Kalinin 1975 | Cryogens at rest. Warn for a wall outside He, H₂, N₂, Ar and for a coated wall |
 | De Salve–Panella | Cryogens in pipe flow. Do not use it until the Darr Figure 5 check is repeated. Hold \(G\) at the Iloeje limit only if that check shows the cause |
 | Curve reader | For a named oil curve, return the surface or stored temperature at the cooling-rate minimum, with probe, bath, and position |

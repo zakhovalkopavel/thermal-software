@@ -4,7 +4,7 @@
 > - **First Critical Heat Flux (CHF):** Nucleate-to-film boiling transition.
 > - **Second Critical Heat Flux (MHF / Leidenfrost Point):** Film-to-nucleate re-wetting transition.
 
-**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Kutateladze1979`, `RohsenowHartnettCho1998`
+**Refs** ([REFERENCES](../../REFERENCES.md)): `Incropera2011`, `Kutateladze1979`, `RohsenowHartnettCho1998`, `AhmadMeyerHartwigMudawar2024`
 
 **API:** `POST /thermodynamics/chf`. Water auto-fills saturation properties. The stored dataset value \(k=0.14\) is unchanged; this endpoint uses Lienhard–Dhir.
 
@@ -136,6 +136,13 @@ Incropera attributes the stability form to Zuber and the constant \(C = 0.09\) t
 
 $$q''_{\min} = 0.09 \cdot \rho_v h_{fg} \left[ \frac{g\sigma(\rho_l - \rho_v)}{(\rho_l + \rho_v)^2} \right]^{1/4}$$
 
+### Minimum heat flux, cryogenic liquids — Ahmad
+*[AhmadMeyerHartwigMudawar2024, p. 22, eq. (6)]*
+
+Saturated pool boiling of He, H₂, N₂ and Ar. Use this form for those cryogenic liquids. The CHF endpoint still returns the Berenson form above. The full \(T_{\min}\) and surface multipliers are in [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md).
+
+$$q''_{\min} = 0.043\left[\frac{c_{p,g} k_g^2}{\mu_g}\rho_g g(\rho_f - \rho_g)\right]^{0.567}\left[-0.107 + 0.38\,(\Delta T_{\min})^{0.39}\right]^{3.094} S_q$$
+
 ### Leidenfrost excess temperature, water at 1 atm
 *[Incropera2011, p. 659]*
 
@@ -152,11 +159,12 @@ Film boiling occupies excess temperatures beyond the Leidenfrost point ([Incrope
 
 ### Leidenfrost model by liquid
 
-The model is chosen by the gate in [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md), which also lists the fluids each model was tested on. In short: Baumeister–Simon by default, Kalinin for cryogens at rest, Carbajo for quenching in subcooled water, and measured cooling curves for oils. Cryogen pipe flow returns no value until the De Salve–Panella Figure 5 check is repeated.
+The model is chosen by the gate in [HTC_01_LEIDENFROST_GATE.md](HTC_01_LEIDENFROST_GATE.md), which lists the fluids and printed boundaries of each method. A case outside a boundary leaves that row. Measured cooling curves come first. Oils without a curve return no value. Cryogens at rest use Kalinin. Water uses Iloeje, Peterson–Bajorek, Groeneveld–Stewart, Carbajo, Henry or Berenson only inside the boundary printed for that method. Other pure liquids use Baumeister–Simon. Ahmad 2024 eqs. (3)–(8) can be used for cryogenic liquids in saturated pool boiling. Cryogen pipe flow returns no value until the De Salve–Panella Figure 5 check is repeated.
 
 The Incropera marker \(\Delta T_{e,D} \approx 120\,\text{K}\) remains a film-boiling warning for water.
-The HTC calculator hint calls the gate. Missing wall properties, a missing oil
-curve, or a salt solution leave nucleate versus film unnamed.
+The HTC calculator hint calls the gate. `POST /thermodynamics/leidenfrost`
+returns that gate value, or one forced method. Missing wall properties, a
+missing oil curve, or a salt solution leave nucleate versus film unnamed.
 
 ---
 
@@ -166,3 +174,4 @@ curve, or a salt solution leave nucleate versus film unnamed.
 
 - [107] `Incropera2011`
 - [93] `Kutateladze1979`
+- [199] `AhmadMeyerHartwigMudawar2024`

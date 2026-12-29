@@ -1,5 +1,6 @@
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
+import { LEIDENFROST } from '../constants/leidenfrost.constants';
 import { LeidenfrostContact } from '../enums/leidenfrost-contact.enum';
 import { LeidenfrostRequest } from '../types/leidenfrost-request.type';
 import { HtcBoilingTemperature } from './htc-boiling-temperature';
@@ -21,6 +22,7 @@ export class LeidenfrostRequestFromDto {
       P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
       geometry: dto.geometry,
       massFlux_kg_m2s: surface?.massFlux_kg_m2s ?? dto.flowBoiling?.G_kg_m2s,
+      w_m_s: dto.w_m_s,
       wallClass: surface?.wallClass,
       wallCompoundId,
       wallAtomicWeight: surface?.wallAtomicWeight,
@@ -28,8 +30,15 @@ export class LeidenfrostRequestFromDto {
       wallRho_kg_m3: dto.poolBoiling?.wallRho_kg_m3,
       wallCp_J_kgK: dto.poolBoiling?.wallCp_J_kgK,
       wallCoated: surface?.wallCoated,
-      surfaceFactorGamma: surface?.surfaceFactorGamma,
+      surfaceFactorGamma: surface?.surfaceFactorGamma ?? LEIDENFROST.carbajoSmoothGamma,
       T_surface_K: dto.T_surface_K,
+      quality: surface?.quality,
+      surfaceRoughness_um: surface?.surfaceRoughness_um,
+      method: surface?.leidenfrostMethod,
+      wallOxidized: surface?.wallOxidized,
+      coatingThickness_m: surface?.coatingThickness_m,
+      coatingLambda_W_mK: surface?.coatingLambda_W_mK,
+      inclination_deg: surface?.inclination_deg,
     };
     if (!request.wallClass) request.wallClass = LeidenfrostIdentity.wallClass(request);
     return request;
