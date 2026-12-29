@@ -19,6 +19,7 @@ import { FluidizedBedInputDto } from './fluidized-bed-input.dto';
 import { FlowBoilingInputDto } from './flow-boiling-input.dto';
 import { HtcSurfaceInputDto } from './htc-surface-input.dto';
 import { GasRadiationInputDto } from './gas-radiation-input.dto';
+import { KobaskoHintInputDto } from './kobasko-hint-input.dto';
 import { TransferSide } from '../../enums/transfer-side.enum';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
@@ -240,6 +241,13 @@ export class DimensionlessInputDto {
   @ApiPropertyOptional({ type: HtcSurfaceInputDto, description: 'Surface material or scalar emissivity.' })
   @IsOptional() @ValidateNested() @Type(() => HtcSurfaceInputDto)
   surface?: HtcSurfaceInputDto;
+
+  @ApiPropertyOptional({
+    type: KobaskoHintInputDto,
+    description: 'Optional Kobasko inputs for the nucleate window: T_o, part radius, and object geometry for α_conv.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => KobaskoHintInputDto)
+  kobasko?: KobaskoHintInputDto;
 
   @ApiPropertyOptional({
     type: GasRadiationInputDto,

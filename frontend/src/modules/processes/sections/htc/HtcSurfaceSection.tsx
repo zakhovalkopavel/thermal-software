@@ -4,31 +4,48 @@ import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { useMetalList, useRefractoryProducts } from '../../../materials';
 import { BODY_SHAPES } from './constants/body-shapes.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
-import { HTC_REGIME } from './constants/htc-regime.constants';
+import { HTC_UI } from './constants/htc-ui.constants';
+import { htcDenseRefractories } from './mappers/htc-dense-refractories.mapper';
+import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
+import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import type { FlowGeometryInfo } from './types/flow-geometry-info.type';
 import type { HtcDraft } from './types/htc-draft.type';
+import type { HtcUnits } from './types/htc-units.type';
 import type { PoolBoilingKey } from './types/pool-boiling-key.type';
+import { htcTemperatureToKelvin } from './mappers/htc-temperature-to-kelvin.mapper';
+import { kelvinToHtcTemperature } from './mappers/kelvin-to-htc-temperature.mapper';
 
 export function HtcSurfaceSection({
   draft,
   geometry,
+  units,
   onDraft,
 }: {
   draft: HtcDraft;
   geometry: FlowGeometryInfo | undefined;
+  units: HtcUnits;
   onDraft: (next: HtcDraft) => void;
 }) {
   const metals = useMetalList();
   const refractories = useRefractoryProducts();
-  const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
-  const pool = draft.geometry === HTC_REGIME.nucleateGeometry;
-  const film = (HTC_REGIME.filmGeometries as readonly string[]).includes(draft.geometry);
+  const gas = htcUsesNamedGas(draft) || draft.fluidMode === 'mixture';
+  const liquid = htcUsesLiquid(draft);
+  const pool = draft.regime === 'nucleate' && draft.fluidMode !== 'solution';
+  const film = draft.regime === 'film';
   const roughDim = Boolean(geometry?.optionalDims?.includes('e') || geometry?.requiredDims.includes('e'));
-  const showMaterial = gas || film;
+  const showMaterial = gas || film || liquid || pool;
+  const showCarbajoGamma = liquid || pool || film;
   const showPoolRoughness = pool;
   const showEnclosure = gas && draft.transferSide === 'external';
   if (!showMaterial && !showPoolRoughness && !roughDim && !showEnclosure) return null;
   const metalChoices = (metals.data ?? []).filter((item) => item.emissivityRange_K);
+  const refractoryChoices = htcDenseRefractories(refractories.data ?? []);
+  const selectedSurface =
+    draft.surfaceMaterialKind && draft.surfaceMaterial ? `${draft.surfaceMaterialKind}:${draft.surfaceMaterial}` : '';
+  const surfaceListed =
+    selectedSurface === ''
+    || metalChoices.some((item) => `metal:${item.materialId}` === selectedSurface)
+    || refractoryChoices.some((item) => `refractory:${item.materialId}` === selectedSurface);
   const shape = BODY_SHAPES.find((item) => item.value === draft.enclosureGeometry) ?? BODY_SHAPES[0];
   const setPool = (key: PoolBoilingKey, value: number | null) =>
     onDraft({ ...draft, poolBoiling: { ...draft.poolBoiling, [key]: value } });
@@ -43,7 +60,7 @@ export function HtcSurfaceSection({
             size="small"
             fullWidth
             label="Surface material"
-            value={draft.surfaceMaterialKind && draft.surfaceMaterial ? `${draft.surfaceMaterialKind}:${draft.surfaceMaterial}` : ''}
+            value={surfaceListed ? selectedSurface : ''}
             onChange={(event) => {
               const [kind, ...rest] = event.target.value.split(':');
               onDraft({
@@ -59,7 +76,7 @@ export function HtcSurfaceSection({
                 {item.name}
               </MenuItem>
             ))}
-            {(refractories.data ?? []).map((item) => (
+            {refractoryChoices.map((item) => (
               <MenuItem key={`refractory:${item.materialId}`} value={`refractory:${item.materialId}`}>
                 {item.name}
               </MenuItem>
@@ -72,6 +89,38 @@ export function HtcSurfaceSection({
             min={0}
             max={1}
             helperText="Optional scalar ε; omit to use the material at surface temperature"
+          />
+        </>
+      )}
+      {showCarbajoGamma && (
+        <NumberField
+          label="Carbajo surface factor γ"
+          value={draft.surfaceFactorGamma}
+          onChange={(surfaceFactorGamma) => onDraft({ ...draft, surfaceFactorGamma })}
+          min={HTC_UI.carbajoGammaMin}
+          helperText="1 for a smooth fully wetted wall; Carbajo recommends 1 to 10"
+        />
+      )}
+      {liquid && (
+        <>
+          <NumberField
+            label="Initial temperature Tₒ"
+            value={draft.T_initial_K === null ? null : kelvinToHtcTemperature(draft.T_initial_K, units.temperature)}
+            onChange={(value) => onDraft({
+              ...draft,
+              T_initial_K: value === null ? null : htcTemperatureToKelvin(value, units.temperature),
+            })}
+            min={units.temperature === 'C' ? undefined : 1}
+            unit={units.temperature === 'C' ? '°C' : 'K'}
+            helperText="Optional. Kobasko T_I uses this start temperature with part λ and R"
+          />
+          <NumberField
+            label="Part radius R"
+            value={draft.partRadius_m}
+            onChange={(partRadius_m) => onDraft({ ...draft, partRadius_m })}
+            min={0}
+            unit="m"
+            helperText="Optional. Cylinder and sphere use geometry a when this is empty"
           />
         </>
       )}

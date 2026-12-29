@@ -1,6 +1,7 @@
 import type { CompoundSelection } from '../../../../materials';
 import type { CondensationFilmKey } from './condensation-film-key.type';
 import type { FluidMode } from './fluid-mode.type';
+import type { FluidizedFluid } from './fluidized-fluid.type';
 import type { HtcFieldKey } from './htc-field-key.type';
 import type { HtcRegime } from './htc-regime.type';
 import type { FilmBoilingKey } from './film-boiling-key.type';
@@ -15,9 +16,15 @@ export type HtcDraft = {
   geometry: string;
   dims: Record<string, number | null>;
   fluidMode: FluidMode;
+  /** Gas or liquid inside the fluidized-bed tab. */
+  fluidizedFluid: FluidizedFluid;
   fluid: string;
   /** Catalogue compound for `fluidMode === 'liquid'`. */
   liquidCompound: Extract<CompoundSelection, { source: 'compound' }> | null;
+  /** Catalogue solid for `fluidMode === 'fluidized'`. Density, Cp and λ come from this record. */
+  particleCompound: Extract<CompoundSelection, { source: 'compound' }> | null;
+  /** True when the fluidized-bed particle is chosen from the solids catalogue, not a preset. */
+  particleOther: boolean;
   solutionSolute: string;
   solutionMassPercent: number | null;
   comparisonEnabled: boolean;
@@ -44,6 +51,12 @@ export type HtcDraft = {
   surfaceMaterial: string;
   surfaceMaterialKind: '' | 'metal' | 'refractory';
   emissivity: number | null;
+  /** Carbajo surface factor. 1 is the smooth fully wetted wall. */
+  surfaceFactorGamma: number | null;
+  /** Initial part temperature T_o [K] for Kobasko T_I. Empty leaves T_I unnamed. */
+  T_initial_K: number | null;
+  /** Part radius R [m] for Kobasko T_I. Cylinder and sphere default to geometry a. */
+  partRadius_m: number | null;
   enclosureGeometry: string;
   enclosureDims: Record<string, number | null>;
   enclosureVolume_m3: number | null;

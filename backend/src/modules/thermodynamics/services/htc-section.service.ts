@@ -4,6 +4,7 @@ import { DimensionlessResultDto } from '../dto/dimensionless/dimensionless-resul
 import { CorrelationName } from '../enums/correlation-name.enum';
 import { CorrelationAuto } from '../utils/correlation-auto';
 import { CorrelationNameAlias } from '../utils/correlation-name-alias';
+import { ObjectFormGeometry } from '../utils/object-form-geometry';
 import { TransferSideGeometry } from '../utils/transfer-side-geometry';
 import { DimensionlessCalculationService } from './dimensionless-calculation.service';
 import { HtcCorrelationRankService } from './htc-correlation-rank.service';
@@ -29,8 +30,11 @@ export class HtcSectionService {
 
   evaluate(dto: DimensionlessInputDto): DimensionlessResultDto {
     TransferSideGeometry.assertMatch(dto.geometry, dto.transferSide);
-    const wantsCompare = Boolean(dto.compareAll) || Boolean(dto.compareKeys && dto.compareKeys.length > 0);
-    const pack = wantsCompare ? this.compare.nusseltCompare(dto) : this.calc.nusselt(dto);
+    const origin = dto;
+    const wantsCompare = Boolean(origin.compareAll)
+      || Boolean(origin.compareKeys && origin.compareKeys.length > 0);
+    const pack = wantsCompare ? this.compare.nusseltCompare(origin) : this.calc.nusselt(origin);
+    dto = this.mappedForm(origin, pack.Re ?? 0, pack.Gr ?? 0);
     const autoKey = this.autoKey(dto, pack);
     const ranked = this.rank.rank(
       dto.geometry,
@@ -63,6 +67,16 @@ export class HtcSectionService {
       ...(split.meanBeamLength_m !== undefined ? { meanBeamLength_m: split.meanBeamLength_m } : {}),
       ...(split.radiationSkippedReason ? { radiationSkippedReason: split.radiationSkippedReason } : {}),
     };
+  }
+
+  private mappedForm(
+    dto: DimensionlessInputDto,
+    Re: number,
+    Gr: number,
+  ): DimensionlessInputDto {
+    const velocity = ObjectFormGeometry.fromVelocity(dto);
+    if (dto.forceRegime) return velocity;
+    return ObjectFormGeometry.fromBuoyancy(dto, Re, Gr);
   }
 
   private autoKey(dto: DimensionlessInputDto, pack: DimensionlessResultDto): CorrelationName | undefined {

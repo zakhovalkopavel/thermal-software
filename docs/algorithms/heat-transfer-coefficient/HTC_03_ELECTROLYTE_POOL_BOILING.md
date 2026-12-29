@@ -14,7 +14,7 @@ Default pool boiling stays Rohsenow. This file records the optional Jamialahmadi
 
 Pool boiling on a horizontal stainless cylinder. Salts: NaCl, \(\mathrm{Na}_2\mathrm{SO}_4\), \(\mathrm{KNO}_3\). Heat flux \(10\)–\(350\,\mathrm{kW/m}^2\). Absolute mean error of eq. (41) against their data: \(<8\,\%\). Heater-specific \(\alpha_0=5\,\mathrm{kW/m^2K}\).
 
-Solution `/htc` uses this method when the wall is above saturation, no printed Tolubinsky bubble row matches, and the salt and concentration sit in Table 1. Given wall-to-bulk \(\Delta T\), the implied heat flux \(q=\alpha\Delta T\) must also sit in the Table 1 window \(10\)–\(350\,\mathrm{kW/m}^2\).
+Solution `/htc` uses this method when the wall is above saturation, no printed Tolubinsky bubble row matches, and the salt and concentration sit in Table 1. Given wall-to-bulk \(\Delta T\), the implied heat flux \(q=\alpha\Delta T\) must also sit in the Table 1 window \(10\)–\(350\,\mathrm{kW/m}^2\). Outside that printed window, default pool boiling stays Rohsenow with solution saturation properties.
 
 ### Boiling temperature fit — Jamialahmadi, Helalizadeh, Müller-Steinhagen
 *[JamialahmadiHelalizadehMullerSteinhagen2004, p. 733, eq. 4]*

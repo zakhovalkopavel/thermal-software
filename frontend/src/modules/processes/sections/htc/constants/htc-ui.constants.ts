@@ -29,5 +29,17 @@ export const HTC_UI = {
   correlationTableMaxHeight: 360,
   /** Medium-agnostic velocity wording for gas, mixture, liquid, and solution. */
   flowVelocityLabel: 'Flow velocity',
+  /** Carbajo γ for a smooth fully wetted wall. */
+  carbajoSmoothGamma: 1,
+  carbajoGammaMin: 1,
   flowVelocityChartTitle: 'Heat-transfer coefficient vs flow velocity',
+  fluidizedParticleDiameter_m: 0.001,
+  /** Fluidized-bed particle diameter is stored in metres and shown in micrometres. */
+  micrometresPerMetre: 1_000_000,
+  /** Named gas on the fluidized-bed tab. */
+  fluidizedNamedFluid: 'air',
+  /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in air. */
+  fluidizedVelocity_m_s: 1.2,
+  /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in water. */
+  fluidizedLiquidVelocity_m_s: 0.05,
 } as const;

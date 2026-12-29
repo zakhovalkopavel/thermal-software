@@ -71,7 +71,7 @@ export class PoolBoilingRangeService {
 
   /**
    * Surface temperature at which Auto Rohsenow flux equals CHF.
-   * Developed nucleate boiling occupies \(T_\mathrm{sat}\) to this wall temperature.
+   * This CHF wall remains the heated-surface ceiling of the Rohsenow branch.
    */
   criticalSurfaceTemperatureK(dto: DimensionlessInputDto): number | undefined {
     const Tsat = HtcBoilingTemperature.of(dto) ?? dto.poolBoiling?.T_sat_K;

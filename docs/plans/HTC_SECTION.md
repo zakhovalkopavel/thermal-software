@@ -3,7 +3,8 @@
 Status: 🔵 planned · Formalizes the Processes **HTC** calculator from the
 2026-12-27 request. Implementation steps are in
 [`HTC_IMPROVEMENTS.md`](HTC_IMPROVEMENTS.md). Quench, heating of a body, and
-Kobasko nucleate-boiling duration stay outside this section. Algorithm formulas
+Kobasko nucleate-boiling duration stay outside this section. The hint uses
+Kobasko \(T_\mathrm{I}\) and \(T_\mathrm{II}\) for the nucleate window. Algorithm formulas
 stay in [`../algorithms/heat-transfer-coefficient/`](../algorithms/heat-transfer-coefficient/HTC_00_REGIMES_OVERVIEW.md).
 Live endpoints stay in [`../api/THERMODYNAMICS_API_SPEC.md`](../api/THERMODYNAMICS_API_SPEC.md)
 and [`../api/SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md).
@@ -38,12 +39,23 @@ temperature history, or quench stitching of boundary conditions.
 1. **Medium.** Named gas, gas mixture, liquid, or aqueous solution. Then medium
    temperature and flow velocity. A solution also takes salt and mass fraction.
    A radiating gas takes mole fractions of \(\mathrm{H_2O}\) and \(\mathrm{CO_2}\).
-2. **Geometry.** Shape from `geometry/list`, then dimensions. State whether heat
-   transfer is **internal** (pipe, duct, annulus) or **external** (plate,
-   cylinder or sphere in cross-flow, pool). Internal / external selects the
-   correlation family; it is not a second geometry name.
+2. **Geometry.** Object shape from `geometry/list` after internal or external,
+   then dimensions. Internal / external selects the correlation family; it is
+   not a second geometry name. The list names the object only: a vertical plate
+   is a vertical plate, and a vertical cylinder is a vertical cylinder.
+   Natural, forced, and mixed convection follow flow velocity and the
+   surface-temperature gates, including \(\mathrm{Gr}/\mathrm{Re}^2\).
+   Each form shows an isometric dimension sketch whose letters match the
+   dimension fields. Each letter uses the same colour as its face, radius, or
+   length. Rectangular faces are filled in that colour. Sketches hide the far
+   edges of a solid box. Particle diameter is drawn across one particle. An
+   angle is drawn between concentric inner and outer radii.
+   Pool, film, condensation, and flow-boiling keys stay off the form list.
+   Nucleate calculation uses `pool_boiling`.
 3. **Surface.** Material from the metals / refractory catalogue when a
-   correlation or radiation model needs emissivity. Roughness \(R_a\) or
+   correlation or radiation model needs emissivity. The list keeps metals with
+   published emissivity and bulk dense refractories. Lightweight brick, sand
+   and fibre mats stay off it. Roughness \(R_a\) or
    sand-grain \(e\) when the chosen correlation uses it (Gorenflo, Cooper,
    rough ducts). Omit unused surface fields.
 4. **Surface temperature.** Required for natural convection, boiling,
@@ -65,8 +77,10 @@ not auto-corrected.
 
 ## 4. Regime hint
 
-The form preselects the predicted regime. The user may still change it. The
-hint never invents a missing boiling point, CHF, or concentration threshold.
+The form preselects the predicted regime and keeps the object geometry.
+Nucleate calculation uses `pool_boiling`. The user may still change the
+regime. The hint never invents a missing boiling point, CHF, or concentration
+threshold.
 The hint table appears in the results after Calculate, not on the form.
 
 ### 4.1 Condensation
@@ -80,8 +94,8 @@ geometries already in the calculator.
 
 If the surface is below the boiling onset for that medium, or the fluid cannot
 boil under the stated conditions, the hint names convection. Velocity \(0\) is
-natural convection; otherwise forced or mixed, as the existing flow-mode helper
-already classifies.
+natural convection; otherwise forced or mixed from flow velocity, surface
+temperature, and \(\mathrm{Gr}/\mathrm{Re}^2\).
 
 ### 4.3 Boiling window for pure liquids and low-concentration solutions
 
@@ -93,9 +107,9 @@ pressure:
 
 | Surface state | Regime |
 |---|---|
-| \(T_s\) below boiling onset | convection |
-| from onset superheat while Auto nucleate flux stays at or below CHF | nucleate boiling |
-| Auto nucleate flux above CHF and \(T_s\) at or below Leidenfrost | unnamed; transition toward Leidenfrost |
+| \(T_s\) at or below Kobasko \(T_\mathrm{II}\) | convection |
+| from \(T_\mathrm{II}\) while Auto nucleate flux stays at or below CHF, and at or below \(T_\mathrm{I}\) when that start is known | nucleate boiling |
+| above the nucleate ceiling and \(T_s\) at or below Leidenfrost | unnamed; transition toward Leidenfrost |
 | above Leidenfrost | film boiling |
 
 The results show one table. The first rows are the probable regime,
@@ -103,10 +117,12 @@ The results show one table. The first rows are the probable regime,
 row. Later rows list notes, the surface-temperature windows, \(q_\mathrm{crit}\)
 and \(q_\mathrm{min}\). The probable-regime row and the predicted window row
 are coloured and semibold.
-Developed nucleate boiling runs from \(T_\mathrm{sat}\) to the wall
-temperature where Auto Rohsenow flux equals CHF. Transition runs from that
-CHF wall to Leidenfrost. Film boiling starts above Leidenfrost. Visible
-\(T_\mathrm{sat}\) uses a subscript.
+Developed nucleate boiling runs from Kobasko \(T_\mathrm{II}\) to
+\(T_\mathrm{I}\) when the initial temperature, part conductivity and radius
+are known, otherwise to the wall where Auto Rohsenow flux equals CHF.
+A solution uses the same Rohsenow CHF wall from solution saturation properties.
+Transition runs from that ceiling to Leidenfrost. Film boiling starts above
+Leidenfrost. Visible \(T_\mathrm{sat}\) uses a subscript.
 
 Leidenfrost is the film-collapse / MHF temperature, not the CHF temperature.
 CHF is the peak-flux point of the nucleate branch. The hint compares Auto

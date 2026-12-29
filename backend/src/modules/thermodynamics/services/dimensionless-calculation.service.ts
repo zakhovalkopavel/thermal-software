@@ -17,6 +17,7 @@ import { ReynoldsInputDto } from '../dto/dimensionless/reynolds-input.dto';
 import { PrandtlInputDto } from '../dto/dimensionless/prandtl-input.dto';
 import { FlatFluidInput } from '../types/flat-fluid-input.type';
 import { ResolvedFluidProps } from '../types/resolved-fluid-props.type';
+import { ObjectFormGeometry } from '../utils/object-form-geometry';
 
 /**
  * Orchestrates dimensionless and HTC API packs.
@@ -121,24 +122,24 @@ export class DimensionlessCalculationService {
   /** Rich pack for `POST /thermodynamics/dimensionless`. */
   nusselt(dto: DimensionlessInputDto): DimensionlessResultDto {
     if (dto.compareAll) return this.compare.nusseltCompare(dto);
-    const resolved = this.resolveDimensionlessProperties(dto);
-    const result = this.numbers.nusselt(dto, resolved);
-    const { Re, Pr, Gr, Ra } = resolved;
-    return this.poolRange.apply(dto, { Re, Pr, Gr, Ra, ...result });
+    const form = this.resolveForm(dto);
+    const result = this.numbers.nusselt(form.dto, form.resolved);
+    const { Re, Pr, Gr, Ra } = form.resolved;
+    return this.poolRange.apply(form.dto, { Re, Pr, Gr, Ra, ...result });
   }
 
   /** Tiny Nusselt: selected Nu and correlation. compareAll uses the compare provider. */
   nusseltTiny(dto: DimensionlessInputDto): NusseltTinyResultDto | DimensionlessResultDto {
     if (dto.compareAll) return this.compare.nusseltCompare(dto);
-    const resolved = this.resolveDimensionlessProperties(dto);
-    const result = this.numbers.nusselt(dto, resolved);
+    const form = this.resolveForm(dto);
+    const result = this.numbers.nusselt(form.dto, form.resolved);
     return { Nu: result.Nu, correlation: result.correlation };
   }
 
   /** Tiny HTC: convective coefficient only. */
   htc(dto: DimensionlessInputDto): HtcTinyResultDto {
-    const resolved = this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
-    const result = this.numbers.nusselt(dto, resolved);
+    const form = this.resolveForm(dto);
+    const result = this.numbers.nusselt(form.dto, form.resolved);
     if (result.h_W_m2K == null || !Number.isFinite(result.h_W_m2K)) {
       throw new BadRequestException('Heat transfer coefficient is not defined for this input');
     }
@@ -151,5 +152,22 @@ export class DimensionlessCalculationService {
 
   resolveDimensionlessProperties(dto: DimensionlessInputDto): ResolvedDimensionlessPropsDto {
     return this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
+  }
+
+  /** Object form mapped from velocity, then from Gr/Re² after the first resolve. */
+  private resolveForm(dto: DimensionlessInputDto): {
+    dto: DimensionlessInputDto;
+    resolved: ResolvedDimensionlessPropsDto;
+  } {
+    let form = ObjectFormGeometry.fromVelocity(dto);
+    let resolved = this.resolveDimensionlessProperties(form);
+    if (!dto.forceRegime) {
+      const refined = ObjectFormGeometry.fromBuoyancy(dto, resolved.Re, resolved.Gr);
+      if (refined.geometry !== form.geometry) {
+        form = refined;
+        resolved = this.resolveDimensionlessProperties(form);
+      }
+    }
+    return { dto: form, resolved };
   }
 }

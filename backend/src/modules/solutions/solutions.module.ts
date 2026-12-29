@@ -15,6 +15,8 @@ import { SolutionHtcService } from './services/solution-htc.service';
 import { SolutionMixturePropertyService } from './services/solution-mixture-property.service';
 import { SolutionElectrolyteBoilingService } from './services/solution-electrolyte-boiling.service';
 import { SolutionNucleateBoilingService } from './services/solution-nucleate-boiling.service';
+import { SolutionNucleateWindowService } from './services/solution-nucleate-window.service';
+import { SolutionPoolBoilingPropsService } from './services/solution-pool-boiling-props.service';
 import { SolutionPropertySweepService } from './services/solution-property-sweep.service';
 import { SolutionSaltCatalogService } from './services/solution-salt-catalog.service';
 
@@ -36,7 +38,9 @@ import { SolutionSaltCatalogService } from './services/solution-salt-catalog.ser
     SolutionPropertySweepService,
     SolutionExpansionService,
     SolutionElectrolyteBoilingService,
+    SolutionPoolBoilingPropsService,
     SolutionNucleateBoilingService,
+    SolutionNucleateWindowService,
     SolutionHtcService,
   ],
   exports: [

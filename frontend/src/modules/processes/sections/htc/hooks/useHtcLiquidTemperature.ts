@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useCompoundLiquidBounds } from '../../../../materials/hooks/useCompoundLiquidBounds';
-import { CONDENSATION_GEOMETRIES } from '../constants/condensation-geometries.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import { applyHtcLiquidBounds } from '../mappers/apply-htc-liquid-bounds.mapper';
 import { htcLiquidStateError } from '../mappers/htc-liquid-state-error.mapper';
+import { htcUsesLiquid } from '../mappers/htc-uses-liquid.mapper';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { HtcLiquidWindow } from '../types/htc-liquid-window.type';
 import type { HtcTemperatureUnit } from '../types/htc-temperature-unit.type';
@@ -14,9 +14,10 @@ export function useHtcLiquidTemperature(
   onDraft: (next: HtcDraft) => void,
   unit: HtcTemperatureUnit,
 ) {
-  const liquidId = draft.fluidMode === 'liquid' ? draft.liquidCompound?.id ?? null : null;
+  const liquidMode = htcUsesLiquid(draft);
+  const liquidId = liquidMode ? draft.liquidCompound?.id ?? null : null;
   const P_Pa = draft.values.P_Pa ?? HTC_UI.defaultPressurePa;
-  const bounds = useCompoundLiquidBounds(liquidId, P_Pa, draft.fluidMode === 'liquid');
+  const bounds = useCompoundLiquidBounds(liquidId, P_Pa, liquidMode);
   const appliedKey = useRef<string | null>(null);
   const applyKey = liquidId ? `${liquidId}|${draft.regime}` : null;
   const window: HtcLiquidWindow | null = useMemo(() => {
@@ -25,7 +26,7 @@ export function useHtcLiquidTemperature(
   }, [bounds.data, bounds.isPlaceholderData, liquidId]);
 
   useEffect(() => {
-    if (draft.fluidMode !== 'liquid' || !liquidId) {
+    if (!liquidMode || !liquidId) {
       appliedKey.current = null;
       return;
     }
@@ -34,11 +35,11 @@ export function useHtcLiquidTemperature(
     appliedKey.current = applyKey;
     const next = applyHtcLiquidBounds(draft, window, unit);
     if (next !== draft) onDraft(next);
-  }, [applyKey, draft, liquidId, onDraft, unit, window]);
+  }, [applyKey, draft, liquidId, liquidMode, onDraft, unit, window]);
 
-  const condensation = (CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry);
+  const condensation = draft.regime === 'condensation';
   return {
     window,
-    error: draft.fluidMode === 'liquid' && !condensation ? htcLiquidStateError(draft, window) : null,
+    error: liquidMode && !condensation ? htcLiquidStateError(draft, window) : null,
   };
 }

@@ -3,6 +3,7 @@ import { MetalsModule } from '../metals/metals.module';
 import { RefractoryModule } from '../refractory/refractory.module';
 import { ThermodynamicsController } from './controllers/thermodynamics.controller';
 import { ThermodynamicsChfController } from './controllers/thermodynamics-chf.controller';
+import { ThermodynamicsLeidenfrostController } from './controllers/thermodynamics-leidenfrost.controller';
 import { ThermodynamicsGasController } from './controllers/thermodynamics-gas.controller';
 import { ThermodynamicsBodyGeometryController } from './controllers/thermodynamics-body-geometry.controller';
 import { ThermodynamicsFluidController } from './controllers/thermodynamics-fluid.controller';
@@ -29,18 +30,25 @@ import { DimensionlessPropsService } from './services/dimensionless-props.servic
 import { FluidResolveService } from './services/fluid-resolve.service';
 import { NusseltCompareService } from './services/nusselt-compare.service';
 import { HtcRegimeHintService } from './services/htc-regime-hint.service';
+import { KobaskoNucleateWindowService } from './services/kobasko-nucleate-window.service';
 import { HtcCorrelationRankService } from './services/htc-correlation-rank.service';
 import { HtcGasRadiationService } from './services/htc-gas-radiation.service';
 import { HtcSectionService } from './services/htc-section.service';
 import { PoolBoilingRangeService } from './services/pool-boiling-range.service';
 import { LeidenfrostPropsService } from './services/leidenfrost-props.service';
 import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
+import { LeidenfrostClassicalService } from './services/leidenfrost-classical.service';
+import { LeidenfrostMethodService } from './services/leidenfrost-method.service';
+import { LeidenfrostService } from './services/leidenfrost.service';
+import { AhmadMinimumFilmService } from './services/ahmad-minimum-film.service';
+import { MinimumFilmCheckService } from './services/minimum-film-check.service';
 
 @Module({
   imports: [MetalsModule, RefractoryModule],
   controllers: [
     ThermodynamicsController,
     ThermodynamicsChfController,
+    ThermodynamicsLeidenfrostController,
     ThermodynamicsGasController,
     ThermodynamicsBodyGeometryController,
     ThermodynamicsFluidController,
@@ -65,9 +73,15 @@ import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
     HtcCorrelationRankService,
     HtcGasRadiationService,
     HtcSectionService,
+    KobaskoNucleateWindowService,
     PoolBoilingRangeService,
     LeidenfrostPropsService,
+    LeidenfrostClassicalService,
+    AhmadMinimumFilmService,
+    MinimumFilmCheckService,
+    LeidenfrostMethodService,
     LeidenfrostGateService,
+    LeidenfrostService,
     FluidPropertyService,
     SolidPropertyService,
     DimensionlessNumbersService,
@@ -94,6 +108,7 @@ import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
     NusseltCompareService,
     HtcSectionService,
     HtcRegimeHintService,
+    KobaskoNucleateWindowService,
     HtcCorrelationRankService,
     AerodynamicsService,
     DiffusionService,

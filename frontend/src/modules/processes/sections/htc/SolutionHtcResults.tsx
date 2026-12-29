@@ -126,7 +126,7 @@ export function SolutionHtcResults({
         {result.primary.correlation
           ? htcCorrelationTitle(result.primary.correlation, correlations)
           : 'No correlation'}{' '}
-        · properties at the bath temperature
+        · properties at {request.regime === 'nucleate' ? 'saturation' : 'the bath temperature'}
       </Typography>
       <ResultTable columns={columns} rows={rows} />
       {result.correlations && result.correlations.length > 0 && (

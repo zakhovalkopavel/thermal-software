@@ -1,10 +1,13 @@
 import { MenuItem, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
+import { HtcGeometrySketch } from './HtcGeometrySketch';
 import { HtcWallFields } from './HtcWallFields';
 import { toDimensionFieldSpecs } from './mappers/dimension-field-specs.mapper';
 import { defaultHtcGeometryDims } from './mappers/htc-geometry-dims.mapper';
 import { geometryTransferSide } from './mappers/geometry-transfer-side.mapper';
+import { htcFormGeometryLabel } from './mappers/htc-form-geometry-label.mapper';
 import { htcGeometryChoices } from './mappers/htc-geometry-choices.mapper';
+import { htcObjectGeometry } from './mappers/htc-object-geometry.mapper';
 import type { FlowGeometryInfo } from './types/flow-geometry-info.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { TransferSide } from './types/transfer-side.type';
@@ -18,15 +21,16 @@ export function HtcGeometrySection({
   geometries: FlowGeometryInfo[];
   onDraft: (next: HtcDraft) => void;
 }) {
-  const choices = htcGeometryChoices(geometries, draft);
-  const geometry = geometries.find((item) => item.key === draft.geometry);
+  const object = htcObjectGeometry(draft);
+  const choices = htcGeometryChoices(geometries, { ...draft, geometry: object.geometry });
+  const geometry = geometries.find((item) => item.key === object.geometry);
   const dimensionFields = geometry ? toDimensionFieldSpecs(geometry) : [];
   const selectSide = (side: TransferSide | null) => {
     if (!side) return;
     const nextDraft = { ...draft, transferSide: side };
     const nextChoices = htcGeometryChoices(geometries, nextDraft);
-    const keep = nextChoices.some((item) => item.key === draft.geometry);
-    const key = keep ? draft.geometry : (nextChoices[0]?.key ?? draft.geometry);
+    const keep = nextChoices.some((item) => item.key === object.geometry);
+    const key = keep ? object.geometry : (nextChoices[0]?.key ?? object.geometry);
     onDraft({
       ...nextDraft,
       geometry: key,
@@ -53,30 +57,36 @@ export function HtcGeometrySection({
         size="small"
         fullWidth
         label="Geometry"
-        value={choices.some((item) => item.key === draft.geometry) ? draft.geometry : ''}
+        value={choices.some((item) => item.key === object.geometry) ? object.geometry : ''}
         onChange={(event) => selectGeometry(event.target.value)}
-        helperText={draft.geometry}
       >
         {choices.map((item) => (
           <MenuItem key={item.key} value={item.key}>
-            {item.description}
+            {htcFormGeometryLabel(item)}
           </MenuItem>
         ))}
       </TextField>
-      {geometry && dimensionFields.length === 0 && (
-        <Typography variant="body2" color="text.secondary">
-          This geometry needs no dimensions.
-        </Typography>
-      )}
-      {dimensionFields.length > 0 && (
-        <NumberFieldGrid
-          fields={dimensionFields}
-          values={draft.dims}
-          onChange={(key, value) => onDraft({ ...draft, dims: { ...draft.dims, [key]: value } })}
-        />
+      {geometry && (
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'flex-start' }}>
+          <HtcGeometrySketch geometry={object.geometry} />
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+            {dimensionFields.length === 0 && (
+              <Typography variant="body2" color="text.secondary">
+                This geometry needs no dimensions.
+              </Typography>
+            )}
+            {dimensionFields.length > 0 && (
+              <NumberFieldGrid
+                fields={dimensionFields}
+                values={draft.dims}
+                onChange={(key, value) => onDraft({ ...draft, dims: { ...draft.dims, [key]: value } })}
+              />
+            )}
+          </Stack>
+        </Stack>
       )}
       <HtcWallFields
-        geometry={draft.geometry}
+        geometry={object.geometry}
         wallCondition={draft.wallCondition}
         heatedWall={draft.heatedWall}
         onWall={(wallCondition) => onDraft({ ...draft, wallCondition })}

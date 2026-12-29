@@ -73,6 +73,7 @@ The mapping of geometry → required dimension fields lives in `fluid-property.s
 
 `GeometryDimsDto.a` is a **radius** for pipes, cylinders and spheres. It is a **diameter**
 for packed-bed and fluidized-bed particles, and the inner diameter of an annulus.
+The HTC form shows fluidized-bed particle diameter in µm and still sends metres.
 Characteristic lengths then use \(D=2a\) where the correlation needs a diameter.
 
 ---
@@ -95,8 +96,9 @@ stays convection-only. `POST /thermodynamics/dimensionless/nusselt` returns
 and returns the rich pack with `allCorrelations`. The UI pack stays
 `POST /thermodynamics/dimensionless` (Re, Pr, Gr, Ra, Nu, h, optional
 `allCorrelations`). That pack also returns `transferSide`, an advisory
-`regimeHint` (including \(T_\mathrm{sat}\), CHF wall temperature,
-Leidenfrost, \(q_\mathrm{crit}\) and \(q_\mathrm{min}\)), ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
+`regimeHint` (including \(T_\mathrm{sat}\), Kobasko \(T_\mathrm{II}\) and
+\(T_\mathrm{I}\), CHF wall temperature, Leidenfrost, \(q_\mathrm{crit}\) and
+\(q_\mathrm{min}\)), ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
 `h_rad_W_m2K`, combined `h_W_m2K`, shares, and `meanBeamLength_m`, or
 `radiationSkippedReason`.
 
@@ -104,7 +106,12 @@ Leidenfrost, \(q_\mathrm{crit}\) and \(q_\mathrm{min}\)), ranked `correlations[]
 The HTC calculator shows that title in the form and results.
 
 `GET /thermodynamics/geometry/list` includes `transferSide`: `internal` or
-`external`. Optional `transferSide` on the dimensionless input must match the
+`external`. Descriptions name the object form. A vertical plate, vertical
+cylinder, sphere, horizontal cylinder, horizontal plate, inclined plate, or
+circular pipe keeps that form on the request; the calculation maps natural,
+mixed, or forced keys from flow velocity, surface temperature, and
+\(\mathrm{Gr}/\mathrm{Re}^2\) (Incropera 9.64 gates \(0.1\) and \(10\)).
+Optional `transferSide` on the dimensionless input must match the
 geometry; a mismatch returns 400. `compareKeys` selects a comparison subset;
 `compareAll` still evaluates every applicable key. Ranking order is the
 form-selected key or Auto, then in-range keys best for the fluid, then
@@ -133,7 +140,9 @@ See [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_
 
 ### Nucleate pool-boiling overrides
 
-For `pool_boiling`, optional nested `poolBoiling: PoolBoilingInputDto` may supply
+The HTC form keeps the object geometry. When the regime is nucleate boiling,
+the calculator sends `pool_boiling`. For `pool_boiling`, optional nested
+`poolBoiling: PoolBoilingInputDto` may supply
 saturation props and correlation constants (`Csf`, `n`, `Rp_um`, `copperCylinder`,
 `alpha0_W_m2K`, `Ra_um`, `stephanClass`, `wallLambda_W_mK`, `wallRho_kg_m3`,
 `wallCp_J_kgK`). \(T_\mathrm{sat}\) is `poolBoiling.T_sat_K` when given,
@@ -168,10 +177,19 @@ See [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FI
 ### Flow boiling and fluidized bed
 
 `flow_boiling_in_tube` needs `flowBoiling` mass flux, quality and heat flux. Auto is
-`gungor_winterton`. `fluidized_bed` needs particle props. \(U_{mf}\) is optional and
-is computed from VDI M5 eq. (2a) when omitted. Gas Auto is `molerus_fluidized`.
-Preferred gas key `vdi_m5_gas_fluidized`. Liquid Auto is `vdi_m5_liquid_fluidized`.
-The pack reports limits, voidage, regime, wall \(h\) and particle \(h\).
+`gungor_winterton`. `fluidized_bed` needs `fluidizedBed.alpha_mf` and either `particleCompoundId` or
+numeric particle density. When `particleCompoundId` is set, \(\rho_p\), \(C_{p,p}\)
+and optional \(\lambda_p\) come from the solid at \(T_\mathrm{fluid}\). The particle
+must stay solid at that temperature. \(U_{mf}\) is optional and is computed from
+VDI M5 eq. (2a) when omitted. Gas Auto is `molerus_fluidized`. Preferred gas key
+`vdi_m5_gas_fluidized`. Liquid Auto is `vdi_m5_liquid_fluidized`. The pack reports
+limits, voidage, regime, wall \(h\) and particle \(h\). The HTC form uses a
+Fluidized bed medium tab after Solution: default gas air, fluidizing velocity,
+one Particles section after the gas, particle diameter in µm on the form, and
+`dimensions.a` still in metres. \(\alpha_{mf}\) is the void fraction at minimum
+fluidization. \(U_{mf}\) is the minimum fluidization velocity.
+`GET /compounds/search?solidsOnly=true` returns
+solids with heat capacity and published density.
 See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md).
 
 ### CHF
@@ -179,13 +197,24 @@ See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coeffic
 `POST /thermodynamics/chf` returns Lienhard–Dhir \(q_\mathrm{crit}\), Ivey–Morris subcooling,
 and Berenson \(q_\min\). See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
 
-The HTC calculator reports an advisory regime hint from medium, surface
-temperature, CHF and Leidenfrost. Leidenfrost comes from the gate in
+### Leidenfrost
+
+`POST /thermodynamics/leidenfrost` returns the gate temperature, model and
+warnings. Omit `method` to use the gate in
 [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md).
-Optional `surface` fields supply the cooling curve, contact, liquid kind and
-wall inputs that gate needs. The user applies a regime; the calculator
-does not change geometry by itself. CHF remains a separate tab. Solution
-`/htc` offers convection and nucleate only and returns the same hint.
+Set `method` to force one model: `berenson`, `henry`, `iloeje`,
+`groeneveld-stewart`, `peterson-bajorek`, `carbajo`, `kalinin-1975`,
+`baumeister-simon`, `ahmad-2024`, `spiegler`, `lienhard-1976`, `dhir`,
+`de-salve-panella`, `water-droplet` or `measured-curve`. A forced method
+outside its printed boundary still returns a value and warns. A missing input
+returns no temperature.
+
+The HTC calculator reports an advisory regime hint from medium, surface
+temperature, CHF and Leidenfrost. Leidenfrost comes from the same gate.
+Optional `surface` fields supply the cooling curve, contact, liquid kind,
+wall inputs, and optional `leidenfrostMethod`. The calculator defaults Carbajo \(\gamma\) to 1. The user applies a regime; the
+calculator does not change geometry by itself. CHF remains a separate tab.
+Solution `/htc` offers convection and nucleate only and returns the same hint.
 
 Convection Auto: laminar pipe uses Hausen (`mills`); laminar square, rectangular,
 triangular, annulus and parallel-plate ducts use `duct_laminar_developed`.

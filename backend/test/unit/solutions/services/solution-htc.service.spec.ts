@@ -17,6 +17,8 @@ import { SolutionHtcService } from '../../../../src/modules/solutions/services/s
 import { SolutionHtcRegime } from '../../../../src/modules/solutions/enums/solution-htc-regime.enum';
 import { SolutionElectrolyteBoilingService } from '../../../../src/modules/solutions/services/solution-electrolyte-boiling.service';
 import { SolutionNucleateBoilingService } from '../../../../src/modules/solutions/services/solution-nucleate-boiling.service';
+import { SolutionNucleateWindowService } from '../../../../src/modules/solutions/services/solution-nucleate-window.service';
+import { SolutionPoolBoilingPropsService } from '../../../../src/modules/solutions/services/solution-pool-boiling-props.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
@@ -25,8 +27,9 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { leidenfrostGate } from '../../thermodynamics/leidenfrost-gate.factory';
+import { KobaskoNucleateWindowService } from '../../../../src/modules/thermodynamics/services/kobasko-nucleate-window.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
-import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { AqueousDiagramStore } from '../../../../src/modules/solutions/utils/aqueous-diagram-store';
 
@@ -45,6 +48,15 @@ function buildHtc(): SolutionHtcService {
     new SolutionCondeSleService(water),
   );
   const properties = new SolutionPropertyService(water, zemaitis, single, sle);
+  const fluid = new CompoundFluidPropsService(new GasPropertiesService(), new TransportService());
+  const window = new KobaskoNucleateWindowService(
+    {} as never,
+    new PoolBoilingFilmService(fluid),
+    new LeidenfrostPropsService(fluid, new MetalThermalService()),
+  );
+  const poolFilm = new PoolBoilingFilmService(fluid);
+  const chf = new ChfService(new ChfFilmService(fluid));
+  const poolProps = new SolutionPoolBoilingPropsService(single, sle);
   return new SolutionHtcService(
     properties,
     sle,
@@ -52,31 +64,18 @@ function buildHtc(): SolutionHtcService {
     new SolutionNucleateBoilingService(
       single,
       sle,
-      new SolutionElectrolyteBoilingService(
-        single,
-        sle,
-        new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
-      ),
+      new SolutionElectrolyteBoilingService(single, sle, fluid),
+      window,
+      poolProps,
+      poolFilm,
     ),
+    new SolutionNucleateWindowService(sle, poolProps, poolFilm, chf),
     new DimensionlessNumbersService(),
     new HtcRegimeHintService(
-      new ChfService(
-        new ChfFilmService(new CompoundFluidPropsService(new GasPropertiesService(), new TransportService())),
-      ),
-      new PoolBoilingRangeService(
-        new ChfService(
-          new ChfFilmService(new CompoundFluidPropsService(new GasPropertiesService(), new TransportService())),
-        ),
-        new PoolBoilingFilmService(
-          new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
-        ),
-      ),
-      new LeidenfrostGateService(
-        new LeidenfrostPropsService(
-          new CompoundFluidPropsService(new GasPropertiesService(), new TransportService()),
-          new MetalThermalService(),
-        ),
-      ),
+      chf,
+      new PoolBoilingRangeService(chf, poolFilm),
+      leidenfrostGate(),
+      window,
     ),
     new HtcCorrelationRankService(),
   );
@@ -140,6 +139,63 @@ describe('SolutionHtcService', () => {
     expect(result.primary.flag).toBe('in_range');
     expect(result.primary.nucleate?.correlation).toBe('jamialahmadi_2004');
     expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('places printed 25% NaCl nucleate above Kobasko T_II', () => {
+    const service = buildHtc();
+    const probe = service.evaluate({
+      ...BASE,
+      massFraction: 0.25,
+      T_surface_K: 400,
+    });
+    expect(probe.regimeHint.nucleateMinimumTemperature_K).toBeGreaterThan(
+      probe.regimeHint.boilingTemperature_K!,
+    );
+    const T_II = probe.regimeHint.nucleateMinimumTemperature_K!;
+    const below = service.evaluate({
+      ...BASE,
+      massFraction: 0.25,
+      T_surface_K: 0.5 * (probe.regimeHint.boilingTemperature_K! + T_II),
+    });
+    expect(below.regimeHint.regime).toBe('convection');
+    const above = service.evaluate({
+      ...BASE,
+      massFraction: 0.25,
+      T_surface_K: T_II + 2,
+    });
+    expect(above.regimeHint.regime).toBe('nucleate');
+  });
+
+  it('leaves T_II unnamed when no printed Tolubinsky bubble row matches', () => {
+    const result = buildHtc().evaluate(BASE);
+    expect(result.regimeHint.nucleateMinimumTemperature_K).toBeUndefined();
+  });
+
+  it('returns Rohsenow nucleate α for 10% NaCl above saturation and names the CHF ceiling', () => {
+    const result = buildHtc().evaluate({
+      ...BASE,
+      T_surface_K: 385,
+      regime: SolutionHtcRegime.Nucleate,
+    });
+    expect(result.primary.flag).toBe('in_range');
+    expect(result.primary.nucleate?.correlation).toBe('rohsenow');
+    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+    expect(result.primary.h_W_m2K).toBe(result.primary.nucleate?.alpha_W_m2K);
+    expect(result.regimeHint.nucleateMaximumTemperature_K).toBeGreaterThan(
+      result.regimeHint.boilingTemperature_K!,
+    );
+    expect(result.regimeHint.q_crit_W_m2).toBeGreaterThan(0);
+    expect(result.regimeHint.regime).toBe('nucleate');
+  });
+
+  it('lists the Auto Rohsenow CHF wall as the 10% NaCl developed-nucleate ceiling', () => {
+    const result = buildHtc().evaluate({ ...BASE, T_surface_K: 385 });
+    expect(result.primary.nucleate?.correlation).toBe('rohsenow');
+    expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
+    expect(result.regimeHint.nucleateMaximumTemperature_K).toBe(
+      result.regimeHint.criticalTemperature_K,
+    );
+    expect(result.regimeHint.nucleateMaximumTemperature_K).toBeGreaterThan(385);
   });
 
   it('recovers Tolubinsky nucleate α for the printed 25% NaCl row', () => {

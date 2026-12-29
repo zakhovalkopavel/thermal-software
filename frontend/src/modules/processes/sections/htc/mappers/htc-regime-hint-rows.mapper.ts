@@ -15,6 +15,8 @@ export function htcRegimeHintRows(
   const Tsat = hint.boilingTemperature_K;
   const Tcrit = hint.criticalTemperature_K;
   const Tleid = hint.leidenfrostTemperature_K;
+  const Tmin = hint.nucleateMinimumTemperature_K ?? Tsat;
+  const Tmax = hint.nucleateMaximumTemperature_K ?? Tcrit;
   const activeKey =
     hint.regime && hint.regime in HTC_REGIME_RANGE.regimeWindowKey
       ? HTC_REGIME_RANGE.regimeWindowKey[hint.regime as keyof typeof HTC_REGIME_RANGE.regimeWindowKey]
@@ -68,27 +70,27 @@ export function htcRegimeHintRows(
       value: options.solutionNote,
     });
   }
-  if (Tsat !== undefined) {
+  if (Tmin !== undefined) {
     rows.push({
       key: 'convection',
       label: HTC_REGIME_RANGE.convection,
-      value: `${HTC_REGIME_RANGE.convectionWindow} ${formatHtcTemperature(Tsat, unit)}`,
+      value: `${HTC_REGIME_RANGE.convectionWindow} ${formatHtcTemperature(Tmin, unit)}`,
       emphasis: activeKey === 'convection',
     });
   }
-  if (Tsat !== undefined && Tcrit !== undefined) {
+  if (Tmin !== undefined && Tmax !== undefined) {
     rows.push({
       key: 'nucleate',
       label: HTC_REGIME_RANGE.developedNucleate,
-      value: `${formatHtcTemperature(Tsat, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tcrit, unit)}`,
+      value: `${formatHtcTemperature(Tmin, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tmax, unit)}`,
       emphasis: activeKey === 'nucleate',
     });
   }
-  if (Tcrit !== undefined && Tleid !== undefined) {
+  if (Tmax !== undefined && Tleid !== undefined) {
     rows.push({
       key: 'transition',
       label: HTC_REGIME_RANGE.transition,
-      value: `${formatHtcTemperature(Tcrit, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tleid, unit)}`,
+      value: `${formatHtcTemperature(Tmax, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tleid, unit)}`,
     });
   }
   if (Tleid !== undefined) {

@@ -2,6 +2,7 @@ import { assertRequiredNumbers } from '../../../mappers/required-numbers.mapper'
 import { withoutNulls } from '@/shared/utils/without-nulls';
 import { CONDENSATION_GEOMETRIES } from '../constants/condensation-geometries.constants';
 import { GEOMETRY_DIMENSIONS } from '../constants/geometry-dimensions.constants';
+import { GEOMETRY_FORM_DIMENSIONS } from '../constants/geometry-form-dimensions.constants';
 import { HTC_FIELDS } from '../constants/htc-fields.constants';
 import { HTC_REGIME } from '../constants/htc-regime.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
@@ -14,6 +15,8 @@ import type { FluidizedBedInput } from '../types/fluidized-bed-input.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { PoolBoilingInput } from '../types/pool-boiling-input.type';
 import { geometryTransferSide } from './geometry-transfer-side.mapper';
+import { htcUsesLiquid } from './htc-uses-liquid.mapper';
+import { htcUsesNamedGas } from './htc-uses-named-gas.mapper';
 
 const isCondensation = (key: string) =>
   (CONDENSATION_GEOMETRIES as readonly string[]).includes(key);
@@ -40,7 +43,10 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
     draft.values,
   );
   if (flowBoilingGeometry) assertRequiredNumbers(HTC_FIELDS.flowBoiling, draft.flowBoiling);
-  if (fluidizedGeometry) assertRequiredNumbers(HTC_FIELDS.fluidizedBed, draft.fluidizedBed);
+  if (fluidizedGeometry) {
+    assertRequiredNumbers(HTC_FIELDS.fluidizedBed, draft.fluidizedBed);
+    if (!draft.particleCompound) throw new Error('Select a particle material.');
+  }
   if (geometry.key === 'condensation_in_tube' && (draft.condensation.G_kg_m2s === null || draft.condensation.x === null)) {
     throw new Error('Enter in-tube mass flux G and quality x.');
   }
@@ -52,16 +58,24 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
     throw new Error('Enter fin efficiency η_f or fin conductivity λ_f.');
   }
   const missing = geometry.requiredDims.find((key) => draft.dims[key] === null || draft.dims[key] === undefined);
-  if (missing) throw new Error(`Enter dimension ${GEOMETRY_DIMENSIONS[missing]?.label ?? missing}.`);
-  if (draft.fluidMode === 'named' && !draft.fluid) throw new Error('Select a fluid.');
-  if (draft.fluidMode === 'liquid' && !draft.liquidCompound) throw new Error('Select a liquid.');
+  if (missing) {
+    if (fluidizedGeometry && missing === 'a') throw new Error('Enter particle diameter.');
+    throw new Error(
+      `Enter dimension ${GEOMETRY_FORM_DIMENSIONS[geometry.key]?.[missing]?.label ?? GEOMETRY_DIMENSIONS[missing]?.label ?? missing}.`,
+    );
+  }
+  if (htcUsesNamedGas(draft) && !draft.fluid) throw new Error('Select a fluid.');
+  if (htcUsesLiquid(draft) && !draft.liquidCompound) throw new Error('Select a liquid.');
+  if (draft.fluidMode === 'fluidized' && geometry.key !== HTC_REGIME.fluidizedGeometry) {
+    throw new Error('Fluidized bed requires the fluidized-bed geometry.');
+  }
 
   const dimensionKeys = [...geometry.requiredDims, ...(geometry.optionalDims ?? [])];
   const dimensions = withoutNulls(Object.fromEntries(dimensionKeys.map((key) => [key, draft.dims[key] ?? null]))) as Record<string, number>;
   const fluid =
     draft.fluidMode === 'mixture'
       ? { fluid: HTC_UI.gasMixFluid, composition: draft.composition }
-      : draft.fluidMode === 'liquid'
+      : htcUsesLiquid(draft)
         ? { compoundId: draft.liquidCompound!.id, phase: 'liquid' as const }
         : { fluid: draft.fluid };
 
@@ -84,7 +98,10 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
       } as FlowBoilingInput)
     : undefined;
   const fluidizedBed = fluidizedGeometry
-    ? (withoutNulls(draft.fluidizedBed) as FluidizedBedInput)
+    ? ({
+        ...(withoutNulls(draft.fluidizedBed) as FluidizedBedInput),
+        particleCompoundId: draft.particleCompound!.id,
+      } as FluidizedBedInput)
     : undefined;
 
   return {
@@ -107,6 +124,7 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
     ...(draft.compareKeys.length > 0 && !draft.compareAll ? { compareKeys: draft.compareKeys } : {}),
     transferSide: geometryTransferSide(geometry),
     ...surfacePayload(draft, poolGeometry, filmGeometry),
+    ...kobaskoPayload(draft),
     ...gasRadiationPayload(draft),
     ...(draft.wallCondition ? { wallCondition: draft.wallCondition } : {}),
     ...(draft.heatedWall ? { heatedWall: draft.heatedWall } : {}),
@@ -118,20 +136,32 @@ function surfacePayload(
   poolGeometry: boolean,
   filmGeometry: boolean,
 ): Pick<DimensionlessInput, 'surface' | 'poolBoiling' | 'filmBoiling'> | Record<string, never> {
-  const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
-  const liquid = draft.fluidMode === 'liquid';
+  const gas = htcUsesNamedGas(draft) || draft.fluidMode === 'mixture';
+  const liquid = htcUsesLiquid(draft);
   if (!gas && !liquid && !poolGeometry && !filmGeometry) return {};
   const surface = {
     ...(draft.surfaceMaterial && draft.surfaceMaterialKind
       ? { surfaceMaterial: draft.surfaceMaterial, surfaceMaterialKind: draft.surfaceMaterialKind }
       : {}),
     ...(draft.emissivity !== null ? { emissivity: draft.emissivity } : {}),
+    ...((liquid || poolGeometry || filmGeometry) && draft.surfaceFactorGamma !== null
+      ? { surfaceFactorGamma: draft.surfaceFactorGamma }
+      : {}),
   };
   return Object.keys(surface).length > 0 ? { surface } : {};
 }
 
+function kobaskoPayload(draft: HtcDraft): Pick<DimensionlessInput, 'kobasko'> | Record<string, never> {
+  if (!htcUsesLiquid(draft) && draft.fluidMode !== 'solution') return {};
+  const kobasko = {
+    ...(draft.T_initial_K !== null ? { T_initial_K: draft.T_initial_K } : {}),
+    ...(draft.partRadius_m !== null ? { partRadius_m: draft.partRadius_m } : {}),
+  };
+  return Object.keys(kobasko).length > 0 ? { kobasko } : {};
+}
+
 function gasRadiationPayload(draft: HtcDraft): Pick<DimensionlessInput, 'gasRadiation'> | Record<string, never> {
-  const gas = draft.fluidMode === 'named' || draft.fluidMode === 'mixture';
+  const gas = htcUsesNamedGas(draft) || draft.fluidMode === 'mixture';
   if (!gas || geometryTransferSide(draft.geometry) !== 'external') return {};
   const dimensions = withoutNulls(draft.enclosureDims) as Record<string, number>;
   return {

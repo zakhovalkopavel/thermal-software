@@ -7,6 +7,8 @@ const HINT = {
   regime: 'convection' as const,
   boilingTemperature_K: 373.15,
   criticalTemperature_K: 403.15,
+  nucleateMinimumTemperature_K: 378.15,
+  nucleateMaximumTemperature_K: 399.15,
   leidenfrostTemperature_K: 493.15,
   q_crit_W_m2: 3.141e6,
   q_min_W_m2: 18960,
@@ -34,8 +36,11 @@ describe('htc › regime-hint-rows', () => {
     expect(rows.find((row) => row.key === 'tSat')?.value).toBe(formatHtcTemperature(373.15, 'K'));
     expect(rows.find((row) => row.key === 'tSat')?.satLabel).toBe(true);
     expect(rows.find((row) => row.key === 'leidenfrost')?.value).toBe(formatHtcTemperature(493.15, 'K'));
+    expect(rows.find((row) => row.key === 'convection')?.value).toBe(
+      `surface at or below ${formatHtcTemperature(378.15, 'K')}`,
+    );
     expect(rows.find((row) => row.key === 'nucleate')?.value).toBe(
-      `${formatHtcTemperature(373.15, 'K')} to ${formatHtcTemperature(403.15, 'K')}`,
+      `${formatHtcTemperature(378.15, 'K')} to ${formatHtcTemperature(399.15, 'K')}`,
     );
     expect(rows.find((row) => row.key === 'convection')?.emphasis).toBe(true);
     expect(rows.find((row) => row.key === 'nucleate')?.emphasis).toBeFalsy();
@@ -51,7 +56,7 @@ describe('htc › regime-hint-rows', () => {
       formatHtcTemperature(493.15, 'C'),
     );
     expect(htcRegimeHintRows(HINT, 'C').find((row) => row.key === 'nucleate')?.value).toBe(
-      `${formatHtcTemperature(373.15, 'C')} to ${formatHtcTemperature(403.15, 'C')}`,
+      `${formatHtcTemperature(378.15, 'C')} to ${formatHtcTemperature(399.15, 'C')}`,
     );
   });
 });

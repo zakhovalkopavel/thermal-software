@@ -9,18 +9,20 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
 import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
 import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
 import { HtcRegimeHintService } from '../../../../src/modules/thermodynamics/services/htc-regime-hint.service';
+import { KobaskoNucleateWindowService } from '../../../../src/modules/thermodynamics/services/kobasko-nucleate-window.service';
 import { HtcCorrelationRankService } from '../../../../src/modules/thermodynamics/services/htc-correlation-rank.service';
 import { HtcGasRadiationService } from '../../../../src/modules/thermodynamics/services/htc-gas-radiation.service';
 import { HtcSectionService } from '../../../../src/modules/thermodynamics/services/htc-section.service';
 import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
-import { LeidenfrostGateService } from '../../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { leidenfrostGate } from '../leidenfrost-gate.factory';
 import { RadiationService } from '../../../../src/modules/thermodynamics/services/radiation.service';
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
 import { RefractoryThermalService } from '../../../../src/modules/refractory/services/catalog/refractory-thermal.service';
@@ -43,7 +45,7 @@ function section(): HtcSectionService {
     new PoolBoilingFilmService(compoundFluidProps),
     new FilmBoilingFilmService(compoundFluidProps),
     new FlowBoilingFilmService(compoundFluidProps),
-    new FluidizedBedFilmService(compoundFluidProps),
+    new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
   );
   const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
   const poolFilm = new PoolBoilingFilmService(compoundFluidProps);
@@ -59,7 +61,12 @@ function section(): HtcSectionService {
     new HtcRegimeHintService(
       new ChfService(new ChfFilmService(compoundFluidProps)),
       poolRange,
-      new LeidenfrostGateService(new LeidenfrostPropsService(compoundFluidProps, new MetalThermalService())),
+      leidenfrostGate(compoundFluidProps),
+      new KobaskoNucleateWindowService(
+        calc,
+        poolFilm,
+        new LeidenfrostPropsService(compoundFluidProps, new MetalThermalService()),
+      ),
     ),
     new HtcCorrelationRankService(),
     new HtcGasRadiationService(new RadiationService(), new MetalThermalService(), new RefractoryThermalService()),
@@ -99,7 +106,8 @@ describe('HtcSectionService', () => {
       w_m_s: 0,
       compareAll: true,
       transferSide: TransferSide.External,
-      surface: { wallClass: LeidenfrostWallClass.Stainless },
+      surface: { wallClass: LeidenfrostWallClass.Stainless, wallCompoundId: 'aisi_304', surfaceFactorGamma: 1 },
+      kobasko: { objectGeometry: FlowGeometry.VERTICAL_PLATE, objectDimensions: { b: 0.4 } },
     });
     expect(result.regime).toBe('nucleate');
     expect(result.isNatural).toBe(false);

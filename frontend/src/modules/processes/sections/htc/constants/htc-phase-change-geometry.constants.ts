@@ -1,0 +1,45 @@
+import { HTC_REGIME } from './htc-regime.constants';
+
+/** Object shapes stay on the form. Calculation maps them onto pool, film, or condensation keys. */
+export const HTC_PHASE_CHANGE_GEOMETRY = {
+  hiddenObjectKeys: [
+    HTC_REGIME.nucleateGeometry,
+    HTC_REGIME.fluidizedGeometry,
+    HTC_REGIME.flowBoilingGeometry,
+    ...HTC_REGIME.filmGeometries,
+    ...HTC_REGIME.condensationGeometries,
+  ] as const,
+  filmFromObject: {
+    horizontal_cylinder: 'film_boiling_horizontal_cylinder',
+    cylinder_crossflow: 'film_boiling_horizontal_cylinder',
+    elliptical_cylinder: 'film_boiling_horizontal_cylinder',
+    cone_crossflow: 'film_boiling_horizontal_cylinder',
+    sphere_natural: 'film_boiling_sphere',
+    sphere_forced: 'film_boiling_sphere',
+    concentric_spheres: 'film_boiling_sphere',
+    vertical_plate: 'film_boiling_vertical_plate',
+    vertical_cylinder: 'film_boiling_vertical_plate',
+    mixed_plate_vertical: 'film_boiling_vertical_plate',
+    inclined_plate: 'film_boiling_vertical_plate',
+    horizontal_plate_hot_up: 'film_boiling_horizontal_plate',
+    horizontal_plate_hot_down: 'film_boiling_horizontal_plate',
+    flat_plate: 'film_boiling_horizontal_plate',
+    flat_plate_rough: 'film_boiling_horizontal_plate',
+  } as const,
+  filmFallback: 'film_boiling_horizontal_cylinder',
+  condensationFromObject: {
+    vertical_plate: 'condensation_vertical_plate',
+    vertical_cylinder: 'condensation_vertical_plate',
+    mixed_plate_vertical: 'condensation_vertical_plate',
+    inclined_plate: 'condensation_vertical_plate',
+    horizontal_cylinder: 'condensation_horizontal_tube',
+    cylinder_crossflow: 'condensation_horizontal_tube',
+    elliptical_cylinder: 'condensation_horizontal_tube',
+    sphere_natural: 'condensation_sphere',
+    sphere_forced: 'condensation_sphere',
+    tube_bank_inline: 'condensation_horizontal_tube_bundle',
+    tube_bank_staggered: 'condensation_horizontal_tube_bundle',
+  } as const,
+  condensationInternal: 'condensation_in_tube',
+  condensationExternalFallback: 'condensation_vertical_plate',
+} as const;

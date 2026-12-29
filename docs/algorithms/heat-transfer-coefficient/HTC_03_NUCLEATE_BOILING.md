@@ -15,10 +15,19 @@ The HTC calculator names nucleate boiling only while the Auto Rohsenow flux
 A water wall at 181 °C in a 20 °C bath is past that CHF point: Rohsenow still
 evaluates, and the pack sets `rangeValid` false.
 
-Developed nucleate boiling on the calculator is that same Auto Rohsenow
-branch: wall temperature from \(T_\mathrm{sat}\) up to the CHF wall, where
-\(q=q_\mathrm{crit}\). Rohsenow \(q \propto \Delta T^{3}\) inverts that
-ceiling as \(\Delta T_\mathrm{CHF}=\Delta T\,(q_\mathrm{crit}/q)^{1/3}\).
+Developed nucleate boiling on the calculator starts at Kobasko
+\(T_\mathrm{II}=T_\mathrm{s}+\vartheta_\mathrm{II}\), the wall where nucleate
+flux equals convective flux. The ceiling is Kobasko
+\(T_\mathrm{I}=T_\mathrm{s}+\vartheta_\mathrm{I}\) when \(T_\mathrm{o}\), part
+\(\lambda\) and \(R\) are known; otherwise it is the Auto Rohsenow CHF wall,
+where \(q=q_\mathrm{crit}\). Rohsenow \(q \propto \Delta T^{3}\) inverts that
+CHF ceiling as \(\Delta T_\mathrm{CHF}=\Delta T\,(q_\mathrm{crit}/q)^{1/3}\).
+The form keeps the object geometry. When nucleate boiling is named, the
+calculation uses `pool_boiling`. Superheat formulas sit in
+[HTC_05](HTC_05_TRANSIENT_NUCLEATE_DURATION.md).
+Solution `/htc` uses the same \(T_\mathrm{II}\) when a printed Tolubinsky
+bubble row supplies \(W''\). The solution ceiling is the Auto Rohsenow CHF
+wall from solution saturation properties.
 
 ---
 

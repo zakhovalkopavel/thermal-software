@@ -8,6 +8,8 @@ Citation layout: formula title on its own heading; reference codes in italics on
 
 This duration applies when film boiling is absent. During the self-regulated interval the surface temperature stays near the saturation temperature. The duration is fixed by part size, part shape, material diffusivity, and the convective Biot number, for fixed initial and bath temperatures.
 
+The HTC calculator uses the same \(T_\mathrm{I}\) and \(T_\mathrm{II}\) as the nucleate window. \(T_\mathrm{II}\) is the wall where the nucleate flux at the end of boiling equals the convective flux at the start of convection. \(\alpha_\mathrm{conv}\) is the convection coefficient of the object geometry. \(T_\mathrm{I}\) needs \(T_\mathrm{o}\), part \(\lambda\) and \(R\).
+
 ---
 
 ## 1. Superheat at the start and end of nucleate boiling

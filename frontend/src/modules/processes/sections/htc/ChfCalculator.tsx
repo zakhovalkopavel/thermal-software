@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert, Box, MenuItem, Stack, TextField } from '@mui/material';
 import { CalculateButton, CalculatorPage, ResultCard, ResultPanel } from '@/shared/ui/calc';
+import { CompoundAutocomplete } from '../../../materials';
+import type { CompoundSelection } from '../../../materials';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
+import { CHF_DEFAULTS } from './constants/chf-defaults.constants';
 import { useChf } from './hooks/useChf';
+import { useChfSaturationTemperature } from './hooks/useChfSaturationTemperature';
 import type { ChfInput } from './types/chf-input.type';
 import { SECTION_INFO_PATHS } from '@/modules/cms/constants/section-info-paths.constants';
 
@@ -14,18 +18,29 @@ const FIELDS = [
 ] as const;
 
 export function ChfCalculator() {
-  const [geometry, setGeometry] = useState<ChfInput['geometry']>('large_plate');
+  const [geometry, setGeometry] = useState<ChfInput['geometry']>(CHF_DEFAULTS.geometry);
+  const [liquid, setLiquid] = useState<Extract<CompoundSelection, { source: 'compound' }> | null>(
+    CHF_DEFAULTS.water,
+  );
   const [values, setValues] = useState<Record<string, number | null>>({
-    T_sat_K: 373,
-    P_Pa: 101325,
-    deltaT_sub_K: 0,
+    T_sat_K: CHF_DEFAULTS.T_sat_K,
+    P_Pa: CHF_DEFAULTS.P_Pa,
+    deltaT_sub_K: CHF_DEFAULTS.deltaT_sub_K,
     length_m: null,
   });
   const [input, setInput] = useState<ChfInput | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const chf = useChf(input);
+  const setTsat = useCallback((T_sat_K: number) => {
+    setValues((previous) => ({ ...previous, T_sat_K }));
+  }, []);
+  useChfSaturationTemperature(liquid?.id ?? null, values.P_Pa, setTsat);
 
   const calculate = () => {
+    if (!liquid) {
+      setFormError('Choose a liquid.');
+      return;
+    }
     if (values.T_sat_K === null) {
       setFormError('Enter saturation temperature.');
       return;
@@ -36,7 +51,7 @@ export function ChfCalculator() {
     }
     setInput({
       geometry,
-      compoundId: 'water',
+      compoundId: liquid.id,
       phase: 'liquid',
       T_sat_K: values.T_sat_K,
       ...(values.P_Pa !== null ? { P_Pa: values.P_Pa } : {}),
@@ -58,6 +73,16 @@ export function ChfCalculator() {
             calculate();
           }}
         >
+          <CompoundAutocomplete
+            label="Liquid"
+            value={liquid}
+            includeRegistry={false}
+            gasesOnly={false}
+            liquidsOnly
+            onChange={(selection: CompoundSelection | null) =>
+              setLiquid(selection?.source === 'compound' ? selection : null)
+            }
+          />
           <TextField
             select
             size="small"

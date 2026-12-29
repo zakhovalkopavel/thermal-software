@@ -19,7 +19,10 @@ export class ChfInputDto {
   @IsEnum(ChfGeometry)
   geometry: ChfGeometry;
 
-  @ApiPropertyOptional({ description: 'Catalogue compoundId. Alternative to `fluid`.', example: 'water' })
+  @ApiPropertyOptional({
+    description: 'Catalogue compoundId. Alternative to `fluid`. Auto-fills CHF saturation properties.',
+    example: 'water',
+  })
   @IsOptional() @IsString()
   compoundId?: string;
 

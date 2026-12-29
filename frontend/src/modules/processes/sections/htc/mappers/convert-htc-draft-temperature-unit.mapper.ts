@@ -7,6 +7,7 @@ export function convertHtcDraftTemperatureUnit(draft: HtcDraft, unit: HtcTempera
   return {
     ...draft,
     comparisonTemperature_K: snapHtcKelvinToUnit(draft.comparisonTemperature_K, unit),
+    T_initial_K: snapHtcKelvinToUnit(draft.T_initial_K, unit),
     values: snapHtcKelvinRecord(draft.values, unit),
     condensation: snapHtcKelvinRecord(draft.condensation, unit),
     poolBoiling: snapHtcKelvinRecord(draft.poolBoiling, unit),

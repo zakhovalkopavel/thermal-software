@@ -15,7 +15,7 @@ export class ThermodynamicsChfController {
     summary: 'Pool-boiling CHF and minimum heat flux',
     description:
       'Lienhard–Dhir saturated CHF, Ivey–Morris subcooling, and Berenson minimum flux. '
-      + 'Water auto-fills saturation properties.',
+      + 'A catalogue liquid auto-fills saturation properties.',
   })
   @ApiBody({
     type: ChfInputDto,

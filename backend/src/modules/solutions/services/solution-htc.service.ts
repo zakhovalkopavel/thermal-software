@@ -22,6 +22,7 @@ import { SolutionHtcSweepResult } from '../types/solution-htc-sweep-result.type'
 import { SolutionBoilingSleService } from './solution-boiling-sle.service';
 import { SolutionExpansionService } from './solution-expansion.service';
 import { SolutionNucleateBoilingService } from './solution-nucleate-boiling.service';
+import { SolutionNucleateWindowService } from './solution-nucleate-window.service';
 import { SolutionPropertySweepService } from './solution-property-sweep.service';
 import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
 import { HtcRegimeHintService } from '../../thermodynamics/services/htc-regime-hint.service';
@@ -37,6 +38,7 @@ export class SolutionHtcService {
     private readonly sle: SolutionBoilingSleService,
     private readonly expansion: SolutionExpansionService,
     private readonly nucleate: SolutionNucleateBoilingService,
+    private readonly nucleateWindow: SolutionNucleateWindowService,
     private readonly numbers: DimensionlessNumbersService,
     private readonly hint: HtcRegimeHintService,
     private readonly rank: HtcCorrelationRankService,
@@ -44,6 +46,32 @@ export class SolutionHtcService {
 
   evaluate(query: SolutionHtcQueryDto): SolutionHtcResult {
     const primary = this.point(query, query.solute, query.massFraction, query.temperatureK);
+    const convection = query.regime === SolutionHtcRegime.Nucleate
+      ? this.point(
+        { ...query, regime: SolutionHtcRegime.Convection },
+        query.solute,
+        query.massFraction,
+        query.temperatureK,
+      )
+      : primary;
+    const nucleateMinimumTemperature_K = this.nucleate.endTemperatureK(
+      query.solute,
+      query.massFraction,
+      query.temperatureK,
+      query.pressurePa,
+      convection.h_W_m2K,
+      query.g_m_s2,
+    );
+    const window = this.nucleateWindow.evaluate(
+      query.solute,
+      query.massFraction,
+      query.temperatureK,
+      query.pressurePa,
+      query.T_surface_K,
+      query.geometry,
+      query.dimensions.a,
+      query.g_m_s2,
+    );
     return {
       primary,
       comparison: query.comparison
@@ -55,6 +83,10 @@ export class SolutionHtcService {
         boilingTemperature_K: this.sle.boilingTemperature(
           query.solute, query.massFraction, query.pressurePa,
         ),
+        ...(nucleateMinimumTemperature_K !== undefined
+          ? { nucleateMinimumTemperature_K }
+          : {}),
+        ...window,
       }),
       ...this.correlationPack(query, primary),
     };

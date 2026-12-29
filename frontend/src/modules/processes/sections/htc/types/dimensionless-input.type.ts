@@ -30,6 +30,13 @@ export type DimensionlessInput = {
     surfaceMaterial?: string;
     surfaceMaterialKind?: 'metal' | 'refractory';
     emissivity?: number;
+    surfaceFactorGamma?: number;
+  };
+  kobasko?: {
+    T_initial_K?: number;
+    partRadius_m?: number;
+    objectGeometry?: string;
+    objectDimensions?: Record<string, number>;
   };
   gasRadiation?: {
     bodyGeometry?: string;

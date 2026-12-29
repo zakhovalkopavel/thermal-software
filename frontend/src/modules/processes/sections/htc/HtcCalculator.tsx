@@ -6,6 +6,7 @@ import { HtcCorrelationSection } from './HtcCorrelationSection';
 import { HtcFluidSection } from './HtcFluidSection';
 import { HtcGeometrySection } from './HtcGeometrySection';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
+import { HtcParticleSection } from './HtcParticleSection';
 import { HtcSatSymbol } from './HtcSatSymbol';
 import { HtcResults } from './HtcResults';
 import { HtcSurfaceSection } from './HtcSurfaceSection';
@@ -19,6 +20,7 @@ import { HTC_UI } from './constants/htc-ui.constants';
 import { useCorrelations } from './hooks/useCorrelations';
 import { useDimensionless } from './hooks/useDimensionless';
 import { useHtcLiquidTemperature } from './hooks/useHtcLiquidTemperature';
+import { useHtcParticleSolid } from './hooks/useHtcParticleSolid';
 import { useHtcRegimeHint } from './hooks/useHtcRegimeHint';
 import { useHtcSolutionTemperature } from './hooks/useHtcSolutionTemperature';
 import { useSolutionHtc } from './hooks/useSolutionHtc';
@@ -26,6 +28,12 @@ import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
 import { convertHtcDraftTemperatureUnit } from './mappers/convert-htc-draft-temperature-unit.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import { htcCalculationDraft } from './mappers/htc-calculation-draft.mapper';
+import { htcCalculationGeometry } from './mappers/htc-calculation-geometry.mapper';
+import { htcCalculationGeometryKey } from './mappers/htc-calculation-geometry-key.mapper';
+import { htcCorrelationGeometryKey } from './mappers/htc-calculation-geometry-key.mapper';
+import { htcKobaskoCalculationInput } from './mappers/htc-kobasko-calculation-input.mapper';
+import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
 import { htcRegimeDriversChanged } from './mappers/htc-regime-drivers.mapper';
 import { applyHtcRegime } from './mappers/htc-regime-draft.mapper';
 import { preselectHtcRegime } from './mappers/preselect-htc-regime.mapper';
@@ -64,15 +72,17 @@ export function HtcCalculator() {
   const formDraft = regimeManual || !predictedRegime ? draft : preselectHtcRegime(draft, predictedRegime);
   const solutionMode = formDraft.fluidMode === 'solution';
   const geometryForForm = geometries.data?.find((item) => item.key === formDraft.geometry) ?? geometry;
-  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(formDraft.geometry);
-  const poolGeometry = formDraft.geometry === HTC_REGIME.nucleateGeometry;
-  const filmGeometry = (HTC_REGIME.filmGeometries as readonly string[]).includes(formDraft.geometry);
+  const calculationKey = htcCalculationGeometryKey(formDraft);
+  const correlationKey = htcCorrelationGeometryKey(formDraft);
+  const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(calculationKey);
+  const poolGeometry = calculationKey === HTC_REGIME.nucleateGeometry;
+  const filmGeometry = (HTC_REGIME.filmGeometries as readonly string[]).includes(calculationKey);
   const flowBoilingGeometry = formDraft.geometry === HTC_REGIME.flowBoilingGeometry;
-  const fluidizedGeometry = formDraft.geometry === HTC_REGIME.fluidizedGeometry;
+  const fluidizedGeometry = formDraft.fluidMode === 'fluidized';
   const correlationList = useMemo(() => correlations.data ?? [], [correlations.data]);
   const applicable = useMemo(
-    () => correlationList.filter((item) => item.geometry.includes(formDraft.geometry)),
-    [correlationList, formDraft.geometry],
+    () => correlationList.filter((item) => item.geometry.includes(correlationKey)),
+    [correlationList, correlationKey],
   );
   const surfaceTempFields = condensationGeometry || poolGeometry || filmGeometry
     ? HTC_FIELDS.surfaceTemperature.map((field) => ({ ...field, required: true }))
@@ -85,8 +95,9 @@ export function HtcCalculator() {
   };
   const liquidState = useHtcLiquidTemperature(formDraft, updateDraft, temperatureUnit);
   const solutionState = useHtcSolutionTemperature(formDraft, updateDraft, temperatureUnit);
-  const liquidStateError = liquidState.error ?? solutionState.error;
-  const liquidWindow = formDraft.fluidMode === 'liquid' ? liquidState.window : null;
+  const particleState = useHtcParticleSolid(formDraft);
+  const liquidStateError = liquidState.error ?? solutionState.error ?? particleState.error;
+  const liquidWindow = htcUsesLiquid(formDraft) ? liquidState.window : null;
   const patch = (next: Partial<HtcDraft>) => updateDraft({ ...formDraft, ...next });
   const setValue = (key: HtcFieldKey, value: number | null) =>
     updateDraft({ ...formDraft, values: { ...formDraft.values, [key]: value } });
@@ -113,7 +124,15 @@ export function HtcCalculator() {
         setSolutionInput(toSolutionHtcRequest(formDraft, geometryForForm));
         setInput(null);
       } else {
-        setInput(toDimensionlessInput(formDraft, geometryForForm));
+        setInput(
+          htcKobaskoCalculationInput(
+            toDimensionlessInput(
+              htcCalculationDraft(formDraft),
+              htcCalculationGeometry(formDraft, geometryForForm, geometries.data ?? []),
+            ),
+            formDraft,
+          ),
+        );
         setSolutionInput(null);
       }
       setFormError(null);
@@ -142,8 +161,17 @@ export function HtcCalculator() {
             onPressureUnit={setPressureUnit}
           />
           <HtcFluidSection draft={formDraft} units={units} onDraft={updateDraft} />
-          <HtcGeometrySection draft={formDraft} geometries={geometries.data ?? []} onDraft={setDraft} />
-          <HtcSurfaceSection draft={formDraft} geometry={geometryForForm} onDraft={setDraft} />
+          {fluidizedGeometry ? (
+            <HtcParticleSection
+              draft={formDraft}
+              units={units}
+              onDraft={updateDraft}
+              onFluidized={setFluidized}
+            />
+          ) : (
+            <HtcGeometrySection draft={formDraft} geometries={geometries.data ?? []} onDraft={setDraft} />
+          )}
+          <HtcSurfaceSection draft={formDraft} geometry={geometryForForm} units={units} onDraft={setDraft} />
           <Stack spacing={1}>
             <Typography variant="subtitle2">Surface temperature</Typography>
             <HtcNumberFieldGrid fields={surfaceTempFields} values={formDraft.values} onChange={setValue} units={units} columns={3} />
@@ -160,9 +188,6 @@ export function HtcCalculator() {
           )}
           {flowBoilingGeometry && (
             <HtcNumberFieldGrid fields={HTC_FIELDS.flowBoiling} values={formDraft.flowBoiling} onChange={setFlowBoil} units={units} />
-          )}
-          {fluidizedGeometry && (
-            <HtcNumberFieldGrid fields={HTC_FIELDS.fluidizedBed} values={formDraft.fluidizedBed} onChange={setFluidized} units={units} />
           )}
           <HtcCorrelationSection
             draft={formDraft}

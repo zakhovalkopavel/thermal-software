@@ -1,5 +1,6 @@
 import { withoutNulls } from '@/shared/utils/without-nulls';
 import { GEOMETRY_DIMENSIONS } from '../constants/geometry-dimensions.constants';
+import { GEOMETRY_FORM_DIMENSIONS } from '../constants/geometry-form-dimensions.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { HtcDraft } from '../types/htc-draft.type';
@@ -11,7 +12,11 @@ export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo
   if (draft.values.T_fluid_K === null) throw new Error('Enter the bath temperature.');
   if (draft.values.T_surface_K === null) throw new Error('Enter the surface temperature.');
   const missing = geometry.requiredDims.find((key) => draft.dims[key] === null || draft.dims[key] === undefined);
-  if (missing) throw new Error(`Enter dimension ${GEOMETRY_DIMENSIONS[missing]?.label ?? missing}.`);
+  if (missing) {
+    throw new Error(
+      `Enter dimension ${GEOMETRY_FORM_DIMENSIONS[geometry.key]?.[missing]?.label ?? GEOMETRY_DIMENSIONS[missing]?.label ?? missing}.`,
+    );
+  }
   const dimensionKeys = [...geometry.requiredDims, ...(geometry.optionalDims ?? [])];
   const dimensions = withoutNulls(
     Object.fromEntries(dimensionKeys.map((key) => [key, draft.dims[key] ?? null])),

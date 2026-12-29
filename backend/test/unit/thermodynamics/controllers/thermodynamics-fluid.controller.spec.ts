@@ -343,6 +343,13 @@ describe('GET /thermodynamics/geometry/list', () => {
     expect(entry).toBeDefined();
     expect(entry!.requiredDims).toContain('a');
     expect(entry!.transferSide).toBe('internal');
+    expect(entry!.description).toBe('Circular pipe');
+  });
+
+  it('names a vertical plate as an object form', () => {
+    const svc = buildService();
+    const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.VERTICAL_PLATE);
+    expect(entry!.description).toBe('Vertical plate');
   });
 
   it('should mark a flat plate as external transfer', () => {

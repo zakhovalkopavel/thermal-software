@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { recordedResponse } from '../../../../../../tests/setup/recorded-response';
 import { HTC_DEFAULTS } from '../constants/htc-defaults.constants';
 import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
+import { htcCalculationDraft } from './htc-calculation-draft.mapper';
+import { htcCalculationGeometry } from './htc-calculation-geometry.mapper';
 import { toDimensionlessInput } from './dimensionless-request.mapper';
 
 const GEOMETRIES = recordedResponse<FlowGeometryInfo[]>('GET /thermodynamics/geometry/list');
@@ -69,8 +71,21 @@ describe('htc › dimensionless-request', () => {
     expect(() => toDimensionlessInput({ ...DRAFT, values: { ...DRAFT.values, T_fluid_K: null } }, geometry('pipe_circular'))).toThrow(
       'Enter Fluid temperature.',
     );
-    expect(() => toDimensionlessInput(DRAFT, geometry('pipe_annulus'))).toThrow('Enter dimension b.');
+    expect(() => toDimensionlessInput(DRAFT, geometry('pipe_annulus'))).toThrow('Enter dimension b  Outer diameter.');
     expect(() => toDimensionlessInput({ ...DRAFT, fluidMode: 'named', fluid: '' }, geometry('pipe_circular'))).toThrow('Select a fluid.');
+    expect(() =>
+      toDimensionlessInput(
+        {
+          ...DRAFT,
+          fluidMode: 'fluidized',
+          fluidizedFluid: 'named',
+          fluid: 'air',
+          geometry: 'fluidized_bed',
+          dims: { a: null },
+        },
+        geometry('fluidized_bed'),
+      ),
+    ).toThrow('Enter particle diameter.');
   });
 
   it('sends a liquid catalogue compound with phase liquid', () => {
@@ -87,7 +102,7 @@ describe('htc › dimensionless-request', () => {
       compoundId: 'water',
       phase: 'liquid',
       geometry: 'pipe_circular',
-      surface: { surfaceMaterial: 'aisi_304', surfaceMaterialKind: 'metal' },
+      surface: { surfaceMaterial: 'aisi_304', surfaceMaterialKind: 'metal', surfaceFactorGamma: 1 },
       T_fluid_K: 300,
     });
     expect(input).not.toHaveProperty('fluid');
@@ -137,6 +152,31 @@ describe('htc › dimensionless-request', () => {
       dimensions: { b: 0.5 },
       condensation: { rho_l: 958, h_fg: 2.26e6 },
     });
+  });
+
+  it('sends pool boiling when nucleate is named on an object geometry', () => {
+    const plateDraft = {
+      ...DRAFT,
+      regime: 'nucleate' as const,
+      geometry: 'vertical_plate',
+      transferSide: 'external' as const,
+      dims: { b: 0.4 },
+      fluidMode: 'liquid' as const,
+      liquidCompound: { source: 'compound' as const, id: 'water', label: 'water' },
+      values: { ...DRAFT.values, T_fluid_K: 373.15, T_surface_K: 385, w_m_s: 0 },
+    };
+    const input = toDimensionlessInput(
+      htcCalculationDraft(plateDraft),
+      htcCalculationGeometry(plateDraft, geometry('vertical_plate'), GEOMETRIES),
+    );
+    expect(input).toMatchObject({
+      geometry: 'pool_boiling',
+      compoundId: 'water',
+      phase: 'liquid',
+      transferSide: 'external',
+      T_surface_K: 385,
+    });
+    expect(input.dimensions).toBeUndefined();
   });
 
   it('maps pool-boiling overrides for water nucleate boiling', () => {
@@ -372,9 +412,11 @@ describe('htc › dimensionless-request', () => {
         ...DRAFT,
         geometry: bed.key,
         dims: { a: 0.001 },
-        fluidMode: 'named',
+        fluidMode: 'fluidized',
+        fluidizedFluid: 'named',
         fluid: 'air',
         values: { ...DRAFT.values, T_fluid_K: 300, w_m_s: 0.2 },
+        fluidizedBed: { ...DRAFT.fluidizedBed, U_mf_m_s: 0.05 },
       },
       bed,
     );
@@ -382,7 +424,7 @@ describe('htc › dimensionless-request', () => {
       geometry: 'fluidized_bed',
       fluid: 'air',
       dimensions: { a: 0.001 },
-      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45, U_mf_m_s: 0.05 },
+      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45, U_mf_m_s: 0.05 },
     });
 
     const liquidBed = toDimensionlessInput(
@@ -390,7 +432,8 @@ describe('htc › dimensionless-request', () => {
         ...DRAFT,
         geometry: bed.key,
         dims: { a: 0.003 },
-        fluidMode: 'liquid',
+        fluidMode: 'fluidized',
+        fluidizedFluid: 'liquid',
         liquidCompound: { source: 'compound', id: 'water', label: 'water' },
         values: { ...DRAFT.values, T_fluid_K: 293.15, w_m_s: 0.1 },
         fluidizedBed: { ...DRAFT.fluidizedBed, U_mf_m_s: null, C_A: null },
@@ -401,7 +444,7 @@ describe('htc › dimensionless-request', () => {
       geometry: 'fluidized_bed',
       compoundId: 'water',
       phase: 'liquid',
-      fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
+      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 },
     });
     expect(liquidBed.fluidizedBed?.U_mf_m_s).toBeUndefined();
   });

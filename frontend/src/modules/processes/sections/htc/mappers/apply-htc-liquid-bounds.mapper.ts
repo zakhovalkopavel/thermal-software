@@ -1,4 +1,3 @@
-import { CONDENSATION_GEOMETRIES } from '../constants/condensation-geometries.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { HtcLiquidWindow } from '../types/htc-liquid-window.type';
@@ -14,7 +13,7 @@ export function applyHtcLiquidBounds(
   unit: HtcTemperatureUnit = HTC_UI.defaultTemperatureUnit,
 ): HtcDraft {
   if (draft.fluidMode !== 'liquid') return draft;
-  if ((CONDENSATION_GEOMETRIES as readonly string[]).includes(draft.geometry)) return draft;
+  if (draft.regime === 'condensation') return draft;
   if (bounds.id != null && draft.liquidCompound?.id !== bounds.id) return draft;
   if (!bounds.capable) return draft;
   if (htcTemperatureInsideWindow(draft.values.T_fluid_K, bounds)) return draft;

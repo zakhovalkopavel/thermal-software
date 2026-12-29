@@ -4,6 +4,7 @@ import type { HtcDraft } from '../types/htc-draft.type';
 import type { HtcRegime } from '../types/htc-regime.type';
 import type { HtcTemperatureUnit } from '../types/htc-temperature-unit.type';
 import { geometryTransferSide } from './geometry-transfer-side.mapper';
+import { htcObjectGeometry } from './htc-object-geometry.mapper';
 import { snapHtcAutoselectKelvin } from './snap-htc-autoselect-kelvin.mapper';
 
 const WATER = {
@@ -15,7 +16,7 @@ const WATER = {
   cas: null,
 };
 
-/** Applies geometry, temperatures, and fluid defaults for the selected HTC regime. */
+/** Applies temperatures and fluid defaults for the selected HTC regime. */
 export function applyHtcRegime(
   draft: HtcDraft,
   regime: HtcRegime,
@@ -31,6 +32,15 @@ function applyHtcRegimeGeometry(
   unit: HtcTemperatureUnit,
 ): HtcDraft {
   const preferredCorrelation = '';
+  if (draft.fluidMode === 'fluidized') {
+    return {
+      ...draft,
+      regime: 'convection',
+      geometry: HTC_REGIME.fluidizedGeometry,
+      dims: { a: draft.dims.a ?? HTC_UI.fluidizedParticleDiameter_m },
+      preferredCorrelation,
+    };
+  }
   if (draft.fluidMode === 'solution') {
     const solutionRegime = regime === 'nucleate' ? 'nucleate' : 'convection';
     return {
@@ -53,13 +63,13 @@ function applyHtcRegimeGeometry(
       },
     };
   }
+  const object = htcObjectGeometry(draft);
   if (regime === 'nucleate') {
     const next = HTC_REGIME.defaults.nucleate;
     return {
       ...draft,
+      ...object,
       regime,
-      geometry: next.geometry,
-      dims: next.dims,
       preferredCorrelation,
       fluidMode: 'liquid',
       liquidCompound: draft.liquidCompound ?? WATER,
@@ -75,9 +85,8 @@ function applyHtcRegimeGeometry(
     const next = HTC_REGIME.defaults.film;
     return {
       ...draft,
+      ...object,
       regime,
-      geometry: next.geometry,
-      dims: next.dims,
       preferredCorrelation,
       fluidMode: 'liquid',
       liquidCompound: draft.liquidCompound ?? WATER,
@@ -93,9 +102,8 @@ function applyHtcRegimeGeometry(
     const next = HTC_REGIME.defaults.condensation;
     return {
       ...draft,
+      ...object,
       regime,
-      geometry: next.geometry,
-      dims: next.dims,
       preferredCorrelation,
       fluidMode: 'liquid',
       liquidCompound: draft.liquidCompound ?? WATER,
@@ -109,11 +117,8 @@ function applyHtcRegimeGeometry(
   }
   return {
     ...draft,
+    ...object,
     regime: 'convection',
-    geometry: draft.geometry === 'pool_boiling' || draft.geometry.startsWith('film_boiling_') || draft.geometry.startsWith('condensation_')
-      ? 'pipe_circular'
-      : draft.geometry,
-    dims: draft.geometry === 'pipe_circular' ? draft.dims : { a: 0.05 },
     preferredCorrelation,
   };
 }

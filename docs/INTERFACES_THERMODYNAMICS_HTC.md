@@ -5,8 +5,9 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | DTO | Role |
 |---|---|
 | `ChfInputDto` / `ChfOverridesDto` / `ChfResultDto` | `POST /thermodynamics/chf` |
+| `LeidenfrostInputDto` / `LeidenfrostResultDto` | `POST /thermodynamics/leidenfrost`; optional `method` forces one model |
 | `FlowBoilingInputDto` | Nested `flowBoiling` on `DimensionlessInputDto` |
-| `FluidizedBedInputDto` | Nested `fluidizedBed` on `DimensionlessInputDto`; `U_mf_m_s` optional; optional `C_A` |
+| `FluidizedBedInputDto` | Nested `fluidizedBed` on `DimensionlessInputDto`; optional `particleCompoundId`; `U_mf_m_s` optional; optional `C_A` |
 | `FluidizedBedResultDto` | Nested `fluidizedBed` on `DimensionlessResultDto`: limits, voidage, regime, wall and particle \(h\) |
 | `FilmBoilingInputDto.sigma` | Berenson plate surface tension |
 | `CondensationFilmInputDto` `G_kg_m2s`, `x`, `Pc_Pa` | In-tube condensation |
@@ -18,10 +19,12 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `FlowGeometry.CONDENSATION_HORIZONTAL_TUBE_BUNDLE` | Needs `N_L` |
 | `FlowGeometry.CONDENSATION_FINNED_TUBE` | Needs `a`, `e`, `p`, `c` |
 | `GeometryListEntryDto.transferSide` | `internal` or `external` on `GET /geometry/list` |
+| `GeometryListEntryDto.description` | Object-form name; convection regime is not part of the form |
 | `DimensionlessInputDto.transferSide` / `compareKeys` | Side filter (400 on mismatch); selected comparison keys |
-| `HtcSurfaceInputDto` | Nested `surface`: material id/kind, scalar \(\varepsilon\), and optional Leidenfrost gate inputs |
+| `HtcSurfaceInputDto` | Nested `surface`: material id/kind, scalar \(\varepsilon\), Carbajo \(\gamma\), Leidenfrost gate inputs, and optional `leidenfrostMethod` |
 | `GasRadiationInputDto` | Nested `gasRadiation` enclosure for external gas \(L\) |
-| `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime, boiling-curve windows (`criticalTemperature_K`), and ranked correlation row |
+| `KobaskoHintInputDto` | Nested `kobasko` on `DimensionlessInputDto`: \(T_\mathrm{o}\), \(R\), object geometry and dimensions for \(\alpha_\mathrm{conv}\) |
+| `RegimeHintDto` / `RankedCorrelationDto` | Predicted regime, Kobasko \(T_\mathrm{II}\) / \(T_\mathrm{I}\), CHF wall, and ranked correlation row |
 | `DimensionlessResultDto` HTC pack fields | `regimeHint`, `correlations`, radiation split |
 | `FlowRegime.NUCLEATE` / `FlowRegime.FILM` | Pool and film boiling packs; `isNatural` is false |
 | `CorrelationListEntryDto.title` | Literature name on `GET /thermodynamics/correlations` |

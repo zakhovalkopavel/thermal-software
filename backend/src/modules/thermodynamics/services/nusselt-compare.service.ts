@@ -8,6 +8,7 @@ import { PoolBoilingRangeService } from './pool-boiling-range.service';
 import { CorrelationValidity } from '../utils/correlation-validity';
 import { CorrelationSelectorHelper } from '../utils/correlation-selector';
 import { CorrelationNameAlias } from '../utils/correlation-name-alias';
+import { ObjectFormGeometry } from '../utils/object-form-geometry';
 
 /**
  * Fills `allCorrelations` for API comparison packs.
@@ -23,7 +24,16 @@ export class NusseltCompareService {
   ) {}
 
   nusseltCompare(dto: DimensionlessInputDto): DimensionlessResultDto {
-    const resolved = this.props.resolve(dto, (input) => this.fluidResolve.scalars(input));
+    let form = ObjectFormGeometry.fromVelocity(dto);
+    let resolved = this.props.resolve(form, (input) => this.fluidResolve.scalars(input));
+    if (!dto.forceRegime) {
+      const refined = ObjectFormGeometry.fromBuoyancy(dto, resolved.Re, resolved.Gr);
+      if (refined.geometry !== form.geometry) {
+        form = refined;
+        resolved = this.props.resolve(form, (input) => this.fluidResolve.scalars(input));
+      }
+    }
+    dto = form;
     const result = this.numbers.nusselt(dto, resolved);
     const allCorrelations: Record<string, { Nu: number; rangeValid: boolean; warning?: string }> = {};
     const keys = dto.compareKeys && dto.compareKeys.length > 0 && !dto.compareAll

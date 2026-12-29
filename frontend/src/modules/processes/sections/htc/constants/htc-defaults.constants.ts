@@ -1,6 +1,7 @@
 import type { BodyGeometryDraft } from '../types/body-geometry-draft.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { VelocitySweepDraft } from '../types/velocity-sweep-draft.type';
+import { HTC_PARTICLE_MATERIALS } from './htc-particle-materials.constants';
 import { HTC_UI } from './htc-ui.constants';
 
 const DRAFT: HtcDraft = {
@@ -9,8 +10,11 @@ const DRAFT: HtcDraft = {
   geometry: 'pipe_circular',
   dims: { a: 0.05 },
   fluidMode: 'mixture',
+  fluidizedFluid: 'named',
   fluid: HTC_UI.defaultNamedFluid,
   liquidCompound: null,
+  particleCompound: HTC_PARTICLE_MATERIALS.defaultSelection,
+  particleOther: false,
   solutionSolute: 'NaCl',
   solutionMassPercent: 10,
   comparisonEnabled: false,
@@ -54,11 +58,8 @@ const DRAFT: HtcDraft = {
   },
   flowBoilingHorizontal: true,
   fluidizedBed: {
-    rho_p: 2500,
-    Cp_p: 800,
-    lambda_p: 1.5,
     alpha_mf: 0.45,
-    U_mf_m_s: 0.05,
+    U_mf_m_s: null,
     C_A: null,
   },
   forceRegime: '',
@@ -69,6 +70,9 @@ const DRAFT: HtcDraft = {
   surfaceMaterial: 'aisi_304',
   surfaceMaterialKind: 'metal',
   emissivity: null,
+  surfaceFactorGamma: HTC_UI.carbajoSmoothGamma,
+  T_initial_K: null,
+  partRadius_m: null,
   enclosureGeometry: 'cylinder',
   enclosureDims: { a: 0.05, b: 0.2, c: null },
   enclosureVolume_m3: null,

@@ -130,15 +130,24 @@ compare natural-convection Nusselt correlations the same way as
 and, when a comparison was requested, `allCorrelations`.
 When the wall is above saturation and a printed Tolubinsky bubble row exists,
 the response also carries nucleate α from \(Nu = 75 K^{0.7} Pr^{-0.2}\).
+`endTemperatureK` on `SolutionNucleateBoilingService` then forms Kobasko
+\(T_\mathrm{II}\) from that row, saturation properties and convective \(h\).
 Liquid and vapour properties are taken on the saturation line at the solution
 boiling temperature and the requested pressure.
 When no bubble row matches and the salt is NaCl, \(\mathrm{Na}_2\mathrm{SO}_4\), or \(\mathrm{KNO}_3\)
 inside the Jamialahmadi 2004 Table 1 concentration window, nucleate α is eq. (41), p. 741.
 The implied heat flux from the wall superheat must also sit in \(10\)–\(350\,\mathrm{kW/m}^2\).
-Default pool boiling stays Rohsenow.
+When that printed salt method does not apply, default pool boiling is Rohsenow
+with solution saturation \(\rho_l\), \(\mu_l\), \(\lambda_l\), \(c_p\) and \(\sigma\),
+water vapour density and latent heat, and water–copper polished \(C_{sf}=0.0128\).
 Optional `regime`: `convection` reports natural-convection \(h\) only; `nucleate`
 reports nucleate \(\alpha\) as \(h\). Film boiling and condensation are not offered
-for solutions. The response includes `regimeHint`. The salt film-suppression
+for solutions. The response includes `regimeHint`. When a printed Tolubinsky
+bubble row exists, developed nucleate starts at Kobasko \(T_\mathrm{II}\);
+otherwise the hint still uses the solution boiling point. The ceiling is the
+wall where Auto Rohsenow flux equals CHF from the same solution saturation
+properties. `regimeHint` then carries `nucleateMaximumTemperature_K`,
+`criticalTemperature_K`, `q_crit_W_m2` and `q_min_W_m2`. The salt film-suppression
 threshold is unknown until a registered salt-specific source exists. Optional
 `part` remains on the API for later quench use; the HTC calculator does not
 send it and does not show Kobasko duration. The calculator results table does

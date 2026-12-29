@@ -1,26 +1,22 @@
+import { HTC_GEOMETRY_FORMS } from '../constants/htc-geometry-forms.constants';
+import { HTC_PHASE_CHANGE_GEOMETRY } from '../constants/htc-phase-change-geometry.constants';
 import { HTC_REGIME } from '../constants/htc-regime.constants';
 import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 import { geometryTransferSide } from './geometry-transfer-side.mapper';
 
+/** Object shapes for the selected transfer side. Phase-change keys stay off the form list. */
 export function htcGeometryChoices(
   geometries: FlowGeometryInfo[],
   draft: HtcDraft,
 ): FlowGeometryInfo[] {
   const side = geometries.filter((item) => geometryTransferSide(item) === draft.transferSide);
-  if (draft.fluidMode === 'solution' || draft.regime === 'convection') {
-    return side.filter(
-      (item) =>
-        item.key !== HTC_REGIME.nucleateGeometry
-        && !(HTC_REGIME.filmGeometries as readonly string[]).includes(item.key)
-        && !(HTC_REGIME.condensationGeometries as readonly string[]).includes(item.key),
-    );
+  if (draft.fluidMode === 'fluidized') {
+    return side.filter((item) => item.key === HTC_REGIME.fluidizedGeometry);
   }
-  if (draft.regime === 'film') {
-    return side.filter((item) => (HTC_REGIME.filmGeometries as readonly string[]).includes(item.key));
-  }
-  if (draft.regime === 'condensation') {
-    return side.filter((item) => (HTC_REGIME.condensationGeometries as readonly string[]).includes(item.key));
-  }
-  return side.filter((item) => item.key === HTC_REGIME.nucleateGeometry);
+  return side.filter(
+    (item) =>
+      !(HTC_PHASE_CHANGE_GEOMETRY.hiddenObjectKeys as readonly string[]).includes(item.key)
+      && !(HTC_GEOMETRY_FORMS.hiddenAliasKeys as readonly string[]).includes(item.key),
+  );
 }

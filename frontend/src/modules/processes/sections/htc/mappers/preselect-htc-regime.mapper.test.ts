@@ -3,17 +3,20 @@ import { HTC_DEFAULTS } from '../constants/htc-defaults.constants';
 import { preselectHtcRegime } from './preselect-htc-regime.mapper';
 
 describe('htc › preselect-regime', () => {
-  it('switches a liquid to pool boiling and keeps the entered temperatures', () => {
+  it('names nucleate boiling and keeps the object geometry and temperatures', () => {
     const draft = preselectHtcRegime(
       {
         ...HTC_DEFAULTS.draft,
         fluidMode: 'liquid',
+        transferSide: 'external',
+        geometry: 'vertical_plate',
+        dims: { b: 0.4 },
         values: { ...HTC_DEFAULTS.draft.values, T_fluid_K: 373.15, T_surface_K: 388 },
       },
       'nucleate',
     );
     expect(draft.regime).toBe('nucleate');
-    expect(draft.geometry).toBe('pool_boiling');
+    expect(draft.geometry).toBe('vertical_plate');
     expect(draft.values.T_fluid_K).toBe(373.15);
     expect(draft.values.T_surface_K).toBe(388);
     expect(draft.fluidMode).toBe('liquid');

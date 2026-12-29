@@ -11,27 +11,27 @@ describe('htc › dimension-field-specs', () => {
     expect(toDimensionFieldSpecs(annulus)).toMatchInlineSnapshot(`
       [
         {
-          "helperText": "Pipe, cylinder and sphere radius; particle diameter; duct side; annulus inner diameter; rotating body radius",
+          "helperText": undefined,
           "key": "a",
-          "label": "a",
+          "label": "a  Inner diameter",
           "max": undefined,
           "min": 0,
           "required": true,
           "unit": "m",
         },
         {
-          "helperText": "Annulus outer diameter, duct / plate / cylinder height, outer radius",
+          "helperText": undefined,
           "key": "b",
-          "label": "b",
+          "label": "b  Outer diameter",
           "max": undefined,
           "min": 0,
           "required": true,
           "unit": "m",
         },
         {
-          "helperText": "Optional — Streamwise length for Hausen and G1; override elsewhere",
+          "helperText": "Optional",
           "key": "L",
-          "label": "L",
+          "label": "L  Length",
           "max": undefined,
           "min": 0,
           "required": false,

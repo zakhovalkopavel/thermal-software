@@ -23,7 +23,7 @@ Do not add a quench module, heating solver, or furnace-wall radiation here.
 | Contract | [`HTC_SECTION.md`](HTC_SECTION.md) remains the product contract. This file is the implementation plan |
 | Form order | Medium and medium state first. Then internal / external. Then geometry, dimensions, surface, surface temperature |
 | Transfer side | `GET /thermodynamics/geometry/list` gains `transferSide`: `internal` or `external`. Existing geometry keys stay. Internal / external is a filter, not a second geometry name |
-| Regime | The form preselects the predicted regime and matching geometry. The user can still change it |
+| Regime | The form preselects the predicted regime and keeps the object geometry. Nucleate calculation uses `pool_boiling`. The user can still change the regime |
 | Auto correlation | `CorrelationSelectorHelper.best` stays the Auto switch. Ranking does not replace documented Auto |
 | Leidenfrost | The hint calls [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md). Missing wall properties, an oil curve, or a salt model leave nucleate versus film unnamed. The Incropera \(\Delta T_{e,D} \approx 120\,\mathrm{K}\) marker stays a water film-boiling warning |
 | CHF tab | Keep the CHF / MHF tab as the detailed calculator. The hint reuses `ChfService` |

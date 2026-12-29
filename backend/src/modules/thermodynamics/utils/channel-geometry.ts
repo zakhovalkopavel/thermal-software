@@ -113,6 +113,7 @@ export class ChannelGeometryHelper {
       case FlowGeometry.VERTICAL_PLATE:
       case FlowGeometry.VERTICAL_CYLINDER:
       case FlowGeometry.INCLINED_PLATE:
+      case FlowGeometry.MIXED_PLATE_VERTICAL:
       case FlowGeometry.CONDENSATION_VERTICAL_PLATE:
         return b !== 0 ? b : a;
       case FlowGeometry.CONDENSATION_HORIZONTAL_TUBE:

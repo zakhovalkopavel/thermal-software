@@ -13,6 +13,7 @@ import { RegimeHint } from '../types/regime-hint.type';
 import { HtcBoilingTemperature } from '../utils/htc-boiling-temperature';
 import { LeidenfrostRequestFromDto } from '../utils/leidenfrost-request-from-dto';
 import { ChfService } from './chf.service';
+import { KobaskoNucleateWindowService } from './kobasko-nucleate-window.service';
 import { LeidenfrostGateService } from './leidenfrost-gate.service';
 import { PoolBoilingRangeService } from './pool-boiling-range.service';
 
@@ -23,6 +24,7 @@ export class HtcRegimeHintService {
     private readonly chf: ChfService,
     private readonly poolRange: PoolBoilingRangeService,
     private readonly leidenfrost: LeidenfrostGateService,
+    private readonly kobasko: KobaskoNucleateWindowService,
   ) {}
 
   forFluid(dto: DimensionlessInputDto): RegimeHint {
@@ -47,6 +49,10 @@ export class HtcRegimeHintService {
     const criticalTemperature_K = dto.phase === FluidPhase.Liquid
       ? this.poolRange.criticalSurfaceTemperatureK(dto)
       : undefined;
+    const window = dto.phase === FluidPhase.Liquid && Tsat !== undefined
+      ? this.kobasko.forFluid(dto, Tsat)
+      : undefined;
+    if (window?.missing.length) missing.push(...window.missing);
     if (
       dto.phase === FluidPhase.Liquid
       && leidenfrost === undefined
@@ -60,6 +66,10 @@ export class HtcRegimeHintService {
       ...(Tsat !== undefined ? { boilingTemperature_K: Tsat } : {}),
       ...(leidenfrost !== undefined ? { leidenfrostTemperature_K: leidenfrost } : {}),
       ...(criticalTemperature_K !== undefined ? { criticalTemperature_K } : {}),
+      ...(window?.minimumTemperature_K !== undefined
+        ? { nucleateMinimumTemperature_K: window.minimumTemperature_K } : {}),
+      ...(window?.maximumTemperature_K !== undefined
+        ? { nucleateMaximumTemperature_K: window.maximumTemperature_K } : {}),
       ...(chf.q_crit_W_m2 !== undefined ? { q_crit_W_m2: chf.q_crit_W_m2 } : {}),
       ...(chf.q_min_W_m2 !== undefined ? { q_min_W_m2: chf.q_min_W_m2 } : {}),
       missingBoundaries: missing,
@@ -77,7 +87,13 @@ export class HtcRegimeHintService {
       hint.regime = null;
       return hint;
     }
-    if (Ts <= Tsat) {
+    const water = HtcBoilingTemperature.isWater(dto);
+    const floor_K = window?.minimumTemperature_K ?? (water ? undefined : Tsat);
+    if (floor_K === undefined) {
+      hint.regime = null;
+      return hint;
+    }
+    if (Ts <= floor_K) {
       hint.regime = HtcHintRegime.Convection;
       return hint;
     }
@@ -87,6 +103,13 @@ export class HtcRegimeHintService {
     }
     if (Ts > leidenfrost) {
       hint.regime = HtcHintRegime.Film;
+      return hint;
+    }
+    if (
+      window?.maximumTemperature_K !== undefined
+      && Ts > window.maximumTemperature_K
+    ) {
+      hint.regime = null;
       return hint;
     }
     if (this.poolRange.exceedsCritical(dto)) {
@@ -101,6 +124,11 @@ export class HtcRegimeHintService {
     temperatureK: number;
     T_surface_K: number;
     boilingTemperature_K?: number;
+    nucleateMinimumTemperature_K?: number;
+    nucleateMaximumTemperature_K?: number;
+    criticalTemperature_K?: number;
+    q_crit_W_m2?: number;
+    q_min_W_m2?: number;
   }): RegimeHint {
     const missing: string[] = [HTC_HINT.saltThresholdUnknown];
     const notes: string[] = [HTC_HINT.solutionFilmRefused, LEIDENFROST.saltNoModel];
@@ -108,11 +136,27 @@ export class HtcRegimeHintService {
       missing.push(HTC_HINT.missingBoilingPoint);
       return { regime: null, missingBoundaries: missing, notes };
     }
+    if (input.q_crit_W_m2 === undefined) missing.push(HTC_HINT.missingChf);
     const boiling = input.boilingTemperature_K;
-    const regime = input.T_surface_K <= boiling ? HtcHintRegime.Convection : HtcHintRegime.Nucleate;
+    const floor = input.nucleateMinimumTemperature_K ?? boiling;
+    const ceiling = input.nucleateMaximumTemperature_K ?? input.criticalTemperature_K;
+    let regime: HtcHintRegime | null = input.T_surface_K <= floor
+      ? HtcHintRegime.Convection
+      : HtcHintRegime.Nucleate;
+    if (ceiling !== undefined && input.T_surface_K > ceiling) {
+      regime = null;
+    }
     return {
       regime,
       boilingTemperature_K: boiling,
+      ...(input.nucleateMinimumTemperature_K !== undefined
+        ? { nucleateMinimumTemperature_K: input.nucleateMinimumTemperature_K } : {}),
+      ...(input.nucleateMaximumTemperature_K !== undefined
+        ? { nucleateMaximumTemperature_K: input.nucleateMaximumTemperature_K } : {}),
+      ...(input.criticalTemperature_K !== undefined
+        ? { criticalTemperature_K: input.criticalTemperature_K } : {}),
+      ...(input.q_crit_W_m2 !== undefined ? { q_crit_W_m2: input.q_crit_W_m2 } : {}),
+      ...(input.q_min_W_m2 !== undefined ? { q_min_W_m2: input.q_min_W_m2 } : {}),
       missingBoundaries: missing,
       notes,
     };
