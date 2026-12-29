@@ -133,6 +133,23 @@ create or change the shared dataset. Confirm writes
 `shared/processed/heat-transfer/<source-id>/figure-reads.json`. A later
 Confirm replaces that figure table. Dataset opens the stored JSON file.
 
+Confirm also copies the full page image and the figure config to
+`shared/processed/heat-transfer/<source-id>/pages/`. In that copy `pageImage`
+is only the file name. Figures on the same page share one image. The Figures
+screen shows the stored page when it exists, and the working page before the
+first Confirm. A working config is used before the stored one. When the
+working files are gone, the screen lists the figure from the stored config
+and takes its marks from `figure-reads.json`. Traced curves are not stored
+there. A later Confirm refreshes the stored page. The page images are scans
+of published works and are git-ignored; the configs are not. Move the images
+with [`PROCESSED_IMAGES.md`](PROCESSED_IMAGES.md).
+
+Confirm takes the coordinate names from `xName` and `yName`, and writes the
+unit `1` for a name it does not know. Use SI names such as `wallSuperheatK`,
+`heatFlux_W_m2` and `surfaceTemperatureK`, with ticks in the same unit, before
+Confirm. After the first Confirm, set the units on the file and the fluid,
+pressure, wall and finish on the table or series. A later Confirm keeps them.
+
 The figure list shows `not confirmed`, `edited, not confirmed`,
 `confirmed`, or `confirmed, then edited`.
 

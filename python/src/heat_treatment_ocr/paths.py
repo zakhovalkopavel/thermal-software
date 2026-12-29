@@ -39,7 +39,7 @@ OCR_JOB_REL: dict[str, str] = {
     "b12-petrash-cooling-rates": "quenching/salt-cooling-curves/OCR-cooling-rates/petrash-1959",
     "b1-kutateladze-1979": "thermal-exchange/boiling/OCR/kutateladze-1979",
     "b2-mikheev": "thermal-exchange/boiling/OCR/mikheev-1977",
-    "b3-kutateladze-borishanskiy": "thermal-exchange/heat-transfer-handbooks/OCR/kutateladze-borishanskiy-1958",
+    "b3-kutateladze-borishanskiy": "thermal-exchange/heat-transfer/OCR/kutateladze-borishanskiy-1958",
     "b4-kondratiev": "thermal-exchange/regular-regime/OCR/kondratiev-1954",
     "b5-bubble-dynamics": "quenching/kobasko-heat-transfer/OCR/bubble-dynamics",
     "b6-kobasko-ht-fundamentals": "quenching/kobasko-heat-transfer/OCR/kobasko-ht-fundamentals",

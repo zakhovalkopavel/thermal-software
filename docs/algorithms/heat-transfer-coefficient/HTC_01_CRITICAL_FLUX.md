@@ -168,10 +168,24 @@ missing oil curve, or a salt solution leave nucleate versus film unnamed.
 
 ---
 
-## 5. References
+## 5. Measured boiling curves
+
+Confirmed figure reads with a measured maximum and transition branch are
+`buiDhir1985`, `petersonBajorek2002` and `kalinin1987` under
+`shared/processed/heat-transfer/<source-id>/figure-reads.json`. They record the
+wall, the finish, and steady or transient mode where the source prints them.
+No calculator formula is fitted to them. The figure list is
+[`HTC_HEAT_FLUX_FIGURE_CHECKLIST.md`](../../plans/HTC_HEAT_FLUX_FIGURE_CHECKLIST.md).
+
+---
+
+## 6. References
 
 **Refs** ([REFERENCES](../../REFERENCES.md)):
 
 - [107] `Incropera2011`
 - [93] `Kutateladze1979`
 - [199] `AhmadMeyerHartwigMudawar2024`
+- [198] `BuiDhir1985`
+- [202] `PetersonBajorek2002`
+- [205] `KalininBerlinKostiouk1987`

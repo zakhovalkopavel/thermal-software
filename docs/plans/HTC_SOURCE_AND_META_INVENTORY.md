@@ -55,6 +55,11 @@ After editing `references.json`, run `make references-generate` and
 |---|---|
 | `shared/processed/heat-transfer/nucleate-boiling-htc/checkpoints.json` | Printed calculated nucleate HTC |
 | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 57, 58, 59, 63, and 64 figure reads |
+| `shared/processed/heat-transfer/buiDhir1985/figure-reads.json` | Figs. 3–5, transition boiling of water on copper |
+| `shared/processed/heat-transfer/petersonBajorek2002/figure-reads.json` | Figs. 4–8, quenched cylinders and minimum film temperature |
+| `shared/processed/heat-transfer/kalinin1987/figure-reads.json` | Fig. 47a–f, reprinted boiling curves |
+| `shared/processed/heat-transfer/zakharchenko2014/figure-reads.json` | Figs. 1.3 and 2.18–2.20, oxidized steel and rail joint bars |
+| `shared/processed/heat-transfer/<source-id>/pages/` | Page images (git-ignored) and axis configs of confirmed figures |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-checkpoint-register.data.ts` | Calculator comparison register |
 | `backend/test/unit/thermodynamics/data/nucleate-boiling-htc-figure-read-register.data.ts` | Figure-read comparison register |
 | `shared/processed/heat-treatment/quenchant-model-parameters/*.json` | Boiling / quench coefficients |
@@ -103,7 +108,7 @@ Python-container reports land in host `tmp/reports/python`, which is
 
 `summary.ref` is the OCR job’s label. It is not always a catalog `RefKey`.
 
-### 4.1 `tmp/sources/thermal-exchange/heat-transfer-handbooks/OCR/`
+### 4.1 `tmp/sources/thermal-exchange/heat-transfer/OCR/`
 
 | source-id | engine | pages in summary | Catalog `RefKey` | Notes |
 |---|---|---|---|---|
@@ -179,7 +184,7 @@ comparison dumps, not the dataset source.
 - `Основы теплопередачи (Михеев, Михеева 1977).pdf`
 - `Development of new universal correlations for minimum heat flux point (Ahmad, Mayer, Hartwig, Mudawar 2024).pdf` (`AhmadMeyerHartwigMudawar2024`; cryogen \(T_{\min}\) and \(q_{\min}\))
 
-### 5.2 Handbook pool `tmp/sources/thermal-exchange/heat-transfer-handbooks/`
+### 5.2 Handbook pool `tmp/sources/thermal-exchange/heat-transfer/`
 
 Handbooks: Incropera 2011, VDI 2010, Rohsenow 1998, Isachenko 1981,
 Mikheev 1977 djvu, Borishansky 1958, Gelperin 1981, Gogonin 2023.
@@ -193,6 +198,9 @@ Kang–Yang 2017, Na–Chiou 1979.
 Boiling papers: Cooper 1984, Stephan–Abdelsalam 1980, Hamilton 2005,
 Agma–Yildiz 2024, Jamialahmadi 2004, Peyghambarzadeh 2014, Gu 2020,
 Hoang 2017, Feng 2019, Rini 2001.
+
+Quenching HTC papers: Price–Fletcher 1980, Hernandez-Morales–Brimacombe–Hawbolt
+1992 (not read by OCR yet).
 
 ### 5.3 Sources that printed the formulas now in session docs
 

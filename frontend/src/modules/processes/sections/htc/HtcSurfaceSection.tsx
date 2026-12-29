@@ -4,6 +4,7 @@ import { NumberFieldGrid } from '../../components/NumberFieldGrid';
 import { useMetalList, useRefractoryProducts } from '../../../materials';
 import { BODY_SHAPES } from './constants/body-shapes.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
+import { HTC_SURFACE_LABELS } from './constants/htc-surface-labels.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
 import { htcDenseRefractories } from './mappers/htc-dense-refractories.mapper';
 import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
@@ -73,7 +74,7 @@ export function HtcSurfaceSection({
             <MenuItem value="">None</MenuItem>
             {metalChoices.map((item) => (
               <MenuItem key={`metal:${item.materialId}`} value={`metal:${item.materialId}`}>
-                {item.name}
+                {HTC_SURFACE_LABELS[item.materialId] ?? item.name}
               </MenuItem>
             ))}
             {refractoryChoices.map((item) => (

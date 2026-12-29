@@ -6,6 +6,8 @@ import { MOLTEN_SALT_FLUIDIZED } from '../constants/molten-salt-fluidized.consta
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { FluidizedBedInputDto } from '../dto/dimensionless/fluidized-bed-input.dto';
+import { FluidizedBedLimitsDto } from '../dto/dimensionless/fluidized-bed-limits.dto';
+import { FluidizedBedBase } from '../types/fluidized-bed-base.type';
 import { FluidizedBedParticleProps } from '../types/fluidized-bed-particle-props.type';
 import { FluidizedBedProps } from '../types/fluidized-bed-props.type';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
@@ -22,7 +24,28 @@ export class FluidizedBedFilmService {
     private readonly solidProps: SolidPropertyService,
   ) {}
 
+  /** Velocity range in which the bed is fluidized. The flow velocity is not used. */
+  limits(dto: DimensionlessInputDto): FluidizedBedLimitsDto {
+    const { U_mf_m_s, U_t_m_s } = this.base(dto);
+    return { U_mf_m_s, U_t_m_s };
+  }
+
   resolve(dto: DimensionlessInputDto): FluidizedBedProps {
+    const base = this.base(dto);
+    const U = dto.w_m_s;
+    if (!(U !== undefined && U > 0)) {
+      throw new BadRequestException('Fluidized bed requires w_m_s.');
+    }
+    if (!base.liquid && !(base.Cp_p > 0)) {
+      throw new BadRequestException(
+        'Gas-fluidized bed requires particle heat capacity.',
+      );
+    }
+    this.assertFluidized(U, base);
+    return { ...base, U_m_s: U, voidage: this.voidage(U, base) };
+  }
+
+  private base(dto: DimensionlessInputDto): FluidizedBedBase {
     this.assertNotMoltenSalt(dto);
     const liquid = dto.phase === FluidPhase.Liquid;
     const bed = dto.fluidizedBed ?? {};
@@ -33,17 +56,10 @@ export class FluidizedBedFilmService {
     const Cp_p = particle.Cp_p;
     const lambda_p = particle.lambda_p;
     const alpha_mf = bed.alpha_mf ?? dto.dimensions?.epsilon;
-    const U = dto.w_m_s;
     if (!(d_p !== undefined && d_p > 0) || !(rho_p > 0)
-      || !(alpha_mf !== undefined && alpha_mf > 0 && alpha_mf < 1)
-      || !(U !== undefined && U > 0)) {
+      || !(alpha_mf !== undefined && alpha_mf > 0 && alpha_mf < 1)) {
       throw new BadRequestException(
-        'Fluidized bed requires dimensions.a, w_m_s, particle density, and fluidizedBed alpha_mf.',
-      );
-    }
-    if (!liquid && !(Cp_p > 0)) {
-      throw new BadRequestException(
-        'Gas-fluidized bed requires particle heat capacity.',
+        'Fluidized bed requires dimensions.a, particle density, and fluidizedBed alpha_mf.',
       );
     }
     const P = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
@@ -78,21 +94,7 @@ export class FluidizedBedFilmService {
     const U_mf_supplied = bed.U_mf_m_s !== undefined && bed.U_mf_m_s > 0;
     const U_mf = U_mf_supplied ? bed.U_mf_m_s! : U_mf_computed;
     const U_t = VdiM5Fluidization.velocity(Re_t, fluid.mu_Pa_s, fluid.rho_kg_m3, d_p);
-    if (!(U > U_mf)) {
-      throw new BadRequestException(
-        `Fluidized-bed velocity is outside the fluidized range: fixed_bed. U_mf=${U_mf} m/s, U_t=${U_t} m/s.`,
-      );
-    }
-    if (!(U < U_t)) {
-      throw new BadRequestException(
-        `Fluidized-bed velocity is outside the fluidized range: above_terminal. U_mf=${U_mf} m/s, U_t=${U_t} m/s.`,
-      );
-    }
-    const Re = VdiM5Fluidization.reynolds(U, d_p, fluid.rho_kg_m3, fluid.mu_Pa_s);
-    const n = VdiM5Fluidization.expansionExponent(Re_mf, Re_t, alpha_mf);
-    const voidage = liquid
-      ? VdiM5Fluidization.homogeneousVoidage(Re, Re_t, n)
-      : VdiM5Fluidization.linearVoidage(U, U_mf, U_t, alpha_mf);
+    this.assertRange(U_mf, U_t, U_mf_supplied);
     const C_A = liquid
       ? undefined
       : VdiM5GasFluidizedNusselt.accommodationConstant(dto.fluid, dto.compoundId, bed.C_A);
@@ -106,11 +108,9 @@ export class FluidizedBedFilmService {
       Cp_p,
       lambda_p,
       alpha_mf,
-      U_m_s: U,
       U_mf_m_s: U_mf,
       U_t_m_s: U_t,
       U_mf_supplied,
-      voidage,
       g_m_s2: g,
       liquid,
       T_K: T,
@@ -120,6 +120,44 @@ export class FluidizedBedFilmService {
       ...(dto.surface?.emissivity !== undefined ? { emissivity: dto.surface.emissivity } : {}),
       ...(dto.T_surface_K !== undefined ? { T_surface_K: dto.T_surface_K } : {}),
     };
+  }
+
+  private assertRange(U_mf: number, U_t: number, supplied: boolean): void {
+    if (U_mf < U_t) return;
+    throw new BadRequestException(
+      supplied
+        ? `Supplied U_mf=${U_mf} m/s must be below the terminal velocity U_t=${U_t} m/s. `
+          + 'Omit U_mf_m_s to compute it.'
+        : `Fluidized bed has no velocity range: U_mf=${U_mf} m/s, U_t=${U_t} m/s.`,
+    );
+  }
+
+  private assertFluidized(U: number, base: FluidizedBedBase): void {
+    const limits = `U_mf=${base.U_mf_m_s} m/s, U_t=${base.U_t_m_s} m/s.`;
+    if (!(U > base.U_mf_m_s)) {
+      throw new BadRequestException(
+        `Fluidized-bed velocity is outside the fluidized range: fixed_bed. ${limits}`,
+      );
+    }
+    if (!(U < base.U_t_m_s)) {
+      throw new BadRequestException(
+        `Fluidized-bed velocity is outside the fluidized range: above_terminal. ${limits}`,
+      );
+    }
+  }
+
+  private voidage(U: number, base: FluidizedBedBase): number {
+    if (!base.liquid) {
+      return VdiM5Fluidization.linearVoidage(U, base.U_mf_m_s, base.U_t_m_s, base.alpha_mf);
+    }
+    const Ar = VdiM5Fluidization.archimedes(
+      base.d_p_m, base.rho_g, base.rho_p, base.mu_g, base.g_m_s2,
+    );
+    const Re_mf = VdiM5Fluidization.reynoldsMf(Ar, base.alpha_mf);
+    const Re_t = VdiM5Fluidization.reynolds(base.U_t_m_s, base.d_p_m, base.rho_g, base.mu_g);
+    const Re = VdiM5Fluidization.reynolds(U, base.d_p_m, base.rho_g, base.mu_g);
+    const n = VdiM5Fluidization.expansionExponent(Re_mf, Re_t, base.alpha_mf);
+    return VdiM5Fluidization.homogeneousVoidage(Re, Re_t, n);
   }
 
   private particleProps(

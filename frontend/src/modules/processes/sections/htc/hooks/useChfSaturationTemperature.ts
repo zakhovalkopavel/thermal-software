@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useCompoundLiquidBounds } from '../../../../materials/hooks/useCompoundLiquidBounds';
 import { HTC_UI } from '../constants/htc-ui.constants';
 
-/** Writes the pressure boiling point into T_sat when the CHF liquid or pressure changes. */
+/** Writes the pressure boiling point, rounded to 1 K, into T_sat when the CHF liquid or pressure changes. */
 export function useChfSaturationTemperature(
   compoundId: string | null,
   P_Pa: number | null,
@@ -22,7 +22,7 @@ export function useChfSaturationTemperature(
     if (appliedKey.current === applyKey) return;
     appliedKey.current = applyKey;
     if (bounds.data.boilingPoint_K != null && bounds.data.boilingPoint_K > 0) {
-      onTsat(bounds.data.boilingPoint_K);
+      onTsat(Math.round(bounds.data.boilingPoint_K));
     }
   }, [applyKey, bounds.data, bounds.isPlaceholderData, compoundId, onTsat]);
 }

@@ -6,6 +6,7 @@ import type { BodyGeometryResult } from '../types/body-geometry-result.type';
 import type { CorrelationInfo } from '../types/correlation-info.type';
 import type { DimensionlessInput } from '../types/dimensionless-input.type';
 import type { DimensionlessResult } from '../types/dimensionless-result.type';
+import type { FluidizedBedLimits } from '../types/fluidized-bed-limits.type';
 import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { FlowModeInfo } from '../types/flow-mode-info.type';
 import type { SolutionHtcRequest } from '../types/solution-htc-request.type';
@@ -18,6 +19,8 @@ export const htcApi = {
   flowModes: async (): Promise<FlowModeInfo[]> => (await api.get<FlowModeInfo[]>('/thermodynamics/fluid/flow-modes')).data,
   dimensionless: async (input: DimensionlessInput): Promise<DimensionlessResult> =>
     (await api.post<DimensionlessResult>('/thermodynamics/dimensionless', input)).data,
+  fluidizedBedLimits: async (input: DimensionlessInput): Promise<FluidizedBedLimits> =>
+    (await api.post<FluidizedBedLimits>('/thermodynamics/fluidized-bed/limits', input)).data,
   chf: async (input: ChfInput): Promise<ChfResult> =>
     (await api.post<ChfResult>('/thermodynamics/chf', input)).data,
   bodyGeometry: async (input: BodyGeometryInput): Promise<BodyGeometryResult> =>

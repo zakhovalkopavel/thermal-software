@@ -1,41 +1,20 @@
 import { Box } from '@mui/material';
+import { HTC_GEOMETRY_FORMS } from './constants/htc-geometry-forms.constants';
 import { HTC_SKETCH } from './constants/htc-sketch.constants';
-import { HTC_GEOMETRY_SKETCHES } from './data/htc-geometry-sketches.data';
+import { htcGeometrySketchUrl } from './mappers/htc-geometry-sketch-url.mapper';
 
 export function HtcGeometrySketch({ geometry }: { geometry: string }) {
-  const sketch = HTC_GEOMETRY_SKETCHES[geometry];
-  if (!sketch) return null;
+  const url = htcGeometrySketchUrl(geometry);
+  if (!url) return null;
+  const name = HTC_GEOMETRY_FORMS.labels[geometry as keyof typeof HTC_GEOMETRY_FORMS.labels] ?? 'Form';
   return (
     <Box
-      component="svg"
-      viewBox={sketch.viewBox}
-      role="img"
-      aria-label="Form dimensions"
-      sx={{ width: 160, height: 110, flexShrink: 0, color: 'text.secondary' }}
-    >
-      {sketch.strokes.map((stroke, index) => (
-        <path
-          key={`${stroke.d}-${index}`}
-          d={stroke.d}
-          fill={stroke.fill ?? 'none'}
-          fillOpacity={stroke.fill ? HTC_SKETCH.fillOpacity : 1}
-          stroke={stroke.color ?? 'currentColor'}
-          strokeWidth={stroke.width ?? (stroke.color ? HTC_SKETCH.dimWidth : HTC_SKETCH.outlineWidth)}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      ))}
-      {sketch.labels.map((label) => (
-        <text
-          key={`${label.key}-${label.x}-${label.y}`}
-          x={label.x}
-          y={label.y}
-          fontSize={11}
-          fill={label.color}
-        >
-          {label.key}
-        </text>
-      ))}
-    </Box>
+      component="img"
+      src={url}
+      alt={`${name} dimensions`}
+      width={HTC_SKETCH.width}
+      height={HTC_SKETCH.height}
+      sx={{ flexShrink: 0 }}
+    />
   );
 }

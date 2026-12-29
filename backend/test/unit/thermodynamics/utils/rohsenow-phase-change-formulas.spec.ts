@@ -81,7 +81,7 @@ describe('Rohsenow phase-change formulas', () => {
     const Nu = MolerusNusselt.nusselt(bed);
     expect(Nu).toBeGreaterThan(0);
     const slip = bed.U_m_s - bed.U_mf_m_s;
-    const L = (bed.mu_g / Math.sqrt(bed.g_m_s2 * (bed.rho_p - bed.rho_g))) ** (2 / 3);
+    const L = (bed.mu_g / (Math.sqrt(bed.g_m_s2) * (bed.rho_p - bed.rho_g))) ** (2 / 3);
     const group = ((bed.rho_p * bed.Cp_p) / (bed.lambda_g * bed.g_m_s2)) ** (1 / 3);
     const A = MOLERUS.aPrefactor / (((slip / bed.U_mf_m_s) ** (1 / 3)) * group * slip);
     const B = MOLERUS.bPrefactor * ((1 - bed.alpha_mf) ** 2)

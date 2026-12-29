@@ -1,4 +1,4 @@
-import type { CompoundSelection } from '../../../../../materials';
+import type { CompoundSelection } from '../../../../materials';
 
 const water: Extract<CompoundSelection, { source: 'compound' }> = {
   source: 'compound',
@@ -13,7 +13,7 @@ const water: Extract<CompoundSelection, { source: 'compound' }> = {
 export const CHF_DEFAULTS = {
   water,
   geometry: 'large_plate' as const,
-  T_sat_K: 373.15,
+  T_sat_K: 373,
   P_Pa: 101325,
   deltaT_sub_K: 0,
 } as const;

@@ -188,6 +188,11 @@ Fluidized bed medium tab after Solution: default gas air, fluidizing velocity,
 one Particles section after the gas, particle diameter in µm on the form, and
 `dimensions.a` still in metres. \(\alpha_{mf}\) is the void fraction at minimum
 fluidization. \(U_{mf}\) is the minimum fluidization velocity.
+
+`POST /thermodynamics/fluidized-bed/limits` takes the same body and returns
+`U_mf_m_s` and `U_t_m_s`. It does not use `w_m_s`. The bed is fluidized when
+\(U_{mf}<U<U_t\). The form shows both values read-only beside the flow velocity.
+
 `GET /compounds/search?solidsOnly=true` returns
 solids with heat capacity and published density.
 See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coefficient/HTC_06_FLOW_BOILING_AND_FLUIDIZED.md).

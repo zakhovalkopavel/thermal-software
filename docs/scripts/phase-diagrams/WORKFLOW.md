@@ -231,6 +231,7 @@ Then: caption and diagram verbatim from a zoomed tile into the candidate (`edits
 - After writing the system file, `promote` copies the working overlay `overlays/<system>.png`
   (from the same `extract` / `trace-curves` run as the candidate) to the dataset's
   `overlays/<system>.png`, so the dataset keeps the picture the user validated. Without a
-  working overlay the dataset overlay is left as it is (logged).
+  working overlay the dataset overlay is left as it is (logged). The page render is copied to
+  the dataset's `pages/` in the same way.
 - `validate --candidate SYSTEM` (`make pd-validate SYSTEM=…`) runs the same check without
   writing, so a candidate can be validated before the user review.

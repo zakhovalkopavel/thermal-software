@@ -1,7 +1,5 @@
-/** Shared geometry-sketch canvas and stroke widths. */
+/** Displayed size of a geometry dimension sketch, px. The SVG canvas is 16:11. */
 export const HTC_SKETCH = {
-  viewBox: '0 0 160 110',
-  outlineWidth: 1.6,
-  dimWidth: 2.6,
-  fillOpacity: 0.22,
+  width: 208,
+  height: 143,
 } as const;

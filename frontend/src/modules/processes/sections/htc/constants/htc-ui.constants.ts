@@ -38,6 +38,12 @@ export const HTC_UI = {
   micrometresPerMetre: 1_000_000,
   /** Named gas on the fluidized-bed tab. */
   fluidizedNamedFluid: 'air',
+  /** Half-width of the default bath-temperature chart range of a fluidized bed [K]. */
+  fluidizedSweepDeltaT_K: 400,
+  /** Lowest default bath temperature of a fluidized-bed chart [K]. */
+  fluidizedSweepMinT_K: 293,
+  fluidizedTemperatureChartPoints: 20,
+  bathTemperatureLabel: 'Bath temperature',
   /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in air. */
   fluidizedVelocity_m_s: 1.2,
   /** Superficial velocity [m/s] that fluidizes 1 mm SiC, alumina and quartz in water. */

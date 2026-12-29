@@ -62,7 +62,7 @@ general source that covers the whole topic may sit at the topic root.
 | `metals/` | `bainite/`, `property-tables/` |
 | `solutions/` | `transport-models/`, `phase-diagrams/` (water–salt), `aseyev/`, `electrolyte-thermodynamics/`, `solubility-handbooks/`, `laliberte-2009/`, `extracted/` |
 | `quenching/` | `kobasko-heat-transfer/`, `intensive-quenching/`, `salt-cooling-curves/`, `oils-and-process/`, `rejected/` |
-| `thermal-exchange/` | `boiling/`, `heat-transfer-handbooks/`, `regular-regime/` |
+| `thermal-exchange/` | `boiling/`, `heat-transfer/`, `regular-regime/` |
 
 Create `physical-properties/perry/`, `melts/eutectics/`, or `thermodynamics/` when
 the first source for it arrives.

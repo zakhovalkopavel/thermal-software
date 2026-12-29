@@ -3,6 +3,7 @@ import { MetalsModule } from '../metals/metals.module';
 import { RefractoryModule } from '../refractory/refractory.module';
 import { ThermodynamicsController } from './controllers/thermodynamics.controller';
 import { ThermodynamicsChfController } from './controllers/thermodynamics-chf.controller';
+import { ThermodynamicsFluidizedBedController } from './controllers/thermodynamics-fluidized-bed.controller';
 import { ThermodynamicsLeidenfrostController } from './controllers/thermodynamics-leidenfrost.controller';
 import { ThermodynamicsGasController } from './controllers/thermodynamics-gas.controller';
 import { ThermodynamicsBodyGeometryController } from './controllers/thermodynamics-body-geometry.controller';
@@ -48,6 +49,7 @@ import { MinimumFilmCheckService } from './services/minimum-film-check.service';
   controllers: [
     ThermodynamicsController,
     ThermodynamicsChfController,
+    ThermodynamicsFluidizedBedController,
     ThermodynamicsLeidenfrostController,
     ThermodynamicsGasController,
     ThermodynamicsBodyGeometryController,

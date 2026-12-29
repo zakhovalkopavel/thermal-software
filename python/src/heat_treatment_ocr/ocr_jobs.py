@@ -328,7 +328,7 @@ _B3 = OcrJob(
     pick_list="B3",
     ref="KutateladzeBorishanskiy1958",
     source_rel=(
-        "thermal-exchange/heat-transfer-handbooks/Справочник по теплотехнике "
+        "thermal-exchange/heat-transfer/Справочник по теплотехнике "
         "(Кутателадзе, Боришанский 1958).djvu"
     ),
     pages=_range(418),

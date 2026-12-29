@@ -16,7 +16,7 @@ and locked.
 | Fluid | Named gas or `compoundId`. The resolver uses gas properties |
 | Missing today | Computed \(U_{mf}\) and \(U_t\), bed voidage, particle-to-gas \(h\), VDI M5 wall \(h\), radiation, liquid-fluidized beds |
 
-`FLUIDIZED_BED` is an internal geometry. The HTC form opens it on a Fluidized bed medium tab after Solution. After the gas, one Particles section holds diameter in µm, material, \(\alpha_{mf}\) and optional \(U_{mf}\). The default gas is air. Particle properties come from the selected solid.
+`FLUIDIZED_BED` is an internal geometry. The HTC form opens it on a Fluidized bed medium tab after Solution. After the gas, one Particles section holds diameter in µm, material and the read-only \(\alpha_{mf}=0.45\). \(U_{mf}\) and \(U_t\) are computed and read-only. The default gas is air. Particle properties come from the selected solid.
 
 VDI M5, printed pp. 1301–1309, is in the local dump as PDF pages 1370–1378. An earlier plan said those pages were absent. That note is stale.
 
@@ -56,7 +56,7 @@ Check each formula on the page image before code. OCR of Table 13.3 and of M5 eq
 | Bed-to-gas, low Re | Rohsenow eq. (13.3.2) | PDF 890. Range \(0.1<\mathrm{Re}_{pf}<100\) |
 | Gas convection | Rohsenow eqs. (13.3.4) and (13.3.5) | Same Baskakov form as M5 eq. (25). Use the M5 form |
 
-Molerus eq. (13.3.3) on the PDF 890 page image writes \(A\) as an inverse group. F1 applies that inverse. The same page writes \(K\) in \(hL/K\) and in \(K/(2c\mu)\) with no particle subscript. Table 13.3 uses \(K\) as the conductivity in Nu, so \(K\) is the gas conductivity and \(c\) is the particle heat capacity. The earlier particle-conductivity reading is not confirmed.
+Molerus eq. (13.3.3) on the PDF 890 page image writes \(A\) as an inverse group. F1 applies that inverse. The same page writes \(K\) in \(hL/K\) and in \(K/(2c\mu)\) with no particle subscript. Table 13.3 uses \(K\) as the conductivity in Nu, so \(K\) is the gas conductivity and \(c\) is the particle heat capacity. The earlier particle-conductivity reading is not confirmed. The page writes \(L=[\mu/(\sqrt{g}(\rho_p-\rho_g))]^{2/3}\), with the root over \(g\) only.
 
 Example 3 prints \(\psi_{opt}=(2.691-1/0.75)/(2.291-1)=0.803\). Eq. (35) with \(n=2.691\) gives 0.803. The printed denominator 2.291 does not. The checkpoint follows eq. (35) and records the printed denominator as a typesetting error.
 
@@ -75,7 +75,7 @@ New orchestration stays in new services. `FluidizedBedFilmService` is 61 lines a
 
 Inputs added to `fluidizedBed`: optional `U_mf_m_s`, particle sphericity is not added until a printed non-sphere correction is chosen. `alpha_mf` remains required, because eq. (2a) needs it. Gas temperature, pressure, and velocity stay on the main request. Liquid-bed mode needs liquid \(\rho\), \(c_p\), \(\lambda\), and \(\mu\).
 
-The HTC form shows the limits and the regime with the result. It does not change the chosen correlation by itself. Particle inputs live in one Particles section after the gas on the Fluidized bed tab. Diameter is shown in µm. The form defaults to air and a fluidizing velocity, and takes \(\rho_p\), \(C_{p,p}\) and \(\lambda_p\) from SiC, alumina, quartz, or another solid at the used temperature.
+The HTC form shows the limits before Calculate, and the limits and regime with the result. It does not change the chosen correlation by itself. Particle inputs live in one Particles section after the gas on the Fluidized bed tab. Diameter is shown in µm. The form defaults to air and a fluidizing velocity, and takes \(\rho_p\), \(C_{p,p}\) and \(\lambda_p\) from SiC, alumina, quartz, or another solid at the used temperature.
 
 ## 5. Molten salts
 

@@ -99,7 +99,7 @@ export function toDimensionlessInput(draft: HtcDraft, geometry: FlowGeometryInfo
     : undefined;
   const fluidizedBed = fluidizedGeometry
     ? ({
-        ...(withoutNulls(draft.fluidizedBed) as FluidizedBedInput),
+        ...(withoutNulls({ alpha_mf: draft.fluidizedBed.alpha_mf, C_A: draft.fluidizedBed.C_A }) as FluidizedBedInput),
         particleCompoundId: draft.particleCompound!.id,
       } as FluidizedBedInput)
     : undefined;

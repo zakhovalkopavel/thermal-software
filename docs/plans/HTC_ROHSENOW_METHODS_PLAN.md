@@ -2,7 +2,7 @@
 
 Status: phases 2–6 implemented, including laminar duct Auto, liquid-metal Auto, optional chapter 4–5 keys, inclined cavity, and bundle / finned condensation.
 Source: *Handbook of Heat Transfer*, 3rd ed. (Rohsenow, Hartnett, Cho 1998).
-OCR: `tmp/sources/thermal-exchange/heat-transfer-handbooks/OCR/rohsenow-hartnett-cho-1998/`,
+OCR: `tmp/sources/thermal-exchange/heat-transfer/OCR/rohsenow-hartnett-cho-1998/`,
 PDF pages 191–511 (chapters 4–6) and the 34 phase-change pages listed in §4.
 Related: [`HTC_CORRELATION_VERIFICATION_STATE.md`](HTC_CORRELATION_VERIFICATION_STATE.md),
 [`HTC_SOURCE_AND_META_INVENTORY.md`](HTC_SOURCE_AND_META_INVENTORY.md),

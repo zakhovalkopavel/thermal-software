@@ -77,7 +77,8 @@ describe('VDI M5 and Molerus fluidized-bed checkpoints', () => {
     const group = ((bed.rho_p * bed.Cp_p) / (bed.lambda_g * bed.g_m_s2)) ** (1 / 3);
     const A = MOLERUS.aPrefactor / (((slip / bed.U_mf_m_s) ** (1 / 3)) * group * slip);
     expect(A).toBeGreaterThan(0);
-    expect(MolerusNusselt.nusselt(bed)).toBeGreaterThan(0);
+    // Hand value of the printed formula: L = [μ/(√g(ρ_p − ρ_g))]^(2/3) = 1.7426 µm, hL/K = 0.02741.
+    expect(MolerusNusselt.nusselt(bed)).toBeCloseTo(15.7299, 3);
     expect(MolerusNusselt.nusselt({ ...bed, liquid: true })).toBeUndefined();
   });
 });

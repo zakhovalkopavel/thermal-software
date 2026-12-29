@@ -59,7 +59,6 @@ const DRAFT: HtcDraft = {
   flowBoilingHorizontal: true,
   fluidizedBed: {
     alpha_mf: 0.45,
-    U_mf_m_s: null,
     C_A: null,
   },
   forceRegime: '',

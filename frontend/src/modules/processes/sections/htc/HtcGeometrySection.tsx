@@ -67,9 +67,9 @@ export function HtcGeometrySection({
         ))}
       </TextField>
       {geometry && (
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'flex-start' }}>
+        <Stack direction={{ xs: 'column', sm: 'row', md: 'column' }} spacing={2} alignItems={{ xs: 'center', sm: 'flex-start', md: 'center' }}>
           <HtcGeometrySketch geometry={object.geometry} />
-          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0, width: '100%' }}>
             {dimensionFields.length === 0 && (
               <Typography variant="body2" color="text.secondary">
                 This geometry needs no dimensions.

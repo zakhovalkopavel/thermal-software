@@ -112,21 +112,11 @@ export const HTC_FIELDS = {
   ] satisfies NumberFieldSpec<FlowBoilingKey>[],
   fluidizedBed: [
     {
-      key: 'alpha_mf',
-      label: 'α_mf',
+      key: 'C_A',
+      label: 'Gas accommodation constant',
       min: 0,
-      max: 1,
-      required: true,
-      helperText: 'Bed void fraction at minimum fluidization. Default 0.45. Used by M5 eq. (2a)',
+      helperText: 'Used only by the VDI M5 correlation. Known for air, CO₂, H₂O, H₂ and noble gases',
     },
-    {
-      key: 'U_mf_m_s',
-      label: 'U_mf',
-      unit: 'm/s',
-      min: 0,
-      helperText: 'Minimum fluidization velocity. Optional; computed from M5 eq. (2a) when empty',
-    },
-    { key: 'C_A', label: 'C_A', min: 0, helperText: 'Optional accommodation constant for VDI M5; named gases are looked up' },
   ] satisfies NumberFieldSpec<FluidizedBedKey>[],
   flowBoilingMain: [
     { key: 'T_fluid_K', label: 'Saturation temperature', unit: 'K', min: 1, required: true },

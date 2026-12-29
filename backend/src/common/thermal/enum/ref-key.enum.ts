@@ -415,4 +415,8 @@ export enum RefKey {
   GroeneveldStewart1982 = 'GroeneveldStewart1982',
   /** [204] Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow (1975) */
   IloejePlummerRohsenow1975 = 'IloejePlummerRohsenow1975',
+  /** [205] Kalinin, Berlin & Kostiouk — transition boiling heat transfer (1987) */
+  KalininBerlinKostiouk1987 = 'KalininBerlinKostiouk1987',
+  /** [206] Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014 (2014) */
+  Zakharchenko2014 = 'Zakharchenko2014',
 }

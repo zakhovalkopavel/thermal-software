@@ -27,6 +27,7 @@ figures of the Slag Atlas, cross-checked against NSRDS-NBS 61, in a reproducible
 | `candidates/<system>.json` (ternary: `polyline_wt` of boundary curves, isotherms and inversion curves, `liquidImmiscibility.polylines_wt` filled) | `configs/<system>.curves.config.json` + measurements            | Copy of the dataset file; nothing else changes    |
 | `systems/<system>.json` in the dataset                                                       | A candidate, after user validation (`promote`)                  | Copied only if the dataset still validates        |
 | `overlays/<system>.png` in the dataset                                                       | The review overlay of the promoted candidate (`promote`)        | Copied with the system file                       |
+| `pages/<ref>-p<page>-400dpi.png` in the dataset | The page render of the promoted candidate | Copied with the system file |
 | Review overlay, review list, comparison, renders, indexes                                    | Same run                                                        | Working files, not committed                      |
 | Validation report                                                                            | Whole dataset                                                   | Console, exit code                                |
 
@@ -91,7 +92,7 @@ phase-diagram rework, see `docs/algorithms/phase-equilibrium/FULL_PHASE_EQUILIBR
 | `shared/processed/phase-diagrams/configs/`                                             | Per-diagram configs                                                    | same as above                                            |
 | `shared/processed/phase-diagrams/nbs/`                                                 | Promoted NBS Table I index (symlink or copy of `eutectic-data/*.entries.json` + bibliography) | same as above                                            |
 | `shared/processed/eutectic-data/`                                                      | OCR’d NSRDS-NBS 61 Table I / bibliography used by extract and refractory | same as above                                            |
-| `shared/processed/phase-diagrams/overlays/`                                            | Review overlay of each promoted system (written by `promote`)          | same as above                                            |
+| `shared/processed/phase-diagrams/overlays/`, `pages/` | Review overlay and clean page scan of each system (written by Confirm and `promote`) | git-ignored; moved with [`PROCESSED_IMAGES.md`](../PROCESSED_IMAGES.md) |
 | `tmp/reports/python/phase-diagrams/` (`/app/reports/phase-diagrams/` in the container) | Working files                                                          | ignored (`tmp/*`)                                        |
 
 

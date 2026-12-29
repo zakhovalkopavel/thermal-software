@@ -7,6 +7,7 @@ import { HtcVelocityChart } from './charts/HtcVelocityChart';
 import { NusseltReynoldsChart } from './charts/NusseltReynoldsChart';
 import { HTC_DEFAULTS } from './constants/htc-defaults.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
+import { HtcFluidizedCharts } from './HtcFluidizedCharts';
 import { HtcRankedCorrelations } from './HtcRankedCorrelations';
 import { HtcRegimeHintAlert } from './HtcRegimeHintAlert';
 import { HtcTemperatureSweepPanel } from './HtcTemperatureSweepPanel';
@@ -41,6 +42,8 @@ const CORRELATION_COLUMNS: ResultTableColumn<CorrelationRow>[] = [
 
 export function HtcResults({ input, result, correlations, units, liquidWindow = null }: HtcResultsProps) {
   const boilingPlots = htcUsesTemperatureSweep(input.geometry);
+  const bed = result.fluidizedBed;
+  const velocityPlots = !boilingPlots && !bed;
   const [sweep, setSweep] = useState<VelocitySweepDraft>(HTC_DEFAULTS.sweep);
   const [sweepRequest, setSweepRequest] = useState<{ input: DimensionlessInput; velocities: number[] } | null>(null);
   const [sweepError, setSweepError] = useState<string | null>(null);
@@ -69,7 +72,7 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
   const activeTemp = tempRequest?.input === input
     ? tempRequest
     : { input, temperatures: defaultTemperatures };
-  const sweepResult = useVelocitySweep(boilingPlots ? null : activeSweep.input, boilingPlots ? [] : activeSweep.velocities);
+  const sweepResult = useVelocitySweep(velocityPlots ? activeSweep.input : null, velocityPlots ? activeSweep.velocities : []);
   const tempResult = useTemperatureSweep(
     boilingPlots ? activeTemp.input : null,
     boilingPlots ? activeTemp.temperatures : [],
@@ -165,23 +168,22 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
         <Grid container spacing={1}>
           <Grid size={{ xs: 6, md: 3 }}>
             <ResultCard
-              label="U_mf"
+              label="Minimum fluidization velocity"
               value={result.fluidizedBed.U_mf_m_s}
               unit="m/s"
-              hint={result.fluidizedBed.U_mf_supplied ? 'supplied' : 'computed'}
             />
           </Grid>
           <Grid size={{ xs: 6, md: 3 }}>
-            <ResultCard label="U_t" value={result.fluidizedBed.U_t_m_s} unit="m/s" />
+            <ResultCard label="Terminal velocity" value={result.fluidizedBed.U_t_m_s} unit="m/s" />
           </Grid>
           <Grid size={{ xs: 6, md: 3 }}>
-            <ResultCard label="voidage" value={result.fluidizedBed.voidage} hint={result.fluidizedBed.regime} />
+            <ResultCard label="Bed void fraction" value={result.fluidizedBed.voidage} hint="At the flow velocity" />
           </Grid>
           <Grid size={{ xs: 6, md: 3 }}>
-            <ResultCard label="h_wall" value={result.fluidizedBed.h_wall_W_m2K} unit="W/(m²·K)" />
+            <ResultCard label="h, bed to surface" value={result.fluidizedBed.h_wall_W_m2K} unit="W/(m²·K)" />
           </Grid>
           <Grid size={{ xs: 6, md: 3 }}>
-            <ResultCard label="h_particle" value={result.fluidizedBed.h_particle_W_m2K} unit="W/(m²·K)" />
+            <ResultCard label="h, fluid to particle" value={result.fluidizedBed.h_particle_W_m2K} unit="W/(m²·K)" />
           </Grid>
         </Grid>
       )}
@@ -211,7 +213,9 @@ export function HtcResults({ input, result, correlations, units, liquidWindow = 
           </Typography>
         </Box>
       )}
-      {boilingPlots ? (
+      {bed ? (
+        <HtcFluidizedCharts key={JSON.stringify(input)} input={input} bed={bed} units={units} />
+      ) : boilingPlots ? (
         <>
           <Box>
             <Typography variant="subtitle2" gutterBottom>

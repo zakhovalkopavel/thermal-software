@@ -13,8 +13,8 @@ Cache roots:
 - Tolubinsky: `tmp/sources/thermal-exchange/boiling/OCR/tobulinsky-1980/cache/`
 - Kutateladze 1979: `tmp/sources/thermal-exchange/boiling/OCR/kutateladze-1979/cache/`
 - Nakoryakov 1984: `tmp/sources/thermal-exchange/boiling/OCR/kutateladze-nakoryakov-1984/cache/`
-- Borishansky 1958: `tmp/sources/thermal-exchange/heat-transfer-handbooks/OCR/kutateladze-borishanskiy-1958/cache/`
-- Mikheev, Isachenko, VDI, Incropera, papers: `tmp/sources/thermal-exchange/heat-transfer-handbooks/OCR/<id>/cache/`
+- Borishansky 1958: `tmp/sources/thermal-exchange/heat-transfer/OCR/kutateladze-borishanskiy-1958/cache/`
+- Mikheev, Isachenko, VDI, Incropera, papers: `tmp/sources/thermal-exchange/heat-transfer/OCR/<id>/cache/`
 
 For the three Russian books below, scan page = printed page + 1 on the
 figures already opened. Confirm every other printed page on the image.
@@ -141,6 +141,30 @@ Fig. 14.2 detector kept 25 marks; false marks sat on the dash-dot line and
 on letter Д, and filled nucleate circles that touch the curve were missed.
 Compare each reprint with the 1979 drawing before storing a second read.
 
+## Transition boiling and quenching
+
+Confirmed on the Figures screen. Each row is stored in
+`shared/processed/heat-transfer/<source-id>/figure-reads.json`.
+
+| Source id | Figure | Printed | What is plotted | Marks | State |
+|---|---|---|---|---|---|
+| `buiDhir1985` | 3 | 758 | \(q(\Delta T)\), water, vertical copper, mirror and emery 600 | 38 | shared |
+| `buiDhir1985` | 4 | 758 | same, oxidized and clean | 38 | shared |
+| `buiDhir1985` | 5 | 758 | same, three deposits | 61 | shared |
+| `petersonBajorek2002` | 4 | 9 | \(T(t)\), 316 stainless steel, four quenches | 1135 | shared |
+| `petersonBajorek2002` | 5 | 9 | \(q(T_w)\) of the Fig. 4 quenches | 1058 | shared |
+| `petersonBajorek2002` | 6 | 9 | \(T_{\min}\) vs wall \(k\rho c_p\) | 28 | shared |
+| `petersonBajorek2002` | 7 | 9 | \(T_{\min}\) vs pressure | 116 | shared |
+| `petersonBajorek2002` | 8 | 10 | \(T_{\min}\) vs subcooling | 51 | shared |
+| `kalinin1987` | 47a, 47b | 317 | \(q(\Delta T)\), nitrogen, bare and coated walls | 88 | shared |
+| `kalinin1987` | 47c, 47d | 317 | \(q(\Delta T)\), n-pentane, surface finishes | 91 | shared |
+| `kalinin1987` | 47e, 47f | 317 | \(q(\Delta T)\), water and Freon-113 | 67 | shared |
+| `zakharchenko2014` | 1.3 | 27 | \(\alpha(T_w)\), oxidized and clean steel, 20 °C water | 21 | shared |
+| `zakharchenko2014` | 2.18–2.20 | 70, 71 | \(T_w(t)\), rail joint bars under water jets | 452 | shared |
+
+Bui–Dhir runs 49 and 50 are each drawn in two figures. Count a run once.
+The rail curves are jet cooling and give no pool-boiling end point.
+
 ## Later pass — other local sources
 
 Open these after the current pass. Confirm the printed page on the image.
@@ -171,5 +195,6 @@ not an HTC plot. Kobasko Fig. 1 \(q_{cr1}\) is already
 - [ ] Borishansky 1958 Fig. 12-3, then 12-1, 12-2, 12-4 to 12-10
 - [ ] Nakoryakov 1984 Figs. 14.1, 14.2, 14.4, then the reprints
 - [x] `RefKey` for Borishansky 1958 and Nakoryakov 1984
+- [x] Transition boiling and quenching: Bui–Dhir, Peterson–Bajorek, Kalinin Fig. 47, Zakharchenko
 - [ ] Later-pass sources
 - [x] Docker test of the nucleate-boiling specs

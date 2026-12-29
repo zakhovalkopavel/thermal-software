@@ -47,9 +47,14 @@ temperature history, or quench stitching of boundary conditions.
    surface-temperature gates, including \(\mathrm{Gr}/\mathrm{Re}^2\).
    Each form shows an isometric dimension sketch whose letters match the
    dimension fields. Each letter uses the same colour as its face, radius, or
-   length. Rectangular faces are filled in that colour. Sketches hide the far
-   edges of a solid box. Particle diameter is drawn across one particle. An
-   angle is drawn between concentric inner and outer radii.
+   length. Rectangular faces are filled in that colour. Particle diameter is
+   drawn across one particle. An angle is drawn between concentric inner and
+   outer radii. The sketches are SVG files in
+   `frontend/src/modules/processes/sections/htc/assets/geometry-sketches/`,
+   one per form, named after the geometry key in kebab-case. Each marked
+   dimension is a group `dim-<field>`; a unit test compares these groups with
+   the form fields. Pipe roughness \(e\) and row count \(N_L\) have no mark.
+   Tube-bank \(a\) is the tube diameter.
    Pool, film, condensation, and flow-boiling keys stay off the form list.
    Nucleate calculation uses `pool_boiling`.
 3. **Surface.** Material from the metals / refractory catalogue when a
@@ -205,6 +210,7 @@ not to this HTC coefficient split.
 - Ranked correlation list: Auto or the selected key visible, keys selected to
   compare visible, remaining ranks collapsed; the key used, validity warnings
 - Comparison table when requested
+- Fluidized-bed charts: \(h\) versus flow velocity, bed void fraction, and bath temperature
 - Convection charts: \(h\) versus flow velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\). The \(h\) axis is labelled Flow velocity for gas, mixture, and liquid
 - Pool and film boiling charts: \(h\) versus medium temperature. Velocity
   sweeps and \(\mathrm{Nu}\) versus \(\mathrm{Re}\) stay off those regimes

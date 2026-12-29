@@ -416,7 +416,6 @@ describe('htc › dimensionless-request', () => {
         fluidizedFluid: 'named',
         fluid: 'air',
         values: { ...DRAFT.values, T_fluid_K: 300, w_m_s: 0.2 },
-        fluidizedBed: { ...DRAFT.fluidizedBed, U_mf_m_s: 0.05 },
       },
       bed,
     );
@@ -424,7 +423,7 @@ describe('htc › dimensionless-request', () => {
       geometry: 'fluidized_bed',
       fluid: 'air',
       dimensions: { a: 0.001 },
-      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45, U_mf_m_s: 0.05 },
+      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 },
     });
 
     const liquidBed = toDimensionlessInput(
@@ -436,7 +435,7 @@ describe('htc › dimensionless-request', () => {
         fluidizedFluid: 'liquid',
         liquidCompound: { source: 'compound', id: 'water', label: 'water' },
         values: { ...DRAFT.values, T_fluid_K: 293.15, w_m_s: 0.1 },
-        fluidizedBed: { ...DRAFT.fluidizedBed, U_mf_m_s: null, C_A: null },
+        fluidizedBed: { ...DRAFT.fluidizedBed, C_A: null },
       },
       bed,
     );
@@ -446,6 +445,12 @@ describe('htc › dimensionless-request', () => {
       phase: 'liquid',
       fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 },
     });
-    expect(liquidBed.fluidizedBed?.U_mf_m_s).toBeUndefined();
+
+    const stale = { ...DRAFT.fluidizedBed, U_mf_m_s: 10 };
+    const staleBed = toDimensionlessInput(
+      { ...DRAFT, geometry: bed.key, dims: { a: 0.001 }, fluidMode: 'fluidized', fluidizedFluid: 'named', fluid: 'air', fluidizedBed: stale },
+      bed,
+    );
+    expect(staleBed.fluidizedBed).toEqual({ particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 });
   });
 });

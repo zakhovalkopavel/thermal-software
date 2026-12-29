@@ -3,13 +3,16 @@ import { GasCompositionInput } from '@/shared/ui/calc';
 import { CompoundAutocomplete, useGasList } from '../../../materials';
 import type { CompoundSelection } from '../../../materials';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
+import { HtcFluidizedRange } from './HtcFluidizedRange';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { useSolutionSalts } from './hooks/useSolutionHtc';
+import { fluidizedMediumFields } from './mappers/fluidized-medium-fields.mapper';
 import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
 import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import { switchHtcFluidMode } from './mappers/switch-htc-fluid-mode.mapper';
 import { switchHtcFluidizedFluid } from './mappers/switch-htc-fluidized-fluid.mapper';
 import type { FluidMode } from './types/fluid-mode.type';
+import type { FluidizedBedLimits } from './types/fluidized-bed-limits.type';
 import type { FluidizedFluid } from './types/fluidized-fluid.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { HtcFieldKey } from './types/htc-field-key.type';
@@ -18,10 +21,14 @@ import type { HtcUnits } from './types/htc-units.type';
 export function HtcFluidSection({
   draft,
   units,
+  bedLimits,
+  bedLimitsError,
   onDraft,
 }: {
   draft: HtcDraft;
   units: HtcUnits;
+  bedLimits: FluidizedBedLimits | undefined;
+  bedLimitsError: Error | null;
   onDraft: (next: HtcDraft) => void;
 }) {
   const gasList = useGasList();
@@ -33,7 +40,7 @@ export function HtcFluidSection({
   const mediumFields = draft.fluidMode === 'solution'
     ? HTC_FIELDS.solutionMedium
     : draft.fluidMode === 'fluidized'
-      ? HTC_FIELDS.fluidizedMedium
+      ? fluidizedMediumFields(bedLimits)
       : HTC_FIELDS.medium;
   const namedGas = htcUsesNamedGas(draft);
   const liquid = htcUsesLiquid(draft);
@@ -171,6 +178,9 @@ export function HtcFluidSection({
         />
       ) : null}
       <HtcNumberFieldGrid fields={mediumFields} values={draft.values} onChange={setValue} units={units} columns={3} />
+      {draft.fluidMode === 'fluidized' && (
+        <HtcFluidizedRange velocity_m_s={draft.values.w_m_s} limits={bedLimits} error={bedLimitsError} />
+      )}
     </Stack>
   );
 }

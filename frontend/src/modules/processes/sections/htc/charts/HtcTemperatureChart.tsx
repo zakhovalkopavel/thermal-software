@@ -8,9 +8,11 @@ import type { TemperatureSweepPoint } from '../types/temperature-sweep-point.typ
 export function HtcTemperatureChart({
   points,
   temperatureUnit,
+  label = 'Medium temperature',
 }: {
   points: TemperatureSweepPoint[];
   temperatureUnit: HtcTemperatureUnit;
+  label?: string;
 }) {
   const series: XYSeries[] = [
     {
@@ -27,8 +29,8 @@ export function HtcTemperatureChart({
   ];
   return (
     <XYLineChart
-      title="Heat-transfer coefficient vs medium temperature"
-      xAxis={{ title: 'Medium temperature', unit: htcTemperatureUnitLabel(temperatureUnit) }}
+      title={`Heat-transfer coefficient vs ${label.toLowerCase()}`}
+      xAxis={{ title: label, unit: htcTemperatureUnitLabel(temperatureUnit) }}
       yAxes={[{ title: 'h', unit: 'W/(m²·K)' }]}
       series={series}
     />

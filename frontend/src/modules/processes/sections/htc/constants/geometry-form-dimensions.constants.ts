@@ -69,13 +69,13 @@ export const GEOMETRY_FORM_DIMENSIONS: Record<string, Record<string, DimensionSp
     c: { label: 'c  Streamwise length', unit: 'm', min: 0 },
   },
   tube_bank_inline: {
-    a: { label: 'a  Tube radius', unit: 'm', min: 0 },
+    a: { label: 'a  Tube diameter', unit: 'm', min: 0 },
     S_T: { label: 'S_T  Transverse pitch', unit: 'm', min: 0 },
     S_L: { label: 'S_L  Longitudinal pitch', unit: 'm', min: 0 },
     N_L: { label: 'N_L  Rows', min: 1 },
   },
   tube_bank_staggered: {
-    a: { label: 'a  Tube radius', unit: 'm', min: 0 },
+    a: { label: 'a  Tube diameter', unit: 'm', min: 0 },
     S_T: { label: 'S_T  Transverse pitch', unit: 'm', min: 0 },
     S_L: { label: 'S_L  Longitudinal pitch', unit: 'm', min: 0 },
     N_L: { label: 'N_L  Rows', min: 1 },
@@ -108,7 +108,7 @@ export const GEOMETRY_FORM_DIMENSIONS: Record<string, Record<string, DimensionSp
   },
   inclined_plate: {
     b: { label: 'b  Length', unit: 'm', min: 0 },
-    angle_deg: { label: 'Angle from vertical', unit: '°' },
+    angle_deg: { label: 'θ  Angle from vertical', unit: '°' },
   },
   sphere_natural: {
     a: { label: 'a  Radius', unit: 'm', min: 0 },
@@ -132,7 +132,7 @@ export const GEOMETRY_FORM_DIMENSIONS: Record<string, Record<string, DimensionSp
   inclined_cavity: {
     a: { label: 'a  Gap', unit: 'm', min: 0 },
     b: { label: 'b  Length', unit: 'm', min: 0 },
-    angle_deg: { label: 'Angle from horizontal', unit: '°' },
+    angle_deg: { label: 'θ  Angle from horizontal', unit: '°' },
   },
   packed_bed: {
     a: { label: 'a  Particle diameter', unit: 'm', min: 0 },

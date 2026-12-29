@@ -215,4 +215,6 @@ export const REFERENCES_META: Record<RefKey, {
   [RefKey.PetersonBajorek2002]:                         { index: 202, name: 'Peterson & Bajorek — minimum film boiling on vertical cylinders', year: '2002' },
   [RefKey.GroeneveldStewart1982]:                       { index: 203, name: 'Groeneveld & Stewart — minimum film boiling temperature of water', year: '1982' },
   [RefKey.IloejePlummerRohsenow1975]:                   { index: 204, name: 'Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow', year: '1975' },
+  [RefKey.KalininBerlinKostiouk1987]:                   { index: 205, name: 'Kalinin, Berlin & Kostiouk — transition boiling heat transfer', year: '1987' },
+  [RefKey.Zakharchenko2014]:                            { index: 206, name: 'Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014', year: '2014' },
 };

@@ -78,6 +78,15 @@ Literature working copies, OCR dumps, and filename rules:
 
 ---
 
+## 🖼️ Images of the processed datasets
+
+### [PROCESSED_IMAGES.md](PROCESSED_IMAGES.md)
+**Scans and overlays shown by the app; not in git**
+- `make images-pack` writes one archive to `tmp/processed-images/`
+- `make images-restore` puts the images back from the newest archive under `tmp/`
+
+---
+
 ## 📈 HTC figure reads
 
 ### [HTC_FIGURE_READS.md](HTC_FIGURE_READS.md)

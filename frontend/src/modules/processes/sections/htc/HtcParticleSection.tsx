@@ -1,29 +1,23 @@
-import { MenuItem, Stack, TextField, Typography } from '@mui/material';
-import { NumberField } from '@/shared/ui/calc';
+import { Box, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { NumberField, ResultCard } from '@/shared/ui/calc';
 import { CompoundAutocomplete } from '../../../materials';
 import type { CompoundSelection } from '../../../materials';
 import { useCompoundSolidBounds } from '../../../materials/hooks/useCompoundSolidBounds';
-import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { HTC_PARTICLE_DIAMETER } from './constants/htc-particle-diameter.constants';
 import { HTC_PARTICLE_MATERIALS } from './constants/htc-particle-materials.constants';
-import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
+import { HTC_REGIME } from './constants/htc-regime.constants';
+import { HtcGeometrySketch } from './HtcGeometrySketch';
 import { htcParticleDiameterM } from './mappers/htc-particle-diameter-m.mapper';
 import { htcParticleDiameterUm } from './mappers/htc-particle-diameter-um.mapper';
 import { htcSolidCoversTemperature } from './mappers/htc-solid-covers-temperature.mapper';
-import type { FluidizedBedKey } from './types/fluidized-bed-key.type';
 import type { HtcDraft } from './types/htc-draft.type';
-import type { HtcUnits } from './types/htc-units.type';
 
 export function HtcParticleSection({
   draft,
-  units,
   onDraft,
-  onFluidized,
 }: {
   draft: HtcDraft;
-  units: HtcUnits;
   onDraft: (next: HtcDraft) => void;
-  onFluidized: (key: FluidizedBedKey, value: number | null) => void;
 }) {
   const T_K = draft.values.T_fluid_K;
   const selectedId = draft.particleCompound?.id ?? '';
@@ -50,6 +44,9 @@ export function HtcParticleSection({
   return (
     <Stack spacing={1}>
       <Typography variant="subtitle2">Particles</Typography>
+      <Box sx={{ alignSelf: 'center' }}>
+        <HtcGeometrySketch geometry={HTC_REGIME.fluidizedGeometry} />
+      </Box>
       <NumberField
         label={HTC_PARTICLE_DIAMETER.label}
         unit={HTC_PARTICLE_DIAMETER.unit}
@@ -90,11 +87,10 @@ export function HtcParticleSection({
           }
         />
       )}
-      <HtcNumberFieldGrid
-        fields={HTC_FIELDS.fluidizedBed}
-        values={draft.fluidizedBed}
-        onChange={onFluidized}
-        units={units}
+      <ResultCard
+        label="Void fraction at minimum fluidization"
+        value={draft.fluidizedBed.alpha_mf}
+        hint="Assumed share of gas or liquid between the particles when the bed starts to move"
       />
     </Stack>
   );

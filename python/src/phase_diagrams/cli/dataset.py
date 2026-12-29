@@ -83,6 +83,7 @@ from phase_diagrams import (
     validate_with_candidate,
     write_system_json,
 )
+from source_extract.review.diagram_page_store import DiagramPageStore
 
 from phase_diagrams.cli.common import (
     ATLAS,
@@ -143,6 +144,10 @@ def _cmd_promote(args, dataset: Path, work: Path) -> int:
         _say("promote", f"overlay → {shared}")
     else:
         _say("promote", f"no overlay {overlay}; the dataset overlay is left as it is")
+    system = json.loads(text)
+    render = work / "renders" / (DiagramPageStore.file_name(system) or "")
+    page = DiagramPageStore(dataset).store(system, render)
+    _say("promote", f"page → {page}" if page else f"no page render {render}; no page stored")
     return 0
 
 

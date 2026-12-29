@@ -8,7 +8,7 @@ export class MolerusNusselt {
     const slip = props.U_m_s - props.U_mf_m_s;
     if (!(slip > 0) || !(props.U_mf_m_s > 0) || !(props.d_p_m > 0)) return undefined;
     if (!(props.rho_p > props.rho_g) || !(props.lambda_g > 0) || !(props.Cp_p > 0)) return undefined;
-    const L = (props.mu_g / Math.sqrt(props.g_m_s2 * (props.rho_p - props.rho_g))) ** (2 / 3);
+    const L = (props.mu_g / (Math.sqrt(props.g_m_s2) * (props.rho_p - props.rho_g))) ** (2 / 3);
     const Ar = (props.d_p_m ** 3) * props.g_m_s2 * (props.rho_p - props.rho_g) * props.rho_g
       / (props.mu_g ** 2);
     if (!(Ar < MOLERUS.arMax) || !(L > 0)) return undefined;

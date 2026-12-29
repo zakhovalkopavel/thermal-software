@@ -18,6 +18,7 @@ import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { HTC_REGIME } from './constants/htc-regime.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
 import { useCorrelations } from './hooks/useCorrelations';
+import { useFluidizedBedLimits } from './hooks/useFluidizedBedLimits';
 import { useDimensionless } from './hooks/useDimensionless';
 import { useHtcLiquidTemperature } from './hooks/useHtcLiquidTemperature';
 import { useHtcParticleSolid } from './hooks/useHtcParticleSolid';
@@ -28,6 +29,7 @@ import { useFlowGeometries } from './hooks/useFlowGeometries';
 import { useFlowModes } from './hooks/useFlowModes';
 import { convertHtcDraftTemperatureUnit } from './mappers/convert-htc-draft-temperature-unit.mapper';
 import { toDimensionlessInput } from './mappers/dimensionless-request.mapper';
+import { fluidizedVelocityWarning } from './mappers/fluidized-velocity-warning.mapper';
 import { htcCalculationDraft } from './mappers/htc-calculation-draft.mapper';
 import { htcCalculationGeometry } from './mappers/htc-calculation-geometry.mapper';
 import { htcCalculationGeometryKey } from './mappers/htc-calculation-geometry-key.mapper';
@@ -72,6 +74,7 @@ export function HtcCalculator() {
   const formDraft = regimeManual || !predictedRegime ? draft : preselectHtcRegime(draft, predictedRegime);
   const solutionMode = formDraft.fluidMode === 'solution';
   const geometryForForm = geometries.data?.find((item) => item.key === formDraft.geometry) ?? geometry;
+  const bedLimits = useFluidizedBedLimits(formDraft, geometryForForm);
   const calculationKey = htcCalculationGeometryKey(formDraft);
   const correlationKey = htcCorrelationGeometryKey(formDraft);
   const condensationGeometry = (CONDENSATION_GEOMETRIES as readonly string[]).includes(calculationKey);
@@ -120,6 +123,8 @@ export function HtcCalculator() {
     if (!geometryForForm) return;
     try {
       if (liquidStateError) throw new Error(liquidStateError);
+      const velocityWarning = fluidizedVelocityWarning(formDraft.values.w_m_s, bedLimits.limits);
+      if (velocityWarning) throw new Error(velocityWarning);
       if (formDraft.fluidMode === 'solution') {
         setSolutionInput(toSolutionHtcRequest(formDraft, geometryForForm));
         setInput(null);
@@ -160,13 +165,17 @@ export function HtcCalculator() {
             onTemperatureUnit={switchTemperatureUnit}
             onPressureUnit={setPressureUnit}
           />
-          <HtcFluidSection draft={formDraft} units={units} onDraft={updateDraft} />
+          <HtcFluidSection
+            draft={formDraft}
+            units={units}
+            bedLimits={bedLimits.limits}
+            bedLimitsError={bedLimits.error}
+            onDraft={updateDraft}
+          />
           {fluidizedGeometry ? (
             <HtcParticleSection
               draft={formDraft}
-              units={units}
               onDraft={updateDraft}
-              onFluidized={setFluidized}
             />
           ) : (
             <HtcGeometrySection draft={formDraft} geometries={geometries.data ?? []} onDraft={setDraft} />
@@ -210,6 +219,9 @@ export function HtcCalculator() {
           <AdvancedFields>
             <Stack spacing={2}>
               <HtcNumberFieldGrid fields={HTC_FIELDS.advanced} values={formDraft.values} onChange={setValue} units={units} />
+              {fluidizedGeometry && !htcUsesLiquid(formDraft) && (
+                <HtcNumberFieldGrid fields={HTC_FIELDS.fluidizedBed} values={formDraft.fluidizedBed} onChange={setFluidized} units={units} columns={1} />
+              )}
               {condensationGeometry && (
                 <Stack spacing={1}>
                   <Typography variant="subtitle2">Condensation film overrides</Typography>
