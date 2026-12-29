@@ -29,6 +29,7 @@ export function CompoundAutocomplete({
   includeRegistry = true,
   gasesOnly = true,
   liquidsOnly = false,
+  solidsOnly = false,
   excludeIds = [],
 }: CompoundAutocompleteProps) {
   const [inputValue, setInputValue] = useState(value?.label ?? '');
@@ -36,12 +37,13 @@ export function CompoundAutocomplete({
     setInputValue(value?.label ?? '');
   }, [value?.label]);
   const debouncedQ = useDebouncedValue(inputValue, COMPOUND_AUTOCOMPLETE.debounce_ms);
-  const gasList = useGasList(includeRegistry && !liquidsOnly);
+  const gasList = useGasList(includeRegistry && !liquidsOnly && !solidsOnly);
   const search = useCompoundSearch(
     debouncedQ,
-    gasesOnly,
+    solidsOnly ? false : gasesOnly,
     debouncedQ.trim().length > 0,
     liquidsOnly,
+    solidsOnly,
   );
 
   const registryOptions = useMemo(() => {

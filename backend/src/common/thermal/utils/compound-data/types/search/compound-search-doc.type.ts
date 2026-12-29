@@ -16,4 +16,5 @@ export type CompoundSearchDoc = {
   group: string;
   gasesCapable: boolean;
   liquidsCapable: boolean;
+  solidsCapable: boolean;
 }

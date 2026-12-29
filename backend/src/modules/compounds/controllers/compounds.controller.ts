@@ -27,7 +27,13 @@ export class CompoundsController {
   @ApiOperation({ summary: 'Search compounds by name, synonym, CAS, or formula' })
   @ApiOkResponse({ type: [CompoundSearchHitDto] })
   search(@Query() query: CompoundSearchQueryDto): CompoundSearchHitDto[] {
-    return this.searchService.search(query.q, query.limit, query.gasesOnly, query.liquidsOnly);
+    return this.searchService.search(
+      query.q,
+      query.limit,
+      query.gasesOnly,
+      query.liquidsOnly,
+      query.solidsOnly,
+    );
   }
 
   @Get('solid-conductors')

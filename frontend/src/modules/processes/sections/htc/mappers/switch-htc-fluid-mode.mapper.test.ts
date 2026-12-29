@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HTC_DEFAULTS } from '../constants/htc-defaults.constants';
+import { HTC_PARTICLE_MATERIALS } from '../constants/htc-particle-materials.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import { switchHtcFluidMode } from './switch-htc-fluid-mode.mapper';
 
@@ -33,6 +34,36 @@ describe('htc › switch-fluid-mode', () => {
     const mixture = switchHtcFluidMode(liquid, 'mixture');
     expect(mixture.fluidMode).toBe('mixture');
     expect(mixture.values.T_fluid_K).toBe(HTC_UI.solutionBath_K);
+  });
+
+  it('opens the fluidized-bed tab with air, a fluidizing velocity and quartz', () => {
+    const draft = switchHtcFluidMode(HTC_DEFAULTS.draft, 'fluidized');
+    expect(draft.fluidMode).toBe('fluidized');
+    expect(draft.fluidizedFluid).toBe('named');
+    expect(draft.fluid).toBe(HTC_UI.fluidizedNamedFluid);
+    expect(draft.geometry).toBe('fluidized_bed');
+    expect(draft.dims.a).toBe(HTC_UI.fluidizedParticleDiameter_m);
+    expect(draft.values.w_m_s).toBe(HTC_UI.fluidizedVelocity_m_s);
+    expect(draft.particleCompound?.id).toBe(HTC_PARTICLE_MATERIALS.defaultId);
+  });
+
+  it('keeps a chosen liquid when entering the fluidized-bed tab', () => {
+    const liquid = {
+      ...switchHtcFluidMode(HTC_DEFAULTS.draft, 'liquid'),
+      liquidCompound: { source: 'compound' as const, id: 'water', label: 'water' },
+    };
+    const draft = switchHtcFluidMode(liquid, 'fluidized');
+    expect(draft.fluidMode).toBe('fluidized');
+    expect(draft.fluidizedFluid).toBe('liquid');
+    expect(draft.liquidCompound?.id).toBe('water');
+    expect(draft.values.w_m_s).toBe(HTC_UI.fluidizedLiquidVelocity_m_s);
+  });
+
+  it('returns from the fluidized-bed tab to the pipe default', () => {
+    const bed = switchHtcFluidMode(HTC_DEFAULTS.draft, 'fluidized');
+    const named = switchHtcFluidMode(bed, 'named');
+    expect(named.fluidMode).toBe('named');
+    expect(named.geometry).toBe('pipe_circular');
   });
 
   it('still sends a solution onto the vertical plate at bath conditions', () => {

@@ -279,7 +279,8 @@ polynomial for Cp). NASA-7 stays selectable with `preferred = RefKey.NASA7`.
 (`viscosity` absent; solid `thermalConductivity` included when published; `entropy298` = S°298
 [J/(mol·K)]). It reads solid-phase ΔHf°298, S°298, ΔGf°298, `equations.heatCapacity.solid`,
 optional `equations.thermalConductivity.solid`, and condensed NASA keys (liquid `(L)` and
-gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidData`.
+gas-phase species skipped; canonical lowercase `(a)` / `(s)` / `(cr)` preferred over mixed-case
+duplicates) via `CompoundSolidData`.
 `CompoundSolidBounds` and `GET /compounds/:id/solid-bounds` report the solid T window
 (`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
 When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
@@ -306,7 +307,9 @@ Engine C ideal-liquid Gibbs minimisation. Gas transport is not required.
 `heatCapacity`, `viscosity`, `thermalConductivity` and `density` [kg/m³] equations exist
 (throws only when none are published). Missing props stay unavailable (NaN). Fluid / Other-materials
 `phase: 'liquid'` uses this partial set. Full μ∧λ∧ρ∧Cp (`hasTransport`) remains required for HTC
-and search `liquidsOnly`. `CompoundPropertyResolver.densityResult` evaluates ρ;
+and search `liquidsOnly`. Search `solidsOnly` keeps compounds with solid heat
+capacity (or condensed NASA keys) and a published density or molar volume.
+`CompoundPropertyResolver.densityResult` evaluates ρ;
 `enthalpyVaporizationResult` evaluates ΔH_vap [J/mol] when the liquid bucket is published
 (used for water \(h_{fg}\) in film condensation). `surfaceTensionResult` evaluates liquid
 \(\sigma\) [N/m] from the `surfaceTension` bucket (nucleate pool boiling). `forTransport`

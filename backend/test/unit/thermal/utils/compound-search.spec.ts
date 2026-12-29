@@ -38,4 +38,11 @@ describe('compound search', () => {
     const lime = CompoundSearch.search('lime', { limit: 10, liquidsOnly: true });
     expect(lime.every((hit) => hit.compoundId !== 'lime')).toBe(true);
   });
+
+  it('solidsOnly returns quartz and excludes a solid without published density', () => {
+    const quartz = CompoundSearch.search('quartz', { limit: 10, solidsOnly: true });
+    expect(quartz.some((hit) => hit.compoundId === 'quartz_(SiO2)')).toBe(true);
+    const alumina = CompoundSearch.search('aluminium oxide', { limit: 10, solidsOnly: true });
+    expect(alumina.every((hit) => hit.compoundId !== 'aluminium_oxide')).toBe(true);
+  });
 });

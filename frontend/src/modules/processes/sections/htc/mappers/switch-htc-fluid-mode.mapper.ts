@@ -1,3 +1,6 @@
+import { HTC_DEFAULTS } from '../constants/htc-defaults.constants';
+import { HTC_PARTICLE_MATERIALS } from '../constants/htc-particle-materials.constants';
+import { HTC_REGIME } from '../constants/htc-regime.constants';
 import { HTC_UI } from '../constants/htc-ui.constants';
 import type { FluidMode } from '../types/fluid-mode.type';
 import type { HtcDraft } from '../types/htc-draft.type';
@@ -13,7 +16,9 @@ export function switchHtcFluidMode(
 ): HtcDraft {
   if (mode === draft.fluidMode) return draft;
   if (mode === 'solution') return toSolution(draft, unit);
-  const next = mode === 'liquid' && isGas(draft.fluidMode) ? toLiquidPending(draft) : { ...draft, fluidMode: mode };
+  if (mode === 'fluidized') return toFluidized(draft);
+  const restored = restoreFromBed(draft);
+  const next = mode === 'liquid' && isGas(restored.fluidMode) ? toLiquidPending(restored) : { ...restored, fluidMode: mode };
   if (isPhaseChange(draft.regime)) {
     if (mode === 'liquid') return applyHtcRegime(next, draft.regime, unit);
     return { ...applyHtcRegime(next, 'convection', unit), fluidMode: mode };
@@ -39,6 +44,40 @@ function toSolution(draft: HtcDraft, unit: HtcTemperatureUnit): HtcDraft {
     draft.regime === 'nucleate' ? 'nucleate' : 'convection',
     unit,
   );
+}
+
+function toFluidized(draft: HtcDraft): HtcDraft {
+  const fluidizedFluid = draft.fluidMode === 'liquid' || draft.fluidizedFluid === 'liquid' ? 'liquid' : 'named';
+  const liquid = fluidizedFluid === 'liquid';
+  return {
+    ...draft,
+    fluidMode: 'fluidized',
+    fluidizedFluid,
+    fluid: liquid ? draft.fluid : HTC_UI.fluidizedNamedFluid,
+    particleCompound: draft.particleCompound ?? HTC_PARTICLE_MATERIALS.defaultSelection,
+    particleOther: draft.particleOther ?? false,
+    regime: 'convection',
+    transferSide: 'internal',
+    geometry: HTC_REGIME.fluidizedGeometry,
+    dims: { a: HTC_UI.fluidizedParticleDiameter_m },
+    preferredCorrelation: '',
+    forceRegime: '',
+    values: {
+      ...draft.values,
+      w_m_s: liquid ? HTC_UI.fluidizedLiquidVelocity_m_s : HTC_UI.fluidizedVelocity_m_s,
+    },
+  };
+}
+
+function restoreFromBed(draft: HtcDraft): HtcDraft {
+  if (draft.fluidMode !== 'fluidized' && draft.geometry !== HTC_REGIME.fluidizedGeometry) return draft;
+  return {
+    ...draft,
+    geometry: 'pipe_circular',
+    dims: { a: HTC_DEFAULTS.draft.dims.a },
+    transferSide: 'internal',
+    regime: 'convection',
+  };
 }
 
 function toLiquidPending(draft: HtcDraft): HtcDraft {

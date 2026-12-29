@@ -12,6 +12,8 @@ export type CompoundAutocompleteProps = {
   gasesOnly?: boolean;
   /** Restrict catalogue search to liquid-capable compounds (default false). */
   liquidsOnly?: boolean;
+  /** Restrict catalogue search to solids with Cp and published density (default false). */
+  solidsOnly?: boolean;
   /** Registry keys / compound ids to hide (selected value always kept). */
   excludeIds?: string[];
 };

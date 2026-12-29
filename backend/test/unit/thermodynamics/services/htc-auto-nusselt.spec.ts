@@ -8,6 +8,7 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
@@ -32,7 +33,7 @@ describe('HTC Auto nusselt paths', () => {
       new PoolBoilingFilmService(compoundFluidProps),
       new FilmBoilingFilmService(compoundFluidProps),
       new FlowBoilingFilmService(compoundFluidProps),
-      new FluidizedBedFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
     const poolRange = new PoolBoilingRangeService(
@@ -127,6 +128,50 @@ describe('HTC Auto nusselt paths', () => {
     });
     expect(preferred.correlation).toBe(CorrelationName.EllipticalCylinderOwen);
     expect(preferred.Nu).toBeGreaterThan(0);
+  });
+
+  it('lets a flowing vertical cylinder leave the Churchill–Chu Nusselt number', () => {
+    const still = service.nusselt({
+      geometry: FlowGeometry.VERTICAL_CYLINDER,
+      dimensions: { a: 0.05, b: 0.4 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      T_surface_K: 330,
+      w_m_s: 0,
+    });
+    const flowing = service.nusselt({
+      geometry: FlowGeometry.VERTICAL_CYLINDER,
+      dimensions: { a: 0.05, b: 0.4 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      T_surface_K: 330,
+      w_m_s: 15,
+    });
+    expect(still.correlation).toBe(CorrelationName.ChurchillChu);
+    expect(flowing.Nu).not.toBeCloseTo(still.Nu, 3);
+    expect(flowing.Re).toBeGreaterThan(still.Re);
+  });
+
+  it('lets a flowing horizontal plate leave the McAdams Nusselt number', () => {
+    const still = service.nusselt({
+      geometry: FlowGeometry.HORIZONTAL_PLATE_HOT_UP,
+      dimensions: { a: 0.4, b: 0.2 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      T_surface_K: 330,
+      w_m_s: 0,
+    });
+    const flowing = service.nusselt({
+      geometry: FlowGeometry.HORIZONTAL_PLATE_HOT_UP,
+      dimensions: { a: 0.4, b: 0.2 },
+      fluid: 'air',
+      T_fluid_K: 300,
+      T_surface_K: 330,
+      w_m_s: 15,
+    });
+    expect(still.correlation).toBe(CorrelationName.McAdamsHotUp);
+    expect(flowing.Nu).not.toBeCloseTo(still.Nu, 3);
+    expect(flowing.Re).toBeGreaterThan(0);
   });
 
   it('reads d_jet on single-jet Auto', () => {

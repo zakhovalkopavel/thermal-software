@@ -11,6 +11,9 @@ export const HTC_REGIME = {
     { value: 'convection', label: 'Convection' },
     { value: 'nucleate', label: 'Nucleate boiling' },
   ] as const,
+  fluidizedOptions: [
+    { value: 'convection', label: 'Convection' },
+  ] as const,
   filmGeometries: [
     'film_boiling_horizontal_cylinder',
     'film_boiling_sphere',

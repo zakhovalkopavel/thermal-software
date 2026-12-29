@@ -1,8 +1,16 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNumber, IsOptional } from 'class-validator';
+import { IsNumber, IsOptional, IsString } from 'class-validator';
 
 /** Fluidized-bed inputs. Particle diameter is dimensions.a. U_mf is optional. */
 export class FluidizedBedInputDto {
+  @ApiPropertyOptional({
+    description:
+      'Particle catalogue id. When set, ρ_p, C_p and λ_p are taken from the solid at T_fluid_K unless those numbers are also supplied.',
+    example: 'quartz_(SiO2)',
+  })
+  @IsOptional() @IsString()
+  particleCompoundId?: string;
+
   @ApiPropertyOptional({ description: 'Particle density ρ_p [kg/m³]', example: 2500 })
   @IsOptional() @IsNumber()
   rho_p?: number;

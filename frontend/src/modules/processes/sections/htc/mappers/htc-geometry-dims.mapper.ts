@@ -1,3 +1,5 @@
+import { HTC_UI } from '../constants/htc-ui.constants';
+
 /** Default dimensions when the HTC geometry changes. */
 export function defaultHtcGeometryDims(
   key: string,
@@ -23,7 +25,7 @@ export function defaultHtcGeometryDims(
     return { a: previous.a ?? 0.01 };
   }
   if (key === 'condensation_vertical_plate') return { b: previous.b ?? 0.5 };
-  if (key === 'fluidized_bed') return { a: 0.001 };
+  if (key === 'fluidized_bed') return { a: previous.a ?? HTC_UI.fluidizedParticleDiameter_m };
   if (key === 'inclined_cavity') {
     return { a: previous.a ?? 0.02, b: previous.b ?? 0.2, angle_deg: previous.angle_deg ?? 45 };
   }

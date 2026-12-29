@@ -29,7 +29,11 @@ export function HtcCorrelationSection({
   const ordered = ranked
     ? ranked.map((item) => applicable.find((corr) => corr.name === item.name)).filter((item): item is CorrelationInfo => Boolean(item))
     : applicable;
-  const hintOptions = solutionMode ? HTC_REGIME.solutionOptions : HTC_REGIME.options;
+  const hintOptions = solutionMode
+    ? HTC_REGIME.solutionOptions
+    : draft.fluidMode === 'fluidized'
+      ? HTC_REGIME.fluidizedOptions
+      : HTC_REGIME.options;
 
   return (
     <Stack spacing={1}>
@@ -78,7 +82,7 @@ export function HtcCorrelationSection({
           </MenuItem>
         ))}
       </TextField>
-      {!solutionMode && (
+      {!solutionMode && draft.fluidMode !== 'fluidized' && (
         <TextField
           select
           size="small"

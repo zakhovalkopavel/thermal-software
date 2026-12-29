@@ -9,6 +9,7 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
@@ -47,7 +48,7 @@ describe('HTC Rohsenow methods', () => {
       new PoolBoilingFilmService(compoundFluidProps),
       films,
       new FlowBoilingFilmService(compoundFluidProps),
-      new FluidizedBedFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
     chf = new ChfService(new ChfFilmService(compoundFluidProps));
@@ -190,6 +191,49 @@ describe('HTC Rohsenow methods', () => {
       w_m_s: 1e-6,
       fluidizedBed: { rho_p: 2500, Cp_p: 800, lambda_p: 1.5, alpha_mf: 0.45 },
     })).toThrow(/fixed_bed/);
+  });
+
+  it('resolves quartz, SiC and lime particle properties from the catalogue', () => {
+    const quartz = service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.001 },
+      fluid: 'air',
+      T_fluid_K: 1200,
+      w_m_s: 1.2,
+      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 },
+    });
+    expect(quartz.correlation).toBe(CorrelationName.MolerusFluidized);
+    expect(quartz.fluidizedBed?.regime).toBe('fluidized');
+    expect(quartz.h_W_m2K).toBeGreaterThan(0);
+    const sic = service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.001 },
+      fluid: 'air',
+      T_fluid_K: 1200,
+      w_m_s: 1.2,
+      fluidizedBed: { particleCompoundId: 'silicon_carbide', alpha_mf: 0.45 },
+    });
+    expect(sic.correlation).toBe(CorrelationName.MolerusFluidized);
+    expect(sic.h_W_m2K).toBeGreaterThan(0);
+    const lime = service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.001 },
+      fluid: 'air',
+      T_fluid_K: 1200,
+      w_m_s: 1.2,
+      fluidizedBed: { particleCompoundId: 'lime', alpha_mf: 0.45 },
+    });
+    expect(lime.correlation).toBe(CorrelationName.MolerusFluidized);
+    expect(lime.fluidizedBed?.regime).toBe('fluidized');
+    expect(lime.h_W_m2K).toBeGreaterThan(0);
+    expect(() => service.nusselt({
+      geometry: FlowGeometry.FLUIDIZED_BED,
+      dimensions: { a: 0.001 },
+      fluid: 'air',
+      T_fluid_K: 2100,
+      w_m_s: 1.2,
+      fluidizedBed: { particleCompoundId: 'quartz_(SiO2)', alpha_mf: 0.45 },
+    })).toThrow(/not solid/);
   });
 
   it('refuses molten salt and a liquid on the Molerus path', () => {

@@ -15,6 +15,7 @@ import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
@@ -61,7 +62,7 @@ describe('nucleate-boiling HTC figure reads', () => {
       new PoolBoilingFilmService(compoundFluidProps),
       new FilmBoilingFilmService(compoundFluidProps),
       new FlowBoilingFilmService(compoundFluidProps),
-      new FluidizedBedFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
     const poolRange = new PoolBoilingRangeService(

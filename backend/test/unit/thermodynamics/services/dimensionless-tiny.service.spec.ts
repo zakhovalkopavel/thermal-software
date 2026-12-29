@@ -9,6 +9,7 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
 import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
 import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
 import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
 import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
@@ -41,7 +42,7 @@ describe('DimensionlessCalculationService tiny packs', () => {
       new PoolBoilingFilmService(compoundFluidProps),
       new FilmBoilingFilmService(compoundFluidProps),
       new FlowBoilingFilmService(compoundFluidProps),
-      new FluidizedBedFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
     );
     const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
     const poolRange = new PoolBoilingRangeService(

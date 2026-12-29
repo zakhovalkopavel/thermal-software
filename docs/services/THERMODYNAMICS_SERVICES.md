@@ -297,8 +297,11 @@ Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HT
 
 **Flow boiling / fluidized bed / CHF:** `FlowBoilingFilmService`, `FluidizedBedFilmService`,
 and `ChfService` (`POST /thermodynamics/chf`). Fluidized-bed resolve computes \(U_{mf}\),
-\(U_t\), voidage and regime. Gas Auto stays Molerus. VDI M5 gas and liquid keys are preferred
-or liquid Auto. Concentric \(h\) refers to the inner surface.
+\(U_t\), voidage and regime. When `particleCompoundId` is set, `SolidPropertyService`
+supplies particle \(C_p\) and optional \(\lambda\), and the published solid density
+supplies \(\rho_p\). A particle outside its solid window is refused. Gas Auto stays
+Molerus. VDI M5 gas and liquid keys are preferred or liquid Auto. Concentric \(h\)
+refers to the inner surface.
 A rough plate returns a warning and uses the smooth-plate Nu.
 
 ### Public methods

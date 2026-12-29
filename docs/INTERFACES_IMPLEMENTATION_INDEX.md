@@ -162,7 +162,7 @@ backend/src/modules/compounds/dto/
 ├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
 ├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
 ├── compound-search-hit.dto.ts               CompoundSearchHitDto
-├── compound-search-query.dto.ts             CompoundSearchQueryDto
+├── compound-search-query.dto.ts             CompoundSearchQueryDto (`gasesOnly`, `liquidsOnly`, `solidsOnly`)
 └── solid-conductor-summary.dto.ts           SolidConductorSummaryDto (`GET /compounds/solid-conductors`)
 
 backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPERTIES_API_SPEC.md)

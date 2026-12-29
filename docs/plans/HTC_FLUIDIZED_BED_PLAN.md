@@ -12,11 +12,11 @@ and locked.
 |---|---|
 | Geometry `fluidized_bed` | Implemented. Particle diameter is `dimensions.a` |
 | Auto correlation | `molerus_fluidized`, Rohsenow Table 13.3 eq. (13.3.3) |
-| Required inputs | Gas, \(d_p\), \(\rho_p\), \(C_{p,p}\), \(\lambda_p\), \(\alpha_{mf}\), \(U_{mf}\), and \(U>U_{mf}\) |
+| Required inputs | Gas, \(d_p\), \(\alpha_{mf}\), \(U>U_{mf}\), and a particle compound or numeric \(\rho_p\). Gas Auto also needs \(C_{p,p}\). \(\lambda_p\) is needed only for `vdi_m5_gas_fluidized` |
 | Fluid | Named gas or `compoundId`. The resolver uses gas properties |
 | Missing today | Computed \(U_{mf}\) and \(U_t\), bed voidage, particle-to-gas \(h\), VDI M5 wall \(h\), radiation, liquid-fluidized beds |
 
-`FLUIDIZED_BED` is an internal geometry in the HTC form. The calculator returns \(h\) from the wall-to-bed Nusselt number. It does not yet say whether the stated velocity is inside the fluidized range.
+`FLUIDIZED_BED` is an internal geometry. The HTC form opens it on a Fluidized bed medium tab after Solution. After the gas, one Particles section holds diameter in µm, material, \(\alpha_{mf}\) and optional \(U_{mf}\). The default gas is air. Particle properties come from the selected solid.
 
 VDI M5, printed pp. 1301–1309, is in the local dump as PDF pages 1370–1378. An earlier plan said those pages were absent. That note is stale.
 
@@ -75,7 +75,7 @@ New orchestration stays in new services. `FluidizedBedFilmService` is 61 lines a
 
 Inputs added to `fluidizedBed`: optional `U_mf_m_s`, particle sphericity is not added until a printed non-sphere correction is chosen. `alpha_mf` remains required, because eq. (2a) needs it. Gas temperature, pressure, and velocity stay on the main request. Liquid-bed mode needs liquid \(\rho\), \(c_p\), \(\lambda\), and \(\mu\).
 
-The HTC form shows the limits and the regime with the result. It does not change the chosen correlation by itself.
+The HTC form shows the limits and the regime with the result. It does not change the chosen correlation by itself. Particle inputs live in one Particles section after the gas on the Fluidized bed tab. Diameter is shown in µm. The form defaults to air and a fluidizing velocity, and takes \(\rho_p\), \(C_{p,p}\) and \(\lambda_p\) from SiC, alumina, quartz, or another solid at the used temperature.
 
 ## 5. Molten salts
 
@@ -114,7 +114,7 @@ Until conductivity and heat capacity are sourced, a molten-salt tube or bed requ
 | F3 | Compute limits, voidage, and regime | Example 3 velocities match. Out-of-range requests return no fluidized \(h\) |
 | F4 | Add the M5 gas wall key and the particle-to-gas result | Example 2 and the particle example match within printed rounding |
 | F5 | Add the liquid-bed key | Example 3 \(\alpha_{max}\) matches. A gas request does not use eq. (31) |
-| F6 | Form shows limits, regime, and both coefficients | Mapper tests cover gas and liquid beds |
+| F6 | Form shows limits, regime, and both coefficients | Mapper tests cover gas and liquid beds. Particle inputs sit on a Fluidized bed tab after Solution |
 | F7 | Docs, tests, `IMPLEMENTATION_STATUS.md` | Docker tests and typecheck pass |
 
 Docs in the same change: `HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`, the thermodynamics API and services docs if they would otherwise pass 500 lines, `INTERFACES_IMPLEMENTATION_INDEX.md` if the DTO grows, and `IMPLEMENTATION_STATUS.md`.

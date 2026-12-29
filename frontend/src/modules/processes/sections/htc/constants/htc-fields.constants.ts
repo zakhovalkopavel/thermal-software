@@ -22,6 +22,11 @@ export const HTC_FIELDS = {
   surfaceTemperature: [
     { key: 'T_surface_K', label: 'Surface temperature', unit: 'K', min: 1, helperText: 'Needed for Gr, Ra, boiling, condensation and gas radiation' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
+  fluidizedMedium: [
+    { key: 'T_fluid_K', label: 'Fluid temperature', unit: 'K', min: 1, required: true },
+    { key: 'w_m_s', label: HTC_UI.flowVelocityLabel, unit: 'm/s', min: 0, required: true, helperText: 'Superficial velocity through the bed' },
+    { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
+  ] satisfies NumberFieldSpec<HtcFieldKey>[],
   /** Solution mode: bath / wall temperatures only. Velocity stays 0. */
   solutionMain: [
     { key: 'T_fluid_K', label: 'Bath temperature', unit: 'K', min: 1, required: true },
@@ -31,7 +36,7 @@ export const HTC_FIELDS = {
     { key: 'T_fluid_K', label: 'Bath temperature', unit: 'K', min: 1, required: true },
     { key: 'P_Pa', label: 'Pressure', unit: 'Pa', min: 1, helperText: 'Default 101325 Pa' },
   ] satisfies NumberFieldSpec<HtcFieldKey>[],
-  /** Main fields when geometry is condensation_* — T_fluid is Tₛₐₜ by default. */
+  /** Main fields when the regime is condensation — T_fluid is Tₛₐₜ by default. */
   condensationMain: [
     {
       key: 'T_fluid_K',
@@ -106,11 +111,21 @@ export const HTC_FIELDS = {
     { key: 'F_fl', label: 'F_fl', min: 0, helperText: 'Kandlikar; water default 1' },
   ] satisfies NumberFieldSpec<FlowBoilingKey>[],
   fluidizedBed: [
-    { key: 'rho_p', label: 'ρ_p', unit: 'kg/m³', min: 0, required: true },
-    { key: 'Cp_p', label: 'Cₚ,p', unit: 'J/(kg·K)', min: 0, required: true },
-    { key: 'lambda_p', label: 'λ_p', unit: 'W/(m·K)', min: 0, required: true },
-    { key: 'alpha_mf', label: 'α_mf', min: 0, max: 1, required: true },
-    { key: 'U_mf_m_s', label: 'U_mf', unit: 'm/s', min: 0, helperText: 'Optional; computed from M5 eq. (2a) when empty' },
+    {
+      key: 'alpha_mf',
+      label: 'α_mf',
+      min: 0,
+      max: 1,
+      required: true,
+      helperText: 'Bed void fraction at minimum fluidization. Default 0.45. Used by M5 eq. (2a)',
+    },
+    {
+      key: 'U_mf_m_s',
+      label: 'U_mf',
+      unit: 'm/s',
+      min: 0,
+      helperText: 'Minimum fluidization velocity. Optional; computed from M5 eq. (2a) when empty',
+    },
     { key: 'C_A', label: 'C_A', min: 0, helperText: 'Optional accommodation constant for VDI M5; named gases are looked up' },
   ] satisfies NumberFieldSpec<FluidizedBedKey>[],
   flowBoilingMain: [

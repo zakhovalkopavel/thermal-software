@@ -450,6 +450,6 @@ $$N_{\mathrm{Re}} = \frac{D_p G}{\mu(1-\varepsilon)}$$
 
 ## FLUIDIZED_BED
 
-Auto is `molerus_fluidized` (`RohsenowHartnettCho1998` Table 13.3 eq. 13.3.3). Particle diameter is `dimensions.a`. Missing particle inputs refuse.
+Auto is `molerus_fluidized` (`RohsenowHartnettCho1998` Table 13.3 eq. 13.3.3). Particle diameter is `dimensions.a`. Particle \(\rho\), \(C_p\) and optional \(\lambda\) come from `particleCompoundId` or numeric overrides. Missing particle density or \(\alpha_{mf}\) refuse.
 
 Liquid natural-convection Grashof uses \(\beta\) from the density model. Concentric \(h\) refers to the inner surface.

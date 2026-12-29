@@ -5,8 +5,12 @@ import type { CompoundSelection } from '../../../materials';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { useSolutionSalts } from './hooks/useSolutionHtc';
+import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
+import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import { switchHtcFluidMode } from './mappers/switch-htc-fluid-mode.mapper';
+import { switchHtcFluidizedFluid } from './mappers/switch-htc-fluidized-fluid.mapper';
 import type { FluidMode } from './types/fluid-mode.type';
+import type { FluidizedFluid } from './types/fluidized-fluid.type';
 import type { HtcDraft } from './types/htc-draft.type';
 import type { HtcFieldKey } from './types/htc-field-key.type';
 import type { HtcUnits } from './types/htc-units.type';
@@ -26,7 +30,13 @@ export function HtcFluidSection({
   const patch = (next: Partial<HtcDraft>) => onDraft({ ...draft, ...next });
   const setValue = (key: HtcFieldKey, value: number | null) =>
     onDraft({ ...draft, values: { ...draft.values, [key]: value } });
-  const mediumFields = draft.fluidMode === 'solution' ? HTC_FIELDS.solutionMedium : HTC_FIELDS.medium;
+  const mediumFields = draft.fluidMode === 'solution'
+    ? HTC_FIELDS.solutionMedium
+    : draft.fluidMode === 'fluidized'
+      ? HTC_FIELDS.fluidizedMedium
+      : HTC_FIELDS.medium;
+  const namedGas = htcUsesNamedGas(draft);
+  const liquid = htcUsesLiquid(draft);
 
   return (
     <Stack spacing={1}>
@@ -44,7 +54,22 @@ export function HtcFluidSection({
         <ToggleButton value="mixture">Mixture</ToggleButton>
         <ToggleButton value="liquid">Liquid</ToggleButton>
         <ToggleButton value="solution">Solution</ToggleButton>
+        <ToggleButton value="fluidized">Fluidized bed</ToggleButton>
       </ToggleButtonGroup>
+      {draft.fluidMode === 'fluidized' && (
+        <ToggleButtonGroup
+          exclusive
+          size="small"
+          value={draft.fluidizedFluid}
+          onChange={(_, fluid: FluidizedFluid | null) => {
+            if (!fluid) return;
+            onDraft(switchHtcFluidizedFluid(draft, fluid));
+          }}
+        >
+          <ToggleButton value="named">Gas</ToggleButton>
+          <ToggleButton value="liquid">Liquid</ToggleButton>
+        </ToggleButtonGroup>
+      )}
       {draft.fluidMode === 'solution' ? (
         <Stack spacing={1}>
           <TextField
@@ -109,7 +134,7 @@ export function HtcFluidSection({
             </>
           )}
         </Stack>
-      ) : draft.fluidMode === 'named' ? (
+      ) : namedGas ? (
         <TextField select size="small" fullWidth label="Gas" value={gasSpecies.includes(draft.fluid) ? draft.fluid : ''} onChange={(event) => patch({ fluid: event.target.value })}>
           {gasSpecies.map((key) => (
             <MenuItem key={key} value={key}>
@@ -119,7 +144,7 @@ export function HtcFluidSection({
         </TextField>
       ) : draft.fluidMode === 'mixture' ? (
         <GasCompositionInput value={draft.composition} onChange={(composition) => patch({ composition })} species={gasSpecies} />
-      ) : (
+      ) : liquid ? (
         <CompoundAutocomplete
           label="Liquid"
           value={draft.liquidCompound}
@@ -144,7 +169,7 @@ export function HtcFluidSection({
             })
           }
         />
-      )}
+      ) : null}
       <HtcNumberFieldGrid fields={mediumFields} values={draft.values} onChange={setValue} units={units} columns={3} />
     </Stack>
   );

@@ -8,16 +8,18 @@ export function useCompoundSearch(
   gasesOnly = true,
   enabled = true,
   liquidsOnly = false,
+  solidsOnly = false,
 ) {
   const trimmed = q.trim();
   return useQuery({
-    queryKey: [...MATERIALS_QUERY_KEYS.compoundSearch, trimmed, gasesOnly, liquidsOnly],
+    queryKey: [...MATERIALS_QUERY_KEYS.compoundSearch, trimmed, gasesOnly, liquidsOnly, solidsOnly],
     queryFn: () =>
       compoundsApi.search({
         q: trimmed,
         limit: COMPOUND_AUTOCOMPLETE.searchLimit,
         gasesOnly,
         liquidsOnly,
+        solidsOnly,
       }),
     enabled: enabled && trimmed.length > 0,
     staleTime: 60_000,

@@ -42,6 +42,14 @@ describe('solid compound thermochemistry (Al2O3)', () => {
     expect(solid.nasa7Key).toBe('AL2O3(a)');
   });
 
+  it('prefers canonical CaO(cr) over the mixed-case NASA-9 duplicate', () => {
+    const lime = CompoundValueBuilder.forSolid('lime');
+    expect(lime.nasa9Key).toBe('CaO(cr)');
+    const Cp = new CompoundPropertyResolver(lime).heatCapacity(1200) / lime.Mr;
+    expect(Cp).toBeGreaterThan(700);
+    expect(Cp).toBeLessThan(1200);
+  });
+
   it('gives finite gibbsEnergy at 1500 K through NASA', () => {
     const G = new CompoundPropertyResolver(solid).gibbsEnergy(T_HIGH_K);
     expect(Number.isFinite(G)).toBe(true);
