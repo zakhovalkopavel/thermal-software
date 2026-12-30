@@ -22,39 +22,20 @@ the selected row return no value. A request `method` skips the row order.
 Row limits are in [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) §3.
 
 ```mermaid
-flowchart TD
-  start([Leidenfrost request]) --> forced{"method set?"}
-  forced -->|Yes| one["Evaluate that method. Warn if outside the printed boundary"]
-  forced -->|No| curve{"Cooling curve named?"}
-  curve -->|Yes| measured["Read film collapse from the curve"]
-  curve -->|No| mix{"Oil, polymer or mixture?"}
-  mix -->|Yes| noMix["No value: measured curve required"]
-  mix -->|No| salt{"Salt solution?"}
-  salt -->|Yes| noSalt["No value: no salt model"]
-  salt -->|No| drop{"Water droplet?"}
-  drop -->|Yes| droplet["440 K"]
-  drop -->|No| pipe{"Cryogen pipe flow and G > 0?"}
-  pipe -->|Yes| held["No value: De Salve-Panella held"]
-  pipe -->|No| cryo{"Cryogen?"}
-  cryo -->|Yes| kalinin["Kalinin 1975"]
-  cryo -->|No| tsat{"Tsat known?"}
-  tsat -->|No| baum0["Baumeister-Simon"]
-  tsat -->|Yes| iloeje{"Water tube, within 2% of 1000 psia, G in 40000-100000 lb/hr ft2?"}
-  iloeje -->|Yes| iloejeM["Iloeje eq. (6)"]
-  iloeje -->|No| peterson{"Water vertical cylinder, 0.101-3.0 MPa, subcooling 0-34 K?"}
-  peterson -->|Yes| petersonM["Peterson-Bajorek"]
-  peterson -->|No| gro{"Water, P > 0.4 MPa and P < Pc?"}
-  gro -->|Yes| groM["Groeneveld-Stewart"]
-  gro -->|No| carbajo{"Subcooled water immersion, P < 1.5 MPa, subcooling within the wall bound?"}
-  carbajo -->|Yes| carbajoM["Carbajo eq. (55)"]
-  carbajo -->|No| henry{"Water, pentane, ethanol or Freon-11, pressure limit, wall k rho cp known?"}
-  henry -->|Yes| henryM["Henry"]
-  henry -->|No| berenson{"Saturated pool within the Berenson pressure limits?"}
-  berenson -->|Yes| berensonM["Berenson eq. (40)"]
-  berenson -->|No| baum["Baumeister-Simon"]
+flowchart TB
+  start(["Leidenfrost request"]) --> forced{"method set?"}
+  forced -->|Yes| named["Evaluate that method"]
+  forced -->|No| first["First matching row"]
+  first --> r1["1 Curve: film collapse"]
+  first --> r9["9 Water > 0.4 MPa: Groeneveld-Stewart"]
+  r1 --> r2["2 Oil, polymer, mixture: no value"] --> r3["3 Salt solution: no value"] --> r4["4 Water droplet: 440 K"] --> r5["5 Cryogen pipe flow: held"] --> r6["6 Cryogen at rest: Kalinin"] --> r7["7 Iloeje window: Iloeje"] --> r8["8 Peterson window: Peterson-Bajorek"]
+  r9 --> r10["10 Water immersion: Carbajo"] --> r11["11 Other liquid, p/pc <= 0.16: Baumeister-Simon"] --> r12["12 Other liquid, known wall: Carbajo"] --> r13["13 Water, known wall: Henry"] --> r14["14 Saturated pool: Berenson"] --> r15["15 Other pure liquid: Baumeister-Simon"]
 ```
 
-Carbajo subcooling stops at 50 K on stainless steel and 80 K on copper. A wall
+The Iloeje window is a water tube within 2 % of 1000 psia and mass flux
+40 000–100 000 lbm/(hr·ft²). The Peterson window is a water vertical cylinder
+at 0.101–3.0 MPa and subcooling 0–34 K. Carbajo on steel keeps every
+subcooling and warns above 50 K. Copper leaves that row above 80 K. A wall
 without a printed Carbajo bound uses 50 K. Henry and Berenson stay at or below
 0.4 MPa for water and 0.2 MPa for ethanol. Ahmad 2024, Spiegler, Lienhard 1976
 and Dhir stay off this order and run when `method` names them.

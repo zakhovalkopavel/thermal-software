@@ -3,6 +3,8 @@
 > **Role:** Chooses the model for \(T_{\text{Leidenfrost}}\) from the liquid, its flow, and its subcooling. Parent: [HTC_01_CRITICAL_FLUX.md §4](HTC_01_CRITICAL_FLUX.md).
 >
 > **Status:** `LeidenfrostGateService` applies the rows below. The HTC regime hint calls that service. `POST /thermodynamics/leidenfrost` returns the gate value, or one forced method when `method` is set. Film-boiling \(\Delta T\) below \(120\,\text{K}\) still attaches the Incropera water warning.
+>
+> **Author:** Pavlo Zakhovalko, 28 December 2026. © 2026
 
 ## 1. Sources
 
@@ -53,7 +55,18 @@ Models listed in the Darr review, plus the Ahmad 2024 cryogen correlations.
 
 ## 3. Gate
 
-Apply the first row whose fluid and printed boundary contain the case. A case outside that boundary continues to the next row. Missing inputs of the selected row give no value and do not fall through.
+Apply the first row whose fluid and printed boundary contain the case. A case outside that boundary continues to the next row. Missing inputs of the selected row give no value and do not fall through. CMS page `/info/processes/htc/details/leidenfrost` holds this diagram and the rows.
+
+```mermaid
+flowchart TB
+  start(["Leidenfrost request"]) --> forced{"method set?"}
+  forced -->|Yes| named["Evaluate that method"]
+  forced -->|No| first["First matching row"]
+  first --> r1["1 Curve: film collapse"]
+  first --> r9["9 Water > 0.4 MPa: Groeneveld-Stewart"]
+  r1 --> r2["2 Oil, polymer, mixture: no value"] --> r3["3 Salt solution: no value"] --> r4["4 Water droplet: 440 K"] --> r5["5 Cryogen pipe flow: held"] --> r6["6 Cryogen at rest: Kalinin"] --> r7["7 Iloeje window: Iloeje"] --> r8["8 Peterson window: Peterson-Bajorek"]
+  r9 --> r10["10 Water immersion: Carbajo"] --> r11["11 Other liquid, p/pc <= 0.16: Baumeister-Simon"] --> r12["12 Other liquid, known wall: Carbajo"] --> r13["13 Water, known wall: Henry"] --> r14["14 Saturated pool: Berenson"] --> r15["15 Other pure liquid: Baumeister-Simon"]
+```
 
 | # | Fluid and boundary | Model | Outside the boundary |
 |---|---|---|---|
