@@ -102,7 +102,7 @@
 |--------|--------|
 | Poly grades | λ = a + b·T + c·T² + d·T³; ε poly with T clamped to `emissivityRange_K` |
 | Synthesized alloys (`table`) | Natural cubic spline over **effective** knots (`MetalSeriesPoints.effective`: own `points` + linked donor×scale); **no extrapolation** |
-| Synthesized alloys (`kCT56`) | Chebyshev F(C,T) deg(C)=5, deg(T)=6; C from `composition.C`; domain C∈[0.05,1.1] wt%, T∈[0,815] °C |
+| Synthesized alloys (`kCT56`) | Chebyshev F(C,T) deg(C)=5, deg(T)=6 (42 coefficients in the algorithm doc); C from `composition.C`; domain C∈[0.05,1.1] wt%, T∈[0,815] °C |
 
 | Status | When |
 |--------|------|
