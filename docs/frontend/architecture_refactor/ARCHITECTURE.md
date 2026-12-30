@@ -202,11 +202,11 @@ Never pass explicit `undefined` in options (Highcharts 13 `merge` copies it over
 
 ### 5.7 App settings and units
 
-- **Settings:** `useAppSettings()` gives `{ temperatureUnit, pressureUnit, language }`, persisted in `localStorage` (`thermal.settings`). They are changed only in the `SettingsMenu`; there are no page-level unit toggles.
+- **Settings:** `useAppSettings()` gives `{ temperatureUnit, pressureUnit, language }`, persisted in `localStorage` (`thermal.settings`). There is one copy (`appSettingsStore`); unit switches in forms and in the `SettingsMenu` change it for every page. Defaults: °C and bar.
 - **Canonical units everywhere except the screen:** forms, schemas, requests, API types, query results and chart data use K and Pa.
 - **Conversion at the edges only:**
   - `FormQuantityField` converts on display and input;
-  - result cards, table columns and chart axes declare a `quantity` and convert through `useQuantityUnit(quantity)`.
+  - result cards, table columns and chart axes declare a `quantity` and convert through `useQuantityUnits()[quantity]`.
 - **`temperatureDelta`** converts without the 273.15 offset. Use it for offsets and differences.
 - **Not in settings:** wt%/mol% composition toggles stay local to their pages.
 

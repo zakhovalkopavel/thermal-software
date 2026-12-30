@@ -335,6 +335,11 @@ ids resolve like gas-bounds; composition fluids such as `air` map from `FLUID_RE
 unpublished. Pressure-dependent \(T_b(P)\) remains on gas-bounds only. The constants table omits
 rows that are null for every shown species (so Td / Td (est.) appear only when published).
 
+`CompoundPhaseConstants.forCompound(id)` returns the T-independent scalars split into `common`, `gas`, `liquid`
+and `solid` (the Other materials constants table shows the abbreviation and the short name); `CompoundGasData.nasaKeys(meta)` / `hasNasa(meta)` select gas-phase NASA species only;
+`CompoundSolidDensity.kgPerM3(id)` / `ofRecord(record)` return the solid density and never a liquid or gas value.
+Source order and routes: [`SOLID_PROPERTIES_API_SPEC.md` §5](../api/SOLID_PROPERTIES_API_SPEC.md).
+
 When no NASA key is set but `enthalpyFormation298`, `entropy298` and Cp exist,
 `enthalpy` / `entropy` / `gibbsEnergy` use `SolidThermoFromCp` at
 \(T_{ref}=298.15\) K (`STANDARD_CONDITIONS.THERMOCHEMICAL_REFERENCE_TEMPERATURE_K`):

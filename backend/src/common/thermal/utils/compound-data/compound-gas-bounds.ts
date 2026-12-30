@@ -3,6 +3,7 @@ import { EquationValue } from '../../types/equation-value.type';
 import { Common } from '../common';
 import { EquationValidity } from '../equation-validity';
 import { BOILING_TEMPERATURE } from './constants/boiling-temperature.constants';
+import { CompoundGasData } from './compound-gas-data';
 import { CompoundDecomposition } from './compound-decomposition';
 import { CompoundGasEquationSpan } from './compound-gas-equation-span';
 import { CompoundGasRecord } from './compound-gas-record';
@@ -149,8 +150,7 @@ export class CompoundGasBounds {
     const hasLam = (equations.thermalConductivity ?? []).includes('gas');
     const hasCp =
       (equations.heatCapacity ?? []).includes('gas')
-      || Boolean(meta.nasa7?.length)
-      || Boolean(meta.nasa9?.length);
+      || CompoundGasData.hasNasa(meta);
     return hasVis || hasLam || hasCp;
   }
 
@@ -161,8 +161,7 @@ export class CompoundGasBounds {
     const hasLam = (equations.thermalConductivity ?? []).includes('gas');
     const hasCp =
       (equations.heatCapacity ?? []).includes('gas')
-      || Boolean(meta.nasa7?.length)
-      || Boolean(meta.nasa9?.length);
+      || CompoundGasData.hasNasa(meta);
     return hasVis && hasLam && hasCp;
   }
 

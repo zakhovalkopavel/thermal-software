@@ -15,8 +15,8 @@ export const PURE_GAS_CONSTANTS = [
   { key: 'criticalVolume_m3_mol', label: 'Vc', unit: 'm³/mol' },
   { key: 'acentricFactor', label: 'ω', unit: '–' },
   { key: 'dipoleMoment_C_m', label: 'μd', unit: 'C·m' },
-  { key: 'enthalpyFormation298_J_mol', label: 'ΔHf°298', unit: 'J/mol' },
-  { key: 'gibbsEnergy298_J_mol', label: 'ΔGf°298', unit: 'J/mol' },
+  { key: 'enthalpyFormation298_J_mol', label: 'ΔHf°298 (gas)', unit: 'J/mol' },
+  { key: 'gibbsEnergy298_J_mol', label: 'ΔGf°298 (gas)', unit: 'J/mol' },
 ] as const satisfies ReadonlyArray<{
   key: keyof GasCompoundConstants;
   label: string;

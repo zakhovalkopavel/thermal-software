@@ -80,6 +80,10 @@ export class CompoundLiquidValue {
       record.equations?.surfaceTension?.liquid,
       `${resolvedId} liquid surface tension`,
     );
+    const waterSolubility = CompoundLiquidValue.equationBucket(
+      record.equations?.waterSolubility?.liquid,
+      `${resolvedId} water solubility`,
+    );
     if (!heatCapacity && !viscosity && !thermalConductivity && !density) {
       throw new Error(
         `Compound data has no liquid Cp, μ, λ or ρ for ${resolvedId}`,
@@ -108,6 +112,7 @@ export class CompoundLiquidValue {
       ...(enthalpyVaporization ? { enthalpyVaporization } : {}),
       ...(vaporPressure ? { vaporPressure } : {}),
       ...(surfaceTension ? { surfaceTension } : {}),
+      ...(waterSolubility ? { waterSolubility } : {}),
     };
   }
 

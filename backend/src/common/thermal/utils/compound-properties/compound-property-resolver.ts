@@ -213,6 +213,17 @@ export class CompoundPropertyResolver {
     return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
   }
 
+  // ─── Water solubility ───────────────────────────────────────────────────────
+
+  /** Solubility of the liquid in water, mass fraction [-], at temperature T [K]. */
+  waterSolubilityResult(T: number, preferred?: PreferredApprox): EvaluationResult {
+    const bucket = this.compound.waterSolubility;
+    if (!bucket?.values.length) {
+      return CompoundPropertyResolver.unavailable(T, 'No water solubility data');
+    }
+    return EquationValidity.evaluateEquation(CompoundPropertyEntry.resolve(bucket, preferred, T), T);
+  }
+
   // ─── Internals ──────────────────────────────────────────────────────────────
 
   /** NASA first, then the Cp-integral path (ΔHf°298 + S°298 + Cp), else NaN. */

@@ -27,8 +27,9 @@ describe('Fluidized-bed velocity limits', () => {
 
   it('returns U_mf and U_t without a flow velocity', () => {
     const limits = new ThermodynamicsFluidizedBedController(service).limits(sic);
-    expect(limits.U_mf_m_s).toBeCloseTo(0.6804, 3);
-    expect(limits.U_t_m_s).toBeCloseTo(11.926, 2);
+    // SiC density 3160 kg/m³ (CRC95 handbook row)
+    expect(limits.U_mf_m_s).toBeCloseTo(0.6726, 3);
+    expect(limits.U_t_m_s).toBeCloseTo(11.851, 2);
   });
 
   it('returns the limits that the calculation uses', () => {

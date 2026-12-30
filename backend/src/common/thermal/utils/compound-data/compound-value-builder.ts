@@ -1,5 +1,6 @@
 import { CompoundValue } from '../../types/compound-value.type';
 import { EquationValue } from '../../types/equation-value.type';
+import { CompoundGasData } from './compound-gas-data';
 import { CompoundSolidData } from './compound-solid-data';
 import { CompoundText } from './compound-text';
 import { GasCompoundQuery } from './types/gas-compound-query.type';
@@ -98,8 +99,7 @@ export class CompoundValueBuilder {
       record.equations?.heatCapacity?.gas,
       `${resolved.id} heat capacity`,
     );
-    const nasa7Key = meta.nasa7?.[0];
-    const nasa9Key = meta.nasa9?.[0];
+    const { nasa7Key, nasa9Key } = CompoundGasData.nasaKeys(meta);
     const coolpropKey = record.coolprop?.[0] ?? meta.coolprop?.[0];
     if (!viscosity && !thermalConductivity && !heatCapacity && !nasa7Key && !nasa9Key) {
       throw new Error(

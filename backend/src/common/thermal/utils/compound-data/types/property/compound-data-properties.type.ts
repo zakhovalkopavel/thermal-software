@@ -21,6 +21,10 @@ export type CompoundDataProperties = {
   estimatedDecompositionTemperature?: Values;
   /** Density at room temperature [kg/m3] */
   density?: Values;
+  /** Liquid dynamic viscosity at 25 °C [Pa s] (Yaws1999) */
+  viscosity?: Values;
+  /** Liquid thermal conductivity at 25 °C [W/(m K)] (Yaws1999) */
+  thermalConductivity?: Values;
   /** Enthalpy of fusion [J/mol] */
   heatOfFusion?: Values;
   /** Standard enthalpy of formation at 298.15 K [J/mol], per phase */

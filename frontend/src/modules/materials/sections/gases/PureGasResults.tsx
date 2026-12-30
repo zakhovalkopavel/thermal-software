@@ -24,9 +24,8 @@ export function PureGasResults({
   gasList,
   temperatureUnit,
   constantsByGasId = {},
-  propertyPhase,
 }: PureGasResultsProps) {
-  const displayPhase = propertyPhase ?? request.phase;
+  const displayPhase = request.phase;
   const nameOf = (id: string) => {
     const fromRequest = request.gases.find((gas) => speciesId(gas) === id)?.label;
     if (fromRequest) return fromRequest;

@@ -27,6 +27,8 @@ export type { CompoundSearchDoc } from './types/search/compound-search-doc.type'
 export type { CompoundSolidConductor } from './types/search/compound-solid-conductor.type';
 export { CompoundGasBounds } from './compound-gas-bounds';
 export { CompoundGasConstants } from './compound-gas-constants';
+export { CompoundGasData } from './compound-gas-data';
+export { CompoundPhaseConstants } from './compound-phase-constants';
 export { CompoundGasRecord } from './compound-gas-record';
 export { CompoundGasEquationSpan } from './compound-gas-equation-span';
 export type { CompoundGasLoadedRecord } from './types/bounds/compound-gas-loaded-record.type';
@@ -38,6 +40,8 @@ export { DECOMPOSITION_ESTIMATION } from './constants/decomposition-estimation.c
 export type { GasTemperatureBounds } from './types/bounds/gas-temperature-bounds.type';
 
 export type { GasCompoundConstants } from './types/bounds/gas-compound-constants.type';
+export type { PhaseConstants } from './types/bounds/phase-constants.type';
+export type { CompoundPhaseConstantsData } from './types/bounds/compound-phase-constants-data.type';
 export type { LiquidTemperatureBounds } from './types/bounds/liquid-temperature-bounds.type';
 export type { SolidTemperatureBounds } from './types/bounds/solid-temperature-bounds.type';
 export type { BoilingPointSource } from './types/bounds/boiling-point-source.type';

@@ -142,5 +142,11 @@ export type CompoundValue = {
     def: number;
     values: EquationValue[];
   };
+
+  /** Solubility of the liquid in water, mass fraction [-]; present when published. */
+  readonly waterSolubility?: {
+    def: number;
+    values: EquationValue[];
+  };
 }
 

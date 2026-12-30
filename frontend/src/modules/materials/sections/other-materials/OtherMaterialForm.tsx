@@ -1,39 +1,33 @@
 import { Alert, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { CalculateButton, NumberField } from '@/shared/ui/calc';
+import { PressureUnitSwitch } from '@/shared/settings';
+import { CalculateButton, QuantityField } from '@/shared/ui/calc';
+import { useQuantityUnits } from '@/shared/units';
 import { CompoundAutocomplete } from '../../components/CompoundAutocomplete';
 import { TemperatureSweepFields } from '../../components/TemperatureSweepFields';
 import type { MaterialPhase } from '../../types/material-phase.type';
+import { MATERIAL_PHASES } from './constants/material-phases.constants';
+import { OTHER_MATERIALS_UI } from './constants/other-materials-ui.constants';
+import { toPhaseBoundsHint } from './mappers/phase-bounds-hint.mapper';
 import type { OtherMaterialFormProps } from './types/other-material-form-props.type';
-
-const PHASES: ReadonlyArray<{ value: MaterialPhase; label: string }> = [
-  { value: 'gas', label: 'Gas' },
-  { value: 'liquid', label: 'Liquid' },
-  { value: 'solid', label: 'Solid' },
-];
 
 export function OtherMaterialForm({
   selection,
   onSelectionChange,
   sweep,
   onSweepChange,
-  pressure_atm,
+  pressure_Pa,
   onPressureChange,
   phase,
   onPhaseChange,
-  gasCapable,
-  liquidCapable,
-  solidCapable,
-  boundsChecked,
-  boundsHint,
+  phases,
   onCalculate,
   loading,
   formError,
 }: OtherMaterialFormProps) {
-  const canCalculate = gasCapable || liquidCapable || solidCapable;
-  const capableCount = Number(gasCapable) + Number(liquidCapable) + Number(solidCapable);
-  const needsPressure = phase === 'gas' || phase === 'liquid';
-  const showPhaseToggle = Boolean(selection) && capableCount >= 1;
-  const showConditions = canCalculate;
+  const units = useQuantityUnits();
+  const canCalculate = phases.calculable.includes(phase);
+  const needsPressure = phase !== 'solid';
+  const boundsHint = toPhaseBoundsHint(phase, phases.bounds[phase], units);
 
   return (
     <Stack
@@ -51,51 +45,40 @@ export function OtherMaterialForm({
         includeRegistry={false}
         gasesOnly={false}
       />
-      {selection?.source === 'compound' && (
-        <Typography variant="body2" color="text.secondary">
-          Catalogue search covers organic and inorganic compounds. Gas and liquid use the fluid APIs;
-          solid uses the separate solid property endpoints (Cp, optional λ).
-        </Typography>
+      {phases.checked && phases.selectable.length === 0 && (
+        <Alert severity="info">No gas, liquid or solid properties are published for this compound.</Alert>
       )}
-      {selection && boundsChecked && !canCalculate && (
-        <Alert severity="info">
-          No gas, liquid or solid thermo for this compound yet — identity only.
-        </Alert>
-      )}
-      {showPhaseToggle && (
+      {phases.selectable.length > 0 && (
         <ToggleButtonGroup
           exclusive
           size="small"
+          aria-label="State"
           value={phase}
           onChange={(_, next: MaterialPhase | null) => next && onPhaseChange(next)}
         >
-          {PHASES.map((entry) => {
-            const enabled =
-              (entry.value === 'gas' && gasCapable)
-              || (entry.value === 'liquid' && liquidCapable)
-              || (entry.value === 'solid' && solidCapable);
-            return (
-              <ToggleButton key={entry.value} value={entry.value} disabled={!enabled}>
-                {entry.label}
-              </ToggleButton>
-            );
-          })}
+          {MATERIAL_PHASES.map(({ value, label }) => (
+            <ToggleButton key={value} value={value} disabled={!phases.selectable.includes(value)}>
+              {label}
+            </ToggleButton>
+          ))}
         </ToggleButtonGroup>
       )}
-      {showConditions && (
+      {canCalculate && (
         <>
           {needsPressure && (
-            <NumberField
-              label="Pressure"
-              unit="atm"
-              value={pressure_atm}
-              onChange={onPressureChange}
-              min={0.1}
-              max={300}
-              helperText={boundsHint ?? undefined}
-            />
+            <Stack spacing={1}>
+              <PressureUnitSwitch />
+              <QuantityField
+                label="Pressure"
+                quantity="pressure"
+                value={pressure_Pa}
+                onChange={onPressureChange}
+                min={OTHER_MATERIALS_UI.minPressure_Pa}
+                max={OTHER_MATERIALS_UI.maxPressure_Pa}
+              />
+            </Stack>
           )}
-          {!needsPressure && boundsHint && (
+          {boundsHint && (
             <Typography variant="body2" color="text.secondary">
               {boundsHint}
             </Typography>
@@ -104,10 +87,9 @@ export function OtherMaterialForm({
         </>
       )}
       {formError && <Alert severity="warning">{formError}</Alert>}
-      <CalculateButton
-        loading={loading}
-        disabled={!selection || (needsPressure && canCalculate && pressure_atm === null)}
-      />
+      {(canCalculate || !phases.checked) && (
+        <CalculateButton loading={loading} disabled={!canCalculate || (needsPressure && pressure_Pa === null)} />
+      )}
     </Stack>
   );
 }

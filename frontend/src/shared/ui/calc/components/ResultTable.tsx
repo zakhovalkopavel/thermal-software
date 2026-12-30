@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip } from '@mui/material';
 import { DIMENSIONLESS_UNIT } from '@/shared/constants/dimensionless-unit.constants';
 import { formatValue } from '@/shared/ui/calc/formatters/format';
+import { useQuantityUnits } from '@/shared/units';
+import type { QuantityUnits } from '@/shared/units';
 import type { ResultTableColumn } from '@/shared/ui/calc/types/result-table-column.type';
 
 type ResultTableProps<T> = {
@@ -29,10 +31,13 @@ function dimensionlessMark(symbol: string): ReactNode {
   );
 }
 
-function cellValue<T>(row: T, column: ResultTableColumn<T>): ReactNode {
+function cellValue<T>(row: T, column: ResultTableColumn<T>, units: QuantityUnits): ReactNode {
   if (column.render) return column.render(row);
   const value = (row as Record<string, unknown>)[column.key];
-  if (typeof value === 'number') return formatValue(value, column.digits ?? 4);
+  if (typeof value === 'number') {
+    const shown = column.quantity ? units[column.quantity].toDisplay(value) : value;
+    return formatValue(shown, column.digits ?? 4);
+  }
   if (value === null || value === undefined) return '—';
   if (typeof value === 'string') return dimensionlessMark(value);
   return String(value);
@@ -55,6 +60,7 @@ export function ResultTable<T>({
   stickyHeader,
   rowKey,
 }: ResultTableProps<T>) {
+  const units = useQuantityUnits();
   const scrollable = maxHeight !== false;
   const useSticky = stickyHeader ?? scrollable;
   return (
@@ -72,7 +78,7 @@ export function ResultTable<T>({
             {columns.map((column) => (
               <TableCell key={column.key} align={column.align ?? 'right'} sx={{ fontWeight: 600 }}>
                 {column.label}
-                {unitSuffix(column.unit)}
+                {unitSuffix(column.quantity ? units[column.quantity].symbol : column.unit)}
               </TableCell>
             ))}
           </TableRow>
@@ -82,7 +88,7 @@ export function ResultTable<T>({
             <TableRow key={rowKey ? rowKey(row, index) : index} hover>
               {columns.map((column) => (
                 <TableCell key={column.key} align={column.align ?? 'right'}>
-                  {cellValue(row, column)}
+                  {cellValue(row, column, units)}
                 </TableCell>
               ))}
             </TableRow>

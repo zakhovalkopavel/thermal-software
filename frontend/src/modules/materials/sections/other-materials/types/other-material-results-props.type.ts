@@ -1,9 +1,8 @@
-import type { GasCompoundConstants } from '../../../types/gas-compound-constants.type';
-import type { PureGasPropertyRow } from '../../gases/types/pure-gas-property-row.type';
-import type { OtherMaterialRequest } from './other-material-request.type';
+import type { MaterialPhase } from '../../../types/material-phase.type';
+import type { PhasePropertyRow } from './phase-property-row.type';
 
 export type OtherMaterialResultsProps = {
-  request: OtherMaterialRequest;
-  rows: PureGasPropertyRow[];
-  constantsByGasId?: Record<string, GasCompoundConstants | undefined>;
+  name: string;
+  phase: MaterialPhase;
+  rows: PhasePropertyRow[];
 };
