@@ -15,6 +15,7 @@ import type { FlowGeometryInfo } from '../types/flow-geometry-info.type';
 import type { FlowModeInfo } from '../types/flow-mode-info.type';
 import type { SolutionHtcRequest } from '../types/solution-htc-request.type';
 import type { SolutionHtcResult } from '../types/solution-htc-result.type';
+import type { SolutionHtcSweepRequest } from '../types/solution-htc-sweep-request.type';
 import type { SolutionHtcSweepResult } from '../types/solution-htc-sweep-result.type';
 
 export const htcApi = {
@@ -37,14 +38,7 @@ export const htcApi = {
     (await api.post<BodyGeometryResult>('/thermodynamics/body-geometry', input)).data,
   solutionHtc: async (input: SolutionHtcRequest): Promise<SolutionHtcResult> =>
     (await api.post<SolutionHtcResult>('/solutions/htc', input)).data,
-  solutionHtcSweep: async (
-    input: SolutionHtcRequest & {
-      axis: 'temperature' | 'massFraction';
-      from: number;
-      to: number;
-      pointCount: number;
-    },
-  ): Promise<SolutionHtcSweepResult> =>
+  solutionHtcSweep: async (input: SolutionHtcSweepRequest): Promise<SolutionHtcSweepResult> =>
     (await api.post<SolutionHtcSweepResult>('/solutions/htc/sweep', input)).data,
   solutionSalts: async (): Promise<Array<{ formula: string; name: string }>> =>
     (await api.get<Array<{ formula: string; name: string }>>('/solutions/salts')).data,

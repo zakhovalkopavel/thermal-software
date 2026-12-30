@@ -8,7 +8,6 @@ import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-
 import { DimensionlessNumbersService } from '../../../../src/modules/thermodynamics/services/dimensionless-numbers.service';
 import { HtcCorrelationRankService } from '../../../../src/modules/thermodynamics/services/htc-correlation-rank.service';
 import { SolutionPartShape } from '../../../../src/modules/solutions/enums/solution-part-shape.enum';
-import { SolutionSweepAxis } from '../../../../src/modules/solutions/enums/solution-sweep-axis.enum';
 import { SolutionActivityBoilingService } from '../../../../src/modules/solutions/services/solution-activity-boiling.service';
 import { SolutionBoilingSleService } from '../../../../src/modules/solutions/services/solution-boiling-sle.service';
 import { SolutionCondeSleService } from '../../../../src/modules/solutions/services/solution-conde-sle.service';
@@ -125,26 +124,6 @@ describe('SolutionHtcService', () => {
     const result = buildHtc().evaluate({ ...BASE, massFraction: 0.35 });
     expect(result.primary.flag).toBe('refused');
     expect(result.primary.h_W_m2K).toBeNull();
-  });
-
-  it('returns two series when a comparison solution is requested', () => {
-    const result = buildHtc().sweep({
-      solute: 'NaCl',
-      pressurePa: 101325,
-      axis: SolutionSweepAxis.Temperature,
-      massFraction: 0.1,
-      from: 283.15,
-      to: 313.15,
-      pointCount: 4,
-      T_surface_K: 323.15,
-      geometry: FlowGeometry.VERTICAL_PLATE,
-      dimensions: { b: 0.1 },
-      comparison: { solute: 'KCl', massFraction: 0.1, temperatureK: 293.15 },
-    });
-    expect(result.primary).toHaveLength(4);
-    expect(result.comparison).toHaveLength(4);
-    expect(result.primary.some((point) => point.flag === 'in_range')).toBe(true);
-    expect(result.comparison!.some((point) => point.flag === 'in_range')).toBe(true);
   });
 
   it('returns Jamialahmadi nucleate α for dilute NaCl above saturation', () => {

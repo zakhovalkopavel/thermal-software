@@ -2,6 +2,7 @@ export type SolutionHtcPoint = {
   solute: string;
   massFraction: number;
   temperatureK: number;
+  T_surface_K: number;
   flag: string;
   message?: string;
   h_W_m2K: number | null;

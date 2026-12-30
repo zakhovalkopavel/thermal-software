@@ -12,6 +12,9 @@ export class SolutionHtcPointDto {
   temperatureK!: number;
 
   @ApiProperty()
+  T_surface_K!: number;
+
+  @ApiProperty()
   flag!: string;
 
   @ApiPropertyOptional()

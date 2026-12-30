@@ -12,6 +12,7 @@ import { SolutionBoilingSleService } from './services/solution-boiling-sle.servi
 import { SolutionCondeSleService } from './services/solution-conde-sle.service';
 import { SolutionExpansionService } from './services/solution-expansion.service';
 import { SolutionHtcService } from './services/solution-htc.service';
+import { SolutionHtcSweepService } from './services/solution-htc-sweep.service';
 import { SolutionMixturePropertyService } from './services/solution-mixture-property.service';
 import { SolutionElectrolyteBoilingService } from './services/solution-electrolyte-boiling.service';
 import { SolutionNucleateBoilingService } from './services/solution-nucleate-boiling.service';
@@ -42,6 +43,7 @@ import { SolutionSaltCatalogService } from './services/solution-salt-catalog.ser
     SolutionNucleateBoilingService,
     SolutionNucleateWindowService,
     SolutionHtcService,
+    SolutionHtcSweepService,
   ],
   exports: [
     ZemaitisSolutionActivityService,
@@ -53,6 +55,7 @@ import { SolutionSaltCatalogService } from './services/solution-salt-catalog.ser
     SolutionBoilingSleService,
     SolutionPropertySweepService,
     SolutionHtcService,
+    SolutionHtcSweepService,
   ],
 })
 export class SolutionsModule {}

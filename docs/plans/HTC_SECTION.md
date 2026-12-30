@@ -238,6 +238,9 @@ not to this HTC coefficient split.
 - Convection charts: \(h\) versus flow velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\). The \(h\) axis is labelled Flow velocity for gas, mixture, and liquid
 - "HTC over T": HTC or heat flux of the chosen liquid from convection to film boiling, with lines at saturation, the regime switches and the developed-nucleate window, with measured points when the liquid has them. The chart opens on the form values and recalculates when the fluid temperature or the pressure changes. The caption names the algorithm of \(q_1\), \(T_1\), \(q_2\) and \(T_2\):
   [`HTC_07_BOILING_CURVE.md`](../algorithms/heat-transfer-coefficient/HTC_07_BOILING_CURVE.md)
+- Solution charts after Calculate: \(h\) versus concentration and \(h\) versus
+  bath temperature. Solution "HTC over T" is left for a later update:
+  [`HTC_08_SOLUTION_HTC_CHARTS.md`](../algorithms/heat-transfer-coefficient/HTC_08_SOLUTION_HTC_CHARTS.md)
 - Pool and film boiling charts: \(h\) versus medium temperature. Velocity
   sweeps and \(\mathrm{Nu}\) versus \(\mathrm{Re}\) stay off those regimes
 - Form, result, and plot temperatures follow the selected K or °C unit. A K↔°C

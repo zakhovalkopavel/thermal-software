@@ -69,6 +69,8 @@ Outside its table a property keeps the value of the nearest table end. The carbo
 
 The endpoint returns `reason` and no points when: the liquid is an oil, polymer, mixture or salt solution;
 a property is missing (methanol has no usable vapour equation of state; helium lacks a liquid property); or point 2 is not hotter than point 1.
+A salt solution uses the charts of
+[`HTC_08_SOLUTION_HTC_CHARTS.md`](HTC_08_SOLUTION_HTC_CHARTS.md).
 
 ## Use in the HTC calculator
 

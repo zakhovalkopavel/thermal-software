@@ -28,7 +28,7 @@ Aqueous electrolyte properties are a separate API from heat-treatment catalog / 
 | POST | `/properties/report` | Coverage table under `tmp/reports/solutions/` |
 | POST | `/properties/sweep` | Single-salt property grid versus temperature or mass fraction |
 | POST | `/htc` | Natural-convection HTC for one solution; optional comparison |
-| POST | `/htc/sweep` | Solution HTC grid versus temperature or mass fraction |
+| POST | `/htc/sweep` | Solution HTC grid versus bath temperature, mass fraction, or wall temperature |
 
 ---
 
@@ -160,7 +160,18 @@ threshold is unknown until a registered salt-specific source exists. Optional
 `part` remains on the API for later quench use; the HTC calculator does not
 send it and does not show Kobasko duration. The calculator results table does
 not list nucleate \(\alpha\) as its own row.
-`POST /htc/sweep` uses the same axis contract as the property sweep. A refused
-comparison point does not drop the primary series. The HTC calculator plots
-those sweeps after Calculate and redraws the temperature axis when the form
-switches K or °C, with integer °C on that axis.
+`POST /htc/sweep` accepts `surface`, `T_initial_K` and `partRadius_m` with
+the same meaning as `POST /htc`. `axis` is `temperature`, `massFraction` or
+`surfaceTemperature`. The bath-temperature and mass-fraction axes keep the
+property-sweep contract; those two axes require a fixed `T_surface_K`.
+`surfaceTemperature` holds `massFraction` and `temperatureK` and takes the
+wall from `from` and `to`. On that axis each point uses convection at or
+below the solution boiling point and nucleate \(\alpha\) above it. A wall
+above Kobasko \(T_\mathrm{I}\) is refused; film boiling is not offered.
+When \(T_\mathrm{I}\) is unnamed the ceiling is the Auto Rohsenow CHF wall.
+Each point carries `T_surface_K`. A refused comparison point does not drop
+the primary series. After Calculate the HTC calculator plots \(h\) versus
+concentration and \(h\) versus bath temperature, and redraws the temperature
+axis when the form switches K or °C, with integer °C on that axis. Solution
+HTC over T is left for a later update. The charts:
+[`HTC_08_SOLUTION_HTC_CHARTS.md`](../algorithms/heat-transfer-coefficient/HTC_08_SOLUTION_HTC_CHARTS.md).

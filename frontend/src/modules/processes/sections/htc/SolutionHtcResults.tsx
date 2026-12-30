@@ -151,6 +151,12 @@ export function SolutionHtcResults({
           />
         </Box>
       )}
+      {temperatureSweep.error && (
+        <Alert severity="error">{temperatureSweep.error.message}</Alert>
+      )}
+      {concentrationSweep.error && (
+        <Alert severity="error">{concentrationSweep.error.message}</Alert>
+      )}
       {temperatureSweep.data && (
         <SolutionHtcChart sweep={temperatureSweep.data} axis="temperature" temperatureUnit={units.temperature} />
       )}

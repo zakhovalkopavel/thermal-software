@@ -31,3 +31,6 @@ Split from [`INTERFACES_IMPLEMENTATION_INDEX.md`](INTERFACES_IMPLEMENTATION_INDE
 | `CorrelationListEntryDto.title` | Literature name on `GET /thermodynamics/correlations` |
 | `SolutionHtcQueryDto.preferredCorrelation` / `compareAll` / `compareKeys` | Solution correlation choice and comparison set |
 | `SolutionHtcResultDto.regimeHint` / `correlations` / `allCorrelations` | Same hint on `POST /solutions/htc`; ranked keys and optional compare pack |
+| `SolutionHtcSweepQueryDto.axis` | `temperature`, `massFraction`, or `surfaceTemperature` |
+| `SolutionHtcSweepQueryDto.surface` / `T_initial_K` / `partRadius_m` | Same Kobasko \(T_\mathrm{I}\) inputs as `SolutionHtcQueryDto` |
+| `SolutionHtcPointDto.T_surface_K` | Wall temperature of that evaluation |
