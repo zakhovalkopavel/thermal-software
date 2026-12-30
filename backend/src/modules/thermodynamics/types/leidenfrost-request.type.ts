@@ -25,6 +25,7 @@ export type LeidenfrostRequest = {
   wallCp_J_kgK?: number;
   wallCoated?: boolean;
   surfaceFactorGamma?: number;
+  contactAngle_deg?: number;
   T_surface_K?: number;
   quality?: number;
   surfaceRoughness_um?: number;

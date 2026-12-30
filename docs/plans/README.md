@@ -28,6 +28,10 @@ Technical plans behind [`../PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md). Each pl
 | 5j | Fluidized-bed calculation | [`HTC_FLUIDIZED_BED_PLAN.md`](HTC_FLUIDIZED_BED_PLAN.md) | ✅ implemented |
 | 5k | Transition-boiling HTC from the source recommendations | [`HTC_TRANSITION_BOILING_PLAN.md`](HTC_TRANSITION_BOILING_PLAN.md) | 🔵 planned |
 | 5l | Boiling curve from two points: trial approach and comparison with data | [`HTC_TRANSITION_BOILING_APPROACH.md`](HTC_TRANSITION_BOILING_APPROACH.md) | 🟡 trial |
+| 5m | Boiling curve in the calculator: gate, properties, curve, endpoint | [`HTC_BOILING_CURVE_BUILD_PLAN.md`](HTC_BOILING_CURVE_BUILD_PLAN.md) | 🟡 in progress |
+| 5n | `htc-data`: measured HTC grouped by fluid | [`HTC_DATA_DATASET_PLAN.md`](HTC_DATA_DATASET_PLAN.md) | 🔵 planned |
+| 5o | Full HTC and heat-flux chart, liquids with data | [`HTC_CURVE_CHART_PLAN.md`](HTC_CURVE_CHART_PLAN.md) | 🔵 planned |
+| 5p | Audit of extracted data and figure pages | [`HTC_DATA_AUDIT_PLAN.md`](HTC_DATA_AUDIT_PLAN.md) | 🟡 in progress |
 | 6–8 | Plan to 3D, geometry, fields, properties, furnaces | [`GEOMETRY_FIELDS_PROPERTIES.md`](GEOMETRY_FIELDS_PROPERTIES.md) | 🔵 planned |
 
 Dependencies: 1 → 3 → 4 → 5 → 6 → 7 → 8; phase 2 (slag viscosity) can run beside 1;

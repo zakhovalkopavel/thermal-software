@@ -53,9 +53,9 @@ export type HtcDraft = {
   emissivity: number | null;
   /** Carbajo surface factor. 1 is the smooth fully wetted wall. */
   surfaceFactorGamma: number | null;
-  /** Initial part temperature T_o [K] for Kobasko T_I. Empty leaves T_I unnamed. */
+  /** Initial part temperature T_o [K] for Kobasko T_I. Empty uses 850 °C. */
   T_initial_K: number | null;
-  /** Part radius R [m] for Kobasko T_I. Cylinder and sphere default to geometry a. */
+  /** Part radius R [m] for Kobasko T_I. Empty: cylinder and sphere use geometry a, otherwise 9 mm. */
   partRadius_m: number | null;
   enclosureGeometry: string;
   enclosureDims: Record<string, number | null>;

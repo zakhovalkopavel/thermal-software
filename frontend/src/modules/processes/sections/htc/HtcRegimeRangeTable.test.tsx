@@ -22,7 +22,18 @@ describe('HtcRegimeRangeTable', () => {
     expect(screen.getByText('convection')).toBeInTheDocument();
     expect(screen.getByText((_, node) => node?.textContent === 'Tsat')).toBeInTheDocument();
     expect(screen.getByText('100 °C')).toBeInTheDocument();
-    expect(screen.getByText('Leidenfrost')).toBeInTheDocument();
+    expect(screen.getByText('Film-boiling minimum T2')).toBeInTheDocument();
     expect(screen.getByText('220 °C')).toBeInTheDocument();
+  });
+
+  it('shows the self-regulated nucleate interval with its lower and upper limits', () => {
+    const hint = {
+      ...HINT,
+      nucleateMinimumTemperature_K: 378.15,
+      nucleateMaximumTemperature_K: 399.15,
+    };
+    render(<HtcRegimeRangeTable hint={hint} rows={htcRegimeHintRows(hint, 'C')} />);
+    expect(screen.getByText('Self-regulated nucleate boiling')).toBeInTheDocument();
+    expect(screen.getAllByText('105 °C to 126 °C').length).toBeGreaterThan(0);
   });
 });

@@ -8,6 +8,8 @@ import { CHART_THEME } from './chart.theme';
 
 Highcharts.setOptions({
   colors: [...CHART_THEME.colors],
+  // The app has a light theme only; without this a chart follows the dark mode of the system.
+  palette: { colorScheme: 'light' },
   credits: { enabled: false },
   lang: { thousandsSep: ' ' },
   chart: {

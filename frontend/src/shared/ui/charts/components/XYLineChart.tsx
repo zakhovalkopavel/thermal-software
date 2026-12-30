@@ -2,6 +2,9 @@ import { useMemo } from 'react';
 import type Highcharts from 'highcharts';
 import { buildAxisOptions } from '@/shared/ui/charts/mappers/build-axis-options';
 import { chartFormat } from '@/shared/ui/charts/mappers/chart.format';
+import { withLinearAxisPad } from '@/shared/ui/charts/mappers/with-linear-axis-pad.mapper';
+import { toDisplayChart } from '@/shared/ui/charts/mappers/to-display-chart.mapper';
+import { useQuantityUnits } from '@/shared/units';
 import { CHART_THEME } from '@/shared/ui/charts/config/chart.theme';
 import { ChartCard } from './ChartCard';
 import type { ChartTableData } from '@/shared/ui/charts/types/chart-table-data.type';
@@ -18,9 +21,22 @@ function markerXY(point: [number, number] | XYMarkerPoint): XYMarkerPoint {
 }
 
 export function XYLineChart(props: XYLineChartProps) {
-  const { xAxis, yAxes, series, xPlotLines, yPlotLines, xPlotBands, markers = [], tooltipPointExtra, tooltipShared = true } = props;
+  const { tooltipPointExtra, tooltipShared = true } = props;
+  const units = useQuantityUnits();
 
   const { options, table } = useMemo(() => {
+    const { xAxis, yAxes, series, xPlotLines, yPlotLines, xPlotBands, markers = [] } = toDisplayChart(
+      {
+        xAxis: props.xAxis,
+        yAxes: props.yAxes,
+        series: props.series,
+        xPlotLines: props.xPlotLines,
+        yPlotLines: props.yPlotLines,
+        xPlotBands: props.xPlotBands,
+        markers: props.markers,
+      },
+      units,
+    );
     const xLog = xAxis.type === 'logarithmic';
     const yLog = (index = 0) => yAxes[index]?.type === 'logarithmic';
     const valid = (points: [number, number][], axisIndex?: number) =>
@@ -62,15 +78,34 @@ export function XYLineChart(props: XYLineChartProps) {
         })),
       color: marker.color ?? CHART_THEME.textColor,
       yAxis: marker.yAxis ?? 0,
-      zIndex: 5,
-      marker: { symbol: 'diamond', radius: 6 },
+      zIndex: marker.radius ? 2 : 5,
+      marker: marker.radius ? { symbol: 'circle', radius: marker.radius } : { symbol: 'diamond', radius: 6 },
       custom: { unit: unitOf(marker.yAxis) } satisfies SeriesCustom,
     }));
+
+    const yValuesOf = (axisIndex: number) => [
+      ...series
+        .filter((item) => (item.yAxis ?? 0) === axisIndex)
+        .flatMap((item) => valid(item.data, item.yAxis).map(([, y]) => y)),
+      ...markers
+        .filter((marker) => (marker.yAxis ?? 0) === axisIndex)
+        .flatMap((marker) =>
+          marker.points
+            .map(markerXY)
+            .filter(
+              (point) =>
+                Number.isFinite(point.y) && (!yLog(marker.yAxis) || point.y > 0),
+            )
+            .map((point) => point.y),
+        ),
+    ];
 
     const chartOptions: Highcharts.Options = {
       chart: { type: 'line' },
       xAxis: { ...buildAxisOptions(xAxis, xPlotLines, xPlotBands), gridLineWidth: 1 },
-      yAxis: yAxes.map((axis, index) => buildAxisOptions(axis, index === 0 ? yPlotLines : [], [], 'right')),
+      yAxis: yAxes.map((axis, index) =>
+        buildAxisOptions(withLinearAxisPad(axis, yValuesOf(index)), index === 0 ? yPlotLines : [], [], 'right'),
+      ),
       legend: { enabled: series.length + markers.length > 1 },
       tooltip: {
         shared: tooltipShared,
@@ -105,7 +140,18 @@ export function XYLineChart(props: XYLineChartProps) {
     };
 
     return { options: chartOptions, table: tableData };
-  }, [xAxis, yAxes, series, xPlotLines, yPlotLines, xPlotBands, markers, tooltipPointExtra, tooltipShared]);
+  }, [
+    props.xAxis,
+    props.yAxes,
+    props.series,
+    props.xPlotLines,
+    props.yPlotLines,
+    props.xPlotBands,
+    props.markers,
+    tooltipPointExtra,
+    tooltipShared,
+    units,
+  ]);
 
   return <ChartCard {...props} options={options} table={table} />;
 }

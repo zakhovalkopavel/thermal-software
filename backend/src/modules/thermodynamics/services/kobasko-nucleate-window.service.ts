@@ -39,7 +39,7 @@ export class KobaskoNucleateWindowService {
     const maximumTemperature_K = prefactor === undefined
       ? undefined
       : this.maximumK(dto, Tsat_K, prefactor);
-    if (dto.kobasko?.T_initial_K !== undefined && maximumTemperature_K === undefined) {
+    if (prefactor !== undefined && maximumTemperature_K === undefined) {
       missing.push(KOBASKO_SRTP.missingMaximum);
     }
     return {
@@ -88,23 +88,37 @@ export class KobaskoNucleateWindowService {
     return minimum_K;
   }
 
+  /**
+   * Kobasko \(T_\mathrm{I}\) from a known prefactor, wall conductivity and radius.
+   */
+  startTemperatureK(
+    Tsat_K: number,
+    prefactor: number,
+    T_initial_K: number,
+    lambda_W_mK: number,
+    radius_m: number,
+  ): number | undefined {
+    if (!(T_initial_K > Tsat_K)) return undefined;
+    const superheat = KobaskoSelfRegulated.superheatStartK(
+      prefactor,
+      lambda_W_mK,
+      radius_m,
+      T_initial_K - Tsat_K,
+    );
+    return superheat === undefined ? undefined : Tsat_K + superheat;
+  }
+
   private maximumK(
     dto: DimensionlessInputDto,
     Tsat_K: number,
     prefactor: number,
   ): number | undefined {
-    const T_initial_K = dto.kobasko?.T_initial_K;
-    if (T_initial_K === undefined || !(T_initial_K > Tsat_K)) return undefined;
+    const T_initial_K = dto.kobasko?.T_initial_K
+      ?? (KOBASKO_SRTP.defaultInitialTemperature_C + STANDARD_CONDITIONS.ZERO_CELSIUS_K);
     const lambda = this.wallLambda(dto);
-    const radius = this.partRadius(dto);
-    if (lambda === undefined || radius === undefined) return undefined;
-    const superheat = KobaskoSelfRegulated.superheatStartK(
-      prefactor,
-      lambda,
-      radius,
-      T_initial_K - Tsat_K,
-    );
-    return superheat === undefined ? undefined : Tsat_K + superheat;
+    const radius = this.partRadius(dto) ?? KOBASKO_SRTP.defaultPartRadius_m;
+    if (lambda === undefined) return undefined;
+    return this.startTemperatureK(Tsat_K, prefactor, T_initial_K, lambda, radius);
   }
 
   private prefactor(dto: DimensionlessInputDto, Tsat_K: number): number | undefined {
@@ -164,7 +178,12 @@ export class KobaskoNucleateWindowService {
     if (dto.poolBoiling?.wallLambda_W_mK && dto.poolBoiling.wallLambda_W_mK > 0) {
       return dto.poolBoiling.wallLambda_W_mK;
     }
-    return this.wallProps.wall(LeidenfrostRequestFromDto.of(dto))?.lambda_W_mK;
+    const resolved = this.wallProps.wall(LeidenfrostRequestFromDto.of(dto))?.lambda_W_mK;
+    if (resolved !== undefined) return resolved;
+    return this.wallProps.wall({
+      ...LeidenfrostRequestFromDto.of(dto),
+      wallCompoundId: KOBASKO_SRTP.defaultSurfaceMaterial,
+    })?.lambda_W_mK;
   }
 
   private partRadius(dto: DimensionlessInputDto): number | undefined {

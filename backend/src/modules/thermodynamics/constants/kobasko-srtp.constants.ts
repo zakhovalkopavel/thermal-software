@@ -17,6 +17,12 @@ export const KOBASKO_SRTP = {
   prandtlExponent: 0.2,
   /** Printed water bubble growth rate W'' [m/s]. */
   waterGrowth_m_s: 0.155,
+  /** Kobasko quench start \(T_\mathrm{o}\) [°C] when the request omits \(T_\mathrm{o}\). */
+  defaultInitialTemperature_C: 850,
+  /** Printed Kobasko specimen radius [m] when geometry \(a\) is not the part radius. */
+  defaultPartRadius_m: 0.009,
+  /** Wall used for \(\lambda\) when the request omits the surface. */
+  defaultSurfaceMaterial: 'aisi_304',
   /** Lower bracket for an implicit superheat [K]. */
   superheatMin_K: 1e-6,
   /** Upper search cap when the implicit superheat has no tighter bound [K]. */

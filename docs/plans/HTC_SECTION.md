@@ -57,14 +57,26 @@ temperature history, or quench stitching of boundary conditions.
    Tube-bank \(a\) is the tube diameter.
    Pool, film, condensation, and flow-boiling keys stay off the form list.
    Nucleate calculation uses `pool_boiling`.
-3. **Surface.** Material from the metals / refractory catalogue when a
-   correlation or radiation model needs emissivity. The list keeps metals with
-   published emissivity and bulk dense refractories. Lightweight brick, sand
-   and fibre mats stay off it. Roughness \(R_a\) or
+3. **Surface.** One searchable list, the same kind of control as the liquid
+   field: type to filter, then pick. The list holds 21 walls. Measured liquid
+   walls: Copper, Nickel, Silver, Platinum, Lead, Graphite (`Carbon_1`),
+   Stainless steel (`aisi_304`), AISI 316, SAE 1018, High carbon steel
+   (`sae-1078`, the ungraded steel wall), Brass, Bronze and Nichrome. Further
+   walls: Mild steel, Aluminum, Phosphor gear bronze, Chamotte, Mullite,
+   Silica, Corundum and Silicon carbide. The refractory rows use the dense
+   catalogue ids `chamotte_solid`, `mullite_2300`, `quartz_2000`,
+   `alumina_2500` and `silicon_carbide`. The form shows the names above. A gas
+   still needs emissivity or a scalar override for radiation; a metal without
+   \(\varepsilon\) stays selectable and radiation is skipped until an override
+   is entered.
+   Surface temperature must stay below the melting point of a pure metal or
+   the solidus of an alloy when that temperature is published. An alloy
+   without a published solidus stays selectable. Roughness \(R_a\) or
    sand-grain \(e\) when the chosen correlation uses it (Gorenflo, Cooper,
    rough ducts). Omit unused surface fields.
 4. **Surface temperature.** Required for natural convection, boiling,
-   condensation, and gas radiation. The regime hint uses this value.
+   condensation, and gas radiation. The regime hint uses this value. The form
+   refuses a surface that is not solid at this temperature.
 
 Pressure stays an optional medium field, default `STANDARD_CONDITIONS`.
 Switching from a named gas or a gas mixture to a liquid drops the gas
@@ -119,15 +131,26 @@ pressure:
 
 The results show one table. The first rows are the probable regime,
 \(T_\mathrm{sat}\) and Leidenfrost, with the info icon on the probable-regime
-row. Later rows list notes, the surface-temperature windows, \(q_\mathrm{crit}\)
-and \(q_\mathrm{min}\). The probable-regime row and the predicted window row
+row. Later rows list notes, the surface-temperature windows, \(q_1\), \(T_1\),
+\(q_2\) and \(T_2\). Each of those four names the algorithm that gave it.
+The probable-regime row and the predicted window row
 are coloured and semibold.
-Developed nucleate boiling runs from Kobasko \(T_\mathrm{II}\) to
-\(T_\mathrm{I}\) when the initial temperature, part conductivity and radius
-are known, otherwise to the wall where Auto Rohsenow flux equals CHF.
-A solution uses the same Rohsenow CHF wall from solution saturation properties.
-Transition runs from that ceiling to Leidenfrost. Film boiling starts above
-Leidenfrost. Visible \(T_\mathrm{sat}\) uses a subscript.
+For a liquid or a solution the table lists self-regulated nucleate boiling
+with the calculated lower and upper limits. The lower limit is the cooler of
+\(T_\mathrm{I}\) and \(T_\mathrm{II}\), or the boiling point when
+\(T_\mathrm{II}\) is unnamed. The upper limit is the hotter of those walls.
+\(T_\mathrm{I}\) is the start of self-regulated nucleate boiling. It uses
+the initial temperature, part conductivity and radius; omitted values take
+the defaults in HTC_03. \(T_\mathrm{II}\) is the wall where nucleate flux
+equals convective flux. The peak-flux wall and the Auto Rohsenow CHF wall
+are not self-regulated limits. Developed nucleate boiling starts at
+\(T_\mathrm{II}\), or at the boiling point when \(T_\mathrm{II}\) is unnamed.
+Its ceiling is \(T_\mathrm{I}\) when that start is known, otherwise the wall
+where Auto Rohsenow flux equals CHF, or the peak-flux wall when a boiling
+curve is formed. The table prints that developed window cooler wall first.
+The solution form shows the surface, \(T_\mathrm{o}\) and \(R\).
+Transition runs from the developed-nucleate ceiling to Leidenfrost. Film
+boiling starts above Leidenfrost. Visible \(T_\mathrm{sat}\) uses a subscript.
 
 Leidenfrost is the film-collapse / MHF temperature, not the CHF temperature.
 CHF is the peak-flux point of the nucleate branch. The hint compares Auto
@@ -213,6 +236,8 @@ not to this HTC coefficient split.
 - Fluidized-bed flow velocity and its chart interval: sliders over the fluidized range
 - Fluidized-bed charts: \(h\) and bed void fraction versus flow velocity; \(h\) versus bath temperature
 - Convection charts: \(h\) versus flow velocity, \(\mathrm{Nu}\) versus \(\mathrm{Re}\). The \(h\) axis is labelled Flow velocity for gas, mixture, and liquid
+- "HTC over T": HTC or heat flux of the chosen liquid from convection to film boiling, with lines at saturation, the regime switches and the developed-nucleate window, with measured points when the liquid has them. The chart opens on the form values and recalculates when the fluid temperature or the pressure changes. The caption names the algorithm of \(q_1\), \(T_1\), \(q_2\) and \(T_2\):
+  [`HTC_07_BOILING_CURVE.md`](../algorithms/heat-transfer-coefficient/HTC_07_BOILING_CURVE.md)
 - Pool and film boiling charts: \(h\) versus medium temperature. Velocity
   sweeps and \(\mathrm{Nu}\) versus \(\mathrm{Re}\) stay off those regimes
 - Form, result, and plot temperatures follow the selected K or °C unit. A K↔°C

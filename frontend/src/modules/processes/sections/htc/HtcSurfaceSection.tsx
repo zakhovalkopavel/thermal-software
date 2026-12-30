@@ -1,12 +1,12 @@
 import { MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { NumberField } from '@/shared/ui/calc';
 import { NumberFieldGrid } from '../../components/NumberFieldGrid';
-import { useMetalList, useRefractoryProducts } from '../../../materials';
+import { useCopperAlloyList, useMetalList, useRefractoryProducts, useSolidConductors } from '../../../materials';
 import { BODY_SHAPES } from './constants/body-shapes.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
-import { HTC_SURFACE_LABELS } from './constants/htc-surface-labels.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
-import { htcDenseRefractories } from './mappers/htc-dense-refractories.mapper';
+import { HtcSurfacePicker } from './HtcSurfacePicker';
+import { htcSurfaceOptions } from './mappers/htc-surface-options.mapper';
 import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
 import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import type { FlowGeometryInfo } from './types/flow-geometry-info.type';
@@ -28,25 +28,27 @@ export function HtcSurfaceSection({
   onDraft: (next: HtcDraft) => void;
 }) {
   const metals = useMetalList();
+  const copperAlloys = useCopperAlloyList();
+  const solids = useSolidConductors();
   const refractories = useRefractoryProducts();
   const gas = htcUsesNamedGas(draft) || draft.fluidMode === 'mixture';
   const liquid = htcUsesLiquid(draft);
+  const solution = draft.fluidMode === 'solution';
   const pool = draft.regime === 'nucleate' && draft.fluidMode !== 'solution';
   const film = draft.regime === 'film';
   const roughDim = Boolean(geometry?.optionalDims?.includes('e') || geometry?.requiredDims.includes('e'));
-  const showMaterial = gas || film || liquid || pool;
+  const showMaterial = gas || film || liquid || pool || solution;
   const showCarbajoGamma = liquid || pool || film;
+  const showKobasko = liquid || solution;
   const showPoolRoughness = pool;
   const showEnclosure = gas && draft.transferSide === 'external';
   if (!showMaterial && !showPoolRoughness && !roughDim && !showEnclosure) return null;
-  const metalChoices = (metals.data ?? []).filter((item) => item.emissivityRange_K);
-  const refractoryChoices = htcDenseRefractories(refractories.data ?? []);
-  const selectedSurface =
-    draft.surfaceMaterialKind && draft.surfaceMaterial ? `${draft.surfaceMaterialKind}:${draft.surfaceMaterial}` : '';
-  const surfaceListed =
-    selectedSurface === ''
-    || metalChoices.some((item) => `metal:${item.materialId}` === selectedSurface)
-    || refractoryChoices.some((item) => `refractory:${item.materialId}` === selectedSurface);
+  const surfaceOptions = htcSurfaceOptions({
+    metals: metals.data ?? [],
+    copperAlloys: copperAlloys.data ?? [],
+    solids: solids.data ?? [],
+    refractories: refractories.data ?? [],
+  });
   const shape = BODY_SHAPES.find((item) => item.value === draft.enclosureGeometry) ?? BODY_SHAPES[0];
   const setPool = (key: PoolBoilingKey, value: number | null) =>
     onDraft({ ...draft, poolBoiling: { ...draft.poolBoiling, [key]: value } });
@@ -56,33 +58,17 @@ export function HtcSurfaceSection({
       <Typography variant="subtitle2">Surface</Typography>
       {showMaterial && (
         <>
-          <TextField
-            select
-            size="small"
-            fullWidth
-            label="Surface material"
-            value={surfaceListed ? selectedSurface : ''}
-            onChange={(event) => {
-              const [kind, ...rest] = event.target.value.split(':');
-              onDraft({
-                ...draft,
-                surfaceMaterialKind: kind === 'metal' || kind === 'refractory' ? kind : '',
-                surfaceMaterial: rest.join(':'),
-              });
-            }}
-          >
-            <MenuItem value="">None</MenuItem>
-            {metalChoices.map((item) => (
-              <MenuItem key={`metal:${item.materialId}`} value={`metal:${item.materialId}`}>
-                {HTC_SURFACE_LABELS[item.materialId] ?? item.name}
-              </MenuItem>
-            ))}
-            {refractoryChoices.map((item) => (
-              <MenuItem key={`refractory:${item.materialId}`} value={`refractory:${item.materialId}`}>
-                {item.name}
-              </MenuItem>
-            ))}
-          </TextField>
+          <HtcSurfacePicker
+            options={surfaceOptions}
+            kind={draft.surfaceMaterialKind}
+            materialId={draft.surfaceMaterial}
+            loading={metals.isLoading || copperAlloys.isLoading || solids.isLoading || refractories.isLoading}
+            onChange={({ kind, materialId }) => onDraft({
+              ...draft,
+              surfaceMaterialKind: kind,
+              surfaceMaterial: materialId,
+            })}
+          />
           <NumberField
             label="Emissivity override"
             value={draft.emissivity}
@@ -99,10 +85,10 @@ export function HtcSurfaceSection({
           value={draft.surfaceFactorGamma}
           onChange={(surfaceFactorGamma) => onDraft({ ...draft, surfaceFactorGamma })}
           min={HTC_UI.carbajoGammaMin}
-          helperText="1 for a smooth fully wetted wall; Carbajo recommends 1 to 10"
+          helperText="Empty: the value printed for the wall metal, or 1 when none is printed"
         />
       )}
-      {liquid && (
+      {showKobasko && (
         <>
           <NumberField
             label="Initial temperature Tₒ"
@@ -113,7 +99,7 @@ export function HtcSurfaceSection({
             })}
             min={units.temperature === 'C' ? undefined : 1}
             unit={units.temperature === 'C' ? '°C' : 'K'}
-            helperText="Optional. Kobasko T_I uses this start temperature with part λ and R"
+            helperText="Kobasko T_I uses this start temperature with part λ and R. Empty uses 850 °C"
           />
           <NumberField
             label="Part radius R"
@@ -121,7 +107,7 @@ export function HtcSurfaceSection({
             onChange={(partRadius_m) => onDraft({ ...draft, partRadius_m })}
             min={0}
             unit="m"
-            helperText="Optional. Cylinder and sphere use geometry a when this is empty"
+            helperText="Cylinder and sphere use geometry a when this is empty; otherwise 9 mm"
           />
         </>
       )}

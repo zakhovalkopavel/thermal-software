@@ -28,6 +28,11 @@ describe('htc › preselect-regime', () => {
     expect(draft.geometry).toBe('pipe_circular');
   });
 
+  it('opens the pool-boiling form for transition boiling', () => {
+    const draft = preselectHtcRegime({ ...HTC_DEFAULTS.draft, fluidMode: 'liquid' }, 'transition');
+    expect(draft.regime).toBe('nucleate');
+  });
+
   it('keeps solution nucleate on the vertical plate', () => {
     const draft = preselectHtcRegime({ ...HTC_DEFAULTS.draft, fluidMode: 'solution' }, 'nucleate');
     expect(draft.regime).toBe('nucleate');

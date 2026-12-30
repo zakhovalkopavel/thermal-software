@@ -8,7 +8,7 @@ const GEOMETRIES = recordedResponse<FlowGeometryInfo[]>('GET /thermodynamics/geo
 const plate = GEOMETRIES.find((item) => item.key === 'vertical_plate')!;
 
 describe('htc › solution-htc-request', () => {
-  it('does not send a Kobasko part on the HTC solution request', () => {
+  it('sends the surface and Kobasko start inputs without a duration part', () => {
     const request = toSolutionHtcRequest(
       {
         ...HTC_DEFAULTS.draft,
@@ -20,7 +20,14 @@ describe('htc › solution-htc-request', () => {
       plate,
     );
     expect(request).not.toHaveProperty('part');
-    expect(request).toMatchObject({ solute: 'NaCl', geometry: 'vertical_plate', T_surface_K: 313.15 });
+    expect(request).toMatchObject({
+      solute: 'NaCl',
+      geometry: 'vertical_plate',
+      T_surface_K: 313.15,
+      surface: { surfaceMaterial: 'aisi_304', surfaceMaterialKind: 'metal' },
+      T_initial_K: HTC_DEFAULTS.draft.T_initial_K,
+      partRadius_m: HTC_DEFAULTS.draft.partRadius_m,
+    });
   });
 
   it('sends compareAll when the solution form asks for every applicable correlation', () => {

@@ -72,10 +72,18 @@ export class LeidenfrostBoundary {
     if ((request.contact ?? LeidenfrostContact.Immersion) !== LeidenfrostContact.Immersion) {
       return false;
     }
+    if (request.P_Pa >= LEIDENFROST.carbajoShortcutPressure_Pa) return false;
+    if (LeidenfrostIdentity.isSteel(request)) return true;
     const subcooling = LeidenfrostBoundary.subcoolingK(request, T_sat_K);
-    return subcooling > 0
-      && request.P_Pa < LEIDENFROST.carbajoShortcutPressure_Pa
+    const copper = LeidenfrostIdentity.wallClass(request) === LeidenfrostWallClass.Copper;
+    return (copper || subcooling > 0)
       && subcooling <= LeidenfrostBoundary.carbajoSubcoolingLimitK(request);
+  }
+
+  /** Baumeister–Simon range for liquids other than water. An unknown critical pressure passes. */
+  static belowPressureRatio(P_Pa: number, criticalPressure_Pa: number | undefined): boolean {
+    return criticalPressure_Pa === undefined
+      || P_Pa / criticalPressure_Pa <= LEIDENFROST.pressureRatioWarn;
   }
 
   static henryInside(

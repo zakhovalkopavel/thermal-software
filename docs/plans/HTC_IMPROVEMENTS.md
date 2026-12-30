@@ -61,7 +61,7 @@ The ranked list marks the Auto key. Compare results follow the same order.
 |---|---|---|
 | `HtcCalculator` | Regime switch, then geometry, then fluid | Medium, side, geometry, surface, \(T_s\) |
 | Geometry list | `key`, `description`, dims | Also `transferSide` |
-| Surface | Pool \(R_a\), duct \(e\), film-boiling emissivity override | Material when \(\varepsilon\) or wall properties are needed; roughness only when the active correlation uses it |
+| Surface | Pool \(R_a\), duct \(e\), film-boiling emissivity override | Searchable list of 21 walls: the measured liquid walls, mild steel, aluminum, phosphor gear bronze, chamotte, mullite, silica, corundum and silicon carbide; roughness only when the active correlation uses it |
 | Regime | User picks convection / nucleate / film / condensation | Predicted regime preselected; user can change it |
 | Correlations | Auto, one preferred key, compare all | Ranked list, preferred, compare selected or all |
 | Solution HTC | Kobasko duration checkbox | Duration gone from HTC |

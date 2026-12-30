@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { MetalsModule } from '../metals/metals.module';
 import { RefractoryModule } from '../refractory/refractory.module';
 import { ThermodynamicsController } from './controllers/thermodynamics.controller';
+import { ThermodynamicsHtcDataController } from './controllers/thermodynamics-htc-data.controller';
+import { ThermodynamicsBoilingCurveController } from './controllers/thermodynamics-boiling-curve.controller';
 import { ThermodynamicsChfController } from './controllers/thermodynamics-chf.controller';
 import { ThermodynamicsFluidizedBedController } from './controllers/thermodynamics-fluidized-bed.controller';
 import { ThermodynamicsLeidenfrostController } from './controllers/thermodynamics-leidenfrost.controller';
@@ -37,7 +39,13 @@ import { HtcGasRadiationService } from './services/htc-gas-radiation.service';
 import { HtcSectionService } from './services/htc-section.service';
 import { PoolBoilingRangeService } from './services/pool-boiling-range.service';
 import { LeidenfrostPropsService } from './services/leidenfrost-props.service';
+import { HtcDataService } from './services/htc-data.service';
+import { BoilingConvectionService } from './services/boiling-convection.service';
+import { BoilingCurveModelService } from './services/boiling-curve-model.service';
+import { BoilingCurveService } from './services/boiling-curve.service';
+import { BoilingPropsService } from './services/boiling-props.service';
 import { LeidenfrostGateService } from './services/leidenfrost-gate.service';
+import { LeidenfrostImmersionService } from './services/leidenfrost-immersion.service';
 import { LeidenfrostClassicalService } from './services/leidenfrost-classical.service';
 import { LeidenfrostMethodService } from './services/leidenfrost-method.service';
 import { LeidenfrostService } from './services/leidenfrost.service';
@@ -49,6 +57,8 @@ import { MinimumFilmCheckService } from './services/minimum-film-check.service';
   controllers: [
     ThermodynamicsController,
     ThermodynamicsChfController,
+    ThermodynamicsBoilingCurveController,
+    ThermodynamicsHtcDataController,
     ThermodynamicsFluidizedBedController,
     ThermodynamicsLeidenfrostController,
     ThermodynamicsGasController,
@@ -83,6 +93,12 @@ import { MinimumFilmCheckService } from './services/minimum-film-check.service';
     MinimumFilmCheckService,
     LeidenfrostMethodService,
     LeidenfrostGateService,
+    LeidenfrostImmersionService,
+    BoilingPropsService,
+    BoilingConvectionService,
+    BoilingCurveModelService,
+    HtcDataService,
+    BoilingCurveService,
     LeidenfrostService,
     FluidPropertyService,
     SolidPropertyService,
@@ -111,6 +127,7 @@ import { MinimumFilmCheckService } from './services/minimum-film-check.service';
     HtcSectionService,
     HtcRegimeHintService,
     KobaskoNucleateWindowService,
+    LeidenfrostPropsService,
     HtcCorrelationRankService,
     AerodynamicsService,
     DiffusionService,

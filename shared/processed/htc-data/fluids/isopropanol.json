@@ -1,0 +1,57 @@
+{
+ "format": {
+  "id": "htc-data-fluid",
+  "version": 1
+ },
+ "compoundId": "isopropanol",
+ "name": "isopropanol",
+ "units": {
+  "wallSuperheatK": "K",
+  "wallTemperatureK": "K",
+  "heatFlux_W_m2": "W/m2",
+  "alpha_W_m2K": "W/(m2*K)",
+  "pressurePa": "Pa",
+  "bulkSubcoolingK": "K",
+  "velocity_m_s": "m/s",
+  "diameterM": "m",
+  "rPrime": "1"
+ },
+ "sets": [
+  {
+   "id": "elkassabgiLienhard1988-printed-table1-isopropanol",
+   "kind": "critical-flux",
+   "ref": "ElkassabgiLienhard1988",
+   "pages": "483",
+   "confidence": "measured",
+   "origin": {
+    "table": "elkassabgiLienhard1988/printed#table1",
+    "series": "isopropanol"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "nichrome",
+    "geometry": "horizontal wire",
+    "wallCompoundId": "nichrome"
+   },
+   "points": [
+    {
+     "rPrime": 0.1513,
+     "heatFlux_W_m2": 525000.0
+    },
+    {
+     "rPrime": 0.1642,
+     "heatFlux_W_m2": 509000.0
+    },
+    {
+     "rPrime": 0.1956,
+     "heatFlux_W_m2": 471000.0
+    },
+    {
+     "rPrime": 0.2346,
+     "heatFlux_W_m2": 435000.0
+    }
+   ]
+  }
+ ]
+}

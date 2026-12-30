@@ -187,6 +187,7 @@ interface XYLineChartProps {
 - Every chart has a **"Show table"** toggle (via `ChartCard`) and the exporting menu (PNG, SVG, CSV).
 - Charts appear in the **results column above** the numeric tables; single-value results (one T) keep cards only.
 - Logarithmic axes use `type: 'logarithmic'` with tick labels `10ⁿ` from `chart.format.ts`; values ≤ 0 are dropped before plotting.
+- A linear y-axis without explicit `min`/`max` is padded to at least 20 % below the smallest plotted value and 20 % above the largest, so a nearly constant property (argon Cp, γ, Pr) stays a flat line instead of filling the plot with numerical noise.
 - Large sweeps: `boost` module not required (≤ a few hundred points per chart).
 
 ---

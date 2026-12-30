@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
-  IsBoolean, IsEnum, IsNumber, IsOptional, IsString,
+  IsBoolean, IsEnum, IsNumber, IsOptional, IsString, Max, Min,
 } from 'class-validator';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 import { FlowGeometry } from '../../enums/flow-geometry.enum';
@@ -91,6 +91,10 @@ export class LeidenfrostInputDto {
   @ApiPropertyOptional({ description: 'Carbajo surface factor gamma.' })
   @IsOptional() @IsNumber()
   surfaceFactorGamma?: number;
+
+  @ApiPropertyOptional({ description: 'Contact angle of the liquid on the wall [deg]. Water has a default.' })
+  @IsOptional() @IsNumber() @Min(0) @Max(180)
+  contactAngle_deg?: number;
 
   @ApiPropertyOptional() @IsOptional() @IsNumber()
   T_surface_K?: number;

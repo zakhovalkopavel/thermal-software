@@ -1,0 +1,26 @@
+/** Ordered HTC surface walls: measured liquid walls, then the further walls. */
+export const HTC_SURFACE_LIST = {
+  ids: [
+    'copper',
+    'nickel',
+    'silver',
+    'platinum',
+    'lead',
+    'Carbon_1',
+    'aisi_304',
+    'aisi-316',
+    'sae-1018',
+    'sae-1078',
+    'cartridge_brass',
+    'commercial_bronze',
+    'nichrome',
+    'mild_steel',
+    'aluminum',
+    'phosphor_gear_bronze',
+    'chamotte_solid',
+    'mullite_2300',
+    'quartz_2000',
+    'alumina_2500',
+    'silicon_carbide',
+  ],
+} as const;

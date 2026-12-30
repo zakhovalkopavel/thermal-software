@@ -160,7 +160,7 @@ backend/src/modules/compounds/dto/
 ├── compound-id-param.dto.ts                 CompoundIdParamDto
 ├── compound-liquid-bounds.dto.ts            CompoundLiquidBoundsDto
 ├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
-├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
+├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto; by state: `compound-phase-constants`, `phase-constants`, `compound-phase-properties(-input)`, `phase-property-row` (`CompoundPhase` in `enums/`)
 ├── compound-search-hit.dto.ts               CompoundSearchHitDto
 ├── compound-search-query.dto.ts             CompoundSearchQueryDto (`gasesOnly`, `liquidsOnly`, `solidsOnly`)
 └── solid-conductor-summary.dto.ts           SolidConductorSummaryDto (`GET /compounds/solid-conductors`)
@@ -169,7 +169,7 @@ backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPER
 ├── solid-property-input.dto.ts              SolidPropertyInputDto
 ├── solid-cp-result.dto.ts                   SolidCpResultDto
 ├── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
-└── solid-range-average-*.dto.ts             SolidRangeAverage*; tiny Nu/HTC DTOs; `FluidResolveService`
+└── solid-range-average-*.dto.ts             SolidRangeAverage*; tiny Nu/HTC DTOs; `BoilingCurveInputDto`; `BoilingCurveAnchorDto` (`fluxMethod`); `RegimeHintDto` (methods of \(q_1\), \(T_1\), \(q_2\), \(T_2\)); `HtcDataFluidSummaryDto`
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto
@@ -494,7 +494,7 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 ---
 
 **Created:** February 2, 2026, 07:00  
-**Last Updated:** December 28, 2026 (tiny Nusselt/HTC DTOs; FluidResolveService)  
+**Last Updated:** December 30, 2026 (boiling-curve point methods and regime-hint methods)  
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
 

@@ -2,8 +2,10 @@
 export enum LeidenfrostModel {
   MeasuredCurve = 'measured-curve',
   Carbajo = 'carbajo',
+  CarbajoGeneral = 'carbajo-general',
   BaumeisterSimon = 'baumeister-simon',
   Kalinin = 'kalinin-1975',
+  KalininWetting = 'kalinin-1987',
   WaterDroplet = 'water-droplet',
   Berenson = 'berenson',
   Henry = 'henry',

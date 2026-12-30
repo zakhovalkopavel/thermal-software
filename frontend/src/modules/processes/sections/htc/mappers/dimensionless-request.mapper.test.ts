@@ -102,7 +102,7 @@ describe('htc › dimensionless-request', () => {
       compoundId: 'water',
       phase: 'liquid',
       geometry: 'pipe_circular',
-      surface: { surfaceMaterial: 'aisi_304', surfaceMaterialKind: 'metal', surfaceFactorGamma: 1 },
+      surface: { surfaceMaterial: 'aisi_304', surfaceMaterialKind: 'metal' },
       T_fluid_K: 300,
     });
     expect(input).not.toHaveProperty('fluid');

@@ -52,9 +52,18 @@ temperature.
   when \(T_\mathrm{I}\) is known, while \(T_s \le T_\mathrm{I}\). Past that
   ceiling the regime stays unnamed.
 - `nucleateMinimumTemperature_K` is \(T_\mathrm{II}\).
-  `nucleateMaximumTemperature_K` is \(T_\mathrm{I}\) when \(T_\mathrm{o}\),
-  part \(\lambda\) and \(R\) are present. `criticalTemperature_K` remains the
-  Auto Rohsenow CHF wall. Nested `kobasko` carries \(T_\mathrm{o}\), \(R\),
+  `nucleateMaximumTemperature_K` is \(T_\mathrm{I}\). \(T_\mathrm{I}\) uses
+  \(T_\mathrm{o}\), part \(\lambda\) and \(R\); omitted values take the
+  HTC_03 defaults. The results table lists self-regulated nucleate boiling
+  from the cooler of \(T_\mathrm{I}\) and \(T_\mathrm{II}\) to the hotter
+  wall. When \(T_\mathrm{II}\) is unnamed the lower limit is the boiling
+  point. Developed nucleate boiling starts at that same floor and ends at
+  \(T_\mathrm{I}\) when that start is known, otherwise at
+  `criticalTemperature_K`.
+  `criticalTemperature_K` is the
+  wall of the peak flux when a boiling curve is formed, otherwise the
+  Auto Rohsenow CHF wall. The hint names the method of \(q_1\), \(T_1\),
+  \(q_2\) and \(T_2\). Nested `kobasko` carries \(T_\mathrm{o}\), \(R\),
   and the object geometry used for \(\alpha_\mathrm{conv}\) when the
   calculation geometry is `pool_boiling`.
 - Other liquids with \(T_s > T_\mathrm{sat}\) leave the regime unnamed when Leidenfrost
@@ -94,9 +103,11 @@ with solution saturation properties.
 
 **File:** `solutions/services/solution-nucleate-window.service.ts`
 
-Returns the solution Auto Rohsenow CHF wall, \(q_\mathrm{crit}\) and
-\(q_\mathrm{min}\) from solution saturation properties. That wall is
-`nucleateMaximumTemperature_K` on the solution hint.
+Returns Kobasko \(T_\mathrm{I}\) as `nucleateMaximumTemperature_K`, the
+solution Auto Rohsenow CHF wall as `criticalTemperature_K`, and
+\(q_\mathrm{crit}\) and \(q_\mathrm{min}\) from solution saturation
+properties. \(T_\mathrm{I}\) uses the request surface, \(T_\mathrm{o}\) and
+\(R\), with the HTC_03 defaults when those fields are omitted.
 
 ## LeidenfrostGateService
 
@@ -108,8 +119,47 @@ selected row return no value and do not fall through. A request `method`
 skips the row order and evaluates that method. Oil, polymer, mixture, and
 salt without a curve return no value. Cryogen pipe flow stays held. A cryogen
 at rest uses Kalinin. Water uses Iloeje, Peterson–Bajorek, Groeneveld–Stewart,
-Carbajo, Henry or Berenson only inside the printed boundary. Other cases use
-Baumeister–Simon. `LeidenfrostPropsService` resolves liquid and wall properties.
+Carbajo, Henry or Berenson only inside the printed boundary. Water on steel in
+immersion uses `LeidenfrostImmersionService`. Other cases use Baumeister–Simon or
+the general Carbajo form.
+
+`LeidenfrostPropsService` resolves liquid and wall properties. A pure metal
+comes from compound-data. A steel or superalloy comes from the alloy tables.
+Commercial bronze, phosphor gear bronze, cartridge brass and nichrome come
+from `Incropera2011` Table A.1. Outside its table a steel property keeps the
+value of the nearest table end. A carbon steel without a density table uses
+7850 kg/m³.
+
+## LeidenfrostImmersionService
+
+**File:** `services/leidenfrost-immersion.service.ts`
+
+- `waterSteel`: larger of Carbajo (55) and Kalinin (62).
+- `kalininWetting`: Kalinin (62). Needs a contact angle except for water.
+- `carbajoGeneral`: general Carbajo form for other liquids, without the bath term.
+
+## BoilingCurveService
+
+**File:** `services/boiling-curve.service.ts`
+
+- `evaluate`: start of boiling, both points and the sampled curve from the bath temperature up, or a reason.
+- `at`: curve state at one wall temperature and the wall temperature of the peak.
+
+`BoilingCurveModelService.form` builds the two points; `filmFlux` gives the flux beyond point 2.
+A vertical copper plate in boiling water takes \(q_1\) from Kalinin 1987 (60). Steel in water at
+least 2.5 K below boiling uses full wetting for \(\Delta T_1\) and the flatter cold-bath shape.
+Wall \(\lambda\), \(\rho\) and \(C_p\) come from compound-data for a pure metal, from the alloy
+tables for a steel or superalloy, and from `Incropera2011` Table A.1 for commercial bronze,
+phosphor gear bronze, cartridge brass and nichrome.
+`BoilingConvectionService.flux` gives natural convection to the bath; `onsetSuperheat` the start of boiling.
+`BoilingPropsService.vapour` and `.bath` resolve film and bath properties of a catalogue liquid.
+
+## HtcDataService
+
+**File:** `services/htc-data.service.ts`
+
+- `list`: liquids with measured data, most points first.
+- `fluid`: measured sets of one liquid. Data: [`HTC_DATA.md`](../scripts/HTC_DATA.md).
 
 ## LeidenfrostService
 
@@ -145,7 +195,8 @@ for the fluid first, then keys outside the printed range.
 Uses `RadiationService.gasRadiationHTC` / `totalGasHTC` (Hottel–Mikheev,
 \(\mathrm{H_2O}\) and \(\mathrm{CO_2}\)). Surface \(\varepsilon\) comes from the
 scalar override or from metals / refractory catalogues at \(T_s\). The HTC form
-lists metals that publish \(\varepsilon\) and bulk dense refractories.
+lists 21 walls: the measured liquid walls, mild steel, aluminum, phosphor gear
+bronze, chamotte, mullite, silica, corundum and silicon carbide.
 Internal \(L\) is the duct mean beam length. External \(L\) is \(3.6 V/S\) or
 the body-geometry formula. Missing \(\varepsilon\) or \(L\) returns convection
 \(h\) and `radiationSkippedReason`.

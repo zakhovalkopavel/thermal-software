@@ -22,6 +22,7 @@ import { HtcGasRadiationService } from '../../../../src/modules/thermodynamics/s
 import { HtcSectionService } from '../../../../src/modules/thermodynamics/services/htc-section.service';
 import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { boilingCurve } from '../boiling-curve.factory';
 import { leidenfrostGate } from '../leidenfrost-gate.factory';
 import { RadiationService } from '../../../../src/modules/thermodynamics/services/radiation.service';
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
@@ -67,6 +68,7 @@ function section(): HtcSectionService {
         poolFilm,
         new LeidenfrostPropsService(compoundFluidProps, new MetalThermalService()),
       ),
+      boilingCurve(),
     ),
     new HtcCorrelationRankService(),
     new HtcGasRadiationService(new RadiationService(), new MetalThermalService(), new RefractoryThermalService()),
@@ -95,7 +97,7 @@ describe('HtcSectionService', () => {
     expect(result.h_W_m2K).toBeCloseTo((result.h_conv_W_m2K ?? 0) + (result.h_rad_W_m2K ?? 0), 8);
   });
 
-  it('does not name nucleate boiling for water at 20 °C bath and 181 °C wall', () => {
+  it('names nucleate on steel at a 181 °C wall and still marks the Rohsenow flux past CHF', () => {
     const result = section().evaluate({
       geometry: FlowGeometry.POOL_BOILING,
       compoundId: 'water',
@@ -112,7 +114,9 @@ describe('HtcSectionService', () => {
     expect(result.regime).toBe('nucleate');
     expect(result.isNatural).toBe(false);
     expect(result.rangeValid).toBe(false);
+    expect(result.regimeHint?.nucleateMaximumTemperature_K).toBeLessThan(454.15);
     expect(result.regimeHint?.regime).toBeNull();
+    expect(result.regimeHint?.boilingCurve?.q_W_m2).toBeLessThan(result.regimeHint!.q_crit_W_m2!);
     expect(result.warning).toMatch(/critical heat flux/i);
   });
 

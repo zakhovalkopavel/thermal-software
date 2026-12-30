@@ -20,6 +20,7 @@ import { NusseltCompareService } from '../../../../src/modules/thermodynamics/se
 import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
 import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
+import { boilingCurve } from '../boiling-curve.factory';
 import { leidenfrostGate } from '../leidenfrost-gate.factory';
 import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
 import { MetalThermalService } from '../../../../src/modules/metals/services/metal-thermal.service';
@@ -54,6 +55,7 @@ function hintService(): HtcRegimeHintService {
     poolRange,
     gate,
     new KobaskoNucleateWindowService(calc, poolFilm, wall),
+    boilingCurve(),
   );
 }
 
@@ -93,9 +95,13 @@ describe('HtcRegimeHintService', () => {
       surface: { wallCompoundId: 'aluminum' },
     }));
     expect(hint.nucleateMinimumTemperature_K).toBeGreaterThan(hint.boilingTemperature_K!);
+    expect(hint.nucleateMaximumTemperature_K).toBeGreaterThan(hint.boilingTemperature_K!);
     expect(hint.regime).toBe(HtcHintRegime.Nucleate);
     expect(hint.leidenfrostTemperature_K).toBeGreaterThan(385);
     expect(hint.q_crit_W_m2).toBeGreaterThan(0);
+    expect(hint.q_crit_method).toBe('lienhard-dhir');
+    expect(hint.leidenfrostMethod).toBeDefined();
+    expect(hint.criticalMethod).toBeDefined();
     expect(hint.criticalTemperature_K).toBeGreaterThan(385);
     expect(hint.criticalTemperature_K).toBeLessThan(hint.leidenfrostTemperature_K!);
   });
@@ -130,15 +136,28 @@ describe('HtcRegimeHintService', () => {
     expect(hint.regime).toBe(HtcHintRegime.Convection);
   });
 
-  it('leaves water unnamed when the nucleate flux is past CHF and below Leidenfrost', () => {
+  it('leaves the wall unnamed past T_I and still gives the curve coefficient', () => {
     const hint = hintService().forFluid(water({
       T_fluid_K: 293.15,
-      T_surface_K: 454.15,
-      surface: { wallClass: LeidenfrostWallClass.Stainless, wallCompoundId: 'aisi_304', surfaceFactorGamma: 1 },
+      T_surface_K: 800,
+      surface: { wallClass: LeidenfrostWallClass.Stainless, wallCompoundId: 'aisi_304' },
     }));
+    expect(hint.nucleateMaximumTemperature_K).toBeLessThan(800);
     expect(hint.regime).toBeNull();
-    expect(hint.notes.join(' ')).toMatch(/critical heat flux/i);
+    expect(hint.boilingCurve!.h_W_m2K).toBeGreaterThan(0);
+    expect(hint.criticalTemperature_K).toBeLessThan(800);
     expect(hint.q_crit_W_m2).toBeGreaterThan(0);
+    expect(hint.q_crit_method).toBe('lienhard-dhir');
+  });
+
+  it('names Kalinin (60) for the peak flux of boiling water on copper', () => {
+    const hint = hintService().forFluid(water({
+      T_fluid_K: 373.15,
+      T_surface_K: 400,
+      surface: { wallCompoundId: 'copper' },
+    }));
+    expect(hint.q_crit_method).toBe('kalinin-1987-flux');
+    expect(hint.q_crit_W_m2! / 1e6).toBeCloseTo(0.84, 1);
   });
 
   it('names water film boiling above the Leidenfrost temperature', () => {

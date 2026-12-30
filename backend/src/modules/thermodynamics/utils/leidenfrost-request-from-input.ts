@@ -28,6 +28,7 @@ export class LeidenfrostRequestFromInput {
       wallCoated: dto.wallCoated,
       wallOxidized: dto.wallOxidized,
       surfaceFactorGamma: dto.surfaceFactorGamma,
+      contactAngle_deg: dto.contactAngle_deg,
       T_surface_K: dto.T_surface_K,
       quality: dto.quality,
       surfaceRoughness_um: dto.surfaceRoughness_um,

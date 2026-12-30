@@ -121,7 +121,8 @@ limits.
 ## Solution HTC
 
 `POST /htc` takes one salt, mass fraction, bath temperature, pressure, surface
-temperature, geometry, and dimensions. Velocity is 0. Gravity defaults to
+temperature, geometry, and dimensions. Optional `surface`, `T_initial_K` and
+`partRadius_m` feed Kobasko \(T_\mathrm{I}\). Velocity is 0. Gravity defaults to
 `PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2`. β comes from a central difference of
 density. Optional `comparison` overlays a second solution.
 Optional `preferredCorrelation`, `compareAll` and `compareKeys` select and
@@ -144,10 +145,17 @@ Optional `regime`: `convection` reports natural-convection \(h\) only; `nucleate
 reports nucleate \(\alpha\) as \(h\). Film boiling and condensation are not offered
 for solutions. The response includes `regimeHint`. When a printed Tolubinsky
 bubble row exists, developed nucleate starts at Kobasko \(T_\mathrm{II}\);
-otherwise the hint still uses the solution boiling point. The ceiling is the
-wall where Auto Rohsenow flux equals CHF from the same solution saturation
-properties. `regimeHint` then carries `nucleateMaximumTemperature_K`,
-`criticalTemperature_K`, `q_crit_W_m2` and `q_min_W_m2`. The salt film-suppression
+otherwise the hint still uses the solution boiling point. The ceiling is
+Kobasko \(T_\mathrm{I}\). Developed nucleate boiling uses that floor and
+ceiling, cooler wall first. Self-regulated nucleate boiling uses the same
+two walls. When \(T_\mathrm{II}\) is unnamed the lower limit is the solution
+boiling point. The HTC solution form sends `surface`, `T_initial_K` and
+`partRadius_m`. Omitted values take the HTC_03 defaults: \(850^\circ\mathrm{C}\),
+stainless-steel \(\lambda\), and \(R=0.009\,\mathrm{m}\) unless a cylinder or
+sphere supplies geometry \(a\). The CHF wall is not a self-regulated limit.
+`regimeHint` then carries `nucleateMaximumTemperature_K` as \(T_\mathrm{I}\),
+`criticalTemperature_K` as the Auto Rohsenow CHF wall, `q_crit_W_m2` and
+`q_min_W_m2`. The salt film-suppression
 threshold is unknown until a registered salt-specific source exists. Optional
 `part` remains on the API for later quench use; the HTC calculator does not
 send it and does not show Kobasko duration. The calculator results table does

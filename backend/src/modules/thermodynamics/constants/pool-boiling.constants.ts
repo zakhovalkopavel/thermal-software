@@ -8,6 +8,8 @@ export const POOL_BOILING = {
   rohsenowCsf: 0.0128,
   /** Incropera Table 10.1 water exponent n. */
   rohsenowN: 1.0,
+  /** Incropera Table 10.1 exponent n for liquids other than water. */
+  rohsenowOtherN: 1.7,
   /** Cooper (8) general prefactor. */
   cooperPrefactor: 55,
   /** Cooper (8) horizontal copper cylinder prefactor. */

@@ -66,10 +66,12 @@ Apply the first row whose fluid and printed boundary contain the case. A case ou
 | 7 | Water, forced vertical tube flow, \(X_E \ge 0\), pressure within 2 % of the 1000 psia data, \(40\,000 \le G \le 100\,000\,\mathrm{lbm}/(\mathrm{hr}\cdot\mathrm{ft}^2)\) | Iloeje 1975 eq. (6) | Leave this row. Pool flow at rest is outside the mass-flux range |
 | 8 | Water, vertical cylinder, \(0.101\)–\(3.0\,\mathrm{MPa}\), subcooling \(0\)–\(34\,\mathrm{K}\) | Peterson–Bajorek eqs. (6) or (8) | Leave this row |
 | 9 | Water, \(P > 0.4\,\mathrm{MPa}\) and \(P < P_c\) | Groeneveld–Stewart, Carbajo eqs. (46)–(47). Positive quality is taken as zero. Omitted quality uses \(x = -c_p\Delta T_{\mathrm{sub}}/h_{fg}\) | Leave this row. At 1 atm the printed \(289^\circ\mathrm{C}\) is high against other data |
-| 10 | Subcooled water immersion, \(P < 1.5\,\mathrm{MPa}\), subcooling \(\le 50\,\mathrm{K}\) on stainless steel or \(\le 80\,\mathrm{K}\) on copper | Carbajo eq. (55) when wall \(k\), \(\rho\), \(c_p\) and \(\gamma\) are known. The HTC calculator supplies \(\gamma = 1\) when the caller omits it | Leave this row when the subcooling or pressure is outside the printed water data. For copper, warn that the data needed \(\gamma = 15\) to \(26\). Direct gate calls with missing \(\gamma\) return no value |
-| 11 | Water, *n*-pentane, ethanol or Freon-11 pool, at or below \(0.4\,\mathrm{MPa}\) for water and \(0.2\,\mathrm{MPa}\) for ethanol, wall \(k\), \(\rho\), \(c_p\) known | Henry | Leave this row above those pressures |
-| 12 | Saturated pool of a pure liquid, Henry wall properties missing. Water at or below \(0.4\,\mathrm{MPa}\). Ethanol at or below \(0.2\,\mathrm{MPa}\) | Berenson eq. (40) | Leave this row above those two pressure limits |
-| 13 | Any other pure liquid, including a water case that left the rows above | Baumeister–Simon | Warn unless water, acetone, benzene or FC-72. An alloy without a supplied atomic weight returns no value |
+| 10 | Water immersion, \(P < 1.5\,\mathrm{MPa}\), known wall. Stainless and carbon steel: every subcooling. Copper: saturation to \(80\,\mathrm{K}\). Other walls: subcooled, to \(50\,\mathrm{K}\) | Steel: the larger of Carbajo eq. (55) and Kalinin 1987 eq. (62). Other walls: Carbajo eq. (55) | Steel above \(50\,\mathrm{K}\) keeps the value and warns, since Carbajo printed no data there. Other walls leave this row |
+| 11 | Other pure liquid, wall \(k\), \(\rho\), \(c_p\) and atomic weight known, \(p/p_c \le 0.16\) | Baumeister–Simon | Row 12 |
+| 12 | Other pure liquid, known wall, \(p/p_c > 0.16\) or no atomic weight | Carbajo general form, without the bath term | Warns: scatter about ×1.4, and the value is for a boiling bath |
+| 13 | Water at or below \(0.4\,\mathrm{MPa}\) that left row 10, wall known | Henry | Leave this row above that pressure |
+| 14 | Saturated pool of a pure liquid, wall properties missing. Water at or below \(0.4\,\mathrm{MPa}\). Ethanol at or below \(0.2\,\mathrm{MPa}\) | Berenson eq. (40) | Leave this row above those two pressure limits |
+| 15 | Any other pure liquid | Baumeister–Simon | Warn unless water, acetone, benzene or FC-72. An alloy without a supplied atomic weight returns no value |
 
 Rules for every row:
 
@@ -149,6 +151,13 @@ $$T_L = T_{\text{sat}} + \frac{0.29\,(0.844\,T_c - T_{\text{sat}})(1 + 0.279\,G^
 
 Carbajo 1985 (p. 39, eq. 29) prints the liquid temperature \(T_f\) where the Darr review prints \(T_{\text{sat}}\). The two agree only for saturated liquid. The flow term comes from Iloeje, whose range is \(G = 54\) to \(136\) kg/(m²·s) (Carbajo 1985, p. 36).
 
+### Kalinin 1987
+*[Kalinin, Berlin, Kostiouk 1987, pp. 316–317, eqs. (62), (63)]*
+
+$$\Delta T_K = (T_c - T_{\text{bath}})\left(0.16 + 2.5\sqrt{\beta} + \beta^2\right)\frac{1+\cos\theta}{2}, \qquad \Delta T_1 = 0.6\,\Delta T_K$$
+
+\(\beta\) is the ratio defined under Carbajo below. The angle \(\theta\) for water is assumed: 54° on a clean wall, 0° on an oxidized one. Another liquid needs `contactAngle_deg`.
+
 ### Carbajo
 *[Carbajo 1985, pp. 42–45, eqs. (55), (57), (59), (63)–(66)]*
 
@@ -163,7 +172,7 @@ Printed shortcuts for water below 1.5 MPa, kept as checks and not used by the ga
 $$\Delta T_{\text{MFB}} = 6.8\,\Delta T_{\text{sub}} + 130\ \text{(stainless steel)}, \qquad \Delta T_{\text{MFB}} = 7.5\,\Delta T_{\text{sub}} + 140\ \text{(Zircaloy)}$$
 
 - The gate evaluates eq. (55) for stainless steel and Zircaloy as well. Eqs. (65) and (66) stay printed checks.
-- \(\gamma\) is the surface factor: 1 for smooth, fully wetted walls, 1–10 recommended, more for rough walls. It cannot be predicted. Fitted values run from 1 to 52 (Table 6). The HTC calculator defaults \(\gamma\) to 1.
+- \(\gamma\) is the surface factor: 1 for smooth, fully wetted walls. When the caller omits it, the gate takes Table 6 (p. 44) for the wall metal: stainless steel 7.34 clean and 12.11 oxidized, carbon steel 2.89 and 5.06, copper 2.35 and 14.81. Two printed values for one surface are averaged. The clean and oxidized labels for carbon steel are assumed. Other walls use 1 with a warning.
 - Use \(G = 0\) up to 2 kg/(m²·s), and \(G = 400\) above 400. When the caller omits \(G\), the HTC path uses \(G = \rho_f w\) from the bath density and the flow velocity.
 - Valid for flat or large-diameter bodies. The result is the **surface** temperature.
 - \(h_f\) depends on the enthalpy zero point, so \(a\) is safe only for water with the usual 0 °C reference.
@@ -185,18 +194,32 @@ Carbajo's reprint of Baumeister–Simon (p. 37, eq. 23) has the exponent \(1/3\)
 | Lienhard | Higher than Spiegler; also too high for water near 1 atm | Carbajo 1985, p. 37 |
 | Groeneveld–Stewart 1982 | Recommended for water under pressure. Gate row 9 above 0.4 MPa | Carbajo 1985, p. 41 |
 | Peterson–Bajorek 2002 | Water vertical-cylinder correlation. Gate row 8 inside 0.101–3.0 MPa and 34 K subcooling | ICONE10-22520, p. 7 |
-| Berenson and Henry | Pool models inside the Carbajo pressure limits. Gate rows 11 and 12 | Berenson 1961; Carbajo 1985, p. 35 |
+| Berenson and Henry | Pool models inside the Carbajo pressure limits. Gate rows 14 and 13 | Berenson 1961; Carbajo 1985, p. 35 |
 | Subcooling | No effect on single water droplets at 10, 40 and 80 K subcooling. The strong effect in Carbajo applies to immersion only, so gate row 10 must not be used for droplets | Bernardin 1999; Carbajo 1985, p. 35 |
 
 ## 6. Decisions and remaining checks
 
 - **Gate rows:** §3 is the rule. A case outside a method’s fluid or printed boundary leaves that row. `POST /thermodynamics/leidenfrost` with `method` evaluates that method even outside the gate order and warns.
 - **Pressurised water:** Groeneveld–Stewart is gate row 9 above 0.4 MPa. Formulas: [HTC_01_MINIMUM_FILM_CHECKS.md](HTC_01_MINIMUM_FILM_CHECKS.md).
-- **Carbajo subcooling:** stainless steel leaves row 10 above 50 K. Copper leaves row 10 above 80 K. The next matching row is then used. The default HTC wall `aisi_304` takes poly \(\lambda\) and table \(\rho\), \(c_p\) from `aisi-304`. A one-point density stays constant. A table temperature outside the knot range clamps to that range.
-- **Alloy atomic weight:** Baumeister–Simon uses \(A_t\) for a pure element or a caller-supplied value. An alloy without a supplied \(A_t\) returns no value.
+- **Carbajo subcooling:** steel stays in row 10 above 50 K and warns. Copper leaves row 10 above 80 K. The next matching row is then used. The default HTC wall `aisi_304` takes poly \(\lambda\) and table \(\rho\), \(c_p\) from `aisi-304`. A one-point density stays constant. A table temperature outside the knot range clamps to that range.
+- **Alloy atomic weight:** Baumeister–Simon uses \(A_t\) for a pure element or a caller-supplied value. Without it, another liquid on a known wall uses row 12.
+- **Values before and after 30 December 2026**, superheat in K:
+
+| Case | Measured | Before | Now |
+|---|---|---|---|
+| Water, copper, saturated | 76–97 | 246 | 63 with \(\gamma = 1\) |
+| Water, AISI 304, 20 °C bath | still falling at 687–783 | 429 | 632 with \(\gamma = 1\) |
+| Water, AISI 316 cylinder, saturated | 274 | 425 | 425, with a warning |
+| Acetone, copper | 82–84 | 139 | 85 |
+| Benzene, Teflon-coated copper | 101 | 137 | 102 |
+| R12, nickel, 7 bar | 84 | 266 | 125 |
+| R114, nickel, 3 bar | 84 | 165 | 45 |
+
+- **R114 at 3 bar** is now too low instead of too high. It is inside \(p/p_c \le 0.16\), where Baumeister–Simon is the better method over 21 stored points (×1.24), but not for this one. Row 12 would give 103 K.
 - **Mikheev Fig. 4-21 and Tolubinsky Fig. 126:** not digitised. Water has no Mikheev table value.
 - **De Salve–Panella:** still held until Figure 5 is reproduced. Gate row 5 returns no value.
 - **Oils:** the 24 curves have been read. A short film stage at 1 Hz can be missed, and those curves report no film stage.
 - **FC-72:** `perfluorohexane` has no sourced liquid surface tension. A saturated pool case selects Berenson, which also needs that surface tension, so the row returns no value.
 - **Ahmad 2024:** eqs. (3)–(8) are coded. The gate still returns Kalinin for a cryogen at rest. A forced `ahmad-2024` call returns \(T_{\min}\) and \(q''_{\min}\) for He, H₂, N₂ and Ar.
 - **Cross-checks:** Spiegler, Lienhard 1976 and Dhir stay off the gate. A forced call evaluates them.
+- **Other liquids above \(p/p_c = 0.16\):** row 12 stays the Carbajo general form. On the eight Hesse nickel-tube minima of R114 and R12 the typical \(\Delta T_2\) error is ×1.37. Kalinin 1987 (62), Lienhard 1976, Henry and Berenson are worse, and Baumeister–Simon falls below saturation. A fitted cap of \(1.5(T_c - T_{sat})\) is not a gate method.

@@ -31,6 +31,8 @@ export function CompoundAutocomplete({
   liquidsOnly = false,
   solidsOnly = false,
   excludeIds = [],
+  suggestions,
+  suggestionsLabel = COMPOUND_AUTOCOMPLETE.catalogueGroup,
 }: CompoundAutocompleteProps) {
   const [inputValue, setInputValue] = useState(value?.label ?? '');
   useEffect(() => {
@@ -67,15 +69,26 @@ export function CompoundAutocomplete({
     });
   }, [excludeIds, registryOptions, search.data]);
 
+  const suggested = useMemo(
+    () => (suggestions ?? []).flatMap((item) => {
+      const option = optionFromSelection(item, []);
+      return option ? [{ ...option, groupLabel: suggestionsLabel }] : [];
+    }),
+    [suggestions, suggestionsLabel],
+  );
   const selected = optionFromSelection(value, registryOptions);
+  // The text of the chosen compound is not a query, so its list still opens with the suggestions.
+  const query = suggested.length > 0 && inputValue === (value?.label ?? '') ? '' : debouncedQ.trim();
   const options = useMemo(() => {
-    if (!debouncedQ.trim()) return registryOptions;
+    if (!query) return [...suggested, ...registryOptions];
     const filteredRegistry = filterRegistry(registryOptions, {
-      inputValue: debouncedQ,
+      inputValue: query,
       getOptionLabel: (option) => option.label,
     });
-    return [...filteredRegistry, ...catalogueOptions];
-  }, [catalogueOptions, debouncedQ, registryOptions]);
+    const matched = filterRegistry(suggested, { inputValue: query, getOptionLabel: (option) => option.label });
+    const matchedIds = new Set(matched.map((option) => option.optionId));
+    return [...matched, ...filteredRegistry, ...catalogueOptions.filter((option) => !matchedIds.has(option.optionId))];
+  }, [catalogueOptions, query, registryOptions, suggested]);
 
   const loading =
     (includeRegistry && gasList.isLoading) || (Boolean(debouncedQ.trim()) && search.isFetching);

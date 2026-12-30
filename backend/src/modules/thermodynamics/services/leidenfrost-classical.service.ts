@@ -7,6 +7,7 @@ import { LeidenfrostRequest } from '../types/leidenfrost-request.type';
 import { LeidenfrostResult } from '../types/leidenfrost-result.type';
 import { BaumeisterSimon } from '../utils/baumeister-simon';
 import { CarbajoLeidenfrost } from '../utils/carbajo-leidenfrost';
+import { CarbajoSurfaceGamma } from '../utils/carbajo-surface-gamma';
 import { CoolingCurveFilmCollapse } from '../utils/cooling-curve-film-collapse';
 import { DeSalvePanella } from '../utils/de-salve-panella';
 import { DhirMinimumFilm } from '../utils/dhir-minimum-film';
@@ -77,14 +78,14 @@ export class LeidenfrostClassicalService {
     const liquid = this.props.liquid(request);
     const T_sat_K = request.T_sat_K ?? liquid?.T_sat_K;
     if (T_sat_K === undefined) return { warnings, reason: LEIDENFROST.missingLiquidProps };
-    const deltaT_sub_K = T_sat_K - request.T_fluid_K;
+    const deltaT_sub_K = Math.max(0, T_sat_K - request.T_fluid_K);
     const wallClass = LeidenfrostIdentity.wallClass(request);
     if (request.P_Pa >= LEIDENFROST.carbajoShortcutPressure_Pa) warnings.push(LEIDENFROST.carbajoPressure);
-    if (wallClass === LeidenfrostWallClass.Stainless && deltaT_sub_K > LEIDENFROST.carbajoStainlessSubcoolingWarn_K) {
+    if (LeidenfrostIdentity.isSteel(request) && deltaT_sub_K > LEIDENFROST.carbajoStainlessSubcoolingWarn_K) {
       warnings.push(LEIDENFROST.carbajoStainlessSubcooling);
     }
     if (wallClass === LeidenfrostWallClass.Copper) {
-      warnings.push(LEIDENFROST.carbajoCopperGamma);
+      if (deltaT_sub_K > 0) warnings.push(LEIDENFROST.carbajoCopperGamma);
       if (deltaT_sub_K > LEIDENFROST.carbajoCopperSubcoolingWarn_K) {
         warnings.push(LEIDENFROST.carbajoCopperSubcooling);
       }
@@ -96,7 +97,7 @@ export class LeidenfrostClassicalService {
       return { warnings, reason: LEIDENFROST.missingLiquidProps };
     }
     if (!wall) return { warnings, reason: LEIDENFROST.missingWall };
-    if (request.surfaceFactorGamma === undefined) return { warnings, reason: LEIDENFROST.missingGamma };
+    if (CarbajoSurfaceGamma.isAssumed(request)) warnings.push(LEIDENFROST.carbajoGammaAssumed);
     const deltaTiso = CarbajoLeidenfrost.isothermalWaterK(
       liquid.criticalTemperature_K,
       T_sat_K,
@@ -117,7 +118,7 @@ export class LeidenfrostClassicalService {
     const superheat = CarbajoLeidenfrost.generalSuperheatK({
       deltaTiso_K: deltaTiso,
       beta,
-      gamma: request.surfaceFactorGamma,
+      gamma: CarbajoSurfaceGamma.of(request),
       massFlux_kg_m2s: this.massFlux(request, liquid),
       a,
       deltaT_sub_K,

@@ -53,11 +53,21 @@ object onto `film_boiling_*` or `condensation_*`. The user can still change
 the regime. Solution `/htc` offers convection and nucleate only.
 
 The hint also lists the surface-temperature windows: convection at or below
-Kobasko \(T_\mathrm{II}\), where nucleate and convective heat fluxes are equal;
-developed nucleate boiling from \(T_\mathrm{II}\) to Kobasko \(T_\mathrm{I}\)
-when the initial temperature, part conductivity and radius are known, otherwise
-to the wall where Auto Rohsenow flux equals CHF; transition from that ceiling
-to Leidenfrost; film boiling above Leidenfrost.
+Kobasko \(T_\mathrm{II}\), where nucleate and convective heat fluxes are equal.
+Self-regulated nucleate boiling runs from the cooler of \(T_\mathrm{I}\) and
+\(T_\mathrm{II}\) to the hotter of those two walls. When \(T_\mathrm{II}\) is
+unnamed the lower limit is the boiling point. \(T_\mathrm{I}\) uses
+\(T_\mathrm{o}\), part \(\lambda\) and \(R\); omitted values take the
+defaults in HTC_03. Developed nucleate boiling starts at \(T_\mathrm{II}\),
+or at the boiling point when \(T_\mathrm{II}\) is unnamed. Its ceiling is
+\(T_\mathrm{I}\) when that start is known, otherwise the wall where Auto
+Rohsenow flux equals CHF, or the peak-flux wall when a boiling curve is
+formed. Transition runs from the developed-nucleate ceiling to Leidenfrost;
+film boiling is above Leidenfrost. The results table prints the calculated
+self-regulated limits. The HTC over T chart marks the same self-regulated
+window when the chart shows the form values.
+The results table and the chart caption name the algorithm of \(q_1\),
+\(T_1\), \(q_2\) and \(T_2\).
 
 ### 2.1. Critical Threshold Definitions
 
@@ -121,6 +131,7 @@ $$T(\vec{x}, \tau)$$
 | [HTC_03_ELECTROLYTE_POOL_BOILING.md](HTC_03_ELECTROLYTE_POOL_BOILING.md) | Optional Jamialahmadi 2004 electrolyte pool-boiling α; existence notes for the other boiling papers |
 | [HTC_04_FILM_CONDENSATION.md](HTC_04_FILM_CONDENSATION.md) | Film condensation Nusselt number: vertical plate, horizontal tube, wavy and turbulent film |
 | [HTC_05_TRANSIENT_NUCLEATE_DURATION.md](HTC_05_TRANSIENT_NUCLEATE_DURATION.md) | Kobasko duration τ<sub>nb</sub> of transient nucleate boiling |
+| [HTC_07_BOILING_CURVE.md](HTC_07_BOILING_CURVE.md) | Whole boiling curve of a pure liquid: peak, transition, minimum and film |
 
 ---
 

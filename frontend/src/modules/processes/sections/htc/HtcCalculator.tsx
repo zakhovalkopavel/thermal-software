@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Alert, Box, Checkbox, FormControlLabel, Stack, Typography } from '@mui/material';
 import { CalculateButton, CalculatorPage, ResultPanel } from '@/shared/ui/calc';
 import { AdvancedFields } from '../../components/AdvancedFields';
+import { HtcBoilingCurvePanel } from './HtcBoilingCurvePanel';
 import { HtcCorrelationSection } from './HtcCorrelationSection';
 import { HtcFluidSection } from './HtcFluidSection';
 import { HtcGeometrySection } from './HtcGeometrySection';
@@ -22,6 +23,7 @@ import { useFluidizedBedLimits } from './hooks/useFluidizedBedLimits';
 import { useDimensionless } from './hooks/useDimensionless';
 import { useHtcLiquidTemperature } from './hooks/useHtcLiquidTemperature';
 import { useHtcParticleSolid } from './hooks/useHtcParticleSolid';
+import { useHtcSurfaceSolid } from './hooks/useHtcSurfaceSolid';
 import { useHtcRegimeHint } from './hooks/useHtcRegimeHint';
 import { useHtcSolutionTemperature } from './hooks/useHtcSolutionTemperature';
 import { useSolutionHtc } from './hooks/useSolutionHtc';
@@ -99,7 +101,8 @@ export function HtcCalculator() {
   const liquidState = useHtcLiquidTemperature(formDraft, updateDraft, temperatureUnit);
   const solutionState = useHtcSolutionTemperature(formDraft, updateDraft, temperatureUnit);
   const particleState = useHtcParticleSolid(formDraft);
-  const liquidStateError = liquidState.error ?? solutionState.error ?? particleState.error;
+  const surfaceState = useHtcSurfaceSolid(formDraft);
+  const liquidStateError = liquidState.error ?? solutionState.error ?? particleState.error ?? surfaceState.error;
   const liquidWindow = htcUsesLiquid(formDraft) ? liquidState.window : null;
   const patch = (next: Partial<HtcDraft>) => updateDraft({ ...formDraft, ...next });
   const setValue = (key: HtcFieldKey, value: number | null) =>
@@ -275,29 +278,39 @@ export function HtcCalculator() {
         </Stack>
       }
       results={
-        <ResultPanel
-          loading={solutionMode ? solutionHtc.isLoading : htc.isLoading}
-          error={solutionMode ? solutionHtc.error : htc.error}
-          hasResult={solutionMode ? Boolean(solutionHtc.data && solutionInput) : Boolean(htc.data && input)}
-        >
-          {solutionMode && solutionHtc.data && solutionInput && (
-            <SolutionHtcResults
-              request={solutionInput}
-              result={solutionHtc.data}
-              units={units}
-              correlations={correlationList}
+        <Stack spacing={2}>
+          <ResultPanel
+            loading={solutionMode ? solutionHtc.isLoading : htc.isLoading}
+            error={solutionMode ? solutionHtc.error : htc.error}
+            hasResult={solutionMode ? Boolean(solutionHtc.data && solutionInput) : Boolean(htc.data && input)}
+          >
+            {solutionMode && solutionHtc.data && solutionInput && (
+              <SolutionHtcResults
+                request={solutionInput}
+                result={solutionHtc.data}
+                units={units}
+                correlations={correlationList}
+              />
+            )}
+            {!solutionMode && htc.data && input && (
+              <HtcResults
+                input={input}
+                result={htc.data}
+                correlations={correlationList}
+                units={units}
+                liquidWindow={liquidWindow}
+              />
+            )}
+          </ResultPanel>
+          {formDraft.fluidMode === 'liquid' && formDraft.liquidCompound && (
+            <HtcBoilingCurvePanel
+              key={formDraft.liquidCompound.id}
+              draft={formDraft}
+              temperatureUnit={temperatureUnit}
+              hint={predictedHint}
             />
           )}
-          {!solutionMode && htc.data && input && (
-            <HtcResults
-              input={input}
-              result={htc.data}
-              correlations={correlationList}
-              units={units}
-              liquidWindow={liquidWindow}
-            />
-          )}
-        </ResultPanel>
+        </Stack>
       }
     />
   );

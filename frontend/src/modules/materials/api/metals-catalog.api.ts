@@ -5,6 +5,9 @@ import type { MetalSummary } from '../types/metal-summary.type';
 export const metalsCatalogApi = {
   list: async (): Promise<MetalSummary[]> => (await api.get<MetalSummary[]>('/metals/list')).data,
 
+  listCopperAlloys: async (): Promise<MetalSummary[]> =>
+    (await api.get<MetalSummary[]>('/metals/copper-alloys')).data,
+
   rangeAverage: async (query: {
     material: string;
     T0_K: number;

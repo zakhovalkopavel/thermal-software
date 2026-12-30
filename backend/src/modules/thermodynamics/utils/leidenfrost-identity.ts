@@ -32,8 +32,17 @@ export class LeidenfrostIdentity {
     if (id.includes('stainless') || (LEIDENFROST.stainlessWallIds as readonly string[]).includes(id)) {
       return LeidenfrostWallClass.Stainless;
     }
+    if (id.includes('carbon-steel') || (LEIDENFROST.carbonSteelWallIds as readonly string[]).includes(id)
+      || LEIDENFROST.carbonSteelWallPattern.test(id)) {
+      return LeidenfrostWallClass.CarbonSteel;
+    }
     if (id === 'copper') return LeidenfrostWallClass.Copper;
     return LeidenfrostWallClass.Other;
+  }
+
+  static isSteel(request: LeidenfrostRequest): boolean {
+    const wall = LeidenfrostIdentity.wallClass(request);
+    return wall === LeidenfrostWallClass.Stainless || wall === LeidenfrostWallClass.CarbonSteel;
   }
 
   static isPipe(geometry: FlowGeometry | undefined): boolean {

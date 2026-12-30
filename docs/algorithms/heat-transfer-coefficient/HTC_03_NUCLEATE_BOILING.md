@@ -18,16 +18,30 @@ evaluates, and the pack sets `rangeValid` false.
 Developed nucleate boiling on the calculator starts at Kobasko
 \(T_\mathrm{II}=T_\mathrm{s}+\vartheta_\mathrm{II}\), the wall where nucleate
 flux equals convective flux. The ceiling is Kobasko
-\(T_\mathrm{I}=T_\mathrm{s}+\vartheta_\mathrm{I}\) when \(T_\mathrm{o}\), part
-\(\lambda\) and \(R\) are known; otherwise it is the Auto Rohsenow CHF wall,
-where \(q=q_\mathrm{crit}\). Rohsenow \(q \propto \Delta T^{3}\) inverts that
+\(T_\mathrm{I}=T_\mathrm{s}+\vartheta_\mathrm{I}\). \(T_\mathrm{I}\) uses
+\(T_\mathrm{o}\), part \(\lambda\) and \(R\). An omitted \(T_\mathrm{o}\) is
+\(850^\circ\mathrm{C}\), the Kobasko quench start. An omitted \(R\) is
+geometry \(a\) on a cylinder or sphere, otherwise the printed specimen radius
+\(0.009\,\mathrm{m}\). An omitted surface uses stainless-steel \(\lambda\).
+Self-regulated nucleate boiling is the interval between \(T_\mathrm{I}\) and
+\(T_\mathrm{II}\). When \(T_\mathrm{II}\) is unnamed the lower limit is the
+boiling point. The results table prints that interval cooler wall first.
+The peak-flux wall is not a self-regulated limit. Developed nucleate boiling
+uses \(T_\mathrm{I}\) as the ceiling when that start is known, otherwise the
+Auto Rohsenow CHF wall, where \(q=q_\mathrm{crit}\). The developed window is
+also printed cooler wall first. Rohsenow \(q \propto \Delta T^{3}\) inverts that
 CHF ceiling as \(\Delta T_\mathrm{CHF}=\Delta T\,(q_\mathrm{crit}/q)^{1/3}\).
 The form keeps the object geometry. When nucleate boiling is named, the
 calculation uses `pool_boiling`. Superheat formulas sit in
 [HTC_05](HTC_05_TRANSIENT_NUCLEATE_DURATION.md).
 Solution `/htc` uses the same \(T_\mathrm{II}\) when a printed Tolubinsky
-bubble row supplies \(W''\). The solution ceiling is the Auto Rohsenow CHF
-wall from solution saturation properties.
+bubble row supplies \(W''\). The solution form sends the surface,
+\(T_\mathrm{o}\) and \(R\), and the same defaults fill omitted values.
+When no printed bubble row matches, \(T_\mathrm{I}\) uses water
+\(W''=0.155\,\mathrm{m/s}\) with solution saturation properties, and the
+lower self-regulated limit is the solution boiling point. The Auto Rohsenow
+CHF wall from solution saturation properties stays
+`criticalTemperature_K`.
 
 ---
 

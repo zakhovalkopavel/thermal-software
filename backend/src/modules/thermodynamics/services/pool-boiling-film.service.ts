@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
 import { PHYSICAL_CONSTANTS } from '../../../common/thermal/constants/physical.constants';
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
+import { CompoundValueBuilder } from '../../../common/thermal/utils/compound-data';
 import { CompoundGasConstants } from '../../../common/thermal/utils/compound-data/compound-gas-constants';
 import { CompoundPropertyResolver } from '../../../common/thermal/utils/compound-properties/compound-property-resolver';
 import { GORENFLO_POOL } from '../constants/gorenflo-pool.constants';
@@ -29,7 +30,7 @@ type PoolPropKey = (typeof POOL_PROP_KEYS)[number];
 
 /**
  * Hybrid nucleate pool-boiling property resolver.
- * Overrides first; missing fields filled from water auto.
+ * Overrides first; missing fields filled from the catalogue liquid.
  * Saturation line: liquid at T_sat, vapour density at T_sat and P.
  */
 @Injectable()
@@ -51,15 +52,16 @@ export class PoolBoilingFilmService {
 
     const partial = this.seedFromOverrides(overrides);
     const water = this.isWater(dto);
-    if (water) {
-      this.fillWaterAuto(partial, T_sat_K, dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA);
+    const catalogueId = water ? LIQUID_FLUID.waterCompoundId : this.liquidId(dto);
+    if (catalogueId) {
+      this.fillAuto(catalogueId, partial, T_sat_K, dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA);
     }
 
     const missing = POOL_PROP_KEYS.filter((key) => !this.isPositiveFinite(partial[key]));
     if (missing.length > 0) {
       throw new BadRequestException(
         `Incomplete pool-boiling properties: missing ${missing.join(', ')}. `
-        + 'Supply them under poolBoiling{} or use water for auto-resolve.',
+        + 'Supply them under poolBoiling{} or use a catalogue liquid for auto-resolve.',
       );
     }
 
@@ -94,7 +96,7 @@ export class PoolBoilingFilmService {
       P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
       g_m_s2: g,
       Csf: overrides.Csf ?? POOL_BOILING.rohsenowCsf,
-      n: overrides.n ?? POOL_BOILING.rohsenowN,
+      n: overrides.n ?? (water ? POOL_BOILING.rohsenowN : POOL_BOILING.rohsenowOtherN),
       Rp_um: overrides.Rp_um ?? POOL_BOILING.roughnessDefault_um,
       copperCylinder: overrides.copperCylinder === true,
       alpha0_W_m2K: alpha0,
@@ -125,12 +127,13 @@ export class PoolBoilingFilmService {
     };
   }
 
-  private fillWaterAuto(
+  private fillAuto(
+    catalogueId: string,
     partial: Partial<Record<PoolPropKey, number>>,
     T_sat_K: number,
     P_Pa: number,
   ): void {
-    const { compound } = LiquidFluidResolve.compound(undefined, LIQUID_FLUID.waterCompoundId);
+    const { compound } = LiquidFluidResolve.compound(undefined, catalogueId);
     const T_props = this.liquidTemperature(compound, T_sat_K, P_Pa);
     const liquid = this.compoundFluidProps.resolve(compound, T_props, P_Pa, true);
     if (!this.isPositiveFinite(partial.rho_l) && this.isPositiveFinite(liquid.rho_kg_m3)) {
@@ -150,14 +153,13 @@ export class PoolBoilingFilmService {
       if (this.isPositiveFinite(sigma)) partial.sigma = sigma;
     }
     if (!this.isPositiveFinite(partial.rho_v)) {
-      const vapor = FLUID_REGISTRY.H2O;
-      if (vapor) partial.rho_v = GasDensity.forCompound(vapor, T_sat_K, P_Pa, DensityModel.Helmholtz);
+      partial.rho_v = this.vapourDensity(catalogueId, compound.Mr, T_sat_K, P_Pa);
     }
     if (!this.isPositiveFinite(partial.h_fg)) {
-      partial.h_fg = WaterEnthalpyVaporization.at(T_sat_K);
+      partial.h_fg = this.latentHeat(catalogueId, compound, T_sat_K);
     }
     if (!this.isPositiveFinite(partial.Pc_Pa) || !this.isPositiveFinite(partial.Mr_kg_mol)) {
-      const constants = CompoundGasConstants.forCompound(LIQUID_FLUID.waterCompoundId);
+      const constants = CompoundGasConstants.forCompound(catalogueId);
       if (!this.isPositiveFinite(partial.Pc_Pa) && constants.criticalPressure_Pa) {
         partial.Pc_Pa = constants.criticalPressure_Pa;
       }
@@ -165,6 +167,40 @@ export class PoolBoilingFilmService {
         partial.Mr_kg_mol = constants.molecularWeight_kg_mol;
       }
     }
+  }
+
+  private vapourDensity(
+    catalogueId: string, Mr: number, T_sat_K: number, P_Pa: number,
+  ): number | undefined {
+    if (catalogueId === LIQUID_FLUID.waterCompoundId) {
+      return FLUID_REGISTRY.H2O
+        ? GasDensity.forCompound(FLUID_REGISTRY.H2O, T_sat_K, P_Pa, DensityModel.Helmholtz)
+        : undefined;
+    }
+    try {
+      const gas = CompoundValueBuilder.fromId(catalogueId);
+      const rho = this.compoundFluidProps.resolve(gas, T_sat_K, P_Pa).rho_kg_m3;
+      if (this.isPositiveFinite(rho)) return rho;
+    } catch {
+      // Ideal-gas fallback when gas equations are missing.
+    }
+    return this.isPositiveFinite(Mr) ? GasDensity.ideal(Mr, T_sat_K, P_Pa) : undefined;
+  }
+
+  private latentHeat(
+    catalogueId: string,
+    compound: ReturnType<typeof LiquidFluidResolve.compound>['compound'],
+    T_sat_K: number,
+  ): number | undefined {
+    if (catalogueId === LIQUID_FLUID.waterCompoundId) return WaterEnthalpyVaporization.at(T_sat_K);
+    const molar = new CompoundPropertyResolver(compound).enthalpyVaporization(T_sat_K);
+    return this.isPositiveFinite(molar) && compound.Mr > 0 ? molar / compound.Mr : undefined;
+  }
+
+  private liquidId(dto: DimensionlessInputDto): string | undefined {
+    return dto.phase === FluidPhase.Liquid
+      ? KnownFluids.liquidCatalogueId(dto.fluid, dto.compoundId)
+      : undefined;
   }
 
   private liquidTemperature(

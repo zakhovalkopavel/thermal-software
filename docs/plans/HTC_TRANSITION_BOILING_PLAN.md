@@ -1,6 +1,6 @@
 # Plan: transition-boiling HTC from the source recommendations
 
-Status: 🔵 planned · Uses the boiling OCR reports in
+Status: 🔵 planned · **§11 replaces parts of §4, approved 30 December 2026**; build order in [`HTC_BOILING_CURVE_BUILD_PLAN.md`](HTC_BOILING_CURVE_BUILD_PLAN.md) · Uses the boiling OCR reports in
 `tmp/reports/htc/boiling-triage-2026/` and the Kalinin 1987 page images.
 Leidenfrost stays [`HTC_LEIDENFROST_DATA_PLAN.md`](HTC_LEIDENFROST_DATA_PLAN.md).
 The live hint windows stay [`HTC_SECTION.md`](HTC_SECTION.md).
@@ -234,3 +234,74 @@ Same change as the code:
 | T6 | Docs and status files | Docker tests and typecheck pass |
 
 T3 can start after T1. T4 does not start before T1 and T2.
+
+## 11. Revision after the comparison with measurements
+
+Date: 30 December 2026. Approved the same day. Where a row below differs from §4, it replaces that
+row. Evidence: [`HTC_TRANSITION_BOILING_APPROACH.md`](HTC_TRANSITION_BOILING_APPROACH.md)
+and live calls of `POST /thermodynamics/leidenfrost` on the measured cases.
+
+### 11.1 What the live gate returns
+
+Superheat of the minimum above \(T_{\mathrm{sat}}\), K. Carbajo in the gate uses \(\gamma = 1\).
+
+| Case | Measured | Gate now | Method | Better candidate |
+|---|---|---|---|---|
+| Water, copper, saturated | 76–97 | 246 | Henry | Baumeister–Simon 85; Carbajo 63 |
+| Water, copper, bath 0.1 K colder | — | 64 | Carbajo | The gate jumps by 180 K at saturation |
+| Water, AISI 304, 20 °C | curve still falls at 687–783 | 429 | Henry | Carbajo 632; 673 with \(\gamma = 7.34\) |
+| Water, AISI 316 cylinder, saturated | 274 | 425 | Peterson–Bajorek | \(\Delta T_K\) 276 |
+| Water, AISI 316 cylinder, 5–31 K cold | 381–500 | 434–478 | Peterson–Bajorek | None better |
+| Acetone, copper, saturated | 82–84, Teflon 136 | 139 | Berenson | Baumeister–Simon 85 |
+| Benzene, Teflon-coated copper | 101 | 137 | Berenson | Baumeister–Simon 102 |
+| R114, nickel, 3 bar | 84 | 165 | Berenson | Carbajo general 103 |
+| R12, nickel, 7 bar | 84 | 266 | Berenson | Carbajo general 124 |
+| Nitrogen, copper | 31 | 22 | Kalinin 1975 | Baumeister–Simon 30 |
+
+R113 and n-pentane returned no value in this test because the wrong catalogue ids were used. The ids
+`1,1,2-trichlorotrifluoroethane` and `Pentane` resolve every property.
+
+Typical error of \(\Delta T_2\) over the stored minima of organic liquids:
+
+| Set | Points | Baumeister–Simon | Carbajo general |
+|---|---|---|---|
+| \(p/p_c \le 0.16\) | 21 | ×1.24 | ×1.42 |
+| \(p/p_c > 0.16\), nickel tube | 8 | fails, below saturation | ×1.37 |
+
+### 11.2 Leidenfrost gate
+
+| # | Change | Reason |
+|---|---|---|
+| G1 | Water on copper: the Carbajo row starts at saturation, not above it | Removes the 180 K jump and the Henry value |
+| G2 | Water on stainless and carbon steel: larger of Carbajo and Kalinin (62). Above the printed 50 K subcooling, keep that value and warn instead of moving to Henry | Henry gives 429 K while the measured curves still fall beyond 687 K |
+| G3 | \(\gamma\) comes from Carbajo Table 6 for the surfaces he cites. Other surfaces keep 1 with a warning | The present default is 1 for every wall |
+| G4 | Keep Peterson–Bajorek for water on vertical cylinders. Warn near saturation | Best on subcooled 316, ×1.18 over all seven points; it was fitted on these data |
+| G5 | Other pure liquids at \(p/p_c \le 0.16\): Baumeister–Simon before Henry and Berenson | Berenson is 1.4–2.0 times too high at 1–3 bar |
+| G6 | Other pure liquids above that ratio, or an alloy without atomic weight: Carbajo general form, with a warning | Baumeister–Simon falls below saturation |
+| G7 | Cryogens keep Kalinin 1975 | Only one usable copper minimum is stored |
+
+### 11.3 Nucleate boiling, transition and film
+
+| # | Change | Reason |
+|---|---|---|
+| N1 | Fill boiling properties for every catalogue liquid that has them. Now only water is automatic | Without this the other changes do nothing for other liquids |
+| N2 | Point 1 of a steel wall uses \(0.6\,\Delta T_K\), not the Rohsenow CHF wall | Rohsenow puts it at 20 K for every wall; the approach gives 165 K for 316 |
+| N3 | Water on copper keeps Rohsenow. Other liquids on smooth walls use the two-point curve | Mirror copper HTC within ×1.2–1.6 |
+| N4 | A caller value of \(\Delta T_1\) or \(C_{sf}\) overrides N2 and N3. Rough walls warn when it is missing | Rough copper is ×3.0–5.4 |
+| T1 | Transition uses the log–log cubic of the approach. Kalinin (57)–(59) becomes a check | It is the curve compared with measured HTC. (57)–(59) has not been compared yet |
+| F1 | Film boiling at and beyond point 2 uses Dhir–Purohit (35) for a subcooled bath and for the boiling curve. Bromley, Berenson and Isachenko stay selectable | (35) adds bath convection. In a saturated bath Berenson is equally good on plates |
+
+Salt solutions, oils and polymers stay refused.
+
+### 11.4 Order of work
+
+| Step | Content | Done when |
+|---|---|---|
+| R1 | Gate changes G1–G7 | Each case in 11.1 is a regression test |
+| R2 | Properties of other liquids, N1 | Acetone, benzene, n-pentane, R113, R114 and R12 resolve or name the missing property |
+| R3 | Point 1, point 2 and the curve as one injectable service, N2–N4, T1, F1 | Curve meets both points with zero slope; approach table values are reproduced |
+| R4 | Hint names transition; Calculate returns its HTC | Water past CHF has a test; salt still refuses |
+| R5 | §8 docs, status files, HTC plot in the form | Docker tests and typecheck pass |
+
+R1 changes values that users see now. It ships first and alone, so a change in results can be
+traced to the gate.

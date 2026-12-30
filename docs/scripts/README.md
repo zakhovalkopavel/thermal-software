@@ -97,6 +97,11 @@ Literature working copies, OCR dumps, and filename rules:
 - CLI: `python -m htc_figure_reads`
 - Output: working files in `tmp/reports/python/htc/figure-pipeline/`; never `shared/processed/heat-transfer/`
 
+### [HTC_DATA.md](HTC_DATA.md)
+**Measured boiling data grouped by liquid**
+- `make htc-data-build` / `make htc-data-check`; map in `shared/sources/htc-data-map.json`
+- Output: `shared/processed/htc-data/`
+
 ---
 
 ## 🔬 Yaws 1999 Handbook

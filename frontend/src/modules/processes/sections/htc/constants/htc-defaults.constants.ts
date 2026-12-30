@@ -1,6 +1,7 @@
 import type { BodyGeometryDraft } from '../types/body-geometry-draft.type';
 import type { HtcDraft } from '../types/htc-draft.type';
 import type { VelocitySweepDraft } from '../types/velocity-sweep-draft.type';
+import { HTC_KOBASKO } from './htc-kobasko.constants';
 import { HTC_PARTICLE_MATERIALS } from './htc-particle-materials.constants';
 import { HTC_UI } from './htc-ui.constants';
 
@@ -69,9 +70,9 @@ const DRAFT: HtcDraft = {
   surfaceMaterial: 'aisi_304',
   surfaceMaterialKind: 'metal',
   emissivity: null,
-  surfaceFactorGamma: HTC_UI.carbajoSmoothGamma,
-  T_initial_K: null,
-  partRadius_m: null,
+  surfaceFactorGamma: null,
+  T_initial_K: HTC_KOBASKO.defaultInitialTemperature_K,
+  partRadius_m: HTC_KOBASKO.defaultPartRadius_m,
   enclosureGeometry: 'cylinder',
   enclosureDims: { a: 0.05, b: 0.2, c: null },
   enclosureVolume_m3: null,

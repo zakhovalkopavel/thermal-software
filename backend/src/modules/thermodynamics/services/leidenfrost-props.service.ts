@@ -8,8 +8,10 @@ import {
 } from '../../../common/thermal/utils/compound-data';
 import { CompoundPropertyResolver } from '../../../common/thermal/utils/compound-properties/compound-property-resolver';
 import { MetalThermalService } from '../../metals/services/metal-thermal.service';
+import { CopperAlloyThermal } from '../../metals/utils/copper-alloy-thermal';
 import { MetalDataset } from '../../metals/utils/metal-dataset';
 import { MetalSeriesPoints } from '../../metals/utils/metal-series-points';
+import { SteelDiffusivityEligibility } from '../../metals/utils/steel-diffusivity-eligibility';
 import { LEIDENFROST } from '../constants/leidenfrost.constants';
 import { LeidenfrostRequest } from '../types/leidenfrost-request.type';
 import { LeidenfrostLiquidProps } from '../types/leidenfrost-liquid-props.type';
@@ -89,7 +91,8 @@ export class LeidenfrostPropsService {
     if (!request.wallCompoundId) return undefined;
     const T_K = request.T_surface_K ?? STANDARD_CONDITIONS.TEMPERATURE_K;
     return this.solidWall(request.wallCompoundId, T_K, atomicWeight)
-      ?? this.metalWall(request.wallCompoundId, T_K, atomicWeight);
+      ?? this.metalWall(request.wallCompoundId, T_K, atomicWeight)
+      ?? this.copperAlloyWall(request.wallCompoundId, T_K, atomicWeight);
   }
 
   private latentHeat(
@@ -156,8 +159,29 @@ export class LeidenfrostPropsService {
   ): LeidenfrostWallProps | undefined {
     const tableId = LEIDENFROST.metalTableIds[materialId] ?? materialId;
     const lambda = this.metalLambda(materialId, tableId, T_K);
-    const rho = this.metalTable(tableId, LEIDENFROST.metalDensityProp, T_K);
+    const rho = this.metalTable(tableId, LEIDENFROST.metalDensityProp, T_K)
+      ?? SteelDiffusivityEligibility.standardDensity_kgm3(MetalDataset.loadAlloy(tableId)?.family);
     const cp = this.metalTable(tableId, LEIDENFROST.metalSpecificHeatProp, T_K);
+    if (!LeidenfrostPropsService.positive(lambda) || !LeidenfrostPropsService.positive(rho)
+      || !LeidenfrostPropsService.positive(cp)) {
+      return undefined;
+    }
+    return {
+      lambda_W_mK: lambda!,
+      rho_kg_m3: rho!,
+      cp_J_kgK: cp!,
+      ...(atomicWeight !== undefined ? { atomicWeight } : {}),
+    };
+  }
+
+  private copperAlloyWall(
+    materialId: string,
+    T_K: number,
+    atomicWeight: number | undefined,
+  ): LeidenfrostWallProps | undefined {
+    const lambda = CopperAlloyThermal.lambda(materialId, T_K);
+    const rho = CopperAlloyThermal.density(materialId);
+    const cp = CopperAlloyThermal.specificHeat(materialId, T_K);
     if (!LeidenfrostPropsService.positive(lambda) || !LeidenfrostPropsService.positive(rho)
       || !LeidenfrostPropsService.positive(cp)) {
       return undefined;
@@ -174,25 +198,22 @@ export class LeidenfrostPropsService {
     try {
       return this.metals.lambda(materialId, T_K);
     } catch {
-      if (tableId === materialId) return undefined;
-      try {
-        return this.metals.lambda(tableId, T_K);
-      } catch {
-        return undefined;
-      }
+      return this.metalTable(tableId, LEIDENFROST.metalConductivityProp, T_K);
     }
   }
 
   private metalTable(
     materialId: string,
-    prop: typeof LEIDENFROST.metalDensityProp | typeof LEIDENFROST.metalSpecificHeatProp,
+    prop: typeof LEIDENFROST.metalDensityProp | typeof LEIDENFROST.metalSpecificHeatProp
+      | typeof LEIDENFROST.metalConductivityProp,
     T_K: number,
   ): number | undefined {
-    const read = (temperature_K: number) => (
-      prop === LEIDENFROST.metalDensityProp
-        ? this.metals.density(materialId, temperature_K)
-        : this.metals.specificHeat(materialId, temperature_K)
-    );
+    const read = (temperature_K: number) => {
+      if (prop === LEIDENFROST.metalDensityProp) return this.metals.density(materialId, temperature_K);
+      return prop === LEIDENFROST.metalSpecificHeatProp
+        ? this.metals.specificHeat(materialId, temperature_K)
+        : this.metals.lambda(materialId, temperature_K);
+    };
     try {
       return read(T_K);
     } catch {

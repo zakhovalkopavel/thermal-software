@@ -98,7 +98,7 @@ and returns the rich pack with `allCorrelations`. The UI pack stays
 `allCorrelations`). That pack also returns `transferSide`, an advisory
 `regimeHint` (including \(T_\mathrm{sat}\), Kobasko \(T_\mathrm{II}\) and
 \(T_\mathrm{I}\), CHF wall temperature, Leidenfrost, \(q_\mathrm{crit}\) and
-\(q_\mathrm{min}\)), ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
+\(q_\mathrm{min}\), and the method of each of those four), ranked `correlations[]`, and, for a radiating gas, `h_conv_W_m2K`,
 `h_rad_W_m2K`, combined `h_W_m2K`, shares, and `meanBeamLength_m`, or
 `radiationSkippedReason`.
 
@@ -206,13 +206,33 @@ and Berenson \(q_\min\). The subcooled to saturated ratio is limited to 2.5, exc
 which returns a `warning` above 72 K subcooling. A subcooled plate, or a cylinder outside 1.22–2.67 mm
 in diameter, also returns a `warning`. `regimeHint.notes` repeats them above the boiling point. See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
 
+### Boiling curve
+
+`POST /thermodynamics/boiling-curve` takes the Leidenfrost inputs plus optional `bathSubcooling_K`
+(replaces `T_fluid_K`), `diameter_m`,
+`peakSuperheat_K`, `rohsenowCsf`, `wallRough`, `T_wall_max_K` and `pointCount`. It returns `onset`
+(start of boiling; absent when it is saturation), `peak`, `minimum`, `points` (`T_wall_K`, `q_W_m2`, `h_W_m2K`, `regime`: `convection`, `nucleate`, `transition` or `film`) and `warnings`, or `reason` and no
+points. `peak` and `minimum` name the superheat method and the flux method. The peak-flux method is
+`lienhard-dhir`, or `kalinin-1987-flux` for a vertical copper plate in boiling water. See [`HTC_07_BOILING_CURVE.md`](../algorithms/heat-transfer-coefficient/HTC_07_BOILING_CURVE.md).
+`regimeHint.regime` can be `transition`, and `regimeHint.boilingCurve` holds the curve state at the wall.
+The HTC over T chart opens on the form `T_fluid_K` and `P_Pa` and recalculates when either value changes.
+A measured test from the Conditions list uses that test's pressure and bath until the form temperature or
+pressure changes.
+
+### Measured data
+
+`GET /thermodynamics/htc-data` lists the liquids with measured heat-transfer data: names, sets per kind and
+point count. `GET /thermodynamics/htc-data/:compoundId` returns the sets of one liquid, or 404. Fields:
+[`HTC_DATA.md`](../scripts/HTC_DATA.md).
+
 ### Leidenfrost
 
 `POST /thermodynamics/leidenfrost` returns the gate temperature, model and
 warnings. Omit `method` to use the gate in
 [`HTC_01_LEIDENFROST_GATE.md`](../algorithms/heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md).
 Set `method` to force one model: `berenson`, `henry`, `iloeje`,
-`groeneveld-stewart`, `peterson-bajorek`, `carbajo`, `kalinin-1975`,
+`groeneveld-stewart`, `peterson-bajorek`, `carbajo`, `carbajo-general`,
+`kalinin-1975`, `kalinin-1987`,
 `baumeister-simon`, `ahmad-2024`, `spiegler`, `lienhard-1976`, `dhir`,
 `de-salve-panella`, `water-droplet` or `measured-curve`. A forced method
 outside its printed boundary still returns a value and warns. A missing input
@@ -221,7 +241,10 @@ returns no temperature.
 The HTC calculator reports an advisory regime hint from medium, surface
 temperature, CHF and Leidenfrost. Leidenfrost comes from the same gate.
 Optional `surface` fields supply the cooling curve, contact, liquid kind,
-wall inputs, and optional `leidenfrostMethod`. The calculator defaults Carbajo \(\gamma\) to 1. The user applies a regime; the
+wall inputs, and optional `leidenfrostMethod`. `surfaceMaterial` is one of the
+21 HTC form walls: a measured liquid wall, mild steel, aluminum, phosphor gear
+bronze, chamotte, mullite, silica, corundum or silicon carbide. When Carbajo \(\gamma\) is omitted the gate takes it
+from Carbajo Table 6 for the wall metal. `contactAngle_deg` has a default for water only. The user applies a regime; the
 calculator does not change geometry by itself. CHF remains a separate tab.
 Solution `/htc` offers convection and nucleate only and returns the same hint.
 

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type Highcharts from 'highcharts';
 import { buildAxisOptions } from '@/shared/ui/charts/mappers/build-axis-options';
 import { chartFormat } from '@/shared/ui/charts/mappers/chart.format';
+import { withLinearAxisPad } from '@/shared/ui/charts/mappers/with-linear-axis-pad.mapper';
 import { CHART_THEME } from '@/shared/ui/charts/config/chart.theme';
 import { ChartCard } from './ChartCard';
 import type { ChartTableData } from '@/shared/ui/charts/types/chart-table-data.type';
@@ -19,7 +20,7 @@ export function ScatterChart(props: ScatterChartProps) {
     const chartOptions: Highcharts.Options = {
       chart: { type: seriesType },
       xAxis: { ...buildAxisOptions(xAxis), gridLineWidth: 1 },
-      yAxis: buildAxisOptions(yAxis),
+      yAxis: buildAxisOptions(withLinearAxisPad(yAxis, series.flatMap((item) => item.data.map((point) => point.y)))),
       legend: { enabled: series.length > 1 },
       tooltip: {
         useHTML: true,

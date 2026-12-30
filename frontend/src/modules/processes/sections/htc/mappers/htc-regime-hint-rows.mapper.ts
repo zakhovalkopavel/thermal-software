@@ -4,8 +4,9 @@ import type { HtcRegimeHintRow } from '../types/htc-regime-hint-row.type';
 import type { HtcTemperatureUnit } from '../types/htc-temperature-unit.type';
 import type { RegimeHint } from '../types/regime-hint.type';
 import { formatHtcTemperature } from './format-htc-temperature.mapper';
+import { htcMethodLabel } from './htc-method-label.mapper';
 
-/** Rows of the results hint table: probable regime, Tsat, Leidenfrost, notes, windows, CHF and MHF. */
+/** Rows of the results hint table: probable regime, Tsat, Leidenfrost, notes, self-regulated limits, windows, CHF and MHF. */
 export function htcRegimeHintRows(
   hint: RegimeHint,
   unit: HtcTemperatureUnit,
@@ -15,8 +16,16 @@ export function htcRegimeHintRows(
   const Tsat = hint.boilingTemperature_K;
   const Tcrit = hint.criticalTemperature_K;
   const Tleid = hint.leidenfrostTemperature_K;
-  const Tmin = hint.nucleateMinimumTemperature_K ?? Tsat;
-  const Tmax = hint.nucleateMaximumTemperature_K ?? Tcrit;
+  const floor = hint.nucleateMinimumTemperature_K ?? Tsat;
+  const ceiling = hint.nucleateMaximumTemperature_K ?? Tcrit;
+  const developed = floor !== undefined && ceiling !== undefined
+    ? orderedWindow(floor, ceiling)
+    : undefined;
+  const selfRegulated = hint.nucleateMaximumTemperature_K !== undefined && floor !== undefined
+    ? orderedWindow(floor, hint.nucleateMaximumTemperature_K)
+    : undefined;
+  const Tmin = floor;
+  const Tmax = developed?.upper;
   const activeKey =
     hint.regime && hint.regime in HTC_REGIME_RANGE.regimeWindowKey
       ? HTC_REGIME_RANGE.regimeWindowKey[hint.regime as keyof typeof HTC_REGIME_RANGE.regimeWindowKey]
@@ -38,8 +47,15 @@ export function htcRegimeHintRows(
   if (Tleid !== undefined) {
     rows.push({
       key: 'leidenfrost',
-      label: HTC_REGIME_RANGE.leidenfrost,
-      value: formatHtcTemperature(Tleid, unit),
+      label: HTC_REGIME_RANGE.minimumWall,
+      value: withMethod(formatHtcTemperature(Tleid, unit), hint.leidenfrostMethod),
+    });
+  }
+  if (Tcrit !== undefined) {
+    rows.push({
+      key: 'peakWall',
+      label: HTC_REGIME_RANGE.peakWall,
+      value: withMethod(formatHtcTemperature(Tcrit, unit), hint.criticalMethod),
     });
   }
   if (hint.missingBoundaries.length > 0) {
@@ -78,11 +94,19 @@ export function htcRegimeHintRows(
       emphasis: activeKey === 'convection',
     });
   }
-  if (Tmin !== undefined && Tmax !== undefined) {
+  if (selfRegulated !== undefined) {
+    rows.push({
+      key: 'selfRegulated',
+      label: HTC_REGIME_RANGE.selfRegulatedNucleate,
+      value: `${formatHtcTemperature(selfRegulated.lower, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(selfRegulated.upper, unit)}`,
+      emphasis: activeKey === 'nucleate',
+    });
+  }
+  if (developed !== undefined) {
     rows.push({
       key: 'nucleate',
       label: HTC_REGIME_RANGE.developedNucleate,
-      value: `${formatHtcTemperature(Tmin, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tmax, unit)}`,
+      value: `${formatHtcTemperature(developed.lower, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(developed.upper, unit)}`,
       emphasis: activeKey === 'nucleate',
     });
   }
@@ -91,6 +115,7 @@ export function htcRegimeHintRows(
       key: 'transition',
       label: HTC_REGIME_RANGE.transition,
       value: `${formatHtcTemperature(Tmax, unit)}${HTC_REGIME_RANGE.windowJoin}${formatHtcTemperature(Tleid, unit)}`,
+      emphasis: activeKey === 'transition',
     });
   }
   if (Tleid !== undefined) {
@@ -101,19 +126,37 @@ export function htcRegimeHintRows(
       emphasis: activeKey === 'film',
     });
   }
+  if (hint.boilingCurve) {
+    rows.push({
+      key: 'curve',
+      label: HTC_REGIME_RANGE.curveCoefficient,
+      value: `${formatValue(hint.boilingCurve.h_W_m2K)} ${HTC_REGIME_RANGE.coefficientUnit}`,
+    });
+  }
   if (hint.q_crit_W_m2 !== undefined) {
     rows.push({
       key: 'qCrit',
       label: HTC_REGIME_RANGE.criticalHeatFlux,
-      value: `${formatValue(hint.q_crit_W_m2)} ${HTC_REGIME_RANGE.fluxUnit}`,
+      value: withMethod(`${formatValue(hint.q_crit_W_m2)} ${HTC_REGIME_RANGE.fluxUnit}`, hint.q_crit_method),
     });
   }
   if (hint.q_min_W_m2 !== undefined) {
     rows.push({
       key: 'qMin',
       label: HTC_REGIME_RANGE.minimumHeatFlux,
-      value: `${formatValue(hint.q_min_W_m2)} ${HTC_REGIME_RANGE.fluxUnit}`,
+      value: withMethod(`${formatValue(hint.q_min_W_m2)} ${HTC_REGIME_RANGE.fluxUnit}`, hint.q_min_method),
     });
   }
   return rows;
+}
+
+function withMethod(value: string, method: string | undefined): string {
+  const label = htcMethodLabel(method);
+  return label ? `${value} (${label})` : value;
+}
+
+function orderedWindow(first_K: number, second_K: number): { lower: number; upper: number } {
+  return first_K <= second_K
+    ? { lower: first_K, upper: second_K }
+    : { lower: second_K, upper: first_K };
 }

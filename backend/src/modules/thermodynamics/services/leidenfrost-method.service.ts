@@ -9,6 +9,7 @@ import { LeidenfrostBoundary } from '../utils/leidenfrost-boundary';
 import { LeidenfrostIdentity } from '../utils/leidenfrost-identity';
 import { AhmadMinimumFilmService } from './ahmad-minimum-film.service';
 import { LeidenfrostClassicalService } from './leidenfrost-classical.service';
+import { LeidenfrostImmersionService } from './leidenfrost-immersion.service';
 import { LeidenfrostPropsService } from './leidenfrost-props.service';
 import { MinimumFilmCheckService } from './minimum-film-check.service';
 
@@ -20,6 +21,7 @@ export class LeidenfrostMethodService {
     private readonly checks: MinimumFilmCheckService,
     private readonly classical: LeidenfrostClassicalService,
     private readonly ahmad: AhmadMinimumFilmService,
+    private readonly immersion: LeidenfrostImmersionService,
   ) {}
 
   evaluate(request: LeidenfrostRequest, model: LeidenfrostModel, forced = false): LeidenfrostResult {
@@ -33,7 +35,13 @@ export class LeidenfrostMethodService {
       case LeidenfrostModel.Kalinin:
         return this.classical.kalinin(request, warnings);
       case LeidenfrostModel.Carbajo:
-        return this.classical.carbajo(request, warnings);
+        return !forced && LeidenfrostIdentity.isSteel(request)
+          ? this.immersion.waterSteel(request, warnings)
+          : this.classical.carbajo(request, warnings);
+      case LeidenfrostModel.CarbajoGeneral:
+        return this.immersion.carbajoGeneral(request, warnings);
+      case LeidenfrostModel.KalininWetting:
+        return this.immersion.kalininWetting(request, warnings);
       case LeidenfrostModel.BaumeisterSimon:
         return this.classical.baumeister(request, warnings);
       case LeidenfrostModel.DeSalvePanella:
@@ -55,10 +63,21 @@ export class LeidenfrostMethodService {
       case LeidenfrostModel.GroeneveldStewart:
         return this.fromCheck(this.checks.evaluate(request).groeneveldStewart, model, warnings);
       case LeidenfrostModel.PetersonBajorek:
-        return this.fromCheck(this.checks.evaluate(request).petersonBajorek, model, warnings);
+        return this.peterson(request, warnings);
       default:
         return { warnings, reason: LEIDENFROST.missingLiquidProps };
     }
+  }
+
+  private peterson(request: LeidenfrostRequest, warnings: string[]): LeidenfrostResult {
+    const T_sat_K = request.T_sat_K ?? this.props.liquid(request)?.T_sat_K;
+    if (T_sat_K !== undefined
+      && LeidenfrostBoundary.subcoolingK(request, T_sat_K) < LEIDENFROST.petersonSaturationBand_K) {
+      warnings.push(LEIDENFROST.petersonNearSaturation);
+    }
+    return this.fromCheck(
+      this.checks.evaluate(request).petersonBajorek, LeidenfrostModel.PetersonBajorek, warnings,
+    );
   }
 
   private fromCheck(

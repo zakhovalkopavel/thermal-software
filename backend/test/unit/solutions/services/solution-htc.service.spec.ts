@@ -27,6 +27,7 @@ import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/s
 import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { GasPropertiesService } from '../../../../src/modules/thermodynamics/services/gas-properties.service';
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
+import { boilingCurve } from '../../thermodynamics/boiling-curve.factory';
 import { leidenfrostGate } from '../../thermodynamics/leidenfrost-gate.factory';
 import { KobaskoNucleateWindowService } from '../../../../src/modules/thermodynamics/services/kobasko-nucleate-window.service';
 import { LeidenfrostPropsService } from '../../../../src/modules/thermodynamics/services/leidenfrost-props.service';
@@ -69,13 +70,21 @@ function buildHtc(): SolutionHtcService {
       poolProps,
       poolFilm,
     ),
-    new SolutionNucleateWindowService(sle, poolProps, poolFilm, chf),
+    new SolutionNucleateWindowService(
+      sle,
+      poolProps,
+      poolFilm,
+      chf,
+      window,
+      new LeidenfrostPropsService(fluid, new MetalThermalService()),
+    ),
     new DimensionlessNumbersService(),
     new HtcRegimeHintService(
       chf,
       new PoolBoilingRangeService(chf, poolFilm),
       leidenfrostGate(),
       window,
+      boilingCurve(),
     ),
     new HtcCorrelationRankService(),
   );
@@ -194,17 +203,24 @@ describe('SolutionHtcService', () => {
       result.regimeHint.boilingTemperature_K!,
     );
     expect(result.regimeHint.q_crit_W_m2).toBeGreaterThan(0);
-    expect(result.regimeHint.regime).toBe('nucleate');
+    expect(result.regimeHint.criticalTemperature_K).toBeGreaterThan(
+      result.regimeHint.boilingTemperature_K!,
+    );
   });
 
-  it('lists the Auto Rohsenow CHF wall as the 10% NaCl developed-nucleate ceiling', () => {
+  it('lists Kobasko T_I as the 10% NaCl self-regulated ceiling', () => {
     const result = buildHtc().evaluate({ ...BASE, T_surface_K: 385 });
     expect(result.primary.nucleate?.correlation).toBe('rohsenow');
     expect(result.primary.nucleate?.alpha_W_m2K).toBeGreaterThan(0);
-    expect(result.regimeHint.nucleateMaximumTemperature_K).toBe(
+    expect(result.regimeHint.nucleateMaximumTemperature_K).toBeGreaterThan(
+      result.regimeHint.boilingTemperature_K!,
+    );
+    expect(result.regimeHint.nucleateMaximumTemperature_K).not.toBe(
       result.regimeHint.criticalTemperature_K,
     );
-    expect(result.regimeHint.nucleateMaximumTemperature_K).toBeGreaterThan(385);
+    expect(result.regimeHint.criticalTemperature_K).toBeGreaterThan(
+      result.regimeHint.boilingTemperature_K!,
+    );
   });
 
   it('recovers Tolubinsky nucleate α for the printed 25% NaCl row', () => {

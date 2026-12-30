@@ -1,6 +1,5 @@
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
-import { LEIDENFROST } from '../constants/leidenfrost.constants';
 import { LeidenfrostContact } from '../enums/leidenfrost-contact.enum';
 import { LeidenfrostRequest } from '../types/leidenfrost-request.type';
 import { HtcBoilingTemperature } from './htc-boiling-temperature';
@@ -30,7 +29,8 @@ export class LeidenfrostRequestFromDto {
       wallRho_kg_m3: dto.poolBoiling?.wallRho_kg_m3,
       wallCp_J_kgK: dto.poolBoiling?.wallCp_J_kgK,
       wallCoated: surface?.wallCoated,
-      surfaceFactorGamma: surface?.surfaceFactorGamma ?? LEIDENFROST.carbajoSmoothGamma,
+      surfaceFactorGamma: surface?.surfaceFactorGamma,
+      contactAngle_deg: surface?.contactAngle_deg,
       T_surface_K: dto.T_surface_K,
       quality: surface?.quality,
       surfaceRoughness_um: surface?.surfaceRoughness_um,

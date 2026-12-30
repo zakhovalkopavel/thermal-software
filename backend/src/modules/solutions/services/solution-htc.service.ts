@@ -62,16 +62,7 @@ export class SolutionHtcService {
       convection.h_W_m2K,
       query.g_m_s2,
     );
-    const window = this.nucleateWindow.evaluate(
-      query.solute,
-      query.massFraction,
-      query.temperatureK,
-      query.pressurePa,
-      query.T_surface_K,
-      query.geometry,
-      query.dimensions.a,
-      query.g_m_s2,
-    );
+    const window = this.nucleateWindow.evaluate(query);
     return {
       primary,
       comparison: query.comparison

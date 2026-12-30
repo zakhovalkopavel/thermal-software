@@ -31,16 +31,18 @@ figures already opened. Confirm every other printed page on the image.
 | 59 | 150 | `page-p150-300dpi.png` | same series vs pressure; \(\Delta T_{нед}=20\) K | shared |
 | 63 | 157 | `page-p157-300dpi.png` | alcohol HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–8 stored; calculated line (V.24) and \(\pm 25\%\) unread | shared |
 | 64 | 158 | `page-p158-300dpi.png` | refrigerant HTC in generalized coordinates; \(Nu Pr^{-0.2}\) vs \(K=q/r\rho_n w''\); markers 1–6 stored; calculated line (V.24) and \(\pm 25\%\) unread | shared |
-| 65 | 159 | `page-p159-300dpi.png` | heavy hydrocarbon HTC, generalized | caption |
-| 66 | 160 | `page-p160-300dpi.png` | light hydrocarbon HTC, generalized | caption |
-| 67 | 161 | `page-p161-300dpi.png` | water HTC, generalized; saturated and subcooled | caption |
-| 68 | 162 | `page-p162-300dpi.png` | nitrogen \(\alpha\) vs \(q\), four heater metals | caption |
-| 69 | 163 | `page-p163-300dpi.png` | nitrogen HTC, generalized | caption |
-| 60–62 | 152–154 | matching `page-pNNN` | \(w''\) vs \(\Pi\); needed only if \(\alpha\) is recovered from \(w''\) | caption |
+| 65 | 159 | `page-p159-300dpi.png` | benzene, propane and carbon tetrachloride HTC, generalized | shared |
+| 66 | 160 | `page-p160-300dpi.png` | methane, ethane and ethylene HTC, generalized | shared |
+| 67 | 161 | `page-p161-300dpi.png` | water HTC, generalized; saturated and subcooled | shared |
+| 68 | 162 | `page-p162-300dpi.png` | nitrogen \(\alpha\) vs \(q\), four heater metals; \(p=0.1\) MPa | shared |
+| 69 | 163 | `page-p163-300dpi.png` | nitrogen HTC, generalized; tests of Fig. 68 | shared |
+| 60, 61 | 152, 153 | matching `page-pNNN` | bubble growth speed \(w''\), mm/s, vs \(\Pi=p_{кр}/p\); not HTC | shared |
+| 62 | 154 | `page-p154-300dpi.png` | \(w''\) vs \(\Pi\) | caption |
 
-Figs. 56, 57, 58, 59, 63, and 64 dataset:
+Figs. 56–61 and 63–69 dataset:
 `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json`.
-Fig. 57 stores 49 markers. Fig. 63 stores 146 experimental markers in eight
+The Fig. 68 flux axis runs from \(4\cdot 10^3\) to \(10^5\) W/m²; the first read was ten times too high
+and was corrected on 30 December 2026. Fig. 57 stores 49 markers. Fig. 63 stores 146 experimental markers in eight
 series. Fig. 64 stores 112 experimental markers in six series. Legend marks
 are omitted. The Fig. 63 and Fig. 64 calculated lines and \(\pm 25\%\) dashes
 stay unread. The Fig. 57 caption sits under Fig. 56.
@@ -55,7 +57,7 @@ OCR folder `kutateladze-1979`. Crop notes for the calibrated rows are in the pla
 |---|---|---|---|---|
 | 21.1 | 281 | `page-p282-300dpi.png` | water, large volume: markers of \(\alpha\cdot 10^{-3}\) vs \(q\cdot 10^{-5}\) and vs \(\Delta T\) | opened |
 | 21.2 | 282 | `page-p283-300dpi.png` | convection to film boiling, benzene; check whether axes are numeric | caption |
-| 21.10 | 290 | `page-p291-300dpi.png` | water, atmospheric, \(\alpha\) vs \(q\), seven heaters | calibrated |
+| 21.10 | 290 | `page-p291-300dpi.png` | water, atmospheric, \(\alpha\) vs \(q\), seven heaters | shared |
 | 21.11 | 291 | `page-p292-300dpi.png` | water, \(p=98\cdot 10^3\) Pa, \(\alpha\) vs \(q\), heater duration I–IV | calibrated |
 | 21.12 | 292 | `page-p293-300dpi.png` | \((\alpha/q^{0.7})_p/(\alpha/q^{0.7})_{p*}\) vs \(p/p_{кр}\) | caption |
 | 21.13 | 292 | `page-p293-300dpi.png` | water boiling line and nitrogen barbotage \(\alpha\) vs speed | caption |
@@ -84,10 +86,9 @@ Skip unless a later pass needs the drawing: Figs. 21.3, 21.8, 22.7, 22.11,
 22.23 are not \(q\) or \(\alpha\) plots of the boiling HTC; open one only if
 its page image shows those axes.
 
-Fig. 21.10 automatic marks missed squares, plus signs, and open circles, and
-marked empty grid. Fig. 21.11 Hough marks included a false point on the
+Fig. 21.10 is confirmed: 63 marks in seven series, stored in SI units. Fig. 21.11 Hough marks included a false point on the
 bottom axis and missed edge circles. Fig. 22.1 missed the leftmost and
-several plateau circles. None of those lists is stored.
+several plateau circles. Neither list is stored.
 
 Fig. 21.11 series, from the caption: I freshly polished tube; II prolonged
 boiling; III technically clean tube; IV the same tube after several days.
@@ -161,6 +162,7 @@ Confirmed on the Figures screen. Each row is stored in
 | `kalinin1987` | 47e, 47f | 317 | \(q(\Delta T)\), water and Freon-113 | 67 | shared |
 | `zakharchenko2014` | 1.3 | 27 | \(\alpha(T_w)\), oxidized and clean steel, 20 °C water | 21 | shared |
 | `zakharchenko2014` | 2.18–2.20 | 70, 71 | \(T_w(t)\), rail joint bars under water jets | 452 | shared |
+| `elkassabgiLienhard1988` | 3–6 | 481 | peak flux ratio vs subcooling; isopropanol, methanol, R113, acetone | 279 | draft marks on the Figures screen |
 
 Bui–Dhir runs 49 and 50 are each drawn in two figures. Count a run once.
 The rail curves are jet cooling and give no pool-boiling end point.
@@ -190,8 +192,8 @@ not an HTC plot. Kobasko Fig. 1 \(q_{cr1}\) is already
 ## Session checklist
 
 - [x] Specs read the shared JSON
-- [ ] Tolubinsky Figs. 65–69 and 60–62; Figs. 50–51 skipped; Figs. 56–59, 63, and 64 shared
-- [ ] Kutateladze 1979 Figs. 21.1, 21.10, 21.11, 22.1, then the caption rows
+- [ ] Tolubinsky Fig. 62; Figs. 50–51 skipped; Figs. 56–61 and 63–69 shared
+- [ ] Kutateladze 1979 Figs. 21.1, 21.11, 22.1, then the caption rows
 - [ ] Borishansky 1958 Fig. 12-3, then 12-1, 12-2, 12-4 to 12-10
 - [ ] Nakoryakov 1984 Figs. 14.1, 14.2, 14.4, then the reprints
 - [x] `RefKey` for Borishansky 1958 and Nakoryakov 1984

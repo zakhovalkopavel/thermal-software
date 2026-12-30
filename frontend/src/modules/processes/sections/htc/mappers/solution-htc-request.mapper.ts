@@ -36,6 +36,11 @@ export function toSolutionHtcRequest(draft: HtcDraft, geometry: FlowGeometryInfo
     T_surface_K: draft.values.T_surface_K,
     geometry: geometry.key,
     dimensions,
+    ...(draft.surfaceMaterial && draft.surfaceMaterialKind
+      ? { surface: { surfaceMaterial: draft.surfaceMaterial, surfaceMaterialKind: draft.surfaceMaterialKind } }
+      : {}),
+    ...(draft.T_initial_K !== null ? { T_initial_K: draft.T_initial_K } : {}),
+    ...(draft.partRadius_m !== null ? { partRadius_m: draft.partRadius_m } : {}),
     ...(draft.values.g_m_s2 !== null ? { g_m_s2: draft.values.g_m_s2 } : {}),
     ...(comparison ? { comparison } : {}),
     ...(draft.regime === 'convection' || draft.regime === 'nucleate' ? { regime: draft.regime } : {}),

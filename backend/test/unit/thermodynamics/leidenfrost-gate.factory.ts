@@ -4,6 +4,7 @@ import { CompoundFluidPropsService } from '../../../src/modules/thermodynamics/s
 import { GasPropertiesService } from '../../../src/modules/thermodynamics/services/gas-properties.service';
 import { LeidenfrostClassicalService } from '../../../src/modules/thermodynamics/services/leidenfrost-classical.service';
 import { LeidenfrostGateService } from '../../../src/modules/thermodynamics/services/leidenfrost-gate.service';
+import { LeidenfrostImmersionService } from '../../../src/modules/thermodynamics/services/leidenfrost-immersion.service';
 import { LeidenfrostMethodService } from '../../../src/modules/thermodynamics/services/leidenfrost-method.service';
 import { LeidenfrostPropsService } from '../../../src/modules/thermodynamics/services/leidenfrost-props.service';
 import { MinimumFilmCheckService } from '../../../src/modules/thermodynamics/services/minimum-film-check.service';
@@ -24,6 +25,7 @@ export function leidenfrostGate(
     new MinimumFilmCheckService(props, fluid),
     classical,
     new AhmadMinimumFilmService(props, fluid),
+    new LeidenfrostImmersionService(props, classical),
   );
   return new LeidenfrostGateService(props, methods, classical);
 }

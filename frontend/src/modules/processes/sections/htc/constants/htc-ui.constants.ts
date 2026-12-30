@@ -33,7 +33,6 @@ export const HTC_UI = {
   /** Significant digits of a velocity picked on a slider. */
   velocitySliderDigits: 3,
   /** Carbajo γ for a smooth fully wetted wall. */
-  carbajoSmoothGamma: 1,
   carbajoGammaMin: 1,
   flowVelocityChartTitle: 'Heat-transfer coefficient vs flow velocity',
   fluidizedParticleDiameter_m: 0.001,

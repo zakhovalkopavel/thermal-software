@@ -1,0 +1,519 @@
+{
+ "format": {
+  "id": "htc-data-map",
+  "version": 1
+ },
+ "compoundIds": {
+  "acetone": "acetone",
+  "n-pentane": "Pentane",
+  "Freon-113": "1,1,2-trichlorotrifluoroethane",
+  "benzene": "benzene",
+  "ethanol": "ethanol",
+  "methanol": "methanol",
+  "butanol": "1-butanol",
+  "freon-11": "Trichlorofluoromethane",
+  "freon-12": "dichlorodifluoromethane",
+  "R114": "dichlorotetrafluoroethane",
+  "R12": "dichlorodifluoromethane",
+  "R113": "1,1,2-trichlorotrifluoroethane",
+  "water": "water",
+  "distilled water": "water",
+  "nitrogen": "nitrogen",
+  "helium": "helium",
+  "H2O": "water",
+  "propane": "Propane",
+  "methane": "Methane",
+  "ethane": "Ethane",
+  "carbon tetrachloride": "carbon_tetrachloride",
+  "isopropanol": "isopropanol"
+ },
+ "wallCompoundIds": {
+  "copper": "copper",
+  "nickel": "nickel",
+  "silver": "silver",
+  "AISI 304": "aisi_304",
+  "304 stainless steel": "aisi_304",
+  "stainless steel": "aisi_304",
+  "AISI 316": "aisi_316",
+  "AISI 1018": "sae-1018",
+  "steel, grade not printed": "sae-1078",
+  "platinum": "platinum",
+  "brass": "cartridge_brass",
+  "bronze": "commercial_bronze",
+  "nichrome": "nichrome",
+  "graphite": "Carbon_1"
+ },
+ "tables": {
+  "buiDhir1985/figure-reads#fig3": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "oxidized": false,
+    "geometry": "vertical plate",
+    "pressureAssumed": true
+   }
+  },
+  "buiDhir1985/figure-reads#fig4": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "oxidized": true,
+    "geometry": "vertical plate",
+    "pressureAssumed": true
+   },
+   "excludeSeries": {
+    "clean-steady": "Run 49, already in Fig. 3.",
+    "clean-cooling": "Run 49, already in Fig. 3."
+   }
+  },
+  "buiDhir1985/figure-reads#fig5": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "oxidized": false,
+    "geometry": "vertical plate",
+    "pressureAssumed": true
+   },
+   "excludeSeries": {
+    "run50-steady": "Run 50, already in Fig. 3.",
+    "run50-cooling": "Run 50, already in Fig. 3."
+   }
+  },
+  "buiDhir1985/printed#clean-surface": {
+   "kind": "minimum-film",
+   "fluid": "water",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "oxidized": false,
+    "geometry": "vertical plate",
+    "pressureAssumed": true
+   }
+  },
+  "carbajo1985/printed#table2": {
+   "exclude": "Correlation constants, not measured points."
+  },
+  "carbajo1985/printed#table4": {
+   "exclude": "Isothermal superheats derived by the author."
+  },
+  "carbajo1985/printed#table5": {
+   "exclude": "Calculated values."
+  },
+  "carbajo1985/printed#table6": {
+   "exclude": "Values cited from other papers, used to fit the surface factor."
+  },
+  "carbajo1985/printed#table7": {
+   "exclude": "Correlation constants, not measured points."
+  },
+  "carbajo1985/printed#eq65-66": {
+   "exclude": "Equations."
+  },
+  "dhir1979/printed#eq1": {
+   "exclude": "Equation."
+  },
+  "dhirPurohit1978/printed#table1": {
+   "kind": "minimum-film",
+   "conditions": {
+    "pressurePa": 101325,
+    "geometry": "sphere"
+   }
+  },
+  "dhirPurohit1978/printed#table2": {
+   "kind": "minimum-film",
+   "conditions": {
+    "pressurePa": 101325,
+    "geometry": "sphere",
+    "wall": "AISI 304",
+    "flow": "forced"
+   }
+  },
+  "hesse1973/printed#table1": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "nickel",
+    "geometry": "horizontal tube",
+    "diameterM": 0.014
+   },
+   "groupBy": "pressurePa"
+  },
+  "hesse1973/printed#table2": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "nickel",
+    "geometry": "horizontal tube",
+    "diameterM": 0.014
+   },
+   "groupBy": "pressurePa"
+  },
+  "hesse1973/printed#table3": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "nickel",
+    "geometry": "horizontal tube",
+    "diameterM": 0.014
+   },
+   "groupBy": "pressurePa"
+  },
+  "kalinin1987/figure-reads#fig47a": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kalinin1987/figure-reads#fig47b": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kalinin1987/figure-reads#fig47c": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kalinin1987/figure-reads#fig47d": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kalinin1987/figure-reads#fig47e": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kalinin1987/figure-reads#fig47f": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   }
+  },
+  "kanamori2020/printed#table2": {
+   "exclude": "Oil properties, not heat transfer."
+  },
+  "kanamori2020/printed#film-end": {
+   "exclude": "Quench oil; oils stay in heat-treatment/cooling-curves."
+  },
+  "kutateladze1979-inception/printed#table22-3": {
+   "exclude": "Boiling inception, not heat transfer."
+  },
+  "kutateladze1979/figure-reads#fig2110": {
+   "kind": "nucleate",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0
+   }
+  },
+  "kutateladzeNakoryakov1984/printed#table15-1": {
+   "exclude": "Boiling inception, not heat transfer."
+  },
+  "kutateladzeNakoryakov1984/printed#water-droplet": {
+   "exclude": "Droplet on a hot surface, not immersion."
+  },
+  "ma2003/printed#t7a": {
+   "exclude": "Quench oil; oils stay in heat-treatment/cooling-curves."
+  },
+  "mikheev1977/printed#table4-3": {
+   "exclude": "Limiting superheat of the liquid, not film collapse."
+  },
+  "nucleate-boiling-htc/checkpoints#mikheev1977Example41": {
+   "exclude": "Worked example or calculated table of a handbook."
+  },
+  "nucleate-boiling-htc/checkpoints#vdi2010Table1Water": {
+   "exclude": "Worked example or calculated table of a handbook."
+  },
+  "nucleate-boiling-htc/checkpoints#vdi2010Example1": {
+   "exclude": "Worked example or calculated table of a handbook."
+  },
+  "nucleate-boiling-htc/checkpoints#vdi2010Example2": {
+   "exclude": "Worked example or calculated table of a handbook."
+  },
+  "nucleate-boiling-htc/checkpoints#kobaskoHtFundamentalsTable7": {
+   "exclude": "Worked example or calculated table of a handbook."
+  },
+  "olek1991/printed#table1": {
+   "exclude": "Values cited from other papers."
+  },
+  "petersonBajorek2002/figure-reads#fig4": {
+   "exclude": "Cooling curve; the flux from it is Fig. 5."
+  },
+  "petersonBajorek2002/figure-reads#fig5": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "geometry": "vertical cylinder",
+    "saturationK": 373.15
+   }
+  },
+  "petersonBajorek2002/figure-reads#fig6": {
+   "exclude": "Same minima as Fig. 8 at zero subcooling, against wall properties."
+  },
+  "petersonBajorek2002/figure-reads#fig7": {
+   "kind": "minimum-film",
+   "conditions": {
+    "geometry": "vertical cylinder"
+   }
+  },
+  "petersonBajorek2002/figure-reads#fig8": {
+   "kind": "minimum-film",
+   "conditions": {
+    "geometry": "vertical cylinder",
+    "saturationK": 373.15
+   }
+  },
+  "plummer1973/printed#table1": {
+   "exclude": "Forced flow in a tube at 1000 psia; belongs to a flow-boiling set."
+  },
+  "priceFletcher1980/figure-reads#fig10a": {
+   "kind": "boiling-curve",
+   "fluid": "water",
+   "conditions": {
+    "pressurePa": 101325,
+    "pressureAssumed": true,
+    "bathTemperatureK": 293.15,
+    "saturationK": 373.15,
+    "wall": "AISI 304",
+    "oxidized": false,
+    "geometry": "plate"
+   }
+  },
+  "priceFletcher1980/figure-reads#fig10c": {
+   "kind": "boiling-curve",
+   "fluid": "water",
+   "conditions": {
+    "pressurePa": 101325,
+    "pressureAssumed": true,
+    "bathTemperatureK": 293.15,
+    "saturationK": 373.15,
+    "wall": "AISI 304",
+    "oxidized": true,
+    "geometry": "plate"
+   }
+  },
+  "priceFletcher1980/figure-reads#fig10b": {
+   "exclude": "Mean of the five plates of Fig. 10a."
+  },
+  "pronko1978/printed#table1": {
+   "kind": "minimum-film",
+   "fluid": "nitrogen",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true
+   },
+   "columns": {
+    "temperatureK": "wallTemperatureK",
+    "material": "wall"
+   }
+  },
+  "ramilison1987/printed#table1": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "geometry": "horizontal plate"
+   },
+   "finishFrom": "surface"
+  },
+  "ramilison1987/printed#table2": {
+   "exclude": "Contact angles and temperature ratios, not heat transfer."
+  },
+  "tolubinsky1980/figure-reads#fig56": {
+   "kind": "nucleate",
+   "conditions": {
+    "wall": "stainless steel",
+    "geometry": "tube",
+    "alphaReference": "saturation"
+   }
+  },
+  "tolubinsky1980/figure-reads#fig57": {
+   "kind": "nucleate",
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "geometry": "rod end"
+   }
+  },
+  "tolubinsky1980/figure-reads#fig58": {
+   "kind": "nucleate",
+   "conditions": {
+    "geometry": "annular channel",
+    "alphaReference": "saturation"
+   },
+   "excludeSeries": {
+    "alpha_r": "Calculated by the author."
+   }
+  },
+  "tolubinsky1980/figure-reads#fig58w": {
+   "exclude": "Vapour growth speed."
+  },
+  "tolubinsky1980/figure-reads#fig59": {
+   "kind": "nucleate",
+   "conditions": {
+    "geometry": "annular channel",
+    "alphaReference": "saturation"
+   },
+   "excludeSeries": {
+    "alpha_r": "Calculated by the author."
+   }
+  },
+  "tolubinsky1980/figure-reads#fig59w": {
+   "exclude": "Vapour growth speed."
+  },
+  "tolubinsky1980/figure-reads#fig60": {
+   "exclude": "Growth speed of vapour bubbles, not heat transfer."
+  },
+  "tolubinsky1980/figure-reads#fig61": {
+   "exclude": "Growth speed of vapour bubbles, not heat transfer."
+  },
+  "tolubinsky1980/figure-reads#fig63": {
+   "exclude": "Dimensionless groups; needs the pressure of each mark before it can be converted.",
+   "fluids": [
+    "ethanol",
+    "methanol",
+    "butanol"
+   ]
+  },
+  "tolubinsky1980/figure-reads#fig64": {
+   "exclude": "Dimensionless groups; needs the pressure of each mark before it can be converted.",
+   "fluids": [
+    "freon-11",
+    "freon-12"
+   ]
+  },
+  "tolubinsky1980/figure-reads#fig65": {
+   "exclude": "Dimensionless groups over a range of pressures; needs the pressure of each mark before it can be converted.",
+   "fluids": [
+    "benzene",
+    "propane",
+    "carbon tetrachloride"
+   ]
+  },
+  "tolubinsky1980/figure-reads#fig66": {
+   "exclude": "Dimensionless groups over a range of pressures; needs the pressure of each mark before it can be converted.",
+   "fluids": [
+    "methane",
+    "ethane"
+   ]
+  },
+  "tolubinsky1980/figure-reads#fig67": {
+   "exclude": "Dimensionless groups over a range of pressures; needs the pressure of each mark before it can be converted.",
+   "fluids": [
+    "water"
+   ]
+  },
+  "tolubinsky1980/figure-reads#fig68": {
+   "kind": "nucleate",
+   "conditions": {
+    "bulkSubcoolingK": 0
+   }
+  },
+  "tolubinsky1980/figure-reads#fig69": {
+   "exclude": "Same tests as Fig. 68 in dimensionless groups.",
+   "fluids": [
+    "nitrogen"
+   ]
+  },
+  "tolubinsky1980/printed#table4": {
+   "exclude": "Bubble departure, not heat transfer."
+  },
+  "yao1978/printed#table3": {
+   "kind": "minimum-film",
+   "conditions": {
+    "pressurePa": 101325
+   },
+   "keepWhere": {
+    "kind": "experimental"
+   }
+  },
+  "zakharchenko2014/figure-reads#fig13": {
+   "kind": "boiling-curve",
+   "conditions": {
+    "pressurePa": 101325,
+    "pressureAssumed": true,
+    "saturationK": 373.15,
+    "wall": "steel, grade not printed",
+    "geometry": "sample"
+   }
+  },
+  "zakharchenko2014/figure-reads#fig218": {
+   "exclude": "Cooling curve under water jets and air, not a pool."
+  },
+  "zakharchenko2014/figure-reads#fig219": {
+   "exclude": "Cooling curve under water jets and air, not a pool."
+  },
+  "zakharchenko2014/figure-reads#fig220": {
+   "exclude": "Cooling curve under water jets and air, not a pool."
+  },
+  "elkassabgiLienhard1988/printed#table1": {
+   "kind": "critical-flux",
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "nichrome",
+    "geometry": "horizontal wire"
+   },
+   "columns": {
+    "rPrime": "rPrime"
+   }
+  },
+  "elkassabgiLienhard1988/figure-reads#fig3": {
+   "exclude": "Peak flux over the calculated saturated flux, four heater sizes together; not a heat flux.",
+   "fluids": [
+    "isopropanol"
+   ],
+   "pending": true
+  },
+  "elkassabgiLienhard1988/figure-reads#fig4": {
+   "exclude": "Peak flux over the calculated saturated flux, four heater sizes together; not a heat flux.",
+   "fluids": [
+    "methanol"
+   ],
+   "pending": true
+  },
+  "elkassabgiLienhard1988/figure-reads#fig5": {
+   "exclude": "Peak flux over the calculated saturated flux, four heater sizes together; not a heat flux.",
+   "fluids": [
+    "Freon-113"
+   ],
+   "pending": true
+  },
+  "elkassabgiLienhard1988/figure-reads#fig6": {
+   "exclude": "Peak flux over the calculated saturated flux, four heater sizes together; not a heat flux.",
+   "fluids": [
+    "acetone"
+   ],
+   "pending": true
+  }
+ }
+}

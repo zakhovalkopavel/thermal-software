@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
+import { BOILING_CURVE } from '../constants/boiling-curve.constants';
 import { HTC_HINT } from '../constants/htc-hint.constants';
 import { LEIDENFROST } from '../constants/leidenfrost.constants';
 import { POOL_BOILING_RANGE } from '../constants/pool-boiling-range.constants';
+import { BoilingCurveInputDto } from '../dto/dimensionless/boiling-curve-input.dto';
 import { ChfInputDto } from '../dto/dimensionless/chf-input.dto';
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { ChfGeometry } from '../enums/chf-geometry.enum';
@@ -12,6 +14,7 @@ import { HtcHintRegime } from '../enums/htc-hint-regime.enum';
 import { RegimeHint } from '../types/regime-hint.type';
 import { HtcBoilingTemperature } from '../utils/htc-boiling-temperature';
 import { LeidenfrostRequestFromDto } from '../utils/leidenfrost-request-from-dto';
+import { BoilingCurveService } from './boiling-curve.service';
 import { ChfService } from './chf.service';
 import { KobaskoNucleateWindowService } from './kobasko-nucleate-window.service';
 import { LeidenfrostGateService } from './leidenfrost-gate.service';
@@ -25,6 +28,7 @@ export class HtcRegimeHintService {
     private readonly poolRange: PoolBoilingRangeService,
     private readonly leidenfrost: LeidenfrostGateService,
     private readonly kobasko: KobaskoNucleateWindowService,
+    private readonly curve: BoilingCurveService,
   ) {}
 
   forFluid(dto: DimensionlessInputDto): RegimeHint {
@@ -47,9 +51,13 @@ export class HtcRegimeHintService {
     const leidenfrost = gate?.temperature_K;
     if (gate?.warnings.length) notes.push(...gate.warnings);
     if (gate?.reason) notes.push(gate.reason);
-    const criticalTemperature_K = dto.phase === FluidPhase.Liquid
+    const curve = dto.phase === FluidPhase.Liquid && leidenfrost !== undefined
+      ? this.curve.at(this.curveInput(dto), Ts)
+      : undefined;
+    const rohsenowWall_K = dto.phase === FluidPhase.Liquid && !curve
       ? this.poolRange.criticalSurfaceTemperatureK(dto)
       : undefined;
+    const criticalTemperature_K = curve?.peakTemperature_K ?? rohsenowWall_K;
     const window = dto.phase === FluidPhase.Liquid && Tsat !== undefined
       ? this.kobasko.forFluid(dto, Tsat)
       : undefined;
@@ -71,8 +79,19 @@ export class HtcRegimeHintService {
         ? { nucleateMinimumTemperature_K: window.minimumTemperature_K } : {}),
       ...(window?.maximumTemperature_K !== undefined
         ? { nucleateMaximumTemperature_K: window.maximumTemperature_K } : {}),
-      ...(chf.q_crit_W_m2 !== undefined ? { q_crit_W_m2: chf.q_crit_W_m2 } : {}),
-      ...(chf.q_min_W_m2 !== undefined ? { q_min_W_m2: chf.q_min_W_m2 } : {}),
+      ...(curve?.point ? { boilingCurve: curve.point } : {}),
+      ...(curve
+        ? { q_crit_W_m2: curve.peakFlux_W_m2, q_crit_method: curve.peakFluxMethod }
+        : chf.q_crit_W_m2 !== undefined
+          ? { q_crit_W_m2: chf.q_crit_W_m2, q_crit_method: BOILING_CURVE.peakFluxMethod } : {}),
+      ...(curve
+        ? { q_min_W_m2: curve.minimumFlux_W_m2, q_min_method: curve.minimumFluxMethod }
+        : chf.q_min_W_m2 !== undefined
+          ? { q_min_W_m2: chf.q_min_W_m2, q_min_method: BOILING_CURVE.chfMinimumMethod } : {}),
+      ...(curve
+        ? { criticalMethod: curve.peakMethod }
+        : rohsenowWall_K !== undefined ? { criticalMethod: BOILING_CURVE.rohsenowWallMethod } : {}),
+      ...(gate?.model ? { leidenfrostMethod: gate.model } : {}),
       missingBoundaries: missing,
       notes,
     };
@@ -111,6 +130,10 @@ export class HtcRegimeHintService {
       && Ts > window.maximumTemperature_K
     ) {
       hint.regime = null;
+      return hint;
+    }
+    if (curve) {
+      hint.regime = Ts > curve.peakTemperature_K ? HtcHintRegime.Transition : HtcHintRegime.Nucleate;
       return hint;
     }
     if (this.poolRange.exceedsCritical(dto)) {
@@ -176,6 +199,22 @@ export class HtcRegimeHintService {
     return Ts < T && Ts < Tsat;
   }
 
+  private curveInput(dto: DimensionlessInputDto): BoilingCurveInputDto {
+    // Cylinder dimension `a` is the radius.
+    const radius_m = this.isCylinder(dto) ? dto.dimensions?.a : undefined;
+    return {
+      ...LeidenfrostRequestFromDto.of(dto),
+      ...(dto.poolBoiling?.Csf !== undefined ? { rohsenowCsf: dto.poolBoiling.Csf } : {}),
+      ...(radius_m ? { diameter_m: 2 * radius_m } : {}),
+    };
+  }
+
+  private isCylinder(dto: DimensionlessInputDto): boolean {
+    return dto.geometry === FlowGeometry.HORIZONTAL_CYLINDER
+      || dto.geometry === FlowGeometry.CYLINDER_CROSSFLOW
+      || dto.geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER;
+  }
+
   private tryChf(
     dto: DimensionlessInputDto,
     Tsat: number | undefined,
@@ -186,9 +225,7 @@ export class HtcRegimeHintService {
     if (dto.phase !== FluidPhase.Liquid) {
       return { missing: false };
     }
-    const cylinder = dto.geometry === FlowGeometry.HORIZONTAL_CYLINDER
-      || dto.geometry === FlowGeometry.CYLINDER_CROSSFLOW
-      || dto.geometry === FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER;
+    const cylinder = this.isCylinder(dto);
     const chfDto: ChfInputDto = {
       geometry: cylinder ? ChfGeometry.HorizontalCylinder : ChfGeometry.LargePlate,
       compoundId: dto.compoundId,

@@ -22,22 +22,28 @@ describe('htc › regime-hint-rows', () => {
     expect(rows.map((row) => row.label)).toEqual([
       'Probable regime',
       'Tsat',
-      'Leidenfrost',
+      'Film-boiling minimum T2',
+      'Wall at the peak flux T1',
       'Notes',
       'Form regime',
       'Convection',
+      'Self-regulated nucleate boiling',
       'Developed nucleate boiling',
       'Transition',
       'Film boiling',
-      'Critical heat flux',
-      'Minimum heat flux',
+      'Critical heat flux q1',
+      'Minimum heat flux q2',
     ]);
     expect(rows.find((row) => row.key === 'probable')?.value).toBe('convection');
     expect(rows.find((row) => row.key === 'tSat')?.value).toBe(formatHtcTemperature(373.15, 'K'));
     expect(rows.find((row) => row.key === 'tSat')?.satLabel).toBe(true);
     expect(rows.find((row) => row.key === 'leidenfrost')?.value).toBe(formatHtcTemperature(493.15, 'K'));
+    expect(rows.find((row) => row.key === 'peakWall')?.value).toBe(formatHtcTemperature(403.15, 'K'));
     expect(rows.find((row) => row.key === 'convection')?.value).toBe(
       `surface at or below ${formatHtcTemperature(378.15, 'K')}`,
+    );
+    expect(rows.find((row) => row.key === 'selfRegulated')?.value).toBe(
+      `${formatHtcTemperature(378.15, 'K')} to ${formatHtcTemperature(399.15, 'K')}`,
     );
     expect(rows.find((row) => row.key === 'nucleate')?.value).toBe(
       `${formatHtcTemperature(378.15, 'K')} to ${formatHtcTemperature(399.15, 'K')}`,
@@ -58,5 +64,67 @@ describe('htc › regime-hint-rows', () => {
     expect(htcRegimeHintRows(HINT, 'C').find((row) => row.key === 'nucleate')?.value).toBe(
       `${formatHtcTemperature(378.15, 'C')} to ${formatHtcTemperature(399.15, 'C')}`,
     );
+  });
+
+  it('prints the cooler wall first when the nucleate ceiling is below T_II', () => {
+    const rows = htcRegimeHintRows({
+      ...HINT,
+      nucleateMinimumTemperature_K: 390.15,
+      nucleateMaximumTemperature_K: 387.15,
+    }, 'K');
+    const interval = `${formatHtcTemperature(387.15, 'K')} to ${formatHtcTemperature(390.15, 'K')}`;
+    expect(rows.find((row) => row.key === 'convection')?.value).toBe(
+      `surface at or below ${formatHtcTemperature(390.15, 'K')}`,
+    );
+    expect(rows.find((row) => row.key === 'selfRegulated')?.value).toBe(interval);
+    expect(rows.find((row) => row.key === 'nucleate')?.value).toBe(interval);
+    expect(rows.find((row) => row.key === 'transition')?.value).toBe(
+      `${formatHtcTemperature(390.15, 'K')} to ${formatHtcTemperature(493.15, 'K')}`,
+    );
+  });
+
+  it('uses the boiling point as the self-regulated floor when T_II is unnamed', () => {
+    const rows = htcRegimeHintRows({
+      ...HINT,
+      nucleateMinimumTemperature_K: undefined,
+      nucleateMaximumTemperature_K: 399.15,
+    }, 'K');
+    expect(rows.find((row) => row.key === 'selfRegulated')?.value).toBe(
+      `${formatHtcTemperature(373.15, 'K')} to ${formatHtcTemperature(399.15, 'K')}`,
+    );
+  });
+
+  it('keeps the peak wall off the self-regulated interval when T_I is unknown', () => {
+    const rows = htcRegimeHintRows({
+      ...HINT,
+      nucleateMinimumTemperature_K: 393.45,
+      nucleateMaximumTemperature_K: undefined,
+      criticalTemperature_K: 661.8,
+      leidenfrostTemperature_K: 1260.9,
+    }, 'K');
+    expect(rows.find((row) => row.key === 'selfRegulated')).toBeUndefined();
+    expect(rows.find((row) => row.key === 'nucleate')?.value).toBe(
+      `${formatHtcTemperature(393.45, 'K')} to ${formatHtcTemperature(661.8, 'K')}`,
+    );
+    expect(rows.find((row) => row.key === 'convection')?.value).toBe(
+      `surface at or below ${formatHtcTemperature(393.45, 'K')}`,
+    );
+    expect(rows.find((row) => row.key === 'transition')?.value).toBe(
+      `${formatHtcTemperature(661.8, 'K')} to ${formatHtcTemperature(1260.9, 'K')}`,
+    );
+  });
+
+  it('names the algorithm of q1, T1, q2 and T2', () => {
+    const rows = htcRegimeHintRows({
+      ...HINT,
+      q_crit_method: 'lienhard-dhir',
+      criticalMethod: 'kalinin-1987-peak',
+      q_min_method: 'dhir-purohit',
+      leidenfrostMethod: 'carbajo',
+    }, 'K');
+    expect(rows.find((row) => row.key === 'qCrit')?.value).toContain('Lienhard–Dhir');
+    expect(rows.find((row) => row.key === 'peakWall')?.value).toContain('Kalinin 1987');
+    expect(rows.find((row) => row.key === 'qMin')?.value).toContain('Dhir & Purohit');
+    expect(rows.find((row) => row.key === 'leidenfrost')?.value).toContain('Carbajo');
   });
 });

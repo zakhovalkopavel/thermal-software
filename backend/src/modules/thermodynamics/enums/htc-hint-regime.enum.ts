@@ -3,5 +3,6 @@ export enum HtcHintRegime {
   Condensation = 'condensation',
   Convection = 'convection',
   Nucleate = 'nucleate',
+  Transition = 'transition',
   Film = 'film',
 }

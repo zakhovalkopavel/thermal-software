@@ -267,7 +267,7 @@ describe('POST /thermodynamics/fluid/thermal-conductivity', () => {
 
 describe('GET /thermodynamics/fluid/flow-modes', () => {
 
-  it('should return all FlowRegime values', () => {
+  it('should return the regimes a convection calculation can force', () => {
     const svc = buildService();
     const result = svc.getFlowModes();
     const keys = result.map(r => r.key);
@@ -276,7 +276,8 @@ describe('GET /thermodynamics/fluid/flow-modes', () => {
     expect(keys).toContain(FlowRegime.TRANSITIONAL);
     expect(keys).toContain(FlowRegime.NATURAL);
     expect(keys).toContain(FlowRegime.MIXED);
-    expect(result.length).toBe(Object.values(FlowRegime).length);
+    expect(keys).not.toContain(FlowRegime.NUCLEATE);
+    expect(keys).not.toContain(FlowRegime.FILM);
   });
 
   it('should include descriptions for each regime', () => {

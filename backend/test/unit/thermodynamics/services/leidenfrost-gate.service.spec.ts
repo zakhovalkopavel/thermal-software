@@ -63,7 +63,7 @@ describe('LeidenfrostGateService', () => {
       wallCompoundId: 'aluminum',
       surfaceFactorGamma: 1,
     });
-    expect(immersion.model).toBe(LeidenfrostModel.Carbajo);
+    expect(immersion.model).not.toBe(LeidenfrostModel.WaterDroplet);
     expect(immersion.temperature_K).not.toBe(440);
   });
 
@@ -82,7 +82,7 @@ describe('LeidenfrostGateService', () => {
     expect(result.temperature_K).not.toBeCloseTo(373.15 + 7.5 * 20 + 140, 6);
   });
 
-  it('returns no Carbajo value for copper until gamma is supplied', () => {
+  it('takes the copper surface factor from Carbajo Table 6 when gamma is omitted', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 353.15,
@@ -91,8 +91,8 @@ describe('LeidenfrostGateService', () => {
       wallClass: LeidenfrostWallClass.Copper,
       wallCompoundId: 'copper',
     });
-    expect(result.temperature_K).toBeUndefined();
-    expect(result.reason).toMatch(/gamma/);
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
   it('returns no value when the named cooling curve is absent', () => {
@@ -106,7 +106,7 @@ describe('LeidenfrostGateService', () => {
     expect(result.reason).toMatch(/not in the stored dataset/);
   });
 
-  it('uses Carbajo eq. (55) for subcooled stainless immersion', () => {
+  it('takes the larger of Carbajo and Kalinin (62) for subcooled stainless immersion', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 353.15,
@@ -116,9 +116,8 @@ describe('LeidenfrostGateService', () => {
       wallCompoundId: 'aluminum',
       surfaceFactorGamma: 1,
     });
-    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.model).toBe(LeidenfrostModel.KalininWetting);
     expect(result.temperature_K).toBeGreaterThan(373.15);
-    expect(result.temperature_K).not.toBeCloseTo(373.15 + 6.8 * 20 + 130, 6);
   });
 
   it('raises the Carbajo temperature when flow velocity supplies mass flux', () => {
@@ -155,7 +154,7 @@ describe('LeidenfrostGateService', () => {
       surfaceFactorGamma: 1,
       w_m_s: 5,
     });
-    expect(result.model).toBe(LeidenfrostModel.Henry);
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
     expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
@@ -232,7 +231,7 @@ describe('LeidenfrostGateService', () => {
     expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
-  it('leaves Carbajo when stainless subcooling exceeds 50 K', () => {
+  it('keeps Carbajo on stainless above 50 K subcooling and warns', () => {
     const result = gate().evaluate({
       compoundId: 'water',
       T_fluid_K: 293.15,
@@ -242,7 +241,8 @@ describe('LeidenfrostGateService', () => {
       wallCompoundId: 'aluminum',
       surfaceFactorGamma: 1,
     });
-    expect(result.model).toBe(LeidenfrostModel.Henry);
+    expect(result.model).toBe(LeidenfrostModel.Carbajo);
+    expect(result.warnings.length).toBeGreaterThan(0);
     expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
@@ -273,7 +273,7 @@ describe('LeidenfrostGateService', () => {
     expect(result.temperature_K).toBeGreaterThan(373.15);
   });
 
-  it('returns no Baumeister value for acetone on an alloy without a supplied atomic weight', () => {
+  it('uses the general Carbajo form for acetone on an alloy without an atomic weight', () => {
     const result = gate().evaluate({
       compoundId: 'acetone',
       T_fluid_K: 300,
@@ -284,8 +284,9 @@ describe('LeidenfrostGateService', () => {
       wallRho_kg_m3: 7900,
       wallCp_J_kgK: 500,
     });
-    expect(result.temperature_K).toBeUndefined();
-    expect(result.reason).toMatch(/atomic weight/);
+    expect(result.model).toBe(LeidenfrostModel.CarbajoGeneral);
+    expect(result.temperature_K).toBeGreaterThan(329.15);
+    expect(result.warnings.join(' ')).toMatch(/boiling bath/);
   });
 
   it('holds the cryogen pipe-flow row', () => {

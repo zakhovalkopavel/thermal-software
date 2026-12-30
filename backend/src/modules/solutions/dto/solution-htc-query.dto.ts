@@ -6,6 +6,7 @@ import {
 import { CorrelationName } from '../../thermodynamics/enums/correlation-name.enum';
 import { FlowGeometry } from '../../thermodynamics/enums/flow-geometry.enum';
 import { GeometryDimsDto } from '../../thermodynamics/dto/geometry/geometry-dims.dto';
+import { HtcSurfaceInputDto } from '../../thermodynamics/dto/dimensionless/htc-surface-input.dto';
 import { SolutionHtcComparisonDto } from './solution-htc-comparison.dto';
 import { SolutionHtcPartDto } from './solution-htc-part.dto';
 import { SolutionHtcRegime } from '../enums/solution-htc-regime.enum';
@@ -44,6 +45,24 @@ export class SolutionHtcQueryDto {
   @ValidateNested()
   @Type(() => GeometryDimsDto)
   dimensions!: GeometryDimsDto;
+
+  @ApiPropertyOptional({ type: HtcSurfaceInputDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => HtcSurfaceInputDto)
+  surface?: HtcSurfaceInputDto;
+
+  @ApiPropertyOptional({ description: 'Initial part temperature T_o [K] for Kobasko T_I.' })
+  @IsOptional()
+  @IsNumber()
+  @Min(1)
+  T_initial_K?: number;
+
+  @ApiPropertyOptional({ description: 'Part radius R [m] for Kobasko T_I.' })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  partRadius_m?: number;
 
   @ApiPropertyOptional({ example: 9.80665 })
   @IsOptional()

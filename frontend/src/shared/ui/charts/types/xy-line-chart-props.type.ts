@@ -17,6 +17,8 @@ export type XYLineChartProps = ChartCardCommonProps & {
     points: Array<[number, number] | XYMarkerPoint>;
     color?: string;
     yAxis?: number;
+    /** Draws small circles of this radius instead of the diamond. */
+    radius?: number;
   }>;
   tooltipPointExtra?: (y: number, seriesName: string) => string;
   tooltipShared?: boolean;

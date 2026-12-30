@@ -1,5 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
+import {
+  IsBoolean, IsEnum, IsNumber, IsOptional, IsString, Max, Min,
+} from 'class-validator';
 import { LeidenfrostContact } from '../../enums/leidenfrost-contact.enum';
 import { LeidenfrostLiquidKind } from '../../enums/leidenfrost-liquid-kind.enum';
 import { LeidenfrostModel } from '../../enums/leidenfrost-model.enum';
@@ -51,6 +53,10 @@ export class HtcSurfaceInputDto {
   @ApiPropertyOptional({ description: 'Carbajo surface factor gamma. Eq. (55) uses 1 for a smooth fully wetted wall when this field is omitted.' })
   @IsOptional() @IsNumber()
   surfaceFactorGamma?: number;
+
+  @ApiPropertyOptional({ description: 'Contact angle of the liquid on the wall [deg]. Water has a default.' })
+  @IsOptional() @IsNumber() @Min(0) @Max(180)
+  contactAngle_deg?: number;
 
   @ApiPropertyOptional({ description: 'Mass flux [kg/(m²·s)] for the Leidenfrost gate.' })
   @IsOptional() @IsNumber()

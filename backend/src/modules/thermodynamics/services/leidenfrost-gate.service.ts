@@ -70,7 +70,17 @@ export class LeidenfrostGateService {
     if (LeidenfrostBoundary.carbajoInside(request, compoundId, T_sat_K)) {
       return this.methods.evaluate(request, LeidenfrostModel.Carbajo);
     }
-    const wallKnown = this.props.wall(request) !== undefined;
+    const wall = this.props.wall(request);
+    const wallKnown = wall !== undefined;
+    if (wall && !LeidenfrostIdentity.isWater(compoundId)) {
+      return this.methods.evaluate(
+        request,
+        wall.atomicWeight !== undefined
+          && LeidenfrostBoundary.belowPressureRatio(request.P_Pa, liquid?.criticalPressure_Pa)
+          ? LeidenfrostModel.BaumeisterSimon
+          : LeidenfrostModel.CarbajoGeneral,
+      );
+    }
     if (LeidenfrostBoundary.henryInside(request, compoundId, wallKnown)) {
       return this.methods.evaluate(request, LeidenfrostModel.Henry);
     }

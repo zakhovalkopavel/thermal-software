@@ -75,18 +75,18 @@ describe('KobaskoNucleateWindowService', () => {
     expect(window.maximumTemperature_K).toBeLessThan(1073.15);
   });
 
-  it('leaves T_I unnamed when a plate has T_o but no radius', () => {
+  it('uses the default specimen radius when a plate omits R', () => {
     const window = windowService().forFluid({
       ...plate,
       kobasko: { T_initial_K: 1073.15 },
     }, 373.15);
-    expect(window.maximumTemperature_K).toBeUndefined();
-    expect(window.missing.join(' ')).toMatch(/nucleate-start/i);
+    expect(window.maximumTemperature_K).toBeGreaterThan(373.15);
+    expect(window.maximumTemperature_K).toBeLessThan(1073.15);
   });
 
-  it('leaves T_I unnamed when the initial temperature is absent', () => {
+  it('uses the default initial temperature when T_o is absent', () => {
     const window = windowService().forFluid(plate, 373.15);
-    expect(window.maximumTemperature_K).toBeUndefined();
+    expect(window.maximumTemperature_K).toBeGreaterThan(373.15);
     expect(window.missing.join(' ')).not.toMatch(/nucleate-start/i);
   });
 

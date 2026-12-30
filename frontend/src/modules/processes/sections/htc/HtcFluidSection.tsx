@@ -1,14 +1,19 @@
+import { useMemo } from 'react';
 import { Checkbox, FormControlLabel, MenuItem, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { GasCompositionInput } from '@/shared/ui/calc';
 import { CompoundAutocomplete, useGasList } from '../../../materials';
 import type { CompoundSelection } from '../../../materials';
+import { HTC_BOILING_CURVE } from './constants/htc-boiling-curve.constants';
 import { HTC_FIELDS } from './constants/htc-fields.constants';
+import { useHtcDataFluids } from './hooks/useHtcDataFluids';
 import { HtcFluidizedRange } from './HtcFluidizedRange';
 import { HtcNumberFieldGrid } from './HtcNumberFieldGrid';
 import { useSolutionSalts } from './hooks/useSolutionHtc';
 import { htcUsesLiquid } from './mappers/htc-uses-liquid.mapper';
 import { htcUsesNamedGas } from './mappers/htc-uses-named-gas.mapper';
 import { switchHtcFluidMode } from './mappers/switch-htc-fluid-mode.mapper';
+import { htcDataLiquidOption } from './mappers/htc-data-liquid-option.mapper';
+import { htcHasBoilingData } from './mappers/htc-has-boiling-data.mapper';
 import { switchHtcFluidizedFluid } from './mappers/switch-htc-fluidized-fluid.mapper';
 import type { FluidMode } from './types/fluid-mode.type';
 import type { FluidizedBedLimits } from './types/fluidized-bed-limits.type';
@@ -32,6 +37,8 @@ export function HtcFluidSection({
 }) {
   const gasList = useGasList();
   const salts = useSolutionSalts();
+  const measured = useHtcDataFluids();
+  const measuredLiquids = useMemo(() => (measured.data ?? []).filter(htcHasBoilingData).map(htcDataLiquidOption), [measured.data]);
   const gasSpecies = (gasList.data ?? []).filter((gas) => gas.formula !== null).map((gas) => gas.key);
   const patch = (next: Partial<HtcDraft>) => onDraft({ ...draft, ...next });
   const setValue = (key: HtcFieldKey, value: number | null) =>
@@ -157,6 +164,8 @@ export function HtcFluidSection({
           includeRegistry={false}
           gasesOnly={false}
           liquidsOnly
+          suggestions={measuredLiquids}
+          suggestionsLabel={HTC_BOILING_CURVE.suggestedGroup}
           onChange={(selection: CompoundSelection | null) =>
             patch({
               liquidCompound:
