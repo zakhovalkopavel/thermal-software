@@ -14,7 +14,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from heat_treatment_ocr.paths import report_dir
+from heat_treatment_ocr.paths import ocr_job_dir
 
 
 class MissingOcr(FileNotFoundError):
@@ -49,7 +49,7 @@ class SolutionOcrGate:
         loaded: list[dict] = []
         for source in sources:
             source_id = str(source["sourceId"])
-            ocr_dir = report_dir(root) / source_id / "ocr"
+            ocr_dir = ocr_job_dir(source_id, root)
             if "tesseract-draft" in ocr_dir.parts:
                 raise ValueError(f"refusing Tesseract draft as dataset text: {ocr_dir}")
             for page in source["ocrPages"]:

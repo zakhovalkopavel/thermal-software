@@ -4,7 +4,9 @@ import { CalculatorPathFromInfoPath } from './calculator-path-from-info-path';
 describe('CalculatorPathFromInfoPath', () => {
   it('maps in-page info paths to calculator routes', () => {
     expect(CalculatorPathFromInfoPath.resolve('/info/materials/gases/pure')).toBe('/materials/gases');
+    expect(CalculatorPathFromInfoPath.resolve('/info/materials/solutions')).toBe('/materials/solutions');
     expect(CalculatorPathFromInfoPath.resolve('/info/processes/htc/body')).toBe('/processes/htc');
+    expect(CalculatorPathFromInfoPath.resolve('/info/processes/htc/chf')).toBe('/processes/htc');
   });
 
   it('maps overflow detail paths to calculator routes', () => {

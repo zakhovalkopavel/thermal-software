@@ -78,6 +78,7 @@ class ZemaitisPageOcr:
         dpi: int | None = None,
         force: bool = False,
         quant: str | None = None,
+        ocr_dirname: str = "OCR",
     ) -> list[str]:
         """Argument vector for one Surya run. ``pages`` is the set to OCR now."""
         cmd = [
@@ -87,6 +88,8 @@ class ZemaitisPageOcr:
             str(source),
             "--report-dir",
             str(report_dir),
+            "--ocr-dirname",
+            ocr_dirname,
             "--source-id",
             ZemaitisPageOcr.SOURCE_ID,
             "--ref",
@@ -133,9 +136,11 @@ class ZemaitisPageOcr:
         dpi: int | None = None,
         force: bool = False,
         quant: str | None = None,
+        ocr_dirname: str = "OCR",
     ) -> int:
         """Write the page selection, then OCR ``pages``."""
-        ZemaitisPageOcr.write_selection(report_dir, source, mapped_pages)
+        dump_dir = report_dir / ocr_dirname
+        ZemaitisPageOcr.write_selection(dump_dir, source, mapped_pages)
         cmd = ZemaitisPageOcr.command(
             python=sys.executable,
             source=source,
@@ -144,6 +149,7 @@ class ZemaitisPageOcr:
             dpi=dpi,
             force=force,
             quant=quant,
+            ocr_dirname=ocr_dirname,
         )
         print(
             f"pages={len(pages)} mapped={len(mapped_pages)} source={source} report={report_dir}",

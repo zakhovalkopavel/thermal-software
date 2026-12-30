@@ -28,12 +28,12 @@ class SolutionSource:
 class SolutionSources:
     """The four books the page map opens. Interparticle is not one of them."""
 
-    _METHODS = "quenching/solutions/aseev/Electrolytes - methods for calculation of the (Aseev).pdf"
-    _PROPERTIES = "quenching/solutions/aseev/Electrolytes properties of solutions - methods for (Aseev).pdf"
-    _EQUILIBRIA = "quenching/solutions/aseev/Electrolytes equilibria in solutions and phase equilibria (Aseev).pdf"
+    _METHODS = "solutions/aseyev/Electrolytes methods for calculation (Aseyev 2001).pdf"
+    _PROPERTIES = "solutions/aseyev/Electrolytes properties of solutions (Aseyev 1999).pdf"
+    _EQUILIBRIA = "solutions/aseyev/Electrolytes equilibria in solutions (Aseyev 1999).pdf"
     _MATUBAYASI = (
-        "quenching/solutions/Surface Tension and Related Thermodynamic Quantities "
-        "of (Matubayasi Norihiro).pdf"
+        "solutions/transport-models/Surface tension of aqueous electrolyte solutions "
+        "(Matubayasi 2014).pdf"
     )
 
     @staticmethod

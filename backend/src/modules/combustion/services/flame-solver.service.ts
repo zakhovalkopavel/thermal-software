@@ -77,8 +77,9 @@ export class FlameSolverService {
       + this.enthalpy.charEnthalpy_W(p.charC_mols, T)
       + this.enthalpy.ashEnthalpy_W(ash_kgs, T);
 
+    const P_Pa = COMBUSTION.ATMOSPHERIC_PRESSURE_PA;
     const g = (T: number): number =>
-      productEnthalpy(this.equilibrium.solve(elements, T, inerts), T) + heatLoss_W - reactantEnthalpy_W;
+      productEnthalpy(this.equilibrium.solve(elements, T, inerts, P_Pa), T) + heatLoss_W - reactantEnthalpy_W;
 
     const lo = COMBUSTION.FLAME_T_MIN_K;
     const hi = COMBUSTION.FLAME_T_MAX_K;
@@ -91,7 +92,7 @@ export class FlameSolverService {
       throw new UnprocessableEntityException(`Energy balance has no root: outlet temperature would exceed ${hi} K`);
     }
     const T_K = brentq(g, lo, hi, COMBUSTION.FLAME_ROOT_TOL).root;
-    const products = this.equilibrium.solve(elements, T_K, inerts);
+    const products = this.equilibrium.solve(elements, T_K, inerts, COMBUSTION.ATMOSPHERIC_PRESSURE_PA);
 
     const out = elementsOfGas(products.gas).elements;
     out.C += products.charC_mols;

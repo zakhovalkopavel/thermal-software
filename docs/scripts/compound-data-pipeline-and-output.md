@@ -19,8 +19,8 @@ Done, except the `PROVENANCE.txt` edition fix and `SHA256SUMS` update below.
   - `dev/data/janaf/janaf_tables_index.csv` (JANAF table → CAS, used to attach the JANAF table ids)
   - `Viscosity/PolingLJ.tsv` and `Viscosity/MagalhaesLJ.tsv` (Lennard-Jones σ and ε/k)
 - The NIST-JANAF copy in `shared/sources/compound-data/nist-janaf/` (see [JANAF_PARSER_SPEC.md](JANAF_PARSER_SPEC.md)). Without it the build runs without JANAF ids and logs a warning.
-- The NASA sources in `tmp/sources/NASA/` (`nasa7-origin.dat`, `nasa9-origin.dat`, `nasa9-new.dat`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Without them the build runs without NASA keys and logs a warning.
-- `make compound-data-pubchem` (network, hours the first time) fills `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`. Without them the build runs without PubChem identifiers and logs a warning.
+- The NASA sources in `tmp/sources/physical-properties/NASA/` (`nasa7-origin.dat`, `nasa9-origin.dat`, `nasa9-new.dat`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Without them the build runs without NASA keys and logs a warning.
+- `make compound-data-pubchem` (network, hours the first time) fills `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`. Without them the build runs without PubChem identifiers and logs a warning.
 - Update `SHA256SUMS`.
 - Change "Perry ... 7th ed." in `PROVENANCE.txt` to the 8th edition (chemicals `heat_capacity.py` lines 822 and 850-854).
 - Add `rdkit` to [python/pyproject.toml](../../python/pyproject.toml), rebuild the image, and check that `import rdkit` works on Python 3.14. The `python_packages` volume hides new image packages, so also run `docker-compose run --rm python pip install rdkit==2026.9.1` (or recreate the volume).
@@ -132,15 +132,15 @@ Built by `compound_data.compound_units`: scalar property units come from the `Pr
     "nistUrl": "https://janaf.nist.gov/tables/{id}.html"
   },
   "nasa": {
-    "nasa7": {"ref": "NASA7", "dataset": "shared/processed/NASA/nasa7.json", "sources": ["tmp/sources/NASA/nasa7-origin.dat"]},
+    "nasa7": {"ref": "NASA7", "dataset": "shared/processed/NASA/nasa7.json", "sources": ["tmp/sources/physical-properties/NASA/nasa7-origin.dat"]},
     "nasa9": {"ref": "NASA9", "dataset": "shared/processed/NASA/nasa9.json",
-              "sources": ["tmp/sources/NASA/nasa9-origin.dat", "tmp/sources/NASA/nasa9-new.dat"]}
+              "sources": ["tmp/sources/physical-properties/NASA/nasa9-origin.dat", "tmp/sources/physical-properties/NASA/nasa9-new.dat"]}
   },
   "pubchem": {
     "api": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
-    "cache": "shared/sources/compound-data/pubchem",
+    "cache": "tmp/sources/physical-properties/pubchem",
     "compoundUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
-    "references": "shared/sources/compound-data/pubchem/pubchem-references.jsonl",
+    "references": "tmp/sources/physical-properties/pubchem/pubchem-references.jsonl",
     "ref": "pubchem{refNumber}",
     "refNote": "pubchem151 is refNumber 151 in references (source, refCode). The same refNumber is on the citation in the class file. It is not a key of the main references database."
   }
@@ -187,7 +187,7 @@ water entry (`7732-18-5`) as `laliberte2009`. Detail:
 
 ### NASA species keys
 
-The build parses the NASA sources in `tmp/sources/NASA/` with the `nasa_thermo` package (the same files and merge order as `make nasa-parse`: `nasa7-origin.dat`; `nasa9-origin.dat` then `nasa9-new.dat`, the later file wins) and writes only the species keys into the records (`nasa7`, `nasa9`; all phases, e.g. `["H2O", "H2O(L)", "H2O(s)"]`). The low and high temperatures of a polynomial are not used as a melting or boiling point. The species are in `shared/processed/NASA/nasa7.json` / `nasa9.json` (`species[key]`). The backend reads those files.
+The build parses the NASA sources in `tmp/sources/physical-properties/NASA/` with the `nasa_thermo` package (the same files and merge order as `make nasa-parse`: `nasa7-origin.dat`; `nasa9-origin.dat` then `nasa9-new.dat`, the later file wins) and writes only the species keys into the records (`nasa7`, `nasa9`; all phases, e.g. `["H2O", "H2O(L)", "H2O(s)"]`). The low and high temperatures of a polynomial are not used as a melting or boiling point. The species are in `shared/processed/NASA/nasa7.json` / `nasa9.json` (`species[key]`). The backend reads those files.
 
 Matching, per species (`compound_data/nasa_links.py`):
 1. **Formula:** the Hill formula of the element slots the parser now reads (`elements`, see [NASA_THERMO_PARSER_SPEC.md](NASA_THERMO_PARSER_SPEC.md)). Records whose name marks them deuterated (`methanol-d3`, `furan-d4`) are not candidates: the chemicals formulas of some of them have H for D. Ions, the electron, D/T species, fractional formulas (`Air`, `Jet-A` stays as C12H23 without a record) and unparsed keys are skipped.
@@ -207,7 +207,7 @@ The report has, per dataset (`nasa7…` / `nasa9…`), the counts `Species`, `Sk
 The chemicals identifier files are a partial PubChem sample: 3,976 CAS numbers of the tables are missing (methane, biphenyl, Al4C3), so their rows went to `unresolved.json` ("formula not found") or became records without `Mr`/`smiles`. PubChem is slow to query, so it is a separate second step with its own package (`pubchem`) and local files; the build never goes online. The fetch step, its requests, throttling and file format are in [PUBCHEM_SPEC.md](PUBCHEM_SPEC.md).
 
 - **Step 1** (`make compound-data-build`): the build uses whatever the PubChem files hold and writes `tmp/reports/python/compound-data/missing-cas.txt`, the CAS numbers no chemicals identifier file has (one per line, `#` header; independent of the PubChem files, so `--retry` can re-query).
-- **Step 2** (`make compound-data-pubchem`): looks those CAS numbers up in PubChem, and searches the records without a CAS (`formula:…`, 162) by their Hill formula. It does not rebuild the compound data; run `make compound-data-build` when the new files should be read. The results go to `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`: one line per query, with the full property answer, the experimental properties of its CIDs and, for a formula search, the CAS section of the found compound. On-demand searches (`make pubchem-search Q="CaAl2O4"`, `pd-new PUBCHEM=1`, the query list) write to the same files.
+- **Step 2** (`make compound-data-pubchem`): looks those CAS numbers up in PubChem, and searches the records without a CAS (`formula:…`, 162) by their Hill formula. It does not rebuild the compound data; run `make compound-data-build` when the new files should be read. The results go to `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl`: one line per query, with the full property answer, the experimental properties of its CIDs and, for a formula search, the CAS section of the found compound. On-demand searches (`make pubchem-search Q="CaAl2O4"`, `pd-new PUBCHEM=1`, the query list) write to the same files.
 - **Statuses:** `ok` (one compound, or several with one Hill formula), `ambiguous` (different formulas), `charged` (only an ion, Perry's Mg 22537-22-0 → `Mg+2`) and `notFound`; only `ok` is used. See [PUBCHEM_SPEC.md](PUBCHEM_SPEC.md#statuses).
 - **Build:** `ok` records are the last identifier source (after the chemicals files), with `identifierRef: [line, "idPubchemRestInorganic"]` (the line and key of the class file; `idPubchemRestOrganic`, `idPubchemRestUnclassified`) and `pubchemCid`. When a CAS has several lines, the newest wins. Experimental melting points, boiling points and densities are loaded and copied onto the record (see [PubChem experimental values](#pubchem-experimental-values)). A PubChem identity can contradict a row's own formula, and the detach rule then handles it: Perry's Al 3303-34-2 is L-alanyl-L-leucine in PubChem, so the Perry row becomes `formula:Al` and the unidentified rule moves it onto 7429-90-5. CLI options `--pubchem-dir` and `--no-pubchem`; without the files the build logs a warning.
 - **Records without CAS** (`pubchem_formula_links.py`): an `ok` formula search `formula:<Hill>` adds `cas` (the CAS most sources give on the compound's PubChem page), `casRef: [line, "idPubchemRest<Class>"]` and `pubchemCid` to the record, which keeps its `formula:` id and its `noCas` entry (no re-keying, no merging). Runs after the JANAF and NASA steps, so the records JANAF creates (`formula:AlF` …) are included. Not added, and reported:
@@ -224,7 +224,7 @@ The citation is the string `pubchem` + `refNumber` from that citation, for examp
 
 To find `pubchem151`:
 
-1. Open `shared/sources/compound-data/pubchem/pubchem-references.jsonl` and take the line whose `refNumber` is 151. `source` is the work; `refCode` is its catalog code. `sources.json` → `pubchem.references` is that file, and `pubchem.ref` is the form `pubchem{refNumber}`.
+1. Open `tmp/sources/physical-properties/pubchem/pubchem-references.jsonl` and take the line whose `refNumber` is 151. `source` is the work; `refCode` is its catalog code. `sources.json` → `pubchem.references` is that file, and `pubchem.ref` is the form `pubchem{refNumber}`.
 2. The same `refNumber` is on the citation in `pubchem-inorganic.jsonl` or `pubchem-organic.jsonl` (the record of the compound's CAS, or `formula:<Hill>`), under `experimental` → `values` → `citation`. `text` is the original printed string; `values` are the parsed number and unit; `refPage` is the page when the citation had one.
 
 ### PubChem query list

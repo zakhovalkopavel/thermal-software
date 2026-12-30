@@ -1,7 +1,7 @@
 """Index source formulas (``<math>`` blocks) from heat-treatment draft OCR.
 
-Draft OCR lives under ``tmp/reports/python/heat-treatment/<job-id>/ocr/``
-(container: ``/app/reports/heat-treatment/<job-id>/ocr/``): ``page-NNNN.ocr.json``
+Draft OCR lives beside each source under ``tmp/sources/<topic>/<group>/OCR/<source-id>/``
+(container: ``/app/tmp/sources/<topic>/<group>/OCR/<source-id>/``): ``page-NNNN.ocr.json``
 plus linearized ``page-NNNN.txt``.
 
 Refs:
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from heat_treatment_ocr.ocr_jobs import OCR_JOBS, OcrJob
-from heat_treatment_ocr.paths import report_dir, repo_root
+from heat_treatment_ocr.paths import OCR_JOB_REL, ocr_job_dir, report_dir, repo_root
 
 _MATH = re.compile(
     r"<math(?P<attrs>[^>]*)>(?P<body>.*?)</math>",
@@ -126,7 +126,7 @@ class SourceFormulaIndex:
                             latex=body,
                             equation_number=eq,
                             source_rel=str(
-                                Path(job.job_id) / "ocr" / path.name
+                                Path(OCR_JOB_REL[job.job_id]) / path.name
                             ),
                         )
                     )
@@ -140,7 +140,7 @@ class SourceFormulaIndex:
     ) -> dict[str, Any]:
         """Scan every catalogued job that has draft OCR (or a job-id filter)."""
         base = root or repo_root()
-        ocr_root = report_dir(base)
+        ocr_root = None
         jobs = list(OCR_JOBS.values())
         if job_ids:
             wanted = set(job_ids)
@@ -148,7 +148,7 @@ class SourceFormulaIndex:
         formulas: list[SourceFormula] = []
         job_summaries: list[dict[str, Any]] = []
         for job in jobs:
-            ocr_dir = ocr_root / job.job_id / "ocr"
+            ocr_dir = ocr_job_dir(job.job_id, base)
             found = SourceFormulaIndex.scan_job(job, ocr_dir)
             page_files = (
                 len(list(ocr_dir.glob("page-*.ocr.json"))) if ocr_dir.is_dir() else 0
@@ -158,7 +158,7 @@ class SourceFormulaIndex:
                     "jobId": job.job_id,
                     "pickList": job.pick_list,
                     "ref": job.ref,
-                    "ocrDir": str(Path(job.job_id) / "ocr"),
+                    "ocrDir": str(ocr_dir),
                     "ocrPages": page_files,
                     "formulaCount": len(found),
                     "numberedCount": sum(
@@ -174,8 +174,8 @@ class SourceFormulaIndex:
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "ocrRoot": str(ocr_root),
             "ocrRootNote": (
-                "Host: tmp/reports/python/heat-treatment/<job-id>/ocr/; "
-                "container: /app/reports/heat-treatment/<job-id>/ocr/"
+                "Host: tmp/sources/<topic>/<group>/OCR/<source-id>/; "
+                "container: /app/tmp/sources/<topic>/<group>/OCR/<source-id>/"
             ),
             "jobCount": len(job_summaries),
             "jobsWithOcr": sum(1 for j in job_summaries if j["ocrPages"] > 0),

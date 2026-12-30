@@ -4,6 +4,7 @@ import { CorrelationName } from '../enums/correlation-name.enum';
 /** One entry returned by GET /thermodynamics/correlations */
 export type CorrelationListEntry = {
   name: CorrelationName;
+  title: string;
   geometry: FlowGeometry[];
   /** Validity range [Re_min, Re_max]. Re_max is "Infinity" when there is no upper bound. */
   Re?: [number, number | string];

@@ -18,7 +18,12 @@ import sys
 from pathlib import Path
 
 from stern_nsrds.build_dataset import SternDatasetBuilder
-from stern_nsrds.paths import default_processed_dir, default_report_dir, normalize_source
+from stern_nsrds.paths import (
+    default_ocr_dir,
+    default_processed_dir,
+    default_report_dir,
+    normalize_source,
+)
 
 
 def _repo_root() -> Path:
@@ -35,7 +40,7 @@ def _build_one(root: Path, source: str, report_dir: Path | None, processed_dir: 
     src = normalize_source(source)
     rdir = report_dir or default_report_dir(root, src)
     pdir = processed_dir or default_processed_dir(root, src)
-    ocr_dir = rdir / "ocr"
+    ocr_dir = default_ocr_dir(root, src)
     if not ocr_dir.is_dir():
         raise FileNotFoundError(f"OCR dir missing: {ocr_dir} (run make stern-nsrds-ocr SOURCE={src})")
     builder = SternDatasetBuilder(source=src, ocr_dir=ocr_dir, processed_dir=pdir)

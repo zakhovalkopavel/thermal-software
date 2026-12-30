@@ -14,7 +14,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from heat_treatment_data.paths import ocr_report_dir, repo_root, solution_source_dir
+from heat_treatment_data.paths import ocr_job_dir, repo_root, solution_source_dir
 from heat_treatment_data.solution_compound_files import SolutionCompoundFiles
 from heat_treatment_data.zemaitis_parameter_tables import ZemaitisParameterTables
 from heat_treatment_ocr.zemaitis_formula_list import ZemaitisFormulaList
@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--processed", type=Path, default=None)
     args = parser.parse_args(argv)
     root = repo_root()
-    ocr_dir = args.ocr_dir or (ocr_report_dir(root) / _JOB / "ocr")
+    ocr_dir = args.ocr_dir or ocr_job_dir(_JOB, root)
     if not ocr_dir.is_dir():
         print(f"missing OCR directory: {ocr_dir}", file=sys.stderr)
         return 1

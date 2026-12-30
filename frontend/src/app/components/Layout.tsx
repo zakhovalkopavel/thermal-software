@@ -118,12 +118,12 @@ export function Layout() {
 
           <IconButton
             color="inherit"
-            edge="start"
+            edge="end"
             aria-label="Open navigation menu"
             aria-controls="app-nav-drawer"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            sx={{ display: { xs: 'inline-flex', md: 'none' } }}
+            sx={{ display: { xs: 'inline-flex', md: 'none' }, ml: 'auto' }}
           >
             <MenuIcon />
           </IconButton>

@@ -14,7 +14,7 @@ Sources (shared/sources/compound-data/nist-janaf/)
   py-janaf/data/<ID>.txt, py-janaf/janaf.json, PROVENANCE.txt — NIST-JANAF tables, parsed with the
                            janaf package; their ids are attached to the records by Hill formula
 
-Sources (tmp/sources/NASA/)
+Sources (tmp/sources/physical-properties/NASA/)
 ------------------------------
   nasa7-origin.dat, nasa9-origin.dat, nasa9-new.dat — NASA-7 / NASA-9 polynomials, parsed with the
                            nasa_thermo package; their species keys are attached to the records by Hill
@@ -28,7 +28,7 @@ Sources (shared/sources/transport-parameters.json)
   equations, σ and ε/k tagged by potential, and Svehla's transport methods (the pure species on the
   records, the pairs in interactions.json)
 
-Sources (shared/sources/compound-data/pubchem/)
+Sources (tmp/sources/physical-properties/pubchem/)
 -----------------------------------------------
   pubchem-<class>.jsonl  — PubChem answers of the CAS numbers the chemicals identifier files miss (inorganic,
                            organic, unclassified), filled by the second step, fetch_pubchem_identifiers.py
@@ -104,7 +104,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--no-janaf", action="store_true", help="Do not attach JANAF table ids")
     p.add_argument(
-        "--nasa-dir", metavar="DIR", type=Path, default=Path("tmp/sources/NASA"),
+        "--nasa-dir", metavar="DIR", type=Path, default=Path("tmp/sources/physical-properties/NASA"),
         help="NASA-7 / NASA-9 sources (nasa7-origin.dat, nasa9-origin.dat, nasa9-new.dat) (default: %(default)s)",
     )
     p.add_argument("--no-nasa", action="store_true", help="Do not attach NASA-7 / NASA-9 keys")
@@ -114,7 +114,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--no-coolprop", action="store_true", help="Do not attach CoolProp fluid keys")
     p.add_argument(
-        "--pubchem-dir", metavar="DIR", type=Path, default=Path("shared/sources/compound-data/pubchem"),
+        "--pubchem-dir", metavar="DIR", type=Path, default=Path("tmp/sources/physical-properties/pubchem"),
         help="PubChem files pubchem-<class>.jsonl from fetch_pubchem_identifiers.py (default: %(default)s)",
     )
     p.add_argument("--no-pubchem", action="store_true", help="Do not use the PubChem files")

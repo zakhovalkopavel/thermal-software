@@ -18,7 +18,22 @@ export { BodyGeometryResultDto } from './geometry/body-geometry-result.dto';
 // ── Dimensionless numbers (full set) ──────────────────────────────────────────
 export { DimensionlessInputDto } from './dimensionless/dimensionless-input.dto';
 export { CondensationFilmInputDto } from './dimensionless/condensation-film-input.dto';
+export { PoolBoilingInputDto } from './dimensionless/pool-boiling-input.dto';
+export { FilmBoilingInputDto } from './dimensionless/film-boiling-input.dto';
+export { FluidizedBedInputDto } from './dimensionless/fluidized-bed-input.dto';
+export { FluidizedBedLimitsDto } from './dimensionless/fluidized-bed-limits.dto';
+export { FluidizedBedResultDto } from './dimensionless/fluidized-bed-result.dto';
+export { FlowBoilingInputDto } from './dimensionless/flow-boiling-input.dto';
+export { HtcSurfaceInputDto } from './dimensionless/htc-surface-input.dto';
+export { GasRadiationInputDto } from './dimensionless/gas-radiation-input.dto';
+export { RegimeHintDto } from './dimensionless/regime-hint.dto';
+export { RankedCorrelationDto } from './dimensionless/ranked-correlation.dto';
+export { ChfInputDto } from './dimensionless/chf-input.dto';
+export { ChfOverridesDto } from './dimensionless/chf-overrides.dto';
+export { ChfResultDto } from './dimensionless/chf-result.dto';
 export { DimensionlessResultDto } from './dimensionless/dimensionless-result.dto';
+export { NusseltTinyResultDto } from './dimensionless/nusselt-tiny-result.dto';
+export { HtcTinyResultDto } from './dimensionless/htc-tiny-result.dto';
 export { ResolvedDimensionlessPropsDto } from './dimensionless/resolved-dimensionless-props.dto';
 
 // ── Scalar dimensionless numbers ──────────────────────────────────────────────

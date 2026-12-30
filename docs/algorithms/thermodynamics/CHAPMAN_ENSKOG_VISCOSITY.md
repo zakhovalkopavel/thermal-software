@@ -87,8 +87,8 @@ only when CoolProp residual/critical applies
 
 ## Density (unchanged)
 
-See [`GAS_DENSITY.md`](./GAS_DENSITY.md): Helmholtz → Peng–Robinson → ideal-gas
-envelope (else throw).
+See [`GAS_DENSITY.md`](./GAS_DENSITY.md): ideal gas → Peng–Robinson → Helmholtz
+from \(T_r,P_r\) (else throw).
 
 ## Source files
 

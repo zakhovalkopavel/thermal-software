@@ -6,9 +6,12 @@ export type SolutionPropertyResult = {
   massFraction: number;
   temperatureK: number;
   pressurePa: number;
+  liquidTmin_K?: number | null;
+  liquidTmax_K?: number | null;
   waterActivity: PropertyPrediction;
   meanIonicActivityCoefficient: PropertyPrediction;
   boilingTemperature: PropertyPrediction;
+  freezeOutConcentration?: PropertyPrediction;
   saturationConcentration: PropertyPrediction;
   boilingSaturation: PropertyPrediction;
   density: PropertyPrediction;

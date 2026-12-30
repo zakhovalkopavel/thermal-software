@@ -15,8 +15,3 @@ export const NAKAMOTO_FLUORIDE_EXCHANGE = {
   AlF3: { caF2PerMol: 1.5, caOPerMol: 1.5, oxide: 'Al2O3', oxidePerMol: 0.5 },
   F:    { caF2PerMol: 0.5, caOPerMol: 0.5, oxide: null,    oxidePerMol: 0 },
 } as const;
-
-/** Fluoride keys that participate in the exchange (CaF₂ is kept as-is). */
-export const NAKAMOTO_EXCHANGE_FLUORIDE_KEYS = Object.keys(
-  NAKAMOTO_FLUORIDE_EXCHANGE,
-) as (keyof typeof NAKAMOTO_FLUORIDE_EXCHANGE)[];

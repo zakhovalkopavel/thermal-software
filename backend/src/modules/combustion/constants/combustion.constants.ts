@@ -5,7 +5,7 @@ export const COMBUSTION = {
   ASH_CAPACITY_J_KGK:     1_000,
   ATMOSPHERIC_PRESSURE_PA: STANDARD_CONDITIONS.PRESSURE_PA,
   FLAME_ROOT_TOL:          1e-6,
-  /** Flame temperature search range [K]; the upper end exceeds the cp data range (no dissociation in the model) */
+  /** Flame temperature search range [K]; the upper end exceeds the NASA cp range */
   FLAME_T_MIN_K:           50,
   FLAME_T_MAX_K:           20_000,
   DEFAULT_PO2:             0.21,

@@ -1,0 +1,1440 @@
+{
+ "format": {
+  "id": "htc-data-fluid",
+  "version": 1
+ },
+ "compoundId": "1,1,2-trichlorotrifluoroethane",
+ "name": "1,1,2-trichlorotrifluoroethane",
+ "units": {
+  "wallSuperheatK": "K",
+  "wallTemperatureK": "K",
+  "heatFlux_W_m2": "W/m2",
+  "alpha_W_m2K": "W/(m2*K)",
+  "pressurePa": "Pa",
+  "bulkSubcoolingK": "K",
+  "velocity_m_s": "m/s",
+  "diameterM": "m",
+  "rPrime": "1"
+ },
+ "sets": [
+  {
+   "id": "elkassabgiLienhard1988-printed-table1-freon-113",
+   "kind": "critical-flux",
+   "ref": "ElkassabgiLienhard1988",
+   "pages": "483",
+   "confidence": "measured",
+   "origin": {
+    "table": "elkassabgiLienhard1988/printed#table1",
+    "series": "freon-113"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "nichrome",
+    "geometry": "horizontal wire",
+    "wallCompoundId": "nichrome"
+   },
+   "points": [
+    {
+     "rPrime": 0.1985,
+     "heatFlux_W_m2": 285000.0
+    },
+    {
+     "rPrime": 0.248,
+     "heatFlux_W_m2": 265000.0
+    },
+    {
+     "rPrime": 0.3115,
+     "heatFlux_W_m2": 237000.0
+    },
+    {
+     "rPrime": 0.3725,
+     "heatFlux_W_m2": 219000.0
+    }
+   ]
+  },
+  {
+   "id": "hesse1973-printed-table3-100000",
+   "kind": "boiling-curve",
+   "ref": "Hesse1973",
+   "pages": "1625-1626",
+   "confidence": "measured",
+   "origin": {
+    "table": "hesse1973/printed#table3"
+   },
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "nickel",
+    "geometry": "horizontal tube",
+    "diameterM": 0.014,
+    "wallCompoundId": "nickel",
+    "pressurePa": 100000.0
+   },
+   "points": [
+    {
+     "heatFlux_W_m2": 66400.0,
+     "wallSuperheatK": 12.65,
+     "alpha_W_m2K": 5249.01,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 86800.0,
+     "wallSuperheatK": 13.74,
+     "alpha_W_m2K": 6317.32,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 107200.0,
+     "wallSuperheatK": 14.79,
+     "alpha_W_m2K": 7248.14,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 148400.0,
+     "wallSuperheatK": 16.85,
+     "alpha_W_m2K": 8807.12,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 170800.0,
+     "wallSuperheatK": 19.14,
+     "alpha_W_m2K": 8923.72,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 178100.0,
+     "wallSuperheatK": 20.79,
+     "alpha_W_m2K": 8566.62,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 47000.0,
+     "wallSuperheatK": 12.21,
+     "alpha_W_m2K": 3849.3,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 86000.0,
+     "wallSuperheatK": 14.18,
+     "alpha_W_m2K": 6064.88,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 116300.0,
+     "wallSuperheatK": 15.47,
+     "alpha_W_m2K": 7517.78,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 173000.0,
+     "wallSuperheatK": 19.7,
+     "alpha_W_m2K": 8781.73,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 174800.0,
+     "wallSuperheatK": 22.54,
+     "alpha_W_m2K": 7755.1,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 154100.0,
+     "wallSuperheatK": 26.9,
+     "alpha_W_m2K": 5728.62,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 120000.0,
+     "wallSuperheatK": 31.1,
+     "alpha_W_m2K": 3858.52,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 112600.0,
+     "wallSuperheatK": 33.1,
+     "alpha_W_m2K": 3401.81,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 102900.0,
+     "wallSuperheatK": 35.2,
+     "alpha_W_m2K": 2923.3,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 90600.0,
+     "wallSuperheatK": 36.1,
+     "alpha_W_m2K": 2509.7,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 74900.0,
+     "wallSuperheatK": 39.2,
+     "alpha_W_m2K": 1910.71,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 61600.0,
+     "wallSuperheatK": 42.1,
+     "alpha_W_m2K": 1463.18,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 54500.0,
+     "wallSuperheatK": 45.1,
+     "alpha_W_m2K": 1208.43,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 41800.0,
+     "wallSuperheatK": 48.0,
+     "alpha_W_m2K": 870.833,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 31400.0,
+     "wallSuperheatK": 58.2,
+     "alpha_W_m2K": 539.519,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 27500.0,
+     "wallSuperheatK": 60.5,
+     "alpha_W_m2K": 454.545,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 27300.0,
+     "wallSuperheatK": 69.1,
+     "alpha_W_m2K": 395.08,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 29100.0,
+     "wallSuperheatK": 75.6,
+     "alpha_W_m2K": 384.921,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 26100.0,
+     "wallSuperheatK": 84.4,
+     "alpha_W_m2K": 309.242,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 26200.0,
+     "wallSuperheatK": 93.3,
+     "alpha_W_m2K": 280.815,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 31300.0,
+     "wallSuperheatK": 102.8,
+     "alpha_W_m2K": 304.475,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 30900.0,
+     "wallSuperheatK": 116.6,
+     "alpha_W_m2K": 265.009,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hesse1973-printed-table3-50000",
+   "kind": "boiling-curve",
+   "ref": "Hesse1973",
+   "pages": "1625-1626",
+   "confidence": "measured",
+   "origin": {
+    "table": "hesse1973/printed#table3"
+   },
+   "conditions": {
+    "bulkSubcoolingK": 0,
+    "wall": "nickel",
+    "geometry": "horizontal tube",
+    "diameterM": 0.014,
+    "wallCompoundId": "nickel",
+    "pressurePa": 50000.0
+   },
+   "points": [
+    {
+     "heatFlux_W_m2": 81600.0,
+     "wallSuperheatK": 17.59,
+     "alpha_W_m2K": 4639.0,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 101100.0,
+     "wallSuperheatK": 18.82,
+     "alpha_W_m2K": 5371.94,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 127700.0,
+     "wallSuperheatK": 21.19,
+     "alpha_W_m2K": 6026.43,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 137300.0,
+     "wallSuperheatK": 22.82,
+     "alpha_W_m2K": 6016.65,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 76400.0,
+     "wallSuperheatK": 17.67,
+     "alpha_W_m2K": 4323.71,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 67000.0,
+     "wallSuperheatK": 16.86,
+     "alpha_W_m2K": 3973.9,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 40900.0,
+     "wallSuperheatK": 15.34,
+     "alpha_W_m2K": 2666.23,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 33000.0,
+     "wallSuperheatK": 14.45,
+     "alpha_W_m2K": 2283.74,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 139200.0,
+     "wallSuperheatK": 23.6,
+     "alpha_W_m2K": 5898.31,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 120900.0,
+     "wallSuperheatK": 21.65,
+     "alpha_W_m2K": 5584.3,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 102700.0,
+     "wallSuperheatK": 20.06,
+     "alpha_W_m2K": 5119.64,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 73400.0,
+     "wallSuperheatK": 18.28,
+     "alpha_W_m2K": 4015.32,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 52400.0,
+     "wallSuperheatK": 17.21,
+     "alpha_W_m2K": 3044.74,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 37600.0,
+     "wallSuperheatK": 16.27,
+     "alpha_W_m2K": 2311.0,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 30100.0,
+     "wallSuperheatK": 15.46,
+     "alpha_W_m2K": 1946.96,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 116500.0,
+     "wallSuperheatK": 20.18,
+     "alpha_W_m2K": 5773.04,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 137700.0,
+     "wallSuperheatK": 23.12,
+     "alpha_W_m2K": 5955.88,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 132480.0,
+     "wallSuperheatK": 25.51,
+     "alpha_W_m2K": 5193.26,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 124700.0,
+     "wallSuperheatK": 28.21,
+     "alpha_W_m2K": 4420.42,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 108900.0,
+     "wallSuperheatK": 30.8,
+     "alpha_W_m2K": 3535.71,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 100300.0,
+     "wallSuperheatK": 32.5,
+     "alpha_W_m2K": 3086.15,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 89200.0,
+     "wallSuperheatK": 34.7,
+     "alpha_W_m2K": 2570.61,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 71800.0,
+     "wallSuperheatK": 37.9,
+     "alpha_W_m2K": 1894.46,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 66500.0,
+     "wallSuperheatK": 40.6,
+     "alpha_W_m2K": 1637.93,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 55300.0,
+     "wallSuperheatK": 43.8,
+     "alpha_W_m2K": 1262.56,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 46100.0,
+     "wallSuperheatK": 53.1,
+     "alpha_W_m2K": 868.173,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 42100.0,
+     "wallSuperheatK": 59.8,
+     "alpha_W_m2K": 704.013,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 37600.0,
+     "wallSuperheatK": 66.8,
+     "alpha_W_m2K": 562.874,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 36700.0,
+     "wallSuperheatK": 78.6,
+     "alpha_W_m2K": 466.921,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 34800.0,
+     "wallSuperheatK": 88.0,
+     "alpha_W_m2K": 395.455,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 32300.0,
+     "wallSuperheatK": 99.6,
+     "alpha_W_m2K": 324.297,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 28400.0,
+     "wallSuperheatK": 108.8,
+     "alpha_W_m2K": 261.029,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 30400.0,
+     "wallSuperheatK": 119.4,
+     "alpha_W_m2K": 254.606,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 28100.0,
+     "wallSuperheatK": 130.1,
+     "alpha_W_m2K": 215.988,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 30300.0,
+     "wallSuperheatK": 139.1,
+     "alpha_W_m2K": 217.829,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "heatFlux_W_m2": 33800.0,
+     "wallSuperheatK": 149.5,
+     "alpha_W_m2K": 226.087,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kalinin1987-figure-reads-fig47f-isothermal",
+   "kind": "boiling-curve",
+   "ref": "KalininBerlinKostiouk1987",
+   "pages": "317",
+   "figure": "47f",
+   "confidence": "figure-read",
+   "origin": {
+    "table": "kalinin1987/figure-reads#fig47f",
+    "series": "isothermal"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   },
+   "points": [
+    {
+     "wallSuperheatK": 19.11,
+     "heatFlux_W_m2": 149000.0,
+     "alpha_W_m2K": 7796.96,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 21.8,
+     "heatFlux_W_m2": 175200.0,
+     "alpha_W_m2K": 8036.7,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 24.43,
+     "heatFlux_W_m2": 170700.0,
+     "alpha_W_m2K": 6987.31,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 27.14,
+     "heatFlux_W_m2": 185300.0,
+     "alpha_W_m2K": 6827.56,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 58.93,
+     "heatFlux_W_m2": 12370.0,
+     "alpha_W_m2K": 209.91,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 83.3,
+     "heatFlux_W_m2": 14560.0,
+     "alpha_W_m2K": 174.79,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 89.06,
+     "heatFlux_W_m2": 15590.0,
+     "alpha_W_m2K": 175.051,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 97.21,
+     "heatFlux_W_m2": 18410.0,
+     "alpha_W_m2K": 189.384,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kalinin1987-figure-reads-fig47f-non-isothermal",
+   "kind": "boiling-curve",
+   "ref": "KalininBerlinKostiouk1987",
+   "pages": "317",
+   "figure": "47f",
+   "confidence": "figure-read",
+   "origin": {
+    "table": "kalinin1987/figure-reads#fig47f",
+    "series": "non-isothermal"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "pressureAssumed": true,
+    "subcoolingAssumed": true
+   },
+   "points": [
+    {
+     "wallSuperheatK": 21.6,
+     "heatFlux_W_m2": 142800.0,
+     "alpha_W_m2K": 6611.11,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 22.54,
+     "heatFlux_W_m2": 157600.0,
+     "alpha_W_m2K": 6992.01,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 23.71,
+     "heatFlux_W_m2": 122500.0,
+     "alpha_W_m2K": 5166.6,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 24.06,
+     "heatFlux_W_m2": 136900.0,
+     "alpha_W_m2K": 5689.94,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 26.57,
+     "heatFlux_W_m2": 147200.0,
+     "alpha_W_m2K": 5540.08,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 26.86,
+     "heatFlux_W_m2": 132300.0,
+     "alpha_W_m2K": 4925.54,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 27.43,
+     "heatFlux_W_m2": 158900.0,
+     "alpha_W_m2K": 5792.93,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 31.14,
+     "heatFlux_W_m2": 160200.0,
+     "alpha_W_m2K": 5144.51,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 34.57,
+     "heatFlux_W_m2": 151500.0,
+     "alpha_W_m2K": 4382.41,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 38.83,
+     "heatFlux_W_m2": 129700.0,
+     "alpha_W_m2K": 3340.2,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 40.31,
+     "heatFlux_W_m2": 111700.0,
+     "alpha_W_m2K": 2771.02,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 42.23,
+     "heatFlux_W_m2": 89590.0,
+     "alpha_W_m2K": 2121.48,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 42.93,
+     "heatFlux_W_m2": 66750.0,
+     "alpha_W_m2K": 1554.86,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 44.73,
+     "heatFlux_W_m2": 76590.0,
+     "alpha_W_m2K": 1712.27,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 45.92,
+     "heatFlux_W_m2": 66290.0,
+     "alpha_W_m2K": 1443.6,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 52.21,
+     "heatFlux_W_m2": 26390.0,
+     "alpha_W_m2K": 505.459,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 58.75,
+     "heatFlux_W_m2": 34890.0,
+     "alpha_W_m2K": 593.872,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 61.06,
+     "heatFlux_W_m2": 16430.0,
+     "alpha_W_m2K": 269.08,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 65.61,
+     "heatFlux_W_m2": 31100.0,
+     "alpha_W_m2K": 474.013,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 68.2,
+     "heatFlux_W_m2": 14450.0,
+     "alpha_W_m2K": 211.877,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 69.06,
+     "heatFlux_W_m2": 28650.0,
+     "alpha_W_m2K": 414.857,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 74.53,
+     "heatFlux_W_m2": 14220.0,
+     "alpha_W_m2K": 190.796,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 77.93,
+     "heatFlux_W_m2": 31550.0,
+     "alpha_W_m2K": 404.851,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 93.94,
+     "heatFlux_W_m2": 19540.0,
+     "alpha_W_m2K": 208.005,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 102.7,
+     "heatFlux_W_m2": 18080.0,
+     "alpha_W_m2K": 176.047,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramilison1987-printed-table1-Freon-113-teflon",
+   "kind": "boiling-curve",
+   "ref": "RamilisonLienhard1987",
+   "pages": "749",
+   "confidence": "measured",
+   "origin": {
+    "table": "ramilison1987/printed#table1",
+    "series": "Freon-113 teflon"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "geometry": "horizontal plate",
+    "surfaceFinish": "teflon",
+    "wallCompoundId": "copper"
+   },
+   "points": [
+    {
+     "wallSuperheatK": 32.5,
+     "heatFlux_W_m2": 216600.0,
+     "alpha_W_m2K": 6664.62,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 29.4,
+     "heatFlux_W_m2": 174900.0,
+     "alpha_W_m2K": 5948.98,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 26.9,
+     "heatFlux_W_m2": 135700.0,
+     "alpha_W_m2K": 5044.61,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 24.7,
+     "heatFlux_W_m2": 99500.0,
+     "alpha_W_m2K": 4028.34,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 22.4,
+     "heatFlux_W_m2": 66200.0,
+     "alpha_W_m2K": 2955.36,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 19.7,
+     "heatFlux_W_m2": 37200.0,
+     "alpha_W_m2K": 1888.32,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 35.2,
+     "heatFlux_W_m2": 237700.0,
+     "alpha_W_m2K": 6752.84,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 34.7,
+     "heatFlux_W_m2": 235200.0,
+     "alpha_W_m2K": 6778.1,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 31.6,
+     "heatFlux_W_m2": 207700.0,
+     "alpha_W_m2K": 6572.78,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 113.4,
+     "heatFlux_W_m2": 20900.0,
+     "alpha_W_m2K": 184.303,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 32.0,
+     "heatFlux_W_m2": 208200.0,
+     "alpha_W_m2K": 6506.25,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 112.4,
+     "heatFlux_W_m2": 20600.0,
+     "alpha_W_m2K": 183.274,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 99.3,
+     "heatFlux_W_m2": 19200.0,
+     "alpha_W_m2K": 193.353,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 93.2,
+     "heatFlux_W_m2": 18800.0,
+     "alpha_W_m2K": 201.717,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 85.9,
+     "heatFlux_W_m2": 19500.0,
+     "alpha_W_m2K": 227.008,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 80.7,
+     "heatFlux_W_m2": 19900.0,
+     "alpha_W_m2K": 246.592,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 76.4,
+     "heatFlux_W_m2": 22900.0,
+     "alpha_W_m2K": 299.738,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 122.1,
+     "heatFlux_W_m2": 21600.0,
+     "alpha_W_m2K": 176.904,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 119.1,
+     "heatFlux_W_m2": 21000.0,
+     "alpha_W_m2K": 176.322,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramilison1987-printed-table1-Freon-113-mirror",
+   "kind": "boiling-curve",
+   "ref": "RamilisonLienhard1987",
+   "pages": "749",
+   "confidence": "measured",
+   "origin": {
+    "table": "ramilison1987/printed#table1",
+    "series": "Freon-113 mirror"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "geometry": "horizontal plate",
+    "surfaceFinish": "mirror",
+    "wallCompoundId": "copper"
+   },
+   "points": [
+    {
+     "wallSuperheatK": 33.5,
+     "heatFlux_W_m2": 169800.0,
+     "alpha_W_m2K": 5068.66,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 36.0,
+     "heatFlux_W_m2": 195400.0,
+     "alpha_W_m2K": 5427.78,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 26.9,
+     "heatFlux_W_m2": 123600.0,
+     "alpha_W_m2K": 4594.8,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 21.7,
+     "heatFlux_W_m2": 67900.0,
+     "alpha_W_m2K": 3129.03,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 16.7,
+     "heatFlux_W_m2": 48500.0,
+     "alpha_W_m2K": 2904.19,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 31.8,
+     "heatFlux_W_m2": 157700.0,
+     "alpha_W_m2K": 4959.12,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 34.7,
+     "heatFlux_W_m2": 192400.0,
+     "alpha_W_m2K": 5544.67,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 117.8,
+     "heatFlux_W_m2": 21400.0,
+     "alpha_W_m2K": 181.664,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 26.9,
+     "heatFlux_W_m2": 123200.0,
+     "alpha_W_m2K": 4579.93,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 107.5,
+     "heatFlux_W_m2": 19300.0,
+     "alpha_W_m2K": 179.535,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 100.1,
+     "heatFlux_W_m2": 17200.0,
+     "alpha_W_m2K": 171.828,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 88.6,
+     "heatFlux_W_m2": 15600.0,
+     "alpha_W_m2K": 176.072,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 84.5,
+     "heatFlux_W_m2": 15100.0,
+     "alpha_W_m2K": 178.698,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 79.7,
+     "heatFlux_W_m2": 15100.0,
+     "alpha_W_m2K": 189.46,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 73.2,
+     "heatFlux_W_m2": 16000.0,
+     "alpha_W_m2K": 218.579,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 66.1,
+     "heatFlux_W_m2": 18400.0,
+     "alpha_W_m2K": 278.366,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 65.4,
+     "heatFlux_W_m2": 18700.0,
+     "alpha_W_m2K": 285.933,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 63.6,
+     "heatFlux_W_m2": 19700.0,
+     "alpha_W_m2K": 309.748,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramilison1987-printed-table1-Freon-113-rough",
+   "kind": "boiling-curve",
+   "ref": "RamilisonLienhard1987",
+   "pages": "749",
+   "confidence": "measured",
+   "origin": {
+    "table": "ramilison1987/printed#table1",
+    "series": "Freon-113 rough"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "copper",
+    "geometry": "horizontal plate",
+    "surfaceFinish": "rough",
+    "wallCompoundId": "copper"
+   },
+   "points": [
+    {
+     "wallSuperheatK": 15.3,
+     "heatFlux_W_m2": 217400.0,
+     "alpha_W_m2K": 14209.2,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 11.8,
+     "heatFlux_W_m2": 101200.0,
+     "alpha_W_m2K": 8576.27,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 12.9,
+     "heatFlux_W_m2": 141700.0,
+     "alpha_W_m2K": 10984.5,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 10.6,
+     "heatFlux_W_m2": 72100.0,
+     "alpha_W_m2K": 6801.89,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 9.1,
+     "heatFlux_W_m2": 38600.0,
+     "alpha_W_m2K": 4241.76,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 13.9,
+     "heatFlux_W_m2": 178900.0,
+     "alpha_W_m2K": 12870.5,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 18.0,
+     "heatFlux_W_m2": 221500.0,
+     "alpha_W_m2K": 12305.6,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 13.3,
+     "heatFlux_W_m2": 169900.0,
+     "alpha_W_m2K": 12774.4,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 121.2,
+     "heatFlux_W_m2": 21900.0,
+     "alpha_W_m2K": 180.693,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 12.6,
+     "heatFlux_W_m2": 139900.0,
+     "alpha_W_m2K": 11103.2,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 121.7,
+     "heatFlux_W_m2": 21600.0,
+     "alpha_W_m2K": 177.486,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 114.2,
+     "heatFlux_W_m2": 19600.0,
+     "alpha_W_m2K": 171.629,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 104.4,
+     "heatFlux_W_m2": 18500.0,
+     "alpha_W_m2K": 177.203,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 95.6,
+     "heatFlux_W_m2": 16200.0,
+     "alpha_W_m2K": 169.456,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 85.6,
+     "heatFlux_W_m2": 14600.0,
+     "alpha_W_m2K": 170.561,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 76.7,
+     "heatFlux_W_m2": 13200.0,
+     "alpha_W_m2K": 172.099,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 68.3,
+     "heatFlux_W_m2": 12400.0,
+     "alpha_W_m2K": 181.552,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 61.3,
+     "heatFlux_W_m2": 12100.0,
+     "alpha_W_m2K": 197.39,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 54.9,
+     "heatFlux_W_m2": 12800.0,
+     "alpha_W_m2K": 233.151,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 47.1,
+     "heatFlux_W_m2": 14600.0,
+     "alpha_W_m2K": 309.979,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    },
+    {
+     "wallSuperheatK": 41.4,
+     "heatFlux_W_m2": 16300.0,
+     "alpha_W_m2K": 393.72,
+     "derived": [
+      "alpha_W_m2K"
+     ]
+    }
+   ]
+  }
+ ]
+}

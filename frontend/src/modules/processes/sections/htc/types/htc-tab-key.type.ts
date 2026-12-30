@@ -1,1 +1,1 @@
-export type HtcTabKey = 'htc' | 'body';
+export type HtcTabKey = 'htc' | 'chf' | 'body';

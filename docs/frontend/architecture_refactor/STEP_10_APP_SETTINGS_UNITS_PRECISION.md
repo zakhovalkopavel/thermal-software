@@ -9,6 +9,8 @@
 
 ---
 
+**Already implemented** (with Other materials): `shared/settings` as a module store (`store/app-settings.store.ts`, read with `useSyncExternalStore`, so there is no provider), `shared/units` (`useQuantityUnits()`), `QuantityField`, and `quantity` on `ResultTable` columns and `XYLineChart` axes. Open: `language`, `SettingsMenu`, precision, `ResultCard`, `ScatterChart`, and the other pages.
+
 ## 1. Current state
 
 - **Temperature units differ by page:**
@@ -27,7 +29,7 @@
 | Setting | Values | Default | Internal (canonical) unit |
 |---------|--------|---------|---------------------------|
 | `temperatureUnit` | `C`, `K` | `C` | K |
-| `pressureUnit` | `Pa`, `kPa`, `bar`, `atm` | `Pa` | Pa |
+| `pressureUnit` | `bar`, `Pa`, `atm` | `bar` | Pa |
 | `language` | languages with resources | browser language, otherwise `en` | — |
 
 **Files in `src/shared/settings/`:**
@@ -38,11 +40,11 @@
 | `constants/app-settings-defaults.constants.ts` | Defaults |
 | `constants/app-settings-storage.constants.ts` | `localStorage` key `thermal.settings` and schema version `1` |
 | `mappers/read-stored-settings.mapper.ts` | Parses stored JSON; unknown version or invalid values fall back to the defaults per field; a `thermal.language` value from Step 09 is migrated into `language` and the old key is removed |
-| `components/AppSettingsProvider.tsx` | Context holding the settings and a `setSetting(key, value)` function; persists on change; `language` calls `i18n.changeLanguage` |
-| `hooks/useAppSettings.ts` | Reads the context |
+| `store/app-settings.store.ts` | `appSettingsStore` with `get`, `set(patch)` and `subscribe`; persists on change; `language` calls `i18n.changeLanguage` |
+| `hooks/useAppSettings.ts` | Reads the store and re-renders on change |
 | `src/app/components/SettingsMenu.tsx` | Gear icon in the AppBar that opens a popover with three selects. The Step 09 `LanguageSwitcher` moves into it; the language select is hidden while only one language is available |
 
-There are **no page-level unit toggles**. The global setting is the only control.
+Unit switches **stay in the forms**: each one shows and changes this global setting, so a change on one page applies to all pages and to results already on the screen.
 
 ## 3. Units
 
@@ -54,7 +56,7 @@ There are **no page-level unit toggles**. The global setting is the only control
 | `constants/temperature-units.constants.ts` | `{ C: { symbol: '°C', fromKelvin, toKelvin }, K: { symbol: 'K', ... } }` |
 | `constants/temperature-delta-units.constants.ts` | Same symbols; conversion without the 273.15 offset |
 | `constants/pressure-units.constants.ts` | `Pa` ×1, `kPa` ×1e3, `bar` ×1e5, `atm` ×101325, with symbols |
-| `hooks/useQuantityUnit.ts` | `useQuantityUnit(quantity)` returns `{ symbol, toDisplay(canonical), fromInput(display) }` for the current setting |
+| `hooks/useQuantityUnits.ts` | `useQuantityUnits()[quantity]` is `{ symbol, toDisplay(canonical), fromInput(display) }` for the current setting |
 
 **Rules:**
 
@@ -63,14 +65,14 @@ There are **no page-level unit toggles**. The global setting is the only control
    - Request mappers no longer convert °C to K.
 2. **Conversion happens only at display and input:**
    - `FormQuantityField` shows `toDisplay(value)` with `symbol`, and stores `fromInput(typed)`;
-   - result cards, table columns and chart axes convert through `useQuantityUnit`.
+   - result cards, table columns and chart axes convert through `useQuantityUnits`.
 
    Switching the unit only re-renders. Form values and requests don't change.
 3. **Every field spec declares its quantity:** `NumberFieldSpec` gains `quantity?: Quantity`, and `unit` is used only when there is no quantity. Temperature differences (`airPreheat_K` and similar offsets) are `temperatureDelta`.
 4. **Chart series declare a quantity per axis:** `ChartAxis` gains `quantity`, and the series mapper output stays canonical. `XYLineChart` converts point values and the axis unit text for display. The CSV export from the chart menu also uses display units, with the unit in the column header.
 5. **Removed:**
    - `shared/utils/celsius-to-kelvin.ts` and `kelvin-to-celsius.ts`, replaced by the unit constants. Their consumers switch in this commit or, inside sections, during the section migration;
-   - `TemperatureSweep.unit` and the °C/K toggle in `TemperatureSweepFields`;
+   - `TemperatureSweep.unit`; until then `useTemperatureSweep` keeps the sweep in K and links its °C/K toggle to the setting;
    - `TemperatureField`'s `unit` prop;
    - the °C-only fields in thermal distribution and `MaterialPropertyLookup`;
    - the °C or K literals in chart axes and results.
@@ -117,7 +119,7 @@ There are **no page-level unit toggles**. The global setting is the only control
 ## 5. Adoption in this commit
 
 - **Infrastructure:** `shared/settings`, `shared/units`, `SettingsMenu`.
-- **Shared UI:** the formatter, `ResultCard`, `ResultTable`, `XYLineChart`, `ScatterChart` and the chart tooltips use `useFormatQuantity` and `useQuantityUnit`.
+- **Shared UI:** the formatter, `ResultCard`, `ResultTable`, `XYLineChart`, `ScatterChart` and the chart tooltips use `useFormatQuantity` and `useQuantityUnits`.
 - **Shared form:** `FormQuantityField` is added, and `FormNumberFieldGrid` uses it for specs with a temperature or pressure quantity.
 - **Body geometry,** the Step 08 pilot, adopts quantities.
 - **Every other section** adopts settings, quantities and precision in its migration commit (Steps 11 and 12, section checklist item "Units and precision"). Until a section migrates, its existing fixed-unit fields keep working as they are.

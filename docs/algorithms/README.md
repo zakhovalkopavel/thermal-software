@@ -30,7 +30,7 @@ Common library reference:
 | **DIPPR 107 (Aly–Lee)** | `GasPropertiesService` | \(c_1 + c_2[(c_3/T)/\sinh(c_3/T)]^2 + c_4[(c_5/T)/\cosh(c_5/T)]^2\) |
 | **Viscosity (CoolProp / CE / Chung)** | `TransportService` | CoolProp η(T,ρ), dilute def/CE, mix Wilke/Chung — [COOLPROP_CHUNG_VISCOSITY.md](./thermodynamics/COOLPROP_CHUNG_VISCOSITY.md), [CHAPMAN_ENSKOG_VISCOSITY.md](./thermodynamics/CHAPMAN_ENSKOG_VISCOSITY.md) |
 | **Eucken / mixture λ** | `TransportService` | Dilute Eucken after μ; mix HE/Chung — [MIXTURE_THERMAL_CONDUCTIVITY.md](./thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md) |
-| **Gas density** | `GasDensity` | Helmholtz → Peng–Robinson → limited ideal — [GAS_DENSITY.md](./thermodynamics/GAS_DENSITY.md), [HELMHOLTZ_DENSITY.md](./thermodynamics/HELMHOLTZ_DENSITY.md) |
+| **Gas density** | `GasDensity` | Ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\) — [GAS_DENSITY.md](./thermodynamics/GAS_DENSITY.md), [HELMHOLTZ_DENSITY.md](./thermodynamics/HELMHOLTZ_DENSITY.md) |
 | **Decomposition Td (est.)** | Offline compound-data job + `CompoundDecomposition` | Experimental hard cap; Arrhenius/Stern/GC natives — [DECOMPOSITION_TEMPERATURE_ESTIMATION.md](./DECOMPOSITION_TEMPERATURE_ESTIMATION.md) |
 | **Chapman–Enskog D** | `DiffusionService` | Poling `1.858e-3` atm form — [CHAPMAN_ENSKOG_VISCOSITY.md](./thermodynamics/CHAPMAN_ENSKOG_VISCOSITY.md) |
 | **Mixture Cp** | `GasPropertiesService` | \(C_{p,\mathrm{mix}} = \sum_i x_i C_{p,i}(T)\) (mole fractions) |
@@ -83,4 +83,5 @@ Common library reference:
 | [MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md](./MOHAMAD_JAWAD_2022_CONDUCTIVITY_VISCOSITY.md) | Mohamad–Jawad 2022 mineralized-water conductivity and viscosity |
 | [LI_LU_2001_SURFACE_TENSION.md](./LI_LU_2001_SURFACE_TENSION.md) | Li & Lu 2001 aqueous electrolyte surface tension |
 | [zemaitis/README.md](./zemaitis/README.md) | Zemaitis 1986 single-salt activity, water activity, solubility product |
+| [heat-transfer-coefficient/MIKHEEV_EPSILON_L.md](./heat-transfer-coefficient/MIKHEEV_EPSILON_L.md) | Closed fit of Mikheev Table 3-1 thermal-entry factor \(\varepsilon_l\) |
 

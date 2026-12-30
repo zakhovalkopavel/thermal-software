@@ -70,6 +70,7 @@ python/
 │   │   ├── constants/           # formula overrides, class overrides, source priority, PubChem table, transport tables, units
 │   │   └── parsers/             # JANAF CAS index, transport-parameters.json
 │   ├── yaws1999/         # Yaws Chemical Properties Handbook (1999) DjVu → one JSON per table
+│   ├── htc_figure_reads/ # HTC adapter for marker-plot reading in source-extractor
 │   ├── phase_diagrams/   # Slag Atlas / NSRDS-NBS 61 phase-diagram extraction (one export per file)
 │   │   ├── __init__.py       # Public API re-exports
 │   │   ├── constants/  models/  config/      # constants, dataclasses, configs + source registry
@@ -98,6 +99,7 @@ python/
     ├── chemicals_tables/ # Chemicals table parser tests (fixtures from real chemicals rows, shared)
     ├── pubchem/          # PubChem client (throttling, pauses), results, searches, class file tests
     ├── compound_data/    # Merge, writers, JANAF links, PubChem identifiers and formula links, transport parameters tests
+    ├── htc_figure_reads/ # HTC figure-read adapter tests
     ├── phase_diagrams/   # Phase-diagram extraction tests (synthetic images, golden files)
     └── ocr/              # OCR module tests
         ├── test_coordinate_parsing.py
@@ -146,7 +148,7 @@ Modular parser for NASA-7 (SP-273/1971) and NASA-9 (RP-1311/1996 + Burcat ANL-05
 
 **Spec**: [docs/scripts/NASA_THERMO_PARSER_SPEC.md](../docs/scripts/NASA_THERMO_PARSER_SPEC.md)
 
-**Source files**: `tmp/sources/NASA/`
+**Source files**: `tmp/sources/physical-properties/NASA/`
 
 **Output**: `shared/processed/nasa7.json`, `shared/processed/nasa9.json`
 
@@ -181,7 +183,7 @@ Merges the CRC, Perry, Poling, Yaws, TRC, Zabransky, NIST WebBook Shomate and VD
 
 **Spec**: [docs/scripts/COMPOUND_DATA_SPEC.md](../docs/scripts/COMPOUND_DATA_SPEC.md)
 
-**Source files**: `shared/sources/compound-data/chemicals/` (`chemicals/<repo path>`, `dev/data/janaf/janaf_tables_index.csv`, `PROVENANCE.txt`), `shared/sources/compound-data/nist-janaf/` (optional; `--no-janaf` skips it), `shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` (optional; `--no-pubchem` skips them) and `shared/sources/transport-parameters.json` (optional; `--no-transport` skips it)
+**Source files**: `shared/sources/compound-data/chemicals/` (`chemicals/<repo path>`, `dev/data/janaf/janaf_tables_index.csv`, `PROVENANCE.txt`), `shared/sources/compound-data/nist-janaf/` (optional; `--no-janaf` skips it), `tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl` (optional; `--no-pubchem` skips them) and `shared/sources/transport-parameters.json` (optional; `--no-transport` skips it)
 
 **Output**: `shared/processed/compound-data/` (`inorganic/`, `organic/`, `unresolved.json`, `index.json`, `units.json`, `sources.json`, `interactions.json`; cleared before writing); report `tmp/reports/python/compound-data/report.json`
 
@@ -192,6 +194,21 @@ make compound-data-pubchem # step 2: missing CAS + records without CAS → PubCh
 make pubchem-search Q="CaAl2O4"  # on demand: formula, name or CAS → PubChem (printed, kept in the class files)
 make pubchem-search QUERY_FILE=shared/sources/pubchem-queries.txt  # the 551 formulas without a compound-data record
 make compound-data-test    # run unit tests of the five packages (needs rdkit in the python_packages volume)
+```
+
+### HTC figure reads (`src/htc_figure_reads/`)
+
+HTC adapter for boiling marker plots. Generic marker-plot reading lives in
+`source_extract.diagrams.markers`. The adapter checks `RefKey`, writes
+candidates, an overlay, and a review sheet under
+`tmp/reports/python/htc/figure-pipeline/`, and never writes
+`shared/processed/heat-transfer/`. Auto-keep is not overlay acceptance.
+
+**Spec**: [docs/scripts/HTC_FIGURE_READS.md](../docs/scripts/HTC_FIGURE_READS.md)
+
+```bash
+docker compose exec -T python python -m htc_figure_reads --config <figure.config.json> --out <working-dir>
+docker compose exec -T python pytest /app/tests/htc_figure_reads -q
 ```
 
 ### Phase-Diagram Extraction (`src/phase_diagrams/`)
@@ -318,6 +335,9 @@ make compound-data-test
 # Phase-diagram extraction tests
 make pd-test
 docker compose run --rm python python -m pytest /app/tests/phase_diagrams/ -v
+
+# HTC figure-read adapter tests
+docker compose exec -T python pytest /app/tests/htc_figure_reads -q
 
 # OCR tests
 docker-compose exec python python /app/tests/ocr/test_coordinate_parsing.py

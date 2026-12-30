@@ -1,0 +1,22 @@
+/**
+ * VDI 2010 G10 impinging-jet coefficients, printed p. 746 eqs. (6) and (8).
+ * Array Reynolds exponent is 2/3 from the p. 750 example.
+ */
+export const VDI_G10_JET = {
+  SINGLE_STANDOFF_OFFSET: 1.1,
+  SINGLE_HEIGHT_COEFF: 0.1,
+  SINGLE_HEIGHT_REF: 6,
+  F_RE_INNER: 0.005,
+  F_RE_INNER_EXPONENT: 0.55,
+  F_RE_PREFACTOR: 2,
+  F_RE_EXPONENT: 0.5,
+  PRANDTL_EXPONENT: 0.42,
+  ARRAY_RE_EXPONENT: 2 / 3,
+  ARRAY_DSTAR_COEFF: 2.2,
+  ARRAY_HEIGHT_COEFF: 0.2,
+  ARRAY_HEIGHT_REF: 6,
+  ARRAY_INNER_NUMERATOR: 10,
+  ARRAY_INNER_DENOM: 6,
+  ARRAY_INNER_EXPONENT: 6,
+  ARRAY_OUTER_EXPONENT: -0.05,
+} as const;

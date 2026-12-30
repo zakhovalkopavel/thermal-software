@@ -34,4 +34,14 @@ export class CompoundSearchQueryDto {
   @Transform(({ value }) => value === true || value === 'true' || value === '1')
   @IsBoolean()
   liquidsOnly?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'When true, only compounds with solid Cp (or condensed NASA keys) and a published solid density',
+    default: false,
+  })
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true' || value === '1')
+  @IsBoolean()
+  solidsOnly?: boolean;
 }

@@ -4,6 +4,17 @@ import { GasPropertiesService } from '../../../../src/modules/thermodynamics/ser
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
 import { CondensationFilmService } from '../../../../src/modules/thermodynamics/services/condensation-film.service';
+import { PoolBoilingFilmService } from '../../../../src/modules/thermodynamics/services/pool-boiling-film.service';
+import { FilmBoilingFilmService } from '../../../../src/modules/thermodynamics/services/film-boiling-film.service';
+import { FlowBoilingFilmService } from '../../../../src/modules/thermodynamics/services/flow-boiling-film.service';
+import { FluidizedBedFilmService } from '../../../../src/modules/thermodynamics/services/fluidized-bed-film.service';
+import { SolidPropertyService } from '../../../../src/modules/thermodynamics/services/solid-property.service';
+import { DimensionlessPropsService } from '../../../../src/modules/thermodynamics/services/dimensionless-props.service';
+import { FluidResolveService } from '../../../../src/modules/thermodynamics/services/fluid-resolve.service';
+import { NusseltCompareService } from '../../../../src/modules/thermodynamics/services/nusselt-compare.service';
+import { ChfFilmService } from '../../../../src/modules/thermodynamics/services/chf-film.service';
+import { ChfService } from '../../../../src/modules/thermodynamics/services/chf.service';
+import { PoolBoilingRangeService } from '../../../../src/modules/thermodynamics/services/pool-boiling-range.service';
 import { FlowGeometry } from '../../../../src/modules/thermodynamics/enums/flow-geometry.enum';
 import { FluidPhase } from '../../../../src/modules/thermodynamics/enums/fluid-phase.enum';
 import { Species } from '../../../../src/modules/thermodynamics/enums/species.enum';
@@ -22,12 +33,25 @@ describe('DimensionlessCalculationService', () => {
     const transport = new TransportService();
     const numbers = new DimensionlessNumbersService();
     const compoundFluidProps = new CompoundFluidPropsService(gasProps, transport);
-    service = new DimensionlessCalculationService(
-      gasProps,
-      transport,
+    const props = new DimensionlessPropsService(
       numbers,
-      compoundFluidProps,
       new CondensationFilmService(compoundFluidProps),
+      new PoolBoilingFilmService(compoundFluidProps),
+      new FilmBoilingFilmService(compoundFluidProps),
+      new FlowBoilingFilmService(compoundFluidProps),
+      new FluidizedBedFilmService(compoundFluidProps, new SolidPropertyService()),
+    );
+    const fluidResolve = new FluidResolveService(gasProps, transport, compoundFluidProps);
+    const poolRange = new PoolBoilingRangeService(
+      new ChfService(new ChfFilmService(compoundFluidProps)),
+      new PoolBoilingFilmService(compoundFluidProps),
+    );
+    service = new DimensionlessCalculationService(
+      numbers,
+      props,
+      fluidResolve,
+      new NusseltCompareService(numbers, props, fluidResolve, poolRange),
+      poolRange,
     );
   });
 
@@ -173,6 +197,43 @@ describe('DimensionlessCalculationService', () => {
       expect(res.Nu).toBeGreaterThan(0);
       expect(Number.isFinite(res.Nu)).toBe(true);
       expect(res.h_W_m2K).toBeGreaterThan(0);
+    });
+
+    it('keeps a liquid pack when the wall is above boiling and the bath is still liquid', () => {
+      const res = service.nusselt({
+        geometry: FlowGeometry.PIPE_CIRCULAR,
+        dimensions: { a: 0.05 },
+        compoundId: 'water',
+        phase: FluidPhase.Liquid,
+        T_fluid_K: 293.15,
+        T_surface_K: 385,
+        w_m_s: 0,
+      });
+      expect(res.Nu).toBeGreaterThan(0);
+    });
+
+    it('refuses liquid water whose bath is outside the liquid window', () => {
+      expect(() =>
+        service.nusselt({
+          geometry: FlowGeometry.PIPE_CIRCULAR,
+          dimensions: { a: 0.01 },
+          compoundId: 'water',
+          phase: FluidPhase.Liquid,
+          T_fluid_K: 250,
+          T_surface_K: 270,
+          w_m_s: 0.5,
+        }),
+      ).toThrow(/not liquid/);
+      expect(() =>
+        service.nusselt({
+          geometry: FlowGeometry.POOL_BOILING,
+          compoundId: 'water',
+          phase: FluidPhase.Liquid,
+          T_fluid_K: 400,
+          T_surface_K: 420,
+          w_m_s: 0,
+        }),
+      ).toThrow(/not liquid/);
     });
 
     it('throws when fluid cannot be resolved', () => {
@@ -374,7 +435,7 @@ describe('specialNu condensation formulas', () => {
     ).toBeCloseTo(expected, 10);
   });
 
-  it('nusseltCondensation tube uses 0.725 coefficient', () => {
+  it('nusseltCondensation tube uses 0.729 coefficient', () => {
     const D = 0.05;
     const plate = specialNu.nusseltCondensation(film, D, FlowGeometry.CONDENSATION_VERTICAL_PLATE);
     const tube = specialNu.nusseltCondensation(film, D, FlowGeometry.CONDENSATION_HORIZONTAL_TUBE);

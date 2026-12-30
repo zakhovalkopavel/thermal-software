@@ -1,11 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsObject } from 'class-validator';
 import { CondensationFilmProps } from '../../types/condensation-film-props.type';
+import { PoolBoilingProps } from '../../types/pool-boiling-props.type';
+import { FilmBoilingProps } from '../../types/film-boiling-props.type';
+import { FlowBoilingProps } from '../../types/flow-boiling-props.type';
+import { FluidizedBedProps } from '../../types/fluidized-bed-props.type';
 
 /**
  * Resolved dimensionless properties — output of DimensionlessCalculationService.resolveDimensionlessProperties().
  *
  * Core Mode-B fields are mandatory. `condensationFilm` is set only for condensation geometries.
+ * `poolBoiling` / `filmBoiling` are set only for the matching boiling geometries.
  *
  * Units:
  *   Re     — dimensionless
@@ -38,9 +43,37 @@ export class ResolvedDimensionlessPropsDto {
   @ApiProperty({ description: 'Kinematic viscosity ν = μ/ρ at bulk temperature [m²/s]' })
   @IsNumber() nu_f: number;
 
+  @ApiPropertyOptional({ description: 'Prandtl number at T_surface_K. Absent when the wall temperature is missing.' })
+  @IsOptional() @IsNumber()
+  Pr_s?: number;
+
+  @ApiPropertyOptional({ description: 'Dynamic viscosity μ at T_surface_K [Pa·s]. Absent when the wall temperature is missing.' })
+  @IsOptional() @IsNumber()
+  mu_s?: number;
+
   @ApiPropertyOptional({
     description: 'Resolved condensation film props (condensation_* geometries only)',
   })
   @IsOptional() @IsObject()
   condensationFilm?: CondensationFilmProps;
+
+  @ApiPropertyOptional({
+    description: 'Resolved nucleate pool-boiling props (pool_boiling only)',
+  })
+  @IsOptional() @IsObject()
+  poolBoiling?: PoolBoilingProps;
+
+  @ApiPropertyOptional({
+    description: 'Resolved film-boiling props (film_boiling_* only)',
+  })
+  @IsOptional() @IsObject()
+  filmBoiling?: FilmBoilingProps;
+
+  @ApiPropertyOptional({ description: 'Resolved flow-boiling props (flow_boiling_in_tube only)' })
+  @IsOptional() @IsObject()
+  flowBoiling?: FlowBoilingProps;
+
+  @ApiPropertyOptional({ description: 'Resolved fluidized-bed props (fluidized_bed only)' })
+  @IsOptional() @IsObject()
+  fluidizedBed?: FluidizedBedProps;
 }

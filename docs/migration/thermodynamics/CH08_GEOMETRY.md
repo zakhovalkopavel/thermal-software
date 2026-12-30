@@ -47,7 +47,8 @@ export enum FlowGeometry {
   CONCENTRIC_CYLINDERS      = 'concentric_cylinders',   // a = D_inner/2, b = D_outer/2
   CONCENTRIC_SPHERES        = 'concentric_spheres',     // a = r_inner, b = r_outer
   HORIZONTAL_CAVITY         = 'horizontal_cavity',      // heated from below
-  VERTICAL_CAVITY           = 'vertical_cavity',        // H/L aspect ratio via b, c
+  VERTICAL_CAVITY           = 'vertical_cavity',        // live API: a = gap L, b = height H, H/L = b/a
+  INCLINED_CAVITY           = 'inclined_cavity',        // angle_deg from horizontal; a = gap, b = height
 
   // ── Mixed (combined forced + natural) ─────────────────────────────────────
   MIXED_PIPE_VERTICAL       = 'mixed_pipe_vertical',
@@ -61,6 +62,8 @@ export enum FlowGeometry {
   // ── Phase change ──────────────────────────────────────────────────────────
   CONDENSATION_VERTICAL_PLATE  = 'condensation_vertical_plate',
   CONDENSATION_HORIZONTAL_TUBE = 'condensation_horizontal_tube',
+  CONDENSATION_HORIZONTAL_TUBE_BUNDLE = 'condensation_horizontal_tube_bundle', // a = radius, N_L
+  CONDENSATION_FINNED_TUBE  = 'condensation_finned_tube', // a = root radius; e, p, c; eta_f or lambda_f
   POOL_BOILING              = 'pool_boiling',
 
   // ── Rotating / special ─────────────────────────────────────────────────────
@@ -145,8 +148,9 @@ All duct variants compute `D_h = 4·A/P` then delegate to `PIPE_CIRCULAR` correl
 | `DUCT_SQUARE` | `a²` | `4a` | `a` |
 | `DUCT_RECTANGULAR` | `a·b` | `2(a+b)` | `2ab/(a+b)` |
 | `DUCT_TRIANGULAR` | `(√3/4)·a²` | `3a` | `a/√3` |
+| `DUCT_TRIANGULAR_SCALENE` | Heron of sides `a`, `b`, `c` | `a+b+c` | `4A/P` |
 | `DUCT_ELLIPTICAL` | `π·a·b` | `≈π(3(a+b)−√((3a+b)(a+3b)))` | `4A/P` |
-| `DUCT_TRAPEZOIDAL` | `(a+c)/2·b` | `a+c+2·√(b²+((c−a)/2)²)` | `4A/P` |
+| `DUCT_TRAPEZOIDAL` | `(a+b)/2·c` | `a+b+2·√(c²+((b−a)/2)²)` | `4A/P` |
 | `PARALLEL_PLATES` | `a·b` | `2(a+b)` | `2a` (a = gap) |
 
 For `HELICAL_COIL`: `D_h = 2a` (pipe inner radius). Dean number: `De = Re·√(a/b)`.

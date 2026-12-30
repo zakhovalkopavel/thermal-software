@@ -1,0 +1,42 @@
+{
+ "format": {
+  "id": "htc-data-fluid",
+  "version": 1
+ },
+ "compoundId": "ethanol",
+ "name": "ethanol",
+ "units": {
+  "wallSuperheatK": "K",
+  "wallTemperatureK": "K",
+  "heatFlux_W_m2": "W/m2",
+  "alpha_W_m2K": "W/(m2*K)",
+  "pressurePa": "Pa",
+  "bulkSubcoolingK": "K",
+  "velocity_m_s": "m/s",
+  "diameterM": "m",
+  "rPrime": "1"
+ },
+ "sets": [
+  {
+   "id": "yao1978-printed-table3-ethanol",
+   "kind": "minimum-film",
+   "ref": "YaoHenry1978",
+   "pages": "266",
+   "confidence": "measured",
+   "origin": {
+    "table": "yao1978/printed#table3"
+   },
+   "conditions": {
+    "pressurePa": 101325
+   },
+   "points": [
+    {
+     "heatFlux_W_m2": 20000.0
+    },
+    {
+     "heatFlux_W_m2": 17000.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 /**
- * Filters for the aqueous-salt picker. Coverage still requires a method
- * coefficient set or a measured solution-data property.
+ * Filters for the aqueous-salt picker. Coverage is a method coefficient set,
+ * a measured solution-data property, or a confirmed calculation-ready diagram.
  */
 export const SOLUTION_SALT_CATALOG = {
   MIXTURE_SEPARATOR: '-',

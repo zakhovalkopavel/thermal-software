@@ -6,7 +6,7 @@ import { randomBytes } from 'crypto';
 import { mkdir, writeFile } from 'fs/promises';
 import { dirname, join } from 'path';
 import { Repository } from 'typeorm';
-import { CMS_ADMIN_PASSWORD_REPORT } from '../../cms/constants/cms-paths.constants';
+import { CMS_PATHS } from '../../cms/constants/cms-paths.constants';
 import { AdminUser } from '../../cms/entities/admin-user.entity';
 import { AUTH_CONSTANTS } from '../constants/auth.constants';
 
@@ -73,7 +73,7 @@ export class AdminBootstrapService implements OnModuleInit {
     );
     await this.persistPasswordReport(password);
     this.logger.warn(
-      `Initial admin password created. Change it in /admin after login. Password also written to ${CMS_ADMIN_PASSWORD_REPORT}`,
+      `Initial admin password created. Change it in /admin after login. Password also written to ${CMS_PATHS.ADMIN_PASSWORD_REPORT}`,
     );
     this.logger.warn(`INITIAL_ADMIN_PASSWORD=${password}`);
   }
@@ -99,9 +99,9 @@ export class AdminBootstrapService implements OnModuleInit {
 
   private async persistPasswordReport(password: string): Promise<void> {
     const candidates = [
-      join(process.cwd(), CMS_ADMIN_PASSWORD_REPORT),
-      join('/app', CMS_ADMIN_PASSWORD_REPORT),
-      join(process.cwd(), '..', CMS_ADMIN_PASSWORD_REPORT),
+      join(process.cwd(), CMS_PATHS.ADMIN_PASSWORD_REPORT),
+      join('/app', CMS_PATHS.ADMIN_PASSWORD_REPORT),
+      join(process.cwd(), '..', CMS_PATHS.ADMIN_PASSWORD_REPORT),
     ];
     for (const target of candidates) {
       try {

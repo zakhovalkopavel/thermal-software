@@ -15,6 +15,7 @@ export const compoundsApi = {
     limit?: number;
     gasesOnly?: boolean;
     liquidsOnly?: boolean;
+    solidsOnly?: boolean;
   }): Promise<CompoundSearchHit[]> =>
     (
       await api.get<CompoundSearchHit[]>('/compounds/search', {
@@ -23,6 +24,7 @@ export const compoundsApi = {
           limit: params.limit ?? 20,
           gasesOnly: params.gasesOnly ?? false,
           liquidsOnly: params.liquidsOnly ?? false,
+          solidsOnly: params.solidsOnly ?? false,
         },
       })
     ).data,

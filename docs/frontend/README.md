@@ -32,7 +32,7 @@ Each section is self-contained: it selects its own kind of material, sets condit
 |---------|---------|--------------|
 | **Metals** | Known metal grades | Select grade + T → λ(T), ε(T) |
 | **Gases** | Pure gases and gas mixtures | Select gas or mixture composition + T, P → Cp, Cv, γ, μ, ν, ρ, λ, Pr |
-| **Other materials** | Full compound catalogue (organic / inorganic, any phase) | Search compound → identity; switch gas / liquid / solid and reuse Pure-gas tables for that phase |
+| **Other materials** | Full compound catalogue (organic / inorganic, any phase) | Search compound → identity; switch gas / liquid / solid for the calculated properties of that state; one constants table for all states |
 | **Refractories** | Known refractory / insulation products (catalogue) | Select product + T → λ(T), ε(T), table over a T range |
 | **Raw materials** | Library materials by category (oxides, silicates, clays, binders, carbides, nitrides, glasses, phosphates, …) | Select material → composition, reference properties; for mix raw materials λ_eff(T), Cp(T) at a chosen porosity |
 | **Glasses** | Glass qualities *calculated from composition* | Enter oxide composition in **wt%** or **mol%** (or start from a preset) → viscosity, fixed points, T(η) |
@@ -120,7 +120,8 @@ frontend/src/
     │       ├── refractories/
     │       ├── raw-materials/
     │       ├── glasses/
-    │       └── mineral-compositions/
+    │       ├── mineral-compositions/
+    │       └── solutions/
     └── processes/
         ├── routes.tsx
         ├── api/

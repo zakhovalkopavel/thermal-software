@@ -28,7 +28,8 @@ describe('CondensationFilmService', () => {
       P_Pa: STANDARD_CONDITIONS.PRESSURE_PA,
     });
     expect(film.rho_l).toBeGreaterThan(900);
-    expect(film.rho_v).toBeGreaterThan(0);
+    expect(film.rho_v).toBeGreaterThan(0.5);
+    expect(film.rho_v).toBeLessThan(0.7);
     expect(film.mu_l).toBeGreaterThan(0);
     expect(film.lambda_l).toBeGreaterThan(0.4);
     expect(film.Cp_l).toBeGreaterThan(3000);

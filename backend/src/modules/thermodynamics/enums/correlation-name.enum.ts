@@ -17,6 +17,7 @@ export enum CorrelationName {
   FullyDevelopedUniformT   = 'fully_developed_uniform_T',
   FullyDevelopedUniformQ   = 'fully_developed_uniform_q',
   Transitional             = 'transitional',
+  GnielinskiTurbulent      = 'gnielinski_turbulent',
   Gnielinski               = 'gnielinski',
   GnielinskiV2             = 'gnielinski_v2',
   DittusBoelter            = 'dittus_boelter',
@@ -25,8 +26,15 @@ export enum CorrelationName {
   Petukhov                 = 'petukhov',
   WhitakerPipe             = 'whitaker_pipe',
   SebanMcLaughlin          = 'seban_mclaughlin',
+  VdiG3Coil                = 'vdi_g3_coil',
   WebbEckertGoldstein      = 'webb_eckert_goldstein',
   IsachenkoRoughness       = 'isachenko_roughness',
+  DuctLaminarDeveloped     = 'duct_laminar_developed',
+  NotterSleicher           = 'notter_sleicher',
+  ManlapazChurchill        = 'manlapaz_churchill',
+  BhattiShahRough          = 'bhatti_shah_rough',
+  DuctLaminarEntry         = 'duct_laminar_entry',
+  ChurchillDuctAllRegime   = 'churchill_duct_all_regime',
 
   // ── Flat plate external flow ──────────────────────────────────────────
   FlatPlateLaminar         = 'flat_plate_laminar',
@@ -65,11 +73,28 @@ export enum CorrelationName {
   GlobeDropkin             = 'globe_dropkin',
   MacGregorEmery           = 'macgregor_emery',
   MixedPowerSum            = 'mixed_power_sum',
+  RaithbyHollandsVerticalPlate = 'raithby_hollands_vertical_plate',
+  RaithbyHollandsHotUp     = 'raithby_hollands_hot_up',
+  RaithbyHollandsHotDown   = 'raithby_hollands_hot_down',
+  RaithbyHollandsHorizontalCylinder = 'raithby_hollands_horizontal_cylinder',
+  RaithbyHollandsVerticalCylinder = 'raithby_hollands_vertical_cylinder',
+  VerticalCavityGases      = 'vertical_cavity_gases',
+  VerticalCavityLiquids    = 'vertical_cavity_liquids',
+  HollandsPrandtl          = 'hollands_prandtl',
+  InclinedCavity           = 'inclined_cavity',
 
   // ── Packed beds ───────────────────────────────────────────────────────
   Gunn                     = 'gunn',
   WakaoFunazkri            = 'wakao_funazkri',
   WhitakerPackedBed        = 'whitaker_packed_bed',
+  VdiG9PackedBed           = 'vdi_g9_packed_bed',
+  MolerusFluidized         = 'molerus_fluidized',
+  VdiM5GasFluidized        = 'vdi_m5_gas_fluidized',
+  VdiM5LiquidFluidized     = 'vdi_m5_liquid_fluidized',
+
+  // ── Flow boiling ─────────────────────────────────────────────────────
+  GungorWinterton          = 'gungor_winterton',
+  KandlikarFlowBoiling     = 'kandlikar_flow_boiling',
 
   // ── Condensation ─────────────────────────────────────────────────────
   NusseltCondensation      = 'nusselt_condensation',
@@ -79,6 +104,25 @@ export enum CorrelationName {
   ChenCondensation         = 'chen_condensation',
   KutateladzeCondensation  = 'kutateladze_condensation',
   LabuntsovCondensation    = 'labuntsov_condensation',
+  NusseltCondensationSphereRohsenow = 'nusselt_condensation_sphere_rohsenow',
+  ShahCondensation         = 'shah_condensation',
+  JasterKoskyCondensation  = 'jaster_kosky_condensation',
+  NusseltCondensationBundle = 'nusselt_condensation_bundle',
+  BeattyKatzCondensation   = 'beatty_katz_condensation',
+
+  // ── Pool / nucleate boiling ──────────────────────────────────────────
+  Rohsenow                 = 'rohsenow',
+  TolubinskyKobasko        = 'tolubinsky_kobasko',
+  Cooper                   = 'cooper',
+  StephanAbdelsalam        = 'stephan_abdelsalam',
+  GorenfloPool             = 'gorenflo_pool',
+
+  // ── Film boiling ─────────────────────────────────────────────────────
+  BromleyFilmCylinder      = 'bromley_film_cylinder',
+  BromleyFilmSphere        = 'bromley_film_sphere',
+  IsachenkoFilmVertical    = 'isachenko_film_vertical',
+  BerensonFilmPlate        = 'berenson_film_plate',
+  HsuWestwaterFilmVertical = 'hsu_westwater_film_vertical',
 
   // ── Rotating surfaces ─────────────────────────────────────────────────
   DorfmanDisk              = 'dorfman_disk',

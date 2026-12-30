@@ -4,7 +4,7 @@ build_metal_data.py — synthesize per-alloy JSON from ASM / related raw tables.
 
 Sources
 -------
-  shared/sources/metal-data/raw-tables/*.json
+  tmp/sources/metals/property-tables/raw-tables/*.json
 
 Output
 ------
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--raw-dir",
         type=Path,
-        default=root / "shared/sources/metal-data/raw-tables",
+        default=root / "tmp/sources/metals/property-tables/raw-tables",
     )
     parser.add_argument(
         "--out-dir",
@@ -107,9 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         args.out_dir,
     )
 
-    join_source = root / "shared/sources/metal-data/metal-conductivity-abu-eishah.json"
+    join_source = root / "tmp/sources/metals/property-tables/metal-conductivity-abu-eishah.json"
     if root.name == "app":
-        join_source = Path("/app/shared/sources/metal-data/metal-conductivity-abu-eishah.json")
+        join_source = Path("/app/tmp/sources/metals/property-tables/metal-conductivity-abu-eishah.json")
     summary["abuEishahSource"] = write_join_source(args.raw_dir, join_source)
 
     if not args.skip_pure_join and args.compound_dir.is_dir():

@@ -5,10 +5,7 @@
  * free oxide (Na₂O, K₂O, MgO, …). Stateless — no DI.
  */
 
-import {
-  NAKAMOTO_EXCHANGE_FLUORIDE_KEYS,
-  NAKAMOTO_FLUORIDE_EXCHANGE,
-} from '../constants/nakamoto-fluoride-exchange.constants';
+import { NAKAMOTO_FLUORIDE_EXCHANGE } from '../constants/nakamoto-fluoride-exchange.constants';
 import type { NakamotoFluorideRemapResult } from '../types/nakamoto-fluoride-remap-result.type';
 import { molarMassGramsPerMol } from '../../../common/chemistry';
 
@@ -60,7 +57,7 @@ export class NakamotoFluorideRemap {
     }
 
     let caODemand = 0;
-    for (const key of NAKAMOTO_EXCHANGE_FLUORIDE_KEYS) {
+    for (const key of NakamotoFluorideRemap.exchangeKeys()) {
       const n = moles[key] ?? 0;
       if (n > 0) caODemand += n * NAKAMOTO_FLUORIDE_EXCHANGE[key].caOPerMol;
     }
@@ -80,7 +77,7 @@ export class NakamotoFluorideRemap {
         );
       }
 
-      for (const key of NAKAMOTO_EXCHANGE_FLUORIDE_KEYS) {
+      for (const key of NakamotoFluorideRemap.exchangeKeys()) {
         const n = moles[key] ?? 0;
         if (!(n > 0)) continue;
         const ex = NAKAMOTO_FLUORIDE_EXCHANGE[key];
@@ -139,5 +136,9 @@ export class NakamotoFluorideRemap {
     const out: Record<string, number> = {};
     for (const [k, m] of Object.entries(masses)) out[k] = (m / sum) * 100;
     return out;
+  }
+
+  private static exchangeKeys(): (keyof typeof NAKAMOTO_FLUORIDE_EXCHANGE)[] {
+    return Object.keys(NAKAMOTO_FLUORIDE_EXCHANGE) as (keyof typeof NAKAMOTO_FLUORIDE_EXCHANGE)[];
   }
 }

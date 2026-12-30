@@ -1,0 +1,17 @@
+export type PhasePropertyKey =
+  | 'Cp_J_kgK'
+  | 'Cv_J_kgK'
+  | 'gamma'
+  | 'rho_kg_m3'
+  | 'mu_Pa_s'
+  | 'nu_m2s'
+  | 'lambda_WmK'
+  | 'a_m2s'
+  | 'Pr'
+  | 'sigma_N_m'
+  | 'enthalpyVaporization_J_mol'
+  | 'vaporPressure_Pa'
+  | 'waterSolubility'
+  | 'H_J_mol'
+  | 'S_J_molK'
+  | 'G_J_mol';

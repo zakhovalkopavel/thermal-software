@@ -340,7 +340,16 @@ from nasa_thermo.nasa9_coeffs import Nasa9Coeffs
 
 ---
 
-## 10. Tests
+## 10. Source paths
+
+Literature originals and OCR dumps follow [`SOURCE_POOL_ORGANIZATION.md`](./SOURCE_POOL_ORGANIZATION.md):
+`tmp/sources/<topic>/<group>/`, names `Title (authors year).ext`, patents
+`patent_number_short_name.ext`. Keep the mapping in the domain `paths.py`, resolve both
+`tmp/sources` and `/app/tmp/sources`, and write dumps to `OCR/<source-id>/` in the same group.
+
+---
+
+## 11. Tests
 
 All tests run **inside Docker** — never on the host.
 
@@ -375,5 +384,6 @@ Before committing any Python file, verify:
 - [ ] `from references import RefKey` used for any runtime reference lookup
 - [ ] New references added to `docs/REFERENCES.md` **before** use
 - [ ] Tests run **inside Docker**, not on the host
+- [ ] Literature paths follow `docs/SOURCE_POOL_ORGANIZATION.md`
 - [ ] File exports exactly one primary construct (SRP)
 

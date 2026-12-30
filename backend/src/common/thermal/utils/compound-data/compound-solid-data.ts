@@ -2,7 +2,9 @@ import { nasa7Species, nasa9Species } from '../nasa';
 import { CompoundDataIndexEntry } from './types/dataset/compound-data-index-entry.type';
 import { CompoundDataPropertyValue } from './types/property/compound-data-property-value.type';
 
-/** Condensed-phase suffixes preferred when several NASA species share a formula: `(a)`, `(s)`, `(cr)`. */
+/** Canonical NASA condensed-phase suffixes: `(a)`, `(s)`, `(cr)`. */
+const CANONICAL_SOLID_KEY = /\((a|s|cr)\)/;
+/** Same suffixes with mixed case, used when no canonical key is listed. */
 const PREFERRED_SOLID_KEY = /\((a|s|cr)\)/i;
 /** Liquid species keys end in `(L)` */
 const LIQUID_KEY = /\(l\)$/i;
@@ -26,8 +28,8 @@ export class CompoundSolidData {
 
   /**
    * Condensed solid NASA keys of an index entry. Liquid (`…(L)`) and gas-phase species are skipped;
-   * keys containing `(a)` / `(s)` / `(cr)` win, then any other non-liquid, non-gas key.
-   * Keys are omitted when the entry only lists liquid / gas species.
+   * canonical lowercase `(a)` / `(s)` / `(cr)` win over mixed-case duplicates, then any other
+   * non-liquid, non-gas key. Keys are omitted when the entry only lists liquid / gas species.
    */
   static nasaKeys(meta: CompoundDataIndexEntry): { nasa7Key?: string; nasa9Key?: string } {
     const nasa9Key = CompoundSolidData.pickKey(meta.nasa9, CompoundSolidData.isGas9);
@@ -43,7 +45,9 @@ export class CompoundSolidData {
     isGas: (key: string) => boolean,
   ): string | undefined {
     const candidates = (keys ?? []).filter((key) => !LIQUID_KEY.test(key) && !isGas(key));
-    return candidates.find((key) => PREFERRED_SOLID_KEY.test(key)) ?? candidates[0];
+    return candidates.find((key) => CANONICAL_SOLID_KEY.test(key))
+      ?? candidates.find((key) => PREFERRED_SOLID_KEY.test(key))
+      ?? candidates[0];
   }
 
   private static isGas9(key: string): boolean {

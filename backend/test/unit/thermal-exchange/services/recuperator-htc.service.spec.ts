@@ -7,7 +7,7 @@ describe('RecuperatorHtcService', () => {
     solidRadiationHTC: jest.Mock;
   };
   let mockDimensionless: {
-    nusselt: jest.Mock;
+    htc: jest.Mock;
   };
 
   const baseDto = {
@@ -35,7 +35,7 @@ describe('RecuperatorHtcService', () => {
       solidRadiationHTC: jest.fn().mockReturnValue(5),
     };
     mockDimensionless = {
-      nusselt: jest.fn().mockReturnValue({ h_W_m2K: 80 }),
+      htc: jest.fn().mockReturnValue({ h_W_m2K: 80 }),
     };
 
     service = new RecuperatorHtcService(
@@ -74,5 +74,10 @@ describe('RecuperatorHtcService', () => {
 
     expect(mockRadiation.gasRadiationHTC).toHaveBeenCalledTimes(2); // smoke side + air side
     expect(result.alphaAir.radiation_Wm2K).toBeGreaterThan(0);
+  });
+
+  it('alphaOverall returns only the overall coefficient', () => {
+    const tiny = service.alphaOverall(baseDto);
+    expect(tiny).toEqual({ alphaOverall_Wm2K: service.calculate(baseDto).alphaOverall_Wm2K });
   });
 });

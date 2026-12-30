@@ -127,8 +127,8 @@ backend/src/modules/refractory/constants/
 ### Combustion module — types (November 2026)
 
 Former `modules/combustion/interfaces/*.interface.ts` data shapes are `export type` under
-`modules/combustion/types/` (`CondensedFuel`, `GasStream`, `MarchResult`, …). Bed layer physics:
-`BedMarchService`; orchestration: `BedCombustionService`.
+`modules/combustion/types/` (`CondensedFuel`, `DissociationReactionId`, …). Flame products: WGS then
+`DissociationEquilibriumService`; bed: `BedMarchService`; orchestration: `BedCombustionService`.
 
 ### Common thermal library — types vs interfaces (November 2026)
 
@@ -160,16 +160,16 @@ backend/src/modules/compounds/dto/
 ├── compound-id-param.dto.ts                 CompoundIdParamDto
 ├── compound-liquid-bounds.dto.ts            CompoundLiquidBoundsDto
 ├── compound-liquid-bounds-query.dto.ts      CompoundLiquidBoundsQueryDto
-├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto
+├── compound-solid-bounds.dto.ts             CompoundSolidBoundsDto; by state: `compound-phase-constants`, `phase-constants`, `compound-phase-properties(-input)`, `phase-property-row` (`CompoundPhase` in `enums/`)
 ├── compound-search-hit.dto.ts               CompoundSearchHitDto
-├── compound-search-query.dto.ts             CompoundSearchQueryDto
+├── compound-search-query.dto.ts             CompoundSearchQueryDto (`gasesOnly`, `liquidsOnly`, `solidsOnly`)
 └── solid-conductor-summary.dto.ts           SolidConductorSummaryDto (`GET /compounds/solid-conductors`)
 
 backend/src/modules/thermodynamics/dto/solid/   (not fluids — see SOLID_PROPERTIES_API_SPEC.md)
 ├── solid-property-input.dto.ts              SolidPropertyInputDto
 ├── solid-cp-result.dto.ts                   SolidCpResultDto
 ├── solid-thermal-conductivity-result.dto.ts SolidThermalConductivityResultDto
-└── solid-range-average-*.dto.ts             SolidRangeAverageInputDto / SolidRangeAverageResultDto
+└── solid-range-average-*.dto.ts             SolidRangeAverage*; tiny Nu/HTC DTOs; `BoilingCurveInputDto`; `BoilingCurveAnchorDto` (`fluxMethod`); `RegimeHintDto` (methods of \(q_1\), \(T_1\), \(q_2\), \(T_2\)); `HtcDataFluidSummaryDto`
 
 backend/src/modules/metals/dto/
 ├── metal-summary.dto.ts                     MetalSummaryDto
@@ -189,7 +189,7 @@ backend/src/modules/metals/types/
 ├── metal-dataset-index-entry.type.ts        MetalDatasetIndexEntry
 └── kct56-conductivity-model.type.ts         Kct56ConductivityModel
 
-Heat-treatment (`backend/.../heat-treatment/`): catalog / gaps / datasets — [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions API (`backend/.../solutions/`): `GET /salts` catalogue (`SolutionSaltSummaryDto`), aqueous property endpoints, mixture `POST /properties/mixture` (Laliberté ρ/η/cp, Magomedov/Mohamad λ); `PropertyPredictionDto.value` is number or `null`; `measuredNearby` is the closest measurement unless `value` is already measured; bundle a_w is `waterActivity` only — [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](./algorithms/SOLUTION_PROPERTIES.md), [`zemaitis/`](./algorithms/zemaitis/README.md).
+HTC DTOs: [`INTERFACES_THERMODYNAMICS_HTC.md`](INTERFACES_THERMODYNAMICS_HTC.md). Heat-treatment: [`HEAT_TREATMENT_DATA_SPEC.md`](./api/HEAT_TREATMENT_DATA_SPEC.md). Solutions: `GET /salts`; freeze-out / saturation / boiling; `POST /properties/sweep`; `POST /htc` and `/htc/sweep` with `regime` `convection` \| `nucleate`. [`SOLUTIONS_API_SPEC.md`](./api/SOLUTIONS_API_SPEC.md).
 
 backend/src/modules/refractory/enums/
 ├── material-group.enum.ts                   MaterialGroup (17)
@@ -494,7 +494,7 @@ Editorial CMS (not scientific datasets). Spec: [`docs/api/CMS_API_SPEC.md`](./ap
 ---
 
 **Created:** February 2, 2026, 07:00  
-**Last Updated:** February 2, 2026, 07:00  
+**Last Updated:** December 30, 2026 (boiling-curve point methods and regime-hint methods)  
 **Status:** ✅ COMPLETE  
 **Quality:** Production Ready  
 

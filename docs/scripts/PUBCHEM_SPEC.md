@@ -17,7 +17,7 @@
 - **Compound index:** `shared/processed/compound-data/index.json` (`--index`, required). It gives:
   - the class of every CAS (`compounds` and `byOtherCas`). A CAS the index does not know is `unclassified`; these are unresolved rows without a formula, such as calcium carbide 75-20-7.
   - the records without a CAS (`formula:Ag2S` …, 162). Their Hill formula is searched unless `--no-formulas` is given. The two fractional formulas `AlF3H7O3.5` and `MoO2.75` are skipped.
-- **Output:** `shared/sources/compound-data/pubchem/` (`--out-dir` / `--report-dir`, `PUBCHEM_DIR`). It is gitignored like the rest of `shared/sources/compound-data/` and holds:
+- **Output:** `tmp/sources/physical-properties/pubchem/` (`--out-dir` / `--report-dir`, `PUBCHEM_DIR`). It is gitignored like the rest of `shared/sources/compound-data/` and holds:
   - `pubchem-inorganic.jsonl`
   - `pubchem-organic.jsonl`
   - `pubchem-unclassified.jsonl`
@@ -339,7 +339,7 @@ make pubchem-decomposition-check PUBCHEM_ARGS="--offline-only"
 
 Walks every compound in `shared/processed/compound-data/index.json` (CAS, else formula, else name)
 through `PubchemSearcher` (stored `pubchem-*.jsonl` first, then live PUG). Td scan outputs go in the
-same folder as the class files: `shared/sources/compound-data/pubchem/` (`PUBCHEM_DIR`; gitignored).
+same folder as the class files: `tmp/sources/physical-properties/pubchem/` (`PUBCHEM_DIR`; gitignored).
 
 `--retry-failed` re-asks only compounds listed in `failed.log` and processed rows whose status is not
 `ok` (`notFound` / `ambiguous` / `charged`), forcing a live refresh of the stored answer.
@@ -363,7 +363,7 @@ become the hard-cap primary Td.
 ```bash
 make compound-data-pubchem-decomposition-apply
 make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--dry-run"
-make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--clear-ids shared/sources/compound-data/pubchem/decomposition-temperature-clear-ids.json"
+make compound-data-pubchem-decomposition-apply PUBCHEM_TD_ARGS="--clear-ids tmp/sources/physical-properties/pubchem/decomposition-temperature-clear-ids.json"
 ```
 
 Reads `decomposition-temperatures.json` and writes Algorithm 1 experimental

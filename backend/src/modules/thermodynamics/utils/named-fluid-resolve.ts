@@ -1,7 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
+import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
+import { STANDARD_CONDITIONS } from '../../../common/thermal/constants/standard-conditions.constants';
 import { CompoundValue } from '../../../common/thermal/types/compound-value.type';
 import { CompoundValueBuilder } from '../../../common/thermal/utils/compound-data';
-import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
 import { FluidPhase } from '../enums';
 import { FluidBaseInputDto } from '../dto/fluid/fluid-base-input.dto';
 import { KnownFluids } from './known-fluids';
@@ -23,7 +24,15 @@ export class NamedFluidResolve {
       if (LiquidFluidResolve.hasComposition(dto.composition)) {
         throw new BadRequestException('Liquid phase does not support composition mixtures');
       }
-      return LiquidFluidResolve.compound(dto.fluid, dto.compoundId);
+      const named = LiquidFluidResolve.compound(dto.fluid, dto.compoundId);
+      if (dto.T_fluid_K) {
+        LiquidFluidResolve.assertWindow(
+          named.label,
+          dto.T_fluid_K,
+          dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
+        );
+      }
+      return named;
     }
     if (dto.compoundId) {
       if (dto.fluid && dto.fluid !== 'gas_mix') {

@@ -10,6 +10,8 @@ import {
 import { CMS_SOCIAL } from '../constants/cms-social.constants';
 import { CmsDimensionlessUnitAnnotator } from '../utils/cms-dimensionless-unit-annotator';
 import { CmsHtmlTabs } from '../utils/cms-html-tabs';
+import { CmsMathFit } from '../utils/cms-math-fit';
+import { CmsMathHtml } from '../utils/cms-math-html';
 import { CmsMathRenderer } from '../utils/cms-math-renderer';
 import { CmsMermaidRenderer } from '../utils/cms-mermaid-renderer';
 
@@ -31,10 +33,15 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
     if (!element) {
       return;
     }
-    element.innerHTML = CmsDimensionlessUnitAnnotator.annotateHtml(html);
+    element.innerHTML = CmsDimensionlessUnitAnnotator.annotateHtml(CmsMathHtml.escapeMarkup(html));
     CmsMathRenderer.render(element);
+    const stopMathFit = CmsMathFit.observe(element);
     void CmsMermaidRenderer.render(element);
-    return CmsHtmlTabs.activate(element);
+    const stopTabs = CmsHtmlTabs.activate(element);
+    return () => {
+      stopMathFit();
+      stopTabs();
+    };
   }, [html]);
 
   return (
@@ -50,8 +57,8 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
         wordBreak: 'break-word',
         '& h2': { mt: 3, mb: 1.5, clear: 'both' },
         '& h3': { mt: 2, mb: 1 },
-        // Keep prop-* anchors clear of the sticky AppBar on native hash jumps.
-        '& [id^="prop-"]': { scrollMarginTop: '5.5rem' },
+        // Keep prop-* and ref-* anchors clear of the sticky AppBar on native hash jumps.
+        '& [id^="prop-"], & [id^="ref-"]': { scrollMarginTop: '5.5rem' },
         // Secondary notes under each property heading (Physical / Practical, …).
         '& h3[id^="prop-"] ~ p': { pl: { xs: 1.5, sm: 2.5 } },
         '& p': { mb: 1.5 },
@@ -314,7 +321,7 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
           borderColor: 'divider',
         },
         '& .cms-about-job .project h4': { mt: 0, mb: 0.75 },
-        // No scrollbars on formulas — wrap instead of overflow scrollports.
+        // No scrollbars on formulas — scale a wide display formula to the column.
         '& .katex-display': {
           my: 2,
           overflow: 'visible',
@@ -322,13 +329,17 @@ export function HtmlContent({ html, contained = false }: HtmlContentProps) {
           maxWidth: '100%',
         },
         '& .katex-display > .katex': {
-          whiteSpace: 'normal',
+          whiteSpace: 'nowrap',
           maxWidth: '100%',
           display: 'inline-block',
           overflow: 'visible',
           padding: '0.35em 0',
           boxSizing: 'border-box',
           verticalAlign: 'middle',
+        },
+        // Keep the KaTeX subscript strut inside the line box.
+        '& .katex .katex-base': {
+          paddingRight: `${CMS_HTML_CONTENT.katexStrutPx}px`,
         },
         [`& .${CMS_MERMAID_CLASS}`]: {
           my: 2,

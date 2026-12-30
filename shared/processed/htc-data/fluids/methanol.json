@@ -1,0 +1,57 @@
+{
+ "format": {
+  "id": "htc-data-fluid",
+  "version": 1
+ },
+ "compoundId": "methanol",
+ "name": "methanol",
+ "units": {
+  "wallSuperheatK": "K",
+  "wallTemperatureK": "K",
+  "heatFlux_W_m2": "W/m2",
+  "alpha_W_m2K": "W/(m2*K)",
+  "pressurePa": "Pa",
+  "bulkSubcoolingK": "K",
+  "velocity_m_s": "m/s",
+  "diameterM": "m",
+  "rPrime": "1"
+ },
+ "sets": [
+  {
+   "id": "elkassabgiLienhard1988-printed-table1-methanol",
+   "kind": "critical-flux",
+   "ref": "ElkassabgiLienhard1988",
+   "pages": "483",
+   "confidence": "measured",
+   "origin": {
+    "table": "elkassabgiLienhard1988/printed#table1",
+    "series": "methanol"
+   },
+   "conditions": {
+    "pressurePa": 101325,
+    "bulkSubcoolingK": 0,
+    "wall": "nichrome",
+    "geometry": "horizontal wire",
+    "wallCompoundId": "nichrome"
+   },
+   "points": [
+    {
+     "rPrime": 0.1565,
+     "heatFlux_W_m2": 765000.0
+    },
+    {
+     "rPrime": 0.159,
+     "heatFlux_W_m2": 744000.0
+    },
+    {
+     "rPrime": 0.1987,
+     "heatFlux_W_m2": 699000.0
+    },
+    {
+     "rPrime": 0.2385,
+     "heatFlux_W_m2": 659000.0
+    }
+   ]
+  }
+ ]
+}

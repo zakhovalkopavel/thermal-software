@@ -4,7 +4,7 @@ pubchem.pubchem_decomposition_scan — Walk catalogue compounds and collect PubC
 Uses ``PubchemSearcher`` (stored class files first, then live PUG). Successful responses are kept in
 ``processed-compounds.json``; failures are appended to ``failed.log``; every found Td is written at
 once into ``decomposition-temperatures.json`` (+ CSV). Defaults live under ``PUBCHEM_DIR``
-(``shared/sources/compound-data/pubchem/``) next to the class jsonl files.
+(``tmp/sources/physical-properties/pubchem/``) next to the class jsonl files.
 
 Spec: docs/scripts/PUBCHEM_SPEC.md
 """

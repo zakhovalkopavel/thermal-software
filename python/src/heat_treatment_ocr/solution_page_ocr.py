@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from heat_treatment_ocr.paths import report_dir, sources_root
+from heat_treatment_ocr.paths import ocr_write_target, sources_root
 from heat_treatment_ocr.solution_page_survey import SolutionPageSurvey
 
 
@@ -95,6 +95,7 @@ class SolutionPageOcr:
         dpi: int | None = None,
         force: bool = False,
         quant: str | None = None,
+        ocr_dirname: str = "OCR",
     ) -> list[str]:
         cmd = [
             python,
@@ -103,6 +104,8 @@ class SolutionPageOcr:
             str(source),
             "--report-dir",
             str(report_dir_path),
+            "--ocr-dirname",
+            ocr_dirname,
             "--source-id",
             source_id,
             "--ref",
@@ -166,19 +169,21 @@ class SolutionPageOcr:
             if not pdf.is_file():
                 print(f"missing pdf: {pdf}", file=sys.stderr)
                 return 1
-            dump = report_dir(root) / source_id
+            group, ocr_dirname = ocr_write_target(source_id, root)
+            dump = group / ocr_dirname
             full_map = SolutionPageOcr.mapped_pages(page_map, source_id)
             SolutionPageOcr.write_selection(dump, pdf, source_id, str(source["ref"]), full_map)
             cmd = SolutionPageOcr.command(
                 python=sys.executable,
                 source=pdf,
-                report_dir_path=dump,
+                report_dir_path=group,
                 source_id=source_id,
                 ref=str(source["ref"]),
                 pages=chosen,
                 dpi=dpi,
                 force=force,
                 quant=quant,
+                ocr_dirname=ocr_dirname,
             )
             print(
                 f"step={step} source={source_id} pages={len(chosen)} mapped={len(mapped)} report={dump}",

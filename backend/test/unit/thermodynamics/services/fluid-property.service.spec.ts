@@ -61,6 +61,7 @@ describe('FluidPropertyService', () => {
       const withRe = list.find((c) => c.Re);
       expect(withRe?.geometry.length).toBeGreaterThan(0);
       expect(withRe!.Re![0]).toEqual(expect.any(Number));
+      expect(list.find((c) => c.name === 'churchill_chu')?.title).toBe('Churchill–Chu');
     });
   });
 

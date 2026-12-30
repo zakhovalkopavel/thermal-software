@@ -43,6 +43,7 @@ The implementation differs from the original chapters CH03–CH08 where noted be
 ## PHASE 4 — Equilibrium solver
 
 - [x] Water-gas shift equilibrium with NASA-7 Gibbs energies (Gibbs minimisation not needed for the product set)
+- [x] Gibbs/Kp dissociation of CO2, H2O, H2 and O2 to CO, H2, OH, H and O (`DissociationEquilibriumService`)
 - [x] Unit tests
 
 ---

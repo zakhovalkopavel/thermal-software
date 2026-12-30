@@ -127,7 +127,7 @@ def load_abu_eishah_rows(raw_dir: Path) -> list[dict[str, Any]]:
 def write_join_source(raw_dir: Path, out_path: Path) -> dict[str, Any]:
     rows = load_abu_eishah_rows(raw_dir)
     payload = {
-        "source": "Abu-Eishah 2001 (from shared/sources/metal-data/raw-tables)",
+        "source": "Abu-Eishah 2001 (from tmp/sources/metals/property-tables/raw-tables)",
         "ref": "AbuEishah2001",
         "formula": "k = a * T^b * exp(c*T) * exp(d/T)",
         "rows": rows,

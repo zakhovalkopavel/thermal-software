@@ -3,7 +3,7 @@
 Status: `AseyevMethodsDataset` loads coefficients from solution-data
 (`models/surface-tension/aseyev-methods.json`,
 `models/vapor-pressure/aseyev-methods.json`) via `SolutionDataStore`. Source
-OCR still promotes under `solution/aseyev-methods/`; `make solution-data-build`
+OCR still promotes under `shared/processed/solution/aseyev-methods/`; `make solution-data-build`
 merges for runtime. The property endpoint does not call these Aseyev
 evaluators (Conde σ for LiCl/CaCl₂). See
 [`SOLUTION_PROPERTIES.md`](./SOLUTION_PROPERTIES.md).

@@ -1,7 +1,7 @@
 """Digitise B7 Fig.1: q_cr1 versus solution density (NaCl, LiCl).
 
 Points were read from the calibrated page-2 plot image
-(``tmp/reports/.../b7-iq2-salt-solutions/ocr/cache/page-p2-300dpi.png``):
+(``tmp/sources/quenching/intensive-quenching/OCR/iq2-salt-solutions/cache/page-p2-300dpi.png``):
 x-axis ρ with labels 1000 and 1100 kg/m³ (frame 1000→1200); y-axis q_cr1
 with labels 5 and 10 MW/m² (grid through 0). Caption says “concentration”
 but the printed abscissa is density.

@@ -6,11 +6,14 @@ import { CondensationFilmInputDto } from '../dto/dimensionless/condensation-film
 import { DimensionlessInputDto } from '../dto/dimensionless/dimensionless-input.dto';
 import { FluidPhase } from '../enums/fluid-phase.enum';
 import { CondensationFilmProps } from '../types/condensation-film-props.type';
+import { DensityModel } from '../enums/density-model.enum';
 import { GasDensity } from '../utils/density/gas-density';
 import { KnownFluids } from '../utils/known-fluids';
 import { LiquidFluidResolve } from '../utils/liquid-fluid-resolve';
 import { WaterEnthalpyVaporization } from '../utils/water-enthalpy-vaporization';
 import { LIQUID_FLUID } from '../constants/liquid-fluid.constants';
+import { CompoundGasConstants } from '../../../common/thermal/utils/compound-data/compound-gas-constants';
+import { FlowGeometry } from '../enums/flow-geometry.enum';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
 
 /** Film property keys that must be present after resolution. */
@@ -69,6 +72,36 @@ export class CondensationFilmService {
       T_wall_K,
       deltaT_K: T_sat_K - T_wall_K,
       g_m_s2: dto.g_m_s2 ?? PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2,
+      ...this.inTubeFields(dto, overrides),
+    };
+  }
+
+  private inTubeFields(
+    dto: DimensionlessInputDto,
+    overrides: CondensationFilmInputDto,
+  ): Partial<CondensationFilmProps> {
+    if (dto.geometry !== FlowGeometry.CONDENSATION_IN_TUBE) return {};
+    const G = overrides.G_kg_m2s;
+    const x = overrides.x;
+    const a = dto.dimensions?.a;
+    if (!(G !== undefined && G > 0) || x === undefined || !(x > 0) || !(x < 1) || !(a !== undefined && a > 0)) {
+      throw new BadRequestException(
+        'In-tube condensation requires condensation.G_kg_m2s, condensation.x in (0,1), and dimensions.a.',
+      );
+    }
+    let Pc = overrides.Pc_Pa;
+    if (!(Pc !== undefined && Pc > 0) && this.isWater(dto)) {
+      Pc = CompoundGasConstants.forCompound(LIQUID_FLUID.waterCompoundId).criticalPressure_Pa ?? undefined;
+    }
+    if (!(Pc !== undefined && Pc > 0)) {
+      throw new BadRequestException('In-tube condensation requires condensation.Pc_Pa or water auto.');
+    }
+    return {
+      G_kg_m2s: G,
+      x,
+      D_m: 2 * a,
+      P_Pa: dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA,
+      Pc_Pa: Pc,
     };
   }
 
@@ -111,7 +144,7 @@ export class CondensationFilmService {
     }
     if (!this.isPositiveFinite(partial.rho_v)) {
       const vapor = FLUID_REGISTRY.H2O;
-      if (vapor) partial.rho_v = GasDensity.forCompound(vapor, T_sat_K, P_Pa);
+      if (vapor) partial.rho_v = GasDensity.forCompound(vapor, T_sat_K, P_Pa, DensityModel.Helmholtz);
     }
     if (!this.isPositiveFinite(partial.h_fg)) {
       partial.h_fg = WaterEnthalpyVaporization.at(T_sat_K);

@@ -35,7 +35,7 @@ export class ThermodynamicsFluidController {
   @Post('fluid/density')
   @ApiOperation({
     summary:
-      'Mass density [kg/m³] — Helmholtz EOS when CoolProp-linked; else ideal gas ρ = P·M/(R·T)',
+      'Mass density [kg/m³] — auto switch ideal gas → Peng–Robinson → Helmholtz from T_r, P_r',
   })
   @ApiCreatedResponse({ type: FluidDensityResultDto })
   getDensity(@Body() dto: FluidBaseInputDto): FluidDensityResultDto {

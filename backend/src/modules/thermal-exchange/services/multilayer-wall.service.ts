@@ -193,7 +193,7 @@ export class MultilayerWallService {
 
     let convection_Wm2K = 0;
     try {
-      const result = this.dimensionless.nusselt({
+      const result = this.dimensionless.htc({
         geometry:    FlowGeometry.PIPE_CIRCULAR,
         fluid:       'gas_mix',
         composition: moleFractions,
@@ -230,7 +230,7 @@ export class MultilayerWallService {
 
     let convection_Wm2K = 0;
     try {
-      const result = this.dimensionless.nusselt({
+      const result = this.dimensionless.htc({
         geometry:    FlowGeometry.VERTICAL_CYLINDER,
         fluid:       'air',
         T_fluid_K:   tAmbient_K,

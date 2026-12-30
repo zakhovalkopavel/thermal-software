@@ -38,7 +38,29 @@ export class CompoundFluidPropsService {
     if (asLiquid || compound.density?.values.length) {
       return this.resolveLiquid(compound, T_K);
     }
-    return this.resolveGas(compound, T_K, P_Pa);
+    return this.resolveGas(compound, T_K, P_Pa, GasDensity.forCompound(compound, T_K, P_Pa));
+  }
+
+  /**
+   * Gas properties for display. When the linked CoolProp model cannot be evaluated, the compound's
+   * own correlations are used; when no density model covers (T, P), ρ and ν are NaN and the other
+   * properties are still returned. Calculations use `resolve`, which refuses such a state.
+   */
+  resolvePublishedGas(compound: CompoundValue, T_K: number, P_Pa: number): CompoundFluidProps {
+    try {
+      return this.resolve(compound, T_K, P_Pa);
+    } catch {
+      const own: CompoundValue = { ...compound, coolpropKey: undefined };
+      return this.resolveGas(own, T_K, P_Pa, this.densityOrNaN(own, T_K, P_Pa));
+    }
+  }
+
+  private densityOrNaN(compound: CompoundValue, T_K: number, P_Pa: number): number {
+    try {
+      return GasDensity.forCompound(compound, T_K, P_Pa);
+    } catch {
+      return Number.NaN;
+    }
   }
 
   /** Liquid: available μ / λ / ρ / Cp buckets (missing props stay NaN). */
@@ -81,6 +103,7 @@ export class CompoundFluidPropsService {
     compound: CompoundValue,
     T_K: number,
     P_Pa: number,
+    rho_kg_m3: number,
   ): CompoundFluidProps {
     const M = compound.Mr;
     const mole = this.moleComposition(compound);
@@ -89,7 +112,6 @@ export class CompoundFluidPropsService {
     const muR = this.viscosityOf(compound, mole, T_K, P_Pa);
     const lamR = this.conductivityOf(compound, mole, T_K, cpR.value, P_Pa);
 
-    const rho_kg_m3 = GasDensity.forCompound(compound, T_K, P_Pa);
     const mixtureValidity = muR.mixtureValidity ?? lamR.mixtureValidity;
     const nu_m2s =
       Number.isFinite(muR.value) && Number.isFinite(rho_kg_m3) && rho_kg_m3 !== 0

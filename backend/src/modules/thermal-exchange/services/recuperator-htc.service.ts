@@ -5,6 +5,7 @@ import { FlowGeometry } from '../../thermodynamics/enums/flow-geometry.enum';
 import { Species } from '../../thermodynamics/enums/species.enum';
 import { RecuperatorHtcInputDto } from '../dto/recuperator-htc-input.dto';
 import { RecuperatorHtcResultDto } from '../dto/recuperator-htc-result.dto';
+import { RecuperatorHtcTinyResultDto } from '../dto/recuperator-htc-tiny-result.dto';
 import { AlphaResult } from '../interfaces/alpha-result.interface';
 import { SmokeCompositionDto } from '../dto/smoke-composition.dto';
 import { MultilayerWallService } from './multilayer-wall.service';
@@ -66,6 +67,11 @@ export class RecuperatorHtcService {
     return { alphaSmoke, alphaAir, alphaOverall_Wm2K };
   }
 
+  /** Tiny overall HTC for process callers and `POST /thermal-exchange/recuperator-htc`. */
+  alphaOverall(dto: RecuperatorHtcInputDto): RecuperatorHtcTinyResultDto {
+    return { alphaOverall_Wm2K: this.calculate(dto).alphaOverall_Wm2K };
+  }
+
   private sideAlpha(
     tGas_K: number, tWall_K: number, w_ms: number,
     composition: SmokeCompositionDto, d_m: number, _l_m: number,
@@ -85,7 +91,7 @@ export class RecuperatorHtcService {
     let convection_Wm2K = 0;
     try {
       const wEff = turbulence ? w_ms * 2 : w_ms;
-      const result = this.dimensionless.nusselt({
+      const result = this.dimensionless.htc({
         geometry:    FlowGeometry.PIPE_CIRCULAR,
         fluid:       'gas_mix',
         composition: moleFractions,
@@ -129,7 +135,7 @@ export class RecuperatorHtcService {
 
     let convection_Wm2K = 0;
     try {
-      const result = this.dimensionless.nusselt({
+      const result = this.dimensionless.htc({
         geometry:    FlowGeometry.PIPE_CIRCULAR,
         fluid:       'gas_mix',
         composition: moleFractions,

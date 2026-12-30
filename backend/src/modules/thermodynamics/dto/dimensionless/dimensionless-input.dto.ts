@@ -1,5 +1,5 @@
 import {
-  IsEnum, IsIn, IsNumber, IsObject, IsOptional, IsBoolean, IsString, ValidateNested,
+  IsArray, IsEnum, IsIn, IsNumber, IsObject, IsOptional, IsBoolean, IsString, ValidateNested,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -7,10 +7,20 @@ import { FlowGeometry } from '../../enums/flow-geometry.enum';
 import { FluidPhase } from '../../enums/fluid-phase.enum';
 import { FlowRegime } from '../../types/flow-regime.type';
 import { CorrelationName } from '../../types/correlation-name.type';
+import { WallCondition } from '../../enums/wall-condition.enum';
+import { HeatedWall } from '../../enums/heated-wall.enum';
 import { KnownFluid } from '../../types/known-fluid.type';
 import { KnownFluids } from '../../utils/known-fluids';
 import { GeometryDimsDto } from '../geometry/geometry-dims.dto';
 import { CondensationFilmInputDto } from './condensation-film-input.dto';
+import { PoolBoilingInputDto } from './pool-boiling-input.dto';
+import { FilmBoilingInputDto } from './film-boiling-input.dto';
+import { FluidizedBedInputDto } from './fluidized-bed-input.dto';
+import { FlowBoilingInputDto } from './flow-boiling-input.dto';
+import { HtcSurfaceInputDto } from './htc-surface-input.dto';
+import { GasRadiationInputDto } from './gas-radiation-input.dto';
+import { KobaskoHintInputDto } from './kobasko-hint-input.dto';
+import { TransferSide } from '../../enums/transfer-side.enum';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
 
 /** Standard temperature [K] — used as default bulk temperature when none supplied. */
@@ -143,6 +153,40 @@ export class DimensionlessInputDto {
   @IsOptional() @ValidateNested() @Type(() => CondensationFilmInputDto)
   condensation?: CondensationFilmInputDto;
 
+  @ApiPropertyOptional({
+    type: PoolBoilingInputDto,
+    description:
+      'Optional nucleate pool-boiling properties. For pool_boiling: '
+      + 'water auto-fills missing fields from T_sat / P; other fluids need full overrides. '
+      + 'T_sat defaults to T_fluid_K; wall temperature is T_surface_K.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => PoolBoilingInputDto)
+  poolBoiling?: PoolBoilingInputDto;
+
+  @ApiPropertyOptional({
+    type: FilmBoilingInputDto,
+    description:
+      'Optional film-boiling properties. For film_boiling_* geometries: '
+      + 'water auto-fills missing fields from T_sat / P; other fluids need full overrides. '
+      + 'T_sat defaults to T_fluid_K; wall temperature is T_surface_K.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FilmBoilingInputDto)
+  filmBoiling?: FilmBoilingInputDto;
+
+  @ApiPropertyOptional({
+    type: FluidizedBedInputDto,
+    description: 'Fluidized-bed particle inputs. U_mf is optional and is computed from VDI M5 eq. (2a) when omitted.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FluidizedBedInputDto)
+  fluidizedBed?: FluidizedBedInputDto;
+
+  @ApiPropertyOptional({
+    type: FlowBoilingInputDto,
+    description: 'In-tube saturated flow-boiling mass flux, quality and heat flux.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => FlowBoilingInputDto)
+  flowBoiling?: FlowBoilingInputDto;
+
   // ── Gravity ───────────────────────────────────────────────────────────
   @ApiPropertyOptional({
     description:
@@ -178,6 +222,41 @@ export class DimensionlessInputDto {
   @IsOptional() @IsBoolean() compareAll?: boolean;
 
   @ApiPropertyOptional({
+    type: [String],
+    description:
+      'Selected comparison set of correlation keys. When supplied, `allCorrelations` contains only these keys. '
+      + '`compareAll` still evaluates every applicable key.',
+  })
+  @IsOptional() @IsArray() @IsString({ each: true })
+  compareKeys?: CorrelationName[];
+
+  @ApiPropertyOptional({
+    enum: TransferSide,
+    description:
+      'Internal or external transfer. When supplied, a geometry on the other side returns 400. '
+      + 'Internal / external is a filter, not a second geometry name.',
+  })
+  @IsOptional() @IsEnum(TransferSide) transferSide?: TransferSide;
+
+  @ApiPropertyOptional({ type: HtcSurfaceInputDto, description: 'Surface material or scalar emissivity.' })
+  @IsOptional() @ValidateNested() @Type(() => HtcSurfaceInputDto)
+  surface?: HtcSurfaceInputDto;
+
+  @ApiPropertyOptional({
+    type: KobaskoHintInputDto,
+    description: 'Optional Kobasko inputs for the nucleate window: T_o, part radius, and object geometry for α_conv.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => KobaskoHintInputDto)
+  kobasko?: KobaskoHintInputDto;
+
+  @ApiPropertyOptional({
+    type: GasRadiationInputDto,
+    description: 'External-flow gas enclosure. Internal ducts use the duct as the enclosure.',
+  })
+  @IsOptional() @ValidateNested() @Type(() => GasRadiationInputDto)
+  gasRadiation?: GasRadiationInputDto;
+
+  @ApiPropertyOptional({
     description: 'When true, uses mass-diffusion-based correlation (Schmidt number replaces Prandtl).',
     default: false,
   })
@@ -188,4 +267,24 @@ export class DimensionlessInputDto {
     default: false,
   })
   @IsOptional() @IsBoolean() isHeating?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'When true, mixed convection uses the opposing-flow minus branch of Incropera (9.64).',
+    default: false,
+  })
+  @IsOptional() @IsBoolean() opposingFlow?: boolean;
+
+  @ApiPropertyOptional({
+    enum: WallCondition,
+    description: 'Laminar duct wall condition. Default uniform_T.',
+    default: WallCondition.UniformT,
+  })
+  @IsOptional() @IsEnum(WallCondition) wallCondition?: WallCondition;
+
+  @ApiPropertyOptional({
+    enum: HeatedWall,
+    description:
+      'Annulus: inner (default) or outer. Parallel plates: both (default) or one wall heated.',
+  })
+  @IsOptional() @IsEnum(HeatedWall) heatedWall?: HeatedWall;
 }

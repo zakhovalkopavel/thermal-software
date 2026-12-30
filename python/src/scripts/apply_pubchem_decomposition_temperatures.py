@@ -2,7 +2,7 @@
 """
 apply_pubchem_decomposition_temperatures.py — Algorithm 1: PubChem Td → compound-data.
 
-Reads ``shared/sources/compound-data/pubchem/decomposition-temperatures.json``
+Reads ``tmp/sources/physical-properties/pubchem/decomposition-temperatures.json``
 (from ``make pubchem-decomposition-check``) and writes
 ``properties.decompositionTemperature`` (value [K] + PubChem ``texts`` as
 ``citation``) onto matching catalogue compounds. Updates ``index.json``

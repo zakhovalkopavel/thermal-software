@@ -3,6 +3,7 @@ export { MaterialPicker } from './components/MaterialPicker';
 export { CompoundAutocomplete } from './components/CompoundAutocomplete';
 export { TemperatureSweepFields } from './components/TemperatureSweepFields';
 export { useMetalList } from './hooks/useMetalList';
+export { useCopperAlloyList } from './hooks/useCopperAlloyList';
 export { useGasList } from './hooks/useGasList';
 export { useRefractoryProducts } from './hooks/useRefractoryProducts';
 export { useMaterialCategories } from './hooks/useMaterialCategories';

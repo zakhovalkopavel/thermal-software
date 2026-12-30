@@ -12,6 +12,7 @@ const VALIDITY_RANGE: ApiPropertyOptions = {
 
 export class CorrelationListEntryDto {
   @ApiProperty({ enum: CorrelationName, description: 'Correlation key' }) name: CorrelationName;
+  @ApiProperty({ description: 'Literature name of the correlation' }) title: string;
   @ApiProperty({ enum: FlowGeometry, isArray: true, description: 'Geometries the correlation applies to' }) geometry: FlowGeometry[];
   @ApiPropertyOptional({ ...VALIDITY_RANGE, description: 'Validity range [Re_min, Re_max]; Re_max is "Infinity" without upper bound' }) Re?: [number, number | string];
   @ApiPropertyOptional({ ...VALIDITY_RANGE, description: 'Validity range [Pr_min, Pr_max]; Pr_max is "Infinity" without upper bound' }) Pr?: [number, number | string];

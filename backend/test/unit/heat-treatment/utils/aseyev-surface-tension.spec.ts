@@ -9,6 +9,9 @@ import { AseyevSurfaceTension } from '../../../../src/modules/heat-treatment/uti
 import { AseyevVaporPressure } from '../../../../src/modules/heat-treatment/utils/aseyev-vapor-pressure';
 import { HeatTreatmentDataset } from '../../../../src/modules/heat-treatment/utils/heat-treatment-dataset';
 import { SolutionDataStore } from '../../../../src/modules/heat-treatment/utils/solution-data-store';
+import { SolutionActivityBoilingService } from '../../../../src/modules/solutions/services/solution-activity-boiling.service';
+import { SolutionBoilingSleService } from '../../../../src/modules/solutions/services/solution-boiling-sle.service';
+import { SolutionCondeSleService } from '../../../../src/modules/solutions/services/solution-conde-sle.service';
 import {
   ASEYEV_SURFACE_TENSION_EQUATIONS,
   ASEYEV_VAPOR_PRESSURE_EQUATIONS,
@@ -74,6 +77,10 @@ describe('Aseyev surface tension and vapor pressure', () => {
         waterSat,
         new WaterLiquidTransportService(),
         zemaitis,
+      ),
+      new SolutionBoilingSleService(
+        new SolutionActivityBoilingService(waterSat, zemaitis),
+        new SolutionCondeSleService(waterSat),
       ),
     );
     const calcium = service.predict({

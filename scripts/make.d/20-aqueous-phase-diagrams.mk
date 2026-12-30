@@ -10,7 +10,7 @@ APD_DATASET := /app/shared/processed/aqueous-phase-diagrams
 APD_WORK    := /app/reports/heat-treatment/aqueous-diagrams
 
 APD_PY := docker compose run --rm --no-deps \
-	-v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+	-v $(CURDIR)/tmp/sources:/app/tmp/sources \
 	-v $(CURDIR)/tmp/reports/python:/app/reports \
 	-v $(CURDIR)/shared:/app/shared \
 	-v $(CURDIR)/python/src:/app/src \
@@ -35,7 +35,7 @@ apd-extract: ## Extract liquidus grid slices → candidates/: SYSTEM=MgCl2-H2O
 
 apd-extract-batch: ## Extract every water–salt draft that still has no curves
 	@docker compose run --rm --no-deps \
-		-v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+		-v $(CURDIR)/tmp/sources:/app/tmp/sources \
 		-v $(CURDIR)/tmp/reports/python:/app/reports \
 		-v $(CURDIR)/shared:/app/shared \
 		-v $(CURDIR)/python/src:/app/src \

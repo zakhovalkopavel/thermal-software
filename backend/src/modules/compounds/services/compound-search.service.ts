@@ -9,7 +9,8 @@ export class CompoundSearchService {
     limit?: number,
     gasesOnly?: boolean,
     liquidsOnly?: boolean,
+    solidsOnly?: boolean,
   ): CompoundSearchHitDto[] {
-    return CompoundSearch.search(q ?? '', { limit, gasesOnly, liquidsOnly });
+    return CompoundSearch.search(q ?? '', { limit, gasesOnly, liquidsOnly, solidsOnly });
   }
 }

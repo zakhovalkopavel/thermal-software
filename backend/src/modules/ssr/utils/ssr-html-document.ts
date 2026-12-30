@@ -1,20 +1,5 @@
 import { SSR_CONSTANTS } from '../constants/ssr.constants';
-
-export type SsrDocumentInput = {
-  path: string;
-  title: string;
-  description: string;
-  keywords?: string | null;
-  ogImageUrl?: string | null;
-  canonicalPath?: string | null;
-  bodyHtml?: string | null;
-  gaMeasurementId?: string;
-  siteName?: string;
-  bootstrapJson: string;
-  assetMode: 'vite-dev' | 'static';
-  staticScripts?: string[];
-  staticStyles?: string[];
-};
+import type { SsrDocumentInput } from '../types/ssr-document-input.type';
 
 export class SsrHtmlDocument {
   static render(input: SsrDocumentInput): string {

@@ -27,8 +27,8 @@
 | **Database migrations** | ~40% | CMS schema + seed (`make db-install`); scientific datasets still file-based |
 | **E2E tests** | 0% | Not started |
 | **Project roadmap (docs)** | In progress | [`docs/PROJECT_ROADMAP.md`](../PROJECT_ROADMAP.md) — human roadmap; technical plans in [`docs/plans/`](../plans/README.md) |
-| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). Next: digitised curves, D11 verification |
-| **Source-extractor (SE)** | ~88% | Phases 0–5 + full review port; guest session-only edits vs admin JWT real saves (Confirm writes `systems/<system>.json` with curve fits). Host adapters + compose/nginx/`pd-*` shim. §12 cutover (Analyze GUI, NBS, OCR/LLM, history; delete local diagram-review) still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md) |
+| **Heat-treatment data (plan, phase 3)** | Property algorithm on Conde models | A2 + B6/B8 + B7 `q_cr1` + B8 `ms_carbon` + B10/B11 + Brito 2018 oil cooling curves + Conde ρ/σ/η/k/cp, SLE and VLE + boiling constants (G6, G7 closed). Li–Lu 2001 σ coefficients stored (`LiLu2001`); endpoint still Conde. Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md). HTC improvements [`HTC_IMPROVEMENTS.md`](../plans/HTC_IMPROVEMENTS.md) implemented, with form regime preselect, ranked compare rows, auto velocity plots, and K/°C–Pa/bar switching with integer temperatures on a K↔°C switch. Pool and film boiling take \(T_\mathrm{sat}\) from pressure, so a 20 °C water bath is not treated as the boiling point. Switching the HTC form from a gas or mixture to a liquid drops the gas temperatures; liquid and solution \(T\) stay when they already sit in the liquid window and otherwise take a window preset. A user \((T,P)\) outside that window is an error. Pool and film boiling plot \(h\) versus medium temperature. A nucleate pack whose flux exceeds CHF keeps \(h\) and sets `rangeValid` false. The hint lists convection, developed nucleate, transition and film windows, with nucleate from Kobasko \(T_\mathrm{II}\). Celsius fields accept temperatures below 0 °C. Quench plan [`QUENCH_ENGINE.md`](../plans/QUENCH_ENGINE.md) covers stitch, piecewise \(h\), BC I start, Kirchhoff \(\lambda(T)\) and BC I polynomial gates in [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](../algorithms/heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md); heating plan [`BODY_HEATING.md`](../plans/BODY_HEATING.md) written. Lozano 2015 AISI 304 cooling curves noted as pick-list B21 for later digitisation. Next: remaining digitised curves, heating plan review, D11 verification. Transition-boiling HTC plan [`HTC_TRANSITION_BOILING_PLAN.md`](../plans/HTC_TRANSITION_BOILING_PLAN.md). Quenching-handbook extraction plan [`QUENCH_HANDBOOKS_EXTRACTION_PLAN.md`](../plans/QUENCH_HANDBOOKS_EXTRACTION_PLAN.md) written: pages surveyed, OCR not run |
+| **Source-extractor (SE)** | ~88% | Phases 0–5 + review port; §12 cutover still open — [`SOURCE_EXTRACTOR_MIGRATION.md`](../plans/SOURCE_EXTRACTOR_MIGRATION.md). Next: page segmentation and universal graphic digitization, plan only — [`PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](../plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md) |
 
 ---
 
@@ -117,48 +117,11 @@
 
 ## Thermodynamics Module — ~55%
 
-**Base path:** `backend/src/modules/thermodynamics/`
-
-### Structure
-- [x] `thermodynamics.module.ts`
-- [x] `thermodynamics.controller.ts` (dimensionless + HTC endpoints)
-- [x] `thermodynamics-fluid.controller.ts` (fluid/gas property endpoints)
-- [x] `numeric.controller.ts` (Brent, Nelder-Mead, regression endpoints)
-
-### Services (8 / 8 created)
-
-| Service | Lines | Tests | Notes |
-|---------|-------|-------|-------|
-| `fluid-property.service.ts` | 261 | ✅ Added | catalogues + Cp/μ/ρ/λ + validation |
-| `dimensionless-calculation.service.ts` | 244 | ✅ Added | resolveFluid, Re/Pr/Gr/Ra, Nu |
-| `gas-properties.service.ts` | 297 | ✅ Present | NASA H/S/G + Cp (97 lines) |
-| `radiation.service.ts` | 165 | ✅ Full (192 lines) | |
-| `dimensionless-numbers.service.ts` | 156 | ✅ Added | scalars, geometry, Nu dispatcher |
-| `transport.service.ts` | 263 | ✅ Present | mixture λ/μ (180 lines) |
-| `diffusion.service.ts` | 67 | ✅ Expanded | binary + Wilke effective D |
-| `aerodynamics.service.ts` | 40 | ✅ Added | Ergun ΔP/L + superficial velocity |
-| `compound-fluid-props.service.ts` | 187 | ✅ Present | 103 lines |
-
-### DTOs (25+ files) — ✅ Complete
-All input/output DTOs for fluid, dimensionless, geometry, numeric endpoints in `dto/index.ts`.
-
-### Types (4 files) — ✅ Complete
-- [x] `known-fluid.type.ts` + `KnownFluids` — named fluids = `FLUID_REGISTRY` keys (+ `gas_mix`); no separate allowlist
-- [x] `correlation-name.type.ts`
-- [x] `flow-regime.type.ts`
-
-### Interfaces / catalogue types — ✅ Complete
-- [x] fluid catalogue shapes → `types/flow-mode-entry.type.ts` etc. (Phase 8)
-- [x] `nusselt-result.interface.ts`
-
-### Controller test
-- [x] `thermodynamics-fluid.controller.spec.ts` (332 lines)
-
-### Documentation
-- [x] [`docs/api/THERMODYNAMICS_API_SPEC.md`](../api/THERMODYNAMICS_API_SPEC.md) — API conventions (input format, DTOs, Swagger rules)
-- [x] [`docs/api/REFRACTORY_API_SPEC.md`](../api/REFRACTORY_API_SPEC.md) — Refractory API conventions
-- [x] `docs/services/THERMODYNAMICS_SERVICES.md` — Service method reference (formulas, correlations) ← **new May 2026**
-- [x] Algorithm entries in `docs/algorithms/README.md` — thermodynamics section + `docs/algorithms/thermodynamics/`
+Module tables, HTC calculator services, and docs:
+[`IMPLEMENTATION_STATUS_THERMODYNAMICS.md`](IMPLEMENTATION_STATUS_THERMODYNAMICS.md).
+Transport log: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
+G1 Auto key is `gnielinski_turbulent` (alias `vdi_g1_transitional`); formula remains G1 (29)–(37).
+Laminar trapezoidal and scalene Auto use Hausen on \(D_h=4A/P\). Six refused HTC forms stay hidden for revision.
 
 ---
 
@@ -192,20 +155,33 @@ All input/output DTOs for fluid, dimensionless, geometry, numeric endpoints in `
 Stack: React 19, Vite 7, MUI 7, React Query 5, React Router 7  
 Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../frontend/architecture_refactor/ARCHITECTURE.md)
 
-- [x] App shell, router, materials + processes hubs
+- [x] App shell, router, materials + processes hubs; on a narrow screen the menu button sits on the right of the AppBar
 - [x] Materials sections: gases (pure + mixture), metals, refractories, glasses, raw materials, mineral compositions, aqueous solutions
 - [x] Thermal-distribution material helper — any solid with λ (steels/alloys → pure metals → other solids → refractories); λ̄ over T₀–T_c; fills a when ρ/Cp exist
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
-- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
+- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages, including Aqueous solutions and the updated HTC tabs (CHF/MHF, boiling, condensation, solution, fluidized bed, Nusselt, gas radiation); HTC intro links to regimes, boiling curve, Leidenfrost gate, transition boiling, nucleate boiling, film boiling and the other HTC detail pages; regimes links the Leidenfrost page, which holds the one-screen gate diagram, the rows and every gate formula; Mermaid diagrams keep native SVG size so flowchart labels stay readable; boiling-curve page shows HTC and heat-flux images; transition page states the two-point approach from the measured boiling-curve analysis, the formulas, the fitted shape constants and comparative images; Leidenfrost and transition pages state why the method is needed, then give the selected gate conditions and the proposed transition curve; Metals λ section and Further reading open the kCT56 article, which shows why the surface was fitted, which ASM points were kept, and the λ(C,T) figures; numbered `[n]` citations sit after the full algorithm name and jump to full Sources; back link on overflow pages
 - [x] Property-token scroll accounts for sticky AppBar (`StickyAnchorScroll` + `scroll-margin-top` on `prop-*` headings)
 - [x] Pure-gas compound constants table — `CompoundGasConstants` + `GET /compounds/:id/gas-constants`; Pure gas results second table (Tm, Tb, LJ, critical, formation); CMS pure-gas info updated; `FULL_INFO_PLAIN_CHARS` = 5000
 - [x] CMS section + algorithm info rewrite (one page at a time with review) — complete through materials + processes: Glasses, Mineral compositions, Combustion, Multilayer wall, HTC (Nu families incl. full pipe/duct family formulas and special-geometry condensation with hybrid water auto + overrides, gas radiation, body geometry formulas on the Body tab only — detail page removed; Re/Pr/Gr/Ra/Nu sense + anchors + indented secondary notes), Recuperator section + algorithm detail, and Thermal distribution section + criteria/regimes + geometries/BCs details approved in seed; resume ≤300 / body ≤5000 plain chars; CMS tables center-aligned with Fluegel group dividers / wider nowrap Boundaries Model column; KaTeX display avoids vertical scroll
 - [ ] Remaining process calculators (combustion/bed UI exists; other processes TBD)
 - [ ] Full contract coverage vs Swagger
 - [x] Gas charts: plot any present property; T axis follows form °C/K (live unit sync)
+- [x] Other materials shows every published property of the selected state and one constants table for all states, with abbreviation and short name (`Tₘ (melting point)`, `Cₚ°298 (heat capacity)`, …); Properties versus T headers use subscripts (`Cₚ`, `Pₛₐₜ`): `CompoundPhasePropertiesService`, `GET /compounds/:id/phase-constants`, `POST /compounds/:id/phase-properties` ([spec §5](../api/SOLID_PROPERTIES_API_SPEC.md)); tests `compound-phase-properties.service.spec.ts`, `compounds-phase.controller.spec.ts`, `compound-solid-density.spec.ts`, `compound-gas-data.spec.ts`, `OtherMaterialResults.test.tsx`
+- [x] Application-wide °C/K and Pa/bar/atm setting (`src/shared/settings`, `src/shared/units`; default °C and bar), used by Other materials
+- [ ] Same unit setting on the other Materials and Processes pages
+- [x] Linear chart y-axes pad at least 20 % below the smallest value and 20 % above the largest, so a nearly constant series (argon Cp) is a flat line
+- [x] HTC convection \(h\) versus velocity plot, medium field, and sweep heading use Flow velocity for gas, mixture, and liquid
+- [x] HTC Fluidized bed tab shows \(U_{mf}\), \(U_t\) and the allowed flow-velocity range before Calculate, and charts \(h\) with bed void fraction against velocity, and \(h\) against bath temperature; Molerus \(L\) follows the printed root
+- [x] HTC autoselected temperatures are integers in the selected K or °C unit
+- [x] HTC regime windows are a table; ranked correlations collapse after Auto or the selected comparison keys; \(T_\mathrm{sat}\) uses a subscript
+- [x] HTC regime hint, windows, CHF and MHF sit in one results table after Calculate, not on the form
+- [x] HTC form shows Compare all applicable correlations; individual compare keys stay collapsed until opened
+- [x] HTC results hint table has no fill, a merged header with the info icon on the right, and a coloured semibold predicted-regime row
+- [x] HTC shows correlation literature names, opens remaining lists with … more and closes them with less, lets solutions compare correlations, and omits Nucleate α from the liquid/solution results table
+- [x] HTC results hint table lists probable regime, \(T_\mathrm{sat}\) and Leidenfrost as rows
 - [x] Phase 2: SectionIntro bodies from seeds (not hardcoded calculator `description`); RefKey-style refs without `[N]` prefixes; glass per-model pages with coefficient excerpts
-- [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot
+- [x] CMS HTML math + diagrams: KaTeX `$...$` / `$$...$$` and Mermaid `<div class="cms-mermaid">` in `HtmlContent` (atomic layout effect); SPA removes raw `#ssr-content` on boot; TeX `<` is escaped before mount; KaTeX struts and wide display formulas stay inside the info column
 - [x] `/about` CV tabs (Experience / Education & languages / Competencies) from `tmp/CV/index.html` via seed markup + `CmsHtmlTabs` in `HtmlContent`
 - [x] Human `/overview` (app structure image) + separate `/roadmap` from `docs/PROJECT_ROADMAP.md` (phases / target images under `/brand/docs/`)
 
@@ -232,7 +208,7 @@ Historical plan: [`STEP_02_FURNACE_MODULE.md`](STEP_02_FURNACE_MODULE.md) (banne
 **Path:** `backend/src/modules/combustion/`
 - [x] `combustion.module.ts` — imports `ThermodynamicsModule`, `ThermalExchangeModule`
 - [x] `services/combustion.service.ts` — facade; `flueGas()` runs the mode selected by the recuperator (`CombustionModeInputDto`); the carbon-equivalent `calculate()` and `POST /combustion/calculate` are removed (September 2026)
-- [x] Shared core: `combustion-enthalpy.service.ts` (absolute enthalpy, fuel ΔHf ⇄ LHV), `product-equilibrium.service.ts` (element balance + WGS Kp(T)), `flame-solver.service.ts` (brentq on H_prod + Q_loss − H_react)
+- [x] Shared core: enthalpy, WGS + NASA Kp dissociation (`OH`,`H`,`O`), brentq flame `T`
 - [x] Mode 1/2 `solid-combustion.service.ts` (direct; two-step with computed T_step1, generator and furnace losses)
 - [x] Mode 3 `fluid-combustion.service.ts` (gaseous by species, liquid by elemental analysis)
 - [x] Mode 4 `bed-combustion.service.ts` + `chemical-kinetics.service.ts` (layer march, legacy kinetics, Gunn/Ergun, `MultilayerWallService` wall losses, steam injection, burnout)
@@ -262,7 +238,7 @@ Historical plan: [`STEP_02_FURNACE_MODULE.md`](STEP_02_FURNACE_MODULE.md) (banne
 - [x] `enums/metal-lambda-model.enum.ts` — `table` \| `kCT56`
 - [x] `utils/kct56-conductivity.ts` + `data/kct56-conductivity.data.ts` — Chebyshev F(C,T) carbon-steel λ
 - [x] `controllers/metals.controller.ts` → `GET /metals/list`, `GET /metals/thermal-properties?lambdaModel=`
-- [x] Algorithm doc [`docs/algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md`](../algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md); fit log `tmp/reports/conductivity-fit/`
+- [x] Algorithm doc [`docs/algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md`](../algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md) lists all 42 shipped \(a_{ij}\), rounded to 4 decimal places, shows the surface and λ(T) figures, and records rejected fit variants with reasons; fit scripts `tmp/scripts/t_conductivity*.py`
 - [x] Dataset synthesis: `make metal-data-build` → `shared/processed/metal-data/`; pure-metal Abu-Eishah join into compound-data; spec [`METAL_DATA_SPEC.md`](../scripts/METAL_DATA_SPEC.md)
 - [x] Steel composition gap fill (raw tables): ASM chem-composition PDF → tesseract inventory + Surya OCR → `tool_steel_composition.json`, `stainless_heat_resistant_composition.json`, `former_sae_steel_composition.json` (+ obsolete tool); coverage report `tmp/reports/python/metal-data/composition-gap-fill.json`
 - [x] Alloy `materialId` / filenames prefer SAE/AISI (`sae-*` / `aisi-*`); UNS only when no grade is known (kept in `aliases.uns`)
@@ -328,7 +304,7 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 
 - [x] TypeORM wired (`DatabaseModule`)
 - [x] CMS migrations (`admin_user`, `page`, `site_setting`)
-- [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (in-page + overflow info shells; retires `/info/materials/gases`)
+- [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (16 in-page + 48 overflow info pages; Aqueous solutions + HTC rewrite; Leidenfrost gate as its own overflow page, transition boiling and kCT56 articles with the conductivity surface; retires `/info/materials/gases` and `/info/processes/htc/details/pool-boiling`)
 - [x] Single-admin JWT auth + password change (`admin_user.singleton` unique; boot deletes duplicate rows; tests `auth.service.spec.ts` + `admin-bootstrap.service.spec.ts`)
 - [x] Admin access + refresh token pair (`POST /admin/auth/login` + `POST /admin/auth/refresh`; SPA + SE UI refresh on a 60s tick near expiry and on `401`; `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN`)
 - [x] Public/admin page + site-settings APIs
@@ -404,8 +380,11 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] **Phase 6.5** — refractory services/controller under 300: packing (`CPMCalibration` type + Furnas/resolve utils); mix-thermal private round helpers; shrinkage models/stages + constants; glass-viscosity model-selection/result-meta; blend-optimizer evaluate/expand/ranking; controller split into composition/packing/thermal (routes identical). File-length + packing structure baselines cleared.
 - [x] **Phase 7** — split all 15 docs over 500 lines into topic files + parent indexes; file-length baseline empty; stale heat-conduction/compound-data links fixed; `make doc-links` green.
 - [x] **Phase 8** — structure baseline cleared; `codemod-*.mjs` removed; Jest ratchets only; **8.2** `test:cov` 87.17 % stmts / 88.32 % lines (98 suites / 1385 passed, 2026-11-24).
-- Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md).
-- [x] **Condensation Nu (hybrid film)** — Nusselt / Kutateladze / Labuntsov (Incropera §10.7–10.8); `chen_condensation` retired; water auto + overrides; HTC UI. Docs: `HTC_04_FILM_CONDENSATION.md`.
+- Detailed transport / compound-data / liquid-HTC changelog: [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md). CH07/HTC docs: Mikheev (3-38), Isachenko (8.16)–(8.20); VDI chapter cites now carry printed pages; code `mikheev` uses \(0.021\). Carbajo immersion Leidenfrost uses eq. (55). Minimum-film checks and the boundary Leidenfrost gate, including `POST /thermodynamics/leidenfrost` and the plan diagram: thermo log. Water CHF without the 2.5 subcooling limit: thermo log.
+- [x] **Boiling curve and measured data** — `BoilingCurveService`, `htc-data` dataset, `HtcBoilingCurvePanel`; details in the thermo log. The chart marks developed nucleate boiling, and \(q_1\), \(T_1\), \(q_2\), \(T_2\) name their algorithms. Boiling-water copper uses Kalinin (60) for \(q_1\); cold-bath steel uses full wetting and the flatter shape. Above \(p/p_c = 0.16\) the Leidenfrost gate stays on the Carbajo general form. The HTC surface field is a searchable list of 21 walls: the measured liquid walls, mild steel, aluminum, phosphor gear bronze, chamotte, mullite, silica, corundum and silicon carbide. It refuses a surface that is not solid at \(T_s\). The HTC over T chart opens on the form values and recalculates when the fluid temperature or the pressure changes. The results table lists self-regulated nucleate boiling with calculated Kobasko \(T_\mathrm{I}\) and \(T_\mathrm{II}\) limits. Omitted \(T_\mathrm{o}\), \(\lambda\) and \(R\) take the HTC_03 defaults. Open: figure audit, [`HTC_BOILING_CURVE_BUILD_PLAN.md`](../plans/HTC_BOILING_CURVE_BUILD_PLAN.md)
+- [x] **Dhir & Purohit 1978 dataset** — Tables 1 and 2 stored; details in [`IMPLEMENTATION_STATUS_THERMO_LOG.md`](IMPLEMENTATION_STATUS_THERMO_LOG.md)
+- [x] **Transition-boiling figure reads** — Bui–Dhir, Peterson–Bajorek, Kalinin Fig. 47 and Zakharchenko datasets; details in the thermo log
+- [x] **Condensation / pool / film boiling HTC** — condensation hybrid film; `pool_boiling` Auto Rohsenow plus Tolubinsky / Cooper / Stephan / Gorenflo; film-boiling Bromley / Isachenko / Berenson / Hsu–Westwater; CHF endpoint; sphere / in-tube condensation; flow boiling; fluidized Molerus. Docs: `HTC_01`–`HTC_04`, `HTC_06`. Rectangle laminar Nu table check and finned-tube η_f: thermo log. Leidenfrost gate implemented: printed tables stored, Brito curves read, hint calls the gate. Algorithm docs for the Leidenfrost gate, the transition-boiling curve and kCT56 carry the author line `Pavlo Zakhovalko, date. © 2026`. Plan: [`HTC_LEIDENFROST_DATA_PLAN.md`](../plans/HTC_LEIDENFROST_DATA_PLAN.md). Fluidized-bed calculation implemented: limits, voidage, M5 wall and particle \(h\), liquid bed. The HTC form opens it on a Fluidized bed tab after Solution, defaults to air and a fluidizing velocity, and takes particle properties from a solid catalogue pick. Canonical lowercase NASA condensed keys keep other solids such as lime usable. The form shows particle diameter in µm, one Particles section after the gas, and bulk dense surface walls. Geometry stays the object shape after internal or external, with form names and an SVG dimension sketch per form; nucleate calculation uses `pool_boiling`. Velocity sweeps on a vertical cylinder, horizontal plate, or inclined plate follow \(\mathrm{Re}\). Plan: [`HTC_FLUIDIZED_BED_PLAN.md`](../plans/HTC_FLUIDIZED_BED_PLAN.md). Changelog: thermo log.
 
 ### Medium priority
 
@@ -431,7 +410,7 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 
 ### Thermochemical staging from free Tier-1/2 sources (November 2026)
 
-- [x] Sources under `shared/sources/minerals-thermodynamic/` (renamed from `thermodynamic/`; Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh workshops, Nagai ThermoML; USGS symlink)
+- [x] Sources under `shared/sources/minerals-thermodynamic/` with working copies in `tmp/sources/<topic>/<group>/` (Abdul thesis, hp633ver.dat, Mao, Pankratz 672, Koroleva, Jung, Malan, Watanabe, Yazhenskikh, Nagai; USGS PDF + OCR)
 - [x] Processed root `shared/processed/minerals-thermodynamic/` (renamed from `thermodynamic-staging/`) holds **`index.json` only** at root + per-source subfolders
 - [x] **Universal contract:** every extracted source → `phases.json` only (calculable numbers + `ref` + `convention` + per-phase `status`); texts/OCR/raw in tmp — [`THERMOCHEMICAL_STAGING_SPEC.md`](../scripts/THERMOCHEMICAL_STAGING_SPEC.md)
 - [x] Extractor `make thermodynamic-staging-extract` → HP633, Abdul, Robie, Koroleva, Malan, Watanabe, Jung Table 1, Nagai, Pankratz oxides, Mao scope
@@ -439,9 +418,9 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] Modal Surya OCR helpers: `thermodynamic-staging-ocr-jung` / `-pankratz` / `-mao` ([`16-thermodynamic-staging.mk`](../../scripts/make.d/16-thermodynamic-staging.mk))
 - [x] Melt OCR catalog + runner: `ocr_jobs.py` + `thermodynamic_staging_ocr_run.py`; `make thermodynamic-staging-ocr-melt` / `-ocr-job` / `-ocr-yazhenskikh` / `-ocr-malan` / `-ocr-mao-papers` (skip existing dumps; Mao Papers I–V from `shared/sources/minerals-thermodynamic/mao-papers/`)
 - [x] RefKeys `HollandPowell2011` … `Nagai2009`
-- [x] Mao 2006 CAS paper (`mao-papers/Mao_2606.pdf`) + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR dumps remain tmp `mao-2006-cas/`)
+- [x] Mao 2006 CAS paper + RefKey `Mao2006` + `mao_2006_cas_parse.py` → processed `mao-2006/phases.json` (Tables I/III **ok**; OCR under `tmp/sources/melts/oxide-melt-assessments/OCR/mao-2006-cas/`). Pool layout and names: [`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md)
 - [x] `mao-2005/` removed from processed (kappa thesis has no usable coeffs); only `mao-2006/` staged
-- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/reports/python/minerals-thermodynamic/`)
+- [x] Melt OCR batch complete (`yazhenskikh-2007/08/09`, `jung-2009`, `malan-2019`, `mao-2006-cas`, `abdul-2023-ccr` under `tmp/sources/melts/oxide-melt-assessments/OCR/<source>/`)
 - [x] Jung 2009 Table 1 MQM cleanup: parse full page-ocr (8 pages); Δg°/q0i match ISIJ Table 1 exactly (`jung_parse.py` + tests)
 - [x] Koroleva 2017 Modal Surya OCR (10 pp) + `koroleva_parse.py` → silicate/borate Tables 1–2 + regression eqs (6)(7)(10)(11) in `koroleva-2017/phases.json`
 - [x] OCR policy locked: [`OCR_POLICY.md`](../scripts/OCR_POLICY.md) — pdftotext/Tesseract = fast understanding (+ Tesseract for deep segmentation); `page-ocr` AI engines = final dataset OCR (Surya default; **Chandra preferred for Russian**; MinerU / Qwen optional) — linked from CONVENTIONS / AGENTS / staging specs
@@ -469,10 +448,10 @@ Plan: [`CONVENTIONS_REFACTORING_PLAN.md`](CONVENTIONS_REFACTORING_PLAN.md).
 - [x] CommandSpec/ParamSpec; job runner; make `pd-*` → SE CLI; `extract_phase_diagram.py` shim
 - [x] LLM client factory (Google/OpenAI/Anthropic/compatible) + call recorder; OCR region + assist tools
 - [x] Dataset current/history + file `RunRecorder` + history commands; promote archives previous
-- [x] Review spine + React GUI screens; nginx `/source-extractor/`; main-frontend nav link
+- [x] Review spine + React GUI screens; nginx `/source-extractor/`; main-frontend nav link; marker reader drops an open centre whose rays miss the outline
 - [x] Full port of diagram-review domain into `source_extract/review/` (split ≤300-line modules; adapter roots via `review_paths` / `SE_WORK_ROOT`)
 - [x] Review REST: sessions, geometry edits, Analyze→JobRunner, confirm, guidance heuristics
-- [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary)
+- [x] React Review editor: systems+sessions rail, canvas engine (`view` pixels), tool modes, Analyze/Confirm/Undo (binary + ternary); Figures screen edits marks, seeds curves, pans with Alt-drag, draws series signs in non-black colours, highlights one series, Confirm writes figure-reads.json and keeps the page image and config in `<source-id>/pages/` (`test_figure_page_store.py`), and Dataset shows that file
 - [x] Unit tests: barycentric/retrace, draft resolve prefers rich candidate, binary axes, move/undo
 - [x] Guest vs admin review: Nest JWT gates SE mutating APIs; public `GET /review/drafts/{id}`; guest edits in `sessionStorage` only; Analyze/Confirm/jobs/OCR/scripts admin-only; Confirm writes the reviewed system and its liquidus fits to `systems/<system>.json`
 - [ ] §12 cutover gate remaining: Analyze+reload in GUI end-to-end, NBS-backed extract, OCR zone re-query, LLM proposal apply, history diff
@@ -483,13 +462,14 @@ Plan: binary liquidus uses stroke anchors and fitted spans by default, one fit p
 ### Heat-treatment data (December 2026)
 
 Store `shared/processed/heat-treatment/` · Spec [`HEAT_TREATMENT_DATA_SPEC.md`](../api/HEAT_TREATMENT_DATA_SPEC.md).
-- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR + `make heat-treatment-build` (RefKeys 86–90)
-- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`
-- ❌ Digitised solubility/boiling curves (binary configs started); CCT; inverse HTC; original high-T Pitzer papers (U1)
+- ✅ Formats, registry, validator, catalog/gaps, SE format ids; OCR under `tmp/sources/<topic>/<group>/OCR/<source-id>/` + `make heat-treatment-build` (RefKeys 86–90)
+- ✅ Promoted A2 as `water-salt-solution`; model params + cooling times as table rows/`units`; Brito 2018 vegetable-oil logger curves as `quench-cooling-curve`
+- ❌ CCT; inverse HTC; original high-T Pitzer papers (U1)
 - ✅ A1 Conde ρ/σ plus SLE/VLE for LiCl/CaCl₂; Zemaitis γ± + 1–1 a_w/boiling via compound-data → solution-data (D10)
-- ✅ Solutions API `/api/v1/solutions/properties…` + `GET /salts` (method or measured coverage) + mixture Laliberté ρ/η/cp and Magomedov/Mohamad λ; optional `model` (400 if unavailable) + ranked defaults; property objects always present (`value: null` if refused); matching measurements override default calculation; `measuredNearby` is the single closest T+ξ point and is omitted when `value` is measured; bundle `waterActivity` only (Zemaitis is a method, not a second a_w field) — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md)
+- ✅ Solutions API: Conde SLE for LiCl/CaCl₂, diagram boiling/freeze-out/saturation, window refusals, MgCl₂ freeze-out refused until the ice limb is repaired while γ± still runs above the ice axis, °C/K form unit with matching result and plot temperatures, property sweeps (calculated grid + measured points with ref tooltip), solution HTC (β from density, `STANDARD_GRAVITY_M_S2`), Tolubinsky α, Jamialahmadi 2004 electrolyte α, Rohsenow fallback outside that printed window, solution nucleate CHF ceiling, and Kobasko duration — [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md), [`SOLUTION_PROPERTIES.md`](../algorithms/SOLUTION_PROPERTIES.md), [`HTC_03_ELECTROLYTE_POOL_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_ELECTROLYTE_POOL_BOILING.md)
+- ✅ Solution HTC charts: after Calculate the calculator plots \(h\) versus concentration and \(h\) versus bath temperature. Solution HTC over T is left for a later update — [`HTC_08_SOLUTION_HTC_CHARTS.md`](../algorithms/heat-transfer-coefficient/HTC_08_SOLUTION_HTC_CHARTS.md), [`SOLUTIONS_API_SPEC.md`](../api/SOLUTIONS_API_SPEC.md)
 - ✅ B1/B2 boiling-window constants → `quenchant-model-parameter` (nucleate exponent + water (4-11), CHF `k` + water `q_cr1`, film β/Bromley/radiation-cessation, Labuntsov `β_*`); G6/D7 closed; U9 originals still open
-- ✅ B7 Fig.1 → `q_cr1_concentration` (digitised NaCl/LiCl vs density, `KobaskoIq2Salt`); B8 Table V → `ms_carbon` (`Kobasko2022Powder`); G7/D8 closed
+- ✅ B7 Fig.1 → `q_cr1_concentration`; B8 Table V → `ms_carbon`; G7/D8 closed. HTC docs recover Tolubinsky–Kobasko α from Nu; duration τ_nb is `HTC_05_TRANSIENT_NUCLEATE_DURATION.md`; name and sources sit before each formula, first-source index after
 - ✅ Zemaitis OCR/datasets + runtime via compound-data → `solution-data/`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md), [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md))
 - ✅ A3 MgCl₂/CaCl₂ special points + saturated boiling ends → `solution-phase-equilibrium`; compound-centric `solution-data/` via `make solution-data-build` (experimental + model links; `solutionData` on compound-data, skip valid links) — [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md)
 - ✅ A3 handbook figure index and analysis of the approved water–salt systems and the remaining handbook systems; CaCl₂ plates are Figs. 49–51, Fig. 48 is the MgCl₂ closed-volume diagram, and the MgCl₂ 6H₂O–4H₂O point is 116.7 °C; `make apd-crop` writes plate crops, configs, and Water–salt review drafts named as the system, such as `NaCl-H2O`; a saved crop is cut again when its caption is another figure, its printed salt is another formula, or a top or bottom frame line is missing; overlapping split ink pieces of one plate (e.g. KNO₂ Fig. 376) are merged into one crop box and again in `detect_frame` so extract can fit all four edges; a caption-matched atmospheric plate is kept even when a same-salt closed-volume sibling scores higher on OCR (e.g. KNO₃ Fig. 390 vs Fig. 391); a band OCR misread of CaCl₂ Fig. 51 as "54" is replaced by the BaCl₂-named frame on p. 27; a rewritten crop refreshes the Analyze render cache and replaces a size-mismatched overlay; opening a crop draft shows the diagram crop before axes exist; Analyze keeps the crop and rebuilds axes, frame, and curve seeds from it before extract, clearing prior draft curves; a flat ice liquidus still seeds when horizontal travel is long enough (Na₂CO₃); freezing and boiling seeds end where those strokes meet; a pointer contact is a seed junction only when the stroke turns there

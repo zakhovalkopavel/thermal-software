@@ -17,12 +17,12 @@ describe('htc › re-limit-plot-lines', () => {
       [
         {
           "dashStyle": "Dash",
-          "label": "gnielinski: Re = 3000",
+          "label": "Gnielinski: Re = 3000",
           "value": 1.25,
         },
         {
           "dashStyle": "Dash",
-          "label": "gnielinski: Re = 5.000·10⁶",
+          "label": "Gnielinski: Re = 5.000·10⁶",
           "value": 2083.3333333333335,
         },
       ]

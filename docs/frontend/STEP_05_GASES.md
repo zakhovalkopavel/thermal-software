@@ -80,7 +80,7 @@ Two sub-tabs.
 | Mixture composition | `PieChart` | fractions of the mixture, shown with the mixture result |
 | Cp methods comparison | `CategoryBarChart` | categories = `type` + `ref`; y = Cp [J/(mol·K)]; tooltip shows the deviation from the mean in % |
 
-The y-axis scale per property comes from `GAS_PROPERTY_AXES` (constants), not from code branches.
+The y-axis scale per property comes from `GAS_PROPERTY_AXES` (constants), not from code branches. Linear property axes use the shared 20 % pad, so argon Cp (constant below 1000 K, NASA-9 fit residuals above) plots as a line.
 
 ### 2.3 Files
 

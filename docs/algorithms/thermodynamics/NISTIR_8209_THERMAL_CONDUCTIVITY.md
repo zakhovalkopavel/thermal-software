@@ -43,7 +43,7 @@ Do not fail when \(\sigma,\varepsilon/k\) exist — use CE before throwing.
 
 ## Residual \(\lambda^r(T,\rho)\)
 
-Mass density \(\rho\) from `GasDensity.forCompound` (Helmholtz → PR → limited ideal).
+Mass density \(\rho\) from `GasDensity.forCompound` (ideal gas → PR → Helmholtz).
 
 ### `polynomial`
 

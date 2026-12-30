@@ -34,9 +34,31 @@ export class CmsMermaidRenderer {
       try {
         const { svg } = await mermaid.render(id, source);
         node.innerHTML = svg;
+        CmsMermaidRenderer.keepNativeSize(node.querySelector('svg'));
       } catch {
         // Leave source text visible when the diagram fails to parse.
       }
     }
+  }
+
+  /** Mermaid sets width="100%", which shrinks a tall flowchart until labels vanish. */
+  private static keepNativeSize(svg: SVGSVGElement | null): void {
+    if (!svg) {
+      return;
+    }
+    const viewBox = svg.getAttribute('viewBox');
+    if (!viewBox) {
+      return;
+    }
+    const parts = viewBox.trim().split(/\s+/);
+    const width = parts[2];
+    const height = parts[3];
+    if (width) {
+      svg.setAttribute('width', width);
+    }
+    if (height) {
+      svg.setAttribute('height', height);
+    }
+    svg.style.maxWidth = 'none';
   }
 }

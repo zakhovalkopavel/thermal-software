@@ -1,0 +1,36 @@
+/**
+ * VDI Heat Atlas 2010 chapter M5 fluidized-bed coefficients.
+ * Printed pp. 1301–1308.
+ */
+export const VDI_M5_FLUIDIZED = {
+  reMfPrefactor: 42.9,
+  reMfArDivisor: 3214,
+  reTPrefactor: 18,
+  reTArMax: 2e10,
+  reTHeteroFactor: 4 / 3,
+  sphereLamPrefactor: 0.664,
+  sphereTurbPrefactor: 0.037,
+  sphereTurbPrTerm: 2.443,
+  sphereTurbReExponent: -0.1,
+  sphereTurbRePow: 0.8,
+  ck: 2.6,
+  accommodationLgOffset: 0.6,
+  accommodationTRef_K: 1000,
+  gasNuPrefactor: 0.009,
+  radiationFactor: 4,
+  liquidC: 0.0734,
+  liquidA: 0.75,
+  liquidB: 0.63,
+  liquidPrMin: 1.65,
+  liquidPrMax: 7700,
+  liquidReMin: 0.02,
+  liquidReMax: 9400,
+  liquidArMin: 3.85,
+  liquidArMax: 6.7e7,
+  liquidHighVoidage: 0.95,
+  finePowderDiameter_m: 40e-6,
+  hydrogenCA: Number.POSITIVE_INFINITY,
+  hydrogenGamma: 0.2,
+  psiOptBracketPad: 1e-6,
+  example3Gravity_m_s2: 9.81,
+} as const;

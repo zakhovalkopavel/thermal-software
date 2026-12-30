@@ -113,6 +113,7 @@ Specification for temperature field and thermal distribution calculations (not y
 | [`HEAT_CONDUCTION_14_TIME_STEPPING.md`](./heat-conduction/HEAT_CONDUCTION_14_TIME_STEPPING.md) | Nonlinear time-stepping, iterative convergence loop, sequential interval method |
 | [`HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md`](./heat-conduction/HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md) | BC selection criteria, Kondratiev Regular Thermal Regime, inverse IHCP solver |
 | [`HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md`](./heat-conduction/HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md) | Engineering approximations for complex shapes, automated topology classification |
+| [`HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md`](./heat-conduction/HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md) | Even 4th-degree BC I read-out, error tables, approximation boundaries |
 
 ### Heat transfer coefficient — [`heat-transfer-coefficient/`](./heat-transfer-coefficient/)
 **Role:** Multi-regime HTC orchestrator — entry point for $\alpha(T_s)$ calculation used by the heat conduction solver
@@ -121,9 +122,14 @@ Specification for temperature field and thermal distribution calculations (not y
 | File | Contents |
 |---|---|
 | [`HTC_00_REGIMES_OVERVIEW.md`](./heat-transfer-coefficient/HTC_00_REGIMES_OVERVIEW.md) | **Entry point.** Regime routing state machine, Leidenfrost / CHF2 switching boundaries |
-| [`HTC_01_CRITICAL_FLUX.md`](./heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md) | Critical Heat Flux (CHF) and Minimum Heat Flux (MHF): Zuber, Kutateladze-Borishanskii, Kandlikar, Henry/Berenson models |
-| [`HTC_02_FILM_BOILING.md`](./heat-transfer-coefficient/HTC_02_FILM_BOILING.md) | Film boiling: Leidenfrost marker, Bromley conductive film, Klimenko universal correlation, orientation routing |
-| [`HTC_03_NUCLEATE_BOILING.md`](./heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) | Nucleate boiling: Labuntsov, Rohsenow, Kutateladze, Stephan-Abdelsalam, Cooper, Yang-Maas, Kovalev models |
+| [`HTC_01_CRITICAL_FLUX.md`](./heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md) | Critical Heat Flux (CHF) and Minimum Heat Flux (MHF): Zuber / Kutateladze saturated CHF, Kutateladze subcooling, Berenson \(q_{\min}\), Ahmad 2024 cryogen \(q_{\min}\) |
+| [`HTC_01_LEIDENFROST_GATE.md`](./heat-transfer-coefficient/HTC_01_LEIDENFROST_GATE.md) | Leidenfrost temperature: tested fluids per model and the implemented model gate |
+| [`HTC_01_MINIMUM_FILM_CHECKS.md`](./heat-transfer-coefficient/HTC_01_MINIMUM_FILM_CHECKS.md) | Berenson, Henry, Iloeje, Groeneveld–Stewart and Peterson–Bajorek checks |
+| [`HTC_02_FILM_BOILING.md`](./heat-transfer-coefficient/HTC_02_FILM_BOILING.md) | Film boiling: Leidenfrost marker, Bromley conductive film, radiation, Isachenko vertical \(c=0.943\) |
+| [`HTC_03_NUCLEATE_BOILING.md`](./heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) | Nucleate boiling: Rohsenow, Tolubinsky–Kobasko; Labuntsov–Kutateladze slope; Labuntsov \(\mathrm{Nu}_*\) |
+| [`HTC_04_FILM_CONDENSATION.md`](./heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md) | Film condensation Nusselt number |
+| [`HTC_05_TRANSIENT_NUCLEATE_DURATION.md`](./heat-transfer-coefficient/HTC_05_TRANSIENT_NUCLEATE_DURATION.md) | Kobasko duration of transient nucleate boiling |
+| [`MIKHEEV_EPSILON_L.md`](./heat-transfer-coefficient/MIKHEEV_EPSILON_L.md) | Closed fit of Mikheev Table 3-1 thermal-entry factor \(\varepsilon_l\) |
 
 ---
 

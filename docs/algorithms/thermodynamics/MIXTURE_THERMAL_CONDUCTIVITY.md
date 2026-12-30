@@ -21,8 +21,8 @@ V = \frac{M}{\rho(T,P)}\ \text{with }\rho\text{ from }GasDensity
 Constant: `MIXTURE_THERMAL_CONDUCTIVITY.Y_SWITCH` in
 `constants/mixture-thermal-conductivity.constants.ts`.
 
-Molar volume \(V\) uses `GasDensity.forMixture` (Helmholtz → Peng–Robinson →
-limited ideal gas). Pure-component \(\lambda_i\) may include NIST IR 8209 residual
+Molar volume \(V\) uses `GasDensity.forMixture` (ideal gas → Peng–Robinson →
+Helmholtz from \(T_r,P_r\)). Pure-component \(\lambda_i\) may include NIST IR 8209 residual
 \(\lambda^r\) when CoolProp TRANSPORT provides it
 (`NISTIR_8209_THERMAL_CONDUCTIVITY.md`); the **mixture** rule remains HE / Chung.
 

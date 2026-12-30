@@ -10,6 +10,10 @@ export enum CorrelationFamily {
   Sphere            = 'sphere',
   TubeBank          = 'tube_bank',
   NaturalConvection = 'natural_convection',
+  PoolBoiling       = 'pool_boiling',
+  FilmBoiling       = 'film_boiling',
   Special           = 'special',
+  FlowBoiling       = 'flow_boiling',
+  FluidizedBed      = 'fluidized_bed',
 }
 

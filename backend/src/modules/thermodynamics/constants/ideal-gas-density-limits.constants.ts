@@ -1,6 +1,6 @@
 /**
- * When CoolProp and Peng–Robinson are unavailable, ideal gas is allowed only
- * inside this envelope (else throw — error would be large).
+ * Legacy Pr / P gate used by `PengRobinson.assertIdealGasAllowed`.
+ * Auto gas density uses `GAS_DENSITY_SWITCH` (T_r, P_r bands).
  */
 export const IDEAL_GAS_DENSITY_LIMITS = {
   /**

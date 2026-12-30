@@ -1,6 +1,7 @@
 import { Box, Stack, Tab, Tabs } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { BodyGeometryCalculator } from './BodyGeometryCalculator';
+import { ChfCalculator } from './ChfCalculator';
 import { HtcCalculator } from './HtcCalculator';
 import { HTC_TABS } from './constants/htc-tabs.constants';
 import { HTC_UI } from './constants/htc-ui.constants';
@@ -30,6 +31,9 @@ export function HtcSection() {
       </Tabs>
       <Box hidden={tab !== 'htc'}>
         <HtcCalculator />
+      </Box>
+      <Box hidden={tab !== 'chf'}>
+        <ChfCalculator />
       </Box>
       <Box hidden={tab !== 'body'}>
         <BodyGeometryCalculator />

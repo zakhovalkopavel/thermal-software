@@ -7,17 +7,18 @@
   "data": [
     {
       "key": "pipe_circular",
-      "description": "Circular pipe (internal flow)",
+      "description": "Circular pipe",
       "requiredDims": [
         "a"
       ],
       "optionalDims": [
-        "L"
+        "L",
+        "e"
       ]
     },
     {
       "key": "pipe_annulus",
-      "description": "Annular gap between concentric cylinders",
+      "description": "Annular gap",
       "requiredDims": [
         "a",
         "b"
@@ -28,7 +29,7 @@
     },
     {
       "key": "duct_square",
-      "description": "Square duct (internal flow)",
+      "description": "Square duct",
       "requiredDims": [
         "a"
       ],
@@ -38,7 +39,7 @@
     },
     {
       "key": "duct_rectangular",
-      "description": "Rectangular duct (internal flow)",
+      "description": "Rectangular duct",
       "requiredDims": [
         "a",
         "b"
@@ -49,12 +50,13 @@
     },
     {
       "key": "duct_triangular",
-      "description": "Equilateral triangular duct",
+      "description": "Isosceles triangular duct",
       "requiredDims": [
         "a"
       ],
       "optionalDims": [
-        "L"
+        "L",
+        "angle_deg"
       ]
     },
     {
@@ -64,6 +66,9 @@
         "a",
         "b",
         "c"
+      ],
+      "optionalDims": [
+        "L"
       ]
     },
     {
@@ -72,6 +77,9 @@
       "requiredDims": [
         "a",
         "b"
+      ],
+      "optionalDims": [
+        "L"
       ]
     },
     {
@@ -81,6 +89,9 @@
         "a",
         "b",
         "c"
+      ],
+      "optionalDims": [
+        "L"
       ]
     },
     {
@@ -89,11 +100,14 @@
       "requiredDims": [
         "a",
         "b"
+      ],
+      "optionalDims": [
+        "L"
       ]
     },
     {
       "key": "helical_coil",
-      "description": "Helical coil (internal flow)",
+      "description": "Helical coil",
       "requiredDims": [
         "D",
         "D_c"
@@ -118,7 +132,7 @@
     },
     {
       "key": "flat_plate",
-      "description": "Flat plate (external flow)",
+      "description": "Flat plate",
       "requiredDims": [
         "c"
       ],
@@ -128,21 +142,21 @@
     },
     {
       "key": "flat_plate_rough",
-      "description": "Rough flat plate (external flow)",
+      "description": "Rough flat plate",
       "requiredDims": [
         "c"
       ]
     },
     {
       "key": "cylinder_crossflow",
-      "description": "Cylinder in external crossflow",
+      "description": "Horizontal cylinder",
       "requiredDims": [
         "a"
       ]
     },
     {
       "key": "sphere_forced",
-      "description": "Sphere in forced external flow",
+      "description": "Sphere",
       "requiredDims": [
         "a"
       ]
@@ -154,6 +168,9 @@
         "a",
         "S_T",
         "S_L"
+      ],
+      "optionalDims": [
+        "N_L"
       ]
     },
     {
@@ -163,18 +180,21 @@
         "a",
         "S_T",
         "S_L"
+      ],
+      "optionalDims": [
+        "N_L"
       ]
     },
     {
       "key": "cone_crossflow",
-      "description": "Cone in external crossflow",
+      "description": "Cone",
       "requiredDims": [
         "a"
       ]
     },
     {
       "key": "elliptical_cylinder",
-      "description": "Elliptical cylinder in external flow",
+      "description": "Elliptical cylinder",
       "requiredDims": [
         "a",
         "b"
@@ -182,7 +202,7 @@
     },
     {
       "key": "vertical_plate",
-      "description": "Vertical plate (natural convection)",
+      "description": "Vertical plate",
       "requiredDims": [
         "b"
       ],
@@ -192,7 +212,7 @@
     },
     {
       "key": "vertical_cylinder",
-      "description": "Vertical cylinder (natural convection)",
+      "description": "Vertical cylinder",
       "requiredDims": [
         "b"
       ],
@@ -202,7 +222,7 @@
     },
     {
       "key": "horizontal_cylinder",
-      "description": "Horizontal cylinder (natural)",
+      "description": "Horizontal cylinder",
       "requiredDims": [
         "a"
       ]
@@ -225,7 +245,7 @@
     },
     {
       "key": "inclined_plate",
-      "description": "Inclined plate (natural convection)",
+      "description": "Inclined plate",
       "requiredDims": [
         "b"
       ],
@@ -235,14 +255,14 @@
     },
     {
       "key": "sphere_natural",
-      "description": "Sphere (natural convection)",
+      "description": "Sphere",
       "requiredDims": [
         "a"
       ]
     },
     {
       "key": "concentric_cylinders",
-      "description": "Concentric cylinders (natural)",
+      "description": "Concentric cylinders",
       "requiredDims": [
         "a",
         "b"
@@ -250,7 +270,7 @@
     },
     {
       "key": "concentric_spheres",
-      "description": "Concentric spheres (natural)",
+      "description": "Concentric spheres",
       "requiredDims": [
         "a",
         "b"
@@ -258,7 +278,7 @@
     },
     {
       "key": "horizontal_cavity",
-      "description": "Horizontal cavity (natural)",
+      "description": "Horizontal cavity",
       "requiredDims": [
         "a",
         "b"
@@ -266,22 +286,34 @@
     },
     {
       "key": "vertical_cavity",
-      "description": "Vertical cavity (natural)",
+      "description": "Vertical cavity",
       "requiredDims": [
         "a",
         "b"
       ]
     },
     {
+      "key": "inclined_cavity",
+      "description": "Inclined cavity",
+      "requiredDims": [
+        "a",
+        "b",
+        "angle_deg"
+      ]
+    },
+    {
       "key": "mixed_pipe_vertical",
-      "description": "Vertical pipe (mixed convection)",
+      "description": "Circular pipe",
       "requiredDims": [
         "a"
+      ],
+      "optionalDims": [
+        "L"
       ]
     },
     {
       "key": "mixed_plate_vertical",
-      "description": "Vertical plate (mixed convection)",
+      "description": "Vertical plate",
       "requiredDims": [
         "b"
       ]
@@ -290,9 +322,7 @@
       "key": "packed_bed",
       "description": "Packed bed (sphere particles)",
       "requiredDims": [
-        "a"
-      ],
-      "optionalDims": [
+        "a",
         "epsilon"
       ]
     },
@@ -300,9 +330,7 @@
       "key": "packed_bed_cylinder",
       "description": "Packed bed (cylinder particles)",
       "requiredDims": [
-        "a"
-      ],
-      "optionalDims": [
+        "a",
         "epsilon"
       ]
     },
@@ -315,14 +343,53 @@
     },
     {
       "key": "condensation_vertical_plate",
-      "description": "Condensation on vertical plate",
+      "description": "Vertical plate",
       "requiredDims": [
         "b"
       ]
     },
     {
       "key": "condensation_horizontal_tube",
-      "description": "Condensation on horizontal tube",
+      "description": "Horizontal tube",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "condensation_sphere",
+      "description": "Sphere",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "condensation_in_tube",
+      "description": "Circular pipe",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "condensation_horizontal_tube_bundle",
+      "description": "Horizontal tube row",
+      "requiredDims": [
+        "a",
+        "N_L"
+      ]
+    },
+    {
+      "key": "condensation_finned_tube",
+      "description": "Horizontal finned tube",
+      "requiredDims": [
+        "a",
+        "e",
+        "p",
+        "c"
+      ]
+    },
+    {
+      "key": "flow_boiling_in_tube",
+      "description": "Circular pipe",
       "requiredDims": [
         "a"
       ]
@@ -331,6 +398,35 @@
       "key": "pool_boiling",
       "description": "Pool boiling",
       "requiredDims": []
+    },
+    {
+      "key": "film_boiling_horizontal_cylinder",
+      "description": "Horizontal cylinder",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "film_boiling_sphere",
+      "description": "Sphere",
+      "requiredDims": [
+        "a"
+      ]
+    },
+    {
+      "key": "film_boiling_vertical_plate",
+      "description": "Vertical plate",
+      "requiredDims": [
+        "b"
+      ]
+    },
+    {
+      "key": "film_boiling_horizontal_plate",
+      "description": "Horizontal plate",
+      "requiredDims": [
+        "a",
+        "b"
+      ]
     },
     {
       "key": "rotating_disk",

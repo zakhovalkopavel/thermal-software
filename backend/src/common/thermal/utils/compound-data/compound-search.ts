@@ -2,6 +2,7 @@ import { COMPOUND_SEARCH_LIMITS } from './constants/compound-search-limits.const
 import { COMPOUND_SEARCH_RANK } from './constants/compound-search-rank.constants';
 import { CompoundGasBounds } from './compound-gas-bounds';
 import { CompoundLiquidValue } from './compound-liquid-value';
+import { CompoundSolidBounds } from './compound-solid-bounds';
 import { CompoundText } from './compound-text';
 import { CompoundDataIndexEntry } from './types/dataset/compound-data-index-entry.type';
 import { CompoundSearchDoc } from './types/search/compound-search-doc.type';
@@ -29,6 +30,7 @@ export class CompoundSearch {
     for (const doc of CompoundSearch.docsOrBuild()) {
       if (options.gasesOnly && !doc.gasesCapable) continue;
       if (options.liquidsOnly && !doc.liquidsCapable) continue;
+      if (options.solidsOnly && !doc.solidsCapable) continue;
       const score = CompoundSearch.scoreDoc(doc, query);
       if (score <= 0) continue;
       scored.push(CompoundSearch.toHit(doc, score));
@@ -49,6 +51,12 @@ export class CompoundSearch {
 
   private static isGasesCapable(meta: CompoundDataIndexEntry): boolean {
     return CompoundGasBounds.hasGasData(meta);
+  }
+
+  private static isSolidsCapable(meta: CompoundDataIndexEntry): boolean {
+    if (!CompoundSolidBounds.isCapable(meta)) return false;
+    const props = meta.properties ?? [];
+    return props.includes('density') || props.includes('molarVolume');
   }
 
   private static buildDocs(): CompoundSearchDoc[] {
@@ -79,6 +87,7 @@ export class CompoundSearch {
         group: meta.group,
         gasesCapable: CompoundSearch.isGasesCapable(meta),
         liquidsCapable: CompoundLiquidValue.hasTransport(meta),
+        solidsCapable: CompoundSearch.isSolidsCapable(meta),
       });
     }
     return out;

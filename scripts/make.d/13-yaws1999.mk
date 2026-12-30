@@ -1,5 +1,5 @@
 # Yaws Chemical Properties Handbook (1999) → one JSON per table
-# Source: shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu
+# Source: tmp/sources/physical-properties/yaws/Chemical properties handbook (Yaws 1999).djvu
 # Dataset: shared/processed/yaws1999/tables/<Slug>_(table_<id>).json + index.json
 # Dumps/debug: tmp/reports/python/yaws1999/pages/, …/debug/
 # OCR: vendor/page-ocr (PAGE_OCR_*). Deploy: make page-ocr-deploy-* (21-page-ocr.mk)

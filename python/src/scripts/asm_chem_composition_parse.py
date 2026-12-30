@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--raw-dir",
         type=Path,
-        default=root / "shared/sources/metal-data/raw-tables",
+        default=root / "tmp/sources/metals/property-tables/raw-tables",
     )
     parser.add_argument(
         "--alloys-index",

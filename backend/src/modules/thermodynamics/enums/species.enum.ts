@@ -11,6 +11,11 @@ export enum Species {
   H2  = 'H2',
   CH4 = 'CH4',
 
+  // ── Flame radicals (equilibrium dissociation) ────────────────────────
+  OH  = 'OH',
+  H   = 'H',
+  O   = 'O',
+
   // ── Fuel gases (keys follow combustion-mechanism names for isomers) ──
   C2H6   = 'C2H6',    // ethane
   C3H8   = 'C3H8',    // propane

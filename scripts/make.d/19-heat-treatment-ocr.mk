@@ -1,10 +1,11 @@
 # Heat-treatment / quench source pool OCR (Modal Surya via page-ocr)
-# Sources: tmp/sources/quenching + tmp/sources/thermal_exchange (untracked)
-# Output:  tmp/reports/python/heat-treatment/<job-id>/ocr/
+# Sources: tmp/sources/<topic>/<group>/ (untracked)
+# Output:  tmp/sources/<topic>/<group>/OCR/<source-id>/
 # Spec:    docs/plans/HEAT_TREATMENT_DATA.md, docs/scripts/OCR_POLICY.md
 
 .PHONY: heat-treatment-ocr-list heat-treatment-ocr-job heat-treatment-ocr-next \
 	heat-treatment-ocr-priority heat-treatment-build heat-treatment-test \
+	boiling-ocr boiling-ocr-list \
 	heat-treatment-formula-report heat-treatment-zemaitis-pages \
 	heat-treatment-zemaitis-ocr heat-treatment-zemaitis-datasets \
 	heat-treatment-laliberte-density heat-treatment-laliberte-dataset \
@@ -22,7 +23,7 @@ PAGE_OCR_MODAL_CLASS_DEFAULT := PageOcr
 PAGE_OCR_MODAL_GPU_DEFAULT := T4
 
 # Mount untracked pool into the python container (not in compose.yml by default).
-HT_OCR_VOLUMES := -v $(CURDIR)/tmp/sources:/app/tmp/sources:ro \
+HT_OCR_VOLUMES := -v $(CURDIR)/tmp/sources:/app/tmp/sources \
 	-v $(CURDIR)/tmp/reports/python:/app/reports
 
 define HT_OCR_ENV
@@ -63,7 +64,7 @@ heat-treatment-ocr-job: ## OCR one catalog job [JOB=a1-conde] [BACKEND=modal] [P
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/$(JOB)/ocr/"
+	@echo "✅ → tmp/sources/<topic>/<group>/OCR/<source-id>/"
 
 heat-treatment-ocr-next: ## OCR the next incomplete PRIORITY_ORDER job [BACKEND=modal]
 	@$(HT_OCR_MODAL_GUARD)
@@ -83,6 +84,22 @@ heat-treatment-ocr-priority: ## OCR all PRIORITY_ORDER jobs sequentially [BACKEN
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
 	@echo "✅ → tmp/reports/python/heat-treatment/"
+
+boiling-ocr-list: ## Boiling papers of the OCR batch: pages read and pages left
+	@docker compose run --rm --no-deps -T $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --batch boiling --list
+
+# Always local Surya, whatever .env says; stop with Ctrl+C, run again to continue.
+boiling-ocr: BACKEND := local
+boiling-ocr: ENGINE := surya
+boiling-ocr: MODEL := $(PAGE_OCR_MODEL_DEFAULT)
+boiling-ocr: ## Local Surya OCR of the selected boiling papers, resumable [QUANT=q8] [DPI=300]
+	@echo "🧪 Boiling papers OCR, local Surya…"
+	@docker compose run --rm --no-deps $(HT_OCR_ENV) $(HT_OCR_VOLUMES) python \
+		python src/scripts/heat_treatment_ocr_run.py --batch boiling \
+		$(if $(QUANT),--quant $(QUANT)) \
+		$(if $(DPI),--dpi $(DPI))
+	@echo "✅ → tmp/sources/<topic>/<group>/OCR/<source-id>/"
 
 heat-treatment-build: ## Promote clean OCR tables → shared/processed/heat-treatment/
 	@echo "🧪 Heat-treatment dataset build…"
@@ -137,7 +154,7 @@ heat-treatment-zemaitis-ocr: ## Surya OCR of Zemaitis ocrPages [BACKEND=modal] [
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/zemaitis-1986/ocr/"
+	@echo "✅ → tmp/sources/solutions/electrolyte-thermodynamics/OCR/zemaitis-1986/"
 
 heat-treatment-zemaitis-datasets: ## Zemaitis formula list + parameter datasets from Surya dumps
 	@echo "🧪 Zemaitis formulas and parameter datasets…"
@@ -163,7 +180,7 @@ heat-treatment-solution-ocr: ## Surya one solution step [STEP=coefficients] [BAC
 		$(if $(QUANT),--quant $(QUANT)) \
 		$(if $(DPI),--dpi $(DPI)) \
 		$(if $(FORCE),--force)
-	@echo "✅ → tmp/reports/python/heat-treatment/<source>/ocr/"
+	@echo "✅ → tmp/sources/solutions/<group>/OCR/<source-id>/"
 
 heat-treatment-solution-datasets: ## Datasets from Surya dumps for one step [STEP=coefficients]
 	@test -n "$(STEP)" || (echo "Usage: make heat-treatment-solution-datasets STEP=coefficients"; exit 1)

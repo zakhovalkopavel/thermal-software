@@ -16,7 +16,8 @@ air      = λ · O2_per_mol(y) · m_fuel / M_fuel
 T_flame  = FlameSolver.burnGasStream(fuel gas @ T_fuel, air @ T_air, heatLoss_W)
 ```
 
-Ar and other inerts pass through. CH4 with λ = 1, cold air: T_flame in 2250–2400 K (no dissociation);
+Ar and other inerts pass through. CH4 with λ = 1, cold air: equilibrium dissociation lowers
+T_flame below the former undissociated 2250–2400 K band and puts CO, H2 and OH in the products;
 stoichiometric air ≈ 17.1 kg/kg.
 
 ## Liquid fuel (`phase: "liquid"`)

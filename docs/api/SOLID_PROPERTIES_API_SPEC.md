@@ -66,11 +66,47 @@ Formation / Gibbs for solids (Engine C) remains on the common library path
 
 ---
 
-## 5. Frontend
+## 5. Properties by state (`/compounds/:id/phase-*`)
 
-Other materials uses `MaterialPhase = 'gas' | 'liquid' | 'solid'`:
+Implemented by `CompoundPhasePropertiesService` (`backend/src/modules/compounds/services/`). The routes cover
+gas, liquid and solid, so the fluid and dimensionless DTOs keep `FluidPhase = 'gas' | 'liquid'`.
 
-- **gas / liquid** → existing fluid hooks (`usePureGasProperties` → `/thermodynamics/fluid/*`)
-- **solid** → `useSolidCompoundProperties` → `/thermodynamics/solid/*`
+| Method | Path | Body | Returns |
+|--------|------|------|---------|
+| `GET` | `/compounds/:id/phase-constants` | — | `{ id, common, gas, liquid, solid }`: T-independent scalars |
+| `POST` | `/compounds/:id/phase-properties` | `{ phase, temperatures_K[], P_Pa? }` (≤ 101 temperatures, default 101325 Pa) | `{ id, phase, P_Pa, rows[] }` |
 
-`FluidPhase` stays `'gas' | 'liquid'` only.
+**`constants(id)`** — `common` holds values of the compound (M, Tm, Tb, Td, critical data, …). A value that
+belongs to a state is returned only under the state it was published for. Unpublished fields are absent.
+
+**`properties(id, dto)`** — one row per temperature:
+
+- gas: Cp, Cv, γ, ρ, μ, ν, λ, a, Pr, H, S, G;
+- liquid: Cp, ρ, μ, ν, λ, a, Pr, σ, ΔHvap, Psat, solubility in water, H, S, G;
+- solid: Cp, λ, a, H, S, G.
+
+A field is absent when it is not published, when T is outside the window of the state (`gas-bounds`,
+`liquid-bounds`, `solid-bounds`) or outside the range of its correlation. Nothing is clamped, extrapolated or
+taken from another state. H, S and G need NASA data of the state, or its own ΔHf°298 and S°298 with a Cp valid
+at 298.15 K. For a solid, a = λ/(ρ·Cp) uses the room-temperature density.
+
+Gas properties come from `CompoundFluidPropsService.resolvePublishedGas(compound, T_K, P_Pa)`: when the linked
+CoolProp model cannot be evaluated it uses the compound's own correlations, and when no density model covers
+(T, P) it omits ρ, ν and a. Calculations keep using `resolve`, which refuses such a state.
+
+**Solid density** (`CompoundSolidDensity.ofRecord`) — first available of: a row tagged solid; the CRC row when the
+compound is solid at 298.15 K; M/Vm of the solid; a PubChem row. Liquid and gas values are never used.
+
+**Gas NASA data** (`CompoundGasData`) — condensed NASA species are not offered as gas.
+
+## 6. Frontend
+
+Other materials (`MaterialPhase = 'gas' | 'liquid' | 'solid'`) uses only the two routes above and the bounds:
+
+- the constants table is the same for every selected state; each row is the abbreviation with its subscript, then the
+  short name, e.g. `Tₘ (melting point)`; a state value carries its state, e.g. `ρ (density at 25 °C, solid)`;
+- the calculated table and chart show the selected state only; changing the state clears them; column headers use a
+  subscript where the symbol needs one, e.g. `Cₚ`, `Pₛₐₜ`, `ΔHᵥₐₚ`;
+- a property without any valid value is not listed, and nothing is reported as missing;
+- a state with constants but no equation can be selected and has no Calculate button;
+- temperatures and pressures follow the application units (default °C and bar) without a new request.

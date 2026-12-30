@@ -1,17 +1,20 @@
-import { Alert, Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { CalculateButton, NumberField, TemperatureField } from '@/shared/ui/calc';
 import { SOLUTIONS_UI } from './constants/solutions-ui.constants';
 import { SaltPicker } from './SaltPicker';
 import type { SolutionConditionsFormProps } from './types/solution-conditions-form-props.type';
+import type { SolutionTemperatureUnit } from './types/solution-temperature-unit.type';
 
 export function SolutionConditionsForm({
   salts,
   rows,
   onRowsChange,
-  temperature_C,
+  temperature,
   onTemperatureChange,
+  temperatureUnit,
+  onTemperatureUnitChange,
   pressure_atm,
   onPressureChange,
   onCalculate,
@@ -35,7 +38,6 @@ export function SolutionConditionsForm({
       <Typography variant="caption" color="text.secondary">
         {SOLUTIONS_UI.saltPickerHint}
       </Typography>
-      <Alert severity="info">{SOLUTIONS_UI.solubilityDisclaimer}</Alert>
       {rows.map((row, index) => (
         <Stack key={index} spacing={1}>
           <Stack direction="row" spacing={1} alignItems="flex-start">
@@ -83,7 +85,16 @@ export function SolutionConditionsForm({
         Water remainder: {Number.isFinite(waterPercent) ? waterPercent.toFixed(2) : '—'} wt%
       </Typography>
       <Typography variant="subtitle2">Conditions</Typography>
-      <TemperatureField unit="C" value={temperature_C} onChange={onTemperatureChange} />
+      <ToggleButtonGroup
+        size="small"
+        exclusive
+        value={temperatureUnit}
+        onChange={(_, unit: SolutionTemperatureUnit | null) => unit && onTemperatureUnitChange(unit)}
+      >
+        <ToggleButton value="C">°C</ToggleButton>
+        <ToggleButton value="K">K</ToggleButton>
+      </ToggleButtonGroup>
+      <TemperatureField unit={temperatureUnit} value={temperature} onChange={onTemperatureChange} />
       <NumberField label="Pressure" unit="atm" value={pressure_atm} min={0.01} onChange={onPressureChange} />
       {formError && <Alert severity="warning">{formError}</Alert>}
       <Box>

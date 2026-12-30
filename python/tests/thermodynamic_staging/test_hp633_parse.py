@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from thermodynamic_staging.hp633_parse import parse_hp633
-from thermodynamic_staging.paths import sources_dir
+from thermodynamic_staging.paths import source_file
 
 
 def test_parse_gehlenite_from_hp633() -> None:
-    path = sources_dir() / "hp633ver.dat"
+    path = source_file("hp633ver.dat")
     assert path.is_file(), f"missing {path}"
     data = parse_hp633(path, keys={"geh"})
     geh = data["phases"]["geh"]
@@ -19,7 +19,7 @@ def test_parse_gehlenite_from_hp633() -> None:
 
 
 def test_parse_all_endmembers_from_hp633() -> None:
-    path = sources_dir() / "hp633ver.dat"
+    path = source_file("hp633ver.dat")
     data = parse_hp633(path)
     assert data["nPhases"] == 276
     assert len(data["phases"]) == 276

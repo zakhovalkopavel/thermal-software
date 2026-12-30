@@ -18,10 +18,10 @@ shared/processed/NASA/
 backend/src/common/thermal/
 ├── index.ts                    ← barrel export
 ├── compound/
-│   ├── gas/                    ← 16 pure-species CompoundValue objects
-│   │   ├── air.ts, ar.ts, ch4.ts, co.ts, co2.ts, h2.ts, h2o.ts
-│   │   ├── n2.ts, nh3.ts, no.ts, no2.ts, o2.ts, so2.ts, so3.ts
+│   ├── gas/                    ← 24 pure-species CompoundValue objects from compound-data
 │   │   ├── registry.ts         ← GAS_REGISTRY: Record<Species, CompoundValue>
+│   │   ├── gas-compound-binding.ts
+│   │   ├── air.ts
 │   │   └── index.ts
 │   └── composition/
 │       ├── air.composition.ts  ← AIR_MOLE_COMPOSITION (dry air mole fractions)
@@ -65,7 +65,7 @@ backend/src/common/utils/       ← numerics: bessel/, root-finding/, optimizati
 **File:** `compound/gas/registry.ts`  
 **Type:** `Record<Species, CompoundValue>`
 
-Sixteen pure-species compounds, keyed by the `Species` enum from the thermodynamics module:
+Twenty-four pure-species compounds, keyed by the `Species` enum from the thermodynamics module:
 
 | Key | Name | Mr [kg/mol] | Data sources |
 |-----|------|-------------|--------------|
@@ -75,6 +75,9 @@ Sixteen pure-species compounds, keyed by the `Species` enum from the thermodynam
 | `H2O` | Water vapour | 0.018015 | NASA-7, polynomial Cp |
 | `CO` | Carbon monoxide | 0.028010 | NASA-7, polynomial Cp |
 | `H2` | Hydrogen | 0.002016 | NASA-7, polynomial Cp |
+| `OH` | Hydroxyl | 0.017007 | NASA-9/NASA-7 (`OH`); formula `HO`; Svehla transport tables, no fitted μ/λ |
+| `H` | Atomic hydrogen | 0.00100794 | NASA-9/NASA-7; bound by compound id `atomic_hydrogen` |
+| `O` | Atomic oxygen | 0.0159994 | NASA-7 only |
 | `CH4` | Methane | 0.016043 | NASA-7, DIPPR 107 Cp |
 | `NH3` | Ammonia | 0.017031 | Polynomial Cp |
 | `NO` | Nitric oxide | 0.030006 | NASA-7 |
@@ -118,10 +121,10 @@ export type CompoundValue = {
   epsilonToKb?: number;                 // K  (Lennard-Jones ε/k)
   stockmayerDelta?: number;             // [-] Stockmayer δ (polar CE)
   criticalTemperature?: number;         // K
-  criticalPressure?: number;            // Pa (Peng–Robinson fallback)
+  criticalPressure?: number;            // Pa (T_r, P_r density switch)
   criticalVolume?: number;              // m³/mol
   acentricFactor?: number;              // [-]
-  coolpropKey?: string;                 // CoolProp fluid NAME → Helmholtz ρ + TRANSPORT λ
+  coolpropKey?: string;                 // CoolProp fluid NAME → Helmholtz ρ branch + TRANSPORT λ
   nasa7Key?: string;                    // key in shared/processed/NASA/nasa7.json
   nasa9Key?: string;                    // key in shared/processed/NASA/nasa9.json
   heatCapacity?: {                      // optional when a NASA key is present
@@ -276,7 +279,8 @@ polynomial for Cp). NASA-7 stays selectable with `preferred = RefKey.NASA7`.
 (`viscosity` absent; solid `thermalConductivity` included when published; `entropy298` = S°298
 [J/(mol·K)]). It reads solid-phase ΔHf°298, S°298, ΔGf°298, `equations.heatCapacity.solid`,
 optional `equations.thermalConductivity.solid`, and condensed NASA keys (liquid `(L)` and
-gas-phase species skipped; `(a)` / `(s)` / `(cr)` preferred) via `CompoundSolidData`.
+gas-phase species skipped; canonical lowercase `(a)` / `(s)` / `(cr)` preferred over mixed-case
+duplicates) via `CompoundSolidData`.
 `CompoundSolidBounds` and `GET /compounds/:id/solid-bounds` report the solid T window
 (`capable` when solid Cp or condensed NASA keys exist; phase window `[…, Tm]`).
 When `properties.decompositionTemperature` is published, every phase window’s `Tmax` is capped
@@ -303,13 +307,18 @@ Engine C ideal-liquid Gibbs minimisation. Gas transport is not required.
 `heatCapacity`, `viscosity`, `thermalConductivity` and `density` [kg/m³] equations exist
 (throws only when none are published). Missing props stay unavailable (NaN). Fluid / Other-materials
 `phase: 'liquid'` uses this partial set. Full μ∧λ∧ρ∧Cp (`hasTransport`) remains required for HTC
-and search `liquidsOnly`. `CompoundPropertyResolver.densityResult` evaluates ρ;
+and search `liquidsOnly`. Search `solidsOnly` keeps compounds with solid heat
+capacity (or condensed NASA keys) and a published density or molar volume.
+`CompoundPropertyResolver.densityResult` evaluates ρ;
 `enthalpyVaporizationResult` evaluates ΔH_vap [J/mol] when the liquid bucket is published
-(used for water \(h_{fg}\) in film condensation). `CompoundFluidPropsService` uses the density
+(used for water \(h_{fg}\) in film condensation). `surfaceTensionResult` evaluates liquid
+\(\sigma\) [N/m] from the `surfaceTension` bucket (nucleate pool boiling). `forTransport`
+attaches `vaporPressure` and `surfaceTension` when those buckets exist.
+`CompoundFluidPropsService` uses the density
 bucket instead of gas EOS. `CompoundLiquidBounds`
 (`capable` = any liquid Cp/μ/λ/ρ **and** a real `[Tm, Tb(P)]` span at this P) and
 `GET /compounds/:id/liquid-bounds` report the liquid phase window `[Tm, Tb(P)]` (equation ranges
-do not shrink it). When `Tb(P) ≤ Tm` (sublimation, e.g. CO₂ at 1 atm), `capable` is false and no
+do not shrink it). Liquid fluid and HTC resolves refuse `(T, P)` outside that window. When `Tb(P) ≤ Tm` (sublimation, e.g. CO₂ at 1 atm), `capable` is false and no
 window is invented from equation ceilings. `Tb(P)` comes from the vapour-pressure solve at the
 requested P (extrapolated when outside the published span); the normal boiling point is used only
 near 1 atm when no VP solution exists. `CompoundGasBounds` reports
@@ -325,6 +334,11 @@ critical props, acentric factor, dipole, gas-phase ΔHf°298 / ΔGf°298). Regis
 ids resolve like gas-bounds; composition fluids such as `air` map from `FLUID_REGISTRY`. Null when
 unpublished. Pressure-dependent \(T_b(P)\) remains on gas-bounds only. The constants table omits
 rows that are null for every shown species (so Td / Td (est.) appear only when published).
+
+`CompoundPhaseConstants.forCompound(id)` returns the T-independent scalars split into `common`, `gas`, `liquid`
+and `solid` (the Other materials constants table shows the abbreviation and the short name); `CompoundGasData.nasaKeys(meta)` / `hasNasa(meta)` select gas-phase NASA species only;
+`CompoundSolidDensity.kgPerM3(id)` / `ofRecord(record)` return the solid density and never a liquid or gas value.
+Source order and routes: [`SOLID_PROPERTIES_API_SPEC.md` §5](../api/SOLID_PROPERTIES_API_SPEC.md).
 
 When no NASA key is set but `enthalpyFormation298`, `entropy298` and Cp exist,
 `enthalpy` / `entropy` / `gibbsEnergy` use `SolidThermoFromCp` at
@@ -376,7 +390,7 @@ The objects are not `as const`: a literal type would break default parameters su
 
 Compound-data and boundary helpers follow the same **static utility class** pattern (not free-function
 `*.util.ts` files): `CompoundText`, `CompoundValueBuilder`, `CompoundSearch`, `CompoundGasBounds`,
-`CompoundGasConstants`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
+`CompoundGasConstants`, `CompoundGasRecord`, `CompoundGasEquationSpan`, `EquationValidity`. See [CONVENTIONS.md §1](../CONVENTIONS.md).
 
 ---
 
@@ -419,7 +433,7 @@ Wrappers named after their SciPy equivalents (`brentq`, `brent`, `nelderMead`, `
 `cubicSpline` is used by `MetalThermalService` for tabulated alloy properties.
 
 ### `bessel/`, `math/`
-Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; `logMean`.
+Bessel functions J₀, J₁, Y₀, Y₁ and J₀ roots; modified Bessel I₀, I₁, K₀, K₁ and their exponentially scaled forms; `logMean`; `erfc`.
 
 ### `numeric-format/`
 Formula-string builders for regression responses.  

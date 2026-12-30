@@ -52,7 +52,11 @@ Index: [`docs/plans/README.md`](plans/README.md)
 - Legacy gaps — [`docs/plans/LEGACY_GAPS_CLOSURE.md`](plans/LEGACY_GAPS_CLOSURE.md) (analysis: `tmp/reports/migrations/legacy-gaps-20261124.md`)
 - Heat-treatment data — [`docs/plans/HEAT_TREATMENT_DATA.md`](plans/HEAT_TREATMENT_DATA.md)
 - Quench and heat-treatment engine — [`docs/plans/QUENCH_ENGINE.md`](plans/QUENCH_ENGINE.md)
+- Body heating — [`docs/plans/BODY_HEATING.md`](plans/BODY_HEATING.md)
 - Source-extractor migration — [`docs/plans/SOURCE_EXTRACTOR_MIGRATION.md`](plans/SOURCE_EXTRACTOR_MIGRATION.md)
+- Page segmentation and graphic digitization — [`docs/plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md`](plans/PAGE_SEGMENTATION_AND_GRAPHIC_DIGITIZATION.md)
+- Heat-flux and HTC figure digitization — [`docs/plans/HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md`](plans/HTC_HEAT_FLUX_FIGURE_DIGITIZATION.md)
+- HTC correlation verification and source inventory — [`docs/plans/HTC_CORRELATION_VERIFICATION_STATE.md`](plans/HTC_CORRELATION_VERIFICATION_STATE.md), [`docs/plans/HTC_SOURCE_AND_META_INVENTORY.md`](plans/HTC_SOURCE_AND_META_INVENTORY.md)
 - Plan to 3D, geometry, fields, properties, furnaces — [`docs/plans/GEOMETRY_FIELDS_PROPERTIES.md`](plans/GEOMETRY_FIELDS_PROPERTIES.md)
 
 Module-level migration status stays in [`docs/migration/ROADMAP.md`](migration/ROADMAP.md).

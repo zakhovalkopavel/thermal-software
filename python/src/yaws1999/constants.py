@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-SOURCE_DJVU = Path("shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu")
+SOURCE_DJVU = Path("tmp/sources/physical-properties/yaws/Chemical properties handbook (Yaws 1999).djvu")
 PROCESSED_DIR = Path("shared/processed/yaws1999")
 # Container cwd is /app; compose mounts ./tmp/reports/python → /app/reports.
 REPORT_DIR = Path("reports/yaws1999")

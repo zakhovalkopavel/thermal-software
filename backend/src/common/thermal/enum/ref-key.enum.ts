@@ -219,4 +219,214 @@ export enum RefKey {
   Matubayasi2014 = 'Matubayasi2014',
   /** [106] Li & Lu — surface tension of aqueous electrolyte solutions at high concentrations (2001) */
   LiLu2001 = 'LiLu2001',
+  /** [107] Incropera et al. — Fundamentals of Heat and Mass Transfer 7th ed. (2011) */
+  Incropera2011 = 'Incropera2011',
+  /** [108] Nusselt — film condensation (1916) */
+  Nusselt1916 = 'Nusselt1916',
+  /** [109] Labuntsov — film condensation (1957) */
+  Labuntsov1957 = 'Labuntsov1957',
+  /** [110] Labuntsov — nucleate boiling (1960) */
+  Labuntsov1960 = 'Labuntsov1960',
+  /** [111] Rohsenow — surface boiling (1952) */
+  Rohsenow1952 = 'Rohsenow1952',
+  /** [112] Zuber — boiling crisis stability (1958) */
+  Zuber1958 = 'Zuber1958',
+  /** [113] Borishanskii — viscous CHF (1959) */
+  Borishanskii1959 = 'Borishanskii1959',
+  /** [114] Kandlikar — pool boiling CHF (2001) */
+  Kandlikar2001 = 'Kandlikar2001',
+  /** [115] Berenson — film boiling (1961) */
+  Berenson1961 = 'Berenson1961',
+  /** [116] Henry — minimum film boiling temperature (1973) */
+  Henry1973 = 'Henry1973',
+  /** [117] Bromley — stable film boiling (1950) */
+  Bromley1950 = 'Bromley1950',
+  /** [118] Hsu & Westwater — vertical film boiling (1958) */
+  HsuWestwater1958 = 'HsuWestwater1958',
+  /** [119] Klimenko — film boiling on a plate (1981) */
+  Klimenko1981 = 'Klimenko1981',
+  /** [120] Luikov — analytical heat diffusion (1968) */
+  Luikov1968 = 'Luikov1968',
+  /** [121] Stephan & Abdelsalam — natural convection boiling (1980) */
+  StephanAbdelsalam1980 = 'StephanAbdelsalam1980',
+  /** [122] Cooper — saturation pool boiling (1984) */
+  Cooper1984 = 'Cooper1984',
+  /** [123] Yang & Maas — polymer-solution boiling (1994) */
+  YangMaas1994 = 'YangMaas1994',
+  /** [124] Kovalev & Derevyanko — polymer boiling (2001) */
+  KovalevDerevyanko2001 = 'KovalevDerevyanko2001',
+  /** [125] Tolubinsky — heat transfer during boiling (1980) */
+  Tolubinsky1980 = 'Tolubinsky1980',
+  /** [126] Churchill & Ozoe — flat-plate forced convection (1973) */
+  ChurchillOzoe1973 = 'ChurchillOzoe1973',
+  /** [127] Churchill & Chu — vertical free convection (1975) */
+  ChurchillChu1975a = 'ChurchillChu1975a',
+  /** [128] Churchill & Chu — horizontal cylinder free convection (1975) */
+  ChurchillChu1975b = 'ChurchillChu1975b',
+  /** [129] Churchill — all-regime friction factor (1977) */
+  Churchill1977Friction = 'Churchill1977Friction',
+  /** [130] Churchill — mixed convection blending (1977) */
+  Churchill1977Mixed = 'Churchill1977Mixed',
+  /** [131] Churchill & Bernstein — cylinder crossflow (1977) */
+  ChurchillBernstein1977 = 'ChurchillBernstein1977',
+  /** [132] Churchill — free convection around immersed bodies (1983) */
+  Churchill1983 = 'Churchill1983',
+  /** [133] Gnielinski — turbulent tube Nu (1976) */
+  Gnielinski1976 = 'Gnielinski1976',
+  /** [134] Dittus & Boelter — turbulent tube Nu (1930) */
+  DittusBoelter1930 = 'DittusBoelter1930',
+  /** [135] Sieder & Tate — viscosity-corrected tube Nu (1936) */
+  SiederTate1936 = 'SiederTate1936',
+  /** [136] Petukhov — turbulent tube heat transfer (1970) */
+  Petukhov1970 = 'Petukhov1970',
+  /** [137] Hausen — laminar thermal entry Nu (1943) */
+  Hausen1943 = 'Hausen1943',
+  /** [138] Seban & McLaughlin — coiled-tube Nu (1963) */
+  SebanMcLaughlin1963 = 'SebanMcLaughlin1963',
+  /** [139] Schmidt — critical Re in coils (1967) */
+  Schmidt1967 = 'Schmidt1967',
+  /** [140] Hilpert — cylinder crossflow (1933) */
+  Hilpert1933 = 'Hilpert1933',
+  /** [141] Morgan — cylinder free convection (1975) */
+  Morgan1975 = 'Morgan1975',
+  /** [142] Ranz & Marshall — sphere evaporation (1952) */
+  RanzMarshall1952 = 'RanzMarshall1952',
+  /** [143] Globe & Dropkin — horizontal cavity (1959) */
+  GlobeDropkin1959 = 'GlobeDropkin1959',
+  /** [144] Hollands et al. — inclined air layers (1976) */
+  Hollands1976 = 'Hollands1976',
+  /** [145] MacGregor & Emery — vertical cavity (1969) */
+  MacGregorEmery1969 = 'MacGregorEmery1969',
+  /** [146] Zukauskas — tube-bank convection (1972) */
+  Zukauskas1972 = 'Zukauskas1972',
+  /** [147] Gunn — packed and fluidised beds (1978) */
+  Gunn1978 = 'Gunn1978',
+  /** [148] Wakao & Funazkri — packed-bed Nu (1978) */
+  WakaoFunazkri1978 = 'WakaoFunazkri1978',
+  /** [149] Wen & Yu — minimum fluidization (1966) */
+  WenYu1966 = 'WenYu1966',
+  /** [150] Martin — impinging jets (1977) */
+  Martin1977 = 'Martin1977',
+  /** [151] Kutateladze — heat transfer in condensation and boiling (1952) */
+  Kutateladze1952 = 'Kutateladze1952',
+  /** [152] Kobasko — intensive quenching technology accuracy and transient nucleate boiling (2020) */
+  Kobasko2020Accuracy = 'Kobasko2020Accuracy',
+  /** [153] Dorfman — heat loss of rotating solids (1963) */
+  Dorfman1963 = 'Dorfman1963',
+  /** [154] Bjorklund & Kays — concentric rotating cylinders (1959) */
+  BjorklundKays1959 = 'BjorklundKays1959',
+  /** [155] Molerus & Wirth — heat transfer in fluidized beds (1997) */
+  MolerusWirth1997 = 'MolerusWirth1997',
+  /** [156] Isachenko, Osipova & Sukomel — Heat Transfer (multi) */
+  IsachenkoHeatTransfer = 'IsachenkoHeatTransfer',
+  /** [157] Sandall & Hanna — large-Sc Stanton (1979) */
+  SandallHanna1979 = 'SandallHanna1979',
+  /** [158] Musschenga, Hamersma & Fortuin — ERSR pipe transfer (1992) */
+  MusschengaHamersmaFortuin1992 = 'MusschengaHamersmaFortuin1992',
+  /** [159] Gunn, Ahmad & Sabri — packed-bed wall Nu (1987) */
+  GunnAhmadSabri1987 = 'GunnAhmadSabri1987',
+  /** [160] Hamilton, Kedzierski & Kaul — micro-fin refrigerant boiling (2005) */
+  HamiltonKedzierskiKaul2005 = 'HamiltonKedzierskiKaul2005',
+  /** [161] Agma & Yildiz — water pool boiling at 1 atm (2024) */
+  AgmaYildiz2024 = 'AgmaYildiz2024',
+  /** [162] Wasan, Jones & Von Behren — entry-region Stanton (1971) */
+  WasanJonesVonBehren1971 = 'WasanJonesVonBehren1971',
+  /** [163] Harriott & Hamilton — solid-liquid pipe Sherwood (1965) */
+  HarriottHamilton1965 = 'HarriottHamilton1965',
+  /** [164] Hughmark — wide Pr/Sc pipe model (1971) */
+  Hughmark1971 = 'Hughmark1971',
+  /** [165] Ibrahim & Walker — variable-property pipe (1980) */
+  IbrahimWalker1980 = 'IbrahimWalker1980',
+  /** [166] Yakhot, Orszag & Yakhot — RNG pipe Nu (1987) */
+  YakhotOrszagYakhot1987 = 'YakhotOrszagYakhot1987',
+  /** [167] Hunziker — turbulent pipe Nu (1958) */
+  Hunziker1958 = 'Hunziker1958',
+  /** [168] Kang & Yang — ribbed-pipe LES (2017) */
+  KangYang2017 = 'KangYang2017',
+  /** [169] Na & Chiou — turbulent pipe with heat generation (1979) */
+  NaChiou1979 = 'NaChiou1979',
+  /** [170] Jamialahmadi, Helalizadeh & Müller-Steinhagen — electrolyte pool boiling (2004) */
+  JamialahmadiHelalizadehMullerSteinhagen2004 = 'JamialahmadiHelalizadehMullerSteinhagen2004',
+  /** [171] Gu et al. — NaCl flow-boiling heat-flux partition (2020) */
+  GuLyuLiuWangWu2020 = 'GuLyuLiuWangWu2020',
+  /** [172] Hoang, Song, Chu & Euh — nucleate flow-boiling partition (2017) */
+  HoangSongChuEuh2017 = 'HoangSongChuEuh2017',
+  /** [173] Rini, Chen & Chow — FC-72 pool boiling (2001) */
+  RiniChenChow2001 = 'RiniChenChow2001',
+  /** [174] Feng et al. — EHD pool boiling by LBM (2019) */
+  FengLiGuoLeiZhao2019 = 'FengLiGuoLeiZhao2019',
+  /** [175] Peyghambarzadeh, Hatami & Ebrahimi — electrolyte departure diameter (2014) */
+  PeyghambarzadehHatamiEbrahimi2014 = 'PeyghambarzadehHatamiEbrahimi2014',
+  /** [176] Kutateladze & Borishanskiy — Handbook of heat engineering (1958) */
+  KutateladzeBorishanskiy1958 = 'KutateladzeBorishanskiy1958',
+  /** [177] Kutateladze & Nakoryakov — Heat and mass transfer and waves (1984) */
+  KutateladzeNakoryakov1984 = 'KutateladzeNakoryakov1984',
+  /** [178] Gogonin — Heat Transfer in Nucleate Boiling (2023) */
+  Gogonin2023 = 'Gogonin2023',
+  /** [179] Gelperin — Basic processes and apparatus of chemical technology (1981) */
+  Gelperin1981 = 'Gelperin1981',
+  /** [180] Rohsenow, Hartnett & Cho — Handbook of Heat Transfer 3rd ed. (1998) */
+  RohsenowHartnettCho1998 = 'RohsenowHartnettCho1998',
+  /** [181] Brito, Ramos & Resende — vegetable-oil quench cooling curves (2018) (2018) */
+  BritoRamosResende2018 = 'BritoRamosResende2018',
+  /** [182] Brito, Ramos & Resende — vegetable-oil quench cooling and residual stress (2019) (2019) */
+  BritoRamosResende2019 = 'BritoRamosResende2019',
+  /** [183] Carbajo — A study on the rewetting temperature (1985) (1985) */
+  Carbajo1985 = 'Carbajo1985',
+  /** [184] Dhir — Minimum film boiling temperature as a criterion for molten metal–coolant interactions (1979) (1979) */
+  Dhir1979 = 'Dhir1979',
+  /** [185] Bernardin & Mudawar — The Leidenfrost point (1999) (1999) */
+  BernardinMudawar1999 = 'BernardinMudawar1999',
+  /** [186] Pron'ko & Bulanova — Thermodynamic crisis of film boiling (1978) (1978) */
+  PronkoBulanova1978 = 'PronkoBulanova1978',
+  /** [187] Olek, Zvirin & Elias — T_MFB comparison table (1991) (1991) */
+  OlekZvirinElias1991 = 'OlekZvirinElias1991',
+  /** [188] Simencio Otero et al. — vegetable and petroleum oil quench cooling (2018) (2018) */
+  SimencioOtero2018 = 'SimencioOtero2018',
+  /** [189] Simêncio et al. — soybean, palm and petroleum oil cooling (2016) (2016) */
+  Simencio2016 = 'Simencio2016',
+  /** [190] Kanamori & Ju — quenching-oil disk probe (2020) (2020) */
+  KanamoriJu2020 = 'KanamoriJu2020',
+  /** [191] Ma, Varde & Takahashi — mineral oil T-7-A quench (2003) (2003) */
+  MaVardeTakahashi2003 = 'MaVardeTakahashi2003',
+  /** [192] Yao & Henry — minimum film boiling temperature (1978) (1978) */
+  YaoHenry1978 = 'YaoHenry1978',
+  /** [193] Kobasko, Aronov & Powell — CHF and steel-part distortion (2010) (2010) */
+  KobaskoAronovPowell2010 = 'KobaskoAronovPowell2010',
+  /** [194] Kobasko, de Souza & Canale — vegetable oil quenchants (2010) (2010) */
+  KobaskoDeSouzaCanale2010 = 'KobaskoDeSouzaCanale2010',
+  /** [195] Ramilison & Lienhard — transition boiling and the film-transition regime (1987) (1987) */
+  RamilisonLienhard1987 = 'RamilisonLienhard1987',
+  /** [196] Hesse — nucleate, maximum and transition boiling of refrigerants (1973) (1973) */
+  Hesse1973 = 'Hesse1973',
+  /** [197] Plummer, Iloeje & Griffith — post-CHF forced convection (1973) (1973) */
+  PlummerIloejeGriffith1973 = 'PlummerIloejeGriffith1973',
+  /** [198] Bui & Dhir — transition boiling on a vertical surface (1985) (1985) */
+  BuiDhir1985 = 'BuiDhir1985',
+  /** [199] Ahmad, Meyer, Hartwig & Mudawar — cryogen minimum heat flux (2024) (2024) */
+  AhmadMeyerHartwigMudawar2024 = 'AhmadMeyerHartwigMudawar2024',
+  /** [200] Darr, Dong, Glikin, Hartwig & Chung — LN2 rewet correlations (2019) (2019) */
+  DarrDongGlikinHartwigChung2019 = 'DarrDongGlikinHartwigChung2019',
+  /** [201] Baumeister & Simon — Leidenfrost temperature (1973) (1973) */
+  BaumeisterSimon1973 = 'BaumeisterSimon1973',
+  /** [202] Peterson & Bajorek — minimum film boiling on vertical cylinders (2002) */
+  PetersonBajorek2002 = 'PetersonBajorek2002',
+  /** [203] Groeneveld & Stewart — minimum film boiling temperature of water (1982) */
+  GroeneveldStewart1982 = 'GroeneveldStewart1982',
+  /** [204] Iloeje, Plummer, Rohsenow & Griffith — film-boiling collapse in forced flow (1975) */
+  IloejePlummerRohsenow1975 = 'IloejePlummerRohsenow1975',
+  /** [205] Kalinin, Berlin & Kostiouk — transition boiling heat transfer (1987) */
+  KalininBerlinKostiouk1987 = 'KalininBerlinKostiouk1987',
+  /** [206] Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014 (2014) */
+  Zakharchenko2014 = 'Zakharchenko2014',
+  /** [207] Price & Fletcher — surface HTC during quenching of steel plates (1980) (1980) */
+  PriceFletcher1980 = 'PriceFletcher1980',
+  /** [208] Elkassabgi & Lienhard — subcooled burnout on horizontal cylinders (1988) (1988) */
+  ElkassabgiLienhard1988 = 'ElkassabgiLienhard1988',
+  /** [209] Elkassabgi & Lienhard — errata for subcooled burnout (1991) (1991) */
+  ElkassabgiLienhard1991 = 'ElkassabgiLienhard1991',
+  /** [210] Lienhard — Burnout on Cylinders (1988) (1988) */
+  Lienhard1988 = 'Lienhard1988',
+  /** [211] Dhir & Purohit — Subcooled film-boiling heat transfer from spheres (1978) (1978) */
+  DhirPurohit1978 = 'DhirPurohit1978',
 }

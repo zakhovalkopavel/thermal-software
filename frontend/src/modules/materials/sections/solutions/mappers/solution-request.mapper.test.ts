@@ -12,6 +12,12 @@ describe('solutionRequestFromForm', () => {
     });
   });
 
+  it('accepts a Kelvin form temperature', () => {
+    expect(
+      solutionRequestFromForm([{ formula: 'NaCl', massPercent: 10 }], 298.15, 1, 'K').temperatureK,
+    ).toBe(298.15);
+  });
+
   it('builds a mixture request for two salts', () => {
     const request = solutionRequestFromForm(
       [

@@ -2,6 +2,7 @@ export { CalculatorPage } from './components/CalculatorPage';
 export { OxideCompositionInput } from './components/OxideCompositionInput';
 export { GasCompositionInput } from './components/GasCompositionInput';
 export { TemperatureField } from './components/TemperatureField';
+export { QuantityField } from './components/QuantityField';
 export { NumberField } from './components/NumberField';
 export { EnumSelect } from './components/EnumSelect';
 export { CalculateButton } from './components/CalculateButton';

@@ -145,6 +145,7 @@ Every implemented formula, root-finding statement, or volumetric mean derivation
 | [HEAT_CONDUCTION_14_TIME_STEPPING.md](HEAT_CONDUCTION_14_TIME_STEPPING.md) | Nonlinear time-stepping framework, iterative convergence loop, sequential interval method |
 | [HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md](HEAT_CONDUCTION_15_BC_SELECTION_KONDRATIEV.md) | Boundary condition selection criteria, Kondratiev Regular Thermal Regime, inverse IHCP solver |
 | [HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md](HEAT_CONDUCTION_16_COMPLEX_GEOMETRIES.md) | Engineering approximations for complex shapes, automated topology classification, 3D parallelepiped mapping |
+| [HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md](HEAT_CONDUCTION_17_BC1_POLYNOMIAL_RECONSTRUCTION.md) | Even 4th-degree BC I read-out, error tables, approximation boundaries |
 
 ---
 

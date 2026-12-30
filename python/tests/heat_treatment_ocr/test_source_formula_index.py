@@ -46,7 +46,7 @@ def test_scan_job_extracts_numbered_and_inline(tmp_path: Path) -> None:
         job_id="b1-kutateladze-1979",
         pick_list="B1",
         ref="Kutateladze1979",
-        source_rel="thermal_exchange/kut.pdf",
+        source_rel="thermal-exchange/boiling/kut.pdf",
         pages=(292,),
     )
     found = SourceFormulaIndex.scan_job(job, ocr)

@@ -53,7 +53,7 @@ file carries `format: { id, version }`.
 ```
 shared/processed/heat-treatment/
   index.json
-  cooling-curves/                 # empty until digitised
+  cooling-curves/                 # Brito 2018 vegetable-oil logger curves
   htc-profiles/
   water-salt-solutions/           # A2 handbook rows
   cct-diagrams/
@@ -78,11 +78,11 @@ The compound-centric rebuild is documented in
 [`SOLUTION_DATA.md`](../scripts/SOLUTION_DATA.md).
 
 Rebuild from Surya dumps: `make heat-treatment-build`
-(`python/src/heat_treatment_data/`, OCR under `tmp/reports/python/heat-treatment/`).
+(`python/src/heat_treatment_data/`, OCR under `tmp/sources/<topic>/<group>/OCR/<source-id>/`).
 
-**Draft OCR location (host):** `tmp/reports/python/heat-treatment/<job-id>/ocr/`
+**Draft OCR location (host):** `tmp/sources/<topic>/<group>/OCR/<source-id>/`
 (`page-NNNN.txt`, `page-NNNN.ocr.json`, optional `page-NNNN.pdftotext.txt`).
-Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
+Container mount: `/app/tmp/sources/<topic>/<group>/OCR/<source-id>/`.
 
 **Source formula index** (all `<math>` blocks in current draft OCR):
 `make heat-treatment-formula-report` →
@@ -92,7 +92,7 @@ Container mount: `/app/reports/heat-treatment/<job-id>/ocr/`.
 `make heat-treatment-zemaitis-pages` →
 `tmp/reports/python/heat-treatment/zemaitis-1986/page-map.md`.
 `make heat-treatment-zemaitis-ocr` runs Surya on that `ocrPages` list
-(`PAGE=204` checks one page). Dumps: `zemaitis-1986/ocr/page-NNNN.txt`.
+(`PAGE=204` checks one page). Dumps: `tmp/sources/solutions/electrolyte-thermodynamics/OCR/zemaitis-1986/page-NNNN.txt`.
 `make heat-treatment-zemaitis-datasets` writes `zemaitis-1986/formulas.md`
 and one file per compound at `shared/processed/solution/zemaitis1986/<compound>.json`.
 `make solution-data-build` merges coefficients into `solution-data/models/…`
@@ -191,6 +191,23 @@ entry. Procedure:
 [`LI_LU_2001_SURFACE_TENSION.md`](../algorithms/LI_LU_2001_SURFACE_TENSION.md).
 The property endpoint does not call this model.
 
+**Brito vegetable-oil cooling curves.** Format `quench-cooling-curve`. One file
+per logger sheet under `cooling-curves/` (`brito-sunflower-oil-1045-25c.json`
+and the matching soybean / mineral / AISI 4340 / 40–80 °C ids). Series `t` is
+seconds and `T` is kelvin, converted from the 1 Hz workbook columns
+`Tempo (s)` and `T ENT PRINCIPAL` / `T PRINCIPAL SAID`. Logger Celsius values
+are rounded to 0.1 °C before the kelvin offset, which removes Excel binary
+noise. `confidence` is `measured`. `ref` is `BritoRamosResende2018`. Bath
+temperatures are the sheet labels 25, 40, 60 and 80 °C. `initialTemperature`
+is the furnace setpoint from the 2019 paper: 850 °C for AISI 1045 and 870 °C
+for AISI 4340 (`BritoRamosResende2019`). The baths were not agitated
+(`agitation`: `none`). The probe is the steel specimen itself, Ø 13 mm by
+60 mm hatched body (Figure 2); a 6 mm threaded boss is not included in
+`probe.length`. Logger time starts at 1 s as recorded. Tables 2–3 cooling
+rates are derived summaries and are not stored as curves.
+`make heat-treatment-build` rewrites these files when the workbook is in the
+local source pool.
+
 Boiling-window constants (G6 / D7): `nucleate_boiling_exponent`,
 `nucleate_boiling_water`, `critical_heat_flux_k`, `critical_heat_flux_water_atm`,
 `film_boiling_beta`, `film_boiling_bromley`, `film_boiling_radiation`,
@@ -258,7 +275,7 @@ values are conventional formulas (`MgN2O4 = 'Mg(NO2)2'`, `NaNO3 = 'NaNO3'`).
 | Area | Path |
 |---|---|
 | Nest modules | `heat-treatment/` (catalog / gaps) and `solutions/` (`/api/v1/solutions`, [`SOLUTIONS_API_SPEC.md`](./SOLUTIONS_API_SPEC.md)) |
-| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `build`) |
+| Python build | `python/src/heat_treatment_data/` (`parse_a2`, `parse_french_hamill`, `parse_grabov`, `parse_kobasko_params`, `parse_b7_qcr1`, `parse_b8_ms_carbon`, `parse_boiling_constants`, `parse_conde`, `parse_conde_equilibrium`, `promote_laliberte_density`, `parse_laliberte_figshare`, `brito_cooling_curves`, `build`) |
 | Density formula | `backend/src/modules/heat-treatment/utils/laliberte-density.ts` (`LaliberteDensity`) |
 | Solution runtime | `SolutionDataStore` / `SolutionSinglePropertyService` (compound-data → solution-data) for Conde, Zemaitis, Laliberté, Magomedov, Mohamad, Wang, LiLu, Matubayasi, Aseyev — not `solution/<source>/` at runtime |
 | Zemaitis activity | utils + `ZemaitisSolutionActivityService`; γ± and a_w/boiling when Conde absent ([`zemaitis/`](../algorithms/zemaitis/README.md)) |

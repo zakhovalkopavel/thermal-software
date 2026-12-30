@@ -1,7 +1,7 @@
 # Thermodynamics Module — Service Reference
 
 **Base path:** `/api/v1/thermodynamics`, `/api/v1/numeric`  
-**Last Updated:** May 2026  
+**Last Updated:** December 2026  
 **Status:** Implemented — tests partial (see [IMPLEMENTATION_STATUS.md](../migration/IMPLEMENTATION_STATUS.md))
 
 For API input/output conventions (fluid interface, DTOs, Swagger rules) see
@@ -20,8 +20,13 @@ ThermodynamicsModule
 ├── GasPropertiesService          ← Cp (NASA-7, DIPPR 107, polynomial), mixture Cp, enthalpy
 ├── TransportService              ← μ (def / CE), λ (Eucken + NISTIR8209), mix HE/Chung
 ├── DimensionlessCalculationService ← orchestration: re/pr/gr/ra/Nu/HTC from flat fluid input
+├── FluidResolveService           ← tiny transport scalars vs rich validity pack
+├── NusseltCompareService         ← fills allCorrelations; core Nu runs one correlation
 ├── DimensionlessNumbersService   ← pure formulas: Re, Pr, Gr, Ra, Nu (correlations), HTC
 ├── CondensationFilmService       ← hybrid film props for condensation Nu (water auto + overrides)
+├── PoolBoilingFilmService        ← hybrid nucleate pool-boiling props (water auto + overrides)
+├── FilmBoilingFilmService        ← hybrid film-boiling props (water auto + overrides)
+├── DimensionlessPropsService     ← Re/Pr/Gr/Ra plus condensation / boiling film props
 ├── RadiationService              ← gas emissivity (Hottel–Mikheev), radiation HTC
 ├── AerodynamicsService           ← drag coefficient, terminal velocity
 ├── DiffusionService              ← binary D₁₂ (Chapman–Enskog / Poling form)
@@ -110,7 +115,7 @@ Mixture λ via density switch on Chung \(y = V_{c,m}/(6V)\) with
 See `docs/algorithms/thermodynamics/MIXTURE_THERMAL_CONDUCTIVITY.md`.
 
 Property algorithm utils are split by concern:
-- `utils/density/` — `GasDensity` (Helmholtz → Peng–Robinson → limited ideal)
+- `utils/density/` — `GasDensity` (ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\))
 - `utils/conductivity/` — CoolProp NIST IR 8209, Chung, HE, Eucken
 - `utils/chapman-enskog/` — Neufeld Ω, LJ combining (shared by μ and D)
 - `utils/viscosity/` — CoolProp dense μ, Chung μ, CE μ/D, Wilke, `GasViscosity`
@@ -147,7 +152,8 @@ Returns `{ mu_Pa_s, nu_m2s, species, T_K }`.
 
 #### `getDensity(dto) → FluidDensityResultDto`
 Returns `{ rho_kg_m3, molecularWeight_kg_mol, T_K, P_Pa }`.
-Helmholtz EOS when CoolProp-linked; else Peng–Robinson / limited ideal gas (`utils/density/`).
+Auto switch ideal gas → Peng–Robinson → Helmholtz from \(T_r,P_r\) (`utils/density/`).
+Optional `densityModel` overrides the switch (`ideal` only inside the envelope).
 
 #### `getThermalConductivity(dto) → FluidThermalConductivityResultDto`
 Returns `{ lambda_W_mK, species, T_K }`.
@@ -161,7 +167,7 @@ Lists all available `geometry` keys with required `dimensions` subfields.
 duplicate this mapping in DTOs.
 
 #### `getCorrelationList() → CorrelationListEntry[]`
-Lists all Nusselt correlations with validity ranges.  
+Lists all Nusselt correlations with a literature `title` and validity ranges.  
 Re/Pr ranges serialised as `[min, "Infinity"]` when unbounded (never `null`).
 
 #### `getFlowModeList() → FlowModeEntry[]`
@@ -207,6 +213,7 @@ No fluid resolution — accepts pre-resolved transport properties.
 | `reynoldsKinematic(w, L, ν)` | Re = w·L / ν |
 | `prandtl(μ, Cp, λ)` | Pr = μ·Cp / λ |
 | `grashof(T_hot, T_cold, L, ν, g?)` | Gr = g·β·ΔT·L³ / ν²; β = 2/(T_hot+T_cold) |
+| `grashofFromBeta(T_s, T, L, ν, β, g?)` | Same Grashof with a caller-supplied β. Solution HTC and catalogue-liquid natural convection use β from the density model. Gas Grashof keeps the ideal-gas β. |
 | `rayleigh(T_hot, T_cold, L, ν, Pr, g?)` | Ra = Gr · Pr |
 | `htc(Nu, λ, L)` | h = Nu·λ / L  [W/(m²·K)] |
 
@@ -215,6 +222,9 @@ All `g` parameters default to `STANDARD_GRAVITY_M_S2 = 9.80665 m/s²`; supply ov
 ### Nusselt number correlations
 
 `nusselt(dto, props) → NusseltResult`
+
+Runs only the selected (or auto-picked) correlation. `compareAll` is handled by
+`NusseltCompareService`, not by a loop over every geometry correlation.
 
 Selects correlation based on `geometry` + flow regime (forced forced/natural/mixed):
 
@@ -228,13 +238,14 @@ Selects correlation based on `geometry` + flow regime (forced forced/natural/mix
 | `cylinder_forced` | forced | Churchill-Bernstein |
 | `annulus_forced` | forced | Dittus-Boelter with hydraulic diameter |
 
-Returns `{ Nu, correlation, flowRegime, Re?, Pr?, Gr?, Ra?, validityWarnings[] }`.
+Core result: `{ Nu, h_W_m2K, correlation, regime, rangeValid, warning? }`.
 
 ### Characteristic length
 
 `characteristicLength(geometry, dimensions) → number`  
 Maps geometry key to the correct dimension from `GeometryDimsDto`
-(e.g. pipe → `a` = inner diameter; sphere → `a` = diameter).
+(pipe, cylinder and sphere → `a` = radius, characteristic length \(2a\);
+packed-bed and fluidized-bed particle → `a` = diameter).
 
 ---
 
@@ -250,11 +261,51 @@ obtains `{ρ, μ, Cp, λ, ν}` via `CompoundFluidPropsService` (gas EOS / mixtur
 equation buckets when `phase: 'liquid'`) before passing them to the pure-math service.
 Solids are not resolved here — see **SolidPropertyService** below.
 
-**Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube`):
+**Condensation geometries** (`condensation_vertical_plate` / `condensation_horizontal_tube` / `condensation_sphere` / `condensation_in_tube` / `condensation_horizontal_tube_bundle` / `condensation_finned_tube`):
 injects `CondensationFilmService` for hybrid film props (water auto from \(T_\mathrm{sat}/P\) plus
-optional nested `condensation` overrides). Vertical plate auto-picks Nusselt / Kutateladze /
-Labuntsov by \(\mathrm{Re}_\delta\) (Incropera §10.7–10.8). Algorithm:
+optional nested `condensation` overrides). Vertical plate auto-picks Nusselt (10.32) /
+Kutateladze wavy (10.39) / Labuntsov turbulent (10.40) by \(\mathrm{Re}_\delta\). Horizontal tube uses
+Nusselt (10.46) with \(C = 0.729\). Bundle Auto is `nusselt_condensation_bundle`. Finned-tube Auto is `beatty_katz_condensation`. It uses `condensation.eta_f` when supplied; otherwise it computes \(\eta_f\) from `condensation.lambda_f` with Incropera (3.96).
+**Refs** ([REFERENCES](../REFERENCES.md)): `Incropera2011`.
+Plate
+*[Incropera2011, p. 678, eq. 10.32]*
+Wavy film
+*[Incropera2011, p. 680, eq. 10.39]*
+Turbulent film
+*[Incropera2011, p. 680, eq. 10.40]*
+Horizontal tube, \(C = 0.729\)
+*[Incropera2011, p. 684, eq. 10.46]*
+Algorithm:
 [`HTC_04_FILM_CONDENSATION.md`](../algorithms/heat-transfer-coefficient/HTC_04_FILM_CONDENSATION.md).
+
+**Nucleate `pool_boiling`:** `PoolBoilingFilmService` resolves water auto / overrides
+on the saturation line: saturated liquid at \(T_\mathrm{sat}\), vapour density at
+\(T_\mathrm{sat}\) and \(P\). \(T_\mathrm{sat}\) is the override, else the boiling
+point at \(P\), else `T_fluid_K`. Auto Nu is Rohsenow (`Incropera2011` 10.5). Optional:
+Tolubinsky–Kobasko, Cooper, Stephan–Abdelsalam eqs. (6)–(10) by fluid class
+with the 1980 kJ groups \(X_3\) and \(X_4\), Gorenflo VDI H2 including
+other-fluid \(n\) and \(F(p^*)\) and wall factor (9c).
+Printed calculated HTC checkpoints: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md) §13.
+`PoolBoilingRangeService` sets `rangeValid` false when \(q=\alpha\Delta T_\mathrm{sat}\) exceeds CHF.
+Pool boiling reports `regime: nucleate`; film boiling reports `regime: film`.
+Algorithm: [`HTC_03_NUCLEATE_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_03_NUCLEATE_BOILING.md).
+
+**Film boiling:** `FilmBoilingFilmService` evaluates vapour at \(T_\mathrm{film}\).
+Auto: Bromley cylinder \(C=0.62\), Bromley sphere \(C=0.67\), Isachenko vertical \(c=0.943\)
+or Hsu–Westwater when \(800<\mathrm{Re}_f<5000\), Berenson horizontal plate \(C=0.425\).
+Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
+
+**Flow boiling / fluidized bed / CHF:** `FlowBoilingFilmService`, `FluidizedBedFilmService`,
+and `ChfService` (`POST /thermodynamics/chf`). `ChfFilmService.isPureWater` tells `ChfService`
+whether to leave the subcooling ratio unlimited; other liquids stay at 2.5 or below.
+`HtcRegimeHintService` copies the CHF warnings to its notes when the surface is above boiling. Fluidized-bed resolve computes \(U_{mf}\),
+\(U_t\), voidage and regime. `FluidizedBedFilmService.limits` returns \(U_{mf}\),
+\(U_t\) and the velocity of the highest wall \(h\) (`FluidizedBedOptimum`) without a flow velocity (`POST /thermodynamics/fluidized-bed/limits`). When `particleCompoundId` is set, `SolidPropertyService`
+supplies particle \(C_p\) and optional \(\lambda\), and the published solid density
+supplies \(\rho_p\). A particle outside its solid window is refused. Gas Auto stays
+Molerus. VDI M5 gas and liquid keys are preferred or liquid Auto. Concentric \(h\)
+refers to the inner surface.
+A rough plate returns a warning and uses the smooth-plate Nu.
 
 ### Public methods
 
@@ -264,8 +315,17 @@ Labuntsov by \(\mathrm{Re}_\delta\) (Incropera §10.7–10.8). Algorithm:
 | `prandtl(dto)` | `POST /thermodynamics/dimensionless/prandtl` |
 | `grashof(dto)` | `POST /thermodynamics/dimensionless/grashof` |
 | `rayleigh(dto)` | `POST /thermodynamics/dimensionless/rayleigh` |
-| `nusselt(dto)` | `POST /thermodynamics/dimensionless/nusselt` |
-| `htc(dto)` | `POST /thermodynamics/dimensionless/htc` — Nu computed internally |
+| `nusselt(dto)` | `POST /thermodynamics/dimensionless` — rich pack |
+| `nusseltTiny(dto)` | `POST /thermodynamics/dimensionless/nusselt` — `{ Nu, correlation }` or compare pack |
+| `htc(dto)` | `POST /thermodynamics/dimensionless/htc` — `{ h_W_m2K }` |
+
+`FluidResolveService.scalars` returns ρ, μ, Cp, λ, ν. `rich` adds validity for API packs.
+A liquid resolve refuses `(T, P)` outside the compound liquid window.
+`NusseltCompareService.nusseltCompare` fills `allCorrelations`. Process callers
+(`RecuperatorHtcService`, `MultilayerWallService`) use tiny `htc()`.
+`POST /thermal-exchange/recuperator-htc` returns `{ alphaOverall_Wm2K }`.
+The Processes HTC UI pack (`HtcSectionService`) is documented in
+[`THERMODYNAMICS_HTC_SERVICES.md`](THERMODYNAMICS_HTC_SERVICES.md).
 
 ---
 

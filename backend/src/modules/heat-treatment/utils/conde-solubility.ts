@@ -61,6 +61,28 @@ export class CondeSolubility {
     };
   }
 
+  /**
+   * Ice-limb freeze-out composition on the ice branch (0 °C to the eutectic).
+   * The returned mass fraction is the freeze-out limit, not salt solubility.
+   */
+  static freezeOut(
+    temperatureK: number,
+    criticalTemperatureK: number,
+    branches: SolubilityBranch[],
+  ): { massFraction: number; ref: string; page?: number } | undefined {
+    const ice = branches.find((branch) => branch.ice);
+    if (!ice) return undefined;
+    const target = temperatureK / criticalTemperatureK;
+    if (!(target > 0) || !(target < 1)) return undefined;
+    const massFraction = CondeSolubility.root(
+      (xi) => CondeSolubility.theta(xi, ice) - target,
+      0,
+      SOLUTION_PROPERTY.MASS_FRACTION_OPEN_MAX,
+    );
+    if (massFraction === undefined) return undefined;
+    return { massFraction, ref: ice.ref, page: ice.page };
+  }
+
   private static root(
     f: (x: number) => number,
     lo: number,

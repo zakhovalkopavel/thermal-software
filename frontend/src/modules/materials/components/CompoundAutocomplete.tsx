@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Autocomplete, Box, CircularProgress, TextField, Typography, createFilterOptions } from '@mui/material';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { COMPOUND_AUTOCOMPLETE } from '../constants/compound-autocomplete.constants';
@@ -29,16 +29,23 @@ export function CompoundAutocomplete({
   includeRegistry = true,
   gasesOnly = true,
   liquidsOnly = false,
+  solidsOnly = false,
   excludeIds = [],
+  suggestions,
+  suggestionsLabel = COMPOUND_AUTOCOMPLETE.catalogueGroup,
 }: CompoundAutocompleteProps) {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(value?.label ?? '');
+  useEffect(() => {
+    setInputValue(value?.label ?? '');
+  }, [value?.label]);
   const debouncedQ = useDebouncedValue(inputValue, COMPOUND_AUTOCOMPLETE.debounce_ms);
-  const gasList = useGasList(includeRegistry && !liquidsOnly);
+  const gasList = useGasList(includeRegistry && !liquidsOnly && !solidsOnly);
   const search = useCompoundSearch(
     debouncedQ,
-    gasesOnly,
+    solidsOnly ? false : gasesOnly,
     debouncedQ.trim().length > 0,
     liquidsOnly,
+    solidsOnly,
   );
 
   const registryOptions = useMemo(() => {
@@ -62,15 +69,26 @@ export function CompoundAutocomplete({
     });
   }, [excludeIds, registryOptions, search.data]);
 
+  const suggested = useMemo(
+    () => (suggestions ?? []).flatMap((item) => {
+      const option = optionFromSelection(item, []);
+      return option ? [{ ...option, groupLabel: suggestionsLabel }] : [];
+    }),
+    [suggestions, suggestionsLabel],
+  );
   const selected = optionFromSelection(value, registryOptions);
+  // The text of the chosen compound is not a query, so its list still opens with the suggestions.
+  const query = suggested.length > 0 && inputValue === (value?.label ?? '') ? '' : debouncedQ.trim();
   const options = useMemo(() => {
-    if (!debouncedQ.trim()) return registryOptions;
+    if (!query) return [...suggested, ...registryOptions];
     const filteredRegistry = filterRegistry(registryOptions, {
-      inputValue: debouncedQ,
+      inputValue: query,
       getOptionLabel: (option) => option.label,
     });
-    return [...filteredRegistry, ...catalogueOptions];
-  }, [catalogueOptions, debouncedQ, registryOptions]);
+    const matched = filterRegistry(suggested, { inputValue: query, getOptionLabel: (option) => option.label });
+    const matchedIds = new Set(matched.map((option) => option.optionId));
+    return [...matched, ...filteredRegistry, ...catalogueOptions.filter((option) => !matchedIds.has(option.optionId))];
+  }, [catalogueOptions, query, registryOptions, suggested]);
 
   const loading =
     (includeRegistry && gasList.isLoading) || (Boolean(debouncedQ.trim()) && search.isFetching);

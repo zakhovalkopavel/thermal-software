@@ -2,7 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { GasPropertiesService } from './gas-properties.service';
 import { TransportService } from './transport.service';
 import { CompoundFluidPropsService } from './compound-fluid-props.service';
-import { Species, CorrelationName, FluidPhase } from '../enums';
+import { Species, CorrelationName, FluidPhase, DensityModel } from '../enums';
 import { PHYSICAL_CONSTANTS, STANDARD_CONDITIONS } from '../../../common/thermal';
 import { FLUID_REGISTRY } from '../../../common/thermal/compound/gas';
 import { FluidBaseInputDto } from '../dto/fluid/fluid-base-input.dto';
@@ -12,6 +12,7 @@ import { FluidDensityResultDto } from '../dto/fluid/fluid-density-result.dto';
 import { FluidThermalConductivityResultDto } from '../dto/fluid/fluid-thermal-conductivity-result.dto';
 import { FlowRegime } from '../types';
 import { CORRELATION_VALIDITY } from '../constants/correlation-validity.constants';
+import { CORRELATION_TITLES } from '../data/correlation-titles.data';
 import { GEOMETRY_LIST } from '../data/geometry-list.data';
 import type { FlowModeEntry } from '../types/flow-mode-entry.type';
 import type { FluidListEntry } from '../types/fluid-list-entry.type';
@@ -19,6 +20,8 @@ import type { GeometryListEntry } from '../types/geometry-list-entry.type';
 import type { CorrelationListEntry } from '../types/correlation-list-entry.type';
 import { GasDensity } from '../utils/density/gas-density';
 import { NamedFluidResolve } from '../utils/named-fluid-resolve';
+import { TransferSideGeometry } from '../utils/transfer-side-geometry';
+import { FlowGeometry } from '../enums/flow-geometry.enum';
 
 /**
  * FluidPropertyService — orchestration for /thermodynamics/fluid/*.
@@ -133,6 +136,7 @@ export class FluidPropertyService {
     const T = this._requireT(dto.T_fluid_K);
     const P = dto.P_Pa ?? STANDARD_CONDITIONS.PRESSURE_PA;
     const named = this._resolveNamedCompound(dto);
+    const model = dto.densityModel ?? DensityModel.Auto;
     if (named) {
       if (dto.phase === FluidPhase.Liquid || named.compound.density?.values.length) {
         const props = this.compoundFluidProps.resolve(
@@ -147,13 +151,13 @@ export class FluidPropertyService {
         };
       }
       return {
-        rho_kg_m3: GasDensity.forCompound(named.compound, T, P),
+        rho_kg_m3: this._gasDensity(() => GasDensity.forCompound(named.compound, T, P, model)),
         molecularWeight_kg_mol: named.compound.Mr, T_K: T, P_Pa: P,
       };
     }
     const mole = this._requireComposition(dto.composition);
     return {
-      rho_kg_m3: GasDensity.forMixture(mole, T, P),
+      rho_kg_m3: this._gasDensity(() => GasDensity.forMixture(mole, T, P, model)),
       molecularWeight_kg_mol: this.gasProps.molecularWeight(mole), T_K: T, P_Pa: P,
     };
   }
@@ -215,7 +219,10 @@ export class FluidPropertyService {
   // ── Geometry list ─────────────────────────────────────────────────────────
 
   getGeometryList(): GeometryListEntry[] {
-    return [...GEOMETRY_LIST];
+    return GEOMETRY_LIST.map((entry) => ({
+      ...entry,
+      transferSide: TransferSideGeometry.of(entry.key as FlowGeometry),
+    }));
   }
 
   // ── Correlation list ──────────────────────────────────────────────────────
@@ -223,7 +230,7 @@ export class FluidPropertyService {
   getCorrelationList(): CorrelationListEntry[] {
     return (Object.keys(CORRELATION_VALIDITY) as CorrelationName[]).map(name => {
       const v = CORRELATION_VALIDITY[name]!;
-      const entry: CorrelationListEntry = { name, geometry: v.geometries };
+      const entry: CorrelationListEntry = { name, title: CORRELATION_TITLES[name], geometry: v.geometries };
       const sanitiseBound = (n: number): number | string =>
         Number.isFinite(n) ? n : 'Infinity';
       if (v.Re) entry.Re = [v.Re[0], sanitiseBound(v.Re[1])];
@@ -254,6 +261,14 @@ export class FluidPropertyService {
         `composition must not be provided when fluid is a named species ('${dto.fluid}'). ` +
         `Set fluid='gas_mix' and supply composition instead.`,
       );
+    }
+  }
+
+  private _gasDensity(evaluate: () => number): number {
+    try {
+      return evaluate();
+    } catch (error) {
+      throw new BadRequestException((error as Error).message);
     }
   }
 

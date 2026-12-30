@@ -35,6 +35,13 @@ describe('DimensionlessNumbersService', () => {
       expect(service.grashof(T_h, T_c, L, nu)).toBeCloseTo(expected, 8);
     });
 
+    it('grashofFromBeta uses the supplied expansion coefficient', () => {
+      const beta = 4.5e-4;
+      const expected =
+        PHYSICAL_CONSTANTS.STANDARD_GRAVITY_M_S2 * beta * 20 * Math.pow(0.1, 3) / (1e-6 * 1e-6);
+      expect(service.grashofFromBeta(313.15, 293.15, 0.1, 1e-6, beta)).toBeCloseTo(expected, 8);
+    });
+
     it('rayleigh equals Gr·Pr', () => {
       const Gr = service.grashof(350, 300, 0.05, 1.5e-5);
       const Pr = 0.7;
@@ -101,7 +108,7 @@ describe('DimensionlessNumbersService', () => {
       );
     });
 
-    it('fills allCorrelations when compareAll is true', () => {
+    it('does not fill allCorrelations on the core Nusselt path', () => {
       const resolved = {
         Re: 5000,
         Pr: 0.7,
@@ -122,8 +129,8 @@ describe('DimensionlessNumbersService', () => {
         },
         resolved,
       );
-      expect(result.allCorrelations).toBeDefined();
-      expect(Object.keys(result.allCorrelations!).length).toBeGreaterThan(0);
+      expect(result).not.toHaveProperty('allCorrelations');
+      expect(result.Nu).toBeGreaterThan(0);
     });
   });
 });

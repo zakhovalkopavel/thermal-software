@@ -12,6 +12,11 @@ export const HELMHOLTZ_DENSITY = {
   BRACKET_EXPAND_MAX: 12,
   /** Floor for lower molar-density bracket [mol/m³] */
   BRACKET_LOW_FLOOR_MOL_M3: 1e-8,
+  /**
+   * Geometric samples used to isolate the lowest-density (gas / vapour) root
+   * when a subcritical isotherm has several p(ρ,T)=P crossings.
+   */
+  ROOT_SCAN_STEPS: 512,
   /** Offset δ,τ away from the critical reducing point for non-analytic terms */
   NON_ANALYTIC_OFFSET: 1e-12,
 } as const;

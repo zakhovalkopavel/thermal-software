@@ -10,6 +10,13 @@ describe('htc › velocity-grid', () => {
     expect([grid[0], grid[grid.length - 1]]).toEqual([0.5, 20]);
   });
 
+  it('spaces the points by a constant ratio on request', () => {
+    const grid = toVelocityGrid({ from_m_s: 1, to_m_s: 100, points: 3 }, true);
+    expect(grid[0]).toBe(1);
+    expect(grid[1]).toBeCloseTo(10, 10);
+    expect(grid[2]).toBe(100);
+  });
+
   it('rejects missing values, a non-positive or reversed range and too many points', () => {
     expect(() => toVelocityGrid({ from_m_s: null, to_m_s: 3, points: 5 })).toThrow('Enter the velocity range and the number of points.');
     expect(() => toVelocityGrid({ from_m_s: 0, to_m_s: 3, points: 5 })).toThrow('Velocities must satisfy 0 < from < to.');

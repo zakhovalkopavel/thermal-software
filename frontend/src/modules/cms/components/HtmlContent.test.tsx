@@ -17,6 +17,14 @@ describe('HtmlContent', () => {
     vi.clearAllMocks();
   });
 
+  it('keeps numbered citation anchors in CMS HTML', () => {
+    render(
+      <HtmlContent html={'<p>See <a href="#ref-1">[1]</a>.</p><ol><li id="ref-1">Incropera, 2011.</li></ol>'} />,
+    );
+    expect(screen.getByRole('link', { name: '[1]' })).toHaveAttribute('href', '#ref-1');
+    expect(document.getElementById('ref-1')).not.toBeNull();
+  });
+
   it('renders KaTeX output for TeX delimiters in CMS HTML', async () => {
     render(<HtmlContent html="<p>Mayer: $C_v = C_p - R/M$</p><p>$$\\mathrm{Pr}=\\mu C_p/\\lambda$$</p>" />);
 

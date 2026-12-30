@@ -2,6 +2,7 @@ import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { MetalThermalService } from '../services/metal-thermal.service';
 import { MetalRangeAverageService } from '../services/metal-range-average.service';
+import { CopperAlloyThermalService } from '../services/copper-alloy-thermal.service';
 import { MetalThermalQueryDto } from '../dto/metal-thermal-query.dto';
 import { MetalThermalResultDto } from '../dto/metal-thermal-result.dto';
 import { MetalSummaryDto } from '../dto/metal-summary.dto';
@@ -14,6 +15,7 @@ export class MetalsController {
   constructor(
     private readonly metalThermalService: MetalThermalService,
     private readonly metalRangeAverageService: MetalRangeAverageService,
+    private readonly copperAlloyThermalService: CopperAlloyThermalService,
   ) {}
 
   @Get('list')
@@ -24,6 +26,16 @@ export class MetalsController {
   @ApiOkResponse({ type: [MetalSummaryDto] })
   listMaterials(): MetalSummaryDto[] {
     return this.metalThermalService.listMaterials();
+  }
+
+  @Get('copper-alloys')
+  @ApiTags('materials')
+  @ApiOperation({
+    summary: 'Incropera Table A.1 copper-alloy and nichrome walls',
+  })
+  @ApiOkResponse({ type: [MetalSummaryDto] })
+  listCopperAlloys(): MetalSummaryDto[] {
+    return this.copperAlloyThermalService.list();
   }
 
   @Get('thermal-properties')

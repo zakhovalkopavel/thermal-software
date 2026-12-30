@@ -20,7 +20,7 @@ from usgs_bulletin_2131.page_selections import (
     existing_ocr_pages,
     missing_ocr_pages,
 )
-from usgs_bulletin_2131.paths import default_report_dir
+from usgs_bulletin_2131.paths import default_ocr_dir, default_report_dir
 
 
 def _repo_root() -> Path:
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         sel_path.parent.mkdir(parents=True, exist_ok=True)
         sel_path.write_text(json.dumps(selections, indent=2) + "\n", encoding="utf-8")
 
-    ocr_dir = args.report_dir / "ocr"
+    ocr_dir = default_ocr_dir(root)
     missing = missing_ocr_pages(ocr_dir, selections)
     have = existing_ocr_pages(ocr_dir)
     if args.json:

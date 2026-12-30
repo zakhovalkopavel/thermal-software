@@ -14,4 +14,6 @@ export type MetalSummary = {
   lambdaRange_K?: TemperatureRange;
   /** True when λ, ρ, and Cp are available so a = λ/(ρ·Cp) can be computed. */
   canComputeDiffusivity?: boolean;
+  /** Melting point or solidus [K] when the source publishes it. */
+  meltingPoint_K?: number;
 };

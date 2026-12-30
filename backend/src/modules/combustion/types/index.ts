@@ -22,3 +22,4 @@ export type { ReactionStepInput } from './reaction-step-input.type';
 export type { ReactionStepOutcome } from './reaction-step-outcome.type';
 export type { SteamInjection } from './steam-injection.type';
 export type { SurfaceRates } from './surface-rates.type';
+export type { DissociationReactionId } from './dissociation-reaction-id.type';

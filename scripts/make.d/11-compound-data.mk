@@ -7,8 +7,8 @@
 #         → PubChem → printed and kept in the class files
 # Source files: shared/sources/compound-data/chemicals/ (chemicals repo copy + PROVENANCE.txt),
 #               shared/sources/compound-data/nist-janaf/ (JANAF table ids),
-#               tmp/sources/NASA/ (NASA-7 / NASA-9 species keys, checked by ΔfH°(298.15)),
-#               shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl (step 2: one line
+#               tmp/sources/physical-properties/NASA/ (NASA-7 / NASA-9 species keys, checked by ΔfH°(298.15)),
+#               tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl (step 2: one line
 #               per CAS or formula search with the full property answer and the PUG View experimental properties of its CIDs;
 #               also Td scan: processed-compounds.json, decomposition-temperatures.json|.csv, failed.log),
 #               shared/sources/transport-parameters.json (White, TN D-481, Mamedov 2014, Hirschfelder 1954, Svehla 1995),
@@ -50,7 +50,7 @@ compound-data-pubchem: ## Step 2: look up in PubChem the CAS numbers step 1 coul
 	@[ -f $(COMPOUND_DATA_MISSING_CAS) ] || $(MAKE) compound-data-build
 	@echo "🧪 Fetching PubChem data $(PUBCHEM_ARGS) (stored queries are skipped; a PubChem block stops the run)..."
 	@docker compose run --rm python python src/scripts/fetch_pubchem_identifiers.py $(PUBCHEM_ARGS)
-	@echo "✅ Done → shared/sources/compound-data/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl"
+	@echo "✅ Done → tmp/sources/physical-properties/pubchem/pubchem-{inorganic,organic,unclassified}.jsonl"
 
 pubchem-search: ## Search PubChem on demand (formula, name or CAS) and keep the answers: Q="CaAl2O4" / Q="'Ca3SiO5' '12042-68-1'" / QUERY_FILE=shared/sources/pubchem-queries.txt; PUBCHEM_ARGS="--refresh"
 	@[ -n "$(Q)$(QUERY_FILE)" ] || { echo "Usage: make pubchem-search Q=\"CaAl2O4\" | QUERY_FILE=shared/sources/pubchem-queries.txt [PUBCHEM_ARGS=\"--by name --refresh\"]"; exit 1; }
@@ -58,11 +58,11 @@ pubchem-search: ## Search PubChem on demand (formula, name or CAS) and keep the 
 
 pubchem-decomposition-check: ## Scan catalogue compounds for PubChem decomposition Td; PUBCHEM_ARGS="--limit 20" / "--retry-failed" / "--offline-only" / "--refresh"
 	@echo "🧪 Checking PubChem decomposition temperatures $(PUBCHEM_ARGS)..."
-	@mkdir -p shared/sources/compound-data/pubchem
+	@mkdir -p tmp/sources/physical-properties/pubchem
 	@docker compose run --rm python python src/scripts/check_pubchem_decomposition.py $(PUBCHEM_ARGS)
-	@echo "✅ Outputs → shared/sources/compound-data/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
+	@echo "✅ Outputs → tmp/sources/physical-properties/pubchem/ (processed-compounds.json, decomposition-temperatures.json|.csv, failed.log)"
 
-compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run" / "--clear-ids shared/sources/compound-data/pubchem/decomposition-temperature-clear-ids.json"
+compound-data-pubchem-decomposition-apply: ## Write PubChem Td + texts into compound-data decompositionTemperature; PUBCHEM_TD_ARGS="--dry-run" / "--clear-ids tmp/sources/physical-properties/pubchem/decomposition-temperature-clear-ids.json"
 	@echo "🧪 Applying PubChem decomposition temperatures $(PUBCHEM_TD_ARGS)..."
 	@mkdir -p tmp/reports/python/compound-data
 	@docker compose run --rm python python src/scripts/apply_pubchem_decomposition_temperatures.py $(PUBCHEM_TD_ARGS)

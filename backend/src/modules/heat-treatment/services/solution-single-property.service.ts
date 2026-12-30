@@ -262,7 +262,7 @@ export class SolutionSinglePropertyService {
       property,
       query,
       result,
-      query.model === undefined,
+      query.model === undefined && query.preferMeasured !== false,
     );
     const measured = completed.confidence === HeatTreatmentConfidence.Measured
       && completed.message === 'measured';

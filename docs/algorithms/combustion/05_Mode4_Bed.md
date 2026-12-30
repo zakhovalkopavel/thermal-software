@@ -11,7 +11,7 @@ The bed outlet gas is burned with secondary air exactly as step 2 of mode 2.
 
 Refs ([REFERENCES](../../REFERENCES.md)): `Laurendeau1978` pp. 221–270 (char surface reactions),
 `Turns2012` pp. 120–145 (gas phase), `Higman2008` pp. 78–95 (Boudouard, water-gas).
-Pressure drop: `Ergun1952`.
+Pressure drop: `Ergun1952`. Particle Nu: `Gunn1978` p. 473 (4.2).
 
 Char surface reactions, rate per bed volume [mol/(m³·s)], partial pressures in atm:
 

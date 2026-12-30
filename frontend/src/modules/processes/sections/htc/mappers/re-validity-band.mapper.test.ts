@@ -9,10 +9,10 @@ const correlation = (name: string) => CORRELATIONS.find((item) => item.name === 
 describe('htc › re-validity-band', () => {
   it('clips the Re range to the swept values', () => {
     expect(toReValidityBand(correlation('gnielinski'), [1200, 12000, 48000])).toEqual([
-      { from: 3000, to: 48000, label: 'gnielinski valid' },
+      { from: 3000, to: 48000, label: 'Gnielinski valid' },
     ]);
     expect(toReValidityBand(correlation('dittus_boelter'), [1200, 48000])).toEqual([
-      { from: 10000, to: 48000, label: 'dittus_boelter valid' },
+      { from: 10000, to: 48000, label: 'Dittus–Boelter valid' },
     ]);
   });
 

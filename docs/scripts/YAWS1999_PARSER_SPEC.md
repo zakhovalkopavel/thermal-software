@@ -4,7 +4,7 @@ Parse Carl L. Yaws, *Chemical Properties Handbook* (McGraw-Hill, 1999) from the 
 
 ## Source
 
-- File: `shared/sources/compound-data/Chemical properties handbook (Yaws 1999).djvu` (770 pages, 600 dpi; must live under `shared/` so the python container can see it)
+- File: `tmp/sources/physical-properties/yaws/Chemical properties handbook (Yaws 1999).djvu` (770 pages, 600 dpi; must live under `shared/` so the python container can see it)
 - Reference key: `Yaws1999` ([6] in `docs/REFERENCES.md`)
 - Printed page ≈ DjVu page − 9 (Table 1-1 starts on DjVu page 10 = printed page 1)
 

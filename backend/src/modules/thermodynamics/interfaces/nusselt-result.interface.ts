@@ -1,5 +1,6 @@
 import { CorrelationName } from '../types/correlation-name.type';
 import { FlowRegime } from '../types/flow-regime.type';
+import { FluidizedBedResult } from '../types/fluidized-bed-result.type';
 
 export interface NusseltResult {
   Nu: number;
@@ -12,6 +13,6 @@ export interface NusseltResult {
   preferredRejectedReason?: string;
   warning?: string;
   rangeValid: boolean;
-  allCorrelations?: Record<string, { Nu: number; rangeValid: boolean; warning?: string }>;
+  fluidizedBed?: FluidizedBedResult;
 }
 

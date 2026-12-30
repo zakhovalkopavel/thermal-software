@@ -40,7 +40,7 @@ Steam injected into the bed is not air and is not counted.
 | `mFuel_kgs`, `fPower_W` | fuel flow and LHV-based power of the mode result (bed: fuel burned in the bed) |
 | `mAir_kgs` | combustion air incl. humidity (table §7.1) |
 | `mFlueGas_kgs` | gaseous products of the flue gas step (`mGas_kgs`; unburnt char and ash excluded) |
-| `moleFractions` | flue gas mole fractions of that step (N2, O2, CO2, CO, H2O, H2, SO2; Ar and other inerts when fed) |
+| `moleFractions` | flue gas mole fractions of that step (N2, O2, CO2, CO, H2O, H2, SO2, OH, H, O; Ar and other inerts when fed) |
 | `pO2` | O2 volume fraction of the dry air (mode input, default 0.21) |
 
 ## 7.3 Air preheat offset
@@ -69,7 +69,8 @@ The fuel temperature is not shifted.
    ```
 3. `mSmoke = flue.mFlueGas_kgs`, `mAir = flue.mAir_kgs`, `mFuel_kgh = flue.mFuel_kgs · 3600`.
 4. Smoke composition for heat transfer and radiation: the six species N2, O2, CO2, CO, H2O, H2 of
-   `flue.moleFractions`, renormalised to 1 (SO2 and Ar are dropped). Air side: dry air
+   `flue.moleFractions`, renormalised to 1 (SO2, Ar and frozen flame radicals OH/H/O are dropped;
+   extra CO/H2 from dissociation stay in the smoke). Air side: dry air
    N2 = 1 − pO2, O2 = pO2.
 5. `tAirStart_K` (recuperator input) is the air temperature at the recuperator inlet; it is
    independent of the air temperature in the mode input, which is the air temperature at the burner.

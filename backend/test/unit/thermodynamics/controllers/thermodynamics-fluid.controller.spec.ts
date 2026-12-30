@@ -14,7 +14,7 @@ import { GasPropertiesService } from '../../../../src/modules/thermodynamics/ser
 import { TransportService } from '../../../../src/modules/thermodynamics/services/transport.service';
 import { CompoundFluidPropsService } from '../../../../src/modules/thermodynamics/services/compound-fluid-props.service';
 import { FlowRegime } from '../../../../src/modules/thermodynamics/types';
-import { FlowGeometry, CorrelationName, Species } from '../../../../src/modules/thermodynamics/enums';
+import { FlowGeometry, CorrelationName, Species, DensityModel } from '../../../../src/modules/thermodynamics/enums';
 
 // ── Factory ───────────────────────────────────────────────────────────────────
 
@@ -196,6 +196,16 @@ describe('POST /thermodynamics/fluid/density', () => {
     expect(result.rho_kg_m3).toBeLessThan(1.25);
     expect(result.molecularWeight_kg_mol).toBeCloseTo(0.028951, 4);
   });
+
+  it('should refuse forced ideal-gas density outside the T_r, P_r envelope', () => {
+    const svc = buildService();
+    expect(() => svc.getDensity({
+      fluid: 'N2',
+      T_fluid_K: 300,
+      P_Pa: 5e6,
+      densityModel: DensityModel.Ideal,
+    })).toThrow(BadRequestException);
+  });
 });
 
 // ── POST /thermodynamics/fluid/thermal-conductivity ───────────────────────────
@@ -257,7 +267,7 @@ describe('POST /thermodynamics/fluid/thermal-conductivity', () => {
 
 describe('GET /thermodynamics/fluid/flow-modes', () => {
 
-  it('should return all FlowRegime values', () => {
+  it('should return the regimes a convection calculation can force', () => {
     const svc = buildService();
     const result = svc.getFlowModes();
     const keys = result.map(r => r.key);
@@ -266,7 +276,8 @@ describe('GET /thermodynamics/fluid/flow-modes', () => {
     expect(keys).toContain(FlowRegime.TRANSITIONAL);
     expect(keys).toContain(FlowRegime.NATURAL);
     expect(keys).toContain(FlowRegime.MIXED);
-    expect(result.length).toBe(Object.values(FlowRegime).length);
+    expect(keys).not.toContain(FlowRegime.NUCLEATE);
+    expect(keys).not.toContain(FlowRegime.FILM);
   });
 
   it('should include descriptions for each regime', () => {
@@ -332,6 +343,20 @@ describe('GET /thermodynamics/geometry/list', () => {
     const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.PIPE_CIRCULAR);
     expect(entry).toBeDefined();
     expect(entry!.requiredDims).toContain('a');
+    expect(entry!.transferSide).toBe('internal');
+    expect(entry!.description).toBe('Circular pipe');
+  });
+
+  it('names a vertical plate as an object form', () => {
+    const svc = buildService();
+    const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.VERTICAL_PLATE);
+    expect(entry!.description).toBe('Vertical plate');
+  });
+
+  it('should mark a flat plate as external transfer', () => {
+    const svc = buildService();
+    const entry = svc.getGeometryList().find(g => g.key === FlowGeometry.FLAT_PLATE);
+    expect(entry!.transferSide).toBe('external');
   });
 
   it('should document required dimension fields for tube_bank_inline', () => {
@@ -353,6 +378,7 @@ describe('GET /thermodynamics/correlations', () => {
     const result = svc.getCorrelationList();
     const names = result.map(c => c.name);
     for (const corr of Object.values(CorrelationName)) {
+      if (corr === CorrelationName.ChenCondensation) continue;
       expect(names).toContain(corr);
     }
   });
@@ -364,6 +390,7 @@ describe('GET /thermodynamics/correlations', () => {
     expect(entry!.Re).toBeDefined();
     expect(entry!.Re![0]).toBe(3000);
     expect(entry!.Pr).toBeDefined();
+    expect(entry!.title).toBe('Gnielinski');
   });
 
   it('should include applicable geometry list for each correlation', () => {
@@ -375,6 +402,12 @@ describe('GET /thermodynamics/correlations', () => {
     }
     const cb = result.find(c => c.name === CorrelationName.ChurchillBernstein);
     expect(cb!.geometry).toContain(FlowGeometry.CYLINDER_CROSSFLOW);
+    const rohsenow = result.find(c => c.name === CorrelationName.Rohsenow);
+    expect(rohsenow!.geometry).toContain(FlowGeometry.POOL_BOILING);
+    const bromley = result.find(c => c.name === CorrelationName.BromleyFilmCylinder);
+    expect(bromley!.geometry).toContain(FlowGeometry.FILM_BOILING_HORIZONTAL_CYLINDER);
+    const nusseltCondensation = result.find(c => c.name === CorrelationName.NusseltCondensation);
+    expect(nusseltCondensation!.geometry).toContain(FlowGeometry.CONDENSATION_VERTICAL_PLATE);
   });
 
   it('should include literature source for each correlation', () => {

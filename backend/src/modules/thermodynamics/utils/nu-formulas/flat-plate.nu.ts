@@ -1,3 +1,5 @@
+import { WhitakerFlatPlate } from '../whitaker-flat-plate';
+
 /**
  * Nu correlations for external flat plate flow.
  * All equations taken directly from cited sources.
@@ -44,18 +46,15 @@ export const flatPlateNu = {
   },
 
   /**
-   * Whitaker (1972) — flat plate with viscosity correction
-   * Nu = (0.4·Re^0.5 + 0.06·Re^(2/3))·Pr^0.4·(μ/μ_s)^0.25
-   * Source: Whitaker S. (1972) AIChE J. 18:361, Eq.(5)
-   * Range: Re [4×10⁴–3×10⁵], Pr [0.7–400]
+   * Whitaker (1972) — flat plate, eqs. (27)/(28).
+   * Source: Whitaker S. (1972) AIChE J. 18:361
    */
-  whitaker(re: number, pr: number, mu: number, mu_s: number): number {
-    return (0.4 * Math.pow(re, 0.5) + 0.06 * Math.pow(re, 2/3))
-      * Math.pow(pr, 0.4) * Math.pow(mu / mu_s, 0.25);
+  whitaker(re: number, pr: number, mu: number, mu_s: number | undefined): number {
+    return WhitakerFlatPlate.nusselt(re, pr, mu, mu_s);
   },
 
   // ── Dispatcher ─────────────────────────────────────────────────────────
-  compute(corr: string, re: number, pr: number, mu: number, mu_s: number): number {
+  compute(corr: string, re: number, pr: number, mu: number, mu_s: number | undefined): number {
     switch (corr) {
       case 'flat_plate_laminar':  return flatPlateNu.laminar(re, pr);
       case 'flat_plate_turbulent':return flatPlateNu.turbulent(re, pr);

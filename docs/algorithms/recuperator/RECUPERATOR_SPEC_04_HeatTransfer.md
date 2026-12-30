@@ -19,7 +19,7 @@ Compute the **overall heat transfer coefficient** (HTC) `α_overall` [W/(m²·K)
 
 ## 4.2 Convective HTC
 
-Delegate to `DimensionlessCalculationService.nusselt(dto)` which implements:
+Delegate to `DimensionlessCalculationService.htc(dto)` which implements:
 
 ### 4.2.1 Regime selection
 

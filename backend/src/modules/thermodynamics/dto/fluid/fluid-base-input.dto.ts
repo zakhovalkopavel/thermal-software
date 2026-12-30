@@ -2,6 +2,7 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsEnum, IsIn, IsNumber, IsObject, IsOptional, IsString, Min } from 'class-validator';
 import { STANDARD_CONDITIONS } from '../../../../common/thermal';
+import { DensityModel } from '../../enums/density-model.enum';
 import { FluidPhase } from '../../enums/fluid-phase.enum';
 import { KnownFluid, KnownFluids } from '../../types';
 
@@ -67,5 +68,15 @@ export class FluidBaseInputDto {
   @ApiPropertyOptional({ enum: ['mole', 'mass'], description: 'Fraction type, default mole' })
   @IsOptional() @IsString()
   fractionType?: 'mole' | 'mass';
+
+  @ApiPropertyOptional({
+    enum: DensityModel,
+    description:
+      'Gas density model. Default auto: ideal gas → Peng–Robinson → Helmholtz from T_r, P_r. '
+      + 'Used by POST /thermodynamics/fluid/density; ignored by other fluid endpoints.',
+    default: DensityModel.Auto,
+  })
+  @IsOptional() @IsEnum(DensityModel)
+  densityModel?: DensityModel;
 }
 

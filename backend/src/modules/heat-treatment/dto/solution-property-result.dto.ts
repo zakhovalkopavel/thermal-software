@@ -17,6 +17,12 @@ export class SolutionPropertyResultDto {
   @ApiProperty()
   pressurePa!: number;
 
+  @ApiProperty({ nullable: true, description: 'Lowest T [K] still inside the homogeneous liquid window.' })
+  liquidTmin_K!: number | null;
+
+  @ApiProperty({ nullable: true, description: 'Boiling T [K] of this composition at the stated pressure.' })
+  liquidTmax_K!: number | null;
+
   @ApiProperty({ type: PropertyPredictionDto })
   waterActivity!: PropertyPredictionDto;
 
@@ -28,6 +34,12 @@ export class SolutionPropertyResultDto {
 
   @ApiProperty({ type: PropertyPredictionDto })
   boilingTemperature!: PropertyPredictionDto;
+
+  @ApiProperty({
+    type: PropertyPredictionDto,
+    description: 'Ice-limb freeze-out mass fraction. Distinct from salt saturation.',
+  })
+  freezeOutConcentration!: PropertyPredictionDto;
 
   @ApiProperty({ type: PropertyPredictionDto })
   saturationConcentration!: PropertyPredictionDto;

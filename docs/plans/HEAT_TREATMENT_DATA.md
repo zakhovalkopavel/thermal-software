@@ -29,21 +29,23 @@ value stated. New data kinds are added as **adapters of the extractor**, not as 
 Solution registry: chlorides / nitrates / nitrites of Na, K, Ca, Mg; carbonates of Na, K;
 hydroxide NaOH (`SOLUTION_REGISTRY`). LiCl is an open question (§10), not in the registry.
 
-Local source pools (first extraction / theory backlog). When registering literature in
+Local source pools (first extraction / theory backlog). Layout and filenames:
+[`SOURCE_POOL_ORGANIZATION.md`](../SOURCE_POOL_ORGANIZATION.md). When registering literature in
 `shared/references/references.json`, cite authors, titles and years only — **do not** put original
 file names from these folders into plans or `RefKey`s.
 
 | Folder | Use for |
 |---|---|
-| `tmp/sources/quenching/` | aqueous salt solution properties, cooling-curve plots, intensive quench and oils (experiments and papers) |
-| `tmp/sources/thermal_exchange/` | heat-transfer handbooks: boiling and convection theory, Kondratiev regular thermal regime, thermotechnical tables (supports HTC models and inverse sizing, not only quench data) |
+| `tmp/sources/quenching/<group>/` | intensive quench papers, cooling-curve plots, and oils; OCR under `OCR/<source-id>/` |
+| `tmp/sources/solutions/<group>/` | aqueous salt solution properties, solubility handbook, and solution OCR dumps |
+| `tmp/sources/thermal-exchange/<group>/` | heat-transfer handbooks: boiling and convection theory, Kondratiev regular thermal regime, thermotechnical tables (supports HTC models and inverse sizing, not only quench data) |
 
 ### 2.1 Sources
 
 The local pool was read once by hand; the result is a per-source list of what to pick, the dataset it
 goes to, the extraction method, priority and state — in
 [`QUENCH_SOURCE_PICKLIST.md`](QUENCH_SOURCE_PICKLIST.md) (pool items A1–A9 for properties and phase
-equilibria, B1–B19 for quenching theory and experiments, §4 problems found in the files, §5 sources to
+equilibria, B1–B21 for quenching theory and experiments, §4 problems found in the files, §5 sources to
 acquire). Main findings:
 
 - The pool already contains primary material for the central data: CaCl₂ and LiCl formulas (Conde), 20 °C
@@ -64,7 +66,7 @@ acquire). Main findings:
 | G6 | ~~Boiling-model constants: nucleate-boiling relation and its dependence on pressure, critical flux, film-boiling radiation factor, Tolubinsky bubble parameters~~ **closed** | nucleate-boiling HTC cannot be computed without them | taken from Kutateladze / Mikheev (B1, B2) into `quenchant-model-parameter`; Labuntsov `β_*` for bubble growth (Tolubinsky originals remain U9); no constant without a `ref` | high |
 | G7 | Kobasko parameters exist as printed tables and plots: `Ω(Bi)`, `k_F`, Ms versus carbon, `q_cr1` versus concentration, HTC versus bath temperature | needed for `ϑ_I`, `ϑ_II`, `τ_nb` and the boiling window | ~~closed~~: Ω(Bi), k_F, HTC tables, B7 `q_cr1`, B8 Table V Ms vs C promoted | high |
 | G8 | Optimal concentration is evidenced for NaCl and LiCl (density 1000–1110 kg/m³) and by cooling-rate curves for 0–20 % NaCl (maximum at 10–15 %); nothing for CaCl₂ and MgCl₂ curves; 20–26 % NaCl and 40 % CaCl₂ lie outside | film-boiling suppression there is an extrapolation | results outside the documented range carry the flag `extrapolated`; look for more experiments | medium |
-| G9 | Cooling data for salt solutions exist as tables and a few curves; no cooling curves at high concentration | HTC reconstruction (§4.1) has little to start from | digitise B10–B13; ISO 9950 / ASTM D6200 conditions (U10) | medium |
+| G9 | Cooling data for salt solutions exist as tables and a few curves; no cooling curves at high concentration | HTC reconstruction (§4.1) has little to start from | digitise B10–B13 and B21; ISO 9950 / ASTM D6200 conditions (U10) | medium |
 | G10 | LiCl is covered by Conde and by the optimum-concentration plot but is outside `SOLUTION_REGISTRY` | data already exist | decision (§10) | medium |
 
 ### 2.3 Verification examples
@@ -167,7 +169,7 @@ Database tables for these kinds are listed in [`DATABASE_AND_VERSIONING.md`](DAT
 | Step | Content | Done when |
 |---|---|---|
 | D1 Source survey | inventory the local quench source pool by kind (solution properties, cooling curves, intensive quench, oils); register usable literature in `shared/references/references.json` and the adapter catalog without original file names; `make references-check` passes | each planned dataset has at least one registered source |
-| D2 Cooling-curve adapter | adapter + format + first 5 curves digitised | curves review in the GUI; calibration error stored |
+| D2 Cooling-curve adapter | adapter + format + first 5 curves digitised | curves review in the GUI; calibration error stored. Brito 2018 measured logger curves (24) are promoted; plot digitisation of B10–B12 remains |
 | D3 HTC reconstruction | inverse solver on the thermal-distribution module; forward re-simulation check | residual report for each curve |
 | D4 Solution properties | boiling point and phase data for the six salts; density; then viscosity and conductivity where sources exist | table of coverage with confidence per property and salt |
 | D5 CCT adapter | adapter + format + first 10 steels | curves and hardness labels reviewed |

@@ -3,6 +3,7 @@ import type { MaterialListQuery } from '../types/material-list-query.type';
 
 export const MATERIALS_QUERY_KEYS = {
   metals: ['materials', 'metals'] as const,
+  copperAlloys: ['materials', 'metals', 'copper-alloys'] as const,
   gases: ['materials', 'gases'] as const,
   solidConductors: ['materials', 'compounds', 'solid-conductors'] as const,
   compoundSearch: ['materials', 'compounds', 'search'] as const,

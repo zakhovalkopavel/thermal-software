@@ -6,3 +6,4 @@ export { PRODUCT_SPECIES } from './product-species.constants';
 export { BED_REACTIONS } from './bed-reactions.constants';
 export { MODE_INPUT_KEY } from './mode-input-key.constants';
 export { COMBUSTION_EXAMPLES } from './combustion-examples.constants';
+export { DISSOCIATION_REACTIONS } from './dissociation-reactions.constants';

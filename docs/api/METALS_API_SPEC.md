@@ -10,6 +10,7 @@
 - Poly λ/ε overrides: `backend/src/modules/metals/data/materials/metal-thermal.data.ts` (`aisi_304`, `mild_steel`)
 - Synthesized alloys: `shared/processed/metal-data/` (from `make metal-data-build`; see [`docs/scripts/METAL_DATA_SPEC.md`](../scripts/METAL_DATA_SPEC.md))
 - Alternative carbon-steel λ: `kCT56` Chebyshev F(C,T) — [`docs/algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md`](../algorithms/metals/KCT56_CARBON_STEEL_CONDUCTIVITY.md)
+- Copper-alloy and nichrome walls: `backend/src/modules/metals/data/copper-alloy-thermal.data.ts` (`Incropera2011` Table A.1)
 
 ---
 
@@ -18,6 +19,7 @@
 | Method | Path | Service method | Description |
 |--------|------|----------------|-------------|
 | GET | `/list` | `MetalThermalService.listMaterials` | Poly grades + all synthesized alloys |
+| GET | `/copper-alloys` | `CopperAlloyThermalService.list` | Commercial bronze, phosphor gear bronze, cartridge brass and nichrome from Incropera Table A.1 |
 | GET | `/thermal-properties?material=&T_K=&lambdaModel=` | `MetalThermalService.getThermalProperties` | λ (+ Cp / CTE / ρ / ε when available); optional `lambdaModel=kCT56` |
 | GET | `/thermal-properties/range-average?material=&T0_K=&T1_K=` | `MetalRangeAverageService.getRangeAverage` | Average λ (and optional Cp / ρ → a) over a temperature window |
 
@@ -100,7 +102,7 @@
 |--------|--------|
 | Poly grades | λ = a + b·T + c·T² + d·T³; ε poly with T clamped to `emissivityRange_K` |
 | Synthesized alloys (`table`) | Natural cubic spline over **effective** knots (`MetalSeriesPoints.effective`: own `points` + linked donor×scale); **no extrapolation** |
-| Synthesized alloys (`kCT56`) | Chebyshev F(C,T) deg(C)=5, deg(T)=6; C from `composition.C`; domain C∈[0.05,1.1] wt%, T∈[0,815] °C |
+| Synthesized alloys (`kCT56`) | Chebyshev F(C,T) deg(C)=5, deg(T)=6 (42 coefficients in the algorithm doc); C from `composition.C`; domain C∈[0.05,1.1] wt%, T∈[0,815] °C |
 
 | Status | When |
 |--------|------|
@@ -115,6 +117,7 @@
 | Endpoint | Tests |
 |----------|-------|
 | `GET /list` | `test/unit/metals/services/metal-thermal.service.spec.ts` |
+| `GET /copper-alloys` | `test/unit/metals/services/copper-alloy-thermal.service.spec.ts` |
 | `GET /thermal-properties` | `metal-thermal.service.spec.ts`, `test/unit/metals/dto/metal-thermal-query.dto.spec.ts` |
 | `kCT56` util | `test/unit/metals/utils/kct56-conductivity.spec.ts` |
 | Spline wrapper | `test/unit/common/utils/interpolation/cubic-spline.util.spec.ts` |
