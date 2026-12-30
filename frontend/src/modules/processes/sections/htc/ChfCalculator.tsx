@@ -63,7 +63,7 @@ export function ChfCalculator() {
 
   return (
     <CalculatorPage
-      infoPath={SECTION_INFO_PATHS.htc}
+      infoPath={SECTION_INFO_PATHS.htcChf}
       inputs={
         <Stack
           component="form"

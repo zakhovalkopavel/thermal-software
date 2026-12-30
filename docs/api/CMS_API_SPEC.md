@@ -31,7 +31,7 @@ Property symbols in the short intro are tokenized in the frontend (`PROPERTY_TER
 | `$...$` or `\(...\)` | inline |
 | `$$...$$` or `\[...\]` | display |
 
-Example: `<p>Mayer: $C_v = C_p - R/M$</p>` or a display block `$$\mathrm{Pr}=\mu C_p/\lambda$$`. Prefer TeX in formula-heavy overflow pages; keep the short `resume` as plain text so property-token matching still works. Avoid stray `$` characters in prose.
+Example: `<p>Mayer: $C_v = C_p - R/M$</p>` or a display block `$$\mathrm{Pr}=\mu C_p/\lambda$$`. Prefer TeX in formula-heavy overflow pages; keep the short `resume` as plain text so property-token matching still works. Avoid stray `$` characters in prose. `HtmlContent` escapes `<` inside TeX before mount, keeps the KaTeX subscript strut inside the line box, and scales a display formula that is wider than the reading column, so inequalities stay intact and the info block does not open a horizontal scrollbar.
 
 ### Diagrams (Mermaid)
 
@@ -70,7 +70,7 @@ mount. The HTML sanitizer allows `button`, `section`, and the related `role` /
 
 Access tokens use `JWT_SECRET` / `JWT_EXPIRES_IN` (default `15m`). Refresh tokens use `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN` (default `7d`) and carry claim `typ: "refresh"`. The SPA stores both in `localStorage` (`thermal.admin.accessToken`, `thermal.admin.refreshToken`), refreshes proactively on a 60s tick when fewer than 2 minutes remain on the access token, and also refreshes once on admin API `401` before signing out. The source-extractor UI shares the same storage keys and Nest `POST /admin/auth/refresh` endpoint.
 
-`bodyHtml` is sanitized on write (allowlisted tags/attributes via `HtmlSanitizer`). `id` is allowed so property anchors work.
+`bodyHtml` is sanitized on write (allowlisted tags/attributes via `HtmlSanitizer`). `id` is allowed so property and citation anchors work.
 
 ## First-install admin password
 
@@ -89,12 +89,12 @@ make db-install
 
 Upserts from:
 
-- `shared/seed/cms/pages.json` — hubs, calc SEO, 14 in-page calculator-info pages, 34 overflow detail pages
+- `shared/seed/cms/pages.json` — hubs, calc SEO, 16 in-page calculator-info pages, 48 overflow detail pages
 - `shared/seed/cms/site-settings.json`
 
-Content status: all calculator-info and overflow `/details/` pages have editorial text. Section `resume` ≤300 characters; in-page `bodyHtml` ≤5000 plain-text characters after stripping HTML (`FULL_INFO_PLAIN_CHARS`). Section pages describe the task in plain language, list properties, and name each algorithm with a short essence; overflow pages expand the algorithms (formulas and steps). Re-seed with `make db-install` after editing the seed.
+Content status: all calculator-info and overflow `/details/` pages have editorial text. Section `resume` ≤300 characters; in-page `bodyHtml` ≤5000 plain-text characters after stripping HTML (`FULL_INFO_PLAIN_CHARS`). Section pages describe the task, define abbreviations, and name each algorithm; overflow pages expand the algorithms (formulas and steps). In-page Further reading and in-text links open the matching overflow pages (for HTC: regimes, boiling curve, Leidenfrost gate, transition boiling, nucleate boiling, film boiling, condensation, and the other HTC detail pages). The boiling-curve page shows calculated HTC and heat flux. The Leidenfrost page is the separate minimum-film-boiling gate page. Under “Why we need it” it states that published minimum-film formulas do not agree and that the analysis produced a combined selection algorithm, then it holds the one-screen algorithm diagram, the selected conditions, the rows and every gate formula. The regimes page links there. The transition page, under “Why we need it”, states that a quench part cools through the partly wet branch and that the numbers are estimates that must keep the calculated properties continuous. It then states the two-point approach from the measured boiling-curve analysis, the proposed log–log cubic, the formulas, the fitted shape constants, and comparative images. The Metals λ section and Further reading open `/info/materials/metals/details/carbon-steel-conductivity`, which shows why the surface was fitted, which ASM points were kept, and the λ(C,T) figures. Sources use the full bibliographic form. In-text citations are numbered `[n]` links to `#ref-n` on the same page, placed after the full algorithm name (`Funk–Dinger [2]`). `HtmlContent` keeps `ref-*` anchors clear of the sticky AppBar. Re-seed with `make db-install` after editing the seed.
 
-Also deletes retired seed paths listed in `RETIRED_CMS_PATHS` (e.g. former combined `/info/materials/gases`).
+Also deletes retired seed paths listed in `RETIRED_CMS_PATHS` (e.g. former combined `/info/materials/gases` and the former HTC overflow path `/info/processes/htc/details/pool-boiling`).
 
 Migrations run on backend boot (`migrationsRun: true`) and again from `db-install`.
 

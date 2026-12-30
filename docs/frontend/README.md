@@ -120,7 +120,8 @@ frontend/src/
     │       ├── refractories/
     │       ├── raw-materials/
     │       ├── glasses/
-    │       └── mineral-compositions/
+    │       ├── mineral-compositions/
+    │       └── solutions/
     └── processes/
         ├── routes.tsx
         ├── api/

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CalculatorPage, ResultPanel } from '@/shared/ui/calc';
+import { SECTION_INFO_PATHS } from '../../../cms/constants/section-info-paths.constants';
 import { SOLUTIONS_UI } from './constants/solutions-ui.constants';
 import { useSolutionProperties } from './hooks/useSolutionProperties';
 import { useSolutionSalts } from './hooks/useSolutionSalts';
@@ -44,6 +45,7 @@ export function SolutionsSection() {
     <CalculatorPage
       title="Aqueous solutions"
       description="One or more salts in water. Single-salt results stay inside the homogeneous liquid window set by freeze-out, salt saturation, and boiling."
+      infoPath={SECTION_INFO_PATHS.solutions}
       inputsWidth="wide"
       inputs={
         <SolutionConditionsForm
