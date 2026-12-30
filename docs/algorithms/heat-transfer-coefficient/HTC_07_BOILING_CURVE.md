@@ -6,6 +6,8 @@
 >
 > Formulas, tests against measured data and references:
 > [`HTC_TRANSITION_BOILING_APPROACH.md`](../../plans/HTC_TRANSITION_BOILING_APPROACH.md).
+>
+> **Author:** Pavlo Zakhovalko, 29 December 2026. © 2026
 
 ## Method
 

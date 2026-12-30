@@ -1,6 +1,6 @@
 # Boiling curve from two points
 
-Date: 30 December 2026
+**Author:** Pavlo Zakhovalko, 29 December 2026. © 2026
 
 Status: 🟢 in the calculator, see
 [`HTC_07_BOILING_CURVE.md`](../algorithms/heat-transfer-coefficient/HTC_07_BOILING_CURVE.md). Companion to
