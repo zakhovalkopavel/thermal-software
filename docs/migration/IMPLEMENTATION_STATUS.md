@@ -159,7 +159,7 @@ Architecture: [`docs/frontend/architecture_refactor/ARCHITECTURE.md`](../fronten
 - [x] Thermal-distribution material helper — any solid with λ (steels/alloys → pure metals → other solids → refractories); λ̄ over T₀–T_c; fills a when ρ/Cp exist
 - [x] Phase equilibrium + blend optimizer UI (`mineral-compositions/` — chemistry + blend APIs)
 - [x] Shared calc forms, result tables/cards, Highcharts wrappers, units/settings
-- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages (glass models, mineral, Nu families, gas radiation, thermal-distribution BC names); back link on overflow pages
+- [x] In-page section info (`SectionIntro` + property-token tooltips; hub About-icon / resume banner removed); CMS seed filled for materials + processes info/detail pages, including Aqueous solutions and the updated HTC tabs (CHF/MHF, boiling, condensation, solution, fluidized bed, Nusselt, gas radiation); HTC intro links to regimes, boiling curve / Leidenfrost, nucleate, film boiling and the other HTC detail pages; numbered `[n]` citations jump to full Sources; back link on overflow pages
 - [x] Property-token scroll accounts for sticky AppBar (`StickyAnchorScroll` + `scroll-margin-top` on `prop-*` headings)
 - [x] Pure-gas compound constants table — `CompoundGasConstants` + `GET /compounds/:id/gas-constants`; Pure gas results second table (Tm, Tb, LJ, critical, formation); CMS pure-gas info updated; `FULL_INFO_PLAIN_CHARS` = 5000
 - [x] CMS section + algorithm info rewrite (one page at a time with review) — complete through materials + processes: Glasses, Mineral compositions, Combustion, Multilayer wall, HTC (Nu families incl. full pipe/duct family formulas and special-geometry condensation with hybrid water auto + overrides, gas radiation, body geometry formulas on the Body tab only — detail page removed; Re/Pr/Gr/Ra/Nu sense + anchors + indented secondary notes), Recuperator section + algorithm detail, and Thermal distribution section + criteria/regimes + geometries/BCs details approved in seed; resume ≤300 / body ≤5000 plain chars; CMS tables center-aligned with Fluegel group dividers / wider nowrap Boundaries Model column; KaTeX display avoids vertical scroll
@@ -303,7 +303,7 @@ Spec: [`STEP_03_THERMOPHYSICAL_MODULE.md`](STEP_03_THERMOPHYSICAL_MODULE.md), [`
 
 - [x] TypeORM wired (`DatabaseModule`)
 - [x] CMS migrations (`admin_user`, `page`, `site_setting`)
-- [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (in-page + overflow info shells; retires `/info/materials/gases`)
+- [x] CMS seed JSON (`shared/seed/cms/`) + `make db-install` (16 in-page + 45 overflow info pages; Aqueous solutions + HTC rewrite; retires `/info/materials/gases`)
 - [x] Single-admin JWT auth + password change (`admin_user.singleton` unique; boot deletes duplicate rows; tests `auth.service.spec.ts` + `admin-bootstrap.service.spec.ts`)
 - [x] Admin access + refresh token pair (`POST /admin/auth/login` + `POST /admin/auth/refresh`; SPA + SE UI refresh on a 60s tick near expiry and on `401`; `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN`)
 - [x] Public/admin page + site-settings APIs
