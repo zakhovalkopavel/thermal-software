@@ -1,6 +1,11 @@
 /** Shared reading-column layout for CMS HTML bodies (About, info, standalone, SectionIntro). */
 export const CMS_HTML_CONTENT = {
   maxWidthPx: 860,
+  /**
+   * KaTeX `.vlist-s` strut. `.vlist-t2` pulls it back with `margin-right: -2px`,
+   * but the strut can still widen the scroll box of the CMS column.
+   */
+  katexStrutPx: 2,
   columnSx: {
     width: '100%',
     maxWidth: { xs: '100%', sm: 720, md: 860 },
