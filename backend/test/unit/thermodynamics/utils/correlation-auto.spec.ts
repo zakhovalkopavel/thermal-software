@@ -16,6 +16,10 @@ describe('CorrelationAuto', () => {
       .toBe(CorrelationName.Gnielinski);
     expect(CorrelationAuto.best(FlowGeometry.PIPE_CIRCULAR, 5e4, FlowRegime.TURBULENT, dto, 0, 0.02))
       .toBe(CorrelationName.NotterSleicher);
+    expect(CorrelationAuto.best(FlowGeometry.DUCT_TRAPEZOIDAL, 1000, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.Mills);
+    expect(CorrelationAuto.best(FlowGeometry.DUCT_TRIANGULAR_SCALENE, 1000, FlowRegime.LAMINAR, dto))
+      .toBe(CorrelationName.Mills);
   });
 
   it('selects VDI G9, G3, and G10 Auto keys', () => {

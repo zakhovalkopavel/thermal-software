@@ -25,7 +25,7 @@ Tables 5.30 and 5.31 print the four-wall values. The square row is \(\mathrm{Nu}
 | Equilateral triangle | \(2.47\) | \(3.111\) | Table 5.56 / PDF 397 |
 | Isosceles triangle | Table 5.39 vs apex \(2\phi\) | Table 5.39 | PDF 365 |
 
-Scalene, ellipse and trapezoid laminar Auto refuse. Circular tube limits of Table 5.14: outer \(r^*\to 0\) gives \(\mathrm{Nu}^{(3)}=3.6568\) and \(\mathrm{Nu}^{(2)}=4.36364\).
+Ellipse laminar Auto refuses. Trapezoidal and scalene laminar Auto use Hausen on \(D_h=4A/P\). Circular tube limits of Table 5.14: outer \(r^*\to 0\) gives \(\mathrm{Nu}^{(3)}=3.6568\) and \(\mathrm{Nu}^{(2)}=4.36364\).
 
 ## Liquid metals — `notter_sleicher`
 

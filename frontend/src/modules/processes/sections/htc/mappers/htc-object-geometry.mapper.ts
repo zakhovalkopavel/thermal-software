@@ -7,9 +7,14 @@ import type { HtcDraft } from '../types/htc-draft.type';
 export function htcObjectGeometry(draft: HtcDraft): { geometry: string; dims: Record<string, number | null> } {
   const restored = HTC_GEOMETRY_FORMS.restoreAlias[draft.geometry as keyof typeof HTC_GEOMETRY_FORMS.restoreAlias];
   if (restored) return { geometry: restored, dims: draft.dims };
+  const hiddenForRevision = (HTC_GEOMETRY_FORMS.hiddenForRevision as readonly string[])
+    .includes(draft.geometry);
   if (
-    !(HTC_PHASE_CHANGE_GEOMETRY.hiddenObjectKeys as readonly string[]).includes(draft.geometry)
-    || draft.geometry === HTC_REGIME.fluidizedGeometry
+    !hiddenForRevision
+    && (
+      !(HTC_PHASE_CHANGE_GEOMETRY.hiddenObjectKeys as readonly string[]).includes(draft.geometry)
+      || draft.geometry === HTC_REGIME.fluidizedGeometry
+    )
   ) {
     return { geometry: draft.geometry, dims: draft.dims };
   }

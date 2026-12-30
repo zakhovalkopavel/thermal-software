@@ -174,6 +174,58 @@ describe('HTC Auto nusselt paths', () => {
     expect(flowing.Re).toBeGreaterThan(0);
   });
 
+  it('uses Hausen on the trapezoidal hydraulic diameter for laminar Auto', () => {
+    const dims = { a: 0.04, b: 0.08, c: 0.03, L: 2 };
+    const area = ((dims.a + dims.b) / 2) * dims.c;
+    const perimeter = dims.a + dims.b + 2 * Math.sqrt(dims.c ** 2 + ((dims.b - dims.a) / 2) ** 2);
+    const Dh = (4 * area) / perimeter;
+    const trap = service.nusselt({
+      geometry: FlowGeometry.DUCT_TRAPEZOIDAL,
+      dimensions: dims,
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.2,
+    });
+    const pipe = service.nusselt({
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      dimensions: { a: Dh / 2, L: dims.L },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.2,
+    });
+    expect(trap.correlation).toBe(CorrelationName.Mills);
+    expect(trap.Re).toBeLessThan(2300);
+    expect(trap.Re).toBeCloseTo(pipe.Re, 8);
+    expect(trap.Nu).toBeCloseTo(pipe.Nu, 8);
+    expect(trap.h_W_m2K).toBeGreaterThan(0);
+  });
+
+  it('uses Hausen on the scalene hydraulic diameter for laminar Auto', () => {
+    const dims = { a: 0.03, b: 0.04, c: 0.05, L: 2 };
+    const s = (dims.a + dims.b + dims.c) / 2;
+    const area = Math.sqrt(s * (s - dims.a) * (s - dims.b) * (s - dims.c));
+    const Dh = (4 * area) / (dims.a + dims.b + dims.c);
+    const scalene = service.nusselt({
+      geometry: FlowGeometry.DUCT_TRIANGULAR_SCALENE,
+      dimensions: dims,
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.2,
+    });
+    const pipe = service.nusselt({
+      geometry: FlowGeometry.PIPE_CIRCULAR,
+      dimensions: { a: Dh / 2, L: dims.L },
+      fluid: 'air',
+      T_fluid_K: 300,
+      w_m_s: 0.2,
+    });
+    expect(scalene.correlation).toBe(CorrelationName.Mills);
+    expect(scalene.Re).toBeLessThan(2300);
+    expect(scalene.Re).toBeCloseTo(pipe.Re, 8);
+    expect(scalene.Nu).toBeCloseTo(pipe.Nu, 8);
+    expect(scalene.h_W_m2K).toBeGreaterThan(0);
+  });
+
   it('reads d_jet on single-jet Auto', () => {
     const res = service.nusselt({
       geometry: FlowGeometry.IMPINGING_JET_SINGLE,

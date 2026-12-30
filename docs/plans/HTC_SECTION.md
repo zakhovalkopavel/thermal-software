@@ -57,6 +57,9 @@ temperature history, or quench stitching of boundary conditions.
    Tube-bank \(a\) is the tube diameter.
    Pool, film, condensation, and flow-boiling keys stay off the form list.
    Nucleate calculation uses `pool_boiling`.
+   Corrugated pipe, ribbed channel, cone, elliptical cylinder, rotating disk
+   and rotating cylinder stay off the form list until a later revision
+   ([`HTC_HIDDEN_FORMS_REVISION.md`](HTC_HIDDEN_FORMS_REVISION.md)).
 3. **Surface.** One searchable list, the same kind of control as the liquid
    field: type to filter, then pick. The list holds 21 walls. Measured liquid
    walls: Copper, Nickel, Silver, Platinum, Lead, Graphite (`Carbon_1`),

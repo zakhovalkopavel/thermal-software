@@ -16,7 +16,7 @@ export const CORRELATION_VALIDITY: Partial<Record<CorrelationName, {
   Ra?: [number, number];
   notes?: string;
 }>> = {
-  [CorrelationName.Mills]:                   { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[0,2300] },
+  [CorrelationName.Mills]:                   { geometries:[FlowGeometry.PIPE_CIRCULAR,...DUCT_GEOMETRIES], Re:[0,2300], notes: 'Trapezoidal and scalene laminar Auto use Hausen on D_h = 4A/P.' },
   [CorrelationName.DuctLaminarDeveloped]:    { geometries:[
     FlowGeometry.DUCT_SQUARE, FlowGeometry.DUCT_RECTANGULAR, FlowGeometry.DUCT_TRIANGULAR,
     FlowGeometry.PIPE_ANNULUS, FlowGeometry.PARALLEL_PLATES,

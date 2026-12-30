@@ -92,8 +92,9 @@ New input `wallCondition`: `uniform_T` (default) or `uniform_q`. Annulus also ne
 | Annulus, one wall heated | Table 5.14, interpolate in \(r^*=d_i/d_o\) | 5.34–5.35 / 323–324 |
 | Equilateral triangle | \(\mathrm{Nu}_T=2.47\), \(\mathrm{Nu}_{H1}=3.111\) | Table 5.56 / 397 |
 | Isosceles triangle | Table interpolation by apex angle | Table 5.56 / 397 |
-| Scalene triangle | Refuse: no printed Nu | — |
-| Ellipse, trapezoid | Refuse laminar Auto: Nu is a figure only | 5.83, 5.95 |
+| Scalene triangle | Hausen on \(D_h=4A/P\) | — |
+| Ellipse | Refuse laminar Auto: Nu is a figure only | 5.83 |
+| Trapezoid | Hausen on \(D_h=4A/P\) | 5.95 |
 
 Misprint: (5.232) prints \(+0.548\alpha^5\). The minus sign gives \(2.978\) at \(\alpha=1\),
 matching the table value \(2.970\). Use the minus sign and record it.

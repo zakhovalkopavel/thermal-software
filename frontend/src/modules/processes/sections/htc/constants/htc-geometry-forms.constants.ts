@@ -6,6 +6,14 @@ export const HTC_GEOMETRY_FORMS = {
     'mixed_plate_vertical',
     'mixed_pipe_vertical',
   ] as const,
+  hiddenForRevision: [
+    'corrugated_pipe',
+    'ribbed_channel',
+    'cone_crossflow',
+    'elliptical_cylinder',
+    'rotating_disk',
+    'rotating_cylinder',
+  ] as const,
   restoreAlias: {
     sphere_forced: 'sphere_natural',
     cylinder_crossflow: 'horizontal_cylinder',

@@ -17,6 +17,7 @@ export function htcGeometryChoices(
   return side.filter(
     (item) =>
       !(HTC_PHASE_CHANGE_GEOMETRY.hiddenObjectKeys as readonly string[]).includes(item.key)
-      && !(HTC_GEOMETRY_FORMS.hiddenAliasKeys as readonly string[]).includes(item.key),
+      && !(HTC_GEOMETRY_FORMS.hiddenAliasKeys as readonly string[]).includes(item.key)
+      && !(HTC_GEOMETRY_FORMS.hiddenForRevision as readonly string[]).includes(item.key),
   );
 }

@@ -13,6 +13,10 @@ describe('htc › geometry-choices', () => {
     expect(keys).toContain('pipe_circular');
     expect(keys).not.toContain('flow_boiling_in_tube');
     expect(keys).not.toContain('mixed_pipe_vertical');
+    expect(keys).not.toContain('corrugated_pipe');
+    expect(keys).not.toContain('ribbed_channel');
+    expect(keys).toContain('helical_coil');
+    expect(keys).toContain('duct_triangular_scalene');
   });
 
   it('offers only fluidized_bed on the fluidized-bed tab', () => {
@@ -42,5 +46,9 @@ describe('htc › geometry-choices', () => {
     expect(keys).not.toContain('pool_boiling');
     expect(keys).not.toContain('film_boiling_horizontal_cylinder');
     expect(keys).not.toContain('condensation_vertical_plate');
+    expect(keys).not.toContain('cone_crossflow');
+    expect(keys).not.toContain('elliptical_cylinder');
+    expect(keys).not.toContain('rotating_disk');
+    expect(keys).not.toContain('rotating_cylinder');
   });
 });

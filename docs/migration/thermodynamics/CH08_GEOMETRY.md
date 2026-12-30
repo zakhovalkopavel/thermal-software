@@ -148,8 +148,9 @@ All duct variants compute `D_h = 4·A/P` then delegate to `PIPE_CIRCULAR` correl
 | `DUCT_SQUARE` | `a²` | `4a` | `a` |
 | `DUCT_RECTANGULAR` | `a·b` | `2(a+b)` | `2ab/(a+b)` |
 | `DUCT_TRIANGULAR` | `(√3/4)·a²` | `3a` | `a/√3` |
+| `DUCT_TRIANGULAR_SCALENE` | Heron of sides `a`, `b`, `c` | `a+b+c` | `4A/P` |
 | `DUCT_ELLIPTICAL` | `π·a·b` | `≈π(3(a+b)−√((3a+b)(a+3b)))` | `4A/P` |
-| `DUCT_TRAPEZOIDAL` | `(a+c)/2·b` | `a+c+2·√(b²+((c−a)/2)²)` | `4A/P` |
+| `DUCT_TRAPEZOIDAL` | `(a+b)/2·c` | `a+b+2·√(c²+((b−a)/2)²)` | `4A/P` |
 | `PARALLEL_PLATES` | `a·b` | `2(a+b)` | `2a` (a = gap) |
 
 For `HELICAL_COIL`: `D_h = 2a` (pipe inner radius). Dean number: `De = Re·√(a/b)`.

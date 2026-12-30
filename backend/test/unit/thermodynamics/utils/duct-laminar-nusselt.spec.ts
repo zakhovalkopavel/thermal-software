@@ -32,11 +32,8 @@ describe('DuctLaminarNusselt', () => {
     ).Nu).toBe(2.47);
   });
 
-  it('refuses scalene, ellipse, and trapezoid laminar Auto', () => {
+  it('refuses ellipse laminar Auto and uses Hausen on scalene and trapezoid', () => {
     const dto = { geometry: FlowGeometry.PIPE_CIRCULAR } as DimensionlessInputDto;
-    expect(() => CorrelationAuto.best(
-      FlowGeometry.DUCT_TRIANGULAR_SCALENE, 500, FlowRegime.LAMINAR, dto,
-    )).toThrow(/refused/);
     expect(() => CorrelationAuto.best(
       FlowGeometry.DUCT_ELLIPTICAL, 500, FlowRegime.LAMINAR, dto,
     )).toThrow(/refused/);
@@ -45,6 +42,12 @@ describe('DuctLaminarNusselt', () => {
     )).toBe(CorrelationName.DuctLaminarDeveloped);
     expect(CorrelationAuto.best(
       FlowGeometry.PIPE_CIRCULAR, 500, FlowRegime.LAMINAR, dto,
+    )).toBe(CorrelationName.Mills);
+    expect(CorrelationAuto.best(
+      FlowGeometry.DUCT_TRAPEZOIDAL, 500, FlowRegime.LAMINAR, dto,
+    )).toBe(CorrelationName.Mills);
+    expect(CorrelationAuto.best(
+      FlowGeometry.DUCT_TRIANGULAR_SCALENE, 500, FlowRegime.LAMINAR, dto,
     )).toBe(CorrelationName.Mills);
   });
 });

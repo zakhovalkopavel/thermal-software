@@ -22,5 +22,7 @@ describe('htc › transfer side', () => {
     expect(external).toContain('vertical_plate');
     expect(external).not.toContain('pipe_circular');
     expect(internal).not.toContain('pool_boiling');
+    expect(internal).not.toContain('corrugated_pipe');
+    expect(external).not.toContain('rotating_disk');
   });
 });

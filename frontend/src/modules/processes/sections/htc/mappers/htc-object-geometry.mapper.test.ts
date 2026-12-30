@@ -41,4 +41,25 @@ describe('htc › object-geometry', () => {
       }),
     ).toEqual({ geometry: 'sphere_natural', dims: { a: 0.02 } });
   });
+
+  it('restores a circular pipe from a form hidden for revision', () => {
+    expect(
+      htcObjectGeometry({
+        ...HTC_DEFAULTS.draft,
+        geometry: 'corrugated_pipe',
+        dims: { a: 0.05 },
+      }),
+    ).toEqual({ geometry: 'pipe_circular', dims: { a: 0.05 } });
+  });
+
+  it('restores a vertical plate from a hidden external form', () => {
+    expect(
+      htcObjectGeometry({
+        ...HTC_DEFAULTS.draft,
+        geometry: 'cone_crossflow',
+        transferSide: 'external',
+        dims: { a: 0.05 },
+      }),
+    ).toEqual({ geometry: 'vertical_plate', dims: { a: 0.05, b: 0.1 } });
+  });
 });

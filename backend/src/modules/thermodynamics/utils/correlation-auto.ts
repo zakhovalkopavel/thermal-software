@@ -43,13 +43,17 @@ export class CorrelationAuto {
         if (regime === FlowRegime.LAMINAR) return CorrelationName.DuctLaminarDeveloped;
         if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
         return CorrelationName.Gnielinski;
-      case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
       case FlowGeometry.DUCT_ELLIPTICAL:
-      case FlowGeometry.DUCT_TRAPEZOIDAL:
         if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
         if (regime === FlowRegime.LAMINAR) {
           throw new Error(`${geo} laminar Auto is refused: the handbook prints no closed Nu.`);
         }
+        if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
+        return CorrelationName.Gnielinski;
+      case FlowGeometry.DUCT_TRIANGULAR_SCALENE:
+      case FlowGeometry.DUCT_TRAPEZOIDAL:
+        if (regime === FlowRegime.NATURAL) return CorrelationName.ChurchillChu;
+        if (regime === FlowRegime.LAMINAR) return CorrelationName.Mills;
         if (Re < 3000) return CorrelationName.GnielinskiTurbulent;
         return CorrelationName.Gnielinski;
       case FlowGeometry.CYLINDER_CROSSFLOW:

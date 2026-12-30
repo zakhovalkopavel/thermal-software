@@ -11,6 +11,7 @@ Covers `FlowGeometry` values: `PIPE_CIRCULAR`, `PIPE_ANNULUS`, `DUCT_*`, `PARALL
 
 All duct variants compute hydraulic diameter \(D_h\) and pass that length to every duct correlation.
 Laminar Auto for square, rectangular, equilateral/isosceles triangular, annulus and parallel-plate ducts is `duct_laminar_developed`. Circular-pipe laminar Auto stays Hausen.
+Laminar trapezoidal and scalene Auto use Hausen on the equivalent diameter \(D_h=4A/P\).
 Rohsenow optional keys and the duct-shape tables are in [CH07_APPENDIX_A_ROHSENOW.md](CH07_APPENDIX_A_ROHSENOW.md).
 Coil keys read `dimensions.D` for the tube and `D_c` for the coil centreline.
 Hydraulic diameter formulas by geometry → [CH08_GEOMETRY.md](CH08_GEOMETRY.md).

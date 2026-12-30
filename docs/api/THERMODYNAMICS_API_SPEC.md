@@ -250,12 +250,13 @@ Solution `/htc` offers convection and nucleate only and returns the same hint.
 
 Convection Auto: laminar pipe uses Hausen (`mills`); laminar square, rectangular,
 triangular, annulus and parallel-plate ducts use `duct_laminar_developed`.
+Laminar trapezoidal and scalene Auto use Hausen on the equivalent diameter \(D_h=4A/P\).
 `wallCondition` defaults to `uniform_T`. Annulus `heatedWall` defaults to `inner`
 and warns when omitted. Parallel plates default to both walls heated.
 Fully developed laminar duct \(\mathrm{Nu}\) does not depend on \(\mathrm{Re}\) or \(\mathrm{Pr}\).
 The calculator returns \(h=\mathrm{Nu}\,\lambda/D_h\). Square-duct uniform \(T\) uses the
 Table 5.30 row \(\mathrm{Nu}_T=2.970\); the coded polynomial returns \(2.979\).
-Scalene, ellipse and trapezoid laminar Auto refuse. \(2300\le\mathrm{Re}<3000\) uses
+Ellipse laminar Auto refuses. \(2300\le\mathrm{Re}<3000\) uses
 `gnielinski_turbulent` and needs `dimensions.L`; Re ≥ 3000 uses `gnielinski`.
 The former key `vdi_g1_transitional` is accepted as an alias.
 Pipe Auto with \(0.004<\mathrm{Pr}<0.1\) and \(10^4<\mathrm{Re}<10^6\) uses `notter_sleicher`.
@@ -265,7 +266,9 @@ Packed-bed Auto is `vdi_g9_packed_bed`. Coil Auto is `vdi_g3_coil`. Jet Auto kee
 `martin_jet_*` and reads `d_jet`. `opposingFlow` selects the mixed minus branch.
 Unsourced Auto geometries (`elliptical_cylinder`, `cone_crossflow`, corrugated /
 ribbed, rotating disk / cylinder, sphere `isDiffusion`) return 400.
-A preferred unsourced key still evaluates.
+A preferred unsourced key still evaluates. The HTC form hides the six unsourced
+object shapes until a later revision; see
+[`HTC_HIDDEN_FORMS_REVISION.md`](../plans/HTC_HIDDEN_FORMS_REVISION.md).
 
 ---
 
