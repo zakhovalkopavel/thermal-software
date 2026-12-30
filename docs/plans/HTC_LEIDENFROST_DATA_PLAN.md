@@ -101,6 +101,7 @@ sit on the table, not on every point.
 | Salt bubble departure | 25 % NaCl and 29 % Na₂CO₃, \(d_0\), \(f\), \(w''\) | `Tolubinsky1980` Table 4, p. 99 | Nucleate boiling. Not film collapse |
 | Full boiling curves | Hesse Tables 1–3; Ramilison Table 1 | Surya dumps | Later validation of nucleate, transition, and film formulas. Hesse prints \(\Delta T\), not \(T_{\text{sat}}\) |
 | Minimum heat flux | Yao Table 3 at 1 atm: water 2.9 W/cm², ethanol 1.7 W/cm² | Yao 1978 | Check of \(q_{\min}\). The temperatures are figures |
+| Minimum film boiling on spheres | Dhir & Purohit Tables 1 and 2 (p. 59), water at 1 atm, 0–50 K subcooling, natural and forced flow | `dhirPurohit1978/printed.json` | Check of \(\Delta T_{\min}\), \(h_{\min}\) and \(q_{\min}\) in subcooled water |
 | Plummer Table 1 | \(\Delta T_{\min}\) and \(q_{\min}\) near 6.9 MPa | Plummer 1973 | Pressurised tube. Not an immersion quench |
 
 Do not store:

@@ -48,6 +48,27 @@ describe('Leidenfrost printed datasets', () => {
     expect(HeatTreatmentDataset.listEntryIds(HeatTreatmentDatasetKind.QuenchCoolingCurve)).toHaveLength(24);
   });
 
+  it('stores the Dhir and Purohit minimum film-boiling tables', () => {
+    type Range = { min: number; max: number };
+    type Row = {
+      subcooling_K?: number; velocity_m_s?: number; deltaTMin_K: Range; hMin_W_m2K: Range; qMin_W_m2: Range;
+    };
+    const doc = load('heat-transfer/dhirPurohit1978/printed.json') as {
+      tables: Array<{ series: Array<{ surface?: string; subcooling_K?: number; points: Row[] }> }>;
+    };
+    const [natural, forced] = doc.tables.map((table) => table.series.flatMap((series) => series.points));
+    expect(natural).toHaveLength(17);
+    expect(forced).toHaveLength(24);
+    const steel50 = doc.tables[0].series[0].points.find((row) => row.subcooling_K === 50);
+    expect(steel50?.deltaTMin_K).toEqual({ min: 553, max: 553 });
+    expect(steel50?.qMin_W_m2).toEqual({ min: 292000, max: 307000 });
+    const middle = (range: Range) => (range.min + range.max) / 2;
+    for (const row of [...natural, ...forced]) {
+      const ratio = (middle(row.hMin_W_m2K) * middle(row.deltaTMin_K)) / middle(row.qMin_W_m2);
+      expect(Math.abs(ratio - 1)).toBeLessThan(0.06);
+    }
+  });
+
   it('stores Kutateladze inception pressures in pascals', () => {
     const doc = load('heat-transfer/kutateladze1979-inception/printed.json') as {
       tables: Array<{ points: Array<{ liquid: string; pressureMin_Pa: number; pressureMax_Pa: number }> }>;

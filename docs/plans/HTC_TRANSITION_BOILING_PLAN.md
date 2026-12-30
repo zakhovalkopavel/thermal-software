@@ -4,6 +4,8 @@ Status: 🔵 planned · Uses the boiling OCR reports in
 `tmp/reports/htc/boiling-triage-2026/` and the Kalinin 1987 page images.
 Leidenfrost stays [`HTC_LEIDENFROST_DATA_PLAN.md`](HTC_LEIDENFROST_DATA_PLAN.md).
 The live hint windows stay [`HTC_SECTION.md`](HTC_SECTION.md).
+A trial curve compared with measured HTC is in
+[`HTC_TRANSITION_BOILING_APPROACH.md`](HTC_TRANSITION_BOILING_APPROACH.md).
 
 ## 1. Goal
 

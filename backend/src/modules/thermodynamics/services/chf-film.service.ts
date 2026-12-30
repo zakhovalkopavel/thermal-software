@@ -48,6 +48,15 @@ export class ChfFilmService {
     };
   }
 
+  /**
+   * True when the request names water, or names no liquid and overrides nothing.
+   * Overrides without a liquid name can describe an aqueous solution, so they do not count as water.
+   */
+  isPureWater(dto: ChfInputDto): boolean {
+    if (!dto.fluid && !dto.compoundId) return dto.overrides === undefined;
+    return this.catalogueId(dto) === LIQUID_FLUID.waterCompoundId;
+  }
+
   private seedFromOverrides(overrides: ChfOverridesDto): Partial<Record<ChfPropKey, number>> {
     return {
       rho_l: overrides.rho_l,

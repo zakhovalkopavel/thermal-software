@@ -16,11 +16,17 @@ export class ChfCorrelations {
     return { q, K: K.K, warning: K.warning };
   }
 
-  static withSubcooling(qSat: number, props: ChfProps, deltaT_sub_K: number): number {
+  /** Ivey–Morris subcooled CHF. `ratioCap` limits the ratio to saturated CHF; omit it for pure water. */
+  static withSubcooling(
+    qSat: number,
+    props: ChfProps,
+    deltaT_sub_K: number,
+    ratioCap?: number,
+  ): number {
     if (!(deltaT_sub_K > 0) || !(props.h_fg > 0) || !(props.rho_v > 0)) return qSat;
     const Ja = (props.rho_l * props.Cp_l * deltaT_sub_K) / (props.rho_v * props.h_fg);
     const ratio = 1 + CHF.iveyMorrisCoeff * (props.rho_v / props.rho_l) ** CHF.iveyDensityExponent * Ja;
-    return qSat * Math.min(ratio, CHF.subcoolFluxCap);
+    return qSat * (ratioCap === undefined ? ratio : Math.min(ratio, ratioCap));
   }
 
   static minimumFlux(props: ChfProps): number | undefined {

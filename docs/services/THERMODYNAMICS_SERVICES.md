@@ -296,7 +296,9 @@ or Hsu–Westwater when \(800<\mathrm{Re}_f<5000\), Berenson horizontal plate \(
 Algorithm: [`HTC_02_FILM_BOILING.md`](../algorithms/heat-transfer-coefficient/HTC_02_FILM_BOILING.md).
 
 **Flow boiling / fluidized bed / CHF:** `FlowBoilingFilmService`, `FluidizedBedFilmService`,
-and `ChfService` (`POST /thermodynamics/chf`). Fluidized-bed resolve computes \(U_{mf}\),
+and `ChfService` (`POST /thermodynamics/chf`). `ChfFilmService.isPureWater` tells `ChfService`
+whether to leave the subcooling ratio unlimited; other liquids stay at 2.5 or below.
+`HtcRegimeHintService` copies the CHF warnings to its notes when the surface is above boiling. Fluidized-bed resolve computes \(U_{mf}\),
 \(U_t\), voidage and regime. `FluidizedBedFilmService.limits` returns \(U_{mf}\),
 \(U_t\) and the velocity of the highest wall \(h\) (`FluidizedBedOptimum`) without a flow velocity (`POST /thermodynamics/fluidized-bed/limits`). When `particleCompoundId` is set, `SolidPropertyService`
 supplies particle \(C_p\) and optional \(\lambda\), and the published solid density

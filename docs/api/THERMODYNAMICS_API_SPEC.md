@@ -202,7 +202,9 @@ See [`HTC_06_FLOW_BOILING_AND_FLUIDIZED.md`](../algorithms/heat-transfer-coeffic
 ### CHF
 
 `POST /thermodynamics/chf` returns Lienhard–Dhir \(q_\mathrm{crit}\), Ivey–Morris subcooling,
-and Berenson \(q_\min\). See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
+and Berenson \(q_\min\). The subcooled to saturated ratio is limited to 2.5, except for pure water,
+which returns a `warning` above 72 K subcooling. A subcooled plate, or a cylinder outside 1.22–2.67 mm
+in diameter, also returns a `warning`. `regimeHint.notes` repeats them above the boiling point. See [`HTC_01_CRITICAL_FLUX.md`](../algorithms/heat-transfer-coefficient/HTC_01_CRITICAL_FLUX.md).
 
 ### Leidenfrost
 

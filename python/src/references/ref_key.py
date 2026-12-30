@@ -220,3 +220,7 @@ class RefKey(str, Enum):
     KalininBerlinKostiouk1987                   = 'KalininBerlinKostiouk1987'  # [205] Kalinin, Berlin & Kostiouk — transition boiling heat transfer (1987)
     Zakharchenko2014                            = 'Zakharchenko2014'  # [206] Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014 (2014)
     PriceFletcher1980                           = 'PriceFletcher1980'  # [207] Price & Fletcher — surface HTC during quenching of steel plates (1980) (1980)
+    ElkassabgiLienhard1988                      = 'ElkassabgiLienhard1988'  # [208] Elkassabgi & Lienhard — subcooled burnout on horizontal cylinders (1988) (1988)
+    ElkassabgiLienhard1991                      = 'ElkassabgiLienhard1991'  # [209] Elkassabgi & Lienhard — errata for subcooled burnout (1991) (1991)
+    Lienhard1988                                = 'Lienhard1988'  # [210] Lienhard — Burnout on Cylinders (1988) (1988)
+    DhirPurohit1978                             = 'DhirPurohit1978'  # [211] Dhir & Purohit — Subcooled film-boiling heat transfer from spheres (1978) (1978)

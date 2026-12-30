@@ -421,4 +421,12 @@ export enum RefKey {
   Zakharchenko2014 = 'Zakharchenko2014',
   /** [207] Price & Fletcher — surface HTC during quenching of steel plates (1980) (1980) */
   PriceFletcher1980 = 'PriceFletcher1980',
+  /** [208] Elkassabgi & Lienhard — subcooled burnout on horizontal cylinders (1988) (1988) */
+  ElkassabgiLienhard1988 = 'ElkassabgiLienhard1988',
+  /** [209] Elkassabgi & Lienhard — errata for subcooled burnout (1991) (1991) */
+  ElkassabgiLienhard1991 = 'ElkassabgiLienhard1991',
+  /** [210] Lienhard — Burnout on Cylinders (1988) (1988) */
+  Lienhard1988 = 'Lienhard1988',
+  /** [211] Dhir & Purohit — Subcooled film-boiling heat transfer from spheres (1978) (1978) */
+  DhirPurohit1978 = 'DhirPurohit1978',
 }

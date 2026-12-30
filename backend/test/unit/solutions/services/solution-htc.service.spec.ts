@@ -103,6 +103,15 @@ describe('SolutionHtcService', () => {
     expect(result.regimeHint.notes.join(' ')).toMatch(/does not offer film boiling/i);
   });
 
+  it('notes the CHF wire data for a boiling salt solution, and not below boiling', () => {
+    const boiling = buildHtc().evaluate({ ...BASE, T_surface_K: 390 }).regimeHint;
+    expect(boiling.q_crit_W_m2).toBeGreaterThan(0);
+    expect(boiling.notes.join(' ')).toContain('measured on horizontal wires');
+    expect(boiling.notes.join(' ')).not.toContain('above the 72 K');
+    const cold = buildHtc().evaluate(BASE).regimeHint;
+    expect(cold.notes.join(' ')).not.toContain('measured on horizontal wires');
+  });
+
   it('refuses HTC above salt saturation', () => {
     const result = buildHtc().evaluate({ ...BASE, massFraction: 0.35 });
     expect(result.primary.flag).toBe('refused');

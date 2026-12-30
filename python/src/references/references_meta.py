@@ -227,4 +227,8 @@ REFERENCES_META: dict[RefKey, ReferenceMeta] = {
     RefKey.KalininBerlinKostiouk1987:                   {'index': 205, 'name': 'Kalinin, Berlin & Kostiouk — transition boiling heat transfer', 'year': '1987'},
     RefKey.Zakharchenko2014:                            {'index': 206, 'name': 'Захарченко М. В. — ускоренное охлаждение рельсовых накладок, 2014', 'year': '2014'},
     RefKey.PriceFletcher1980:                           {'index': 207, 'name': 'Price & Fletcher — surface HTC during quenching of steel plates (1980)', 'year': '1980'},
+    RefKey.ElkassabgiLienhard1988:                      {'index': 208, 'name': 'Elkassabgi & Lienhard — subcooled burnout on horizontal cylinders (1988)', 'year': '1988', 'url': 'https://doi.org/10.1115/1.3250511'},
+    RefKey.ElkassabgiLienhard1991:                      {'index': 209, 'name': 'Elkassabgi & Lienhard — errata for subcooled burnout (1991)', 'year': '1991', 'url': 'https://doi.org/10.1115/1.2910598'},
+    RefKey.Lienhard1988:                                {'index': 210, 'name': 'Lienhard — Burnout on Cylinders (1988)', 'year': '1988', 'url': 'https://doi.org/10.1115/1.3250626'},
+    RefKey.DhirPurohit1978:                             {'index': 211, 'name': 'Dhir & Purohit — Subcooled film-boiling heat transfer from spheres (1978)', 'year': '1978', 'url': 'https://doi.org/10.1016/0029-5493(78)90004-3'},
 }

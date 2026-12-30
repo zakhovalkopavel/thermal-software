@@ -57,6 +57,7 @@ After editing `references.json`, run `make references-generate` and
 | `shared/processed/heat-transfer/tolubinsky1980/figure-reads.json` | Tolubinsky Figs. 56, 57, 58, 59, 63, and 64 figure reads |
 | `shared/processed/heat-transfer/buiDhir1985/figure-reads.json` | Figs. 3–5, transition boiling of water on copper |
 | `shared/processed/heat-transfer/petersonBajorek2002/figure-reads.json` | Figs. 4–8, quenched cylinders and minimum film temperature |
+| `shared/processed/heat-transfer/dhirPurohit1978/printed.json` | Tables 1 and 2, minimum film boiling of water on spheres |
 | `shared/processed/heat-transfer/kalinin1987/figure-reads.json` | Fig. 47a–f, reprinted boiling curves |
 | `shared/processed/heat-transfer/zakharchenko2014/figure-reads.json` | Figs. 1.3 and 2.18–2.20, oxidized steel and rail joint bars |
 | `shared/processed/heat-transfer/<source-id>/pages/` | Page images (git-ignored) and axis configs of confirmed figures |

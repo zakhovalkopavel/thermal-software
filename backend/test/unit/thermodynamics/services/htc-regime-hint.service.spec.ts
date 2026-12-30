@@ -100,6 +100,25 @@ describe('HtcRegimeHintService', () => {
     expect(hint.criticalTemperature_K).toBeLessThan(hint.leidenfrostTemperature_K!);
   });
 
+  it('notes the CHF data limits only when the wall is above boiling', () => {
+    const service = hintService();
+    const cold = service.forFluid(water({ T_fluid_K: 293.15, T_surface_K: 385 })).notes.join(' ');
+    expect(cold).toContain('above the 72 K');
+    expect(cold).toContain('a large plate.');
+    const warm = service.forFluid(water({ T_fluid_K: 333.15, T_surface_K: 385 })).notes.join(' ');
+    expect(warm).not.toContain('above the 72 K');
+    expect(warm).toContain('measured on horizontal wires');
+    const noBoiling = service.forFluid(water({ T_fluid_K: 293.15, T_surface_K: 323.15 })).notes.join(' ');
+    expect(noBoiling).not.toContain('measured on horizontal wires');
+  });
+
+  it('leaves out the wire note for a cylinder inside the tested diameters', () => {
+    const wire = { geometry: FlowGeometry.HORIZONTAL_CYLINDER, dimensions: { a: 0.001 } };
+    const hint = hintService().forFluid(water({ ...wire, T_fluid_K: 333.15, T_surface_K: 385 }));
+    expect(hint.q_crit_W_m2).toBeGreaterThan(0);
+    expect(hint.notes.join(' ')).not.toContain('measured on horizontal wires');
+  });
+
   it('names convection while the water wall is still below T_II', () => {
     const service = hintService();
     const probe = service.forFluid(water({ T_fluid_K: 353.15, T_surface_K: 385 }));

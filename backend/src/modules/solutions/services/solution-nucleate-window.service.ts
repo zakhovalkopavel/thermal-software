@@ -44,10 +44,12 @@ export class SolutionNucleateWindowService {
     if (!pack) return {};
     let qCrit: number | undefined;
     let qMin: number | undefined;
+    let chfWarning: string | undefined;
     try {
       const flux = this.chf.evaluate(pack.chf);
       qCrit = flux.q_crit_W_m2;
       qMin = flux.q_min_W_m2;
+      chfWarning = flux.warning;
     } catch {
       return {};
     }
@@ -58,6 +60,7 @@ export class SolutionNucleateWindowService {
         : {}),
       ...(qCrit !== undefined ? { q_crit_W_m2: qCrit } : {}),
       ...(qMin !== undefined ? { q_min_W_m2: qMin } : {}),
+      ...(chfWarning ? { chfWarning } : {}),
     };
   }
 

@@ -40,6 +40,7 @@ export class HtcRegimeHintService {
     if (Tsat === undefined) missing.push(HTC_HINT.missingBoilingPoint);
     const chf = this.tryChf(dto, Tsat, T, P);
     if (chf.missing) missing.push(HTC_HINT.missingChf);
+    if (chf.warning && Tsat !== undefined && Ts > Tsat) notes.push(`${chf.warning}.`);
     const gate = dto.phase === FluidPhase.Liquid
       ? this.leidenfrost.evaluate(LeidenfrostRequestFromDto.of(dto))
       : undefined;
@@ -129,6 +130,7 @@ export class HtcRegimeHintService {
     criticalTemperature_K?: number;
     q_crit_W_m2?: number;
     q_min_W_m2?: number;
+    chfWarning?: string;
   }): RegimeHint {
     const missing: string[] = [HTC_HINT.saltThresholdUnknown];
     const notes: string[] = [HTC_HINT.solutionFilmRefused, LEIDENFROST.saltNoModel];
@@ -138,6 +140,7 @@ export class HtcRegimeHintService {
     }
     if (input.q_crit_W_m2 === undefined) missing.push(HTC_HINT.missingChf);
     const boiling = input.boilingTemperature_K;
+    if (input.chfWarning && input.T_surface_K > boiling) notes.push(`${input.chfWarning}.`);
     const floor = input.nucleateMinimumTemperature_K ?? boiling;
     const ceiling = input.nucleateMaximumTemperature_K ?? input.criticalTemperature_K;
     let regime: HtcHintRegime | null = input.T_surface_K <= floor
@@ -178,7 +181,7 @@ export class HtcRegimeHintService {
     Tsat: number | undefined,
     T: number,
     P: number,
-  ): { q_crit_W_m2?: number; q_min_W_m2?: number; missing: boolean } {
+  ): { q_crit_W_m2?: number; q_min_W_m2?: number; warning?: string; missing: boolean } {
     if (Tsat === undefined) return { missing: true };
     if (dto.phase !== FluidPhase.Liquid) {
       return { missing: false };
@@ -198,7 +201,12 @@ export class HtcRegimeHintService {
     };
     try {
       const result = this.chf.evaluate(chfDto);
-      return { q_crit_W_m2: result.q_crit_W_m2, q_min_W_m2: result.q_min_W_m2, missing: false };
+      return {
+        q_crit_W_m2: result.q_crit_W_m2,
+        q_min_W_m2: result.q_min_W_m2,
+        warning: result.warning,
+        missing: false,
+      };
     } catch {
       return { missing: true };
     }

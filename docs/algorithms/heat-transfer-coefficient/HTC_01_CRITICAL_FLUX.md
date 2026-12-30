@@ -114,9 +114,35 @@ In practice (22.6.4) may be used with
 $$\zeta \approx 0.1$$
 
 ### Ivey–Morris subcooling
-*[RohsenowHartnettCho1998, p. 15.66]*
+*[RohsenowHartnettCho1998, p. 15.66, eq. 15.122]*
 
-The CHF endpoint multiplies saturated CHF by the Ivey–Morris factor and caps the ratio at \(2.5\).
+$$q_{\text{crit}} = F \, q_{\text{crit,sat}}, \qquad
+F = 1 + 0.102 \left(\frac{\rho_l}{\rho_v}\right)^{3/4} \frac{c_{p,l}\,\Delta T_{sub}}{h_{fg}}$$
+
+The limit on \(F\) in the CHF endpoint depends on the liquid:
+
+| Liquid | \(F\) |
+|---|---|
+| Pure water | No limit. Above \(\Delta T_{sub} = 72\) K, where the Ivey–Morris water data end, the result carries a warning |
+| Any other liquid, and overrides without a liquid name (salt solutions) | At most \(2.5\) |
+
+The handbook gives the \(2.5\) limit from `ElkassabgiLienhard1988` and calls it probably fluid
+dependent. That paper measured acetone, methanol, isopropanol and Freon-113, not water. Its Fig. 8
+shows the Ivey–Morris water data reaching about 4 times the saturated flux near 70 K subcooling.
+
+`Lienhard1988` (p. 1279, eq. 23) prints the same correlation with 0.1 in place of 0.102 and states
+its basis: horizontal wires 1.22–2.67 mm in diameter, water, \(0 < \Delta T_{sub} \le 72\) K,
+accurate within ±25 %. It adds that the correlation "failed to represent data for other geometries".
+The endpoint also applies it to plates and other cylinder sizes. It then returns a warning for any
+subcooled liquid. The HTC and solution regime hints repeat the CHF warnings in their notes when the
+surface is above the boiling point.
+
+For water at 1 atm the limit was reached at about 31 K subcooling. Without it, \(F\) is about 2.9
+in a 60 °C bath and 4.9 in a 20 °C bath. The 20 °C value is above the tested range.
+
+`ElkassabgiLienhard1988` correlates its low-subcooling data by eq. (21). The 1988 print has
+\(\mathrm{Pe}^{1/4}\); the errata `ElkassabgiLienhard1991` correct it to \(\mathrm{Pe}^{1/2}\).
+The calculator does not use this equation.
 
 ### Subcooled first-crisis flux
 *[Kutateladze1979, p. 312, eq. 22.6.2]*
@@ -189,3 +215,7 @@ No calculator formula is fitted to them. The figure list is
 - [198] `BuiDhir1985`
 - [202] `PetersonBajorek2002`
 - [205] `KalininBerlinKostiouk1987`
+- [180] `RohsenowHartnettCho1998`
+- [208] `ElkassabgiLienhard1988`
+- [209] `ElkassabgiLienhard1991`
+- [210] `Lienhard1988`

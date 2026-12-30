@@ -4,4 +4,5 @@ export type SolutionNucleateWindow = {
   criticalTemperature_K?: number;
   q_crit_W_m2?: number;
   q_min_W_m2?: number;
+  chfWarning?: string;
 };

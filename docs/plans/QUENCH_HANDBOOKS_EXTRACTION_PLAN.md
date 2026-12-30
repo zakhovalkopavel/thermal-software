@@ -89,7 +89,7 @@ confirmed in step 1.
 | 3–4 | Algorithm: explicit finite differences, eqs. (1)–(4), flow diagram Fig. 3 | method |
 | 3 | Fig. 4: \(c_p\), \(a\), \(\lambda\) of steel 830A31 against temperature | T4 |
 | 4–5 | Figs. 5–8: cooling curves in water (clean and oxidized), polymer, oil | T3 |
-| 6 | Figs. 9, 10: \(h(T_w)\) in water: thin strip, five clean plates, their mean, oxidized plate | T2, T3 |
+| 6 | Figs. 9, 10: \(h(T_w)\) in water: thin strip, five clean plates, their mean, oxidized plate. **Fig. 10a–c: draft reads `priceFletcher1980-fig10a`…`fig10c` wait for confirmation** | T2, T3 |
 | 7 | Figs. 11, 12: \(h(T_w)\) in 25 % polymer and in oil, clean and slightly oxidized | T2, T3 |
 | 7 | Fig. 13: **measured** and calculated temperatures through a 40 mm En 30B plate, water and oil | T4 |
 | 8 | Printed conclusions: vapour blanket 1400 ± 600; mean maximum in water 13 500 (clean 12 200–18 500, oxidized 10 600–20 060); polymer 7000; oil 2000 W/(m²·K) | T1, T2 |
